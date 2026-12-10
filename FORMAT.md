@@ -1,4 +1,4 @@
-# Event format for the La Garriga Events calendar (v2, trilingual)
+# Event format for the La Garriga Events calendar (Agenda La Garriga site) (v2, trilingual)
 
 Every event added from Dec 2026 on uses this format so the site's EN / CA / ES toggle can show one language cleanly.
 

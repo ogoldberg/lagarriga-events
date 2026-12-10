@@ -1,6 +1,6 @@
-# La Garriga Events site
+# Agenda La Garriga (agendalagarriga.org)
 
-A one-page site that shows the "La Garriga Events" Google calendar as a clean, filterable list
+The Agenda La Garriga site: one page that shows the "La Garriga Events" Google calendar as a clean, filterable list
 (English, Catalan, Spanish), with Google's own calendar embedded and subscribe links.
 
 ## How it works

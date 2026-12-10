@@ -2,7 +2,7 @@
   "name": "lagarriga-events",
   "private": true,
   "type": "module",
-  "description": "Public site for the La Garriga Events Google calendar",
+  "description": "Agenda La Garriga: public site for the La Garriga Events Google calendar",
   "dependencies": {
     "ical.js": "^2.2.1"
   },
