@@ -1,0 +1,986 @@
+{
+  "calendar": "La Garriga Events",
+  "calendarId": "2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e@group.calendar.google.com",
+  "saved": "2026-12-10T17:40:00+01:00",
+  "note": "Titles and descriptions before the trilingual conversion. Events with a date from 2026-12-09 to 2027-06-30. For repeating events, id is the series id and start is the first date in that window; title and description are the series values.",
+  "events": [
+    {
+      "id": "213th0l32g2ng629oiefivolio",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-10-22T17:00:00+02:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Ice Skating Outing | Sortida al skating",
+      "description": "Original: Sortida al skating (Programació Tardor Espai Jove Can Luna). Ice skating outing.",
+      "location": "Espai Jove Can Luna, La Garriga"
+    },
+    {
+      "id": "bt18f2sp2mp8p8aohmjg2d70s8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "date": "2026-11-26"
+      },
+      "summary": "Barcelona Christmas Tour — season information",
+      "description": "<p>Live-guided evening open-top bus tour of Barcelona’s Christmas lights, monuments, markets and traditions. Route highlights include Passeig de Gràcia, Sagrada Família and its Christmas market, La Pedrera, Casa Batlló, Arc de Triomf and Sant Antoni Market.</p><p>Service dates: 26 November 2026–4 January 2027 inclusive, except 24, 25 and 31 December and 1 January.\nMultiple departures daily from 18:00 to 20:30. Choose Catalan, Spanish or English.\nDuration: approximately 1 hour 35 minutes. Arrive 20 minutes before departure.\nPrices: adult (over 13) €15; child 4–12 €10; under 4 free but a place must be reserved.\nBooking: online; show the voucher on mobile or paper.\nAccessibility: lower floor adapted for reduced mobility; service also adapted for hearing impairments. Free Wi-Fi/headphones; upper-deck place guaranteed, seats unnumbered.</p><p>This is a season information entry, not a claim of continuous opening every day; select an exact departure when booking.</p><p>Official information: https://www.barcelonabusturistic.cat/en/barcelona-christmas-tour\nTickets: https://www.holabarcelona.com/tickets/barcelona-christmas-tour</p>",
+      "location": "Plaça de Catalunya, Red Route stop, Barcelona (start and finish)"
+    },
+    {
+      "id": "h5sj2v9f1fsha150e6jv0kmtmc",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "date": "2026-11-28"
+      },
+      "summary": "Natalis — Christmas at Poble Espanyol (season information)",
+      "description": "<p>Time to be confirmed — season information entry covering only the published opening dates below; Natalis is NOT open every day in this date range.</p><p>English summary: Family Christmas experience with six themed worlds, 19 interactive fantasy characters, seven different shows (35+ performances during the season), play spaces, included children&#x27;s activities and optional paid craft workshops. Children can deliver letters to Father Christmas through 24 December and to the Three Kings from 26 December to 4 January.</p><p>Original: Natalis — Nadal al Poble Espanyol.\nPublished opening dates:\n• 28–29 Nov; 5–8, 12–13, 19–20, 22–24 and 26–29 Dec; 2–4 Jan.\n• Normally 10:00–20:00.\n• 21 Dec: 15:00–20:00.\n• 24 Dec: 10:00–14:00.\n• 26 Dec: 16:00–20:00.\n(Check the ticket page for the selected date; this overview is not a booking.)</p><p>Prices: adult €14 advance / €16 same day; child age 2–12 €13 advance / €15 same day; age 65+ €13 advance / €15 same day; 3-person pack €39 advance / €45 same day; 4-person pack €52 advance / €60 same day; under 2 free. The municipal listing also notes an overall €13–€30 range. Language and accessibility provisions: not published on the consulted listing; contact Poble Espanyol (93 508 63 00).</p><p>Official information: https://poble-espanyol.com/ca/activitat/navidad-en-el-poble/\nOfficial tickets: https://tickets.pleisure.pro/ca/2088-natalis/14607-natalis-entrada-general\nBarcelona City Council listing: https://guia.barcelona.cat/detall/natalis-nadal-al-poble-espanyol_99400470348.html</p>",
+      "location": "Poble Espanyol, Avinguda de Francesc Ferrer i Guàrdia 13, 08038 Barcelona"
+    },
+    {
+      "id": "csfqk3vgd43e7ghcq4g3mu932o",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "date": "2026-12-07"
+      },
+      "summary": "Granollers Public Libraries Centenary Exhibition — Roca Umbert",
+      "description": "<p>Original exhibition: “Biblioteca, vida, coneixement”.</p><p>Centenary exhibition marking 100 years since Granollers’ first public library opened on 21 October 1926. This installation is at Roca Umbert Fàbrica de les Arts from 7–27 December inclusive. The wider anniversary programme continues through 18 June 2027.</p><p>Time: opening hours not published; this is an all-day informational entry.\nPrice, age suitability, language and accessibility: not published.\nOrganizer: Ajuntament de Granollers / Granollers public libraries.</p><p>Official information and full itinerary: https://www.granollers.cat/noticies/ajuntament/obertura-dels-actes-de-commemoraci%C3%B3-dels-100-anys-de-les-biblioteques-p%C3%BAbliques</p>",
+      "location": "Roca Umbert Fàbrica de les Arts, Carrer d'Enric Prat de la Riba 77, Granollers"
+    },
+    {
+      "id": "i6gbt20inajcgnu91p4mfb1rlg",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-09T11:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Adult Ceramics Class (Wednesday) | Ceràmica adults — Can Canturri",
+      "description": "Weekly adults' ceramics class at Can Canturri (music and expression school). Calendar series runs to 22 Dec 2026; the poster gives no end date.\n\nOriginal: Ceràmica adults (dimecres 11–12h).\nContact: cancanturri.cardedeu@gmail.com",
+      "location": "Can Canturri, Cardedeu"
+    },
+    {
+      "id": "0k1pgolo75h03quhdi0jk6jpg0",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-09T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Kids Ceramics Class (Wednesday) | Ceràmica nens — Can Canturri",
+      "description": "Weekly kids' ceramics class at Can Canturri (music and expression school). Calendar series runs to 22 Dec 2026; the poster gives no end date.\n\nOriginal: Ceràmica nens (dimecres 17–18h).\nContact: cancanturri.cardedeu@gmail.com",
+      "location": "Can Canturri, Cardedeu"
+    },
+    {
+      "id": "bktopg886ahioip0dmc8r203o0",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-09T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "La Penya dels Llibres — children's book club (primary-school years 1–3)",
+      "description": "<p>Original: Trobada del Club La Penya dels Llibres.\nSeparate group for primary-school years 1–3. Published group starts are 17:00 and 18:00; the one-hour group windows follow the combined 17:00–19:00 agenda. Book selection, facilitator and enrollment conditions are not stated.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21381-trobada-del-club-la-penya-dels-llibres\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "ddi4lk56rlhs1npa0dcfn9jrp4",
+      "recurring": true,
+      "dates": 4,
+      "start": {
+        "dateTime": "2026-12-09T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Workshop: Printmaking & Bookbinding Lab (weekly, €300/term) | Laboratori d'estampació i enquadernació",
+      "description": "A term-long weekly workshop exploring printmaking and bookbinding techniques to create unique pieces by hand. Led by Aida (@lavoleiada). Every Wednesday in October, November and December, 18:00–20:00. Price: €300 single payment, or €110 in three monthly payments. Registration form: https://forms.gle/uasUFUP2wxMS6i8K8\n\nOriginal: Taller: Laboratori d'estampació i enquadernació — Tots els dimecres d'octubre, novembre i desembre de 18h a 20h.",
+      "location": "La Bauma (La Figaflor · Espai Creatiu), Pl. Rafael Casanova, Local 4, 08630 Abrera"
+    },
+    {
+      "id": "vpgatjqk92o8lojvcgmkve3bqg",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-09T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "La Penya dels Llibres — children's book club (primary-school years 4–6)",
+      "description": "<p>Original: Trobada del Club La Penya dels Llibres.\nSeparate group for primary-school years 4–6. Published group starts are 17:00 and 18:00; the one-hour group windows follow the combined 17:00–19:00 agenda. Book selection, facilitator and enrollment conditions are not stated.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21381-trobada-del-club-la-penya-dels-llibres\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "7k3nck6dm905ilser2e0aa3384",
+      "recurring": true,
+      "dates": 29,
+      "start": {
+        "dateTime": "2026-12-09T18:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Ceramics: Hand-building & Wheel classes, Wed evening (8+) | Modelatge i Torn — LauraCeramik",
+      "description": "Two classes run at this time: hand-building (modelling) and wheel-throwing (torn). Ages 8 and up, 2026–27 course. Series runs to 30 Jun 2027 (the flyer gives no end date).\n\nOriginal: LauraCeramik — Curs 26-27, Modelatge i Torn, dimecres tarda 6:30–8:30.\nInfo: www.lauraceramik.com · info@lauraceramik.com · WhatsApp/phone +34 630 89 33 69",
+      "location": "LauraCeramik, Carrer Figueral 36, 08530 La Garriga"
+    },
+    {
+      "id": "ilgj05aaqnvuen96kjs6pfj91c",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-09T19:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Novel Club: The Baron in the Trees — Italo Calvino",
+      "description": "<p>Original: Club de Novel·la.\nDiscussion of El baró rampant (The Baron in the Trees), by Italo Calvino, in the Pensar a contrapèl series. Participation conditions are not supplied.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21382-club-de-novella\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "vmmnifnhps29tqs0j9hcts4b08",
+      "recurring": true,
+      "dates": 29,
+      "start": {
+        "dateTime": "2026-12-10T09:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Ceramics: Hand-building class, Thu morning (8+) | Modelatge — LauraCeramik",
+      "description": "Weekly hand-building (modelling) ceramics class, ages 8 and up, 2026–27 course. Series runs to 30 Jun 2027 (the flyer gives no end date).\n\nOriginal: LauraCeramik — Curs 26-27, Modelatge, dijous matí 9:30–11:30.\nInfo: www.lauraceramik.com · info@lauraceramik.com · WhatsApp/phone +34 630 89 33 69",
+      "location": "LauraCeramik, Carrer Figueral 36, 08530 La Garriga"
+    },
+    {
+      "id": "g9ep7g1ef7rkasvbbfkqlbjjf0",
+      "recurring": true,
+      "dates": 4,
+      "start": {
+        "dateTime": "2026-12-10T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas Little Train | Trenet de Nadal | Trenecito de Navidad",
+      "description": "[English]\nLittle Christmas Train ride through the streets of La Garriga. Runs Dec 9–13, 2026 (Wed–Sat 17:00–20:00; Sun 10:30–14:00 & 17:00–20:00).\n\n[Català]\nPassejada pels carrers de la Garriga amb el Trenet de Nadal. Del 9 al 13 de desembre de 2026 (dc.–ds. de 17 a 20 h; dg. de 10.30 a 14 h i de 17 a 20 h).\n\n[Español]\nPaseo por las calles de La Garriga en el Tren de Navidad. Del 9 al 13 de diciembre de 2026 (mié.–sáb. de 17 a 20 h; dom. de 10:30 a 14 h y de 17 a 20 h).\n\n[Links]\nhttps://www.visitalagarriga.cat/ca/nadal-2026",
+      "location": "La Garriga (Centre)"
+    },
+    {
+      "id": "mu90pnu4qnvb800pkr6j9ni8p8",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-10T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Youth Ceramics Class (Thursday) | Ceràmica joves — Can Canturri",
+      "description": "Weekly ceramics class for young people at Can Canturri (music and expression school). Calendar series runs to 22 Dec 2026; the poster gives no end date.\n\nOriginal: Ceràmica joves (dijous 17–18h).\nContact: cancanturri.cardedeu@gmail.com",
+      "location": "Can Canturri, Cardedeu"
+    },
+    {
+      "id": "bh7g6dge04brksqs9a30tuiels",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-10T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Snow Queen — story time for ages 3–9",
+      "description": "<p>English information entry. Original title: “Hora del conte +3: La reina de la neu”.</p>\n<p>A children’s story-time performance by Sherezade Bardají.</p>\n<p>AUDIENCE: Ages 3–9.\nTIME: 17:30. Calendar block: 60 minutes estimated; official finish time not published.\nPRICE: Not published.\nBOOKING: Advance registration opens 3 December at 10:00, online through the event page, by phone, or in person at the library.\nLANGUAGE: Not published; likely Catalan.\nACCESSIBILITY: Not published.\nORGANISER: Municipal Library Service.</p>\n<p>Official event/registration page: https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/hora-del-conte-3-la-reina-de-la-neu.html\nLibrary: 935 661 550 | bibliotecacorro@lesfranqueses.cat</p>",
+      "location": "Biblioteca Municipal de Corró d'Avall, Carrer Verge de Montserrat 21, 08520 Les Franqueses del Vallès"
+    },
+    {
+      "id": "ko13vkcrdq2nde2jpshgr4lhdo",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-10T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Carto — free Fiction in Play video-game club (ages 8–11)",
+      "description": "<p>Original programme: Club Ficció en Joc. Session/game: Carto.</p>\n<p>A guided video-game club cycle themed around “returning home”: adventures of exploration, puzzles and fantasy in which lost characters seek their way back. Facilitators: Glòria Gorchs and Jan Valiente.</p>\n<p>Age: 8–11.\nLanguage: Not published (municipal programme in Catalan).\nPrice: Free.\nCapacity: 9 places.\nBooking: Registration opened 30 September 2026 at 10:00 through Granollers Libraries; availability is not guaranteed.\nDuration: Estimated 1 hour; only the 17:30 start is published.\nOrganizer: Biblioteca Roca Umbert.\nAccessibility: Not published.</p>\n<p>Official programme: https://www.granollers.cat/agenda/cultura/club-ficci%C3%B3-en-joc-40\nLibrary booking/info: https://www.bibliotequesdegranollers.cat/</p>",
+      "location": "Biblioteca Roca Umbert, Carrer d'Enric Prat de la Riba 77, Granollers"
+    },
+    {
+      "id": "nupdkijletu7msoh2fj5jeej0g",
+      "recurring": true,
+      "dates": 29,
+      "start": {
+        "dateTime": "2026-12-10T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Ceramics: Hand-building class, Thu evening (8+) | Modelatge — LauraCeramik",
+      "description": "Weekly hand-building (modelling) ceramics class, ages 8 and up, 2026–27 course. Series runs to 30 Jun 2027 (the flyer gives no end date).\n\nOriginal: LauraCeramik — Curs 26-27, Modelatge, dijous tarda 5:30–7:30.\nInfo: www.lauraceramik.com · info@lauraceramik.com · WhatsApp/phone +34 630 89 33 69",
+      "location": "LauraCeramik, Carrer Figueral 36, 08530 La Garriga"
+    },
+    {
+      "id": "ud2vmdm4qpkeo8pvlldu99pcfs",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-10T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Happy Christmas, Spot — story time in English",
+      "description": "<p>Original: Story Time: Hora del Conte en anglès!.\nEnglish-language storytelling with Happy Christmas, Spot. Exact age band, performer and booking requirements are not specified.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21383-story-time-hora-del-conte-en-angles\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "9fapr1a30dj0196e96rlrvnqbo",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-10T18:15:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Kids Ceramics Class (Thursday) | Ceràmica nens — Can Canturri",
+      "description": "Weekly kids' ceramics class at Can Canturri (music and expression school). Calendar series runs to 22 Dec 2026; the poster gives no end date.\n\nOriginal: Ceràmica nens (dijous 18:15–19:15h).\nContact: cancanturri.cardedeu@gmail.com",
+      "location": "Can Canturri, Cardedeu"
+    },
+    {
+      "id": "rd3m5hlelcauv3bv5rhhjvhu7s",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-10T18:15:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas Carols in the Square — Narcisa Freixas choirs",
+      "description": "<p>Original: Concert de nadales al carrer: Cors Narcisa Freixas.\nOutdoor Christmas-carol concert by the Narcisa Freixas choirs, organized by Escola Municipal de Música. Municipal agenda gives 18:15–19:00.\nUnless specified above, price/concessions, age suitability, language, booking requirements/deadlines and accessibility have not been published in the consulted sources.</p><p>Official sources and useful links:\nhttps://lagarriga.cat/actualitat/agenda/concert-de-nadales-al-carrer-cors-narcisa-freixas\nhttps://lagarriga.cat/actualitat/agenda?page=3</p><p>Informational entry created by La Garriga Events; verified 19 October 2026. Times are local Europe/Madrid. No attendance, booking or invitation is implied.</p>",
+      "location": "Plaça Josep Maurí i Serra, La Garriga"
+    },
+    {
+      "id": "1cc4g2n5t728pc09k69h2490p8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-10T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Talk — English conversation for adults",
+      "description": "<p>Original: Talk: Conversa en anglès per adults.\nEnglish conversation activity for adults. Places are limited; advance registration is required through the library.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21384-talk-conversa-en-angles-per-adults\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "f0c4a358krlp7g4gjn8t1pp6ec",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-11T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Make Cake Pops as a Family! | Cuinem cake pops en família!",
+      "description": "<p>Original title: “Cuinem cake pops en família!” (DiverCuina).</p><p>A family baking workshop making sponge-cake balls on sticks and decorating them creatively. Led by Dos quarts de cinc.</p><p>Age: families with children aged 6+.\nPrice: Free.\nRegistration: required as a family unit (1 adult + 1 or 2 children), from 27 November at 10:00 until places fill, online or in person at any of Granollers’ five civic centres. Places are limited.\nPublished start: 17:30. End time is not published; the 19:00 calendar end is an estimated 90-minute duration—confirm with the venue.\nLanguage/accessibility: not published.\nOrganizer: Granollers Civic Centres Network.</p><p>Official programme and registration link: https://www.granollers.cat/diverdivendres</p>",
+      "location": "Centre Cívic Palou, Granollers"
+    },
+    {
+      "id": "1vsuq4nek2g7mrke1m1thpdibk",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "date": "2026-12-12"
+      },
+      "summary": "Arbúcies Christmas Magic season — Time to be confirmed",
+      "description": "<p>Original: La màgia de Nadal.\nArbúcies Tourism confirms the Christmas season from 12 December 2026 through 5 January 2027 inclusive. The specific official page currently publishes the date range only. Programme, individual session times, performers, venues/addresses, prices/concessions, ages, language, registration requirements and accessibility have not yet been published. This all-day informational season entry does NOT imply daily or continuous activities; individual confirmed occurrences can be added when announced.\nOfficial event and updates: https://www.visitarbucies.com/ca/activitats-i-esdeveniments/fires-i-festes/la-magia-de-nadal.html\nOrganizer/tourism: https://www.visitarbucies.com/ ; 972 860 001; turisme@ajarbucies.cat.\nInformational entry created by La Garriga Events; verified 20 October 2026. Europe/Madrid. No booking, RSVP or attendance implied.</p>",
+      "location": "Arbúcies — individual venues to be confirmed"
+    },
+    {
+      "id": "7oiqts55s7q3prq7cgb9d5pf1s",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-12T10:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Can Noguera Christmas Market | Mercat de Nadal Can Noguera | Mercado de Navidad Can Noguera",
+      "description": "[English]\nTraditional Christmas Market at Masia Can Noguera de la Torre (Dec 12–13, 10:00–21:00). Crafts, local products, and festive activities.\n\n[Català]\nMercat de Nadal a la Masia Can Noguera de la Torre (12 i 13 de desembre, de 10 a 21 h). Artesania, productes locals i activitats nadalenques.\n\n[Español]\nMercado de Navidad en la Masía Can Noguera de la Torre (12 y 13 de diciembre, de 10 a 21 h). Artesanía, productos locales y actividades navideñas.\n\n[Links]\nhttps://www.lagarriga.cat/21560-mercat-de-nadal-can-noguera-de-la-torre",
+      "location": "Masia Can Noguera, Carrer de Martí l'Humà, 61, 08530 La Garriga"
+    },
+    {
+      "id": "mufckc987lpfrnhth3ahk3en54",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T10:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Women & Sport — pelvic floor and postural correction",
+      "description": "<p>English information entry. Original title: “Dones i Esport: Sòl pelvià i correcció postural”.</p>\n<p>A practical Women &amp; Sport workshop on pelvic-floor health and postural correction.</p>\n<p>TIME: 10:00–11:30.\nAUDIENCE: Women aged 16+ who live in Les Franqueses, according to the programme overview.\nPRICE: Free.\nBOOKING: Required; registration window 30 November–10 December through the municipal booking link.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official programme/details: https://www.lesfranqueses.cat/actualitat/noticies/un-tardor-de-dones-i-esport.html\nRegistration: https://lesfranqueses.reservaplay.cat/</p>",
+      "location": "Complex Esportiu Municipal, Les Franqueses del Vallès"
+    },
+    {
+      "id": "rddm007em4j66hf2oeucrmpjv0",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T10:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Workshop: Botanical Calendar (€10) | Calendari botànic",
+      "description": "Illustrate plants and flowers typical of each month on calendar pages, practising naturalist drawing and adding colour with watercolours. Led by Esther Sànchez. €10 per person. Registration: https://forms.gle/JmBbYB6KAB8hCHQE6\n\nOriginal: Taller: Calendari botànic — Dissabte 12 de desembre de 10h a 13h.",
+      "location": "La Bauma (La Figaflor · Espai Creatiu), Pl. Rafael Casanova, Local 4, 08630 Abrera"
+    },
+    {
+      "id": "gljji9hc8dqfp4scsvjmgklt7s",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T10:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Minimusicians | Minimúsics — music, words and play for babies",
+      "description": "<p>Original title: “Minimúsics” (Hora menuda).</p><p>A music, words and play session for babies aged 0–15 months, led by Albada Blay.</p><p>Published start: 10:30. End time is not published; the 11:30 calendar end is an estimated 1-hour duration—confirm with the library.\nAge: babies 0–15 months with accompanying adult.\nRegistration: opens 27 November at 09:30 through the Granollers Libraries website; capacity and deadline are not published.\nPrice, language and accessibility: not published.\nOrganizer: Biblioteca Can Pedrals.</p><p>Official event: https://www.granollers.cat/agenda/cultura/hora-menuda-0-15-mesos-72\nRegistration/organizer: https://www.bibliotequesdegranollers.cat/</p>",
+      "location": "Biblioteca Can Pedrals, Carrer d'Espí i Grau 2, Granollers"
+    },
+    {
+      "id": "0s41dgthu9epahc0r27raepms8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T11:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Railway Air-Raid Shelter — guided tour",
+      "description": "<p>Original name: El Refugi antiaeri de l’estació.\nVisit over 100 metres of underground passages dug into rock by residents during the Spanish Civil War, protecting against fascist bombing. €5 standard / €3 reduced; concession eligibility unverified. Advance reservation essential. Organizer: Centre de Visitants.\nPublished start: 11:00 (Europe/Madrid). The calendar window follows the published agenda times.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/21301-visita-guiada-el-refugi-antiaeri-de-lestacio\nBooking: https://entrades.visitalagarriga.cat/\nOrganizer: https://www.visitalagarriga.cat/\nInformation: info@visitalagarriga.cat / +34 610 477 823\nInformational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Refugi antiaeri, behind the RENFE railway station, La Garriga"
+    },
+    {
+      "id": "vggc00tj1lpgea9jenpji1sfjg",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T11:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Draw the Museum — family architecture workshop",
+      "description": "<p>Original title: “Dibuixa el museu”.</p>\n<p>A family activity for the 50th anniversary of the Museu de Granollers building. After a brief introduction and guided by architects, participants observe and draw the spaces they find most evocative, then join a group sharing session to enrich everyone’s perspectives.</p>\n<p>Price: Free.\nCapacity: Limited.\nBooking: Advance registration required via museu@granollers.cat, +34 938 426 840, or in person at the museum.\nAge guidance, language and accessibility: Not published.\nOrganizer: Museu de Granollers.</p>\n<p>Official event page:\nhttps://www.granollers.cat/agenda/cultura/50-anys-de-ledifici-del-museu-de-granollers-5</p>",
+      "location": "Museu de Granollers, Carrer d'Anselm Clavé, 40–42, Granollers"
+    },
+    {
+      "id": "3sakdu8lo10sgn8os63ug93o18",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T12:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Tell Me a Christmas Story — story time with Moi",
+      "description": "<p>Original: Hora del Conte: &quot;Explica’m un Nadal&quot;.\nStorytelling by Moi. Exact recommended age band and booking requirements are not specified.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21385-hora-del-conte-explicam-un-nadal\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "7f3im2k848avlb2es75bqf119o",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T16:15:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Family planetarium: Winter, Legends of the Sky | Session 1",
+      "description": "<p>Family planetarium session exploring the bright winter sky: Sirius, Orion, Taurus, the Three Kings and visible planets including Mars, Jupiter and Saturn.</p>\n<p>Original title: Planetari familiar: Hivern, llegendes del cel\nSession start: 16:15. End time not published; 45 minutes shown here as an estimate based on the next session time.\nOrganizer: Museu de Ciències Naturals de Granollers\nContact: 938 709 651; info@mcng.cat\nPrice: Adults €4; children €2. Payment is cash only.\nAge suitability: Family/children. Under-12s must be accompanied by an adult.\nLanguage: Not published\nAccessibility: Not published\nBooking: Advance booking is needed through the museum programme; if there are unreserved places, ask museum staff on the day. This entry does not book.</p>\n<p>Official park listing: https://parcs.diba.cat/ca/web/agenda/-/montseny-planetari-familiar-hivern-llegendes-del-cel\nMuseum planetarium programme/booking: https://mcng.cat/agenda/categoria/planetari</p>",
+      "location": "Museu de Ciències Naturals de Granollers, Carrer de Palaudàries 102, Granollers"
+    },
+    {
+      "id": "1mluh1nv19oau0gtd9cvqtar9g",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Family planetarium: Winter, Legends of the Sky | Session 2",
+      "description": "<p>Family planetarium session exploring the bright winter sky: Sirius, Orion, Taurus, the Three Kings and visible planets including Mars, Jupiter and Saturn.</p>\n<p>Original title: Planetari familiar: Hivern, llegendes del cel\nSession start: 17:00. End time not published; 45 minutes shown here as an estimate.\nOrganizer: Museu de Ciències Naturals de Granollers\nContact: 938 709 651; info@mcng.cat\nPrice: Adults €4; children €2. Payment is cash only.\nAge suitability: Family/children. Under-12s must be accompanied by an adult.\nLanguage: Not published\nAccessibility: Not published\nBooking: Advance booking is needed through the museum programme; if there are unreserved places, ask museum staff on the day. This entry does not book.</p>\n<p>Official park listing: https://parcs.diba.cat/ca/web/agenda/-/montseny-planetari-familiar-hivern-llegendes-del-cel\nMuseum planetarium programme/booking: https://mcng.cat/agenda/categoria/planetari</p>",
+      "location": "Museu de Ciències Naturals de Granollers, Carrer de Palaudàries 102, Granollers"
+    },
+    {
+      "id": "5fqpe3r3pfp0kmtnhf8upabsf8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Gota — Txema Muñoz (magic and clown)",
+      "description": "<p>English information entry. Original title: “Gota — Txema Muñoz, màgia i clown”.</p>\n<p>A magic-and-clown show by Txema Muñoz, listed in Cardedeu’s 2026–27 season and identified by the municipal programme as a 2026 Max Award-winning work.</p>\n<p>CALENDAR BLOCK: 60 minutes estimated; the official finishing time/duration has not been published on the accessible listing.\nPRICE / CONCESSIONS: Not published on the accessible official listing; check the ticket page.\nAGE SUITABILITY: Not published.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.teatreauditoricardedeu.cat/2026/07/01/gota-txema-munoz-magia-i-clown-12-desembre-17-30-h/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "g8cruuvk272vjlocshf7uhbu8g",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Planetarium ages 8+: The Brightest Sky of the Year | Saturday session",
+      "description": "<p>Planetarium journey through winter constellations, stellar nurseries and supernovas, plus visible planets including Mars, Jupiter and Saturn.</p>\n<p>Original title: Planetari +8 anys: El cel més brillant de l’any\nSession start: 18:00. End time not published; 60 minutes shown here as an estimate.\nPresenter/provider listed: Rogelio Bernal Andreo; organizer: Museu de Ciències Naturals de Granollers\nContact: 938 709 651; info@mcng.cat\nPrice: Adults €4; children €2. Payment is cash only.\nAge suitability: Ages 8+. Under-12s must be accompanied by an adult.\nLanguage: Not published\nAccessibility: Not published\nBooking: Advance booking is needed through the museum programme; if places remain, ask museum staff on the day. This entry does not book.</p>\n<p>Official park listing: https://parcs.diba.cat/ca/web/agenda/-/montseny-planetari-8-anys-el-cel-m%C3%A9s-brillant-de-l-any\nMuseum planetarium programme/booking: https://mcng.cat/agenda/categoria/planetari</p>",
+      "location": "Museu de Ciències Naturals de Granollers, Carrer de Palaudàries 102, Granollers"
+    },
+    {
+      "id": "5jg6urr0dl0sepb4plv4co6bts",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-12T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Love (or Maybe Not) | Amor (o potser no) — Julen",
+      "description": "<p>English information entry. Original title: “Amor (o potser no)”. Artist: Julen.</p>\n<p>A musical show about love’s different faces—tenderness, humour and vulnerability—with sounds ranging from 1990s pop to intimate acoustic music.</p>\n<p>PRICE: €12.\nCALENDAR BLOCK: 90 minutes estimated; official duration/finishing time not published.\nLANGUAGE / AGE SUITABILITY / ACCESSIBILITY: Not published.\nPUBLISHED CONCESSIONS: under 16: 50%; ages 17–30: 35%; age 65+: 35%; unemployed people: 35%; large families: 35%; single-parent families: 35%; people with disability of 33% or more: 35% (companion free when assistance is accredited). LSEC subscribers: 50% for LSEC shows. Annual pass: €100. Verify eligibility and availability when booking.\nOfficial season programme (PDF): https://www.ametlla.cat/media/repository/noticies/2026/CULTURA/BATEGA_CULTURA/suplement_cultural_OCTUBRE_v7_web.pdf\nTickets: https://www.ametlla.cat/entrades\nVenue/organiser: https://www.ametlla.cat/municipi-per-temes/cultura-i-festes\nVenue contact: lasala@ametlla.cat; 93 843 25 01.</p>",
+      "location": "La Sala – Espai Cultural, Carrer Torregassa 23, 08480 L’Ametlla del Vallès, Barcelona"
+    },
+    {
+      "id": "tnbainefju6iqk6g4q9s2db4lk",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T10:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "From Montseny to the Plain — 360° guided hike | Del Montseny a la Plana",
+      "description": "<p>Guided hike to Puig-sascucre for 360° views of Les Agudes, Turó de l’Home and Matagalls, as well as Vallès Oriental, Osona and La Selva. Includes a tasting of local products. Bring mountain footwear.</p>\n<p>Original title: Del Montseny a la Plana. Una mirada de 360°\nOrganizer/provider: Viladrau Educació\nContact/booking: santamarta@viladraueducacio.com; 938 849 131\nPublic transport: Bus 436, Carrer Balcells i Morató stop\nPrice: €6; children under 3 free\nAge suitability: All audiences; no further age guidance published\nLanguage: Not published\nAccessibility: Not published; mountain walk\nAdvance booking: Required. This calendar entry does not reserve a place.</p>\n<p>Official Montseny Natural Park agenda: https://parcs.diba.cat/ca/web/agenda/-/montseny-del-montseny-a-la-plana.-una-mirada-de-360%C2%BA</p>",
+      "location": "Meeting point: Carrer del Pare Claret 9, Viladrau"
+    },
+    {
+      "id": "noigog27jk033fpjbb39eljhms",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T11:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Emergency Services Day | Diada de les Emergències | Día de las Emergencias",
+      "description": "[English]\nEmergency Services Day at Plaça de l'Església and Plaça de Can Dachs (11:00–14:00). Family day with firefighters, civil protection, police, and emergency responders.\n\n[Català]\nDiada de les Emergències a la plaça de l'Església i plaça de Can Dachs (d'11 a 14 h). Comparteix un dia amb els cossos d'emergències i seguretat (Bombers amb Causa, Protecció Civil, etc.).\n\n[Español]\nDía de las Emergencias en la plaza de l'Església y plaza de Can Dachs (de 11 a 14 h). Jornada familiar con los cuerpos de emergencias y seguridad.\n\n[Links]\nhttps://www.visitalagarriga.cat/ca/diada-de-les-emergencies",
+      "location": "Plaça de Can Dachs & Plaça de l'Església, La Garriga"
+    },
+    {
+      "id": "d19ie19kgqiatkuqsb2erq7ink",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T11:15:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Family planetarium: Winter, Legends of the Sky | Session 3",
+      "description": "<p>Family planetarium session exploring the bright winter sky: Sirius, Orion, Taurus, the Three Kings and visible planets including Mars, Jupiter and Saturn.</p>\n<p>Original title: Planetari familiar: Hivern, llegendes del cel\nSession start: 11:15. End time not published; 45 minutes shown here as an estimate based on the next session time.\nOrganizer: Museu de Ciències Naturals de Granollers\nContact: 938 709 651; info@mcng.cat\nPrice: Adults €4; children €2. Payment is cash only.\nAge suitability: Family/children. Under-12s must be accompanied by an adult.\nLanguage: Not published\nAccessibility: Not published\nBooking: Advance booking is needed through the museum programme; if there are unreserved places, ask museum staff on the day. This entry does not book.</p>\n<p>Official park listing: https://parcs.diba.cat/ca/web/agenda/-/montseny-planetari-familiar-hivern-llegendes-del-cel\nMuseum planetarium programme/booking: https://mcng.cat/agenda/categoria/planetari</p>",
+      "location": "Museu de Ciències Naturals de Granollers, Carrer de Palaudàries 102, Granollers"
+    },
+    {
+      "id": "2t30m4k44k27hs3vg1k0gcf0p4",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T12:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Family planetarium: Winter, Legends of the Sky | Session 4",
+      "description": "<p>Family planetarium session exploring the bright winter sky: Sirius, Orion, Taurus, the Three Kings and visible planets including Mars, Jupiter and Saturn.</p>\n<p>Original title: Planetari familiar: Hivern, llegendes del cel\nSession start: 12:00. End time not published; 45 minutes shown here as an estimate.\nOrganizer: Museu de Ciències Naturals de Granollers\nContact: 938 709 651; info@mcng.cat\nPrice: Adults €4; children €2. Payment is cash only.\nAge suitability: Family/children. Under-12s must be accompanied by an adult.\nLanguage: Not published\nAccessibility: Not published\nBooking: Advance booking is needed through the museum programme; if there are unreserved places, ask museum staff on the day. This entry does not book.</p>\n<p>Official park listing: https://parcs.diba.cat/ca/web/agenda/-/montseny-planetari-familiar-hivern-llegendes-del-cel\nMuseum planetarium programme/booking: https://mcng.cat/agenda/categoria/planetari</p>",
+      "location": "Museu de Ciències Naturals de Granollers, Carrer de Palaudàries 102, Granollers"
+    },
+    {
+      "id": "agavssqfv48r38pspn18njrpmg",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T12:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "My Neighbor Totoro | El meu veí Totoro — family film in Catalan",
+      "description": "<p>English information entry. Original title: “El meu veí Totoro”. Presented with Cinemes Texas.</p>\n<p>Hayao Miyazaki’s family classic: in the 1950s, sisters Satsuki and Mei move to the countryside, where they meet Totoro, a forest spirit, while their mother is in hospital.</p>\n<p>PRICE: €3 flat rate.\nCALENDAR BLOCK: 2 hours estimated; official runtime/finishing time not published.\nLANGUAGE: Catalan.\nAGE SUITABILITY: Children/families; exact recommended age not published.\nACCESSIBILITY: Not published.\nOfficial season programme (PDF): https://www.ametlla.cat/media/repository/noticies/2026/CULTURA/BATEGA_CULTURA/suplement_cultural_OCTUBRE_v7_web.pdf\nTickets: https://www.ametlla.cat/entrades\nVenue/organiser: https://www.ametlla.cat/municipi-per-temes/cultura-i-festes\nVenue contact: lasala@ametlla.cat; 93 843 25 01.</p>",
+      "location": "La Sala – Espai Cultural, Carrer Torregassa 23, 08480 L’Ametlla del Vallès, Barcelona"
+    },
+    {
+      "id": "bvedttoda7s5i93roidjpts978",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T13:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Planetarium ages 8+: The Brightest Sky of the Year | Sunday session",
+      "description": "<p>Planetarium journey through winter constellations, stellar nurseries and supernovas, plus visible planets including Mars, Jupiter and Saturn.</p>\n<p>Original title: Planetari +8 anys: El cel més brillant de l’any\nSession start: 13:00. End time not published; 60 minutes shown here as an estimate.\nPresenter/provider listed: Rogelio Bernal Andreo; organizer: Museu de Ciències Naturals de Granollers\nContact: 938 709 651; info@mcng.cat\nPrice: Adults €4; children €2. Payment is cash only.\nAge suitability: Ages 8+. Under-12s must be accompanied by an adult.\nLanguage: Not published\nAccessibility: Not published\nBooking: Advance booking is needed through the museum programme; if places remain, ask museum staff on the day. This entry does not book.</p>\n<p>Official park listing: https://parcs.diba.cat/ca/web/agenda/-/montseny-planetari-8-anys-el-cel-m%C3%A9s-brillant-de-l-any\nMuseum planetarium programme/booking: https://mcng.cat/agenda/categoria/planetari</p>",
+      "location": "Museu de Ciències Naturals de Granollers, Carrer de Palaudàries 102, Granollers"
+    },
+    {
+      "id": "7p52kc739i6et5penkiebmrjhk",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Operetta — Cor de Teatre, directed by Jordi Purtí",
+      "description": "<p>English information entry. Original title: “Operetta — Cor de Teatre, amb direcció de Jordi Purtí”.</p>\n<p>Cor de Teatre’s a-cappella and gestural-theatre production, directed by Jordi Purtí, combining vocal performance and humour.</p>\n<p>CALENDAR BLOCK: 90 minutes estimated; the official finishing time/duration has not been published on the accessible listing.\nPRICE / CONCESSIONS: Not published on the accessible official listing; check the ticket page.\nAGE SUITABILITY: Not published.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.teatreauditoricardedeu.cat/2026/07/01/operetta-cor-de-teatre-amb-direccio-de-jordi-purti-13-de-desembre-18-h/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "jn7fv5ivgfvukkri0fbvprrq5s",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-13T18:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Older Residents' Social Dance | Ball de la Gent Gran",
+      "description": "<p>Original: Ball de la Gent Gran.\nSocial dance for older residents, organized by Ajuntament de la Garriga. Municipal agenda window 18:30–20:00. Performers, exact minimum age and admission conditions are not supplied.\nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Can Luna, La Garriga"
+    },
+    {
+      "id": "3bsqaecemogmtda1k8243rqu44",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-14T20:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Reading Theatre: The Inheritance — Matthew López",
+      "description": "<p>Original: Llegir el Teatre.\nDiscussion of L&#x27;herència (The Inheritance), by Matthew López, inspired by E. M. Forster&#x27;s Howards End. Limited places; contact the library for participation details.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21386-llegir-el-teatre\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "gr73akr6eta79mpd98cib552es",
+      "recurring": true,
+      "dates": 29,
+      "start": {
+        "dateTime": "2026-12-15T09:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Ceramics: Hand-building class, Tue morning (8+) | Modelatge — LauraCeramik",
+      "description": "Weekly hand-building (modelling) ceramics class, ages 8 and up, 2026–27 course. Series runs to 30 Jun 2027 (the flyer gives no end date; its monthly workshop runs October–June).\n\nOriginal: LauraCeramik — Curs 26-27, Modelatge, dimarts matí 9:30–11:30. A partir de 8 anys.\nInfo: www.lauraceramik.com · info@lauraceramik.com · WhatsApp/phone +34 630 89 33 69",
+      "location": "LauraCeramik, Carrer Figueral 36, 08530 La Garriga"
+    },
+    {
+      "id": "1cikda7qie4lefab6clu36u5g4",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-15T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Kids Ceramics Class (Tuesday) | Ceràmica nens — Can Canturri",
+      "description": "Weekly kids' ceramics class at Can Canturri (music and expression school). Calendar series runs to 22 Dec 2026; the posters give no end date.\n\nOriginal: Ceràmica nens (dimarts 17:30–18:30h).\nContact: cancanturri.cardedeu@gmail.com",
+      "location": "Can Canturri, Cardedeu"
+    },
+    {
+      "id": "vh0tsvdi2jo9q29plesj341hu8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-15T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Woodland Animals for the Christmas Table — craft workshop (ages 5+)",
+      "description": "<p>English information entry. Original title: “Taller de Nadal: Animalons del bosc a la taula de Nadal”.</p>\n<p>Led by Mar Garriga, participants make small woodland animals from pinecones, nuts and recycled materials, then turn them into personalised Christmas-table place markers.</p>\n<p>AUDIENCE: Ages 5+.\nTIME: 17:30. Calendar block: 60 minutes estimated; official finish time not published.\nPRICE: Not published.\nBOOKING: Advance registration opens 9 December; use the official event page or contact the library.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/taller-de-nadal-animalons-del-bosc-a-la-taula-de-nadal.html\nLibrary: 938 404 388 | bibliotecabellavista@lesfranqueses.cat</p>",
+      "location": "Biblioteca Municipal de Bellavista, Carrer Maria Elena Maseras 1, 08520 Les Franqueses del Vallès"
+    },
+    {
+      "id": "08g30vb0mctfsm9cte20i0p3s8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-15T18:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Manuel de Falla: 150th Birth Anniversary — Joan Vives — La Garriga",
+      "description": "<p>Original name: Conferència: Manuel de Falla, 150 anys del seu naixement.\nLecture by Joan Vives. Organizer: AUA–Fundació Universitària Martí l’Humà (FUMH).\nPublished start: 18:30 (Europe/Madrid). The calendar window follows the published agenda times.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/conferencia-manuel-de-falla-150-anys-del-seu-naixement</p>\n<p>Informational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Teatre de la Garriga, El Patronat, Passeig 42, La Garriga"
+    },
+    {
+      "id": "dn937m160s22gcdd7amn3i79ts",
+      "recurring": true,
+      "dates": 29,
+      "start": {
+        "dateTime": "2026-12-15T18:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Ceramics: Hand-building & Wheel classes, Tue evening (8+) | Modelatge i Torn — LauraCeramik",
+      "description": "Two classes run at this time: hand-building (modelling) and wheel-throwing (torn). Ages 8 and up, 2026–27 course. Series runs to 30 Jun 2027 (the flyer gives no end date).\n\nOriginal: LauraCeramik — Curs 26-27, Modelatge i Torn, dimarts tarda 6:30–8:30.\nInfo: www.lauraceramik.com · info@lauraceramik.com · WhatsApp/phone +34 630 89 33 69",
+      "location": "LauraCeramik, Carrer Figueral 36, 08530 La Garriga"
+    },
+    {
+      "id": "b2jinva0iepjpvge78amcdhrfg",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-15T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Adult Ceramics Class (Tuesday) | Ceràmica adults — Can Canturri",
+      "description": "Weekly adults' ceramics class at Can Canturri (music and expression school). Calendar series runs to 22 Dec 2026; the poster gives no end date.\n\nOriginal: Ceràmica adults (dimarts 19–20h).\nContact: cancanturri.cardedeu@gmail.com",
+      "location": "Can Canturri, Cardedeu"
+    },
+    {
+      "id": "5sp8d82msgh928ftlvdrgotca4",
+      "recurring": true,
+      "dates": 5,
+      "start": {
+        "dateTime": "2026-12-16T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas Little Train | Trenet de Nadal | Trenecito de Navidad",
+      "description": "[English]\nLittle Christmas Train ride through La Garriga (Dec 16–20, 2026; Wed–Sat 17:00–20:00, Sun 10:30–14:00 & 17:00–20:00).\n\n[Català]\nPassejada pels carrers de la Garriga amb el Trenet de Nadal (del 16 al 20 de desembre de 2026; dc.–ds. de 17 a 20 h, dg. de 10.30 a 14 h i de 17 a 20 h).\n\n[Español]\nPaseo por las calles de La Garriga en el Tren de Navidad (del 16 al 20 de diciembre de 2026; mié.–sáb. de 17 a 20 h, dom. de 10:30 a 14 h y de 17 a 20 h).\n\n[Links]\nhttps://www.visitalagarriga.cat/ca/nadal-2026",
+      "location": "La Garriga (Centre)"
+    },
+    {
+      "id": "sksva80kpldviqg57sa3q6mo5g",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-16T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas Nail Art | Ungles nadalenques",
+      "description": "Original: Ungles nadalenques (Programació Tardor Espai Jove Can Luna). Christmas nail art workshop.",
+      "location": "Espai Jove Can Luna, La Garriga"
+    },
+    {
+      "id": "vm2uov3b33jv43v2l5qk31j62c",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-16T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Women & Sport — sport and maturity",
+      "description": "<p>English information entry. Original title: “Dones i Esport: Esport i maduresa”.</p>\n<p>A Women &amp; Sport educational session on physical activity and maturity, within the autumn municipal programme.</p>\n<p>TIME: 18:00–19:30.\nAUDIENCE: Women aged 16+ who live in Les Franqueses, according to the programme overview.\nPRICE: Free.\nBOOKING: Required; registration window 2–15 December through the municipal booking link.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official programme/details: https://www.lesfranqueses.cat/actualitat/noticies/un-tardor-de-dones-i-esport.html\nRegistration: https://lesfranqueses.reservaplay.cat/</p>",
+      "location": "Biblioteca Municipal de Bellavista, Carrer Maria Elena Maseras 1, 08520 Les Franqueses del Vallès"
+    },
+    {
+      "id": "0phvkumdm4pe9oufqos2bs4fno",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-17T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Make a Mini Wooden Tió — Christmas craft workshop (ages 4+)",
+      "description": "<p>English information entry. Original title: “Taller de Nadal: Fem un mini tió de fusta!”.</p>\n<p>Paper Arrugat leads a hands-on workshop where children paint, decorate and bring to life a unique miniature wooden tió, keeping one of Catalonia’s best-loved Christmas traditions alive.</p>\n<p>AUDIENCE: Ages 4+.\nTIME: 17:30. Calendar block: 60 minutes estimated; official finish time not published.\nPRICE: Not published.\nBOOKING: Advance registration opens 10 December; use the official event page or contact the library.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/taller-de-nadal-fem-un-mini-tio-de-fusta.html\nLibrary: 935 661 550 | bibliotecacorro@lesfranqueses.cat</p>",
+      "location": "Biblioteca Municipal de Corró d'Avall, Carrer Verge de Montserrat 21, 08520 Les Franqueses del Vallès"
+    },
+    {
+      "id": "3lfptkca9mp8s5lmmp1bhhpbh8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-17T19:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "A Woman's Perspective Book Club — Balzac and the Little Chinese Seamstress",
+      "description": "<p>Original: Club de Lectura: Una mirada de dona.\nDiscussion of Balzac i la petita modista xinesa (Balzac and the Little Chinese Seamstress). The agenda credits Dain Sijie. Participation conditions are not specified.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/21387-club-de-lectura-una-mirada-de-dona\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "mrkmb2p855ab66n2u7vui0bd0s",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-18T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas at Home Market | Nadal a Casa | Navidad en Casa",
+      "description": "[English]\n\"Christmas at Home\" market at Can Luna (Dec 18: 17:00–20:00; Dec 19–20: 10:00–20:00). Workshops for all ages, music, food, and local makers.\n\n[Català]\nMercat \"Nadal a casa\" a Can Luna (divendres 18 de 17 a 20 h; dissabte 19 i diumenge 20 de 10 a 20 h). Tallers per a totes les edats, música, gastronomia i creadores locals.\n\n[Español]\nMercado \"Navidad en casa\" en Can Luna (viernes 18 de 17 a 20 h; sábado 19 y domingo 20 de 10 a 20 h). Talleres para todas las edades, música, gastronomía y creadoras locales.\n\n[Links]\nhttps://www.lagarriga.cat/actualitat/agenda/21489-nadal-a-casa",
+      "location": "Can Luna, La Garriga"
+    },
+    {
+      "id": "qpo4glr1rmgf7h63hbseu9bmf4",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-18T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Hot Chocolate Gathering | Xocolatada",
+      "description": "Original: Xocolatada (Programació Tardor Espai Jove Can Luna). Hot chocolate gathering.",
+      "location": "Espai Jove Can Luna, La Garriga"
+    },
+    {
+      "id": "s1tn9ohe1u2r2npk87cd18ts7g",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-18T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Poetry & Stories Open Mic | Open Mic de poesia i relats",
+      "description": "Open mic for everyone: recite your own poems, adult short stories or favourite passages, or simply enjoy reading in community. Hosted by Alejandro García Díaz (@alejandro.gardi).\n\nOriginal: Open Mic de poesia i relats — Divendres 18 de desembre de 18h a 20h.",
+      "location": "La Bauma (La Figaflor · Espai Creatiu), Pl. Rafael Casanova, Local 4, 08630 Abrera"
+    },
+    {
+      "id": "1cnm2nsa74hiokhla7crlkn61k",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-18T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Present Absence: La Unió Liberal — museum talk",
+      "description": "<p>Original title: “L’absència present: La Unió Liberal”.</p>\n<p>A talk with Paco Cruz, Mariano Fernández and Carmen Barbany, part of the programme marking 50 years of the Museu de Granollers building.</p>\n<p>Time: starts 19:00. Published end time is unavailable; calendar duration is an estimated 90 minutes.\nPrice: Free.\nCapacity: Limited.\nBooking requirements, age guidance, language and accessibility: Not published.\nOrganizer: Museu de Granollers.\nContact: +34 938 426 840 · museu@granollers.cat</p>\n<p>Official event page:\nhttps://www.granollers.cat/agenda/cultura/50-anys-de-ledifici-del-museu-de-granollers-6</p>",
+      "location": "Museu de Granollers, Carrer d'Anselm Clavé, 40–42, Granollers"
+    },
+    {
+      "id": "iouj0f2mpes55ba233lirl26sk",
+      "recurring": true,
+      "dates": 7,
+      "start": {
+        "date": "2026-12-19"
+      },
+      "summary": "Ceramics Creativity Workshop (3rd Saturday monthly) | Taller de creativitat — LauraCeramik",
+      "description": "Monthly creativity workshop on the 3rd Saturday of each month, October to June. The flyer gives no time, so this is an all-day placeholder; confirm the time with the studio.\n\nOriginal: LauraCeramik — Taller de creativitat: 3er dissabte de cada mes d'octubre a juny.\nInfo: www.lauraceramik.com · info@lauraceramik.com · WhatsApp/phone +34 630 89 33 69",
+      "location": "LauraCeramik, Carrer Figueral 36, 08530 La Garriga"
+    },
+    {
+      "id": "mrek1pk0odp18o9aq7nf5hnp8k",
+      "recurring": true,
+      "dates": 2,
+      "start": {
+        "dateTime": "2026-12-19T10:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas at Home Market | Nadal a Casa | Navidad en Casa",
+      "description": "[English]\n\"Christmas at Home\" market at Can Luna (Sat Dec 19 & Sun Dec 20, 10:00–20:00). Workshops for all ages, music, food, and local makers.\n\n[Català]\nMercat \"Nadal a casa\" a Can Luna (dissabte 19 i diumenge 20 de desembre, de 10 a 20 h). Tallers per a totes les edats, música, gastronomia i creadores locals.\n\n[Español]\nMercado \"Navidad en casa\" en Can Luna (sábado 19 y domingo 20 de diciembre, de 10 a 20 h). Talleres para todas las edades, música, gastronomía y creadoras locales.\n\n[Links]\nhttps://www.lagarriga.cat/actualitat/agenda/21489-nadal-a-casa",
+      "location": "Can Luna, La Garriga"
+    },
+    {
+      "id": "rfu6cpi8emtjd8rn3i2bh4df28",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-19T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Shepherds’ Play of Cardedeu | Els Pastorets (19 Dec)",
+      "description": "<p>English information entry. Original title: “Els Pastorets”.</p>\n<p>Cardedeu’s traditional Catalan Christmas shepherds’ play, presented by the Santa Maria de Cardedeu parish group.</p>\n<p>CALENDAR BLOCK: 2 hours estimated; the official finishing time/duration has not been published on the accessible listing.\nPRICE / CONCESSIONS: Not published on the accessible official listing; check the ticket page.\nAGE SUITABILITY: Not published.\nLANGUAGE: Not explicitly published; this traditional local production is listed under its Catalan title.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.teatreauditoricardedeu.cat/2026/07/01/els-pastorets-parroquia-de-santa-maria-de-cardedeu/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "46d2f6kc2tqokdfa863bsp61js",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-20T00:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Christmas Park | Parc de Nadal | Parque de Navidad",
+      "description": "[English]\nChristmas Park with inflatables and children's activities at Pavelló de Can Noguera (Dec 20–24, 2026). Check municipal schedule for exact daily hours.\n\n[Català]\nParc de Nadal amb inflables i activitats infantils al pavelló de Can Noguera (del 20 al 24 de desembre de 2026). Consulteu el programa municipal per als horaris exactes.\n\n[Español]\nParque de Navidad con hinchables y actividades infantiles en el pabellón de Can Noguera (del 20 al 24 de diciembre de 2026). Consulte el programa municipal para los horarios exactes.\n\n[Links]\nhttps://www.visitalagarriga.cat/ca/nadal-2026",
+      "location": "Pavelló de Can Noguera, La Garriga"
+    },
+    {
+      "id": "jdohoiq5jjcju2tpsm8kq45ecc",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-20T11:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Bourgeois Modernism: Architecture, Water & Gardens",
+      "description": "<p>Original name: El Modernisme de la Burgesia. Arquitectura, aigua i jardins.\nGuided route through the residential garden town and thermal resort that developed between the late 19th and early 20th centuries. Includes special private spaces. €5 standard / €3 reduced; eligibility unverified. Advance booking essential. Organizer: Centre de Visitants.\nPublished start: 11:00 (Europe/Madrid). The calendar window follows the published agenda times.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/21300-itinerari-guiat-el-modernisme-de-la-burgesia\nBooking: https://entrades.visitalagarriga.cat/\nOrganizer: https://www.visitalagarriga.cat/\nInformation: info@visitalagarriga.cat / +34 610 477 823\nInformational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Can Raspall, La Garriga"
+    },
+    {
+      "id": "so0srb2qlhf24c7pjo82mrkof0",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-20T11:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Shepherds’ Play of Cardedeu | Els Pastorets (20 Dec, morning)",
+      "description": "<p>English information entry. Original title: “Els Pastorets”.</p>\n<p>Cardedeu’s traditional Catalan Christmas shepherds’ play, presented by the Santa Maria de Cardedeu parish group.</p>\n<p>CALENDAR BLOCK: 2 hours estimated; the official finishing time/duration has not been published on the accessible listing.\nPRICE / CONCESSIONS: Not published on the accessible official listing; check the ticket page.\nAGE SUITABILITY: Not published.\nLANGUAGE: Not explicitly published; this traditional local production is listed under its Catalan title.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.teatreauditoricardedeu.cat/2026/07/01/els-pastorets-parroquia-de-santa-maria-de-cardedeu/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "t8260a3emhor7f22btr0eiobe4",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-20T17:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Shepherds’ Play of Cardedeu | Els Pastorets (20 Dec, afternoon)",
+      "description": "<p>English information entry. Original title: “Els Pastorets”.</p>\n<p>Cardedeu’s traditional Catalan Christmas shepherds’ play, presented by the Santa Maria de Cardedeu parish group.</p>\n<p>CALENDAR BLOCK: 2 hours estimated; the official finishing time/duration has not been published on the accessible listing.\nPRICE / CONCESSIONS: Not published on the accessible official listing; check the ticket page.\nAGE SUITABILITY: Not published.\nLANGUAGE: Not explicitly published; this traditional local production is listed under its Catalan title.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.teatreauditoricardedeu.cat/2026/07/01/els-pastorets-parroquia-de-santa-maria-de-cardedeu/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "tkfiuh3b7dbr1mleo4rp2esq0k",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-20T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Miqui Puig — Los Sencillos: Colección de Favoritas (1999)",
+      "description": "<p>English information entry. Original listing: “Los Sencillos, Colección de Favoritas de 1999 — Miqui Puig”.</p>\n<p>Miqui Puig revives his Christmas concert after thirteen years to celebrate the vinyl edition of Colección de Favoritas (1999), performing the album in full with a live band and additional surprises.</p>\n<p>PRICE: €15.\nCALENDAR BLOCK: 90 minutes estimated; official duration/finishing time not published.\nLANGUAGE / AGE SUITABILITY / ACCESSIBILITY: Not published.\nPUBLISHED CONCESSIONS: under 16: 50%; ages 17–30: 35%; age 65+: 35%; unemployed people: 35%; large families: 35%; single-parent families: 35%; people with disability of 33% or more: 35% (companion free when assistance is accredited). LSEC subscribers: 50% for LSEC shows. Annual pass: €100. Verify eligibility and availability when booking.\nOfficial season programme (PDF): https://www.ametlla.cat/media/repository/noticies/2026/CULTURA/BATEGA_CULTURA/suplement_cultural_OCTUBRE_v7_web.pdf\nTickets: https://www.ametlla.cat/entrades\nVenue/organiser: https://www.ametlla.cat/municipi-per-temes/cultura-i-festes\nVenue contact: lasala@ametlla.cat; 93 843 25 01.</p>",
+      "location": "La Sala – Espai Cultural, Carrer Torregassa 23, 08480 L’Ametlla del Vallès, Barcelona"
+    },
+    {
+      "id": "5t0v794m7tn8flfdpfl3u6maf4",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-21T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Tatatí — VerdCel: family singer-songwriter show",
+      "description": "<p>English information entry. Original title: “Tatatí — VerdCel, cançó d’autor familiar”.</p>\n<p>A 50-minute Catalan-language family singer-songwriter show by VerdCel, created especially for early childhood. Recommended age: 1+.</p>\n<p>PRICE: €6.30 general; €4.40 reduced. Check eligibility and availability when booking.\nLANGUAGE: Catalan.\nACCESSIBILITY: Not published on the event page.</p>\n<p>Official event details: https://www.teatreauditoricardedeu.cat/2026/07/01/tatati-verdcel-canco-dautor-familiar-21-de-desembre-17-30-h/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "k9mrvffmvn1ji7c687nnognpuc",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-21T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Lightning the Cat and the Tió — baby Christmas story time",
+      "description": "<p>English information entry. Original title: “Hora del conte nadons: El gat llampec i el tió”.</p>\n<p>A Christmas baby story-time session led by Martina Escoda.</p>\n<p>AUDIENCE: Families with children aged 0–36 months.\nTIME: 17:30. Calendar block: 60 minutes estimated; official finish time not published.\nPRICE: Not published.\nBOOKING: Advance registration opens 14 December at 15:00, online through the event page, by phone, or in person at the library.\nLANGUAGE: Not published; likely Catalan.\nACCESSIBILITY: Not published.</p>\n<p>Official event/registration page: https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/hora-del-conte-nadons-el-gat-llampec-i-el-tio.html\nLibrary: 938 404 388 | bibliotecabellavista@lesfranqueses.cat</p>",
+      "location": "Biblioteca Municipal de Bellavista, Carrer Maria Elena Maseras 1, 08520 Les Franqueses del Vallès"
+    },
+    {
+      "id": "pgpgif906on8ja52sk214j96b8",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-21T20:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Literary Secret Santa — Reading Theatre group",
+      "description": "<p>Original: Llegir el Teatre: Amic invisible literari.\nLiterary Secret Santa activity. Places are limited; contact the library for participation details, including any book-exchange requirements.\nOrganizer: Biblioteca Núria Albó. Time window follows the municipal agenda. \nUnless specified above, price/concessions, spoken language, booking deadline and accessibility are not published in the consulted municipal listing.</p><p>Official sources:\nhttps://lagarriga.cat/actualitat/agenda/llegir-el-teatre-amic-invisible-literari\nSpecific page returned a server error when checked; details verified against the official agenda below.\nMunicipal agenda: https://lagarriga.cat/actualitat/agenda/?page=4</p><p>Informational entry created by La Garriga Events; verified 20 October 2026. Times are local Europe/Madrid. No registration, RSVP or attendance is implied.</p>",
+      "location": "Biblioteca Núria Albó, La Garriga"
+    },
+    {
+      "id": "acfq33sv6tmcv4bjl0306avbs0",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-22T18:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Philosophy Workshop — Humans as moral beings",
+      "description": "<p>Original session: “L’home com a ésser moral”.</p>\n<p>A discussion in the series “Reflections from philosophy on the human being”, led by philosophy teachers Mariano Fernández and Fèlix Rabal, with Universitat Popular de Granollers.</p>\n<p>Time: starts 18:30. Published end time is unavailable; calendar duration is an estimated 90 minutes.\nPrice: Free.\nCapacity: 50 places.\nRegistration: Via Biblioteques de Granollers; registration opened 15 September 2026 at 15:30.\nLanguage: Not published (likely Catalan; not confirmed).\nAccessibility: Not published.</p>\n<p>Official series page:\nhttps://www.granollers.cat/agenda/cultura/taller-de-pr%C3%A0ctica-filos%C3%B2fica-57\nRegistration:\nhttps://www.bibliotequesdegranollers.cat/\nVenue contact: +34 93 860 44 50 · b.granollers.ru@diba.cat</p>",
+      "location": "Biblioteca Roca Umbert, Carrer d'Enric Prat de la Riba, 77, Granollers"
+    },
+    {
+      "id": "69gln042gcbkpr1p0ie4beg280",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-22T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Power of Names — virtual English conversation",
+      "description": "<p>Original session: “The Power of Names”, from the Critical Thinking English-conversation series.</p><p>A virtual discussion for adults who want to explore English literary expression. Led by Inorbis. Minimum English level: B1. This is one session in an annual cycle running October 2026–May 2027.</p><p>Time: 19:00. The official page does not publish an end time; the 20:00 calendar end is an estimated 1-hour duration—confirm with the organizer.\nPrice: Free. Capacity: 25 places.\nRegistration: opened 15 September 2026 at 15:30; register via the Granollers Libraries website. Availability and booking deadline are not stated.\nLanguage: English. Accessibility: not published.\nOrganizer: Biblioteca Can Pedrals.</p><p>Official event: https://www.granollers.cat/agenda/cultura/critical-thinking-13\nRegistration/organizer: https://www.bibliotequesdegranollers.cat/</p>",
+      "location": "Virtual event (Biblioteca Can Pedrals / Inorbis, Granollers)"
+    },
+    {
+      "id": "jasfsem07j0ckbq0s9dfacoh6k",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-22T19:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Nadales — Christmas songs with Iban Beltran, Carles Pedragosa & Josep Pedrals",
+      "description": "<p>English information entry. Original title: “Nadales — amb Iban Beltran, Carles Pedragosa i Josep Pedrals”.</p>\n<p>A Christmas-song performance with Iban Beltran, Carles Pedragosa and Josep Pedrals, confirmed in the Teatre Auditori Cardedeu season programme.</p>\n<p>CALENDAR BLOCK: 90 minutes estimated; the official finishing time/duration has not been published on the accessible listing.\nPRICE / CONCESSIONS: Not published on the accessible official listing; check the ticket page.\nAGE SUITABILITY: Not published.\nLANGUAGE: Not published.\nACCESSIBILITY: Not published.</p>\n<p>Official event page: https://www.teatreauditoricardedeu.cat/2026/07/02/nadales-amb-iban-beltran-carles-pedragosa-i-josep-pedrals-22-de-desembre-19-30-h/\nVENUE: Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona.\nVENUE CONTACT: teatre@cardedeu.cat; 662 075 604 before performances / 938 461 827.\nTickets and policies: https://www.teatreauditoricardedeu.cat/entrades/\nOrganiser: https://www.teatreauditoricardedeu.cat/</p>",
+      "location": "Teatre Auditori Cardedeu, Av. Rei en Jaume 118, 08440 Cardedeu, Barcelona"
+    },
+    {
+      "id": "5me5vlvbkfd8o51kht6hkknf70",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-25T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Els Pastorets — Christmas family theatre",
+      "description": "<p>Original name: Els Pastorets de la Garriga.\nNew version of the traditional Christmas shepherds play, with surprises and inventive staging for families. Organizers: Associació Fem Pastorets and Teatre de la Garriga El Patronat. Paid show; price, minimum age and concessions unverified.\nPublished start: 19:00 (Europe/Madrid). The calendar window follows the published agenda times.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/21260-els-pastorets-de-la-garriga\nTickets: https://teatrelagarriga.escenaonline.com/\nInformational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Teatre de la Garriga, El Patronat, Passeig 42, La Garriga"
+    },
+    {
+      "id": "dm5q7cc43hov0e9m828upgko28",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-26T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Els Pastorets — Christmas family theatre",
+      "description": "<p>Original name: Els Pastorets de la Garriga.\nNew version of the traditional Christmas shepherds play, with surprises and inventive staging for families. Organizers: Associació Fem Pastorets and Teatre de la Garriga El Patronat. Paid show; price, minimum age and concessions unverified.\nPublished start: 19:00 (Europe/Madrid). The calendar window follows the published agenda times.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/21261-els-pastorets-de-la-garriga\nTickets: https://teatrelagarriga.escenaonline.com/\nInformational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Teatre de la Garriga, El Patronat, Passeig 42, La Garriga"
+    },
+    {
+      "id": "nro99r5vfer5l06k1m6vimr3nc",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "date": "2026-12-27"
+      },
+      "summary": "64th Children’s Festival | 64è Festival de la Infància",
+      "description": "<p>Barcelona’s major educational family festival, with more than 20,000 m² of creative workshops, adventure games, science experiments, sports, shows, themed areas, concerts and food trucks.</p><p>Dates: 27–31 December 2026.\nPublished shifts:\n• 27–30 December: 10:00–15:00 and 16:00–21:00.\n• 31 December: 10:00–15:00 only.\nThe same activities run in morning and afternoon shifts; stage performances follow a separate programme.</p><p>Age: designed for children 0–12. Mini Space: 0–4. Adventure Space: 4–12.\nTickets: advance online tickets and family packs are advertised; prices are still “coming soon”. Box-office sales are possible if capacity remains; the box office closes one hour before the festival.\nAccessibility/service details: see the official practical-information and FAQ pages.</p><p>Official site: https://festivalinfancia.com/\nPractical information: https://festivalinfancia.com/es/informacion-practica/\nTickets: https://festivalinfancia.com/es/entradas/</p>",
+      "location": "Fira Barcelona Montjuïc, Pavilions 1–2, Plaça d'Espanya, Barcelona"
+    },
+    {
+      "id": "mred1n8vkc4gms17q6kmljlr88",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-27T12:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "The Ugly Duckling — family dance by NS Dansa | L’aneguet Lleig",
+      "description": "<p>Original title: “L’aneguet Lleig”, by NS Dansa / Núria Serra.</p><p>A poetic family dance performance inspired by Hans Christian Andersen’s The Ugly Duckling. Movement, music and objects tell a story about identity, growing up, acceptance, self-confidence and diversity.</p><p>Published start: 12:00. End time is not published; the 13:00 calendar end is an estimated 1-hour duration—confirm with the theatre.\nPrice: €12 general admission, plus booking fees.\nAge: all audiences.\nLanguage: Catalan.\nAccessibility: not published.</p><p>Official Barcelona listing: https://agenda500.barcelona.cat/ca/detall/espectacle-familiar-l-aneguet-lleig-a-carrec-de-ns-dansa_99400783634.html\nTheatre/tickets: https://teatremuntaner.com/ca/</p>",
+      "location": "Teatre Muntaner, Carrer de Muntaner 4, 08011 Barcelona"
+    },
+    {
+      "id": "uborgm5h62k86l073lquqt0068",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-27T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Els Pastorets — Christmas family theatre",
+      "description": "<p>Original name: Els Pastorets de la Garriga.\nNew version of the traditional Christmas shepherds play, with surprises and inventive staging for families. Organizers: Associació Fem Pastorets and Teatre de la Garriga El Patronat. Paid show; price, minimum age and concessions unverified.\nPublished start: 18:00 (Europe/Madrid). The calendar window follows the published agenda times.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/21262-els-pastorets-de-la-garriga\nTickets: https://teatrelagarriga.escenaonline.com/\nInformational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Teatre de la Garriga, El Patronat, Passeig 42, La Garriga"
+    },
+    {
+      "id": "6ubmf22v3k0cguohcerg8u8stk",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-28T18:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Guitar Concert: Barocco attraverso i secoli — Ilario Lombardi (pay what you wish)",
+      "description": "Presentation of the album \"Barocco attraverso i secoli\" by guitarist Ilario Lombardi (@ilariolombardiguitarist), with CDs on sale. Pay-what-you-wish admission (\"taquilla inversa\").\n\nOriginal: Barocco attraverso i secoli — Presentació de l'àlbum i venda de CD's. Dilluns 28 de desembre de 18h a 20h.",
+      "location": "La Bauma (La Figaflor · Espai Creatiu), Pl. Rafael Casanova, Local 4, 08630 Abrera"
+    },
+    {
+      "id": "n07l3mod94sbutoplk9j3ftfk4",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-31T11:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Children's New Year's Eve | Cap d'Any Infantil | Nochevieja Infantil",
+      "description": "[English]\nChildren's New Year's Eve celebration at Plaça de l'Església (11:30). Show \"Explosive de Cap d'Any\" by Cia La Cremallera, party favors (cotillons), and churros with hot chocolate.\n\n[Català]\nCap d'Any infantil a la plaça de l'Església (11.30 h). Espectacle \"Explosive de Cap d'Any\" amb la Cia La Cremallera, cotillons i xurros amb xocolata (col·labora Xurreria Ramos).\n\n[Español]\nNochevieja Infantil en la plaza de l'Església (11:30 h). Espectáculo \"Explosive de Cap d'Any\" con Cia La Cremallera, cotillón y churros con chocolate.\n\n[Links]\nhttps://www.lagarriga.cat/actualitat/agenda/21534-cap-dany-infantil",
+      "location": "Plaça de l'Església, La Garriga"
+    },
+    {
+      "id": "dps38t7qcmnv4ikbkkle4p96sc",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2026-12-31T17:30:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Saint Sylvester New Year’s Eve Run",
+      "description": "<p>Original name: Cursa de Sant Silvestre.\nNew Year&#x27;s Eve race organized by Club d’Atletisme Les Tortugues. Starts at Plaça de l’Església. Distance, entry fee, age categories and registration link are not published in the municipal listing.\nPublished start: 17:30 (Europe/Madrid). End time is an estimated calendar window; actual duration is not published.\nUnless stated above, price/concessions, age suitability, language, booking deadline and accessibility are not published in the consulted sources.\nOfficial event: https://lagarriga.cat/actualitat/agenda/21256-cursa-de-sant-silvestre</p>\n<p>Informational entry added by La Garriga Events; verified 5 October 2026.</p>",
+      "location": "Plaça de l’Església, La Garriga"
+    },
+    {
+      "id": "rkfuge2ma30r3e5t3bo48vjq84",
+      "recurring": false,
+      "dates": 1,
+      "start": {
+        "dateTime": "2027-01-09T19:00:00+01:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "summary": "Els Pastorets — Christmas family theatre (9 January)",
+      "description": "<p>Original: Els Pastorets de la Garriga.\nTraditional Christmas shepherds&#x27; theatre, organized by Fem Pastorets and Teatre de la Garriga, El Patronat. This is the separate 9 January performance, starting 19:00; municipal agenda window 19:00–21:00. The official ticket portal redirects to Beatick; no readable session price or concessions were exposed when checked.\nUnless specified above, price/concessions, age suitability, language, booking requirements/deadlines and accessibility have not been published in the consulted sources.</p><p>Official sources and useful links:\nhttps://lagarriga.cat/actualitat/agenda/21263-els-pastorets-de-la-garriga\nOfficial ticket portal: https://teatrelagarriga.beatick.com/\nMunicipal ticket link: https://teatrelagarriga.escenaonline.com/\nhttps://lagarriga.cat/actualitat/agenda?page=3</p><p>Informational entry created by La Garriga Events; verified 19 October 2026. Times are local Europe/Madrid. No attendance, booking or invitation is implied.</p>",
+      "location": "Teatre de la Garriga, El Patronat, Passeig 42, La Garriga"
+    }
+  ]
+}
