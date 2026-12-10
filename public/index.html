@@ -8,8 +8,19 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#13392f">
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
+posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+  api_host: "https://us.i.posthog.com",
+  cookieless_mode: "always",
+  person_profiles: "identified_only",
+  autocapture: false,
+  disable_session_recording: true,
+  capture_pageview: true,
+  capture_pageleave: true
+});
+</script>
 <meta name="claude:search" content="A local events listing for La Garriga and nearby towns in Catalonia, read from a shared Google calendar. Visitors filter by day range and town, search, expand an event for details, and add it to their own calendar. It opens with an illustrated mountain and bell-tower skyline over a list of days with large hanging times, and ends with the full calendar and subscribe links.">
 <meta name="description" content="What's on in La Garriga and nearby towns: concerts, family activities, talks, walks and classes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -294,6 +305,37 @@ $("#q").addEventListener("input", render);
 $("#town").addEventListener("change", ev => { townSel = ev.target.value; render(); });
 $("#cls").addEventListener("change", ev => { showCls = ev.target.checked; store.set("cls", showCls ? "1" : "0"); render(); });
 $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(FEED); $("#copy").textContent = T[lang].copied; setTimeout(() => $("#copy").textContent = T[lang].copy, 1800); } catch (e) {} });
+// Analytics: what visitors do (PostHog, cookieless). Event title is the English part.
+const track = (name, props) => { if (window.posthog && posthog.capture) posthog.capture(name, Object.assign({language: lang}, props)); };
+const evCtx = el => {
+  const d = el.closest("details[data-id]"); const e = d && all.find(x => x.id === d.dataset.id);
+  return e ? {e, props: {event_id: e.id, event_title: (e.title || "").split(" | ")[0], event_town: e.town || null}} : {e: null, props: {}};
+};
+document.addEventListener("toggle", ev => {
+  const d = ev.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return;
+  track("event_opened", Object.assign({list: d.classList.contains("ev") ? "day" : d.closest("#weekly") ? "weekly" : "ongoing"}, evCtx(d).props));
+}, true);
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("a,button"); if (!el) return;
+  const {e, props} = evCtx(el);
+  const href = el.getAttribute("href") || "";
+  if (el.dataset.ics) return track("add_to_calendar", Object.assign({method: "ics"}, props));
+  if (el.dataset.l) return track("language_changed", {to: el.dataset.l});
+  if (el.dataset.r) return track("range_changed", {range: el.dataset.r});
+  if (el.id === "subG" || el.id === "subA" || el.id === "copy") return track("calendar_subscribe", {method: {subG: "google", subA: "apple_outlook", copy: "copy_link"}[el.id]});
+  if (el.classList.contains("subtop")) return track("subscribe_top_link");
+  if (href.startsWith("https://calendar.google.com/calendar/render?action=TEMPLATE")) return track("add_to_calendar", Object.assign({method: "google"}, props));
+  if (href.startsWith("https://www.google.com/maps/")) return track("map_opened", props);
+  if (/^https?:/.test(href) && el.host !== location.host) {
+    const k = e && e.desc && e.desc.links ? (e.desc.links.find(([, v]) => href.startsWith(v.replace(/[.,;:)\]]+$/, ""))) || [])[0] : undefined;
+    track("outbound_link", Object.assign({url: href, host: el.host, link_type: k || "other"}, props));
+  }
+});
+$("#town").addEventListener("change", ev => track("town_filtered", {town: ev.target.value || "all"}));
+$("#cls").addEventListener("change", ev => track("weekly_classes_toggled", {shown: ev.target.checked}));
+let qTimer;
+$("#q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(() => { const v = $("#q").value.trim(); if (v.length > 1) track("searched", {query: v.slice(0, 80), results: document.querySelectorAll("#list details.ev").length}); }, 1500); });
+
 $("#subG").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CAL_ID);
 $("#subA").href = FEED.replace(/^https:/, "webcal:");
 
