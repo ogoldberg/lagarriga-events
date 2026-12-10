@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Garriga Events</title>
+<meta name="claude:search" content="A local events listing for La Garriga and nearby towns in Catalonia, read from a shared Google calendar. Visitors filter by day range and town, search, expand an event for details, and add it to their own calendar. It opens with an illustrated mountain and bell-tower skyline over a list of days with large hanging times, and ends with the full calendar and subscribe links.">
+<meta name="description" content="What's on in La Garriga and nearby towns: concerts, family activities, talks, walks and classes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly town noticeboard, calm and easy to scan
+   IDEA the printed agenda pinned up at the ajuntament, under Montseny's ridges
+   PICTURE full-width dusk scene: Montseny ridges, La Doma's bell tower, rooftops
+   COLOUR pine #13392f fields, white ground, sun yellow #f2b632 accent, sky blue tags
+   TYPE Outfit 700 display + Inter text
+   LAYOUT scene band with title in its sky; list left, ongoing and weekly classes right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#14211d,#eef3ef);--mute:light-dark(#56655f,#a7b6af);--line:light-dark(#e2e8e4,#24342e);--card:light-dark(#f4f7f5,#14221e);--chip:light-dark(#e9f0ec,#1b2b26);--pine:#13392f;--sun:#f2b632;--tag:light-dark(#d9eef4,#1c3a44);--tagink:light-dark(#13485a,#bfe4ee);--link:light-dark(#0f6b55,#7fd6b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;background:#1d4b3f;color:#fff;overflow:hidden;min-height:clamp(230px,30vw,330px)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font:700 clamp(36px,6vw,58px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.tagline{margin:8px 0 0;font-size:clamp(16px,2vw,19px);max-width:30ch;color:#e6f1ec}
+.langs{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.langs button{font:600 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-width:44px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--sun);color:#13392f}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pine);color:#fff}
+input[type=search],select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px}
+input[type=search]{flex:1 1 220px}
+label.tog{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap;min-height:44px;cursor:pointer}
+label.tog input{width:20px;height:20px;accent-color:var(--pine)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.status{color:var(--mute);font-size:14px;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 340px}}
+.day h2{font:700 22px/1.2 Outfit,sans-serif;margin:28px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day:first-child h2{margin-top:4px}
+.badge{font:600 13px Inter,sans-serif;background:var(--sun);color:#13392f;border-radius:999px;padding:2px 10px}
+details.ev{border-bottom:1px solid var(--line)}
+details.ev>summary{list-style:none;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:14px 4px;cursor:pointer}
+details.ev>summary::-webkit-details-marker{display:none}
+details.ev>summary:hover{background:var(--card)}
+.t{font:700 20px/1.25 Outfit,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t small{display:block;font:400 13px Inter,sans-serif;color:var(--mute)}
+.ttl{font-weight:600;font-size:17px;line-height:1.35}
+.sub{color:var(--mute);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:14px;color:var(--mute)}
+.town{background:var(--tag);color:var(--tagink);border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px;white-space:nowrap}
+.body{padding:0 4px 18px calc(4.2em + 18px);font-size:15px}
+.body p{margin:0 0 12px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--ink);background:var(--chip);border:0;cursor:pointer}
+.btn.pri{background:var(--pine);color:#fff}
+aside section{background:var(--card);border-radius:16px;padding:20px;margin-bottom:20px}
+aside h2{font:700 20px/1.2 Outfit,sans-serif;margin:0 0 10px}
+aside details{border-top:1px solid var(--line);padding:10px 0}
+aside summary{cursor:pointer;font-weight:600;font-size:15px;line-height:1.35}
+aside .when{display:block;font-weight:400;color:var(--mute);font-size:14px}
+aside details p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+.empty{padding:28px 0;color:var(--mute)}
+.calsec{background:var(--pine);color:#fff}
+.calsec h2{font:700 clamp(28px,4vw,40px)/1.1 Outfit,sans-serif;margin:0 0 8px}
+.calsec p{color:#dcebe5;max-width:60ch;margin:0 0 18px}
+.calsec .btn{background:#fff;color:var(--pine)}
+.calsec .btn.pri{background:var(--sun);color:#13392f}
+.frame{margin-top:24px;background:#fff;border-radius:16px;overflow:hidden;height:clamp(460px,70vh,680px)}
+.frame iframe{width:100%;height:100%;border:0}
+.frame .ph{height:100%;display:grid;place-items:center;text-align:center;color:#56655f;padding:24px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){details.ev>summary{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.t{font-size:18px}.body{padding-left:4px}}
+@media(prefers-reduced-motion:no-preference){#sunG{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <svg id="scene" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 330"></svg>
+  <div class="wrap">
+    <div>
+      <h1>La Garriga Events</h1>
+      <p class="tagline" data-i="tagline">What's on in La Garriga and the towns nearby</p>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="en">EN</button><button type="button" data-l="ca">CA</button><button type="button" data-l="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main class="band wrap">
+  <div class="controls">
+    <div class="chips" id="ranges" role="group"></div>
+    <input type="search" id="q" autocomplete="off">
+    <select id="town" aria-label="Town"></select>
+    <label class="tog"><input type="checkbox" id="cls"> <span data-i="showClasses">Show weekly classes</span></label>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="grid">
+    <div id="list"></div>
+    <aside>
+      <section id="ongoingSec"><h2 data-i="ongoing">On now and this season</h2><div id="ongoing"></div></section>
+      <section id="weeklySec"><h2 data-i="weekly">Weekly classes</h2><div id="weekly"></div></section>
+    </aside>
+  </div>
+</main>
+
+<section class="calsec band" id="calendar">
+  <div class="wrap">
+    <h2 data-i="calTitle">The whole calendar</h2>
+    <p data-i="calText">Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.</p>
+    <div class="acts">
+      <a class="btn pri" id="subG" target="_blank" rel="noopener" data-i="subG">Subscribe in Google Calendar</a>
+      <a class="btn" id="subA" data-i="subA">Subscribe in Apple or Outlook</a>
+      <button class="btn" type="button" id="copy" data-i="copy">Copy calendar link</button>
+    </div>
+    <div class="frame" id="frame"></div>
+  </div>
+</section>
+
+<footer class="band wrap">
+  <p data-i="foot">A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.</p>
+  <p id="preview" hidden></p>
+</footer>
+
+<script>
+{
+const CAL_ID = "2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e@group.calendar.google.com";
+const TZ = "Europe/Madrid";
+const FEED = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(CAL_ID) + "/public/basic.ics";
+const T = {
+  en:{tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
+  ca:{tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"Ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Res ara mateix.",preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
+  es:{tagline:"Qué hacer en La Garriga y los pueblos de alrededor",today:"Hoy",tomorrow:"Mañana",weekend:"Este fin de semana",week:"Próximos 7 días",month:"Próximos 30 días",all:"Todo",search:"Busca actividades y lugares",allTowns:"Todos los pueblos",showClasses:"Mostrar clases semanales",events:n=>n+(n===1?" actividad":" actividades"),allDay:"Todo el día",ongoing:"Ahora y esta temporada",until:"hasta el",weekly:"Clases semanales",addG:"Añadir a Google Calendar",ics:"Apple / Outlook",map:"Mapa",empty:"No hay nada. Prueba un periodo más largo u otro pueblo.",calTitle:"Todo el calendario",calText:"¿Prefieres la vista de Google? Está aquí abajo. Si te suscribes, las nuevas actividades aparecen solas en tu calendario.",subG:"Suscríbete en Google Calendar",subA:"Suscríbete en Apple u Outlook",copy:"Copiar enlace del calendario",copied:"Copiado",foot:"Un listado de actividades públicas. Las horas son de La Garriga. Los detalles pueden cambiar, así que consulta la página del organizador antes de ir.",loading:"Cargando actividades…",error:"Ahora mismo no se han podido cargar las actividades. El calendario de abajo funciona igualmente.",none:"Nada ahora mismo.",preview:d=>"Vista previa hecha con una copia del calendario del "+d+". La web real lee el calendario directamente.",phIframe:"Aquí irá la vista del calendario de Google en la web real."}
+};
+const TOWNS = ["La Garriga","Granollers","Cardedeu","Les Franqueses del Vallès","Corró d'Avall:Les Franqueses del Vallès","Bellavista:Les Franqueses del Vallès","L'Ametlla del Vallès","Fogars de Montclús","Mosqueroles:Fogars de Montclús","Viladrau","Espinelves","Arbúcies","Abrera","L'Hospitalet de Llobregat","Barcelona"];
+const RANGES = ["today","weekend","week","month","all"];
+const store = {get:k=>{try{return localStorage.getItem("lge."+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("lge."+k,v)}catch(e){}}};
+const nav = (navigator.language||"en").slice(0,2);
+let lang = store.get("lang") || (["ca","es"].includes(nav) ? nav : "en");
+let range = store.get("range") || "month";
+let showCls = store.get("cls") === "1";
+let townSel = "";
+let all = [], updated = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’`]/g,"'").toLowerCase();
+const keyOf = d => new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const addDays = (k,n) => new Date(Date.parse(k+"T12:00:00Z")+n*864e5).toISOString().slice(0,10);
+const noon = k => new Date(k+"T12:00:00Z");
+const loc = () => ({en:"en-GB",ca:"ca-ES",es:"es-ES"})[lang];
+const fmt = (d,o) => new Intl.DateTimeFormat(loc(),{timeZone:TZ,...o}).format(d);
+const hm = d => fmt(d,{hour:"2-digit",minute:"2-digit",hour12:false});
+const townOf = l => { const f = fold(l); for (const t of TOWNS) { const [m,n] = t.split(":"); if (f.includes(fold(m))) return n || m; } return ""; };
+const split = t => { const i = t.indexOf(" | "); return i > 0 ? [t.slice(0,i), t.slice(i+3)] : [t, ""]; };
+const toText = h => { if (!/[<&]/.test(h)) return h; const d = new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n"),"text/html"); return d.body.textContent || ""; };
+const short = u => { const s = u.replace(/^https?:\/\//,"").replace(/\/$/,""); return s.length > 44 ? s.slice(0,42)+"…" : s; };
+const linkify = t => esc(t.trim()).replace(/https?:\/\/[^\s<]+[^\s<.,;:)\]]/g, u => `<a href="${u}" target="_blank" rel="noopener">${short(u.replace(/&amp;/g,"&"))}</a>`).replace(/(^|[\s(])(www\.[^\s<]+[^\s<.,;:)\]])/g, (m,p,u) => `${p}<a href="https://${u}" target="_blank" rel="noopener">${u}</a>`).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g,"<br>")}</p>`).join("");
+
+function prep(e) {
+  const allDay = !!e.allDay;
+  const s = allDay ? noon(e.start) : new Date(e.start);
+  const en = e.end ? (allDay ? noon(e.end) : new Date(e.end)) : s;
+  const sk = allDay ? e.start : keyOf(s);
+  const ek = allDay ? addDays(e.end || e.start, -1) : keyOf(new Date(en - 1));
+  const [main, sub] = split(e.title || "");
+  return {...e, s, en, sk, ek, main, sub, multi: ek > sk && (allDay || en - s > 864e5),
+    town: townOf(e.location), hay: fold([e.title, e.location, toText(e.description||"")].join(" "))};
+}
+
+function window_() {
+  const now = new Date(), tk = keyOf(now);
+  const wd = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"short"}).format(now);
+  const idx = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(wd);
+  if (range === "today") return [tk, tk];
+  if (range === "weekend") return idx >= 5 ? [tk, addDays(tk, 6-idx)] : [addDays(tk, 5-idx), addDays(tk, 6-idx)];
+  if (range === "week") return [tk, addDays(tk, 6)];
+  if (range === "month") return [tk, addDays(tk, 29)];
+  return [tk, "9999-12-31"];
+}
+
+function gLink(e) {
+  const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const dates = e.allDay ? e.start.replace(/-/g,"") + "/" + (e.end || addDays(e.start,1)).replace(/-/g,"") : z(e.s) + "/" + z(e.en);
+  const p = new URLSearchParams({action:"TEMPLATE", text:e.title, dates, location:e.location||"", details:toText(e.description||"").slice(0,1500), ctz:TZ});
+  return "https://calendar.google.com/calendar/render?" + p;
+}
+function icsFor(e) {
+  const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const x = s => String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/[,;]/g,m=>"\\"+m);
+  const when = e.allDay ? `DTSTART;VALUE=DATE:${e.start.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${(e.end||addDays(e.start,1)).replace(/-/g,"")}` : `DTSTART:${z(e.s)}\r\nDTEND:${z(e.en)}`;
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//La Garriga Events//EN","BEGIN:VEVENT",`UID:${x(e.id)}@lagarriga-events`,`DTSTAMP:${z(new Date())}`,when,`SUMMARY:${x(e.title)}`,`LOCATION:${x(e.location)}`,`DESCRIPTION:${x(toText(e.description||""))}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+const mapLink = l => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l);
+const pin = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+
+function evBody(e) {
+  const t = T[lang];
+  return `<div class="body">${linkify(toText(e.description||""))}<div class="acts">
+    <a class="btn pri" target="_blank" rel="noopener" href="${esc(gLink(e))}">${t.addG}</a>
+    <button class="btn" type="button" data-ics="${esc(e.id)}">${t.ics}</button>
+    ${e.location ? `<a class="btn" target="_blank" rel="noopener" href="${esc(mapLink(e.location))}">${t.map}</a>` : ""}</div></div>`;
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(n => n.textContent = t[n.dataset.i]);
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  $("#ranges").innerHTML = RANGES.map(r => `<button type="button" data-r="${r}" aria-pressed="${r===range}">${t[r]}</button>`).join("");
+  $("#q").placeholder = t.search; $("#q").setAttribute("aria-label", t.search);
+  const towns = [...new Set(all.map(e => e.town).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  $("#town").innerHTML = `<option value="">${t.allTowns}</option>` + towns.map(x => `<option${x===townSel?" selected":""}>${esc(x)}</option>`).join("");
+  $("#cls").checked = showCls;
+  if (window.__SNAPSHOT__) $("#preview").textContent = t.preview(fmt(new Date(window.__SNAPSHOT__.updated),{day:"numeric",month:"long"}));
+  if (!all.length) return;
+
+  const now = new Date(), [from, to] = window_(), q = fold($("#q").value).split(/\s+/).filter(Boolean);
+  const match = e => (!townSel || e.town === townSel) && q.every(w => e.hay.includes(w));
+  const list = all.filter(e => !e.multi && (showCls || !e.seriesId) && e.sk >= from && e.sk <= to && e.en > now && match(e));
+  const days = new Map();
+  list.forEach(e => { if (!days.has(e.sk)) days.set(e.sk, []); days.get(e.sk).push(e); });
+  const tk = keyOf(now);
+  $("#list").innerHTML = days.size ? [...days].map(([k, evs]) => `<section class="day"><h2>${esc(fmt(noon(k),{weekday:"long",day:"numeric",month:"long"}))}${k===tk?` <span class="badge">${t.today}</span>`:k===addDays(tk,1)?` <span class="badge">${t.tomorrow}</span>`:""}</h2>
+    ${evs.map(e => `<details class="ev" data-id="${esc(e.id)}"><summary><span class="t">${e.allDay ? `<small>${t.allDay}</small>` : esc(hm(e.s)) + `<small>${esc(hm(e.en))}</small>`}</span>
+      <span><span class="ttl">${esc(e.main)}</span>${e.sub ? `<br><span class="sub">${esc(e.sub)}</span>` : ""}
+      <span class="meta">${e.town ? `<span class="town">${esc(e.town)}</span>` : ""}${e.location ? `<span>${pin} ${esc(e.location.split(",")[0])}</span>` : ""}</span></span></summary></details>`).join("")}</section>`).join("")
+    : `<p class="empty">${t.empty}</p>`;
+  $("#status").textContent = t.events(list.length);
+
+  const og = all.filter(e => e.multi && e.ek >= tk && e.sk <= to && match(e));
+  $("#ongoing").innerHTML = og.length ? og.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(e.main)}<span class="when">${t.until} ${esc(fmt(noon(e.ek),{day:"numeric",month:"long"}))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
+
+  const ser = new Map();
+  all.filter(e => e.seriesId && !e.multi && e.en > now && match(e)).forEach(e => { if (!ser.has(e.seriesId)) ser.set(e.seriesId, e); });
+  const wk = [...ser.values()].sort((a,b) => ((a.s.getUTCDay()+6)%7 - (b.s.getUTCDay()+6)%7) || hm(a.s).localeCompare(hm(b.s)));
+  $("#weekly").innerHTML = wk.length ? wk.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(e.main)}<span class="when">${esc(fmt(e.s,{weekday:"long"}))} ${e.allDay ? "" : esc(hm(e.s))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
+}
+
+document.addEventListener("toggle", ev => {
+  const d = ev.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.open || d.dataset.done) return;
+  const e = all.find(x => x.id === d.dataset.id); if (!e) return;
+  d.insertAdjacentHTML("beforeend", d.classList.contains("ev") ? evBody(e) : `<div>${linkify(toText(e.description||""))}<p><a target="_blank" rel="noopener" href="${esc(gLink(e))}">${T[lang].addG}</a></p></div>`);
+  d.dataset.done = "1";
+}, true);
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-ics]"); if (!b) return;
+  const e = all.find(x => x.id === b.dataset.ics); if (!e) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([icsFor(e)], {type:"text/calendar"}));
+  a.download = (e.main || "event").replace(/[^\w\- ]+/g,"").slice(0,40).trim() + ".ics";
+  document.body.append(a); a.click(); a.remove();
+});
+$("#ranges").addEventListener("click", ev => { const b = ev.target.closest("[data-r]"); if (b) { range = b.dataset.r; store.set("range", range); render(); } });
+document.querySelector(".langs").addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (b) { lang = b.dataset.l; store.set("lang", lang); render(); } });
+$("#q").addEventListener("input", render);
+$("#town").addEventListener("change", ev => { townSel = ev.target.value; render(); });
+$("#cls").addEventListener("change", ev => { showCls = ev.target.checked; store.set("cls", showCls ? "1" : "0"); render(); });
+$("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(FEED); $("#copy").textContent = T[lang].copied; setTimeout(() => $("#copy").textContent = T[lang].copy, 1800); } catch (e) {} });
+$("#subG").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CAL_ID);
+$("#subA").href = FEED.replace(/^https:/, "webcal:");
+
+// Scene: Montseny ridges, the town, La Doma's bell tower
+{
+  let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  const ridge = (y, amp, step) => { let d = `M0 330 L0 ${y}`; for (let x = 0; x <= 1440; x += step) d += ` L${x} ${(y - amp * (0.5 + 0.5*Math.sin(x/230 + y)) - rnd()*amp*0.5).toFixed(1)}`; return d + " L1440 330Z"; };
+  let houses = "";
+  for (let x = -20; x < 1460; x += 34 + rnd()*30) { const w = 30 + rnd()*36, h = 18 + rnd()*34; houses += `<rect x="${x.toFixed(0)}" y="${(300-h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h+40).toFixed(0)}"/><path d="M${(x-3).toFixed(0)} ${(300-h).toFixed(0)} l${(w/2+3).toFixed(0)} -12 l${(w/2+3).toFixed(0)} 12Z"/>`; if (rnd() > .45) houses += `<rect x="${(x+w*.35).toFixed(0)}" y="${(300-h+10).toFixed(0)}" width="5" height="7" fill="#f2b632" opacity=".85"/>`; }
+  $("#scene").innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
+  <rect width="1440" height="330" fill="url(#sky)"/>
+  <g id="sunG"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
+  <path d="${ridge(190,60,40)}" fill="#5f9a7c" opacity=".55"/>
+  <path d="${ridge(225,45,30)}" fill="#2f6b55"/>
+  <path d="${ridge(262,26,24)}" fill="#1f5242"/>
+  <g fill="#0f2c24">${houses}
+    <rect x="300" y="196" width="26" height="110"/><path d="M296 198 l17 -30 l17 30Z"/><rect x="308" y="214" width="10" height="16" fill="#1d4b3f"/>
+    <rect x="262" y="250" width="70" height="60"/><path d="M258 252 l39 -22 l39 22Z"/></g>
+  <rect y="306" width="1440" height="24" fill="#0f2c24"/>`;
+}
+
+function boot(data) {
+  updated = data.updated ? new Date(data.updated) : null;
+  all = (data.events || []).map(prep).sort((a,b) => a.s - b.s);
+  render();
+}
+const snap = window.__SNAPSHOT__;
+render();
+if (snap) {
+  $("#frame").innerHTML = `<div class="ph">${esc(T[lang].phIframe)}</div>`;
+  $("#preview").hidden = false;
+  boot(snap);
+} else {
+  $("#frame").innerHTML = `<iframe title="La Garriga Events calendar" loading="lazy" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CAL_ID)}&ctz=${encodeURIComponent(TZ)}&mode=AGENDA&showPrint=0&showTitle=0"></iframe>`;
+  $("#status").textContent = T[lang].loading;
+  fetch("/api/events").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(boot).catch(() => { $("#status").textContent = T[lang].error; });
+}
+}
+</script>
+</body>
+</html>
