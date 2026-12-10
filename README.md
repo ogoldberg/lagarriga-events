@@ -10,7 +10,12 @@ A one-page site that shows the "La Garriga Events" Google calendar as a clean, f
   on the site within about 15 minutes. No API key or database.
 - Events longer than a day go in "On now and this season". Repeating events are listed once under
   "Weekly classes" and hidden from the day list unless a visitor ticks "Show weekly classes".
-- Titles written as "English | Català" show the English as the title and the Catalan under it.
+- Events use the trilingual format in `FORMAT.md`: titles "English | Català | Español" and
+  descriptions with `[en]`, `[ca]`, `[es]`, `[links]` and `[meta]` blocks. The language toggle
+  shows only the matching title and block, plus the links with translated labels; `[meta]` is
+  never shown. Older two-part titles ("English | Català") show the Catalan for CA and the English
+  for EN and ES, and older descriptions without blocks are shown whole. Search matches all three
+  languages.
 
 ## Before it can go live
 1. In Google Calendar: Settings → La Garriga Events → Access permissions → tick
