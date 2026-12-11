@@ -39,8 +39,43 @@ export function parseIcs(text, now = new Date()) {
     }
   }
 
+  const stamp = (t) => (t.isDate ? t.toString() : t.toJSDate().toISOString());
+  const dates = (ev, name) => {
+    const set = new Set();
+    for (const p of ev.component.getAllProperties(name))
+      for (const v of p.getValues()) set.add(stamp(v.start || v)); // an RDATE may be a period
+    return set;
+  };
+  // The zone a timed series repeats in, so an export keeps its wall time across summer time:
+  // "UTC", or a zone the feed defines. Anything else (floating, an undefined name) is null.
+  const zoneOf = (t) => {
+    const id = t.zone && t.zone.tzid;
+    if (id === "UTC") return "UTC";
+    return id && ICAL.TimezoneService.has(id) ? id : null;
+  };
+  // The whole series, so a visitor can add every repeat, not one date. A timed series whose
+  // zone is unknown has none: its exports could shift by an hour, so they add one date.
+  const seriesOf = (ev) => {
+    const rrule = ev.component.getFirstPropertyValue("rrule");
+    const rdates = dates(ev, "rdate");
+    if (!rrule && !rdates.size) return null;
+    const tzid = ev.startDate.isDate ? null : zoneOf(ev.startDate);
+    if (!ev.startDate.isDate && !tzid) return null;
+    const exdates = dates(ev, "exdate");
+    for (const x of (exceptions.get(ev.uid) || new Map()).values())
+      if (x.component.getFirstPropertyValue("status") === "CANCELLED") exdates.add(stamp(x.recurrenceId));
+    return {
+      rrule: rrule ? rrule.toString() : null,
+      tzid,
+      start: stamp(ev.startDate),
+      end: ev.endDate ? stamp(ev.endDate) : null,
+      rdates: [...rdates].sort(),
+      exdates: [...exdates].sort(),
+    };
+  };
+
   const out = [];
-  const push = (ev, start, end, seriesId) => {
+  const push = (ev, start, end, seriesId, series) => {
     if (ev.component.getFirstPropertyValue("status") === "CANCELLED") return;
     const s = start.toJSDate();
     const e = end ? end.toJSDate() : s;
@@ -54,6 +89,7 @@ export function parseIcs(text, now = new Date()) {
       location: ev.location || "",
       description: ev.description || "",
       seriesId: seriesId || null,
+      series: series || null,
     });
   };
 
@@ -62,11 +98,21 @@ export function parseIcs(text, now = new Date()) {
       push(ev, ev.startDate, ev.endDate, null);
       continue;
     }
+    const series = seriesOf(ev);
     const iter = ev.iterator();
     const exc = exceptions.get(ev.uid) || new Map();
     let next;
     let n = 0;
-    while ((next = iter.next())) {
+    // ical.js leaves DTSTART out when an event repeats only by RDATE; add it first.
+    const rdateOnly = !ev.component.getFirstPropertyValue("rrule");
+    const first = ev.startDate;
+    let firstSeen = false;
+    const pending = rdateOnly ? [first] : [];
+    while ((next = pending.shift() || iter.next())) {
+      if (rdateOnly && next.compare(first) === 0) {
+        if (firstSeen) continue;
+        firstSeen = true;
+      }
       const occ = next.toJSDate();
       if (occ > to || n >= MAX_PER_SERIES) break;
       const moved = exc.get(occ.toISOString());
@@ -75,7 +121,7 @@ export function parseIcs(text, now = new Date()) {
       const start = moved ? moved.startDate : details.startDate;
       const end = moved ? moved.endDate : details.endDate;
       const before = out.length;
-      push(item, start, end, ev.uid);
+      push(item, start, end, ev.uid, series);
       if (out.length > before) n++;
     }
   }
