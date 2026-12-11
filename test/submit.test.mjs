@@ -181,6 +181,7 @@ test("an identical resend keeps the record and advances its order; an edited res
   assert.equal((await request({ idempotencyId: "over-the-cap" })).status, 429);
 
   const date = addDays(day, 2);
+  await new Promise(resolve => setTimeout(resolve, 5));
   assert.deepEqual(await request({ title: "Concert de Nadal", date }), ok);
   assert.equal(saved.size, 200);
   const replaced = saved.get(pathname);
@@ -216,9 +217,13 @@ test("a resend compares against the latest stored record, not a stale CDN copy",
   };
   const ok = { status: 200, body: { ok: true } };
   const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  // Each request is received in a later millisecond (one received in the same millisecond is a 409).
+  const later = () => new Promise(resolve => setTimeout(resolve, 5));
   assert.deepEqual(await request({ title: "Original concert" }), ok);
+  await later();
   assert.deepEqual(await request({ title: "Edited concert" }), ok);
   assert.equal(saved.get(pathname).title, "Edited concert");
+  await later();
   assert.deepEqual(await request({ title: "Original concert" }), ok);
   assert.equal(saved.get(pathname).title, "Original concert");
 });
@@ -261,6 +266,7 @@ test("a delayed earlier request never replaces a newer acknowledged edit", async
     }
     return storedPut(name, data, options);
   };
+  await new Promise(resolve => setTimeout(resolve, 5));
   assert.deepEqual(await request({ title: "Second edit" }), ok);
   assert.equal(saved.get(pathname).title, "Third edit");
 });
@@ -397,6 +403,44 @@ test("a newer edit whose initial create loses to an earlier create replaces it w
   const stored = saved.get(pathname);
   assert.equal(stored.title, "Edited concert");
   assert.equal(stored.revises.length, 1);
+});
+
+test("an edit received in the same millisecond as an acknowledged one cannot replace it, and is told so", async t => {
+  const saved = memoryStore();
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  // Both requests are received at the same millisecond: their receipt order is ambiguous.
+  const RealDate = Date, now = RealDate.now();
+  globalThis.Date = class extends RealDate {
+    constructor(...a) { super(...(a.length ? a : [now])); }
+    static now() { return now; }
+  };
+  t.after(() => { globalThis.Date = RealDate; });
+  const storedPut = stubs.put;
+  let markParked, resume;
+  const parked = new Promise(resolve => { markParked = resolve; });
+  const delay = new Promise(resolve => { resume = resolve; });
+  stubs.put = async (name, data, options) => {
+    if (!options.allowOverwrite && JSON.parse(data).title === "Earlier concert") {
+      markParked();
+      await delay;
+    }
+    return storedPut(name, data, options);
+  };
+  const earlier = request({ title: "Earlier concert", t: now - 4000 });
+  await parked;
+  try {
+    assert.deepEqual(await request({ title: "Latest concert", t: now - 4000 }), { status: 200, body: { ok: true } });
+  } finally {
+    resume();
+  }
+  const refused = await earlier;
+  assert.equal(refused.status, 409);
+  assert.match(refused.body.error, /same moment/);
+  assert.equal(saved.get(pathname).title, "Latest concert");
+  // An identical resend at that millisecond is still accepted and changes nothing.
+  const before = saved.etags.get(pathname);
+  assert.deepEqual(await request({ title: "Latest concert", t: now - 4000 }), { status: 200, body: { ok: true } });
+  assert.equal(saved.etags.get(pathname), before);
 });
 
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {

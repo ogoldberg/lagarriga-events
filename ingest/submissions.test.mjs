@@ -385,7 +385,7 @@ test("done keeps a submission the visitor edited after pull, and deletes the unc
   stubs.del = async (pathname, { ifMatch, token }) => {
     assert.equal(token, store);
     assert.equal(typeof pathname, "string");
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };
@@ -502,7 +502,7 @@ test("pull deletes expired records only at the version it read, keeps edited one
   stubs.del = async (pathname, { ifMatch, token }) => {
     assert.equal(token, store);
     assert.equal(typeof pathname, "string", "one delete per record, each with its own etag");
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };
@@ -533,7 +533,7 @@ test("a cross-IP copy edited during pull is staged, then replaced by its edit on
   };
   const deleted = [];
   stubs.del = async (pathname, { ifMatch }) => {
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };
@@ -563,7 +563,7 @@ test("pull replaces both staged copies when each is edited, and deletes neither"
   const copyPath = "submissions/998877665544/shared-key.json";
   const deleted = [];
   stubs.del = async (pathname, { ifMatch }) => {
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };
@@ -623,7 +623,7 @@ test("done deletes a finished submission whose record a matching resend re-stamp
   const blobs = versionedStore([restamped, edited]);
   const deleted = [];
   stubs.del = async (pathname, { ifMatch }) => {
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };
@@ -649,7 +649,7 @@ test("done keeps a record whose fields changed under the same id with a new ETag
   const blobs = versionedStore([s]);
   const deleted = [];
   stubs.del = async (pathname, { ifMatch }) => {
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };
@@ -769,6 +769,36 @@ test("a later pull replaces a staged candidate the visitor edited, so only the n
   assert.deepEqual(publishIds(dir), [b.id]);
 });
 
+test("record accepts the receipt of a listed version a later pull superseded, and its revision is then not offered", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "edit-key" };
+  const blobs = versionedStore([a]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  await approveIn(dir, a);
+  const [sent] = JSON.parse(gate("publish-list", dir).stdout);
+  assert.equal(sent.id, a.id);
+  // The visitor moves the date while A's Calendar create is in flight, and a re-pull replaces A with B.
+  const b = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  blobs.set(keyPath(a), { item: b, etag: "v2" });
+  t.mock.method(console, "error", () => {});
+  await pull(dir, 15, store, today);
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, b.id]);
+  await approveIn(dir, b);
+  // A's create succeeded: its receipt is recorded against the version publish-list issued.
+  gate("record", dir, a.id, "calendar-a", sent.fingerprint);
+  const recorded = (await json(dir, "published.json"))[a.id];
+  assert.equal(recorded.fingerprint, sent.fingerprint);
+  assert.equal(recorded.event.startTime, `${today}T00:00:00`);
+  const result = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(result.stdout), []);
+  assert.match(result.stderr, new RegExp(`${b.id}.*${a.id}.*published`));
+  // A fingerprint publish-list never issued for A is still refused.
+  const refused = spawnSync(process.execPath, [GATE, "record", dir, a.id, "calendar-x", "0".repeat(64)], { encoding: "utf8" });
+  assert.notEqual(refused.status, 0);
+});
+
 test("publish-list refuses an approved draft that another candidate revises, and one whose earlier version was published", async t => {
   const dir = await runDir(t);
   const a = { ...submission(1), idempotencyId: "edit-key" };
@@ -854,23 +884,34 @@ test("done keeps a same-run duplicate deferred by the drafter or the reviewer, w
 
 test("done deletes a published submission only when the publication was recorded for its current approved draft", async t => {
   const dir = await runDir(t);
-  const [matching, changed, legacy] = [1, 2, 3].map(n => submission(n));
+  const [matching, changed, legacy, withdrawn, held] = [1, 2, 3, 4, 5].map(n => submission(n));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
-    report: { today }, candidates: await Promise.all([matching, changed, legacy].map(pulled)),
+    report: { today }, candidates: await Promise.all([matching, changed, legacy, withdrawn, held].map(pulled)),
   }));
-  for (const s of [matching, changed, legacy]) await approveIn(dir, s);
+  for (const s of [matching, changed, legacy, withdrawn, held]) await approveIn(dir, s);
   const fingerprint = s => draftFingerprint(submissionEvent(s));
   const event = { summary: "Concert | Concert | Concierto", startTime: `${today}T00:00:00` };
   await writeFile(path.join(dir, "published.json"), JSON.stringify({
     [matching.id]: { eventId: "e1", event, fingerprint: fingerprint(matching) },
     [changed.id]: { eventId: "e2", event, fingerprint: fingerprint(matching) },
     [legacy.id]: { eventId: "e3", event },
+    [withdrawn.id]: { eventId: "e4", event, fingerprint: fingerprint(withdrawn) },
+    [held.id]: { eventId: "e5", event, fingerprint: fingerprint(held) },
+  }));
+  // The drafts are unchanged and the receipts match them, but the approval is gone: the review was
+  // removed, or replaced by a HOLD of the same draft. A matching receipt alone authorizes nothing.
+  await rm(path.join(dir, "reviews", `${withdrawn.id}.json`));
+  await writeFile(path.join(dir, "reviews", `${held.id}.json`), JSON.stringify({
+    id: held.id, verdict: "HOLD", duplicateOf: matching.id, fingerprint: fingerprint(held), issues: ["same concert"],
   }));
   const deleted = [];
   stubs.del = async name => { deleted.push(name); };
-  t.mock.method(console, "error", () => {});
+  const errors = t.mock.method(console, "error", () => {});
   assert.equal(await done(dir, store), 1);
   assert.deepEqual(deleted, [pathnameOf(matching)]);
+  const logged = errors.mock.calls.map(call => call.arguments.join(" "));
+  for (const s of [withdrawn, held])
+    assert.ok(logged.some(line => line.includes(s.id) && /not recorded for its current approved draft/.test(line)), logged.join("\n"));
 });
 
 test("done keeps a record the visitor edited back to the pulled fields under a new id", async t => {
@@ -880,7 +921,7 @@ test("done keeps a record the visitor edited back to the pulled fields under a n
   const blobs = versionedStore([s]);
   const deleted = [];
   stubs.del = async (pathname, { ifMatch }) => {
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
     blobs.delete(pathname);
     deleted.push(pathname);
   };

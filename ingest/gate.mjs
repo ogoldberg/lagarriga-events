@@ -11,6 +11,7 @@
 //                                                  the summary only: a held submission stays pending
 //   node ingest/gate.mjs record <runDir> <id> <calendarEventId> <fingerprint>   note that the draft listed
 //                                                  with that fingerprint (the one sent to Calendar) was published
+//                                                  (accepted even after a later pull superseded the candidate)
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
@@ -149,7 +150,9 @@ async function main() {
   if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]");
   const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
-  if (id && !cand && cmd !== "summary") throw new Error(`no candidate ${id}`);
+  // record is authorized by listed.json alone: a later pull may have removed the candidate it issued
+  // (superseded by an edit) while its Calendar create was in flight, and that receipt must still land.
+  if (id && !cand && cmd !== "summary" && cmd !== "record") throw new Error(`no candidate ${id}`);
   const published = await readPublished(dir);
 
   if (cmd === "check") {
@@ -184,10 +187,15 @@ async function main() {
     for (const cid of Object.keys(published).sort()) {
       let event = published[cid].event;
       if (!event) {
+        // A legacy receipt (calendar id only): compare against the current draft, if it has the
+        // summary and start time sameEvent reads. A draft without them is reported, never compared.
         try {
           event = (await draftOf(dir, cid))?.event;
+          if (event && (typeof event.summary !== "string" || typeof event.startTime !== "string"))
+            throw new Error(`${path.join(dir, "drafts", `${cid}.json`)}: has an event without a summary and start time`);
         } catch (err) {
           console.error(`${cid}: not compared for duplicates, ${err.message}`);
+          event = undefined;
         }
       }
       if (event) accepted.set(cid, event);

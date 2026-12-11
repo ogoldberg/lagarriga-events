@@ -44,6 +44,7 @@ const errors = {
   ipCap: [429, "Daily submission limit reached. Try tomorrow.", "Has arribat al límit diari de propostes. Torna-ho a provar demà.", "Has alcanzado el límite diario de propuestas. Vuelve a intentarlo mañana."],
   pending: [503, "too many pending submissions, try later", "Hi ha massa propostes pendents. Torna-ho a provar més tard.", "Hay demasiadas propuestas pendientes. Vuelve a intentarlo más tarde."],
   config: [500, "submissions are not configured", "submissions are not configured", "submissions are not configured"],
+  conflict: [409, "This form was sent twice at the same moment with different details. Reload the page and check your event before sending again.", "Aquest formulari s’ha enviat dues vegades al mateix moment amb dades diferents. Torna a carregar la pàgina i revisa l’activitat abans de tornar-la a enviar.", "Este formulario se ha enviado dos veces en el mismo momento con datos distintos. Vuelve a cargar la página y revisa la actividad antes de enviarla de nuevo."],
   unavailable: [503, "Submissions are temporarily unavailable. Try again later.", "Ara mateix no es poden enviar propostes. Torna-ho a provar més tard.", "Ahora mismo no se pueden enviar propuestas. Vuelve a intentarlo más tarde."],
 };
 
@@ -125,8 +126,13 @@ const newId = now => `sub-${todayMadrid(now).replaceAll("-", "")}-${randomBytes(
 // before the body is read or BotID is awaited), which every stored version
 // records (updatedAt, or receivedAt for the first one). A request received before the stored version
 // (an original create that stalled while a later edit was stored and acknowledged) changes nothing.
+// A request received in the same millisecond as the stored version, with different fields, has an
+// ambiguous order: it changes nothing and gets a 409 (ReceiptConflict), so a version already stored
+// and acknowledged is never silently replaced.
 // The write is conditional on the version read (its etag); if another request wrote in between,
 // read again and compare with that one.
+class ReceiptConflict extends Error {}
+
 async function replaceIfEdited(pathname, values, lang, now, token) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const result = await get(pathname, { access: "private", useCache: false, token });
@@ -136,7 +142,10 @@ async function replaceIfEdited(pathname, values, lang, now, token) {
     const storedAt = Date.parse(stored.updatedAt ?? stored.receivedAt);
     if (!(storedAt <= now.getTime())) return;
     const same = sameSubmittedEvent(stored, values);
-    if (same && storedAt === now.getTime()) return;
+    if (storedAt === now.getTime()) {
+      if (same) return;
+      throw new ReceiptConflict(`${pathname} holds other fields received at the same millisecond`);
+    }
     const { id, receivedAt, ipHash, idempotencyId } = stored;
     const revises = [...(Array.isArray(stored.revises) ? stored.revises : []), id];
     // Same fields: the same submission (id, history, language) re-stamped with this receipt time, so
@@ -223,8 +232,8 @@ async function submit(req) {
       await replaceIfEdited(pathname, fields.values, lang, now, token);
     }
     return json({ ok: true });
-  } catch {
-    return fail("unavailable");
+  } catch (err) {
+    return fail(err instanceof ReceiptConflict ? "conflict" : "unavailable");
   }
 }
 

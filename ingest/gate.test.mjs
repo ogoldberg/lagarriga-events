@@ -345,3 +345,22 @@ test("a same-run duplicate is deferred with a hold, by the drafter or the review
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("an invalid draft behind a legacy receipt is reported by path and does not stop publish-list", async () => {
+  const good = event();
+  const dir = await runDir({ "b-good": { draft: good, review: { verdict: "APPROVE", fingerprint: draftFingerprint(good) } } });
+  try {
+    // A receipt from before published.json carried the event: only the calendar id, so publish-list
+    // falls back to the current draft, which here has no start time to compare.
+    const legacyDraft = path.join(dir, "drafts", "a-legacy.json");
+    await writeFile(legacyDraft, JSON.stringify({ id: "a-legacy", decision: "add", event: { summary: "X" } }));
+    await writeFile(path.join(dir, "published.json"), JSON.stringify({ "a-legacy": { eventId: "calendar-a" } }));
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["b-good"]);
+    assert.ok(result.stderr.includes(legacyDraft), result.stderr);
+    assert.match(result.stderr, /a-legacy: not compared for duplicates/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

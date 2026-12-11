@@ -83,7 +83,8 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
    and reviews again. Requests are ordered by the time the server received them, taken when the
    handler starts, before it reads the body or awaits BotID: a request received
    before the stored version (its `updatedAt`, else `receivedAt`) changes nothing and returns 200, as
-   does an identical resend. The overwrite is conditional on the ETag read (`ifMatch`); if another
+   does an identical resend. A request with different fields received in the same millisecond as the
+   stored version has an ambiguous order: it changes nothing and returns 409. The overwrite is conditional on the ETag read (`ifMatch`); if another
    request wrote in between, the record is read and compared again. This replace does not count
    against the caps below. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
    (the first `x-forwarded-for` entry). At five pending blobs for the same IP hash uploaded on the
@@ -119,7 +120,9 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     The pull deletes past submissions only; a copy with the same idempotency ID at another pathname
     (sent from another IP) is staged like any submission, never deleted because of another record.
     When a later pull finds a new version at a pathname already staged in the run, the superseded
-    candidate and its draft and review leave the run. Each delete is conditional on the ETag it read;
+    candidate and its draft and review leave the run; a Calendar receipt for a version `publish-list`
+    already listed is still recorded (`gate.mjs record` checks `listed.json`, not the candidates), and
+    publish-list then refuses the revision. Each delete is conditional on the ETag it read;
     a record the visitor changed since that read stays pending. It reports malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
