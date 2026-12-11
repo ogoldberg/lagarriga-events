@@ -112,6 +112,14 @@ const cases = [
   ["timeline points at a missing chapter", ({ overview }) => { overview.timeline[0].chapter = "missing"; }, /timeline.*chapter/],
   ["timeline text needs notes", ({ overview }) => { overview.timeline[0].text.es = "Excavaciones"; }, /overview.*timeline 0.*es.*no note/],
   ["figure with unknown image", ({ chapters }) => { chapters[0].blocks[2].image = "missing"; }, /before.*block 2.*unknown image/],
+  ["heading without a note", ({ chapters }) => { chapters[0].blocks[0].text.ca = "La vil·la romana"; }, /before.*block 0.*ca.*no note/],
+  ["figure caption without a note", ({ chapters }) => { chapters[0].blocks[2].caption.es = "Torre de la Doma"; }, /before.*block 2.*caption.*es.*no note/],
+  ["figure caption missing a language", ({ chapters }) => { delete chapters[0].blocks[2].caption.ca; }, /before.*block 2.*caption.*ca.*missing text/],
+  ["figure captions cite different notes", ({ chapters }) => {
+    const before = chapters[0];
+    before.notes.b = structuredClone(before.notes.a);
+    before.blocks[2].caption.en += " {b}";
+  }, /before.*block 2.*caption.*ca.*different notes/],
   ["lists need notes per item", ({ chapters }) => { chapters[0].blocks[1].items[0].en = "A dig."; }, /item 0.*en.*no note/],
   ["overview only allows paragraphs and lists", ({ overview }) => {
     overview.blocks.push({ type: "figure", image: "doma-tower" });

@@ -117,8 +117,15 @@ test("sources list holds only cited sources, sorted by title", () => {
 test("image credit and alts", () => {
   const html = render();
   assert.match(html, /<img src="\/history\/img\/doma-tower\.jpg" loading="lazy" width="1" height="1" alt="La Doma tower" data-alt-en="La Doma tower" data-alt-ca="Torre de la Doma" data-alt-es="Torre de la Doma"/);
-  assert.match(html, /<figcaption>[\s\S]*<span data-lang="ca" lang="ca">La Doma<\/span>[\s\S]*Fixture author, <a href="https:\/\/creativecommons.org\/licenses\/by-sa\/4.0\/">CC BY-SA 4.0<\/a>, <a href="https:\/\/example.com\/doma-tower" data-lang="en" lang="en">source<\/a>[\s\S]*<\/figcaption>/);
+  assert.match(html, /<figcaption>[\s\S]*<span data-lang="ca" lang="ca">Torre de la Doma <sup class="nref"><a href="#before-n1">1<\/a><\/sup><\/span>[\s\S]*Fixture author, <a href="https:\/\/creativecommons.org\/licenses\/by-sa\/4.0\/">CC BY-SA 4.0<\/a>, <a href="https:\/\/example.com\/doma-tower" data-lang="en" lang="en">source<\/a>[\s\S]*<\/figcaption>/);
   assert.match(html, /<section id="credits">[\s\S]*Fixture author/);
+});
+
+test("heading claims and per-figure captions render cited text", () => {
+  const before = section(render(), "before");
+  assert.match(before, /<h3 data-lang="en" lang="en">The Roman villa <sup class="nref"><a href="#before-n1">1<\/a><\/sup><\/h3>/);
+  assert.match(before, /<figcaption>\s*<span data-lang="en" lang="en">La Doma tower <sup class="nref"><a href="#before-n1">1<\/a><\/sup><\/span>/);
+  assert.equal(before.match(/id="before-n1"/g)?.length, 1);
 });
 
 test("deterministic", () => {

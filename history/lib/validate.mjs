@@ -102,11 +102,14 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
           break;
         case "h3":
           if (isOverview) errors.push(`${at}: h3 is not allowed in the overview`);
-          else checkCitations(block.text, at, false);
+          else checkCitations(block.text, at);
           break;
         case "figure":
           if (isOverview) errors.push(`${at}: figure is not allowed in the overview`);
-          else if (!images.has(block.image)) errors.push(`${at}: unknown image ${block.image}`);
+          else {
+            if (!images.has(block.image)) errors.push(`${at}: unknown image ${block.image}`);
+            checkCitations(block.caption, `${at} caption`);
+          }
           break;
         default:
           errors.push(`${at}: unknown block type ${block?.type}`);
