@@ -68,3 +68,30 @@ test("summary records a permanent skip under the candidate's occurrence key", as
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("the gate requires an independent review for a linkless submission and lists it separately", async () => {
+  const id = "sub-20261211-aabbccdd";
+  const draft = event();
+  draft.description = draft.description.replace(`web: ${URL_}\n`, "").replace(`source: ${URL_}`, `source: submission:${id}`);
+  const candidate = {
+    ...cand(id), kind: "submission", url: null,
+    submission: { title: "Varietés" },
+  };
+  const dir = await runDir({ [id]: { draft } });
+  try {
+    await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+      report: { today: TODAY, submissions: { pending: 1, taken: 1 } }, candidates: [candidate],
+    }));
+    assert.deepEqual(publishList(dir), []);
+    await writeFile(path.join(dir, "reviews", id + ".json"), JSON.stringify({
+      id, verdict: "APPROVE", fingerprint: draftFingerprint(draft),
+    }));
+    assert.deepEqual(publishList(dir).map(entry => entry.id), [id]);
+    const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.match(summary, /## Submissions/);
+    assert.match(summary, /Varietés/);
+    assert.doesNotMatch(summary, /\(null\)|undefined/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

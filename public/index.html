@@ -9,6 +9,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#13392f">
 <script>
+const submitBotIdReady = import("/botid-client.js").then(({initBotId}) => {
+  initBotId({protect:[{path:"/api/submit",method:"POST",advancedOptions:{checkLevel:"basic"}}]});
+  return true;
+}).catch(() => false);
+</script>
+<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 // Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
 posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
@@ -108,6 +114,21 @@ aside details p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
 .frame iframe{width:100%;height:100%;border:0}
 .frame .ph{height:100%;display:grid;place-items:center;text-align:center;color:#56655f;padding:24px}
 footer{font-size:14px;color:var(--mute)}
+#submit-dialog{width:min(36rem,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,28px);background:var(--bg);color:var(--ink)}
+#submit-dialog::backdrop{background:rgba(0,0,0,.52)}
+#submit-dialog h2{font:700 26px/1.1 Outfit,sans-serif;margin:0 0 8px}
+#submit-note{margin:0 0 16px;color:var(--mute)}
+#submit-form{display:grid;gap:12px}
+#submit-form[hidden],#submit-send[hidden]{display:none}
+#submit-form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#submit-form input,#submit-form select,#submit-form textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-weight:400}
+#submit-form textarea{resize:vertical}
+.submit-times{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.submit-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.submit-status{margin:0;overflow-wrap:anywhere}
+.submit-status:not(:empty){margin-bottom:12px}
+.submit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#submit-send:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){details.ev>summary{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.t{font-size:18px}.body,.quick,.shareurl{padding-left:calc(3.6em + 14px)}}
 @media(prefers-reduced-motion:no-preference){#sunG{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
 </style>
@@ -159,8 +180,38 @@ footer{font-size:14px;color:var(--mute)}
 
 <footer class="band wrap">
   <p data-i="foot">A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.</p>
+  <button class="btn pri" type="button" id="submit-open" data-i="submitEvent">Submit an event</button>
   <p id="preview" hidden></p>
 </footer>
+
+<dialog id="submit-dialog" aria-labelledby="submit-title" aria-describedby="submit-note">
+  <h2 id="submit-title" data-i="submitEvent">Submit an event</h2>
+  <p id="submit-note" data-i="submitNote">We check every submission. If accepted, it appears within about a day. The event must be open to the public and take place in one of the towns listed.</p>
+  <p class="submit-status" id="submit-status" role="status"></p>
+  <form id="submit-form" method="post" action="/api/submit">
+    <label><span data-i="submitName">Event name</span><input name="title" required minlength="3" maxlength="120" autofocus></label>
+    <div class="submit-times">
+      <label><span data-i="submitDate">Date</span><input name="date" type="date" required></label>
+      <label><span data-i="submitStart">Start time (optional)</span><input name="timeStart" type="time"></label>
+      <label><span data-i="submitEnd">End time (optional)</span><input name="timeEnd" type="time"></label>
+    </div>
+    <label><span data-i="submitTown">Town</span><select name="town" id="submit-town" required></select></label>
+    <label><span data-i="submitVenue">Venue or address</span><input name="venue" required minlength="3" maxlength="160"></label>
+    <label><span data-i="submitDescription">Description</span>
+      <textarea name="description" rows="3" required minlength="20" maxlength="1500" aria-describedby="submit-description-help"></textarea>
+      <span id="submit-description-help" data-i="submitHelp">Say what it is, who it is for, what it costs, and how to book.</span>
+    </label>
+    <label><span data-i="submitLink">Event link (optional)</span><input name="link" type="url"></label>
+    <div class="submit-trap" aria-hidden="true">
+      <label><span data-i="submitWebsite">Website</span><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
+    </div>
+    <input name="t" type="hidden">
+  </form>
+  <div class="submit-actions">
+    <button class="btn pri" id="submit-send" type="submit" form="submit-form" data-i="submitSend">Send proposal</button>
+    <button class="btn" id="submit-close" type="button" data-i="submitClose">Close</button>
+  </div>
+</dialog>
 
 <script>
 {
@@ -168,11 +219,33 @@ const CAL_ID = "2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e
 const TZ = "Europe/Madrid";
 const FEED = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(CAL_ID) + "/public/basic.ics";
 const T = {
-  en:{subTop:"Subscribe to the calendar",tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Share",shared:"Link copied",every:"Adds every date",everyIcs:"Apple / Outlook adds every date",shareLink:"Link to this event",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",links:{web:"Website",tickets:"Tickets",info:"Info"},preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
-  ca:{subTop:"Subscriu-te al calendari",tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"En marxa ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Comparteix",shared:"Enllaç copiat",every:"Afegeix totes les dates",everyIcs:"Apple / Outlook afegeix totes les dates",shareLink:"Enllaç a aquesta activitat",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Ara mateix no hi ha res.",links:{web:"Web",tickets:"Entrades",info:"Informació"},preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
-  es:{subTop:"Suscríbete al calendario",tagline:"Qué hacer en La Garriga y los pueblos de alrededor",today:"Hoy",tomorrow:"Mañana",weekend:"Este fin de semana",week:"Próximos 7 días",month:"Próximos 30 días",all:"Todo",search:"Buscar actividades y lugares",allTowns:"Todos los pueblos",showClasses:"Mostrar clases semanales",events:n=>n+(n===1?" actividad":" actividades"),allDay:"Todo el día",ongoing:"En marcha ahora y esta temporada",until:"hasta el",weekly:"Clases semanales",addG:"Añadir a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Compartir",shared:"Enlace copiado",every:"Añade todas las fechas",everyIcs:"Apple / Outlook añade todas las fechas",shareLink:"Enlace a esta actividad",map:"Mapa",empty:"No hay nada. Prueba un periodo más largo u otro pueblo.",calTitle:"Todo el calendario",calText:"¿Prefieres la vista de Google? Está aquí abajo. Si te suscribes, las nuevas actividades aparecen solas en tu calendario.",subG:"Suscríbete en Google Calendar",subA:"Suscríbete en Apple u Outlook",copy:"Copiar enlace del calendario",copied:"Copiado",foot:"Un listado de actividades públicas. Las horas son de La Garriga. Los detalles pueden cambiar, así que consulta la página del organizador antes de ir.",loading:"Cargando actividades…",error:"Ahora mismo no se han podido cargar las actividades. El calendario de abajo funciona igualmente.",none:"Ahora mismo no hay nada.",links:{web:"Web",tickets:"Entradas",info:"Información"},preview:d=>"Vista previa hecha con una copia del calendario del "+d+". La web real lee el calendario directamente.",phIframe:"Aquí irá la vista del calendario de Google en la web real."}
+  en:{
+    submitEvent:"Submit an event",submitNote:"We check every submission. If accepted, it appears within about a day. The event must be open to the public and take place in one of the towns listed.",
+    submitName:"Event name",submitDate:"Date",submitStart:"Start time (optional)",submitEnd:"End time (optional)",
+    submitTown:"Town",submitChooseTown:"Choose a town",submitVenue:"Venue or address",submitDescription:"Description",
+    submitHelp:"Say what it is, who it is for, what it costs, and how to book.",submitLink:"Event link (optional)",submitWebsite:"Website",
+    submitSend:"Send proposal",submitClose:"Close",submitThanks:"Thank you for proposing an event.",
+    submitFailed:"We couldn’t send your proposal. Try again in a moment.",submitUnconfigured:"Event submissions are temporarily unavailable.",
+    subTop:"Subscribe to the calendar",tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Share",shared:"Link copied",every:"Adds every date",everyIcs:"Apple / Outlook adds every date",shareLink:"Link to this event",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",links:{web:"Website",tickets:"Tickets",info:"Info"},preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
+  ca:{
+    submitEvent:"Proposa un acte",submitNote:"Revisem totes les propostes. Si s’accepta, l’acte es publica en aproximadament un dia. Ha de ser obert al públic i tenir lloc en un dels municipis de la llista.",
+    submitName:"Nom de l’acte",submitDate:"Data",submitStart:"Hora d’inici (opcional)",submitEnd:"Hora de fi (opcional)",
+    submitTown:"Municipi",submitChooseTown:"Tria un municipi",submitVenue:"Lloc o adreça",submitDescription:"Descripció",
+    submitHelp:"Explica què és, a qui s’adreça, quant costa i com s’hi pot reservar plaça.",submitLink:"Enllaç de l’acte (opcional)",submitWebsite:"Lloc web",
+    submitSend:"Envia la proposta",submitClose:"Tanca",submitThanks:"Gràcies per proposar un acte.",
+    submitFailed:"No s’ha pogut enviar la proposta. Torna-ho a provar d’aquí a un moment.",submitUnconfigured:"Ara mateix no es poden enviar propostes.",
+    subTop:"Subscriu-te al calendari",tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"En marxa ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Comparteix",shared:"Enllaç copiat",every:"Afegeix totes les dates",everyIcs:"Apple / Outlook afegeix totes les dates",shareLink:"Enllaç a aquesta activitat",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Ara mateix no hi ha res.",links:{web:"Web",tickets:"Entrades",info:"Informació"},preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
+  es:{
+    submitEvent:"Propón un evento",submitNote:"Revisamos todas las propuestas. Si se acepta, el evento se publica en aproximadamente un día. Debe estar abierto al público y celebrarse en uno de los municipios de la lista.",
+    submitName:"Nombre del evento",submitDate:"Fecha",submitStart:"Hora de inicio (opcional)",submitEnd:"Hora de fin (opcional)",
+    submitTown:"Municipio",submitChooseTown:"Elige un municipio",submitVenue:"Lugar o dirección",submitDescription:"Descripción",
+    submitHelp:"Explica qué es, a quién va dirigido, cuánto cuesta y cómo reservar.",submitLink:"Enlace del evento (opcional)",submitWebsite:"Sitio web",
+    submitSend:"Envía la propuesta",submitClose:"Cierra",submitThanks:"Gracias por proponer un evento.",
+    submitFailed:"No se ha podido enviar la propuesta. Vuelve a intentarlo en un momento.",submitUnconfigured:"Ahora mismo no se pueden enviar propuestas.",
+    subTop:"Suscríbete al calendario",tagline:"Qué hacer en La Garriga y los pueblos de alrededor",today:"Hoy",tomorrow:"Mañana",weekend:"Este fin de semana",week:"Próximos 7 días",month:"Próximos 30 días",all:"Todo",search:"Buscar actividades y lugares",allTowns:"Todos los pueblos",showClasses:"Mostrar clases semanales",events:n=>n+(n===1?" actividad":" actividades"),allDay:"Todo el día",ongoing:"En marcha ahora y esta temporada",until:"hasta el",weekly:"Clases semanales",addG:"Añadir a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Compartir",shared:"Enlace copiado",every:"Añade todas las fechas",everyIcs:"Apple / Outlook añade todas las fechas",shareLink:"Enlace a esta actividad",map:"Mapa",empty:"No hay nada. Prueba un periodo más largo u otro pueblo.",calTitle:"Todo el calendario",calText:"¿Prefieres la vista de Google? Está aquí abajo. Si te suscribes, las nuevas actividades aparecen solas en tu calendario.",subG:"Suscríbete en Google Calendar",subA:"Suscríbete en Apple u Outlook",copy:"Copiar enlace del calendario",copied:"Copiado",foot:"Un listado de actividades públicas. Las horas son de La Garriga. Los detalles pueden cambiar, así que consulta la página del organizador antes de ir.",loading:"Cargando actividades…",error:"Ahora mismo no se han podido cargar las actividades. El calendario de abajo funciona igualmente.",none:"Ahora mismo no hay nada.",links:{web:"Web",tickets:"Entradas",info:"Información"},preview:d=>"Vista previa hecha con una copia del calendario del "+d+". La web real lee el calendario directamente.",phIframe:"Aquí irá la vista del calendario de Google en la web real."}
 };
 const TOWNS = ["La Garriga","Granollers","Cardedeu","Les Franqueses del Vallès","Corró d'Avall:Les Franqueses del Vallès","Bellavista:Les Franqueses del Vallès","L'Ametlla del Vallès","Figaró-Montmany","Figaró:Figaró-Montmany","Canovelles","Lliçà d'Amunt","Sant Feliu de Codines","Sant Antoni de Vilamajor","Santa Eulàlia de Ronçana","Tagamanent","Fogars de Montclús","Mosqueroles:Fogars de Montclús","Viladrau","Espinelves","Arbúcies","Abrera","L'Hospitalet de Llobregat","Barcelona","Montseny"];
+const submissionTowns = [...new Set(TOWNS.map(t => t.split(":").at(-1)))];
 const RANGES = ["today","weekend","week","month","all"];
 const store = {get:k=>{try{return localStorage.getItem("lge."+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("lge."+k,v)}catch(e){}}};
 const nav = (navigator.language||"en").slice(0,2);
@@ -293,6 +366,7 @@ function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(n => n.textContent = t[n.dataset.i]);
+  $("#submit-town").options[0].textContent = t.submitChooseTown;
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   $("#ranges").innerHTML = RANGES.map(r => `<button type="button" data-r="${r}" aria-pressed="${r===range}">${t[r]}</button>`).join("");
   $("#q").placeholder = t.search; $("#q").setAttribute("aria-label", t.search);
@@ -376,6 +450,57 @@ $("#cls").addEventListener("change", ev => { showCls = ev.target.checked; store.
 $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(FEED); $("#copy").textContent = T[lang].copied; setTimeout(() => $("#copy").textContent = T[lang].copy, 1800); } catch (e) {} });
 // Analytics: what visitors do (PostHog, cookieless). Event title is the English part.
 const track = (name, props) => { if (window.posthog && posthog.capture) posthog.capture(name, Object.assign({language: lang}, props)); };
+const submitDialog = $("#submit-dialog");
+const submitForm = $("#submit-form");
+const submitStatus = $("#submit-status");
+const submitSend = $("#submit-send");
+const submitClose = $("#submit-close");
+$("#submit-town").innerHTML = '<option value="" disabled selected></option>' +
+  submissionTowns.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+$("#submit-open").addEventListener("click", () => {
+  if (submitSend.disabled) return;
+  const today = keyOf(new Date());
+  const date = submitForm.elements.date;
+  date.min = today;
+  date.max = addDays(today, 365);
+  submitForm.elements.t.value = Date.now();
+  submitForm.hidden = submitSend.hidden = false;
+  submitStatus.textContent = "";
+  submitDialog.showModal();
+});
+submitClose.addEventListener("click", () => submitDialog.close());
+submitForm.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (submitSend.disabled) return;
+  submitSend.disabled = true;
+  submitStatus.textContent = "";
+  const sendingLang = lang;
+  const body = Object.fromEntries(new FormData(submitForm));
+  try {
+    if (!await submitBotIdReady) throw new Error();
+    const response = await fetch("/api/submit", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept-Language":sendingLang},
+      body:JSON.stringify({...body,lang:sendingLang}),
+      signal:AbortSignal.timeout(20000),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      submitStatus.textContent = data.error === "submissions are not configured"
+        ? T[lang].submitUnconfigured : data.error || T[lang].submitFailed;
+      return;
+    }
+    submitForm.reset();
+    submitForm.hidden = submitSend.hidden = true;
+    submitStatus.textContent = T[lang].submitThanks;
+    if (submitDialog.open) submitClose.focus();
+    track("submit_event");
+  } catch {
+    submitStatus.textContent = T[lang].submitFailed;
+  } finally {
+    submitSend.disabled = false;
+  }
+});
 const evCtx = el => {
   const d = el.closest("[data-id]"); const e = d && all.find(x => x.id === d.dataset.id);
   return e ? {e, props: {event_id: e.id, event_title: (e.title || "").split(" | ")[0], event_town: e.town || null}} : {e: null, props: {}};
@@ -385,7 +510,7 @@ document.addEventListener("toggle", ev => {
   track("event_opened", Object.assign({list: d.classList.contains("ev") ? "day" : d.closest("#weekly") ? "weekly" : "ongoing"}, evCtx(d).props));
 }, true);
 document.addEventListener("click", ev => {
-  const el = ev.target.closest("a,button"); if (!el || el.dataset.synthetic) return;
+  const el = ev.target.closest("a,button"); if (!el || el.dataset.synthetic || el.closest("#submit-dialog")) return;
   const {e, props} = evCtx(el);
   const href = el.getAttribute("href") || "";
   if (el.dataset.ics) return track("add_to_calendar", Object.assign({method: "ics", series: !!(e && e.series)}, props));

@@ -193,3 +193,28 @@ test("createArgs gives an event with no stated end a 1-minute length (the connec
   const all = createArgs({ ...ev, allDay: true, startTime: "2026-12-11", endTime: "2026-12-12" });
   assert.deepEqual([all.allDay, all.startTime, all.endTime], [true, "2026-12-11T00:00:00", "2026-12-12T00:00:00"]);
 });
+
+test("checkDraft enforces the submission id, optional link, town, date and midnight start", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const link = "https://example.org/concert";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, date: {
+    dateStart: today, timeStart: "00:00", dateEnd: today, timeEnd: null,
+  } };
+  const d = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:${id}\nadded: ${today}`,
+    startTime: today + "T00:00:00", endTime: today + "T00:00:00", allDay: false,
+  };
+  const problems = (draft, candidate = c) => checkDraft(draft, candidate, today).join("\n");
+  assert.equal(problems(d), "");
+  assert.match(problems({ ...d, location: "Auditori Municipal, Barcelona" }), /location/);
+  assert.match(problems({ ...d, allDay: true, startTime: today, endTime: addDays(today, 1) }), /start time/);
+  assert.match(problems({ ...d, startTime: "2026-12-12T00:00:00", endTime: "2026-12-12T00:00:00" }), /start date/);
+  assert.match(problems({ ...d, description: d.description.replace(id, "sub-20261211-dcba4321") }), /source must be/);
+  assert.match(problems(d, { ...c, sameDayOnCalendar: [{ source: `submission:${id}` }] }), /already on the calendar/);
+  assert.match(problems(d, { ...c, url: link }), /web must be/);
+  const withWeb = { ...d, description: d.description.replace("[links]\n", `[links]\nweb: ${link}\n`) };
+  assert.match(problems(withWeb), /web must be omitted/);
+  assert.equal(problems(withWeb, { ...c, url: link }), "");
+});

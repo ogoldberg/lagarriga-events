@@ -2,6 +2,7 @@
 // URL normalising, dates in La Garriga time, and the draft format check.
 import ICAL from "ical.js";
 import { createHash } from "node:crypto";
+import { parseIcs } from "../api/events.js";
 
 export const TZ = "Europe/Madrid";
 export const CALENDAR_ID =
@@ -20,6 +21,48 @@ export function addDays(ymd, n) {
 
 export function sha256(s) {
   return createHash("sha256").update(s).digest("hex");
+}
+
+const UA = "AgendaLaGarriga-ingester (+https://agendalagarriga.org)";
+
+export async function getText(url) {
+  const r = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(25000), redirect: "follow" });
+  if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+  return r.text();
+}
+
+export async function addPageEvidence(candidate, get = getText) {
+  try {
+    candidate.pageText = htmlToText(await get(candidate.url), candidate.url).slice(0, 8000);
+  } catch (err) {
+    candidate.pageError = String(err.message || err);
+  }
+  return candidate;
+}
+
+// Existing events by Madrid day and an occurrence index for HTTP(S) sources.
+export async function readCalendar(today, options) {
+  const feed = await getText(`https://calendar.google.com/calendar/ical/${encodeURIComponent(CALENDAR_ID)}/public/basic.ics`);
+  if (!feed.includes("BEGIN:VCALENDAR")) throw new Error("calendar feed is not iCal");
+  const existing = parseIcs(feed, new Date(today + "T12:00:00Z"), options);
+  const known = new Map();
+  const byDay = new Map();
+  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: TZ });
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  for (const e of existing) {
+    const day = e.allDay ? e.start : ymd.format(new Date(e.start));
+    const meta = e.description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
+    const src = (meta ?? e.description).match(/^[ \t]*source:[ \t]*(\S+)/m)?.[1];
+    if (/^https?:\/\//i.test(src || "")) {
+      const k = sourceKey(src);
+      if (!known.has(k)) known.set(k, new Map());
+      if (!known.get(k).has(day)) known.get(k).set(day, new Set());
+      known.get(k).get(day).add(e.allDay ? "all" : hm.format(new Date(e.start)));
+    }
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push({ title: e.title, location: e.location, source: src || null });
+  }
+  return { existing, known, byDay };
 }
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
@@ -242,6 +285,7 @@ const real = (s) => {
 // cand is the collected candidate the draft was written from; today is YYYY-MM-DD.
 export function checkDraft(ev, cand, today) {
   const p = [];
+  const submission = cand?.kind === "submission";
   const str = (k) => typeof ev?.[k] === "string";
   for (const k of ["summary", "location", "description", "startTime", "endTime"]) if (!str(k)) p.push(`${k} missing`);
   if (p.length) return p;
@@ -257,7 +301,10 @@ export function checkDraft(ev, cand, today) {
   if (/\n/.test(ev.summary)) p.push("summary has a line break");
 
   if (/\n/.test(ev.location)) p.push("location has a line break");
-  if (cand?.town && !ev.location.toLowerCase().endsWith(cand.town.toLowerCase()))
+  const endsWithTown = submission
+    ? ev.location.endsWith(cand.town)
+    : ev.location.toLowerCase().endsWith(cand?.town?.toLowerCase() || "");
+  if (!endsWithTown)
     p.push(`location must end with the town name "${cand.town}"`);
 
   // Description blocks in order, each a line of its own.
@@ -274,20 +321,30 @@ export function checkDraft(ev, cand, today) {
     };
     for (const l of ["en", "ca", "es"]) if (!body(l).length) p.push(`[${l}] block is empty`);
     const seen = new Set();
+    let web;
     for (const l of body("links")) {
       const m = l.match(/^([a-z]+): (\S.*)$/);
       if (!m || !LINK_KEYS.has(m[1])) { p.push(`[links] line "${l}" must be "web: ", "tickets: " or "info: " then a value`); continue; }
       if (seen.has(m[1])) p.push(`[links] has "${m[1]}" twice`);
       seen.add(m[1]);
-      if (m[1] !== "info" && !/^https?:\/\/\S+$/.test(m[2])) p.push(`[links] ${m[1]} must be one URL`);
+      if (m[1] === "web") web = m[2];
+      if (m[1] !== "info" && !/^https?:\/\/\S+$/i.test(m[2])) p.push(`[links] ${m[1]} must be one URL`);
+    }
+    if (submission) {
+      if (cand.url && web !== cand.url) p.push(`[links] web must be the submitted URL ${cand.url}`);
+      if (!cand.url && web) p.push("[links] web must be omitted when the submission has no link");
     }
     const meta = Object.fromEntries(body("meta").map((l) => l.match(/^([a-z]+): (.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()]));
     if (!meta.source) p.push("[meta] source missing");
-    else if (cand && normUrl(meta.source) !== normUrl(cand.url)) p.push(`[meta] source must be the candidate URL ${cand.url}`);
+    else if (submission && meta.source !== `submission:${cand.id}`) p.push(`[meta] source must be submission:${cand.id}`);
+    else if (!submission && cand && normUrl(meta.source) !== normUrl(cand.url)) p.push(`[meta] source must be the candidate URL ${cand.url}`);
     if (meta.added !== today) p.push(`[meta] added must be ${today}`);
   }
 
-  // Dates: the start date must be one the feed published; times as the feed gives them.
+  if (submission && cand.sameDayOnCalendar?.some(e => e.source === `submission:${cand.id}`))
+    p.push("this submission is already on the calendar");
+
+  // Start date and time follow the source, including a submitted midnight.
   if (ev.allDay) {
     if (!DATE.test(ev.startTime) || !DATE.test(ev.endTime)) p.push("allDay events take startTime and endTime as YYYY-MM-DD");
   } else if (!DATETIME.test(ev.startTime) || !DATETIME.test(ev.endTime)) p.push("timed events take startTime and endTime as YYYY-MM-DDTHH:MM:00 (La Garriga time, no offset)");
@@ -299,8 +356,9 @@ export function checkDraft(ev, cand, today) {
       const d = cand.date;
       const sd = ev.startTime.slice(0, 10);
       if (sd !== d.dateStart) p.push(`start date must be ${d.dateStart}, the date the source publishes`);
-      if (!ev.allDay && d.timeStart && d.timeStart !== "00:00" && ev.startTime.slice(11, 16) !== d.timeStart)
-        p.push(`start time must be ${d.timeStart}, the time the source feed publishes`);
+      const hasStart = d.timeStart && (submission || (!ev.allDay && d.timeStart !== "00:00"));
+      if (hasStart && ev.startTime.slice(11, 16) !== d.timeStart)
+        p.push(`start time must be ${d.timeStart}, the time the source provides`);
       const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
       if (lastDay > d.dateEnd) p.push(`event runs past ${d.dateEnd}, the last date the source publishes`);
     }

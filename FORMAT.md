@@ -27,6 +27,9 @@ added: YYYY-MM-DD
 ```
 Rules: the three language blocks say the same facts; never invent a price, age or time; say "not published" in that language if unknown. Link keys are always `web`, `tickets`, `info` so the site can translate the labels. The `[meta]` block is hidden on the site.
 
+For a visitor submission, use `source: submission:<id>`. Include `web: <submitted URL>` when the
+visitor supplied a link. The `[links]` block may be empty when there is no link.
+
 ## How the site reads it
 - Title: picks part 1/2/3 for en/ca/es. Old two-part titles (`English | Català`) show Catalan for ca and English for en and es.
 - Description: shows the block for the chosen language plus `[links]` with translated labels; hides `[meta]`. A description with no `[en]` markers (older events) is shown whole.

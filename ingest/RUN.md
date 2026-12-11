@@ -1,7 +1,7 @@
 # Daily ingest run
 
 You are running the daily ingester for Agenda La Garriga (agendalagarriga.org). It adds new events
-from nearby town-hall agendas to the public Google calendar "La Garriga Events". No person reviews the
+from nearby town-hall agendas and visitor submissions to the public Google calendar "La Garriga Events". No person reviews the
 result, so quality comes from the steps below: a drafter writes each event, a separate reviewer with a
 fresh context checks it against its source, and `ingest/gate.mjs` lets onto the calendar only drafts
 that pass the format check and were approved in exactly that form. Never add an event any other way.
@@ -20,10 +20,18 @@ node ingest/collect.mjs --max 30 --skips /tmp/skips.json
 that branch does not exist yet. If it fails, stop and report the error. `collect.mjs` prints a report
 and the run directory (`ingest/work/<today>-<HHMMSS>`, new for every run; call it RUN). If it exits
 with an error, stop and report the error: nothing can be added safely. A source with an `error` in the
-report is skipped for this run; mention it at the end. If there are 0 candidates, go to step 5.
+report is skipped for this run. Mention it at the end. Then pull the oldest pending submissions:
+
+```
+node ingest/submissions.mjs pull RUN
+```
+
+If the pull fails, including when `BLOB_READ_WRITE_TOKEN` is missing, report it as a failed source
+and carry on with the town-hall candidates. Use the combined candidate list in `RUN/candidates.json`
+to determine whether to draft. If there are no candidates, go to step 5.
 
 ## 2. Draft
-Split the candidate ids (`ls RUN/candidates`, file names without `.json`) into batches of 5. Start one
+Split the candidate ids in `RUN/candidates.json` into batches of 5. Start one
 drafter sub-agent per batch, up to 6 at a time, with this prompt:
 
 > Read ingest/DRAFTER.md and follow it. RUN is `<RUN>`. Your ids: `<id1> <id2> ...`.
@@ -52,7 +60,18 @@ It prints a JSON list of `{id, args}`. For each entry call the Google Calendar c
 `node ingest/gate.mjs record RUN <id> <the created event's id>`. If a create fails, note the error and
 go on with the next one; do not retry more than once.
 
-## 6. Remember skips and report
+## 6. Process submissions, remember skips and report
+
+Once you have recorded all successful creates, remove submissions that have an add or skip draft.
+Run this if the pull succeeded. It applies to all drafted submissions, including rejected drafts
+and drafts whose calendar create failed.
+
+```
+node ingest/submissions.mjs done RUN
+```
+
+Report any cleanup error and continue to the summary, which lists submissions separately.
+
 ```
 node ingest/gate.mjs summary RUN
 ```
