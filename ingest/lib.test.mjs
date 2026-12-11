@@ -40,6 +40,9 @@ test("parseRss drops a doubled scheme such as 'https, https://' from links", () 
   assert.equal(items[0].url, "https://www.x.cat/actualitat/agenda/varietes-show.html");
   assert.equal(nextUrl, "https://www.x.cat/rss/12?page=2");
   assert.equal(parseRss(xml.replace("page=2", "page=1")).nextUrl, null);
+  // Only one of the two prefixed: still the same page.
+  const mixed = RSS.replace("page=2", "page=1").replace('rel="self" href="https://', 'rel="self" href="https, https://');
+  assert.equal(parseRss(mixed).nextUrl, null);
   assert.equal(htmlToText('<main><a href="https, https://www.x.cat/a.html">More</a></main>', "https://www.x.cat/"), "More [https://www.x.cat/a.html]");
 });
 
@@ -51,6 +54,15 @@ test("sourceKey matches one DIBA event under different paths and hosts", () => {
 
 test("decodeEntities handles numeric and accented named entities", () => {
   assert.equal(decodeEntities("Variet&eacute;s &#101;&#64;x &amp; Pla&ccedil;a"), "Varietés e@x & Plaça");
+  // Out of Unicode's range: left as written instead of throwing.
+  assert.equal(decodeEntities("a&#x110000;b&#1114112;c"), "a&#x110000;b&#1114112;c");
+});
+
+test("parseRss keeps items and the next page when the self link has a bad character reference", () => {
+  const xml = RSS.replace('rel="self" href="https://www.x.cat/rss/12?page=1"', 'rel="self" href="https://www.x.cat/rss/12?name=&#x110000;"');
+  const { items, nextUrl } = parseRss(xml);
+  assert.equal(items.length, 1);
+  assert.equal(nextUrl, "https://www.x.cat/rss/12?page=2");
 });
 
 test("htmlToText keeps main text and absolute links, drops scripts and menus", () => {

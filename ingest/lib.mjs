@@ -24,10 +24,12 @@ export function sha256(s) {
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
 const ACC = { acute: "́", grave: "̀", uml: "̈", circ: "̂", tilde: "̃", cedil: "̧" };
+// A numeric reference outside Unicode's range is left as written: String.fromCodePoint would throw.
+const fromRef = (m, cp) => (cp <= 0x10ffff ? String.fromCodePoint(cp) : m);
 export function decodeEntities(s) {
   return String(s)
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => fromRef(m, parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (m, d) => fromRef(m, Number(d)))
     .replace(/&([a-z]+);/gi, (m, name) => {
       if (NAMED[name] !== undefined) return NAMED[name];
       const k = name.match(/^([a-z])(acute|grave|uml|circ|tilde|cedil)$/i);
