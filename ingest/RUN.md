@@ -65,10 +65,12 @@ go on with the next one; do not retry more than once.
 ## 6. Process submissions, remember skips and report
 
 Once you have recorded all successful creates, remove the submissions this run finished with.
-Run this if the pull succeeded. It deletes submissions that were published, skipped, not approved, or
-held back as a duplicate of a published event (`RUN/held.json`). An approved submission whose
-calendar create failed stays pending for the next run, and so does a submission the visitor edited
-after the pull (it is reported as changed since pull and comes back next run under a new id).
+Run this if the pull succeeded. It deletes submissions that were published, skipped, rejected by the
+reviewer, or held back as a duplicate of a published event (`RUN/held.json`, for the draft that is
+approved now). An approved submission whose calendar create failed stays pending for the next run, as
+does one whose drafting or review did not finish (no draft or review, a format failure, an invalid
+draft or review file, which is reported with its path), and a submission the visitor edited after the
+pull (it is reported as changed since pull and comes back next run under a new id).
 
 ```
 node ingest/submissions.mjs done RUN

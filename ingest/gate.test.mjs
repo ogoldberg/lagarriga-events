@@ -48,7 +48,7 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-first", "z-other"]);
     assert.match(result.stderr, /b-copy.*a-first/);
-    const held = { "b-copy": { duplicates: "a-first" } };
+    const held = { "b-copy": { duplicates: "a-first", fingerprint: draftFingerprint(duplicate) } };
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
     execFileSync("node", [GATE, "record", dir, "a-first", "created"], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
@@ -177,6 +177,50 @@ test("a review without a valid verdict is an error naming the file, not a reject
     assert.equal(summary.status, 0, summary.stderr);
     assert.match(summary.stdout, /unreadable: .*b-no-verdict\.json/);
     assert.doesNotMatch(summary.stdout, /rejected by reviewer/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("a hold applies only to the draft it was recorded for", async () => {
+  const first = event();
+  const duplicate = { ...first, summary: "Variety Night | ESPECTACLE DE VARIETÁTS! | Noche de variedades" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ "a-first": approved(first), "b-copy": approved(duplicate) });
+  try {
+    assert.deepEqual(publishList(dir).map(o => o.id), ["a-first"]);
+    execFileSync("node", [GATE, "record", dir, "a-first", "created"], { encoding: "utf8" });
+    // The held draft is revised into a different event and approved again, after publish-list ran.
+    const revised = { ...first, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+    await writeFile(path.join(dir, "drafts", "b-copy.json"), JSON.stringify({ id: "b-copy", decision: "add", event: revised }));
+    await writeFile(path.join(dir, "reviews", "b-copy.json"), JSON.stringify({ id: "b-copy", verdict: "APPROVE", fingerprint: draftFingerprint(revised) }));
+    const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.doesNotMatch(summary, /Held as duplicates|DUPLICATE/);
+    assert.match(summary, /NOT PUBLISHED: 1/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("a draft or review file holding JSON null or an add without an event is an error naming the file", async () => {
+  const ok = event();
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const other = n => ({ ...ok, summary: `Show ${n} | Espectacle ${n} | Espectáculo ${n}` });
+  const dir = await runDir({ "a-good": approved(ok), "b-null-draft": approved(other(1)), "c-null-review": approved(other(2)), "d-no-event": approved(other(3)) });
+  try {
+    await writeFile(path.join(dir, "drafts", "b-null-draft.json"), "null");
+    await writeFile(path.join(dir, "reviews", "c-null-review.json"), "null");
+    await writeFile(path.join(dir, "drafts", "d-no-event.json"), JSON.stringify({ id: "d-no-event", decision: "add" }));
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-good"]);
+    for (const file of ["drafts/b-null-draft.json", "reviews/c-null-review.json", "drafts/d-no-event.json"])
+      assert.ok(result.stderr.includes(path.join(dir, file)), result.stderr);
+    const summary = spawnSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.match(summary.stdout, /unreadable: .*b-null-draft\.json/);
+    assert.match(summary.stdout, /unreadable: .*c-null-review\.json/);
+    assert.match(summary.stdout, /unreadable: .*d-no-event\.json/);
+    assert.doesNotMatch(summary.stdout, /no draft|not reviewed/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

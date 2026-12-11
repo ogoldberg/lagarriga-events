@@ -4,7 +4,10 @@
 import { randomBytes } from "node:crypto";
 import { checkBotId } from "botid/server";
 import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
-import { addDays, IDEMPOTENCY_ID, sha256, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "../ingest/lib.mjs";
+import {
+  addDays, IDEMPOTENCY_ID, sameSubmittedEvent, sha256, SUBMISSION_EVENT_FIELDS as EVENT_FIELDS, submissionPath,
+  SUBMISSIONS_PREFIX, todayMadrid,
+} from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
 export const submissionTowns = [
@@ -58,8 +61,6 @@ async function readJson(req) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { error: "body" };
   return { body };
 }
-
-const EVENT_FIELDS = ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"];
 
 function eventFields(body, today) {
   const values = {};
@@ -118,7 +119,8 @@ const newId = now => `sub-${todayMadrid(now).replaceAll("-", "")}-${randomBytes(
 // drafted and reviewed again, and lets the ingester's cleanup tell the edit from the version it read.
 // This replaces one pending record, so it does not count against the per-IP or pending caps.
 //
-// Requests are ordered by the time the server received them (`now`), which every stored version
+// Requests are ordered by the time the server received them (`now`, taken when the handler starts,
+// before the body is read or BotID is awaited), which every stored version
 // records (updatedAt, or receivedAt for the first one). A request received before the stored version
 // (an original create that stalled while a later edit was stored and acknowledged) changes nothing.
 // The write is conditional on the version read (its etag); if another request wrote in between,
@@ -129,7 +131,7 @@ async function replaceIfEdited(pathname, values, lang, now, token) {
     if (!result || result.statusCode !== 200 || !result.stream || !result.blob?.etag)
       throw new Error(`could not read ${pathname}`);
     const stored = JSON.parse(await new Response(result.stream).text());
-    if (EVENT_FIELDS.every(key => stored[key] === values[key])) return;
+    if (sameSubmittedEvent(stored, values)) return;
     const storedAt = Date.parse(stored.updatedAt ?? stored.receivedAt);
     if (!(storedAt <= now.getTime())) return;
     const { id, receivedAt, ipHash, idempotencyId } = stored;
@@ -155,6 +157,10 @@ function json(body, status = 200) {
 }
 
 async function submit(req) {
+  // The receipt time orders this request against others with the same id (see replaceIfEdited).
+  // Take it before any await, so a request that stalls in BotID or while its body is read is not
+  // treated as newer than an edit stored in the meantime.
+  const now = new Date();
   const language = (req.headers.get("accept-language") || "").slice(0, 2).toLowerCase();
   const fail = key => {
     const [status, ...messages] = errors[key];
@@ -178,7 +184,6 @@ async function submit(req) {
     if (bot.isBot) return fail("bot");
     if (body.website != null && body.website !== "") return json({ ok: true });
 
-    const now = new Date();
     const t = typeof body.t === "string" && /^\d+$/.test(body.t) ? Number(body.t) : body.t;
     const age = now.getTime() - t;
     if (!Number.isSafeInteger(t) || age < 3000 || age > 864e5) return fail("timing");

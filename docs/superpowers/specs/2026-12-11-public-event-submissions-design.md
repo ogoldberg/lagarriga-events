@@ -80,7 +80,8 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
    from the request's (the visitor edited the form after a timeout), the record is overwritten with
    the new fields under a new `id`, keeping `receivedAt`, listing the earlier ids in `revises` and
    setting `updatedAt`. The new id makes the edit a submission of its own that the ingester drafts
-   and reviews again. Requests are ordered by the time the server received them: a request received
+   and reviews again. Requests are ordered by the time the server received them, taken when the
+   handler starts, before it reads the body or awaits BotID: a request received
    before the stored version (its `updatedAt`, else `receivedAt`) changes nothing and returns 200, as
    does an identical resend. The overwrite is conditional on the ETag read (`ifMatch`); if another
    request wrote in between, the record is read and compared again. This replace does not count
@@ -115,16 +116,24 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     fetch it like collect.mjs does (`pageText`/`pageError`). `sameDayOnCalendar` built the same way as
     collect.mjs (factor the shared calendar-reading code into lib.mjs rather than duplicating it).
     `sameDayInRun` contains the titles, locations and URLs of the other candidates starting that day.
-    The pull deletes past submissions and later records with a duplicate idempotency ID, one delete
-    per record conditional on the ETag it read; a record the visitor changed since that read stays
+    The pull deletes past submissions and later records with a duplicate idempotency ID at another
+    pathname (a retry sent from another IP) whose event fields equal a kept record's; a copy with
+    different event fields (edited by the visitor) is a submission of its own and is staged. Each
+    delete is conditional on the ETag it read; a record the visitor changed since that read stays
     pending. It reports malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
-  - `done <RUN>`: deletes the Blob file of every submission candidate that has a skip draft or an add
-    draft that was published, not approved, or held back by `gate.mjs publish-list` as a duplicate of a
-    published event (`RUN/held.json`). An approved submission that was neither published nor held stays
-    pending for the next run, as does one whose draft or review file is unreadable or invalid (a review
-    without an `APPROVE` or `REJECT` verdict); the error names the file and cleanup continues.
+  - `done <RUN>`: deletes the Blob file of every submission candidate that was published, has a skip
+    draft, has an add draft the reviewer rejected (a `REJECT` review whose fingerprint matches the
+    current draft), or has an approved draft that `gate.mjs publish-list` held back as a duplicate of a
+    published event (`RUN/held.json`). Each hold records `{duplicates, fingerprint}`, the fingerprint
+    of the draft it compared; `done` and the summary use a hold only while it matches the currently
+    approved draft. Everything else stays pending for the next run: an approved submission that was
+    neither published nor held, one with no draft or review yet, a draft that fails the format check or
+    whose review is for another version, and one whose draft or review file is present but unreadable
+    or invalid (JSON `null`, a draft without a valid decision, an add draft without an event object, a
+    review without an `APPROVE` or `REJECT` verdict). A missing file is not an error; an invalid one is
+    an error that names the file, and cleanup continues with the other candidates.
 - Draft format for a submission: `[meta] source: submission:<id>`; `[links] web: <link>` only when a
   link was given (no `web` line otherwise; the `[links]` block may then be empty). `checkDraft` must
   accept this for `kind: "submission"` candidates: source must equal `submission:<id>`, start date must

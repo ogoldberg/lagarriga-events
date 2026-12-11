@@ -260,6 +260,61 @@ test("a delayed earlier request never replaces a newer acknowledged edit", async
   assert.equal(saved.get(pathname).title, "Third edit");
 });
 
+test("a request that stalls inside BotID is ordered by when it arrived, not when verification ended", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  let markParked, releaseOriginal;
+  const parked = new Promise(resolve => { markParked = resolve; });
+  const resume = new Promise(resolve => { releaseOriginal = resolve; });
+  let stall = true;
+  // The original request stalls in verification while the visitor's edit is stored and acknowledged.
+  stubs.checkBotId = async () => {
+    if (stall) {
+      stall = false;
+      markParked();
+      await resume;
+    }
+    return { isBot: false };
+  };
+  const original = request({ title: "Original concert" });
+  await parked;
+  await new Promise(resolve => setTimeout(resolve, 5));
+  try {
+    assert.deepEqual(await request({ title: "Edited concert" }), ok);
+  } finally {
+    releaseOriginal();
+  }
+  assert.deepEqual(await original, ok);
+  assert.equal(saved.get(pathname).title, "Edited concert");
+  assert.ok(!calls.some(call => call[0] === "put" && call[2].allowOverwrite === true), "the older request wrote nothing");
+});
+
+test("an edit whose write loses the ETag race to an older edit reads again and saves the newest title", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  assert.deepEqual(await request({ title: "Original concert" }), ok);
+  await new Promise(resolve => setTimeout(resolve, 5));
+  const storedPut = stubs.put;
+  // Between this request's read and its conditional write, an edit received earlier than this
+  // request (but after the original) is written. The write fails on the ETag; the retry must
+  // compare with the intermediate edit, find it older, and replace it.
+  stubs.put = async (name, data, options) => {
+    if (options.allowOverwrite && JSON.parse(data).title === "Newest edit") {
+      stubs.put = storedPut;
+      const stored = saved.get(name);
+      saved.set(name, { ...stored, title: "Intermediate edit", updatedAt: new Date(Date.parse(stored.receivedAt) + 1).toISOString() });
+      saved.etags.set(name, "intermediate");
+    }
+    return storedPut(name, data, options);
+  };
+  assert.deepEqual(await request({ title: "Newest edit" }), ok);
+  assert.equal(saved.get(pathname).title, "Newest edit");
+  const overwrites = calls.filter(call => call[0] === "put" && call[2].allowOverwrite === true);
+  assert.deepEqual(overwrites.map(call => call[2].ifMatch), ["v1", "intermediate"]);
+});
+
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {
   for (const invalid of [
     { title: "ab" }, { title: "x".repeat(121) }, { title: "<b>Concert</b>" },

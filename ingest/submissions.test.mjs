@@ -223,7 +223,7 @@ test("pull reports bad pathnames, JSON, and impossible dates while keeping valid
 
 const pulled = async s => ({ ...await candidateOf(s, new Map()), etag: `etag-${s.id}` });
 
-test("done deletes only submissions with a matching add or skip draft", async t => {
+test("done deletes only submissions with a skip draft, and keeps those with an invalid or missing draft", async t => {
   const dir = await runDir(t);
   const items = [1, 2, 3, 4, 5].map(n => submission(n));
   const candidates = await Promise.all(items.map(pulled));
@@ -240,8 +240,86 @@ test("done deletes only submissions with a matching add or skip draft", async t 
     deleted.push(name);
     assert.deepEqual(options, { ifMatch: `etag-${items.find(s => pathnameOf(s) === name).id}`, token: store });
   };
-  assert.equal(await done(dir, store), 3);
-  assert.deepEqual(deleted, items.slice(0, 3).map(pathnameOf));
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 2);
+  assert.deepEqual(deleted, items.slice(1, 3).map(pathnameOf));
+  const logged = errors.mock.calls.map(call => call.arguments.join(" "));
+  // An add draft without an event is invalid, not a decision; the message names the file.
+  for (const s of [items[0], items[3]])
+    assert.ok(logged.some(line => line.includes(path.join(dir, "drafts", `${s.id}.json`))), logged.join("\n"));
+});
+
+test("done keeps submissions whose present draft or review is invalid, naming the file", async t => {
+  const dir = await runDir(t);
+  const items = [1, 2, 3, 4, 5].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all(items.map(pulled)),
+  }));
+  const [nullDraft, noEvent, nullReview, badFormat, skipped] = items.map(s => s.id);
+  const event = id => ({
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: ["[en]", "A concert.", "[ca]", "Un concert.", "[es]", "Un concierto.", "[links]", "[meta]",
+      `source: submission:${id}`, `added: ${today}`].join("\n"),
+    startTime: `${today}T00:00:00`, endTime: `${today}T01:00:00`, allDay: false,
+  });
+  const draftFile = id => path.join(dir, "drafts", `${id}.json`);
+  const reviewFile = id => path.join(dir, "reviews", `${id}.json`);
+  await mkdir(path.join(dir, "reviews"));
+  await writeFile(draftFile(nullDraft), "null");
+  await writeFile(draftFile(noEvent), JSON.stringify({ id: noEvent, decision: "add" }));
+  await writeFile(draftFile(nullReview), JSON.stringify({ id: nullReview, decision: "add", event: event(nullReview) }));
+  await writeFile(reviewFile(nullReview), "null");
+  // A draft that fails the format check is not a decision either: it is drafted again next run.
+  const broken = { ...event(badFormat), summary: "Only one part" };
+  await writeFile(draftFile(badFormat), JSON.stringify({ id: badFormat, decision: "add", event: broken }));
+  await writeFile(reviewFile(badFormat), JSON.stringify({ id: badFormat, verdict: "REJECT", fingerprint: draftFingerprint(broken), issues: ["x"] }));
+  await writeFile(draftFile(skipped), JSON.stringify({ id: skipped, decision: "skip", reason: "not public" }));
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [pathnameOf(items[4])]);
+  const logged = errors.mock.calls.map(call => call.arguments.join(" "));
+  for (const file of [draftFile(nullDraft), draftFile(noEvent), reviewFile(nullReview)])
+    assert.ok(logged.some(line => line.includes(file)), `${file} not named in:\n${logged.join("\n")}`);
+  assert.ok(logged.some(line => line.includes(badFormat) && /format/.test(line)), logged.join("\n"));
+});
+
+test("done does not use a hold recorded for an earlier version of the draft", async t => {
+  const dir = await runDir(t);
+  const [twin, revised, stillHeld] = [1, 2, 3].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([twin, revised, stillHeld].map(pulled)),
+  }));
+  const event = (id, title = "Concert | Concert | Concierto") => ({
+    summary: title, location: "Auditori Municipal, La Garriga",
+    description: ["[en]", "A concert.", "[ca]", "Un concert.", "[es]", "Un concierto.", "[links]", "[meta]",
+      `source: submission:${id}`, `added: ${today}`].join("\n"),
+    startTime: `${today}T00:00:00`, endTime: `${today}T01:00:00`, allDay: false,
+  });
+  await mkdir(path.join(dir, "reviews"));
+  const approve = async (id, draft) => {
+    await writeFile(path.join(dir, "drafts", `${id}.json`), JSON.stringify({ id, decision: "add", event: draft }));
+    await writeFile(path.join(dir, "reviews", `${id}.json`), JSON.stringify({ id, verdict: "APPROVE", fingerprint: draftFingerprint(draft) }));
+  };
+  await approve(twin.id, event(twin.id));
+  // publish-list held these two as duplicates of the published twin, recording the drafts it compared.
+  const heldDraft = event(revised.id);
+  await approve(stillHeld.id, event(stillHeld.id));
+  await writeFile(path.join(dir, "held.json"), JSON.stringify({
+    [revised.id]: { duplicates: twin.id, fingerprint: draftFingerprint(heldDraft) },
+    [stillHeld.id]: { duplicates: twin.id, fingerprint: draftFingerprint(event(stillHeld.id)) },
+  }));
+  await writeFile(path.join(dir, "published.json"), JSON.stringify({ [twin.id]: { eventId: "e1" } }));
+  // Then the held draft was revised into a different event and approved again.
+  await approve(revised.id, event(revised.id, "Piano Recital | Recital de piano | Recital de piano"));
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 2);
+  assert.deepEqual(deleted, [twin, stillHeld].map(pathnameOf));
+  assert.ok(errors.mock.calls.some(call => /approved but not published/.test(call.arguments.join(" ")) &&
+    call.arguments.join(" ").includes(revised.id)));
 });
 
 test("done keeps an approved submission unless it was published or held as a duplicate of a published event", async t => {
@@ -269,7 +347,8 @@ test("done keeps an approved submission unless it was published or held as a dup
     [published]: { eventId: "e1" }, official: { eventId: "e2" },
   }));
   await writeFile(path.join(dir, "held.json"), JSON.stringify({
-    [heldPublished]: { duplicates: "official" }, [heldUnpublished]: { duplicates: kept },
+    [heldPublished]: { duplicates: "official", fingerprint: draftFingerprint(event(heldPublished)) },
+    [heldUnpublished]: { duplicates: kept, fingerprint: draftFingerprint(event(heldUnpublished)) },
   }));
   const deleted = [];
   stubs.del = async name => { deleted.push(name); };
@@ -429,4 +508,41 @@ test("pull deletes expired and duplicate records only at the version it read, an
   }
   const { candidates } = await json(dir, "candidates.json");
   assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, original.id]);
+});
+
+test("a revised cross-IP copy of a submission is staged on the next pull, not deleted as a duplicate", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key" };
+  const copy = { ...submission(2, "2026-12-12"), idempotencyId: "shared-key", ipHash: "998877665544" };
+  const blobs = versionedStore([original, copy]);
+  const copyPath = "submissions/998877665544/shared-key.json";
+  const revision = { ...copy, id: "sub-20261211-0000000e", revises: [copy.id], title: "Edited concert", updatedAt: "2026-12-11T10:00:00Z" };
+  // The visitor edits the copy from its own IP right after the first pull reads it.
+  const read = stubs.get;
+  stubs.get = async (pathname, options) => {
+    const result = await read(pathname, options);
+    if (pathname === copyPath && blobs.get(copyPath).etag === "v1") blobs.set(copyPath, { item: revision, etag: "v2" });
+    return result;
+  };
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  t.mock.method(console, "error", () => {});
+  await pull(dir, 15, store, today);
+  assert.deepEqual(deleted, []);
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, original.id]);
+  // The second pull has no further writes; the original is still pending.
+  stubs.get = read;
+  await pull(dir, 15, store, today);
+  assert.deepEqual(deleted, []);
+  assert.equal(blobs.get(copyPath).item.title, "Edited concert");
+  const { candidates } = await json(dir, "candidates.json");
+  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, original.id, revision.id]);
+  assert.equal(candidates[2].etag, "v2");
+  assert.equal(candidates[2].submission.title, "Edited concert");
 });

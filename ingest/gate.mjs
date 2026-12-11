@@ -5,16 +5,19 @@
 //   node ingest/gate.mjs check <runDir> <id>       format problems of one draft (exit 1 if any)
 //   node ingest/gate.mjs fingerprint <runDir> <id> fingerprint of a draft, for the reviewer
 //   node ingest/gate.mjs publish-list <runDir>     create_event arguments for every publishable draft;
-//                                                  writes held.json (approved drafts held back as duplicates)
+//                                                  writes held.json (approved drafts held back as duplicates,
+//                                                  each { duplicates: <id>, fingerprint: <held draft's> })
 //   node ingest/gate.mjs record <runDir> <id> <calendarEventId>   note that a draft was published
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
 // reviews/<id>.json, published.json, held.json.
 //
-// An unreadable or invalid draft or review file (a review without a valid verdict included) makes
-// only that candidate unpublishable; it is reported on stderr with its path. A bad candidates.json or
-// published.json still fails the command.
+// A missing draft or review file means that step has not happened yet. A present file that is
+// unreadable or invalid (JSON null, a draft without a valid decision, an add draft without an event,
+// a review without a valid verdict) is an error naming the file: it makes only that candidate
+// unpublishable and is reported on stderr with its path. A bad candidates.json or published.json
+// still fails the command.
 import { realpathSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -29,16 +32,27 @@ const readJson = async (p, def) => {
     throw new Error(`${p}: ${err.message}`);
   }
 };
+// Stands for an absent file, so that a file whose content is JSON null is not mistaken for one.
+const MISSING = Symbol("missing");
+const isObject = v => v !== null && typeof v === "object" && !Array.isArray(v);
 
 async function load(dir) {
   const { report, candidates } = await readJson(path.join(dir, "candidates.json"));
   return { today: report.today, submissions: report.submissions, cands: new Map(candidates.map((c) => [c.id, c])) };
 }
 
+// A draft must be { id, decision: "add", event: {...} } or { id, decision: "skip", reason? }.
+// Returns null when there is no draft file; anything else that is not such an object is an error.
 async function draftOf(dir, id) {
   const p = path.join(dir, "drafts", `${id}.json`);
-  const d = await readJson(p, null);
-  if (d && d.id !== id) throw new Error(`${p}: has id ${d.id}`);
+  const d = await readJson(p, MISSING);
+  if (d === MISSING) return null;
+  const problem = !isObject(d) ? "is not a JSON object"
+    : d.id !== id ? `has id ${JSON.stringify(d.id)}`
+    : !["add", "skip"].includes(d.decision) ? `has no valid decision ("add" or "skip"): ${JSON.stringify(d.decision)}`
+    : d.decision === "add" && !isObject(d.event) ? "is an add draft without an event object"
+    : null;
+  if (problem) throw new Error(`${p}: ${problem}`);
   return d;
 }
 
@@ -46,9 +60,9 @@ async function draftOf(dir, id) {
 // Anything else is an error naming the file, never read as a rejection (or an approval).
 async function reviewOf(dir, id) {
   const p = path.join(dir, "reviews", `${id}.json`);
-  const r = await readJson(p, null);
-  if (r === null) return null;
-  const problem = !r || typeof r !== "object" || Array.isArray(r) ? "is not a JSON object"
+  const r = await readJson(p, MISSING);
+  if (r === MISSING) return null;
+  const problem = !isObject(r) ? "is not a JSON object"
     : r.id !== id ? `has id ${r.id}`
     : !["APPROVE", "REJECT"].includes(r.verdict) ? `has no valid verdict (APPROVE or REJECT): ${JSON.stringify(r.verdict)}`
     : typeof r.fingerprint !== "string" || !r.fingerprint ? "has no fingerprint"
@@ -58,22 +72,33 @@ async function reviewOf(dir, id) {
   return r;
 }
 
-// Reads a draft once and judges that one reading: { why, draft }, where why says why it may
-// not be published, or is null when it may. Whatever is published must come from this same
-// draft object, never from a second read of the file.
+// Reads a draft once and judges that one reading: { why, draft, decided }, where why says why it
+// may not be published, or is null when it may. decided is true only for an explicit decision not
+// to publish this draft: the drafter's skip, or the reviewer's REJECT of this exact draft. Every
+// other reason (no draft, a format problem, no review, a review of another version) is unfinished
+// work. Whatever is published must come from this same draft object, never from a second read of
+// the file. Throws, naming the file, when a present draft or review is invalid.
 export async function judge(dir, today, cand, id) {
   const d = await draftOf(dir, id);
-  const no = (why) => ({ why, draft: d });
+  const no = (why, decided = false) => ({ why, draft: d, decided });
   if (!d) return no("no draft");
-  if (d.decision === "skip") return no(`skipped by drafter: ${d.reason || "no reason given"}`);
-  if (d.decision !== "add") return no(`draft decision must be "add" or "skip"`);
+  if (d.decision === "skip") return no(`skipped by drafter: ${d.reason || "no reason given"}`, true);
   const problems = checkDraft(d.event, cand, today);
   if (problems.length) return no(`format: ${problems.join("; ")}`);
   const r = await reviewOf(dir, id);
   if (!r) return no("not reviewed");
   if (r.fingerprint !== draftFingerprint(d.event)) return no("review is for a different version of the draft");
-  if (r.verdict !== "APPROVE") return no(`rejected by reviewer: ${(r.issues || []).join("; ") || "no issues listed"}`);
-  return { why: null, draft: d };
+  if (r.verdict !== "APPROVE") return no(`rejected by reviewer: ${(r.issues || []).join("; ") || "no issues listed"}`, true);
+  return { why: null, draft: d, decided: false };
+}
+
+// The hold publish-list recorded for this approved draft, or null. A hold names the published event
+// the draft duplicates and the fingerprint of the draft it compared; a draft revised since then is
+// not covered by it.
+export function holdOf(held, id, draft) {
+  const hold = held[id];
+  if (!isObject(hold) || typeof hold.duplicates !== "string" || hold.fingerprint !== draftFingerprint(draft?.event)) return null;
+  return hold;
 }
 
 export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
@@ -133,7 +158,7 @@ async function main() {
       const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
       if (duplicate) {
         console.error(`${cid}: duplicates ${duplicate[0]} in this run`);
-        held[cid] = { duplicates: duplicate[0] };
+        held[cid] = { duplicates: duplicate[0], fingerprint: draftFingerprint(draft.event) };
         continue;
       }
       accepted.set(cid, draft.event);
@@ -165,6 +190,7 @@ async function main() {
     for (const [cid, c] of cands) {
       const submission = c.kind === "submission";
       let status;
+      let hold = null;
       if (published[cid]) status = "ADDED";
       else {
         let judged;
@@ -174,7 +200,8 @@ async function main() {
           judged = { why: `unreadable: ${err.message}`, draft: null };
         }
         const { why, draft: d } = judged;
-        status = why === null ? (held[cid] ? "DUPLICATE" : "APPROVED, NOT PUBLISHED") : why;
+        hold = why === null ? holdOf(held, cid, d) : null;
+        status = why === null ? (hold ? "DUPLICATE" : "APPROVED, NOT PUBLISHED") : why;
         // Remember the drafter's "not for this calendar" decisions so later runs don't redo them.
         if (!submission && d?.decision === "skip" && d.permanent === true)
           skips[c.key || `${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };
@@ -185,7 +212,7 @@ async function main() {
       const link = c.url ? ` (${c.url})` : "";
       const line = `- ${c.date.dateStart} ${c.town}: ${title}${link}`;
       if (label === "DUPLICATE") {
-        heldRows.push(`${line}\n    ${cid} duplicates ${held[cid].duplicates}`);
+        heldRows.push(`${line}\n    ${cid} duplicates ${hold.duplicates}`);
         continue;
       }
       const row = `- ${label} ${line.slice(2)}${status === "ADDED" ? "" : `\n    ${status}`}`;

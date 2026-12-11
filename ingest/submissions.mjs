@@ -3,9 +3,11 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { addPageEvidence, IDEMPOTENCY_ID, readCalendar, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "./lib.mjs";
+import {
+  addPageEvidence, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
+} from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
-import { judge, readRunState } from "./gate.mjs";
+import { holdOf, judge, readRunState } from "./gate.mjs";
 
 const readJson = async (dir, filename) => JSON.parse(await readFile(path.join(dir, filename), "utf8"));
 const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), JSON.stringify(data, null, 2));
@@ -49,8 +51,14 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 
   const seen = new Set(run.candidates.map(c => c.id));
   const taken = run.candidates.filter(c => c.kind === "submission");
-  const firstByKey = new Map(taken.filter(c => c.submission?.idempotencyId)
-    .map(c => [c.submission.idempotencyId, pathnameOf(c.submission)]));
+  // The records kept so far under each idempotency id. A record at another pathname (the same form
+  // sent again from another IP) is a duplicate only if its event fields equal one of them; a copy the
+  // visitor edited since is a submission of its own and stays.
+  const keptByKey = new Map();
+  for (const c of taken) {
+    const key = c.submission?.idempotencyId;
+    if (key) keptByKey.set(key, [...keptByKey.get(key) || [], { pathname: pathnameOf(c.submission), submission: c.submission }]);
+  }
   const picked = [];
   const remove = [];
   const duplicates = [];
@@ -74,13 +82,13 @@ export async function pull(dir, max, token, today = todayMadrid()) {
     }
     const { idempotencyId } = submission;
     if (idempotencyId) {
-      const first = firstByKey.get(idempotencyId);
-      if (first && first !== pathname) {
+      const kept = keptByKey.get(idempotencyId) || [];
+      if (kept.some(k => k.pathname !== pathname && sameSubmittedEvent(k.submission, submission))) {
         duplicates.push(pathname);
         remove.push({ pathname, etag });
         continue;
       }
-      firstByKey.set(idempotencyId, pathname);
+      if (!kept.some(k => k.pathname === pathname)) keptByKey.set(idempotencyId, [...kept, { pathname, submission }]);
     }
     if (submission.date < today) remove.push({ pathname, etag });
     else if (taken.length + picked.length < max && !seen.has(submission.id)) {
@@ -130,10 +138,13 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   return run.report.submissions;
 }
 
-// Deletes the submissions this run finished with: skipped, rejected (or otherwise not approved) and
-// published ones, and approved ones that publish-list held back as a duplicate of a published event
-// (held.json). An approved submission that was not published (its create failed, or the publish
-// step did not run) stays pending for the next run, as does one whose draft or review is unreadable.
+// Deletes the submissions this run finished with: published ones, ones with an explicit decision
+// against publishing (the drafter's skip, or the reviewer's REJECT of the current draft), and approved
+// ones that publish-list held back as a duplicate of a published event (held.json), when the hold was
+// recorded for the draft that is approved now. Anything else stays pending for the next run: an
+// approved submission that was not published (its create failed, or the publish step did not run),
+// one with no draft or review yet, a draft that fails the format check or whose review is for another
+// version, and one whose draft or review file is unreadable or invalid (the error names the file).
 // A record is deleted only if it is still the version pull read (its etag): a visitor who edits the
 // form after pull overwrites the record with a new id (api/submit.js), and that edit stays pending
 // for the next run, which drafts and reviews it as a new submission.
@@ -172,21 +183,20 @@ export async function done(dir, token) {
   return deleted;
 }
 
-// Whether this run finished with a submission candidate. Throws when its draft or review is unreadable.
+// Whether this run finished with a submission candidate. Throws, naming the file, when its draft or
+// review is present but unreadable or invalid.
 async function finished(dir, today, c, published, held) {
-  const draft = await readJson(dir, `drafts/${c.id}.json`).catch(err => {
-    if (err.code === "ENOENT") return null;
-    throw err;
-  });
-  if (draft?.id !== c.id || !["add", "skip"].includes(draft.decision)) return false;
-  if (draft.decision === "add" && !published[c.id]) {
-    const { why } = await judge(dir, today, c, c.id);
-    if (why === null && !published[held[c.id]?.duplicates]) {
-      console.error(`kept ${c.id}: approved but not published`);
-      return false;
-    }
+  if (published[c.id]) return true;
+  const { why, draft, decided } = await judge(dir, today, c, c.id);
+  if (decided) return true;
+  if (why === null) {
+    const hold = holdOf(held, c.id, draft);
+    if (hold && published[hold.duplicates]) return true;
+    console.error(`kept ${c.id}: approved but not published`);
+    return false;
   }
-  return true;
+  console.error(`kept ${c.id}: ${why}`);
+  return false;
 }
 
 async function main() {

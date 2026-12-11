@@ -25,6 +25,9 @@ export function sha256(s) {
 
 export const SUBMISSIONS_PREFIX = "submissions/";
 export const IDEMPOTENCY_ID = /^[A-Za-z0-9-]{8,64}$/;
+// The fields a visitor fills in. Two records with equal values describe the same submission.
+export const SUBMISSION_EVENT_FIELDS = ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"];
+export const sameSubmittedEvent = (a, b) => SUBMISSION_EVENT_FIELDS.every(key => a?.[key] === b?.[key]);
 export const submissionPath = (ipHash, idempotencyId) => `${SUBMISSIONS_PREFIX}${ipHash}/${idempotencyId}.json`;
 
 const UA = "AgendaLaGarriga-ingester (+https://agendalagarriga.org)";
