@@ -1,0 +1,17 @@
+{
+  "_comment": "Town-hall agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. town is the name the event's location must end with, and must be in TOWNS in public/index.html.",
+  "sources": [
+    { "town": "La Garriga", "type": "rss", "url": "https://lagarriga.webmunicipal.diba.cat/rss/12/0/" },
+    { "town": "L'Ametlla del Vallès", "type": "rss", "url": "https://www.ametlla.cat/rss/12" },
+    { "town": "Figaró-Montmany", "type": "rss", "url": "https://www.figaro-montmany.cat/rss/12" },
+    { "town": "Les Franqueses del Vallès", "type": "rss", "url": "https://www.lesfranqueses.cat/rss/12" },
+    { "town": "Cardedeu", "type": "rss", "url": "https://www.cardedeu.cat/rss/12" },
+    { "town": "Canovelles", "type": "rss", "url": "https://www.canovelles.cat/rss/12" },
+    { "town": "Lliçà d'Amunt", "type": "rss", "url": "https://www.llicamunt.cat/rss/12" },
+    { "town": "Sant Feliu de Codines", "type": "rss", "url": "https://www.santfeliudecodines.cat/rss/12" },
+    { "town": "Montseny", "type": "rss", "url": "https://www.montseny.cat/rss/12" },
+    { "town": "Sant Antoni de Vilamajor", "type": "rss", "url": "https://www.santantonidevilamajor.cat/rss/12" },
+    { "town": "Santa Eulàlia de Ronçana", "type": "rss", "url": "https://santaeulaliaderoncana.webmunicipal.diba.cat/rss/12" },
+    { "town": "Tagamanent", "type": "ical", "url": "https://tagamanent.cat/esdeveniments/?ical=1" }
+  ]
+}
