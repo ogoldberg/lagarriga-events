@@ -109,16 +109,22 @@ async function queueStatus(pathname, ipHash, today, token) {
   return null;
 }
 
+const newId = now => `sub-${todayMadrid(now).replaceAll("-", "")}-${randomBytes(4).toString("hex")}`;
+
 // The record already stored under this IP and idempotency id. Same event fields: keep it. Different:
-// overwrite it with the new fields, keeping its id and receivedAt. This replaces one pending record,
-// so it does not count against the per-IP or pending caps.
+// overwrite it with the new fields under a new id, keeping receivedAt and listing the earlier ids in
+// `revises`. The ingester may already have read (or even published) the earlier version, whose
+// calendar source is submission:<old id>; the new id makes the edit a submission of its own that is
+// drafted and reviewed again, and lets the ingester's cleanup tell the edit from the version it read.
+// This replaces one pending record, so it does not count against the per-IP or pending caps.
 async function replaceIfEdited(pathname, values, lang, now, token) {
-  const result = await get(pathname, { access: "private", token });
+  const result = await get(pathname, { access: "private", useCache: false, token });
   if (!result || result.statusCode !== 200 || !result.stream) throw new Error(`could not read ${pathname}`);
   const stored = JSON.parse(await new Response(result.stream).text());
   if (EVENT_FIELDS.every(key => stored[key] === values[key])) return;
   const { id, receivedAt, ipHash, idempotencyId } = stored;
-  const submission = { id, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
+  const revises = [...(Array.isArray(stored.revises) ? stored.revises : []), id];
+  const submission = { id: newId(now), revises, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
   await put(pathname, JSON.stringify(submission), {
     access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true, token,
   });
@@ -175,9 +181,7 @@ async function submit(req) {
     }
     if (status) return fail(status);
 
-    const random = randomBytes(4).toString("hex");
-    const id = `sub-${today.replaceAll("-", "")}-${random}`;
-    const submission = { id, receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
+    const submission = { id: newId(now), receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
     try {
       await put(pathname, JSON.stringify(submission), {
         access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: false, token,

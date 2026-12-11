@@ -67,7 +67,8 @@ go on with the next one; do not retry more than once.
 Once you have recorded all successful creates, remove the submissions this run finished with.
 Run this if the pull succeeded. It deletes submissions that were published, skipped, not approved, or
 held back as a duplicate of a published event (`RUN/held.json`). An approved submission whose
-calendar create failed stays pending for the next run.
+calendar create failed stays pending for the next run, and so does a submission the visitor edited
+after the pull (it is reported as changed since pull and comes back next run under a new id).
 
 ```
 node ingest/submissions.mjs done RUN

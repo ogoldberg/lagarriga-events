@@ -124,12 +124,13 @@ test("pull paginates, takes oldest, expires past entries, and can be retried", a
     assert.equal(token, store);
     return cursor ? { blobs: blobs.slice(0, 1) } : { blobs: blobs.slice(1), hasMore: true, cursor: "next" };
   };
-  stubs.get = async (name, { access, token }) => {
+  stubs.get = async (name, { access, token, useCache }) => {
     assert.equal(access, "private");
     assert.equal(token, store);
+    assert.equal(useCache, false, "pull must read the latest version, not a CDN copy");
     const item = items.find(s => pathnameOf(s) === name);
     assert.ok(item);
-    return { statusCode: 200, stream: new Response(JSON.stringify(item)).body };
+    return { statusCode: 200, stream: new Response(JSON.stringify(item)).body, blob: { etag: `etag-${item.id}` } };
   };
   const deleted = [];
   stubs.del = async (names, { token }) => { assert.equal(token, store); deleted.push(...names); };
@@ -147,6 +148,7 @@ test("pull paginates, takes oldest, expires past entries, and can be retried", a
   assert.equal(run.candidates[1].sameDayOnCalendar[0].source, "submission:sub-20261211-deadbeef");
   assert.equal((await readCalendar(today)).known.size, 0);
   assert.deepEqual(await json(dir, `candidates/${items[0].id}.json`), run.candidates[1]);
+  assert.equal(run.candidates[1].etag, `etag-${items[0].id}`, "pull records the version it read");
   assert.deepEqual(deleted, [pathnameOf(items[2])]);
   await pull(dir, 1, store, today);
   assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, items[0].id]);
@@ -167,10 +169,12 @@ test("pull removes later idempotency copies and includes same-day feed and submi
   stubs.list = async () => ({ blobs: Array.from(blobs, ([pathname, item]) => ({
     pathname, uploadedAt: new Date(item.receivedAt),
   })) });
-  stubs.get = async pathname => ({ statusCode: 200, stream: new Response(JSON.stringify(blobs.get(pathname))).body });
+  stubs.get = async pathname => ({
+    statusCode: 200, stream: new Response(JSON.stringify(blobs.get(pathname))).body, blob: { etag: "v1" },
+  });
   const deleted = [];
   stubs.del = async names => {
-    for (const name of names) {
+    for (const name of [names].flat()) {
       deleted.push(name);
       blobs.delete(name);
     }
@@ -202,7 +206,9 @@ test("pull reports bad pathnames, JSON, and impossible dates while keeping valid
     [pathnameOf(valid), JSON.stringify(valid)],
   ];
   stubs.list = async () => ({ blobs: entries.map(([pathname], i) => ({ pathname, uploadedAt: new Date(i) })) });
-  stubs.get = async pathname => ({ statusCode: 200, stream: new Response(entries.find(([name]) => name === pathname)[1]).body });
+  stubs.get = async pathname => ({
+    statusCode: 200, stream: new Response(entries.find(([name]) => name === pathname)[1]).body, blob: { etag: "v1" },
+  });
   stubs.del = async () => assert.fail("Malformed submissions must be left available for inspection");
   t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
   const report = await pull(dir, 15, store, today);
@@ -211,10 +217,12 @@ test("pull reports bad pathnames, JSON, and impossible dates while keeping valid
   assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, valid.id]);
 });
 
+const pulled = async s => ({ ...await candidateOf(s, new Map()), etag: `etag-${s.id}` });
+
 test("done deletes only submissions with a matching add or skip draft", async t => {
   const dir = await runDir(t);
   const items = [1, 2, 3, 4, 5].map(n => submission(n));
-  const candidates = await Promise.all(items.map(s => candidateOf(s, new Map())));
+  const candidates = await Promise.all(items.map(pulled));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: [townCandidate, ...candidates] }));
   for (const [id, draft] of [
     ["official", { decision: "add" }],
@@ -223,17 +231,19 @@ test("done deletes only submissions with a matching add or skip draft", async t 
     [items[2].id, { decision: "skip", permanent: false }],
     [items[3].id, { id: "other", decision: "add" }],
   ]) await writeFile(path.join(dir, "drafts", id + ".json"), JSON.stringify({ id, ...draft }));
-  stubs.del = async (names, options) => {
-    assert.deepEqual(names, items.slice(0, 3).map(pathnameOf));
-    assert.deepEqual(options, { token: store });
+  const deleted = [];
+  stubs.del = async (name, options) => {
+    deleted.push(name);
+    assert.deepEqual(options, { ifMatch: `etag-${items.find(s => pathnameOf(s) === name).id}`, token: store });
   };
   assert.equal(await done(dir, store), 3);
+  assert.deepEqual(deleted, items.slice(0, 3).map(pathnameOf));
 });
 
 test("done keeps an approved submission unless it was published or held as a duplicate of a published event", async t => {
   const dir = await runDir(t);
   const items = [1, 2, 3, 4, 5, 6].map(n => submission(n));
-  const candidates = await Promise.all(items.map(s => candidateOf(s, new Map())));
+  const candidates = await Promise.all(items.map(pulled));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: [townCandidate, ...candidates] }));
   const event = id => ({
     summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
@@ -257,8 +267,97 @@ test("done keeps an approved submission unless it was published or held as a dup
   await writeFile(path.join(dir, "held.json"), JSON.stringify({
     [heldPublished]: { duplicates: "official" }, [heldUnpublished]: { duplicates: kept },
   }));
-  let deleted;
-  stubs.del = async names => { deleted = names; };
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
   assert.equal(await done(dir, store), 4);
   assert.deepEqual(deleted, [items[0], items[1], items[4], items[5]].map(pathnameOf));
+});
+
+// A blob store that versions each record, as Vercel Blob does with ETags.
+function versionedStore(entries) {
+  const blobs = new Map(entries.map(item => [`submissions/${item.ipHash}/${item.idempotencyId}.json`, { item, etag: "v1" }]));
+  stubs.list = async () => ({ blobs: [...blobs.keys()].map((pathname, i) => ({ pathname, uploadedAt: new Date(i) })) });
+  stubs.get = async (pathname, { useCache }) => {
+    assert.equal(useCache, false);
+    const blob = blobs.get(pathname);
+    return blob ? { statusCode: 200, stream: new Response(JSON.stringify(blob.item)).body, blob: { etag: blob.etag } } : null;
+  };
+  return blobs;
+}
+
+test("done keeps a submission the visitor edited after pull, and deletes the unchanged ones", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const [edited, unchanged] = [1, 2].map(n => ({ ...submission(n), idempotencyId: `edit-key-${n}` }));
+  const blobs = versionedStore([edited, unchanged]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch, token }) => {
+    assert.equal(token, store);
+    assert.equal(typeof pathname, "string");
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  await pull(dir, 15, store, today);
+  // The visitor edits the first one (the API gives an edit a new id) after this run read it.
+  const editedPath = "submissions/001122334455/edit-key-1.json";
+  const revision = { ...edited, id: "sub-20261211-0000000e", revises: edited.id, title: "Edited concert" };
+  blobs.set(editedPath, { item: revision, etag: "v2" });
+  for (const s of [edited, unchanged]) {
+    await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  }
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, ["submissions/001122334455/edit-key-2.json"]);
+  assert.equal(blobs.get(editedPath).item.title, "Edited concert");
+  assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" ")) &&
+    call.arguments.join(" ").includes(editedPath)));
+});
+
+test("done keeps a submission whose pulled version is unknown", async t => {
+  const dir = await runDir(t);
+  const s = { ...submission(1), idempotencyId: "no-etag-key" };
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: [await candidateOf(s, new Map())],
+  }));
+  await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  stubs.del = async () => assert.fail("a submission must not be deleted without the version pull read");
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 0);
+  assert.match(errors.mock.calls[0].arguments.join(" "), /no stored version/);
+});
+
+test("done keeps a candidate whose draft is unreadable, names the file, and cleans up the others", async t => {
+  const dir = await runDir(t);
+  const [bad, good] = [1, 2].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([bad, good].map(pulled)),
+  }));
+  await writeFile(path.join(dir, "drafts", `${bad.id}.json`), "{invalid");
+  await writeFile(path.join(dir, "drafts", `${good.id}.json`), JSON.stringify({ id: good.id, decision: "skip", reason: "processed" }));
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [pathnameOf(good)]);
+  assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(path.join(dir, "drafts", `${bad.id}.json`))));
+});
+
+test("done fails loudly on a delete error after trying the other submissions", async t => {
+  const dir = await runDir(t);
+  const [broken, fine] = [1, 2].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([broken, fine].map(pulled)),
+  }));
+  for (const s of [broken, fine]) {
+    await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  }
+  const deleted = [];
+  stubs.del = async name => {
+    if (name === pathnameOf(broken)) throw new Error("store unavailable");
+    deleted.push(name);
+  };
+  await assert.rejects(done(dir, store), new RegExp(`${pathnameOf(broken)}: store unavailable`));
+  assert.deepEqual(deleted, [pathnameOf(fine)]);
 });

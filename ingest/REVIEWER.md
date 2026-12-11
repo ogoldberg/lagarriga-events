@@ -41,7 +41,9 @@ When the same event is in this run, prefer the town-hall candidate or the earlie
 `RUN/candidates.json` and reject drafts to add the other submissions. Reject a duplicate, joke,
 business advertisement, spam, offensive content, or a draft that publishes a private person's
 contact details. If the submitted link describes a different event, date, place, or otherwise
-contradicts the submission, reject the draft. When in doubt, reject it.
+contradicts the submission, reject the draft. When in doubt, reject it. A submission with `revises`
+is the visitor's edit of the submissions with those ids; an event already on the calendar with one of
+those ids as its source is a duplicate.
 
 Verify that `[meta] source` equals `submission:<id>` and that `[links] web` is present exactly when
 the candidate has a URL. The URL must match the candidate's link exactly.

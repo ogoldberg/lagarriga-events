@@ -57,9 +57,10 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   const malformed = [];
   for (const blob of blobs) {
     const { pathname } = blob;
-    const result = await get(pathname, { access: "private", token });
+    const result = await get(pathname, { access: "private", useCache: false, token });
     if (!result) continue;
-    if (result.statusCode !== 200 || !result.stream) throw new Error(`could not read ${pathname}`);
+    if (result.statusCode !== 200 || !result.stream || !result.blob?.etag) throw new Error(`could not read ${pathname}`);
+    const { etag } = result.blob;
     const text = await new Response(result.stream).text();
     let submission;
     try {
@@ -84,7 +85,7 @@ export async function pull(dir, max, token, today = todayMadrid()) {
     if (submission.date < today) remove.push(pathname);
     else if (taken.length + picked.length < max && !seen.has(submission.id)) {
       seen.add(submission.id);
-      picked.push(submission);
+      picked.push({ submission, etag });
     }
   }
   if (remove.length) await del(remove, { token });
@@ -92,8 +93,9 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   if (picked.length) {
     // Submissions are accepted up to 365 days ahead. The public listing has a shorter window.
     const { byDay } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
-    for (const submission of picked) {
-      run.candidates.push(await candidateOf(submission, byDay));
+    // etag: the stored version this run read. `done` deletes the record only if it is still that version.
+    for (const { submission, etag } of picked) {
+      run.candidates.push({ ...await candidateOf(submission, byDay), etag });
     }
   }
   for (const candidate of run.candidates) {
@@ -120,37 +122,59 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 // published ones, and approved ones that publish-list held back as a duplicate of a published event
 // (held.json). An approved submission that was not published (its create failed, or the publish
 // step did not run) stays pending for the next run, as does one whose draft or review is unreadable.
+// A record is deleted only if it is still the version pull read (its etag): a visitor who edits the
+// form after pull overwrites the record with a new id (api/submit.js), and that edit stays pending
+// for the next run, which drafts and reviews it as a new submission.
 export async function done(dir, token) {
-  const { del } = await import("@vercel/blob");
+  const { del, BlobPreconditionFailedError } = await import("@vercel/blob");
   const { report, candidates } = await readJson(dir, "candidates.json");
   const published = await readRunState(dir, "published.json");
   const held = await readRunState(dir, "held.json");
-  const processed = [];
+  let deleted = 0;
+  const failures = [];
   for (const c of candidates) {
     if (c.kind !== "submission" || c.id !== c.submission?.id) continue;
-    const pathname = pathnameOf(c.submission);
-    const draft = await readJson(dir, `drafts/${c.id}.json`).catch(err => {
-      if (err.code !== "ENOENT") throw err;
-      return null;
-    });
-    if (draft?.id !== c.id || !["add", "skip"].includes(draft.decision)) continue;
-    if (draft.decision === "add" && !published[c.id]) {
-      let why;
-      try {
-        ({ why } = await judge(dir, report.today, c, c.id));
-      } catch (err) {
-        console.error(`kept ${c.id}: ${err.message}`);
-        continue;
-      }
-      if (why === null && !published[held[c.id]?.duplicates]) {
-        console.error(`kept ${c.id}: approved but not published`);
-        continue;
-      }
+    const draftPath = path.join(dir, "drafts", `${c.id}.json`);
+    let pathname;
+    try {
+      pathname = pathnameOf(c.submission);
+      if (!await finished(dir, report.today, c, published, held)) continue;
+    } catch (err) {
+      console.error(`kept ${c.id} (${draftPath}): ${err.message}`);
+      continue;
     }
-    processed.push(pathname);
+    if (typeof c.etag !== "string" || !c.etag) {
+      console.error(`kept ${c.id}: no stored version recorded by pull for ${pathname}`);
+      continue;
+    }
+    try {
+      await del(pathname, { ifMatch: c.etag, token });
+      deleted++;
+    } catch (err) {
+      if (err instanceof BlobPreconditionFailedError)
+        console.error(`kept ${c.id}: ${pathname} changed since pull (edited by the visitor); it stays pending`);
+      else failures.push(`${pathname}: ${err.message}`);
+    }
   }
-  if (processed.length) await del(processed, { token });
-  return processed.length;
+  if (failures.length) throw new Error(`deleted ${deleted}, could not delete ${failures.join("; ")}`);
+  return deleted;
+}
+
+// Whether this run finished with a submission candidate. Throws when its draft or review is unreadable.
+async function finished(dir, today, c, published, held) {
+  const draft = await readJson(dir, `drafts/${c.id}.json`).catch(err => {
+    if (err.code === "ENOENT") return null;
+    throw err;
+  });
+  if (draft?.id !== c.id || !["add", "skip"].includes(draft.decision)) return false;
+  if (draft.decision === "add" && !published[c.id]) {
+    const { why } = await judge(dir, today, c, c.id);
+    if (why === null && !published[held[c.id]?.duplicates]) {
+      console.error(`kept ${c.id}: approved but not published`);
+      return false;
+    }
+  }
+  return true;
 }
 
 async function main() {

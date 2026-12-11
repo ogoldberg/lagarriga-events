@@ -64,7 +64,9 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
 
 test("publish-list emits only approved drafts whose approval matches the current draft", async () => {
   const ok = event();
-  const edited = event("A variety show. Edited after approval.");
+  // A different title, so the stale draft is not also held back as a duplicate of "approved".
+  const edited = { ...event("A puppet show. Edited after approval."),
+    summary: "Puppet Show | Espectacle de titelles | Espectáculo de títeres" };
   const dir = await runDir({
     approved: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
     stale: { draft: edited, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },

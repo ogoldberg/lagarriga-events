@@ -41,6 +41,19 @@ test("a title contained in another is the same event only when it is long enough
     draft("Market | Firal de Nadal 2026 | Mercado")), false);
 });
 
+test("title containment boundaries: at least 3 words, at least 60% of the longer title, whole words", () => {
+  const draft = (summary, startTime = "2026-12-20T18:00:00") => ({ summary, startTime });
+  // 2 of 3 words: enough share, too few words.
+  assert.equal(sameEvent(draft("Nativity | Pessebre vivent | Belén"),
+    draft("Living scene | Pessebre vivent 2026 | Escena")), false);
+  // 3 of 5 words: exactly 60%.
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadal la Garriga | Mercado")), true);
+  // "Nadal" is not the word "Nadalenc".
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadalenc 2026 | Mercado")), false);
+});
+
 const RSS = `<rss><channel>
 <atom:link rel="self" href="https://www.x.cat/rss/12?page=1" type="application/rss+xml" />
 <atom:link rel="next" href="https://www.x.cat/rss/12?page=2"/>

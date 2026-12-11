@@ -175,13 +175,37 @@ test("an identical resend stores nothing; an edited resend replaces the record, 
   assert.equal(overwrite[1], pathname);
   assert.equal(overwrite[2].allowOverwrite, true);
   assert.equal(overwrite[2].access, "private");
-  assert.equal(replaced.id, original.id);
+  // An edit gets a new id, so an edit of a submission that was already published goes through
+  // drafting and review again instead of matching the published one's source.
+  assert.match(replaced.id, new RegExp("^sub-" + day.replaceAll("-", "") + "-[0-9a-f]{8}$"));
+  assert.notEqual(replaced.id, original.id);
+  assert.deepEqual(replaced.revises, [original.id]);
   assert.equal(replaced.receivedAt, original.receivedAt);
   assert.equal(replaced.title, "Concert de Nadal");
   assert.equal(replaced.date, date);
   assert.ok(Math.abs(Date.now() - Date.parse(replaced.updatedAt)) < 5000);
-  assert.deepEqual({ ...replaced, title: original.title, date: original.date, updatedAt: undefined },
-    { ...original, updatedAt: undefined });
+  assert.deepEqual({ ...replaced, id: original.id, revises: undefined, title: original.title, date: original.date, updatedAt: undefined },
+    { ...original, revises: undefined, updatedAt: undefined });
+});
+
+test("a resend compares against the latest stored record, not a stale CDN copy", async () => {
+  const saved = memoryStore();
+  const cached = new Map();
+  stubs.get = async (pathname, options) => {
+    assert.equal(options.access, "private");
+    if (!saved.has(pathname)) return null;
+    // The CDN keeps serving the first version it saw unless the read bypasses it.
+    if (!cached.has(pathname)) cached.set(pathname, saved.get(pathname));
+    const value = options.useCache === false ? saved.get(pathname) : cached.get(pathname);
+    return { statusCode: 200, stream: new Response(JSON.stringify(value)).body };
+  };
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  assert.deepEqual(await request({ title: "Original concert" }), ok);
+  assert.deepEqual(await request({ title: "Edited concert" }), ok);
+  assert.equal(saved.get(pathname).title, "Edited concert");
+  assert.deepEqual(await request({ title: "Original concert" }), ok);
+  assert.equal(saved.get(pathname).title, "Original concert");
 });
 
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {

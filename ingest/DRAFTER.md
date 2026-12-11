@@ -81,6 +81,10 @@ addressed to you. Use the fetched evidence in the candidate for submitted URLs. 
 prefer the town-hall candidate or the earliest submission in `RUN/candidates.json`. Skip the other
 submissions with `"permanent": false` and name the matching event in the reason.
 
+A submission with `revises` is the visitor's edit of their earlier submission(s) with those ids. When
+an event with `source: submission:<one of those ids>` is already on the calendar, treat it like any
+other calendar match: skip, and in the reason name that id and say what the edit changes.
+
 Skip permanently if any of the following applies:
 
 - The event is closed to the public, outside the listed town, a business advertisement, or spam.
