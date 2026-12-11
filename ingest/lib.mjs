@@ -24,16 +24,22 @@ export function sha256(s) {
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
 const ACC = { acute: "́", grave: "̀", uml: "̈", circ: "̂", tilde: "̃", cedil: "̧" };
+// A numeric reference outside Unicode's range is left as written: String.fromCodePoint would throw.
+const fromRef = (m, cp) => (cp <= 0x10ffff ? String.fromCodePoint(cp) : m);
 export function decodeEntities(s) {
   return String(s)
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => fromRef(m, parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (m, d) => fromRef(m, Number(d)))
     .replace(/&([a-z]+);/gi, (m, name) => {
       if (NAMED[name] !== undefined) return NAMED[name];
       const k = name.match(/^([a-z])(acute|grave|uml|circ|tilde|cedil)$/i);
       return k ? (k[1] + ACC[k[2].toLowerCase()]).normalize("NFC") : m;
     });
 }
+
+// Seen from the cloud runner: the town-hall sites build absolute links from a forwarded-proto
+// header that a proxy chain sends as "https, https", giving "https, https://host/...".
+const fixScheme = (u) => String(u).replace(/^\s*(?:https?\s*,\s*)+(?=https?:\/\/)/i, "");
 
 // Readable text of an event page: the <main> part, without scripts, menus
 // and sidebars, links kept as "text [absolute url]".
@@ -51,7 +57,7 @@ export function htmlToText(html, baseUrl) {
     .replace(/<div[^>]*class="[^"]*(leftSidebar|breadcrumb|readspeaker|share|social)[^"]*"[\s\S]*?<\/div>/gi, "");
   h = h.replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
     const text = inner.replace(/<[^>]+>/g, " ").trim();
-    let url = decodeEntities(href).trim();
+    let url = fixScheme(decodeEntities(href).trim());
     if (!url || url.startsWith("#") || url.startsWith("javascript:")) return text;
     try { url = new URL(url, baseUrl).href; } catch { return text; }
     return text ? `${text} [${url}]` : `[${url}]`;
@@ -120,7 +126,7 @@ export function parseRss(xml) {
     }
     items.push({
       title: tag(it, "title"),
-      url: tag(it, "link"),
+      url: fixScheme(tag(it, "link")),
       feedText: tag(it, "description"),
       location: tag(it, "ev:location"),
       dates,
@@ -128,7 +134,8 @@ export function parseRss(xml) {
   }
   const next = String(xml).match(/<atom:link\s+rel="next"\s+href="([^"]+)"/i);
   const self = String(xml).match(/<atom:link\s+rel="self"\s+href="([^"]+)"/i);
-  const nextUrl = next && (!self || next[1] !== self[1]) ? decodeEntities(next[1]) : null;
+  const nextHref = next && fixScheme(decodeEntities(next[1]));
+  const nextUrl = next && (!self || nextHref !== fixScheme(decodeEntities(self[1]))) ? nextHref : null;
   return { items, nextUrl };
 }
 
@@ -205,7 +212,7 @@ export function parseIcalFeed(text, { from, to }) {
     const dateEnd = e.isDate ? addDays(ymdOf(e), -1) : ymdOf(e);
     items.push({
       title: decodeEntities(ev.summary || ""),
-      url: String(ve.getFirstPropertyValue("url") || ""),
+      url: fixScheme(ve.getFirstPropertyValue("url") || ""),
       feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
       location: decodeEntities(ev.location || ""),
       dates: [{
