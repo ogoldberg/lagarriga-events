@@ -27,7 +27,8 @@
 - PostHog cookieless, same init as `public/index.html`.
 - No emojis in any JSON.
 - Every production deploy needs the owner's OK.
-- The per-chapter "Report a mistake" link is not in this plan; the corrections plan adds it.
+- The per-chapter "Report a mistake" link is added to the renderer by corrections plan Task C3, tested there on this plan's Part A fixtures. Task B5 starts only after C3 is merged, so the committed `public/history.html` is generated with the links from the start; B5 and B6 verify them on the production page.
+- Claim checks cover every statement the page makes, in all three languages: paragraphs, list items, the overview intro, every timeline entry as a whole (its year included), and every heading and image caption that states a fact.
 
 ## Review Focus
 
@@ -36,6 +37,8 @@
 3. A note cited in two paragraphs gets one number and one entry. Test: Task A2 `reuses one number for a repeated note`.
 4. A stored `lge.lang` of `fr`, or a localStorage that throws (Safari private mode), must fall back to the browser language or English without breaking the page. Test: Task A2 `language script survives bad storage`.
 5. Source URLs containing `'`, `%` and `&` (the cdh.lagarriga.cat PDFs) must survive into `href` unchanged except for `&` -> `&amp;`. Test: Task A2 `escapes text and attributes`.
+6. A timeline year changed while its text keeps a valid note, or a heading or caption that states a date with only an image credit, must fail validation. Tests: Task A1 `timeline year not in a cited fact`, `heading with a claim needs a note`, `caption without note or label`.
+7. With JavaScript disabled, all three languages are readable, each block labelled with its language. Test: Task A2 `without JavaScript all three languages show, labelled`.
 
 ---
 
@@ -52,7 +55,7 @@
 `{"id": "crat2022", "title": "...", "author": "..." | null, "publisher": "...", "year": "2022" | null, "url": "https://...", "lang": "ca", "kind": "primary|scholarly|heritage|official|encyclopedia|news|wikipedia"}`
 
 `history/content/images.json`: array of
-`{"id": "doma-tower", "file": "doma-tower.jpg", "width": 1600, "height": 1067, "sourceUrl": "https://commons.wikimedia.org/wiki/File:...", "author": "...", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "alt": {"en","ca","es"}, "caption": {"en","ca","es"}}`
+`{"id": "doma-tower", "file": "doma-tower.jpg", "width": 1600, "height": 1067, "sourceUrl": "https://commons.wikimedia.org/wiki/File:...", "author": "...", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "alt": {"en","ca","es"}}` (alt text only; captions belong to the figure block in the chapter, where they can cite notes)
 
 `history/content/chapters/<NN>-<id>.json`:
 ```json
@@ -60,12 +63,19 @@
  "notes": {"a": {"source": "costhuma2024", "facts": ["F-..."], "locator": {"en": "p. 3", "ca": "p. 3", "es": "p. 3"}}},
  "blocks": [
    {"type": "p", "text": {"en": "Text {a}.", "ca": "Text {a}.", "es": "Text {a}."}},
-   {"type": "h3", "text": {"en": "...", "ca": "...", "es": "..."}},
+   {"type": "h3", "text": {"en": "The 1939 bombing {a}", "ca": "...{a}", "es": "...{a}"}},
+   {"type": "h3", "label": true, "text": {"en": "Daily life", "ca": "...", "es": "..."}},
    {"type": "ul", "items": [{"en": "... {a}", "ca": "... {a}", "es": "... {a}"}]},
-   {"type": "figure", "image": "doma-tower"}
+   {"type": "figure", "image": "doma-tower", "caption": {"en": "The bell tower of la Doma, rebuilt in 1573 {b}", "ca": "... {b}", "es": "... {b}"}}
  ]}
 ```
 `history/content/overview.json`: `{"title": {..}, "intro": {..}, "notes": {..}, "blocks": [..same p/ul only..], "timeline": [{"year": "966", "chapter": "medieval", "text": {"en": "... {a}", ..}}]}`; the intro and timeline markers resolve against the overview's `notes`. The overview's order, for both validation and note numbering, is: intro, then blocks, then timeline (the order the page shows them).
+
+Claims and citations, for every field the page shows:
+- p text, ul items, the overview intro and timeline text: at least one marker per language, the same marker set in every language.
+- h3 text and figure captions: either cite at least one note per language (same set in every language) or carry `"label": true`, meaning the text only names a topic or shows a picture and asserts nothing. A `label: true` text may contain no digit in any language (a date or number is a claim); the claim checker (B4, B5) also confirms each label asserts nothing (no date, number, cause, attribution or ranking). A figure without a caption shows only the credit.
+- A timeline entry is one claim: its `year` together with its text. The `year` must appear verbatim in the `claim` of at least one fact cited by that entry's notes, so a changed year with an unchanged note fails validation; the claim checker reads the year and the text together.
+- The title, alt text, note locators and credit line are not claims and need no note (alt text describes the image only; anything factual about it goes in the caption).
 
 Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (book titles). Everything else is literal text and is escaped.
 
@@ -77,7 +87,7 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
 
 **Files:**
 - Create: `history/lib/load.mjs`, `history/lib/validate.mjs`
-- Create: `test/fixtures/history/` (a valid minimal content set: overview, two chapters `before` and `war`, three sources, one image, `facts.json`, and `img/doma-tower.jpg` as a 1x1 JPEG)
+- Create: `test/fixtures/history/` (a valid minimal content set: overview with an intro and a timeline entry for year `966` whose cited fact's `claim` contains `966`, two chapters `before` and `war` (`war` has an h3 citing a note, a `label: true` h3 and a figure whose caption cites a note), three sources, one image, `facts.json`, and `img/doma-tower.jpg` as a 1x1 JPEG)
 - Test: `test/history-validate.test.mjs`
 
 **Interfaces:**
@@ -100,9 +110,15 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
   - `figure with unknown image` -> `/unknown image/`
   - `lists need notes per item` (a `ul` item without marker) -> `/item 0.*no note/`
   - `overview intro needs a note` (strip markers from the intro's ca text) -> `/intro.*ca.*no note/`
+  - `heading with a claim needs a note` (an h3 `The 1939 bombing` with no marker and no `label`) -> `/block \d+.*h3.*no note/`
+  - `label text may not contain digits` (an h3 with `label: true` and `1939` in its es text) -> `/label.*es.*digit/`
+  - `caption without note or label` (a figure caption with no marker and no `label`) -> `/figure.*caption.*no note/`
+  - `caption cites different notes across languages` (en `{b}`, ca `{a}`) -> `/caption.*different notes/`
+  - `timeline year not in a cited fact` (change the fixture's timeline year `966` to `967`, notes unchanged) -> `/timeline 0.*year 967.*no cited fact/`
+  - `image caption outside the chapter is refused` (a `caption` key in `images.json`) -> `/images.*caption/`
 
 - [ ] **Step 2: Run** `node --test test/history-validate.test.mjs`. Expected: FAIL, module not found.
-- [ ] **Step 3: Implement** `load.mjs` (reads JSON with `fs.readFileSync`, chapter files matched by `/^\d\d-[a-z0-9-]+\.json$/`, a JSON parse error rethrown with the file name) and `validate.mjs` (pure; collects every error rather than stopping at the first). h3 and figure blocks need no notes; p, ul items, the overview intro and timeline text need at least one marker per language and the same marker set in every language.
+- [ ] **Step 3: Implement** `load.mjs` (reads JSON with `fs.readFileSync`, chapter files matched by `/^\d\d-[a-z0-9-]+\.json$/`, a JSON parse error rethrown with the file name) and `validate.mjs` (pure; collects every error rather than stopping at the first). It applies the "Claims and citations" rules above to every field: p, ul items, the overview intro and timeline text need at least one marker per language and the same marker set in every language; h3 text and figure captions need the same unless `label: true` (then no digits); each timeline year must appear in a cited fact's `claim`.
 - [ ] **Step 4: Run** `npm test`. Expected: all pass.
 - [ ] **Step 5: Commit** `Add the history content loader and validator`.
 
@@ -118,11 +134,12 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
 - Produces: `renderHistory(content) -> string` (whole HTML document; deterministic: same input, byte-identical output; no dates or random ids); `scripts/build-history.mjs [--content DIR] [--facts FILE] [--out FILE]` defaulting to `history/content`, `docs/history/facts.json`, `public/history.html`; it runs `validateHistory` first and exits 1 printing every error without writing anything.
 
 Rendering decisions:
-- Each p/li/h3/title/caption is emitted once per language as sibling elements with `data-lang="xx" lang="xx"`. CSS shows only `html[data-show=xx] [data-lang=xx]`; `<html lang="en" data-show="en">` is the no-JS default.
-- Markers become `<sup class="nref"><a href="#<chapter>-n<k>">k</a></sup>`. `k` counts per chapter (overview uses id `overview`), by first appearance in the English text of that chapter, blocks in order; in the overview the intro comes first and the timeline last. A repeated key reuses its number, and a note cited only in the timeline still gets a number and a notes entry.
+- Each p/li/h3/title/caption/timeline text/note locator is emitted once per language as sibling elements with `data-lang="xx" lang="xx"`.
+- Without JavaScript all three languages are readable: the HTML is `<html lang="en">` with no `data-show`, and by default `page.css` hides no language block. Each block is labelled with its language by a CSS rule scoped to the no-JS state (`html:not([data-show]) [data-lang=en]::before { content: "EN" }`, likewise `CA`, `ES`, styled as a small tag), and the `.langs` buttons are hidden in that state because they need JavaScript. `page.js` sets `data-show`; only then do the rules `html[data-show=en] [data-lang]:not([data-lang=en]) { display: none }` (and the same for `ca`, `es`) show just the chosen language, and the labels disappear. No other rule hides a `[data-lang]` element.
+- Markers become `<sup class="nref"><a href="#<chapter>-n<k>">k</a></sup>`. `k` counts per chapter (overview uses id `overview`), by first appearance in the English text of that chapter, blocks in order; h3 and figure-caption markers count in their block's position; in the overview the intro comes first and the timeline last. A repeated key reuses its number, and a note cited only in the timeline still gets a number and a notes entry.
 - After each chapter: `<ol class="notes">`, one `<li id="<chapter>-n<k>">` per note: the locator per language, then a link `<a href="#src-<sourceId>">` to the source list.
 - Chapter: `<section class="chapter" id="<id>">` with `<h2>` titles. Overview first (`id="overview"`) with the timeline strip as an `<ol class="timeline">` of `<li><a href="#<chapter>">year</a> text</li>`, then a chapter table of contents.
-- Figures: one `<img src="/history/img/<file>" loading="lazy" width height alt="<en alt>" data-alt-ca data-alt-es>`; captions per language; a credit line `Author, <a href=licenceUrl>licence</a>, <a href=sourceUrl>source</a>`.
+- Headings: `<h3>` per language with their note markers rendered as in paragraphs. Figures: one `<img src="/history/img/<file>" loading="lazy" width height alt="<en alt>" data-alt-ca data-alt-es>`; the block's caption per language with its note markers; a credit line `Author, <a href=licenceUrl>licence</a>, <a href=sourceUrl>source</a>`.
 - End sections: `<section id="sources">` (only sources cited anywhere, sorted by title, each `<li id="src-<id>">` with author, title, publisher, year, link) and `<section id="credits">` (every image used).
 - Header: same band, fonts, `:root` palette and `.langs` buttons as `public/index.html` (copy those rules into `page.css`), a link back to `/` labelled per language ("Events" / "Agenda" / "Agenda"). Same PostHog snippet and init as `index.html`.
 - `page.js`: picks `lge.lang` from localStorage if it is one of `LANGS`, else `navigator.language` prefix if in `LANGS`, else `en`; every localStorage access in try/catch; sets `data-show` and `<html lang>`, swaps `img.alt` from `data-alt-<lang>` (English from a `data-alt-en` copy), stores the choice on button click, and calls `posthog.capture("language_changed", {to, page: "history"})` when PostHog is present.
@@ -132,6 +149,9 @@ Rendering decisions:
   - `every internal link resolves`: collect all `href="#x"` and all `id="x"`; every href target exists.
   - `each chapter is a section with its anchor and three titles`: `id="war"` present; inside it `<h2` with `data-lang="en"`, `"ca"`, `"es"`.
   - `numbers notes by first appearance in English`: fixture paragraph en `A {b} B {a}`, ca `A {a} B {b}`; in the rendered `war` section the en paragraph shows `>1<` before `>2<` linking `#war-n1` for b; the ca paragraph links `{a}` to `#war-n2`.
+  - `heading and caption notes`: a fixture h3 citing `{a}` and a figure caption citing `{b}` link to existing `#war-n<k>` entries in all three languages, numbered in block order; a `label: true` heading has no `nref`.
+  - `timeline entry shows its year and notes`: each timeline `<li>` holds the year linked to its chapter, the text and its note links, in all three languages.
+  - `without JavaScript all three languages show, labelled`: the rendered `<html>` has no `data-show`; every rule in `page.css` that sets `display: none` on a selector containing `[data-lang` starts with `html[data-show=`; `page.css` has `::before` label rules for `en`, `ca` and `es` scoped to `html:not([data-show])`; and the `.langs` buttons are hidden only under `html:not([data-show])`.
   - `overview intro and timeline notes`: an intro marker links to `#overview-n1` in all three languages; a note cited only in the timeline links to an existing `#overview-n<k>` entry in all three languages.
   - `reuses one number for a repeated note`: `{a}` in two paragraphs -> exactly one `id="war-n1"`, two `href="#war-n1"` per language.
   - `escapes text and attributes`: fixture text `l'Església & <b>Doma</b>` renders as `l&#39;Església &amp; &lt;b&gt;Doma&lt;/b&gt;`; source URL `https://cdh.lagarriga.cat/x/14_El%20termalisme%20i%20l%27evoluci%C3%B3.pdf?a=1&b=2` appears as `href="https://cdh.lagarriga.cat/x/14_El%20termalisme%20i%20l%27evoluci%C3%B3.pdf?a=1&amp;b=2"`.
@@ -143,7 +163,7 @@ Rendering decisions:
   - `build refuses invalid content`: run `scripts/build-history.mjs` on a broken copy of the fixture with `--out` in a temp dir; exit code 1, stderr lists the error, output file not created.
 - [ ] **Step 2: Run** `node --test test/history-render.test.mjs`. Expected: FAIL.
 - [ ] **Step 3: Implement** `render.mjs`, `page.css`, `page.js`, `scripts/build-history.mjs`, and the package script.
-- [ ] **Step 4: Run** `npm test`. Expected: all pass. Then `node scripts/build-history.mjs --content test/fixtures/history --facts test/fixtures/history/facts.json --out /tmp/h.html`, open it in a browser at 1280 px and 390 px wide, and check the language switch, notes links and timeline by eye.
+- [ ] **Step 4: Run** `npm test`. Expected: all pass. Then `node scripts/build-history.mjs --content test/fixtures/history --facts test/fixtures/history/facts.json --out /tmp/h.html`, open it in a browser at 1280 px and 390 px wide, and check the language switch, notes links and timeline by eye; then disable JavaScript and confirm all three languages show, each labelled.
 - [ ] **Step 5: Commit** `Render the history page from validated content`.
 
 ### Task A3: Routing and source link check
@@ -185,19 +205,22 @@ The steps below are research and writing, run by sub-agents with web access. Eac
 
 - [ ] **Step 1:** From the survey's 38 candidates pick at most two per chapter. For each, open the Commons (or other) file page and record author, licence and licence URL exactly as the page states; skip any whose licence is unclear.
 - [ ] **Step 2:** Download into a new empty scratch directory, then `sips -Z 1600 -s format jpeg -s formatOptions 80 <in> --out public/history/img/<id>.jpg`; record width and height from `sips -g pixelWidth -g pixelHeight`.
-- [ ] **Step 3:** Write `history/content/images.json` with alt and caption in English (ca/es come in B5). Commit `Add licensed history images`.
+- [ ] **Step 3:** Write `history/content/images.json` with alt text in English (ca/es come in B5); captions are written with the chapters in B4. Commit `Add licensed history images`.
 
 ### Task B4: Write the English text
 
-- [ ] **Step 1:** For each chapter with enough verified facts, a writer sub-agent writes `history/content/chapters/<NN>-<id>.json` in English only (put the English text in `en`; `ca` and `es` copy the English for now) and the overview with its timeline, using only verified facts, each paragraph citing the notes whose facts it uses. Disagreements are stated, with both sources. 600 to 1,200 words, fewer if the facts are thin.
-- [ ] **Step 2:** A fresh claim-checker sub-agent reads each English paragraph against the facts its notes cite and lists every phrase the facts do not support. Fix each one (cut or rewrite) and rerun until the list is empty. Keep its last report in `docs/history/verification.md` under "Text check".
+- [ ] **Step 1:** For each chapter with enough verified facts, a writer sub-agent writes `history/content/chapters/<NN>-<id>.json` in English only (put the English text in `en`; `ca` and `es` copy the English for now) and the overview with its timeline, using only verified facts, each paragraph, list item, intro and timeline entry citing the notes whose facts it uses. Each timeline year comes from a cited fact. Headings and figure captions either cite notes for what they state or are `label: true` and state nothing. Disagreements are stated, with both sources. 600 to 1,200 words, fewer if the facts are thin.
+- [ ] **Step 2:** A fresh claim-checker sub-agent reads every claim-bearing field in English against the facts its notes cite: paragraphs, list items, the overview intro, each timeline entry as a whole (year and text together), every heading and caption that cites notes; and it confirms that every `label: true` heading or caption asserts nothing. It lists every phrase, date or number the cited facts do not support. Fix each one (cut or rewrite) and rerun until the list is empty. Keep its last report in `docs/history/verification.md` under "Text check (en)", with the count of fields checked per kind.
 - [ ] **Step 3:** Commit `Write the history chapters in English`.
 
-### Task B5: Translate
+### Task B5: Translate and generate the page
 
-- [ ] **Step 1:** Translator sub-agents (one per language) translate `title`, `text`, `items`, `locator`, alt and caption into Catalan and Spanish, keeping every `{marker}` and every Catalan place name, adding nothing.
-- [ ] **Step 2:** A fresh reviewer per language compares each paragraph with the English and lists additions, omissions and unnatural phrasing; fix and repeat until clean.
-- [ ] **Step 3:** Run `node scripts/build-history.mjs`. Expected: exit 0 (the validator passes). Commit `Translate the history page into Catalan and Spanish` including the generated `public/history.html`.
+**Starts after:** corrections plan Task C3 is merged (it adds the per-chapter report link to the renderer). Rebase `feat/history-content` on main first.
+
+- [ ] **Step 1:** Translator sub-agents (one per language) translate `title`, `text`, `items`, timeline text, headings, captions, `locator` and alt into Catalan and Spanish, keeping every `{marker}`, every year and every Catalan place name, adding nothing.
+- [ ] **Step 2:** A fresh reviewer per language compares each field with the English and lists additions, omissions and unnatural phrasing; fix and repeat until clean.
+- [ ] **Step 3:** A fresh claim-checker per language (not the translator or the reviewer) repeats the B4 Step 2 check on the Catalan and Spanish text directly against the cited facts and their verbatim passages: every paragraph, list item, the intro, each timeline entry with its year, every heading and caption that cites notes, and every `label: true` text. Fix and rerun until its list is empty; keep its last report in `docs/history/verification.md` under "Text check (ca)" and "Text check (es)".
+- [ ] **Step 4:** Run `node scripts/build-history.mjs`. Expected: exit 0 (the validator passes). Check the generated page has one report link per chapter: `grep -c 'data-report=' public/history.html` equals the number of chapter files. Commit `Translate the history page into Catalan and Spanish` including the generated `public/history.html`.
 
 ### Task B6: Wire in, check and ship
 
@@ -205,10 +228,10 @@ The steps below are research and writing, run by sub-agents with web access. Eac
 - Modify: `public/index.html` (header link `<a class="subtop" href="/history" data-i="historyLink">`; `T.en.historyLink = "History of La Garriga"`, `T.ca.historyLink = "Història de la Garriga"`, `T.es.historyLink = "Historia de La Garriga"`)
 - Create: `test/history-page.test.mjs`
 
-- [ ] **Step 1: Write the tests:** `public/history.html is up to date` (equals `renderHistory(loadHistory("history/content", "docs/history/facts.json"))`); `the real content is valid` (`validateHistory` returns `[]`, with `imageExists` checking `public/history/img/`); `the events page links to /history in all languages` (index.html contains `href="/history"` and `T` from the existing vm harness in `test/page.test.mjs` has `historyLink` in en, ca, es).
+- [ ] **Step 1: Write the tests:** `public/history.html is up to date` (equals `renderHistory(loadHistory("history/content", "docs/history/facts.json"))`); `the real content is valid` (`validateHistory` returns `[]`, with `imageExists` checking `public/history/img/`); `the events page links to /history in all languages` (index.html contains `href="/history"` and `T` from the existing vm harness in `test/page.test.mjs` has `historyLink` in en, ca, es); `every chapter on the production page has a report link` (for each chapter in `history/content/chapters/`, its `section.chapter` in `public/history.html` contains `data-report="<id>"`).
 - [ ] **Step 2: Run** `npm test`; fix until all pass.
 - [ ] **Step 3:** Run `node scripts/check-history-links.mjs`; every source answers (replace or drop a dead source and its facts, then rebuild).
-- [ ] **Step 4:** `npm run build`, copy `.vercel/` from the main checkout, serve locally with `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes --scope oren-goldbergs-projects-c0a37bd5'`, screenshot `/history` and `/history#war` at 1280 and 390 px in each language, and check the events page link, the back link and that the chosen language carries over both ways.
+- [ ] **Step 4:** `npm run build`, copy `.vercel/` from the main checkout, serve locally with `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes --scope oren-goldbergs-projects-c0a37bd5'`, screenshot `/history` and `/history#war` at 1280 and 390 px in each language, and check the events page link, the back link and that the chosen language carries over both ways. With JavaScript disabled, confirm `/history` shows all three languages, each labelled. Send one report from a chapter's "Informa d'un error" link in Catalan, confirm the record in the Blob store with a script using `BLOB_READ_WRITE_TOKEN`, then delete it.
 - [ ] **Step 5:** Commit, open the PR, get a Codex review (Claude wrote this part), merge on APPROVE.
 - [ ] **Step 6:** Ask the owner before deploying. After the deploy, purge the CDN cache and open `https://agendalagarriga.org/history` to confirm.
 

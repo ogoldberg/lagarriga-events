@@ -68,20 +68,24 @@ The owner left the choice to me; A was chosen for those reasons.
 ### Writing and translation
 
 - The text is written in English from the verified facts, then translated into Catalan and Spanish. Translation adds nothing: each paragraph in every language carries the same note numbers.
+- Claim checking covers everything the page asserts, not only paragraphs: list items, the overview intro, each timeline entry as a whole (its year as well as its text), and any heading or image caption that states a fact. Such headings and captions cite notes like paragraphs do; a heading or caption that only names a topic or shows a picture is marked as a label and may not contain a date or number. A fresh checker reads every one of these against the cited facts, in English and again in Catalan and Spanish, before the page ships.
 - Place and institution names stay in Catalan in all three languages (for example Balneari Blancafort, Teatre de la Natura).
 - Sources are linked in their original language; the note text is translated.
 
 ### Page
 
 - `public/history.html`, self-contained like `index.html` (inline CSS and JS), reusing the events page's colours, type and the EN/CA/ES switch. The chosen language is shared with the events page through the existing `lge.lang` localStorage key, so a visitor's choice carries over.
-- All three languages are in the HTML (`[data-lang]` blocks), so the full text is readable without JavaScript and by search engines; JS shows the chosen one.
+- All three languages are in the HTML (`[data-lang]` blocks), so the full text is readable without JavaScript and by search engines. Without JavaScript the default CSS shows every language block, each labelled with its language (EN / CA / ES), and hides the language buttons; JavaScript then shows only the chosen language and removes the labels.
 - Images: resized copies stored under `public/history/img/` (no hotlinking), lazy-loaded, each with alt text in three languages and a visible credit line (author, licence, link to the Commons file page).
 - A link to the history page goes in the events page header; the history page links back.
 - PostHog page view, like the events page (cookieless).
 
 ### Checks (tests in `test/history.test.mjs`)
 
-- Every paragraph and list item in every language has at least one note, and the three languages carry the same note numbers in the same chapters.
+- Every paragraph, list item, overview intro and timeline entry in every language has at least one note, and the three languages carry the same note numbers in the same chapters.
+- Every heading and image caption either cites a note in every language or is marked as a label without digits.
+- Every timeline year appears in a fact cited by that entry.
+- Without JavaScript all three languages are visible and labelled (no default CSS rule hides a language block).
 - Every note points to an entry in the source list, and every source has a URL.
 - Every image has a credit with author, licence and source link, and alt text in all three languages.
 - Every chapter anchor exists in all three languages.
