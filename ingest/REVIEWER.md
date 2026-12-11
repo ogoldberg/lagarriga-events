@@ -38,7 +38,9 @@ match the supported facts, including the visitor's date and start time when supp
 Check that the event is plausible, open to the public, in the listed town, appropriate for a general
 audience, and free of private personal details. Check both `sameDayOnCalendar` and `sameDayInRun`.
 When the same event is in this run, prefer the town-hall candidate or the earliest submission in
-`RUN/candidates.json` and reject drafts to add the other submissions. Reject a duplicate, joke,
+`RUN/candidates.json`. Do not reject a draft to add one of the other submissions: write a `HOLD`
+verdict for it (below) with `duplicateOf` naming the preferred candidate, so it stays pending until the
+preferred event is really on the calendar. Reject a duplicate of an event already on the calendar, a joke,
 business advertisement, spam, offensive content, or a draft that publishes a private person's
 contact details. If the submitted link describes a different event, date, place, or otherwise
 contradicts the submission, reject the draft. When in doubt, reject it. A submission with `revises`
@@ -56,6 +58,10 @@ For each id get the draft's fingerprint: `node ingest/gate.mjs fingerprint RUN <
 ```json
 {"id": "<id>", "verdict": "APPROVE", "fingerprint": "<fingerprint>", "issues": []}
 ```
+or, only for a same-run duplicate of another candidate (see "Visitor submissions"),
+```json
+{"id": "<id>", "verdict": "HOLD", "duplicateOf": "<preferred candidate id>", "fingerprint": "<fingerprint>", "issues": ["<why they are the same event>"]}
+```
 or with `"verdict": "REJECT"` and `issues`: each one concrete and fixable, saying what is wrong and what
 the source says (for example: "start time 18:00 but the page says 18:30", "[es] says free entry; the
 sources give no price"). If the event should not be on the calendar at all, say so in the issues.
@@ -63,4 +69,4 @@ sources give no price"). If the event should not be on the calendar at all, say 
 The fingerprint ties your verdict to this exact draft: if the draft changes afterwards, your review no
 longer counts and it must be reviewed again.
 
-End with one line per id: `<id> APPROVE|REJECT <short note>`.
+End with one line per id: `<id> APPROVE|HOLD|REJECT <short note>`.

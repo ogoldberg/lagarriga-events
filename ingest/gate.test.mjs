@@ -50,7 +50,7 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     assert.match(result.stderr, /b-copy.*a-first/);
     const held = { "b-copy": { duplicates: "a-first", fingerprint: draftFingerprint(duplicate) } };
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
-    execFileSync("node", [GATE, "record", dir, "a-first", "created"], { encoding: "utf8" });
+    execFileSync("node", [GATE, "record", dir, "a-first", "created", draftFingerprint(first)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
     const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
@@ -189,7 +189,7 @@ test("a hold applies only to the draft it was recorded for", async () => {
   const dir = await runDir({ "a-first": approved(first), "b-copy": approved(duplicate) });
   try {
     assert.deepEqual(publishList(dir).map(o => o.id), ["a-first"]);
-    execFileSync("node", [GATE, "record", dir, "a-first", "created"], { encoding: "utf8" });
+    execFileSync("node", [GATE, "record", dir, "a-first", "created", draftFingerprint(first)], { encoding: "utf8" });
     // The held draft is revised into a different event and approved again, after publish-list ran.
     const revised = { ...first, summary: "Piano Concert | Concert de piano | Concierto de piano" };
     await writeFile(path.join(dir, "drafts", "b-copy.json"), JSON.stringify({ id: "b-copy", decision: "add", event: revised }));
@@ -238,7 +238,7 @@ test("publish-list emits two sessions of one event at distinct start times, and 
       await writeFile(path.join(dir, "candidates.json"), JSON.stringify(candidates));
     }
     assert.deepEqual(publishList(dir).map(o => o.id), ["a-morning", "b-evening"]);
-    execFileSync("node", [GATE, "record", dir, "a-morning", "created"], { encoding: "utf8" });
+    execFileSync("node", [GATE, "record", dir, "a-morning", "created", draftFingerprint(morning)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["b-evening"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), {});
   } finally {
@@ -285,6 +285,62 @@ test("a review with a missing, empty or non-string fingerprint is an error namin
     assert.equal(summary.status, 0, summary.stderr);
     for (const [id] of bad) assert.match(summary.stdout, new RegExp(`unreadable: .*${id}\\.json: has no fingerprint`));
     assert.doesNotMatch(summary.stdout, /different version|rejected by reviewer/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("record writes the draft publish-list sent, by its fingerprint, and refuses one it never listed", async () => {
+  const sent = event();
+  const revised = { ...sent, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ "a-first": approved(sent) });
+  try {
+    const [entry] = publishList(dir);
+    assert.equal(entry.fingerprint, draftFingerprint(sent));
+    // The draft is revised and approved again after the list was taken, and a newer list emits it.
+    await writeFile(path.join(dir, "drafts", "a-first.json"), JSON.stringify({ id: "a-first", decision: "add", event: revised }));
+    await writeFile(path.join(dir, "reviews", "a-first.json"), JSON.stringify({ id: "a-first", verdict: "APPROVE", fingerprint: draftFingerprint(revised) }));
+    assert.equal(publishList(dir)[0].fingerprint, draftFingerprint(revised));
+    for (const args of [[], ["0".repeat(64)]]) {
+      const refused = spawnSync("node", [GATE, "record", dir, "a-first", "created", ...args], { encoding: "utf8" });
+      assert.notEqual(refused.status, 0, args.join(" "));
+      assert.equal(await readFile(path.join(dir, "published.json"), "utf8").catch(() => null), null);
+    }
+    execFileSync("node", [GATE, "record", dir, "a-first", "created", entry.fingerprint], { encoding: "utf8" });
+    const recorded = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"))["a-first"];
+    assert.equal(recorded.eventId, "created");
+    assert.equal(recorded.fingerprint, draftFingerprint(sent));
+    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("a same-run duplicate is deferred with a hold, by the drafter or the reviewer, and shown as a duplicate", async () => {
+  const first = event();
+  const copy = { ...first, description: first.description.replace("A variety show.", "A variety show, again.") };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ "a-first": approved(first), "b-drafter": {}, "c-reviewer": { draft: copy } });
+  try {
+    const hold = { id: "b-drafter", decision: "hold", duplicateOf: "a-first", reason: "same show as a-first" };
+    await writeFile(path.join(dir, "drafts", "b-drafter.json"), JSON.stringify(hold));
+    await writeFile(path.join(dir, "reviews", "c-reviewer.json"), JSON.stringify({
+      id: "c-reviewer", verdict: "HOLD", duplicateOf: "a-first", fingerprint: draftFingerprint(copy), issues: ["same show as a-first"],
+    }));
+    const check = spawnSync("node", [GATE, "check", dir, "b-drafter"], { encoding: "utf8" });
+    assert.equal(check.status, 0, check.stdout + check.stderr);
+    for (const bad of [{ duplicateOf: "b-drafter" }, { duplicateOf: "nobody" }, { duplicateOf: undefined }, { reason: "" }]) {
+      await writeFile(path.join(dir, "drafts", "b-drafter.json"), JSON.stringify({ ...hold, ...bad }));
+      assert.notEqual(spawnSync("node", [GATE, "check", dir, "b-drafter"], { encoding: "utf8" }).status, 0, JSON.stringify(bad));
+    }
+    await writeFile(path.join(dir, "drafts", "b-drafter.json"), JSON.stringify(hold));
+    assert.deepEqual(publishList(dir).map(o => o.id), ["a-first"]);
+    const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.match(summary, /DUPLICATE: 2/);
+    assert.match(summary, /b-drafter duplicates a-first/);
+    assert.match(summary, /c-reviewer duplicates a-first/);
+    assert.doesNotMatch(summary, /SKIP/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

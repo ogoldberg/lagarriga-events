@@ -3,12 +3,15 @@
 //
 // When a submission Blob is deleted. Only for one of these, judged on THAT Blob alone:
 //   (a) its exact version (its own id, and the etag pull read) was recorded as published, in a valid
-//       published.json entry whose fingerprint is that of the version's currently approved draft;
+//       published.json entry whose fingerprint (that of the draft sent to Calendar, carried from the
+//       publish-list entry to `gate.mjs record`) is that of the version's currently approved draft;
 //   (b) its event date has passed (pull);
 //   (c) the run decided against it: the drafter's skip, or the reviewer's REJECT of its current draft.
 // No deletion is ever authorized by another Blob's state. A copy of the same form sent from another
 // IP is staged like any submission, and an approved draft that publish-list held back as a duplicate
-// of another event stays pending and expires with its date. Every delete is conditional on the
+// of another event stays pending and expires with its date, as does a same-run duplicate the drafter
+// or reviewer deferred with a hold: a hold is not a decision, and the next run skips the copy on its
+// own state once the preferred event is on the calendar. Every delete is conditional on the
 // version read, so an edit made after the read stays pending.
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -156,7 +159,8 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 
 // Deletes the submissions this run finished with (rules (a) and (c) at the top of this file).
 // Anything else stays pending for the next run: an approved submission that was not published (its
-// create failed, the publish step did not run, or publish-list held it as a duplicate), one with no
+// create failed, the publish step did not run, or publish-list held it as a duplicate), a same-run
+// duplicate held by the drafter or reviewer, one with no
 // draft or review yet, a draft that fails the format check or whose review is for another version,
 // and one whose draft or review file is unreadable or invalid (the error names the file). A record is
 // deleted only if it is still the version pull read (its etag), or a re-stamp of it by a resend with

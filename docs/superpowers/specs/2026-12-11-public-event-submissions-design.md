@@ -124,15 +124,18 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
   - `done <RUN>`: deletes the Blob file of every submission candidate that was published (its
-    `published.json` entry carries the fingerprint of its currently approved draft), has a skip
+    `published.json` entry carries the fingerprint of the draft sent to Calendar, passed from the
+    `publish-list` entry to `gate.mjs record`, and that equals its currently approved draft), has a skip
     draft, or has an add draft the reviewer rejected (a `REJECT` review whose fingerprint matches the
     current draft). No deletion is authorized by another Blob's state: an approved draft that
     `gate.mjs publish-list` held back as a duplicate (`RUN/held.json`, used by the summary) stays
-    pending and expires with its date. Everything else stays pending for the next run: an approved
+    pending and expires with its date, and so does a same-run duplicate the drafter deferred (a `hold`
+    draft) or the reviewer deferred (a `HOLD` review): the next run finds the preferred event on the
+    calendar and skips it, or drafts it again if the preferred one was not published. Everything else stays pending for the next run: an approved
     submission that was not published, one with no draft or review yet, a draft that fails the format check or
     whose review is for another version, and one whose draft or review file is present but unreadable
     or invalid (JSON `null`, a draft without a valid decision, an add draft without an event object, a
-    review without an `APPROVE` or `REJECT` verdict). A missing file is not an error; an invalid one is
+    review without an `APPROVE`, `REJECT` or `HOLD` verdict). A missing file is not an error; an invalid one is
     an error that names the file, and cleanup continues with the other candidates.
 - Draft format for a submission: `[meta] source: submission:<id>`; `[links] web: <link>` only when a
   link was given (no `web` line otherwise; the `[links]` block may then be empty). `checkDraft` must

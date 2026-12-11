@@ -361,6 +361,44 @@ test("an edit whose write loses the ETag race to an older edit reads again and s
   assert.deepEqual(overwrites.map(call => call[2].ifMatch), ["v1", "intermediate"]);
 });
 
+test("a newer edit whose initial create loses to an earlier create replaces it with the edited title", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  const storedPut = stubs.put;
+  let markOriginalParked, markEditAtPut, markOriginalWritten;
+  const originalParked = new Promise(resolve => { markOriginalParked = resolve; });
+  const editAtPut = new Promise(resolve => { markEditAtPut = resolve; });
+  const originalWritten = new Promise(resolve => { markOriginalWritten = resolve; });
+  // Both requests list the queue before either creates the record. The original (received first)
+  // writes first; the edit's create then fails because the record exists.
+  stubs.put = async (name, data, options) => {
+    const { title } = JSON.parse(data);
+    if (!options.allowOverwrite && title === "Original concert") {
+      markOriginalParked();
+      await editAtPut;
+      try {
+        return await storedPut(name, data, options);
+      } finally {
+        markOriginalWritten();
+      }
+    }
+    if (!options.allowOverwrite && title === "Edited concert") {
+      markEditAtPut();
+      await originalWritten;
+    }
+    return storedPut(name, data, options);
+  };
+  const original = request({ title: "Original concert" });
+  await originalParked;
+  await new Promise(resolve => setTimeout(resolve, 5));
+  const edited = request({ title: "Edited concert" });
+  assert.deepEqual(await Promise.all([original, edited]), [ok, ok]);
+  const stored = saved.get(pathname);
+  assert.equal(stored.title, "Edited concert");
+  assert.equal(stored.revises.length, 1);
+});
+
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {
   for (const invalid of [
     { title: "ab" }, { title: "x".repeat(121) }, { title: "<b>Concert</b>" },

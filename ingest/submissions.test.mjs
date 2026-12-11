@@ -642,6 +642,29 @@ test("done deletes a finished submission whose record a matching resend re-stamp
   assert.equal(blobs.get(editedPath).item.title, "Edited");
 });
 
+test("done keeps a record whose fields changed under the same id with a new ETag", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const s = { ...submission(1), idempotencyId: "same-id-key" };
+  const blobs = versionedStore([s]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  // The stored record now has the pulled id but other event fields: not a re-stamp of what was read.
+  blobs.set(keyPath(s), { item: { ...s, title: "Changed concert", updatedAt: "2026-12-11T12:00:00Z" }, etag: "v2" });
+  await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 0);
+  assert.deepEqual(deleted, []);
+  assert.equal(blobs.get(keyPath(s)).item.title, "Changed concert");
+  assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" "))));
+});
+
 test("pull gives a revision the earlier version already on the calendar on another day", async t => {
   const dir = await runDir(t);
   const earlierId = "sub-20261211-00000001";
@@ -766,28 +789,67 @@ test("publish-list refuses an approved draft that another candidate revises, and
   assert.match(result.stderr, new RegExp(`${d.id}.*${c.id}.*published`));
 });
 
-test("a held duplicate is never deleted, even when a publication is recorded for another version of the event it duplicates", async t => {
+test("a publication is recorded for the draft that was sent, so cleanup keeps a submission whose approved draft changed since", async t => {
   const dir = await runDir(t);
   const a = { ...submission(1), idempotencyId: "shared-key" };
   const b = { ...submission(2), idempotencyId: "shared-key", ipHash: "998877665544" };
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
     report: { today }, candidates: await Promise.all([a, b].map(async s => ({ ...await candidateOf(s, new Map()), etag: "v1" }))),
   }));
-  await approveIn(dir, a, submissionEvent(a, "Film | Cinema | Cine"));
+  const film = submissionEvent(a, "Film | Cinema | Cine");
+  await approveIn(dir, a, film);
   await approveIn(dir, b);
   const first = JSON.parse(gate("publish-list", dir).stdout);
-  assert.equal(first.find(o => o.id === a.id).args.summary, "Film | Cinema | Cine");
-  // A's draft changes to Concert; a newer list holds B against it; a pass records A (Film was sent).
+  const sent = first.find(o => o.id === a.id);
+  assert.equal(sent.args.summary, "Film | Cinema | Cine");
+  assert.equal(sent.fingerprint, draftFingerprint(film));
+  // A's draft changes to Concert; a newer list holds B against it; a pass records A with what was sent (Film).
   await approveIn(dir, a);
   assert.deepEqual(publishIds(dir), [a.id]);
   assert.ok(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8"))[b.id]);
-  gate("record", dir, a.id, "published-film");
+  gate("record", dir, a.id, "published-film", sent.fingerprint);
+  const recorded = (await json(dir, "published.json"))[a.id];
+  assert.equal(recorded.fingerprint, draftFingerprint(film));
+  assert.equal(recorded.event.summary, "Film | Cinema | Cine");
   const deleted = [];
   stubs.del = async name => { deleted.push(name); };
   const errors = t.mock.method(console, "error", () => {});
-  await done(dir, store);
-  assert.deepEqual(deleted, [keyPath(a)]);
-  assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(b.id) && /approved but not published/.test(call.arguments.join(" "))));
+  assert.equal(await done(dir, store), 0);
+  assert.deepEqual(deleted, []);
+  const logged = errors.mock.calls.map(call => call.arguments.join(" "));
+  assert.ok(logged.some(line => line.includes(a.id) && /not recorded for its current approved draft/.test(line)), logged.join("\n"));
+  assert.ok(logged.some(line => line.includes(b.id) && /approved but not published/.test(line)), logged.join("\n"));
+});
+
+test("done keeps a same-run duplicate deferred by the drafter or the reviewer, whether or not the preferred copy was published", async t => {
+  const dir = await runDir(t);
+  const [preferred, drafterHeld, reviewerHeld] = [1, 2, 3].map(n => ({ ...submission(n), idempotencyId: "shared-key", ipHash: `99887766554${n}` }));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([preferred, drafterHeld, reviewerHeld].map(pulled)),
+  }));
+  await approveIn(dir, preferred);
+  await writeFile(path.join(dir, "drafts", `${drafterHeld.id}.json`), JSON.stringify({
+    id: drafterHeld.id, decision: "hold", duplicateOf: preferred.id, reason: "same concert",
+  }));
+  const copy = submissionEvent(reviewerHeld);
+  await writeFile(path.join(dir, "drafts", `${reviewerHeld.id}.json`), JSON.stringify({ id: reviewerHeld.id, decision: "add", event: copy }));
+  await writeFile(path.join(dir, "reviews", `${reviewerHeld.id}.json`), JSON.stringify({
+    id: reviewerHeld.id, verdict: "HOLD", duplicateOf: preferred.id, fingerprint: draftFingerprint(copy), issues: ["same concert"],
+  }));
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  const errors = t.mock.method(console, "error", () => {});
+  // The preferred copy's create failed: nothing is recorded, and neither later copy may go.
+  assert.equal(await done(dir, store), 0);
+  assert.deepEqual(deleted, []);
+  for (const s of [drafterHeld, reviewerHeld])
+    assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(s.id) &&
+      /duplicate of/.test(call.arguments.join(" ")) && call.arguments.join(" ").includes(preferred.id)), s.id);
+  // Once the preferred copy is recorded, only it goes; the later copies wait for the next run, which
+  // finds the preferred event on the calendar and skips them on their own state.
+  gate("record", dir, preferred.id, "e1", JSON.parse(gate("publish-list", dir).stdout)[0].fingerprint);
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [keyPath(preferred)]);
 });
 
 test("done deletes a published submission only when the publication was recorded for its current approved draft", async t => {

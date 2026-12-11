@@ -4,16 +4,22 @@
 //
 //   node ingest/gate.mjs check <runDir> <id>       format problems of one draft (exit 1 if any)
 //   node ingest/gate.mjs fingerprint <runDir> <id> fingerprint of a draft, for the reviewer
-//   node ingest/gate.mjs publish-list <runDir>     create_event arguments for every publishable draft;
+//   node ingest/gate.mjs publish-list <runDir>     { id, args, fingerprint } for every publishable draft;
+//                                                  keeps each listed draft in listed.json, by fingerprint;
 //                                                  writes held.json (approved drafts held back as duplicates,
 //                                                  each { duplicates: <id>, fingerprint: <held draft's> }), for
 //                                                  the summary only: a held submission stays pending
-//   node ingest/gate.mjs record <runDir> <id> <calendarEventId>   note that a draft was published, with the
-//                                                  fingerprint of the approved draft it was listed from
+//   node ingest/gate.mjs record <runDir> <id> <calendarEventId> <fingerprint>   note that the draft listed
+//                                                  with that fingerprint (the one sent to Calendar) was published
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
-// reviews/<id>.json, published.json, held.json.
+// reviews/<id>.json, listed.json, published.json, held.json.
+//
+// A same-run duplicate is deferred, never decided: the drafter writes { decision: "hold", duplicateOf,
+// reason } or the reviewer a HOLD verdict with duplicateOf. It is not published and its submission stays
+// pending; the next run finds the preferred event on the calendar (or drafts the copy again if it was not
+// published).
 //
 // A missing draft or review file means that step has not happened yet. A present file that is
 // unreadable or invalid (JSON null, a draft without a valid decision, an add draft without an event,
@@ -43,7 +49,8 @@ async function load(dir) {
   return { today: report.today, submissions: report.submissions, cands: new Map(candidates.map((c) => [c.id, c])) };
 }
 
-// A draft must be { id, decision: "add", event: {...} } or { id, decision: "skip", reason? }.
+// A draft must be { id, decision: "add", event: {...} }, { id, decision: "skip", reason? } or
+// { id, decision: "hold", duplicateOf: <another candidate id>, reason }.
 // Returns null when there is no draft file; anything else that is not such an object is an error.
 async function draftOf(dir, id) {
   const p = path.join(dir, "drafts", `${id}.json`);
@@ -51,14 +58,19 @@ async function draftOf(dir, id) {
   if (d === MISSING) return null;
   const problem = !isObject(d) ? "is not a JSON object"
     : d.id !== id ? `has id ${JSON.stringify(d.id)}`
-    : !["add", "skip"].includes(d.decision) ? `has no valid decision ("add" or "skip"): ${JSON.stringify(d.decision)}`
+    : !["add", "skip", "hold"].includes(d.decision) ? `has no valid decision ("add", "skip" or "hold"): ${JSON.stringify(d.decision)}`
     : d.decision === "add" && !isObject(d.event) ? "is an add draft without an event object"
+    : d.decision === "hold" && !validDuplicateOf(d.duplicateOf, id) ? "is a hold without duplicateOf naming another candidate"
+    : d.decision === "hold" && (typeof d.reason !== "string" || !d.reason.trim()) ? "is a hold without a reason"
     : null;
   if (problem) throw new Error(`${p}: ${problem}`);
   return d;
 }
 
-// A review must be the REVIEWER.md object: { id, verdict: "APPROVE"|"REJECT", fingerprint, issues? }.
+const validDuplicateOf = (v, id) => typeof v === "string" && v.trim() !== "" && v !== id;
+
+// A review must be the REVIEWER.md object: { id, verdict: "APPROVE"|"REJECT"|"HOLD", fingerprint, issues?,
+// duplicateOf (HOLD only) }.
 // Anything else is an error naming the file, never read as a rejection (or an approval).
 async function reviewOf(dir, id) {
   const p = path.join(dir, "reviews", `${id}.json`);
@@ -66,7 +78,8 @@ async function reviewOf(dir, id) {
   if (r === MISSING) return null;
   const problem = !isObject(r) ? "is not a JSON object"
     : r.id !== id ? `has id ${r.id}`
-    : !["APPROVE", "REJECT"].includes(r.verdict) ? `has no valid verdict (APPROVE or REJECT): ${JSON.stringify(r.verdict)}`
+    : !["APPROVE", "REJECT", "HOLD"].includes(r.verdict) ? `has no valid verdict (APPROVE, REJECT or HOLD): ${JSON.stringify(r.verdict)}`
+    : r.verdict === "HOLD" && !validDuplicateOf(r.duplicateOf, id) ? "is a HOLD without duplicateOf naming another candidate"
     : typeof r.fingerprint !== "string" || !r.fingerprint ? "has no fingerprint"
     : r.issues !== undefined && (!Array.isArray(r.issues) || r.issues.some(i => typeof i !== "string")) ? "has issues that are not a list of strings"
     : null;
@@ -74,22 +87,25 @@ async function reviewOf(dir, id) {
   return r;
 }
 
-// Reads a draft once and judges that one reading: { why, draft, decided }, where why says why it
-// may not be published, or is null when it may. decided is true only for an explicit decision not
+// Reads a draft once and judges that one reading: { why, draft, decided, heldFor? }, where why says why
+// it may not be published, or is null when it may. decided is true only for an explicit decision not
 // to publish this draft: the drafter's skip, or the reviewer's REJECT of this exact draft. Every
 // other reason (no draft, a format problem, no review, a review of another version) is unfinished
-// work. Whatever is published must come from this same draft object, never from a second read of
+// work, and so is a hold: heldFor names the candidate the drafter or reviewer deferred it to. Whatever is published must come from this same draft object, never from a second read of
 // the file. Throws, naming the file, when a present draft or review is invalid.
 export async function judge(dir, today, cand, id) {
   const d = await draftOf(dir, id);
   const no = (why, decided = false) => ({ why, draft: d, decided });
   if (!d) return no("no draft");
   if (d.decision === "skip") return no(`skipped by drafter: ${d.reason || "no reason given"}`, true);
+  if (d.decision === "hold") return { ...no(`held by drafter as a duplicate of ${d.duplicateOf}: ${d.reason}`), heldFor: d.duplicateOf };
   const problems = checkDraft(d.event, cand, today);
   if (problems.length) return no(`format: ${problems.join("; ")}`);
   const r = await reviewOf(dir, id);
   if (!r) return no("not reviewed");
   if (r.fingerprint !== draftFingerprint(d.event)) return no("review is for a different version of the draft");
+  if (r.verdict === "HOLD")
+    return { ...no(`held by reviewer as a duplicate of ${r.duplicateOf}: ${(r.issues || []).join("; ") || "no issues listed"}`), heldFor: r.duplicateOf };
   if (r.verdict !== "APPROVE") return no(`rejected by reviewer: ${(r.issues || []).join("; ") || "no issues listed"}`, true);
   return { why: null, draft: d, decided: false };
 }
@@ -106,7 +122,8 @@ export function holdOf(held, id, draft) {
 export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 
 // published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint? } },
-// written by `record`; fingerprint is that of the approved draft recorded. Cleanup deletes a
+// written by `record`; fingerprint and event are those of the draft publish-list listed and the run
+// sent to Calendar (listed.json), whatever the draft on disk says by then. Cleanup deletes a
 // submission only when that fingerprint matches its current approved draft, and publish-list holds
 // approved drafts on the strength of these entries, so an entry without a calendar event id (or with a
 // malformed event or fingerprint) is an error naming the file, before anything trusts it.
@@ -127,7 +144,7 @@ export async function readPublished(dir) {
 }
 
 async function main() {
-  const [cmd, dirArg, id, extra] = process.argv.slice(2);
+  const [cmd, dirArg, id, extra, listedFingerprint] = process.argv.slice(2);
   const dir = dirArg && path.resolve(dirArg);
   if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]");
   const { today, submissions, cands } = await load(dir);
@@ -139,6 +156,11 @@ async function main() {
     const d = await draftOf(dir, id);
     if (!d) throw new Error(`no draft for ${id}`);
     if (d.decision === "skip") { console.log(d.reason ? "OK (skip)" : "skip needs a reason"); process.exit(d.reason ? 0 : 1); }
+    if (d.decision === "hold") {
+      const ok = cands.has(d.duplicateOf);
+      console.log(ok ? "OK (hold)" : `hold names ${d.duplicateOf}, which is not a candidate in this run`);
+      process.exit(ok ? 0 : 1);
+    }
     const problems = checkDraft(d.event, cand, today);
     if (!problems.length) { console.log("OK"); return; }
     for (const p of problems) console.log(`- ${p}`);
@@ -153,6 +175,9 @@ async function main() {
   }
 
   if (cmd === "publish-list") {
+    const listedPath = path.join(dir, "listed.json");
+    const listed = await readJson(listedPath, {});
+    if (!isObject(listed)) throw new Error(`${listedPath}: is not a JSON object`);
     const out = [];
     const held = {};
     const accepted = new Map();
@@ -200,19 +225,25 @@ async function main() {
         continue;
       }
       accepted.set(cid, draft.event);
-      out.push({ id: cid, args: createArgs(draft.event) });
+      const fingerprint = draftFingerprint(draft.event);
+      // Every version ever listed stays, so `record` can name the one that was actually sent.
+      listed[cid] = { ...(isObject(listed[cid]) ? listed[cid] : {}), [fingerprint]: { summary: draft.event.summary, startTime: draft.event.startTime } };
+      out.push({ id: cid, args: createArgs(draft.event), fingerprint });
     }
+    await writeFile(listedPath, JSON.stringify(listed, null, 2));
     await writeFile(path.join(dir, "held.json"), JSON.stringify(held, null, 2));
     console.log(JSON.stringify(out, null, 2));
     return;
   }
 
   if (cmd === "record") {
-    if (!extra) throw new Error("record needs the calendar event id");
-    const { why, draft } = await judge(dir, today, cand, id);
-    if (why) throw new Error(`${id} was not publishable; nothing recorded`);
-    const { summary, startTime } = draft.event;
-    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime }, fingerprint: draftFingerprint(draft.event) };
+    const fingerprint = listedFingerprint;
+    if (!extra || !fingerprint) throw new Error("record needs the calendar event id and the listed fingerprint");
+    // Record what was sent: the draft publish-list listed with this fingerprint, not the draft on disk now.
+    const sent = (await readRunState(dir, "listed.json"))[id]?.[fingerprint];
+    if (!isObject(sent) || typeof sent.summary !== "string" || typeof sent.startTime !== "string")
+      throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
+    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
     return;
@@ -237,9 +268,9 @@ async function main() {
         } catch (err) {
           judged = { why: `unreadable: ${err.message}`, draft: null };
         }
-        const { why, draft: d } = judged;
-        hold = why === null ? holdOf(held, cid, d) : null;
-        status = why === null ? (hold ? "DUPLICATE" : "APPROVED, NOT PUBLISHED") : why;
+        const { why, draft: d, heldFor } = judged;
+        hold = heldFor ? { duplicates: heldFor } : why === null ? holdOf(held, cid, d) : null;
+        status = hold ? "DUPLICATE" : why === null ? "APPROVED, NOT PUBLISHED" : why;
         // Remember the drafter's "not for this calendar" decisions so later runs don't redo them.
         if (!submission && d?.decision === "skip" && d.permanent === true)
           skips[c.key || `${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };

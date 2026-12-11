@@ -45,7 +45,7 @@ per batch, never reusing a drafter, with this prompt:
 > Read ingest/REVIEWER.md and follow it. RUN is `<RUN>`. Your ids: `<id1> <id2> ...`.
 
 ## 4. One revision round
-For ids whose review says `REJECT`: start a new drafter sub-agent with
+For ids whose review says `REJECT` (not `HOLD`, a deferred same-run duplicate): start a new drafter sub-agent with
 
 > Read ingest/DRAFTER.md and follow it, section "Revising after review". RUN is `<RUN>`. Revise ids: `<ids>`.
 
@@ -55,12 +55,13 @@ then a new reviewer sub-agent (step 3 prompt) for those ids that are still `add`
 ```
 node ingest/gate.mjs publish-list RUN
 ```
-It prints a JSON list of `{id, args}`. It reports on stderr any approved draft it holds back as a
+It prints a JSON list of `{id, args, fingerprint}`. It reports on stderr any approved draft it holds back as a
 duplicate of another event in this run (also written to `RUN/held.json`; a held submission stays
 pending), any older version of a submission the visitor edited during the run (only the newest is
 listed), and any draft or review file it could not read (that candidate is not published; the others are). For each entry call the Google Calendar connector's
 `create_event` with exactly `args`, changing nothing. When it succeeds, run
-`node ingest/gate.mjs record RUN <id> <the created event's id>`. If a create fails, note the error and
+`node ingest/gate.mjs record RUN <id> <the created event's id> <the entry's fingerprint>`, with the
+fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created. If a create fails, note the error and
 go on with the next one; do not retry more than once.
 
 ## 6. Process submissions, remember skips and report
@@ -70,7 +71,7 @@ Run this if the pull succeeded. A submission is deleted only on the strength of 
 another submission's: it was published (recorded for the draft that is approved now), skipped by the
 drafter, or rejected by the reviewer. Past-dated submissions are deleted by the pull. Everything else
 stays pending for the next run: an approved submission whose calendar create failed or that
-`publish-list` held back as a duplicate (it expires with its date if nothing else removes it), one
+`publish-list` held back as a duplicate, a same-run duplicate the drafter or reviewer deferred with a hold (it expires with its date if nothing else removes it), one
 whose drafting or review did not finish (no draft or review, a format failure, an invalid draft or
 review file, which is reported with its path), and a submission the visitor edited after the pull (it
 is reported as changed since pull and comes back next run under a new id).
