@@ -1,0 +1,23 @@
+{
+  "id": "before",
+  "order": 1,
+  "title": {"en": "Before the town", "ca": "Abans del poble", "es": "Antes del pueblo"},
+  "notes": {
+    "a": {
+      "source": "crat2022",
+      "facts": ["F-can-terrers-baths-1961"],
+      "locator": {"en": "p. 6", "ca": "p. 6", "es": "p. 6"}
+    }
+  },
+  "blocks": [
+    {"type": "h3", "text": {"en": "The Roman villa", "ca": "La vil·la romana", "es": "La villa romana"}},
+    {"type": "ul", "items": [
+      {
+        "en": "The first dig examined the baths in 1961. {a}",
+        "ca": "La primera excavació va estudiar els banys el 1961. {a}",
+        "es": "La primera excavación estudió los baños en 1961. {a}"
+      }
+    ]},
+    {"type": "figure", "image": "doma-tower"}
+  ]
+}

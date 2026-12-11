@@ -1,0 +1,32 @@
+[
+  {
+    "id": "crat2022",
+    "title": "Can Terrers excavation record",
+    "author": null,
+    "publisher": "Fixture archive",
+    "year": "2022",
+    "url": "https://example.com/can-terrers",
+    "lang": "ca",
+    "kind": "scholarly"
+  },
+  {
+    "id": "costhuma2024",
+    "title": "Cost humà",
+    "author": null,
+    "publisher": "Fixture archive",
+    "year": "2024",
+    "url": "https://example.com/cost-huma",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "unused",
+    "title": "Uncited fixture source",
+    "author": null,
+    "publisher": "Fixture archive",
+    "year": null,
+    "url": "https://example.com/uncited",
+    "lang": "en",
+    "kind": "heritage"
+  }
+]
