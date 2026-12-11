@@ -36,10 +36,12 @@ candidate's fetched text for submitted URLs. Titles and descriptions in all thre
 match the supported facts, including the visitor's date and start time when supplied.
 
 Check that the event is plausible, open to the public, in the listed town, appropriate for a general
-audience, and free of private personal details. Reject a duplicate, joke, business advertisement,
-spam, offensive content, or a draft that publishes a private person's contact details. If the
-submitted link describes a different event, date, place, or otherwise contradicts the submission,
-reject the draft. When in doubt, reject it.
+audience, and free of private personal details. Check both `sameDayOnCalendar` and `sameDayInRun`.
+When the same event is in this run, prefer the town-hall candidate or the earliest submission in
+`RUN/candidates.json` and reject drafts to add the other submissions. Reject a duplicate, joke,
+business advertisement, spam, offensive content, or a draft that publishes a private person's
+contact details. If the submitted link describes a different event, date, place, or otherwise
+contradicts the submission, reject the draft. When in doubt, reject it.
 
 Verify that `[meta] source` equals `submission:<id>` and that `[links] web` is present exactly when
 the candidate has a URL. The URL must match the candidate's link exactly.

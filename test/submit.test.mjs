@@ -20,6 +20,7 @@ const body = {
   link: "https://example.org/concert",
   website: "",
   lang: "ca",
+  idempotencyId: "6d5f17e6-d058-452d-86d4-a5089efab5ae",
 };
 let calls;
 beforeEach(() => {
@@ -59,11 +60,11 @@ test("stores only the cleaned submission fields in private Blob", async () => {
   assert.match(stored.id, new RegExp("^sub-" + day.replaceAll("-", "") + "-[0-9a-f]{8}$"));
   assert.ok(Math.abs(Date.now() - Date.parse(stored.receivedAt)) < 5000);
   assert.deepEqual(stored, {
-    id: stored.id, receivedAt: stored.receivedAt, ipHash, lang: "ca",
+    id: stored.id, receivedAt: stored.receivedAt, ipHash, lang: "ca", idempotencyId: body.idempotencyId,
     title: "Concert d’estiu", date: day, timeStart: "18:00", timeEnd: "19:00",
     town: "La Garriga", venue: body.venue, description: body.description, link: body.link,
   });
-  assert.equal(pathname, `submissions/${day}/${ipHash}-${stored.id.slice(-8)}.json`);
+  assert.equal(pathname, `submissions/${ipHash}/${body.idempotencyId}.json`);
   assert.equal(options.access, "private");
   assert.equal(options.contentType, "application/json");
   assert.equal(options.addRandomSuffix, false);
@@ -100,6 +101,43 @@ test("timing must be a recent epoch time at least three seconds ago", async () =
   assert.equal((await request({ t: String(Date.now() - 3000) })).status, 200);
 });
 
+test("requires a submission id of 8 to 64 ASCII letters, digits or hyphens", async () => {
+  for (const idempotencyId of [undefined, null, 12345678, "short-1", "x".repeat(65), "abcd/efgh", "with spaces", "català-123", "valid-id\n"]) {
+    assert.equal((await request({ idempotencyId })).status, 400, JSON.stringify(idempotencyId));
+  }
+  assert.ok(!calls.some(call => call[0] === "put"));
+  for (const idempotencyId of ["abc-DE12", "X".repeat(64)]) {
+    assert.equal((await request({ idempotencyId })).status, 200);
+  }
+});
+
+test("same-IP retries succeed at capacity and concurrent retries keep a single record", async () => {
+  const saved = new Map();
+  stubs.list = async ({ prefix }) => ({
+    blobs: [...saved.keys()].filter(pathname => pathname.startsWith(prefix)).map(pathname => ({
+      pathname, uploadedAt: new Date(),
+    })),
+  });
+  stubs.put = async (pathname, data, options) => {
+    assert.notEqual(options.allowOverwrite, true);
+    if (saved.has(pathname)) throw new Error("Blob pathname already exists");
+    saved.set(pathname, JSON.parse(data));
+  };
+  const ok = { status: 200, body: { ok: true } };
+  assert.deepEqual(await Promise.all([request(), request()]), [ok, ok]);
+  assert.equal(saved.size, 1);
+  const original = saved.values().next().value;
+  for (let i = 0; i < 4; i++) {
+    assert.deepEqual(await request({ idempotencyId: `other-id-${i}` }), ok);
+  }
+  assert.equal((await request({ idempotencyId: "over-the-cap" })).status, 429);
+  assert.deepEqual(await request({ title: "Keep the original event" }), ok);
+  assert.equal(saved.size, 5);
+  assert.equal(saved.values().next().value, original);
+  assert.deepEqual(await request({}, { headers: { "x-forwarded-for": "203.0.113.29" } }), ok);
+  assert.equal(saved.size, 6);
+});
+
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {
   for (const invalid of [
     { title: "ab" }, { title: "x".repeat(121) }, { title: "<b>Concert</b>" },
@@ -116,17 +154,38 @@ test("checks field lengths, date, canonical town, time order, markup and URLs", 
   assert.equal((await request({ date: addDays(day, 365), timeStart: "", timeEnd: "", link: "" })).status, 200);
 });
 
+test("rejects known tags and event handlers while accepting angle brackets in prose", async () => {
+  for (const description of [
+    'Concert obert amb <a href="https://example.org">més informació</a>.',
+    "Concert obert amb <script>alert('hello')</script>.",
+    "Concert obert al públic. onclick = test",
+  ]) assert.equal((await request({ description })).status, 400);
+  for (const description of [
+    "entrada <a partir de 12 anys> gratuita",
+    "A public maths workshop: x<y i z>w.",
+  ]) assert.equal((await request({ description })).status, 200);
+});
+
 test("five per Madrid day and 200 pending are the maximums", async () => {
-  const count = n => Array.from({ length: n }, () => ({}));
+  const count = n => Array.from({ length: n }, (_, i) => ({ pathname: `submissions/ffffffffffff/pending-${i}.json`, uploadedAt: new Date() }));
+  const today = [
+    { pathname: `submissions/${day}/${ipHash}-00000000.json` },
+    ...Array.from({ length: 4 }, (_, i) => ({
+      pathname: `submissions/${ipHash}/pending-${i}.json`, uploadedAt: new Date(),
+    })),
+  ];
+  const yesterday = { pathname: `submissions/${ipHash}/yesterday.json`, uploadedAt: new Date(Date.now() - 864e5) };
   stubs.list = async ({ prefix }) => {
-    assert.equal(prefix, `submissions/${day}/${ipHash}`);
-    return { blobs: count(5), hasMore: false };
+    assert.equal(prefix, "submissions/");
+    return { blobs: today, hasMore: false };
   };
   assert.equal((await request()).status, 429);
-  stubs.list = async ({ prefix }) => ({ blobs: count(prefix === "submissions/" ? 200 : 4), hasMore: false });
+  stubs.list = async () => ({ blobs: [...today.slice(0, 4), yesterday, ...count(195)], hasMore: false });
   assert.equal((await request()).status, 503);
   assert.ok(!calls.some(call => call[0] === "put"));
-  stubs.list = async ({ prefix }) => ({ blobs: count(prefix === "submissions/" ? 199 : 4), hasMore: false });
+  stubs.list = async ({ cursor }) => cursor
+    ? { blobs: [...today.slice(0, 4), yesterday, ...count(193)], hasMore: false }
+    : { blobs: count(1), hasMore: true, cursor: "next" };
   assert.equal((await request()).status, 200);
 });
 

@@ -23,6 +23,10 @@ export function sha256(s) {
   return createHash("sha256").update(s).digest("hex");
 }
 
+export const SUBMISSIONS_PREFIX = "submissions/";
+export const IDEMPOTENCY_ID = /^[A-Za-z0-9-]{8,64}$/;
+export const submissionPath = (ipHash, idempotencyId) => `${SUBMISSIONS_PREFIX}${ipHash}/${idempotencyId}.json`;
+
 const UA = "AgendaLaGarriga-ingester (+https://agendalagarriga.org)";
 
 export async function getText(url) {
@@ -365,6 +369,23 @@ export function checkDraft(ev, cand, today) {
     if (ev.startTime.slice(0, 10) < today) p.push("event starts in the past");
   }
   return p;
+}
+
+// Match any corresponding title translation on the same local start date.
+export function sameEvent(a, b) {
+  if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
+  const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
+    .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
+  const other = parts(b.summary);
+  return parts(a.summary).some((title, i) => {
+    const match = other[i];
+    if (!title || !match) return false;
+    if (title.includes(match) || match.includes(title)) return true;
+    const tokens = new Set(title.split(" "));
+    const matchTokens = new Set(match.split(" "));
+    const shared = [...tokens].filter(token => matchTokens.has(token)).length;
+    return shared / (tokens.size + matchTokens.size - shared) >= 0.8;
+  });
 }
 
 // The fields of a draft that the reviewer approves; its hash ties a review to one exact draft.

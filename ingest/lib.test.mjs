@@ -1,6 +1,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages, sameEvent } from "./lib.mjs";
+
+test("duplicate drafts compare normalized titles on the same start date", () => {
+  const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
+  const show = draft("Winter Show | Espectacle d’hivern | Espectáculo de invierno");
+  assert.equal(sameEvent(show, show), true);
+  assert.equal(sameEvent(show, draft("Another Name | ESPECTACLE D'HÍVERN! | Otro nombre", "2026-12-12T17:00:00")), true);
+  assert.equal(sameEvent(show, draft("Winter Show at the Theatre | Altres paraules | Otro nombre")), true);
+  assert.equal(sameEvent(
+    draft("Orchestra presents winter songs | Una cosa | Otra cosa"),
+    draft("Songs orchestra presents traditional winter | Un títol | Un título"),
+  ), true);
+  assert.equal(sameEvent(
+    draft("Orchestra presents winter songs | Una cosa | Otra cosa"),
+    draft("Songs orchestra presents summer | Un títol | Un título"),
+  ), false);
+  assert.equal(sameEvent(show, draft("Spring Concert | Concert de primavera | Concierto de primavera")), false);
+  assert.equal(sameEvent(show, draft(show.summary, "2026-12-13")), false);
+});
 
 const RSS = `<rss><channel>
 <atom:link rel="self" href="https://www.x.cat/rss/12?page=1" type="application/rss+xml" />

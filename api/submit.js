@@ -2,7 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { checkBotId } from "botid/server";
 import { list, put } from "@vercel/blob";
-import { addDays, sha256, todayMadrid } from "../ingest/lib.mjs";
+import { addDays, IDEMPOTENCY_ID, sha256, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
 export const submissionTowns = [
@@ -12,11 +12,13 @@ export const submissionTowns = [
   "Abrera", "L'Hospitalet de Llobregat", "Barcelona", "Montseny",
 ];
 
-const PREFIX = "submissions/";
 const MAX_BYTES = 8192;
 const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const HTML = /<\/?[a-z][^>]*>|<![^>]*>|<\?[^>]*>/i;
+const TAG_NAMES = "a|b|i|p|div|span|script|style|img|iframe|br|strong|em|u|ul|ol|li|h[1-6]|table|form|input|link|meta|svg|object|embed";
+const ATTRIBUTE = String.raw`\s+[a-z_:][\w:.-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>\x60]+))?`;
+const HTML_TAG = new RegExp(String.raw`</?(?:${TAG_NAMES})(?:${ATTRIBUTE})*\s*/?>`, "i");
+const OTHER_MARKUP = /<!--[\s\S]*?-->|<!doctype\s+[^>]*>|\bon\w+\s*=/i;
 const LANGS = ["en", "ca", "es"];
 const errors = {
   method: [405, "Use POST.", "Fes servir POST.", "Usa POST."],
@@ -64,7 +66,7 @@ function eventFields(body, today) {
       .replace(/\p{Cc}/gu, "").trim();
   }
   const { title, date, timeStart, timeEnd, town, venue, description, link } = values;
-  if (Object.values(values).some(value => HTML.test(value))) return { error: "html" };
+  if (Object.values(values).some(value => HTML_TAG.test(value) || OTHER_MARKUP.test(value))) return { error: "html" };
   if (title.length < 3 || title.length > 120) return { error: "title" };
   if (!DATE.test(date) || date < today || date > addDays(today, 365) ||
       new Date(date + "T00:00:00Z").toJSON()?.slice(0, 10) !== date) return { error: "date" };
@@ -82,16 +84,25 @@ function eventFields(body, today) {
   return { values };
 }
 
-async function atCap(prefix, cap, token) {
-  let count = 0;
+async function queueStatus(pathname, ipHash, today, token) {
+  const legacyPrefix = `${SUBMISSIONS_PREFIX}${today}/${ipHash}-`;
+  const ipPrefix = `${SUBMISSIONS_PREFIX}${ipHash}/`;
+  let pending = 0;
+  let daily = 0;
   let cursor;
   do {
-    const page = await list({ prefix, limit: cap - count, cursor, token });
-    count += page.blobs.length;
-    if (count >= cap) return true;
+    const page = await list({ prefix: SUBMISSIONS_PREFIX, cursor, token });
+    for (const blob of page.blobs) {
+      if (blob.pathname === pathname) return "saved";
+      if (blob.pathname.startsWith(legacyPrefix) ||
+          (blob.pathname.startsWith(ipPrefix) && todayMadrid(blob.uploadedAt) === today)) daily++;
+    }
+    pending += page.blobs.length;
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
-  return false;
+  if (daily >= 5) return "ipCap";
+  if (pending >= 200) return "pending";
+  return null;
 }
 
 function json(body, status = 200) {
@@ -116,6 +127,8 @@ async function submit(req) {
   }
   if (data.error) return fail(data.error);
   const { body } = data;
+  const { idempotencyId } = body;
+  if (typeof idempotencyId !== "string" || !IDEMPOTENCY_ID.test(idempotencyId)) return fail("body");
 
   try {
     const bot = await checkBotId({ advancedOptions: { checkLevel: "basic", headers: Object.fromEntries(req.headers) } });
@@ -134,17 +147,24 @@ async function submit(req) {
     if (!token || !salt) return fail("config");
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
     const ipHash = sha256(salt + ip).slice(0, 12);
-    const prefix = `${PREFIX}${today}/${ipHash}`;
-    if (await atCap(prefix, 5, token)) return fail("ipCap");
-    if (await atCap(PREFIX, 200, token)) return fail("pending");
+    const pathname = submissionPath(ipHash, idempotencyId);
+    const status = await queueStatus(pathname, ipHash, today, token);
+    if (status === "saved") return json({ ok: true });
+    if (status) return fail(status);
 
     const random = randomBytes(4).toString("hex");
     const id = `sub-${today.replaceAll("-", "")}-${random}`;
     const lang = LANGS.includes(body.lang) ? body.lang : LANGS.includes(language) ? language : "en";
-    const submission = { id, receivedAt: now.toISOString(), ipHash, lang, ...fields.values };
-    await put(`${prefix}-${random}.json`, JSON.stringify(submission), {
-      access: "private", contentType: "application/json", addRandomSuffix: false, token,
-    });
+    const submission = { id, receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
+    try {
+      await put(pathname, JSON.stringify(submission), {
+        access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: false, token,
+      });
+    } catch (err) {
+      // Another request may have stored the same id since the queue was listed.
+      const { blobs } = await list({ prefix: pathname, limit: 1, token });
+      if (!blobs.some(blob => blob.pathname === pathname)) throw err;
+    }
     return json({ ok: true });
   } catch {
     return fail("unavailable");

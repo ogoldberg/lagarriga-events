@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
+import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -36,6 +36,26 @@ async function runDir(cases) {
 }
 
 const publishList = (dir) => JSON.parse(execFileSync("node", [GATE, "publish-list", dir], { encoding: "utf8" }));
+
+test("publish-list emits sorted ids and holds a duplicate of an emitted or recorded event", async () => {
+  const first = event();
+  const duplicate = { ...first, summary: "Variety Night | ESPECTACLE DE VARIETÁTS! | Noche de variedades" };
+  const different = { ...first, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ "z-other": approved(different), "b-copy": approved(duplicate), "a-first": approved(first) });
+  try {
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-first", "z-other"]);
+    assert.match(result.stderr, /b-copy.*a-first/);
+    execFileSync("node", [GATE, "record", dir, "a-first", "created"], { encoding: "utf8" });
+    assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
+    execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "new-skips.json"), "utf8")), {});
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 
 test("publish-list emits only approved drafts whose approval matches the current draft", async () => {
   const ok = event();

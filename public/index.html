@@ -455,6 +455,7 @@ const submitForm = $("#submit-form");
 const submitStatus = $("#submit-status");
 const submitSend = $("#submit-send");
 const submitClose = $("#submit-close");
+let submissionId;
 $("#submit-town").innerHTML = '<option value="" disabled selected></option>' +
   submissionTowns.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
 $("#submit-open").addEventListener("click", () => {
@@ -469,6 +470,7 @@ $("#submit-open").addEventListener("click", () => {
   submitDialog.showModal();
 });
 submitClose.addEventListener("click", () => submitDialog.close());
+submitForm.addEventListener("input", () => { submissionId ||= crypto.randomUUID(); });
 submitForm.addEventListener("submit", async ev => {
   ev.preventDefault();
   if (submitSend.disabled) return;
@@ -477,11 +479,12 @@ submitForm.addEventListener("submit", async ev => {
   const sendingLang = lang;
   const body = Object.fromEntries(new FormData(submitForm));
   try {
+    submissionId ||= crypto.randomUUID();
     if (!await submitBotIdReady) throw new Error();
     const response = await fetch("/api/submit", {
       method:"POST",
       headers:{"Content-Type":"application/json","Accept-Language":sendingLang},
-      body:JSON.stringify({...body,lang:sendingLang}),
+      body:JSON.stringify({...body,lang:sendingLang,idempotencyId:submissionId}),
       signal:AbortSignal.timeout(20000),
     });
     const data = await response.json();
@@ -491,6 +494,7 @@ submitForm.addEventListener("submit", async ev => {
       return;
     }
     submitForm.reset();
+    submissionId = undefined;
     submitForm.hidden = submitSend.hidden = true;
     submitStatus.textContent = T[lang].submitThanks;
     if (submitDialog.open) submitClose.focus();

@@ -68,25 +68,33 @@ anything is published. We do the same, with the approval step done by the review
 ### API: `api/submit.js` (POST only, JSON body)
 Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
 1. Method POST, `content-type: application/json`, body <= 8 KB.
-2. BotID: bot -> 403.
+2. Require an `idempotencyId` containing 8 to 64 ASCII letters, digits or hyphens. The form generates
+   a UUID on first input and keeps it until a send succeeds. BotID rejects bots with 403.
 3. Honeypot `website` non-empty -> respond 200 `{ok:true}` but store nothing (do not tell bots).
 4. `t` missing, or less than 3 s before now, or more than 24 h old -> 400.
 5. Field rules above (trim strings; strip control chars; reject HTML tags; date is a real date from
    today (Europe/Madrid) to +365 days; times `HH:MM`; end after start when both given; town is one of
    the canonical towns; link is one http(s) URL; description has at most 3 URLs in total).
-6. Rate limits using Blob listing (no extra store):
-   - pathname `submissions/<YYYY-MM-DD Madrid>/<iphash12>-<random>.json`, where
-     `iphash12` = first 12 hex of sha256(`SUBMIT_SALT` + client IP) (`x-forwarded-for` first entry).
-   - more than 5 files with prefix `submissions/<today>/<iphash12>` -> 429.
-   - more than 200 pending files under `submissions/` in total -> 503 ("too many pending submissions,
-     try later").
+6. List pending blobs. At `submissions/<iphash12>/<idempotencyId>.json`, an existing record returns
+   200. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
+   (the first `x-forwarded-for` entry). At five pending blobs for the same IP hash uploaded on the
+   current Madrid day, return 429. At 200 pending blobs across all IPs, return 503. Legacy dated
+   pathnames count toward both limits.
 7. Store with `@vercel/blob` `put(..., {access: "private", contentType: "application/json",
    addRandomSuffix: false})`: `{id, receivedAt, ipHash, lang, title, date, timeStart, timeEnd, town,
-   venue, description, link}`. `id` = `sub-<YYYYMMDD>-<8 hex random>`.
+   venue, description, link, idempotencyId}`. `id` = `sub-<YYYYMMDD>-<8 hex random>`. Store without
+   overwriting so concurrent retries of the same request keep one record.
 8. Respond 200 `{ok: true}`.
 - Missing `BLOB_READ_WRITE_TOKEN` or `SUBMIT_SALT` -> 500 `{error: "submissions are not configured"}`.
   No fallback storage.
 - `vercel.json`: add `api/submit.js` with `maxDuration: 10`. No caching on this route.
+
+### Known limits
+
+The five-per-IP daily cap and the 200-pending cap use a Blob list followed by a put. Concurrent
+requests with different IDs can read the same counts and exceed either cap before their writes
+become visible. BotID and the three-second minimum form age curb incoming traffic. The ingester's
+`--max 15` limits how many submissions a scheduled run takes from the queue.
 
 ### Ingester
 - New `ingest/submissions.mjs`:
@@ -94,10 +102,12 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
     adds a candidate per submission to `RUN/candidates/<id>.json` and to `RUN/candidates.json`
     (append to `candidates`, add `report.submissions = {pending, taken}`). Candidate shape:
     `{id, kind: "submission", town, url: link || null, submission: {...stored fields}, date: {dateStart,
-    timeStart, dateEnd, timeEnd}, sameDayOnCalendar: [...], pageText?, pageError?}`. If a link is given,
+    timeStart, dateEnd, timeEnd}, sameDayOnCalendar: [...], sameDayInRun: [...], pageText?, pageError?}`. If a link is given,
     fetch it like collect.mjs does (`pageText`/`pageError`). `sameDayOnCalendar` built the same way as
     collect.mjs (factor the shared calendar-reading code into lib.mjs rather than duplicating it).
-    Submissions dated before today are deleted without becoming candidates.
+    `sameDayInRun` contains the titles, locations and URLs of the other candidates starting that day.
+    The pull deletes past submissions and later records with a duplicate idempotency ID. It reports
+    malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
   - `done <RUN>`: deletes the Blob file of every submission candidate that has a draft (add or skip,

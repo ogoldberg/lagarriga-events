@@ -3,10 +3,9 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { addPageEvidence, readCalendar, todayMadrid } from "./lib.mjs";
+import { addPageEvidence, IDEMPOTENCY_ID, readCalendar, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
 
-const PREFIX = "submissions/";
 const readJson = async (dir, filename) => JSON.parse(await readFile(path.join(dir, filename), "utf8"));
 const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), JSON.stringify(data, null, 2));
 
@@ -14,8 +13,13 @@ const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), J
 function pathnameOf(submission) {
   const id = /^sub-(\d{4})(\d{2})(\d{2})-([a-f0-9]{8})$/.exec(submission?.id || "");
   if (!id || !/^[a-f0-9]{12}$/.test(submission.ipHash)) throw new Error("invalid submission id or IP hash");
+  if (submission.idempotencyId !== undefined) {
+    if (typeof submission.idempotencyId !== "string" || !IDEMPOTENCY_ID.test(submission.idempotencyId))
+      throw new Error("invalid idempotency id");
+    return submissionPath(submission.ipHash, submission.idempotencyId);
+  }
   const [, year, month, day, random] = id;
-  return `${PREFIX}${year}-${month}-${day}/${submission.ipHash}-${random}.json`;
+  return `${SUBMISSIONS_PREFIX}${year}-${month}-${day}/${submission.ipHash}-${random}.json`;
 }
 
 export async function candidateOf(submission, byDay) {
@@ -24,6 +28,7 @@ export async function candidateOf(submission, byDay) {
     id, kind: "submission", town, url: link || null, submission,
     date: { dateStart: date, timeStart: timeStart || null, dateEnd: date, timeEnd: timeEnd || null },
     sameDayOnCalendar: byDay.get(date) || [],
+    sameDayInRun: [],
   };
   if (link) await addPageEvidence(candidate, getPublicText);
   return candidate;
@@ -35,42 +40,76 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   const blobs = [];
   let cursor;
   do {
-    const page = await list({ prefix: PREFIX, cursor, token });
+    const page = await list({ prefix: SUBMISSIONS_PREFIX, cursor, token });
     blobs.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
   blobs.sort((a, b) => a.uploadedAt - b.uploadedAt || a.pathname.localeCompare(b.pathname));
 
   const seen = new Set(run.candidates.map(c => c.id));
-  const alreadyTaken = run.candidates.filter(c => c.kind === "submission").length;
+  const taken = run.candidates.filter(c => c.kind === "submission");
+  const firstByKey = new Map(taken.filter(c => c.submission?.idempotencyId)
+    .map(c => [c.submission.idempotencyId, pathnameOf(c.submission)]));
   const picked = [];
-  const expired = [];
+  const remove = [];
+  const duplicates = [];
+  const malformed = [];
   for (const blob of blobs) {
-    const result = await get(blob.pathname, { access: "private", token });
+    const { pathname } = blob;
+    const result = await get(pathname, { access: "private", token });
     if (!result) continue;
-    if (result.statusCode !== 200 || !result.stream) throw new Error(`could not read ${blob.pathname}`);
-    const submission = await new Response(result.stream).json();
-    if (pathnameOf(submission) !== blob.pathname || !/^\d{4}-\d{2}-\d{2}$/.test(submission.date))
-      throw new Error(`invalid record in ${blob.pathname}`);
-    if (submission.date < today) expired.push(blob.pathname);
-    else if (alreadyTaken + picked.length < max && !seen.has(submission.id)) {
+    if (result.statusCode !== 200 || !result.stream) throw new Error(`could not read ${pathname}`);
+    const text = await new Response(result.stream).text();
+    let submission;
+    try {
+      submission = JSON.parse(text);
+      const { date } = submission;
+      if (pathnameOf(submission) !== pathname || typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+          new Date(date + "T00:00:00Z").toJSON()?.slice(0, 10) !== date) throw new Error("invalid submission");
+    } catch {
+      malformed.push(pathname);
+      continue;
+    }
+    const { idempotencyId } = submission;
+    if (idempotencyId) {
+      const first = firstByKey.get(idempotencyId);
+      if (first && first !== pathname) {
+        duplicates.push(pathname);
+        remove.push(pathname);
+        continue;
+      }
+      firstByKey.set(idempotencyId, pathname);
+    }
+    if (submission.date < today) remove.push(pathname);
+    else if (taken.length + picked.length < max && !seen.has(submission.id)) {
       seen.add(submission.id);
       picked.push(submission);
     }
   }
-  if (expired.length) await del(expired, { token });
+  if (remove.length) await del(remove, { token });
 
   if (picked.length) {
     // Submissions are accepted up to 365 days ahead. The public listing has a shorter window.
     const { byDay } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
     for (const submission of picked) {
-      const candidate = await candidateOf(submission, byDay);
-      await writeJson(dir, `candidates/${candidate.id}.json`, candidate);
-      run.candidates.push(candidate);
+      run.candidates.push(await candidateOf(submission, byDay));
     }
   }
+  for (const candidate of run.candidates) {
+    if (candidate.kind !== "submission") continue;
+    candidate.sameDayInRun = run.candidates
+      .filter(other => other.id !== candidate.id && other.date?.dateStart === candidate.date.dateStart)
+      .map(other => ({
+        title: other.submission?.title ?? other.feedTitle,
+        location: other.submission?.venue ?? other.feedLocation ?? null,
+        url: other.url || null,
+      }));
+    await writeJson(dir, `candidates/${candidate.id}.json`, candidate);
+  }
   run.report.candidates = run.candidates.length;
-  run.report.submissions = { pending: blobs.length, taken: alreadyTaken + picked.length };
+  run.report.submissions = { pending: blobs.length, taken: taken.length + picked.length };
+  if (duplicates.length) run.report.submissions.duplicates = duplicates;
+  if (malformed.length) run.report.submissions.malformed = malformed;
   await writeJson(dir, "candidates.json.tmp", run);
   await rename(path.join(dir, "candidates.json.tmp"), path.join(dir, "candidates.json"));
   return run.report.submissions;

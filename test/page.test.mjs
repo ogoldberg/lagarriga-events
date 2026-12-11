@@ -116,7 +116,7 @@ test("submission source metadata stays hidden and links can be empty", () => {
   assert.equal(desc.meta, undefined);
 });
 
-test("the submission dialog keeps input on server errors and tracks only a successful send", async () => {
+test("the submission dialog keeps input and id on retries, then resets them after success", async () => {
   const elements = new Map();
   const element = key => {
     if (!elements.has(key)) elements.set(key, {
@@ -133,14 +133,19 @@ test("the submission dialog keeps input on server errors and tracks only a succe
   const dialogCode = html.slice(html.indexOf("const submitDialog ="), html.indexOf("const evCtx ="));
   let response = { ok: false, json: async () => ({ error: "Tria una data." }) };
   const tracking = [];
+  const sentIds = [];
+  let generated = 0;
   vm.runInNewContext(dialogCode, {
     $: element, T: page.T, lang: "ca", esc: String, submissionTowns, AbortSignal,
+    crypto: { randomUUID: () => `idempotency-id-${++generated}` },
     keyOf: () => "2026-12-11", addDays: () => "2027-12-11",
     submitBotIdReady: Promise.resolve(true),
     fetch: async (url, opts) => {
       assert.equal(url, "/api/submit");
       assert.equal(opts.headers["Accept-Language"], "ca");
       assert.equal(JSON.parse(opts.body).title, "A private draft title");
+      sentIds.push(JSON.parse(opts.body).idempotencyId);
+      if (!response) throw new DOMException("Timed out", "TimeoutError");
       return response;
     },
     FormData: class {
@@ -154,14 +159,25 @@ test("the submission dialog keeps input on server errors and tracks only a succe
   assert.equal(form.elements.date.min, "2026-12-11");
   assert.equal(form.elements.date.max, "2027-12-11");
   assert.ok(form.elements.t.value > 0);
+  form.handlers.input();
+  assert.equal(generated, 1);
   await form.handlers.submit(evt);
   assert.equal(form.elements.title.value, "A private draft title");
   assert.equal(element("#submit-status").textContent, "Tria una data.");
   assert.deepEqual(tracking, []);
+  response = null;
+  await form.handlers.submit(evt);
+  assert.equal(form.elements.title.value, "A private draft title");
+  assert.equal(element("#submit-status").textContent, page.T.ca.submitFailed);
   response = { ok: true, json: async () => ({ ok: true }) };
   await form.handlers.submit(evt);
   assert.equal(form.elements.title.value, "");
   assert.equal(element("#submit-status").textContent, page.T.ca.submitThanks);
   assert.ok(form.hidden);
   assert.deepEqual(tracking, [["submit_event"]]);
+  element("#submit-open").handlers.click();
+  form.elements.title.value = "A private draft title";
+  form.handlers.input();
+  await form.handlers.submit(evt);
+  assert.deepEqual(sentIds, ["idempotency-id-1", "idempotency-id-1", "idempotency-id-1", "idempotency-id-2"]);
 });

@@ -12,7 +12,7 @@
 // reviews/<id>.json, published.json.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { checkDraft, createArgs, draftFingerprint, sourceKey } from "./lib.mjs";
+import { checkDraft, createArgs, draftFingerprint, sameEvent, sourceKey } from "./lib.mjs";
 
 const readJson = async (p, def) => {
   try {
@@ -85,10 +85,21 @@ async function main() {
 
   if (cmd === "publish-list") {
     const out = [];
-    for (const [cid, c] of cands) {
+    const accepted = new Map();
+    for (const cid of Object.keys(published).sort()) {
+      const event = published[cid].event || (await draftOf(dir, cid))?.event;
+      if (event) accepted.set(cid, event);
+    }
+    for (const cid of [...cands.keys()].sort()) {
       if (published[cid]) continue;
-      const { why, draft } = await judge(dir, today, c, cid);
+      const { why, draft } = await judge(dir, today, cands.get(cid), cid);
       if (why) continue;
+      const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
+      if (duplicate) {
+        console.error(`${cid}: duplicates ${duplicate[0]} in this run`);
+        continue;
+      }
+      accepted.set(cid, draft.event);
       out.push({ id: cid, args: createArgs(draft.event) });
     }
     console.log(JSON.stringify(out, null, 2));
@@ -97,8 +108,10 @@ async function main() {
 
   if (cmd === "record") {
     if (!extra) throw new Error("record needs the calendar event id");
-    if ((await judge(dir, today, cand, id)).why) throw new Error(`${id} was not publishable; nothing recorded`);
-    published[id] = { eventId: extra, at: new Date().toISOString() };
+    const { why, draft } = await judge(dir, today, cand, id);
+    if (why) throw new Error(`${id} was not publishable; nothing recorded`);
+    const { summary, startTime } = draft.event;
+    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime } };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
     return;

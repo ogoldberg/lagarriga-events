@@ -23,7 +23,7 @@ const publicAddress = (address, family) => family === 4
 const privateLink = () => new Error("The event link must point to a public address");
 
 // Validate the exact address handed to the socket, including any DNS answer on a redirect.
-function publicLookup(host, options, callback) {
+export function publicLookup(host, options, callback) {
   lookup(host, { all: true }, (err, addresses) => {
     if (err) return callback(err);
     const allowed = addresses.filter(({ address, family }) => publicAddress(address, family));
