@@ -86,7 +86,8 @@ on the calendar (a later run then skips it as already on the calendar):
 
 A submission with `revises` is the visitor's edit of their earlier submission(s) with those ids.
 `revisedOnCalendar` lists the events already on the calendar with `source: submission:<one of those
-ids>`, on any day (`day`), so it also finds an earlier version when the edit moved the date. When it is
+ids>`, on any day (`day`), so it also finds an earlier version when the edit moved the date. It also
+lists a published copy of the same form sent from another IP (same `formKey`, another id). When it is
 not empty, treat it like any other calendar match: skip with `"permanent": true`, and in the reason
 name that id, its day, and what the edit changes (for example the new date). The calendar event is not
 updated automatically; the reason is how the change reaches the run summary. `gate.mjs check` reports
@@ -106,7 +107,8 @@ start time when it clearly states one for this event and date. With no establish
 a one-day all-day event. Use the submitted venue and end the location with the candidate's town.
 
 Write the same supported facts in English, Catalan and Spanish, regardless of the language the
-visitor used. In `[meta]`, put `source: submission:<id>` with the exact id. Put `web: <candidate url>`
+visitor used. In `[meta]`, put `source: submission:<id>` with the exact id, and, when the candidate
+has a `formKey`, `form: <formKey>` on the next line (omit it when `formKey` is null). Put `web: <candidate url>`
 in `[links]` when a link was supplied. The `[links]` block can be empty when none was supplied.
 
 ## Check your work

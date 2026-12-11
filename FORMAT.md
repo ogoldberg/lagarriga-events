@@ -27,7 +27,8 @@ added: YYYY-MM-DD
 ```
 Rules: the three language blocks say the same facts; never invent a price, age or time; say "not published" in that language if unknown. Link keys are always `web`, `tickets`, `info` so the site can translate the labels. The `[meta]` block is hidden on the site.
 
-For a visitor submission, use `source: submission:<id>`. Include `web: <submitted URL>` when the
+For a visitor submission, use `source: submission:<id>`, followed by `form: <formKey>` when the
+candidate has a form key (it ties copies of one form sent from several connections together). Include `web: <submitted URL>` when the
 visitor supplied a link. The `[links]` block may be empty when there is no link.
 
 ## How the site reads it

@@ -17,7 +17,7 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  addPageEvidence, draftFingerprint, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
+  addPageEvidence, draftFingerprint, formKeyOf, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
 } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
 import { judge, readPublished } from "./gate.mjs";
@@ -38,16 +38,25 @@ function pathnameOf(submission) {
   return `${SUBMISSIONS_PREFIX}${year}-${month}-${day}/${submission.ipHash}-${random}.json`;
 }
 
-// bySource (readCalendar): calendar events by their [meta] source on every day. revisedOnCalendar
-// lists the published versions of the submissions this one revises, wherever the edit moved the date.
-export async function candidateOf(submission, byDay, bySource = new Map()) {
+// bySource and byForm (readCalendar): calendar events by their [meta] source and form key, on every
+// day. revisedOnCalendar lists the published versions of the submissions this one revises, wherever
+// the edit moved the date, and any published copy of the same form (formKey, the same idempotency id
+// sent from another IP, whose record and id are separate): a copy held as a duplicate and then edited
+// revises only its own earlier id, and the form key still ties it to the copy that was published.
+export async function candidateOf(submission, byDay, bySource = new Map(), byForm = new Map()) {
   const { id, town, link, date, timeStart, timeEnd } = submission;
   const revises = Array.isArray(submission.revises) ? submission.revises : [];
+  const formKey = typeof submission.idempotencyId === "string" ? formKeyOf(submission.idempotencyId) : null;
+  const onCalendar = new Map();
+  for (const e of [
+    ...revises.flatMap(earlier => bySource.get(`submission:${earlier}`) || []),
+    ...(formKey && byForm.get(formKey) || []).filter(e => e.source !== `submission:${id}`),
+  ]) onCalendar.set(`${e.source}|${e.day}`, e);
   const candidate = {
-    id, kind: "submission", town, url: link || null, submission,
+    id, kind: "submission", town, url: link || null, submission, formKey,
     date: { dateStart: date, timeStart: timeStart || null, dateEnd: date, timeEnd: timeEnd || null },
     sameDayOnCalendar: byDay.get(date) || [],
-    revisedOnCalendar: revises.flatMap(earlier => bySource.get(`submission:${earlier}`) || []),
+    revisedOnCalendar: [...onCalendar.values()],
     sameDayInRun: [],
   };
   if (link) await addPageEvidence(candidate, getPublicText);
@@ -132,10 +141,10 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 
   if (picked.length) {
     // Submissions are accepted up to 365 days ahead. The public listing has a shorter window.
-    const { byDay, bySource } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
+    const { byDay, bySource, byForm } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
     // etag: the stored version this run read. `done` deletes the record only if it is still that version.
     for (const { submission, etag } of picked) {
-      run.candidates.push({ ...await candidateOf(submission, byDay, bySource), etag });
+      run.candidates.push({ ...await candidateOf(submission, byDay, bySource, byForm), etag });
     }
   }
   for (const candidate of run.candidates) {

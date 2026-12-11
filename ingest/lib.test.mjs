@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, sameEvent } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, sameEvent, formKeyOf } from "./lib.mjs";
 
 test("duplicate drafts compare normalized titles on the same start date", () => {
   const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
@@ -320,4 +320,57 @@ test("readCalendar indexes submission sources outside the listing's date window"
   assert.deepEqual(bySource.get(src), [{ day: "2026-12-11", title: "Concert", location: "Hall, La Garriga", source: src }]);
   assert.equal(bySource.get("submission:sub-20261211-00000002")?.[0].day, "2028-01-01");
   assert.equal(bySource.has("submission:sub-20261211-00000003"), false);
+});
+
+test("checkDraft refuses [meta] with more than one source, so approval and the calendar index read the same one", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { id },
+    date: { dateStart: today, timeStart: "18:00", dateEnd: today, timeEnd: null } };
+  const meta = lines => ({
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\n${lines.join("\n")}\nadded: ${today}`,
+    startTime: today + "T18:00:00", endTime: today + "T18:00:00", allDay: false,
+  });
+  assert.deepEqual(checkDraft(meta([`source: submission:${id}`]), c, today), []);
+  for (const lines of [
+    ["source: https://example.org/other", `source: submission:${id}`],
+    [`source: submission:${id}`, `source: submission:${id}`],
+    ["source:https://example.org/other", `source: submission:${id}`],
+  ]) assert.match(checkDraft(meta(lines), c, today).join("\n"), /source/, lines.join(" / "));
+  assert.match(checkDraft(meta([`source: submission:${id}`, `added: ${today}`]), c, today).join("\n"), /added.*twice/);
+});
+
+test("checkDraft requires a submission's form key, the link between copies of one form sent from several IPs", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { id, idempotencyId: "form-key-1" },
+    date: { dateStart: today, timeStart: "18:00", dateEnd: today, timeEnd: null } };
+  const form = formKeyOf("form-key-1");
+  assert.match(form, /^[a-f0-9]{16}$/);
+  assert.notEqual(form, formKeyOf("form-key-2"));
+  const draft = extra => ({
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:${id}\n${extra}added: ${today}`,
+    startTime: today + "T18:00:00", endTime: today + "T18:00:00", allDay: false,
+  });
+  assert.deepEqual(checkDraft(draft(`form: ${form}\n`), c, today), []);
+  assert.match(checkDraft(draft(""), c, today).join("\n"), new RegExp(`form must be ${form}`));
+  assert.match(checkDraft(draft(`form: ${formKeyOf("form-key-2")}\n`), c, today).join("\n"), /form must be/);
+  // A submission without an idempotency id, and a town-hall event, carry no form key.
+  const legacy = { ...c, submission: { id } };
+  assert.deepEqual(checkDraft(draft(""), legacy, today), []);
+  assert.match(checkDraft(draft(`form: ${form}\n`), legacy, today).join("\n"), /form must be omitted/);
+});
+
+test("readCalendar indexes calendar events by their submission form key", async (t) => {
+  const form = formKeyOf("shared-key");
+  t.mock.method(globalThis, "fetch", async () => new Response([
+    "BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:a", "DTSTART;VALUE=DATE:20261212", "DTEND;VALUE=DATE:20261213", "SUMMARY:Concert",
+    `DESCRIPTION:[en]\\nA concert.\\n[meta]\\nsource: submission:sub-20261211-00000001\\nform: ${form}`, "END:VEVENT",
+    "END:VCALENDAR", "",
+  ].join("\r\n")));
+  const { byForm } = await readCalendar("2026-12-11", { daysAhead: 366, maxPerSeries: 10000 });
+  assert.deepEqual(byForm.get(form), [{ day: "2026-12-12", title: "Concert", location: "", source: "submission:sub-20261211-00000001" }]);
 });

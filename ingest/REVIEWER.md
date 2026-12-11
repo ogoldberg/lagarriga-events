@@ -46,10 +46,11 @@ contact details. If the submitted link describes a different event, date, place,
 contradicts the submission, reject the draft. When in doubt, reject it. A submission with `revises`
 is the visitor's edit of the submissions with those ids; an event already on the calendar with one of
 those ids as its source is a duplicate. `revisedOnCalendar` in the candidate lists those events on any
-day, including when the edit moved the date: if it is not empty, reject the draft (the gate refuses to
-publish it anyway).
+day, including when the edit moved the date, and any published copy of the same form sent from another
+IP (same `formKey`): if it is not empty, reject the draft (the gate refuses to publish it anyway).
 
-Verify that `[meta] source` equals `submission:<id>` and that `[links] web` is present exactly when
+Verify that `[meta] source` equals `submission:<id>` (one source line), that `[meta] form` equals the
+candidate's `formKey` when it has one (and is absent when it does not), and that `[links] web` is present exactly when
 the candidate has a URL. The URL must match the candidate's link exactly.
 
 ## Write the verdict

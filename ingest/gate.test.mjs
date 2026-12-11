@@ -67,10 +67,12 @@ test("publish-list emits only approved drafts whose approval matches the current
   // A different title, so the stale draft is not also held back as a duplicate of "approved".
   const edited = { ...event("A puppet show. Edited after approval."),
     summary: "Puppet Show | Espectacle de titelles | Espectáculo de títeres" };
+  const rejectedDraft = { ...ok, summary: "Magic Show | Espectacle de màgia | Espectáculo de magia" };
   const dir = await runDir({
     approved: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
     stale: { draft: edited, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
-    rejected: { draft: ok, review: { verdict: "REJECT", fingerprint: draftFingerprint(ok), issues: ["wrong"] } },
+    // A distinct event too, so a rejected draft that slipped through would not be held as a duplicate.
+    rejected: { draft: rejectedDraft, review: { verdict: "REJECT", fingerprint: draftFingerprint(rejectedDraft), issues: ["wrong"] } },
     unreviewed: { draft: ok },
     badFormat: { draft: { ...ok, summary: "Only one part" }, review: { verdict: "APPROVE", fingerprint: draftFingerprint({ ...ok, summary: "Only one part" }) } },
   });
@@ -360,6 +362,27 @@ test("an invalid draft behind a legacy receipt is reported by path and does not 
     assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["b-good"]);
     assert.ok(result.stderr.includes(legacyDraft), result.stderr);
     assert.match(result.stderr, /a-legacy: not compared for duplicates/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("a complete legacy receipt still holds a real duplicate of its event", async () => {
+  const legacy = event();
+  const copy = { ...legacy, summary: "Variety Night | ESPECTACLE DE VARIETÁTS! | Noche de variedades" };
+  const other = { ...legacy, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ "b-copy": approved(copy), "c-other": approved(other) });
+  try {
+    // A receipt from before published.json carried the event: publish-list compares the current draft.
+    await writeFile(path.join(dir, "drafts", "a-legacy.json"), JSON.stringify({ id: "a-legacy", decision: "add", event: legacy }));
+    await writeFile(path.join(dir, "published.json"), JSON.stringify({ "a-legacy": { eventId: "calendar-a" } }));
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["c-other"]);
+    assert.match(result.stderr, /b-copy: duplicates a-legacy/);
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")),
+      { "b-copy": { duplicates: "a-legacy", fingerprint: draftFingerprint(copy) } });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

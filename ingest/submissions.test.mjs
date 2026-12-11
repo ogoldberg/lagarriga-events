@@ -9,7 +9,7 @@ import dns from "node:dns";
 import { syncBuiltinESMExports } from "node:module";
 import { Readable } from "node:stream";
 import { stubs } from "../test/submission-dependencies.mjs";
-import { draftFingerprint, readCalendar } from "./lib.mjs";
+import { draftFingerprint, formKeyOf, readCalendar } from "./lib.mjs";
 import { publicLookup } from "./public-link.mjs";
 
 const { candidateOf, pull, done } = await import("./submissions.mjs");
@@ -44,7 +44,7 @@ test("candidate evidence includes the submitted details and Madrid calendar day"
   const s = submission(1);
   const known = [{ title: "Concert", location: "Auditori", source: "submission:sub-20261211-aaaaaaaa" }];
   assert.deepEqual(await candidateOf(s, new Map([[today, known]])), {
-    id: s.id, kind: "submission", town: s.town, url: null, submission: s,
+    id: s.id, kind: "submission", town: s.town, url: null, submission: s, formKey: null,
     date: { dateStart: today, timeStart: "00:00", dateEnd: today, timeEnd: "01:00" },
     sameDayOnCalendar: known,
     revisedOnCalendar: [],
@@ -692,7 +692,7 @@ const keyPath = s => `submissions/${s.ipHash}/${s.idempotencyId}.json`;
 const submissionEvent = (s, summary = "Concert | Concert | Concierto") => ({
   summary, location: "Auditori Municipal, La Garriga",
   description: ["[en]", "A concert.", "[ca]", "Un concert.", "[es]", "Un concierto.", "[links]", "[meta]",
-    `source: submission:${s.id}`, `added: ${today}`].join("\n"),
+    `source: submission:${s.id}`, ...s.idempotencyId ? [`form: ${formKeyOf(s.idempotencyId)}`] : [], `added: ${today}`].join("\n"),
   startTime: `${s.date}T00:00:00`, endTime: `${s.date}T01:00:00`, allDay: false,
 });
 async function approveIn(dir, s, draft = submissionEvent(s)) {
@@ -934,5 +934,90 @@ test("done keeps a record the visitor edited back to the pulled fields under a n
   assert.equal(await done(dir, store), 0);
   assert.deepEqual(deleted, []);
   assert.equal(blobs.get(keyPath(s)).item.id, "sub-20261211-0000000e");
+  assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" "))));
+});
+
+// Round 9.
+test("a revision stays pending while its earlier version's Calendar create is unresolved, until it is recorded as failed", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "edit-key" };
+  const blobs = versionedStore([a]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  await approveIn(dir, a);
+  const [sent] = JSON.parse(gate("publish-list", dir).stdout);
+  assert.equal(sent.id, a.id);
+  // While A's create is in flight, the visitor moves the date and a re-pull replaces A with B.
+  const b = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  blobs.set(keyPath(a), { item: b, etag: "v2" });
+  t.mock.method(console, "error", () => {});
+  await pull(dir, 15, store, today);
+  await approveIn(dir, b);
+  const pending = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(pending.stdout), []);
+  assert.match(pending.stderr, new RegExp(`${b.id}.*${a.id}.*unresolved`));
+  // A failure can be recorded only for a version publish-list listed, and not for one recorded as published.
+  const refused = spawnSync(process.execPath, [GATE, "record-failed", dir, a.id, "0".repeat(64)], { encoding: "utf8" });
+  assert.notEqual(refused.status, 0);
+  gate("record-failed", dir, a.id, sent.fingerprint);
+  assert.deepEqual(publishIds(dir), [b.id]);
+  // A late receipt for A still lands (the create did happen after all), and B is then refused.
+  gate("record", dir, a.id, "calendar-a", sent.fingerprint);
+  assert.deepEqual(publishIds(dir), []);
+  const again = spawnSync(process.execPath, [GATE, "record-failed", dir, a.id, sent.fingerprint], { encoding: "utf8" });
+  assert.notEqual(again.status, 0, "a recorded publication cannot be marked failed");
+});
+
+test("an edit of a copy held as a duplicate, sent from another IP, finds the published copy through its form key", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "shared-key" };
+  const heldCopy = { ...submission(2), idempotencyId: "shared-key", ipHash: "998877665544" };
+  // B was held as a duplicate of A, which was published; B's visitor then moves the date.
+  const moved = { ...heldCopy, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [heldCopy.id] };
+  versionedStore([moved]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  const published = submissionEvent(a);
+  t.mock.method(globalThis, "fetch", async () => new Response([
+    "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:a", "DTSTART:20261210T230000Z", "DTEND:20261211T000000Z",
+    `SUMMARY:${published.summary}`, "LOCATION:Auditori Municipal\\, La Garriga",
+    `DESCRIPTION:${published.description.replaceAll("\n", "\\n")}`, "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n")));
+  await pull(dir, 15, store, today);
+  const staged = (await json(dir, "candidates.json")).candidates.find(c => c.id === moved.id);
+  assert.equal(staged.formKey, formKeyOf("shared-key"));
+  assert.deepEqual(staged.revisedOnCalendar.map(e => [e.source, e.day]), [[`submission:${a.id}`, today]]);
+  await approveIn(dir, moved);
+  const result = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(result.stdout), []);
+});
+
+test("done's retry after a re-stamp deletes only at the version it re-read, so an edit in between stays", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const s = { ...submission(1), idempotencyId: "stamp-key" };
+  const blobs = versionedStore([s]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  // A matching resend re-stamps the record after pull.
+  blobs.set(keyPath(s), { item: { ...s, updatedAt: "2026-12-11T12:00:00Z" }, etag: "v2" });
+  // The visitor edits it right after done re-reads the re-stamped version, before the retried delete.
+  const read = stubs.get;
+  stubs.get = async (pathname, options) => {
+    const result = await read(pathname, options);
+    blobs.set(pathname, { item: { ...s, id: "sub-20261211-0000000e", revises: [s.id], title: "Edited" }, etag: "v3" });
+    return result;
+  };
+  await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 0);
+  assert.deepEqual(deleted, []);
+  assert.equal(blobs.get(keyPath(s)).item.title, "Edited");
   assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" "))));
 });

@@ -12,6 +12,8 @@
 //   node ingest/gate.mjs record <runDir> <id> <calendarEventId> <fingerprint>   note that the draft listed
 //                                                  with that fingerprint (the one sent to Calendar) was published
 //                                                  (accepted even after a later pull superseded the candidate)
+//   node ingest/gate.mjs record-failed <runDir> <id> <fingerprint>   note that the Calendar create of the draft
+//                                                  listed with that fingerprint definitely failed (after its retry)
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
@@ -21,6 +23,10 @@
 // reason } or the reviewer a HOLD verdict with duplicateOf. It is not published and its submission stays
 // pending; the next run finds the preferred event on the calendar (or drafts the copy again if it was not
 // published).
+//
+// A submission edited during the run is not listed while a Calendar create of an earlier version it
+// revises is unresolved: listed (listed.json) but neither recorded nor recorded as failed. Otherwise
+// both creates could succeed and the event would be on the calendar twice.
 //
 // A missing draft or review file means that step has not happened yet. A present file that is
 // unreadable or invalid (JSON null, a draft without a valid decision, an add draft without an event,
@@ -147,12 +153,12 @@ export async function readPublished(dir) {
 async function main() {
   const [cmd, dirArg, id, extra, listedFingerprint] = process.argv.slice(2);
   const dir = dirArg && path.resolve(dirArg);
-  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]");
+  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|record-failed|summary <runDir> [id]");
   const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
-  // record is authorized by listed.json alone: a later pull may have removed the candidate it issued
+  // record and record-failed are authorized by listed.json alone: a later pull may have removed the candidate it issued
   // (superseded by an edit) while its Calendar create was in flight, and that receipt must still land.
-  if (id && !cand && cmd !== "summary" && cmd !== "record") throw new Error(`no candidate ${id}`);
+  if (id && !cand && cmd !== "summary" && cmd !== "record" && cmd !== "record-failed") throw new Error(`no candidate ${id}`);
   const published = await readPublished(dir);
 
   if (cmd === "check") {
@@ -211,10 +217,16 @@ async function main() {
         console.error(`${cid}: not publishable, revised by ${revisedBy.get(cid)} in this run`);
         continue;
       }
-      const earlier = (Array.isArray(cands.get(cid).submission?.revises) ? cands.get(cid).submission.revises : [])
-        .find(e => published[e]);
+      const revises = Array.isArray(cands.get(cid).submission?.revises) ? cands.get(cid).submission.revises : [];
+      const earlier = revises.find(e => published[e]);
       if (earlier) {
         console.error(`${cid}: not publishable, its earlier version ${earlier} was published in this run`);
+        continue;
+      }
+      const inFlight = revises.find(e => isObject(listed[e]) && Object.values(listed[e]).some(v => !isObject(v) || !v.failed));
+      if (inFlight) {
+        console.error(`${cid}: not publishable, the Calendar create of its earlier version ${inFlight} is unresolved ` +
+          `(record it, or record its failure with record-failed)`);
         continue;
       }
       let judged;
@@ -235,6 +247,7 @@ async function main() {
       accepted.set(cid, draft.event);
       const fingerprint = draftFingerprint(draft.event);
       // Every version ever listed stays, so `record` can name the one that was actually sent.
+      // Listing a version again (even one whose create failed) makes its create outstanding again.
       listed[cid] = { ...(isObject(listed[cid]) ? listed[cid] : {}), [fingerprint]: { summary: draft.event.summary, startTime: draft.event.startTime } };
       out.push({ id: cid, args: createArgs(draft.event), fingerprint });
     }
@@ -254,6 +267,21 @@ async function main() {
     published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
+    return;
+  }
+
+  if (cmd === "record-failed") {
+    const fingerprint = extra;
+    if (!fingerprint) throw new Error("record-failed needs the listed fingerprint");
+    const listedPath = path.join(dir, "listed.json");
+    const listed = await readJson(listedPath, {});
+    const sent = isObject(listed) && isObject(listed[id]) ? listed[id][fingerprint] : undefined;
+    if (!isObject(sent)) throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
+    if (published[id]?.fingerprint === fingerprint)
+      throw new Error(`${id}: the draft with fingerprint ${fingerprint} is recorded as published; nothing recorded`);
+    listed[id][fingerprint] = { ...sent, failed: new Date().toISOString() };
+    await writeFile(listedPath, JSON.stringify(listed, null, 2));
+    console.log(`recorded the failed create of ${id}`);
     return;
   }
 

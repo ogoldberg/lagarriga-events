@@ -62,7 +62,9 @@ listed), and any draft or review file it could not read (that candidate is not p
 `create_event` with exactly `args`, changing nothing. When it succeeds, run
 `node ingest/gate.mjs record RUN <id> <the created event's id> <the entry's fingerprint>`, with the
 fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created. If a create fails, note the error and
-go on with the next one; do not retry more than once.
+go on with the next one; do not retry more than once. When it has definitely failed (the retry failed
+too, and no event was created), run `node ingest/gate.mjs record-failed RUN <id> <the entry's fingerprint>`.
+Until a create is recorded either way, `publish-list` will not list a later edit of that submission.
 
 ## 6. Process submissions, remember skips and report
 

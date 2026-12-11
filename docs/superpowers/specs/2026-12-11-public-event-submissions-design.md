@@ -140,7 +140,9 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     or invalid (JSON `null`, a draft without a valid decision, an add draft without an event object, a
     review without an `APPROVE`, `REJECT` or `HOLD` verdict). A missing file is not an error; an invalid one is
     an error that names the file, and cleanup continues with the other candidates.
-- Draft format for a submission: `[meta] source: submission:<id>`; `[links] web: <link>` only when a
+- Draft format for a submission: `[meta] source: submission:<id>` (exactly one source line), then
+  `form: <formKey>` when the record has an idempotency id (a hash of it, shared by copies of one form
+  sent from several IPs, so an edited copy finds a published twin on the calendar); `[links] web: <link>` only when a
   link was given (no `web` line otherwise; the `[links]` block may then be empty). `checkDraft` must
   accept this for `kind: "submission"` candidates: source must equal `submission:<id>`, start date must
   equal `date.dateStart`, start time must equal `date.timeStart` when given, location must end with the

@@ -47,10 +47,19 @@ export async function addPageEvidence(candidate, get = getText) {
   return candidate;
 }
 
-const sourceOf = description => {
+// A [meta] value as the calendar index reads it: the first "<key>:" line after the [meta] line (or
+// anywhere, for older events without blocks). checkDraft refuses a draft for which this reading and
+// its own differ, so what was approved is what the index finds.
+const metaValue = (description, key) => {
   const meta = description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
-  return (meta ?? description).match(/^[ \t]*source:[ \t]*(\S+)/m)?.[1] || null;
+  return (meta ?? description).match(new RegExp(`^[ \\t]*${key}:[ \\t]*(\\S+)`, "m"))?.[1] || null;
 };
+const sourceOf = description => metaValue(description, "source");
+const formOf = description => metaValue(description, "form");
+
+// The form key of a submission: links the copies of one form (one idempotency id) sent from several
+// IPs, which are stored as separate records. A hash, so the public feed does not carry the id itself.
+export const formKeyOf = idempotencyId => sha256(`form:${idempotencyId}`).slice(0, 16);
 
 // Existing events by Madrid day and by source, and an occurrence index for HTTP(S) sources.
 // byDay and known follow the listing's date window (parseIcs). bySource is read from every event in
@@ -76,17 +85,25 @@ export async function readCalendar(today, options) {
     byDay.get(day).push({ title: e.title, location: e.location, source: src });
   }
   // source -> its events on every day, so an edit that moved the date still finds the published version.
+  // byForm: the same, by submission form key (formKeyOf), so a copy of the form finds the published one.
   const bySource = new Map();
+  const byForm = new Map();
   for (const ve of new ICAL.Component(ICAL.parse(feed)).getAllSubcomponents("vevent")) {
     const ev = new ICAL.Event(ve);
     if (ev.component.getFirstPropertyValue("status") === "CANCELLED" || !ev.startDate) continue;
     const src = sourceOf(ev.description || "");
     if (!src) continue;
     const day = ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate());
+    const entry = { day, title: ev.summary || "", location: ev.location || "", source: src };
     if (!bySource.has(src)) bySource.set(src, []);
-    bySource.get(src).push({ day, title: ev.summary || "", location: ev.location || "", source: src });
+    bySource.get(src).push(entry);
+    const form = formOf(ev.description || "");
+    if (form) {
+      if (!byForm.has(form)) byForm.set(form, []);
+      byForm.get(form).push(entry);
+    }
   }
-  return { existing, known, byDay, bySource };
+  return { existing, known, byDay, bySource, byForm };
 }
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
@@ -358,7 +375,18 @@ export function checkDraft(ev, cand, today) {
       if (cand.url && web !== cand.url) p.push(`[links] web must be the submitted URL ${cand.url}`);
       if (!cand.url && web) p.push("[links] web must be omitted when the submission has no link");
     }
-    const meta = Object.fromEntries(body("meta").map((l) => l.match(/^([a-z]+): (.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()]));
+    const metaLines = body("meta");
+    const meta = {};
+    for (const m of metaLines.map((l) => l.match(/^([a-z]+): (.*)$/)).filter(Boolean)) {
+      if (Object.hasOwn(meta, m[1])) p.push(`[meta] has "${m[1]}" twice`);
+      meta[m[1]] = m[2].trim();
+    }
+    // One source line, read the same way here and by the calendar index (readCalendar's sourceOf).
+    if (metaLines.filter((l) => /^source\s*:/i.test(l)).length > 1) p.push("[meta] has more than one source line");
+    else if (meta.source && sourceOf(ev.description) !== meta.source) p.push("[meta] source must be one value on a \"source: \" line");
+    const form = submission && typeof cand.submission?.idempotencyId === "string" ? formKeyOf(cand.submission.idempotencyId) : null;
+    if (metaLines.filter((l) => /^form\s*:/i.test(l)).length > (form ? 1 : 0) || (meta.form ?? null) !== form || (form && formOf(ev.description) !== form))
+      p.push(form ? `[meta] form must be ${form}, once` : "[meta] form must be omitted (only a submission with a form key has one)");
     if (!meta.source) p.push("[meta] source missing");
     else if (submission && meta.source !== `submission:${cand.id}`) p.push(`[meta] source must be submission:${cand.id}`);
     else if (!submission && cand && normUrl(meta.source) !== normUrl(cand.url)) p.push(`[meta] source must be the candidate URL ${cand.url}`);
@@ -368,9 +396,10 @@ export function checkDraft(ev, cand, today) {
   if (submission && cand.sameDayOnCalendar?.some(e => e.source === `submission:${cand.id}`))
     p.push("this submission is already on the calendar");
   // An edit of a submission that is already published, possibly on another day (the edit moved the
-  // date): adding it would list the event twice. The drafter skips it, naming the change.
+  // date), or a copy of the same form from another IP whose twin is published: adding it would list
+  // the event twice. The drafter skips it, naming the change.
   for (const e of submission && Array.isArray(cand.revisedOnCalendar) ? cand.revisedOnCalendar : [])
-    p.push(`an earlier version of this submission (${e.source}) is already on the calendar on ${e.day}`);
+    p.push(`an earlier version or copy of this submission (${e.source}) is already on the calendar on ${e.day}`);
 
   // Start date and time follow the source, including a submitted midnight.
   if (ev.allDay) {
