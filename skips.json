@@ -33,5 +33,35 @@
   "reason": "Already on the calendar: \"Women & Sport — pelvic floor and postural correction\" at Complex Esportiu Municipal, Les Franqueses del Vallès (same source page).",
   "title": "Dones i Esport: Sòl pelvià i correcció postural",
   "at": "2026-12-11"
+ },
+ "ser.cat#23365|2026-12-11": {
+  "reason": "Library loyalty campaign with a prize draw for borrowers (11-23 Dec), not an event to attend.",
+  "title": "Campanya: \"Per Nadal, la teva visita té regal\"",
+  "at": "2026-12-11"
+ },
+ "https://llicamunt.cat/actualitat/agenda/taller-de-bellesa-brilla-aquestes-festes-un-ritual-de-bellesa-i-maquillatge.html|2026-12-11|17:00": {
+  "reason": "Adult beauty workshop required prior registration before 7 December (max 30 places); registration has closed, so it is not open to attend.",
+  "title": "Taller de bellesa \"Brilla aquestes festes! Un ritual de bellesa i maquillatge\"",
+  "at": "2026-12-11"
+ },
+ "https://figaro-montmany.cat/actualitat/agenda/espectacle-familiar-el-peix-irisat.html|2026-12-12": {
+  "reason": "The El Peix Irisat show is already part of the Figaró-Montmany Christmas Fair event (2026-12-12-608d7f40), which lists it at 18:00 with the same price and tickets.",
+  "title": "Espectacle familiar: El peix irisat",
+  "at": "2026-12-11"
+ },
+ "canovelles.cat#11511|2026-12-12|08:00": {
+  "reason": "Not a single event: a weekend sports schedule that only links a PDF grid; no specific event, venue or time.",
+  "title": "Agenda esportiva del cap de setmana",
+  "at": "2026-12-11"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/mercat-de-nadal-can-noguera-de-la-torre.html|2026-12-12|10:00": {
+  "reason": "Already on the calendar: 'Can Noguera Christmas Market' at Masia Can Noguera (source lagarriga.cat/21560-mercat-de-nadal-can-noguera-de-la-torre).",
+  "title": "Mercat de Nadal Can Noguera de la Torre",
+  "at": "2026-12-11"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/dones-i-esport-sol-pelvia-i-correccio-postural.html|2026-12-12|10:00": {
+  "reason": "Already on the calendar: \"Women & Sport — pelvic floor and postural correction\" at Complex Esportiu Municipal, Les Franqueses del Vallès, same day.",
+  "title": "Dones i Esport: Sòl pelvià i correcció postural",
+  "at": "2026-12-11"
  }
 }
