@@ -38,19 +38,22 @@ async function reviewOf(dir, id) {
   return readJson(path.join(dir, "reviews", `${id}.json`), null);
 }
 
-// Why a draft may not be published, or null when it may.
-async function blocker(dir, today, cand, id) {
+// Reads a draft once and judges that one reading: { why, draft }, where why says why it may
+// not be published, or is null when it may. Whatever is published must come from this same
+// draft object, never from a second read of the file.
+async function judge(dir, today, cand, id) {
   const d = await draftOf(dir, id);
-  if (!d) return "no draft";
-  if (d.decision === "skip") return `skipped by drafter: ${d.reason || "no reason given"}`;
-  if (d.decision !== "add") return `draft decision must be "add" or "skip"`;
+  const no = (why) => ({ why, draft: d });
+  if (!d) return no("no draft");
+  if (d.decision === "skip") return no(`skipped by drafter: ${d.reason || "no reason given"}`);
+  if (d.decision !== "add") return no(`draft decision must be "add" or "skip"`);
   const problems = checkDraft(d.event, cand, today);
-  if (problems.length) return `format: ${problems.join("; ")}`;
+  if (problems.length) return no(`format: ${problems.join("; ")}`);
   const r = await reviewOf(dir, id);
-  if (!r) return "not reviewed";
-  if (r.fingerprint !== draftFingerprint(d.event)) return "review is for a different version of the draft";
-  if (r.verdict !== "APPROVE") return `rejected by reviewer: ${(r.issues || []).join("; ") || "no issues listed"}`;
-  return null;
+  if (!r) return no("not reviewed");
+  if (r.fingerprint !== draftFingerprint(d.event)) return no("review is for a different version of the draft");
+  if (r.verdict !== "APPROVE") return no(`rejected by reviewer: ${(r.issues || []).join("; ") || "no issues listed"}`);
+  return { why: null, draft: d };
 }
 
 const [cmd, dirArg, id, extra] = process.argv.slice(2);
@@ -84,8 +87,9 @@ async function main() {
     const out = [];
     for (const [cid, c] of cands) {
       if (published[cid]) continue;
-      if (await blocker(dir, today, c, cid)) continue;
-      out.push({ id: cid, args: createArgs((await draftOf(dir, cid)).event) });
+      const { why, draft } = await judge(dir, today, c, cid);
+      if (why) continue;
+      out.push({ id: cid, args: createArgs(draft.event) });
     }
     console.log(JSON.stringify(out, null, 2));
     return;
@@ -93,7 +97,7 @@ async function main() {
 
   if (cmd === "record") {
     if (!extra) throw new Error("record needs the calendar event id");
-    if (await blocker(dir, today, cand, id)) throw new Error(`${id} was not publishable; nothing recorded`);
+    if ((await judge(dir, today, cand, id)).why) throw new Error(`${id} was not publishable; nothing recorded`);
     published[id] = { eventId: extra, at: new Date().toISOString() };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
@@ -107,12 +111,11 @@ async function main() {
       let status;
       if (published[cid]) status = "ADDED";
       else {
-        const why = await blocker(dir, today, c, cid);
+        const { why, draft: d } = await judge(dir, today, c, cid);
         status = why === null ? "APPROVED, NOT PUBLISHED" : why;
-        const d = await draftOf(dir, cid);
         // Remember the drafter's "not for this calendar" decisions so later runs don't redo them.
         if (d?.decision === "skip" && d.permanent === true)
-          skips[`${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };
+          skips[c.key || `${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };
       }
       rows.push(`- ${status === "ADDED" ? "ADDED" : status.startsWith("skipped") ? "SKIP" : status.startsWith("APPROVED") ? "NOT PUBLISHED" : "HELD"} ${c.date.dateStart} ${c.town}: ${c.feedTitle} (${c.url})${status === "ADDED" ? "" : `\n    ${status}`}`);
     }
@@ -131,4 +134,3 @@ main().catch((err) => {
   console.error(err.message || err);
   process.exit(2);
 });
-

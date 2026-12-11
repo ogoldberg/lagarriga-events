@@ -11,7 +11,8 @@ Read `FORMAT.md` at the repository root first. It is the format every event must
 - `town`: the town whose agenda listed it. `url`: the event's page on the town-hall site.
 - `feedTitle`, `feedLocation`, `feedText`: what the agenda feed says.
 - `date`: `{dateStart, timeStart, dateEnd, timeEnd}` from the feed, in La Garriga time. `otherDates`:
-  other dates the same page is listed on (each is its own candidate; draft only `date`).
+  other dates (with the start time, when the feed gives one) the same page is listed on. Each is its
+  own candidate, including another session the same day; draft only `date`.
 - `pageText`: the readable text of the event page, links as `text [url]`. `pageError` if it could not be read.
 - `sameDayOnCalendar`: events already on the calendar that day (title, location, source).
 
@@ -23,6 +24,7 @@ Skip (`"decision": "skip"`) when any of these hold, with a short `reason`:
   deadlines, registration or grant periods, job offers, notices, election admin. `"permanent": true`.
 - It is already on the calendar: an entry in `sameDayOnCalendar` is the same event (same thing, same
   place, possibly under another title or language). Name it in the reason. `"permanent": true`.
+  An entry from the same page at another start time is another session, not this one.
 - `pageError` is set and the feed alone does not give a clear title and date. `"permanent": false`.
 - The date or time is unclear or contradicts itself between feed and page. `"permanent": false`.
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages } from "./lib.mjs";
 
 const RSS = `<rss><channel>
 <atom:link rel="self" href="https://www.x.cat/rss/12?page=1" type="application/rss+xml" />
@@ -20,6 +20,8 @@ test("parseRss reads title, link, dates, location and the next page", () => {
   const { items, nextUrl } = parseRss(RSS);
   assert.equal(items.length, 1);
   assert.equal(items[0].title, "Varietés Show");
+  assert.equal(items[0].url, "https://www.x.cat/actualitat/agenda/varietes-show.html");
+  assert.equal(items[0].feedText, "1r i 2n de primària.");
   assert.equal(items[0].location, "Can Muntanyola");
   assert.deepEqual(items[0].dates, [{ dateStart: "2026-12-11", timeStart: "17:00", dateEnd: "2026-12-11", timeEnd: "17:00" }]);
   assert.equal(nextUrl, "https://www.x.cat/rss/12?page=2");
@@ -95,7 +97,65 @@ test("checkDraft accepts a correct all-day multi-day event", () => {
 test("draftFingerprint changes when any published field changes", () => {
   const a = good();
   assert.equal(draftFingerprint(a), draftFingerprint(good()));
-  assert.notEqual(draftFingerprint(a), draftFingerprint({ ...a, location: a.location + " " }));
+  const changed = { summary: a.summary + "x", location: a.location + " ", description: a.description + "\n", startTime: "2026-12-12T17:01:00", endTime: "2026-12-12T18:00:00", allDay: true };
+  for (const [k, v] of Object.entries(changed)) assert.notEqual(draftFingerprint(a), draftFingerprint({ ...a, [k]: v }), k);
+});
+
+test("checkDraft rejects impossible clock times and dates", () => {
+  const noTime = { ...cand, date: { ...cand.date, timeStart: null, timeEnd: null } };
+  for (const t of ["2026-12-12T19:99:00", "2026-12-12T24:00:00", "2026-12-32T10:00:00"]) {
+    const p = checkDraft({ ...good(), startTime: t, endTime: t }, noTime, TODAY);
+    assert.ok(p.some((x) => /not a real/.test(x)), `${t} -> ${JSON.stringify(p)}`);
+  }
+  const p = checkDraft({ ...good(), allDay: true, startTime: "2026-12-12", endTime: "2026-02-30" }, noTime, TODAY);
+  assert.ok(p.some((x) => /not a real/.test(x)), JSON.stringify(p));
+});
+
+test("occurrenceKey tells sessions on one day apart, and keeps the day key when no time is given", () => {
+  const u = "https://www.x.cat/actualitat/agenda/21560-taller";
+  const at = (t) => occurrenceKey(u, { dateStart: "2026-12-12", timeStart: t });
+  assert.notEqual(at("10:00"), at("15:00"));
+  assert.equal(at(null), "x.cat#21560|2026-12-12");
+  assert.equal(at("00:00"), "x.cat#21560|2026-12-12");
+  assert.equal(at("10:00"), "x.cat#21560|2026-12-12|10:00");
+});
+
+test("isOnCalendar matches a session by its time, and an untimed occurrence by its day", () => {
+  const u = "https://x.cat/actualitat/agenda/21560-taller";
+  const known = new Map([[sourceKey(u), new Map([["2026-12-12", new Set(["10:00"])], ["2026-12-13", new Set(["all"])]])]]);
+  const occ = (dateStart, timeStart) => ({ dateStart, timeStart });
+  assert.equal(isOnCalendar(known, u, occ("2026-12-12", "10:00")), true);
+  assert.equal(isOnCalendar(known, u, occ("2026-12-12", "15:00")), false);
+  assert.equal(isOnCalendar(known, u, occ("2026-12-12", null)), true);
+  assert.equal(isOnCalendar(known, u, occ("2026-12-13", "18:00")), true);
+  assert.equal(isOnCalendar(known, u, occ("2026-12-14", null)), false);
+});
+
+const page = (n, next, dateStart) => `<rss><channel>
+<atom:link rel="self" href="https://x.cat/rss/12?page=${n}"/>${next ? `<atom:link rel="next" href="${next}"/>` : ""}
+<item><title>E${n}</title><link>https://x.cat/agenda/${n}00-e</link><description>d</description>
+<events:date><events:date_start>${dateStart}</events:date_start></events:date></item></channel></rss>`;
+
+test("readRssPages follows next links past a page of past events, onto the starting host", async () => {
+  const pages = {
+    "https://x.cat/rss/12": page(1, "https://other.cat/rss/12?page=2", "2026-01-01"),
+    "https://x.cat/rss/12?page=2": page(2, "https://x.cat/rss/12?page=3", "2026-12-20"),
+    "https://x.cat/rss/12?page=3": page(3, "https://x.cat/rss/12?page=2", "2026-12-21"),
+  };
+  const asked = [];
+  const items = await readRssPages(async (u) => { asked.push(u); if (!pages[u]) throw new Error(`404 ${u}`); return pages[u]; }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1", "E2", "E3"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", "https://x.cat/rss/12?page=2", "https://x.cat/rss/12?page=3"]);
+  assert.equal(items.pageError, undefined);
+});
+
+test("readRssPages keeps earlier pages when a later one fails, and stops at the page limit", async () => {
+  const items = await readRssPages(async (u) => { if (u.endsWith("page=2")) throw new Error("boom"); return page(1, "https://x.cat/rss/12?page=2", "2026-12-20"); }, "https://x.cat/rss/12", 8);
+  assert.equal(items.length, 1);
+  assert.match(items.pageError, /boom/);
+  let n = 0;
+  const capped = await readRssPages(async () => page(++n, `https://x.cat/rss/12?page=${n + 1}`, "2026-12-20"), "https://x.cat/rss/12", 3);
+  assert.equal(capped.length, 3);
 });
 
 test("addDays crosses month ends", () => {

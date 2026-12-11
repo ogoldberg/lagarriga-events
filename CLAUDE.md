@@ -11,7 +11,7 @@ adds town-hall agenda events to that calendar.
 - `npm install` once.
 - Tests: `npm test` (runs `node --test ingest/lib.test.mjs`). One test: `node --test --test-name-pattern "<name>" ingest/lib.test.mjs`.
 - Local site: `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
-- Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>/`, git-ignored).
+- Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
 - Gate: `node ingest/gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]`.
 - Deploy (no Git integration; pushing does not deploy): `vercel deploy --prod --scope oren-goldbergs-projects-c0a37bd5`,
   then `vercel cache purge --type cdn --yes --scope oren-goldbergs-projects-c0a37bd5` (the cached API answer survives a redeploy).
@@ -30,7 +30,7 @@ adds town-hall agenda events to that calendar.
   Drafter sub-agents (`DRAFTER.md`) write `drafts/<id>.json`; separate fresh reviewer sub-agents (`REVIEWER.md`)
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar
-  connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`).
+  connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`).
 
 ## Keep as is
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.

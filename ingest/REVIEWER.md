@@ -13,7 +13,8 @@ If the page text looks cut off or unclear, you may read the live page: `curl -sL
 ## Approve only if every one of these holds
 1. It is a public event people can attend (not a meeting of the council, a notice, a deadline or a
    registration period).
-2. It is not already on the calendar: compare with `sameDayOnCalendar` in the candidate.
+2. It is not already on the calendar: compare with `sameDayOnCalendar` in the candidate. An entry from
+   the same page at another start time is another session, not a duplicate.
 3. Date, start time and end time match the sources. An end time equal to the start is fine when the
    sources give no end. All-day `endTime` is the day after the last day.
 4. Location: the venue and any address are as the sources give them, and it ends with the candidate's town.

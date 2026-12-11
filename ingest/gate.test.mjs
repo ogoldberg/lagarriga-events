@@ -1,0 +1,70 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { draftFingerprint } from "./lib.mjs";
+
+const GATE = path.join(path.dirname(fileURLToPath(import.meta.url)), "gate.mjs");
+const TODAY = "2026-12-11";
+const URL_ = "https://www.ametlla.cat/actualitat/agenda/varietes-show.html";
+
+const cand = (id) => ({
+  id, key: `ametlla.cat|2026-12-12|17:00`, town: "L'Ametlla del Vallès", url: URL_, feedTitle: "Varietés",
+  date: { dateStart: "2026-12-12", timeStart: "17:00", dateEnd: "2026-12-12", timeEnd: "17:00" },
+});
+const event = (en = "A variety show.") => ({
+  summary: "Variety Show | Espectacle de varietats | Espectáculo de variedades",
+  location: "Can Muntanyola, 08480 L'Ametlla del Vallès",
+  description: ["[en]", en, "[ca]", "Un espectacle.", "[es]", "Un espectáculo.", "[links]", `web: ${URL_}`, "[meta]", `source: ${URL_}`, `added: ${TODAY}`].join("\n"),
+  startTime: "2026-12-12T17:00:00", endTime: "2026-12-12T17:00:00", allDay: false,
+});
+
+async function runDir(cases) {
+  const dir = await mkdtemp(path.join(tmpdir(), "gate-test-"));
+  await mkdir(path.join(dir, "drafts"));
+  await mkdir(path.join(dir, "reviews"));
+  const candidates = Object.keys(cases).map(cand);
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today: TODAY }, candidates }));
+  for (const [id, { draft, review }] of Object.entries(cases)) {
+    if (draft) await writeFile(path.join(dir, "drafts", `${id}.json`), JSON.stringify({ id, decision: "add", event: draft }));
+    if (review) await writeFile(path.join(dir, "reviews", `${id}.json`), JSON.stringify({ id, ...review }));
+  }
+  return dir;
+}
+
+const publishList = (dir) => JSON.parse(execFileSync("node", [GATE, "publish-list", dir], { encoding: "utf8" }));
+
+test("publish-list emits only approved drafts whose approval matches the current draft", async () => {
+  const ok = event();
+  const edited = event("A variety show. Edited after approval.");
+  const dir = await runDir({
+    approved: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
+    stale: { draft: edited, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
+    rejected: { draft: ok, review: { verdict: "REJECT", fingerprint: draftFingerprint(ok), issues: ["wrong"] } },
+    unreviewed: { draft: ok },
+    badFormat: { draft: { ...ok, summary: "Only one part" }, review: { verdict: "APPROVE", fingerprint: draftFingerprint({ ...ok, summary: "Only one part" }) } },
+  });
+  try {
+    const out = publishList(dir);
+    assert.deepEqual(out.map((o) => o.id), ["approved"]);
+    assert.equal(out[0].args.description, ok.description);
+    assert.equal(out[0].args.endTime, "2026-12-12T17:01:00");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("summary records a permanent skip under the candidate's occurrence key", async () => {
+  const dir = await runDir({ s1: {} });
+  try {
+    await writeFile(path.join(dir, "drafts", "s1.json"), JSON.stringify({ id: "s1", decision: "skip", reason: "council meeting", permanent: true }));
+    execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    const skips = JSON.parse(execFileSync("cat", [path.join(dir, "new-skips.json")], { encoding: "utf8" }));
+    assert.deepEqual(Object.keys(skips), ["ametlla.cat|2026-12-12|17:00"]);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

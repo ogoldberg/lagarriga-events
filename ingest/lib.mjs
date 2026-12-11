@@ -132,6 +132,54 @@ export function parseRss(xml) {
   return { items, nextUrl };
 }
 
+// All items of an RSS feed, following its "next" links up to maxPages. The feed is ordered by
+// publication date, not event date, so a page of past events can come before upcoming ones:
+// keep going until there is no next link, a link repeats, or the page limit. Some feeds name
+// another host in their next link (La Garriga's points at a host whose feed 404s), so the next
+// page is always asked of the host the feed started on. When a later page fails, the earlier
+// pages are kept and items.pageError says why.
+export async function readRssPages(get, startUrl, maxPages) {
+  const items = [];
+  const base = new URL(startUrl);
+  const asked = new Set();
+  let url = startUrl;
+  for (let page = 0; url && page < maxPages && !asked.has(url); page++) {
+    asked.add(url);
+    let got, nextUrl;
+    try {
+      ({ items: got, nextUrl } = parseRss(await get(url)));
+    } catch (err) {
+      if (page === 0) throw err;
+      items.pageError = String(err.message || err);
+      break;
+    }
+    items.push(...got);
+    if (!nextUrl) break;
+    const n = new URL(nextUrl, startUrl);
+    url = `${base.origin}${n.pathname}${n.search}`;
+  }
+  return items;
+}
+
+// Identity of one occurrence of a source event: the page, the day, and the start time when the
+// feed gives one, so two sessions on one day are two occurrences. With no time (or 00:00, which
+// the feeds use for "no time") it is the day key, the same key older skip-ledger entries use.
+export const timeOf = (occ) => (occ.timeStart && occ.timeStart !== "00:00" ? occ.timeStart : null);
+export function occurrenceKey(url, occ) {
+  const t = timeOf(occ);
+  return `${sourceKey(url)}|${occ.dateStart}${t ? `|${t}` : ""}`;
+}
+
+// known: sourceKey -> day -> Set of "HH:MM" start times, or "all" for an all-day event.
+// A timed occurrence is on the calendar when that page has an event that day at that time
+// (or an all-day one); an untimed occurrence when that page has any event that day.
+export function isOnCalendar(known, url, occ) {
+  const times = known.get(sourceKey(url))?.get(occ.dateStart);
+  if (!times) return false;
+  const t = timeOf(occ);
+  return !t || times.has(t) || times.has("all");
+}
+
 const pad = (n) => String(n).padStart(2, "0");
 const ymdOf = (t) => `${t.year}-${pad(t.month)}-${pad(t.day)}`;
 const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
@@ -177,6 +225,11 @@ const BLOCKS = ["en", "ca", "es", "links", "meta"];
 const LINK_KEYS = new Set(["web", "tickets", "info"]);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00$/;
+// True when a YYYY-MM-DD or YYYY-MM-DDTHH:MM:00 string names a real day and clock time.
+const real = (s) => {
+  const t = Date.parse((s.length === 10 ? s + "T00:00:00" : s) + "Z");
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, s.length) === s;
+};
 
 // Returns a list of problems with a draft event, empty when it is fine.
 // cand is the collected candidate the draft was written from; today is YYYY-MM-DD.
@@ -231,7 +284,9 @@ export function checkDraft(ev, cand, today) {
   if (ev.allDay) {
     if (!DATE.test(ev.startTime) || !DATE.test(ev.endTime)) p.push("allDay events take startTime and endTime as YYYY-MM-DD");
   } else if (!DATETIME.test(ev.startTime) || !DATETIME.test(ev.endTime)) p.push("timed events take startTime and endTime as YYYY-MM-DDTHH:MM:00 (La Garriga time, no offset)");
-  if (!p.some((x) => x.includes("startTime"))) {
+  if (!p.some((x) => x.includes("startTime")))
+    for (const k of ["startTime", "endTime"]) if (!real(ev[k])) p.push(`${k} ${ev[k]} is not a real date and time`);
+  if (!p.some((x) => x.includes("startTime") || x.includes("endTime"))) {
     if (ev.allDay ? ev.endTime <= ev.startTime : ev.endTime < ev.startTime) p.push("endTime is before startTime (all-day endTime is the day after the last day)");
     if (cand) {
       const d = cand.date;

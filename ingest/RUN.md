@@ -13,10 +13,12 @@ the Agent tool. Work from the repository root.
 ```
 date
 npm ci
-git fetch origin claude/ingest-state && git show origin/claude/ingest-state:skips.json > /tmp/skips.json || echo '{}' > /tmp/skips.json
+bash ingest/skips.sh load /tmp/skips.json
 node ingest/collect.mjs --max 30 --skips /tmp/skips.json
 ```
-`collect.mjs` prints a report and the run directory (`ingest/work/<today>`, call it RUN). If it exits
+`skips.sh load` reads the saved skip ledger (branch `claude/ingest-state`); it starts empty only when
+that branch does not exist yet. If it fails, stop and report the error. `collect.mjs` prints a report
+and the run directory (`ingest/work/<today>-<HHMMSS>`, new for every run; call it RUN). If it exits
 with an error, stop and report the error: nothing can be added safely. A source with an `error` in the
 report is skipped for this run; mention it at the end. If there are 0 candidates, go to step 5.
 
@@ -56,11 +58,10 @@ node ingest/gate.mjs summary RUN
 ```
 Then save the drafter's permanent skips so later runs don't redo them:
 ```
-git fetch origin claude/ingest-state && git switch -c ingest-state origin/claude/ingest-state || git switch --orphan ingest-state
-node -e 'const fs=require("fs");const a=fs.existsSync("skips.json")?JSON.parse(fs.readFileSync("skips.json")):{};Object.assign(a,JSON.parse(fs.readFileSync(process.argv[1])));fs.writeFileSync("skips.json",JSON.stringify(a,null,1))' RUN/new-skips.json
-git add skips.json && git commit -m "Ingest skips <today>" && git push origin ingest-state:claude/ingest-state
+bash ingest/skips.sh save RUN/new-skips.json
 ```
-(RUN is relative to the main checkout; use its absolute path here. On the orphan branch only
-`skips.json` is committed.) If the push is refused, say so in the report; the run's events are added either way.
+It merges the new skips into the saved ledger and pushes one commit to `claude/ingest-state` without
+checking anything out. If it fails (for example the push is refused), say so in the report; the run's
+events are added either way.
 
 End with the content of `RUN/summary.md`, the sources that failed, and any create errors.
