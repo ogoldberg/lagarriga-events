@@ -1,0 +1,992 @@
+[
+  {
+    "id": "F-valley-municipality-congost-terrace",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-area-19-72",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-intro (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-congost-natural-passage",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-montseny-meets-valles",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-congost-torrential",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-congost-peak-flow",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-la-riera",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-intro (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-flood-1994",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-intro (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-flood-1962",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-intro (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-rainfall-600",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-intro (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-single-spring",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-spring-over-60",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-spring-60-doma",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-water-classification",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-hot-water-houses",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-hot-water-privilege-lost",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-common-origin-caldes",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-thermal-water-determining",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-geothermal-forced-convection",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-geot1988 (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-geothermal-little-mixing",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-geot1988 (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-geothermal-not-magma",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-geot1988 (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-water-shaped-history",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-access-disputes",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-ruling-1891",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-pou-calent-coat-of-arms",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-maria-baths",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-thermal-water-laundry",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-rec-monar-mills",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-plana (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-rec-monar-13th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-rec-monar-weir-figaro",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cawiki (Viquipèdia article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-blancafort-mill-13th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-besos-polluted",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-riu2006 (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-otter-absent",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-riu2006 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-consorci-1988",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-riu2006 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-quality-1998",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-riu2006 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-valley-natura-2000",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-riu2006 (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-congost-terraces-palaeolithic",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-aurignacian-scraper",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-turon-five-periods",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-turon (PDF page 3, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-turon-surface",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-turon (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-neolithic-can-poi",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-neolithic-dasquens",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-neolithic-doma",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-bronze-spring-1975",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-bronze-spring-offerings",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-hallstatt-ovens",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-olivero-finds",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 8, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-iberian-pottery",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-laietani",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-roman-road-barcino-ausa",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 6, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-romanisation-intense",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-no-proof-roman-use",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 6, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-roman-tile-spring",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-placeta-roman-baths",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-villas-became-farms",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-1st-bc",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-until-5th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-1983-chronology",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-doma-dating",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 6, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-gec-phases",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-baths-built-1st-ad",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 6, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-location",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-roman-road",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-19th-ruins",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-demolished-1940s",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-dig-1961",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-1971-1977",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-rooms",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-area-13300",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-area-3500",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-excavated-part",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 4, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-buttress-building-2nd-ad",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 7, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-neglect-1989",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 7, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-restoration-1993",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 7, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-bcin-2001",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-crat2022 (PDF page 5, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-mosaic-vic",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mev17149 (museum catalogue record, original URL); context supports the claim as worded. Museum record field \"Origin\"; work number field \"MEV 17149\"."
+  },
+  {
+    "id": "F-before-can-terrers-mosaic-severan",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mev17149 (museum catalogue record, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-can-terrers-mosaic-winter",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mev17149 (museum catalogue record, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-visigothic-chancel",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-remains-5th-8th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-before-doma-ipac-roman",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 6, original URL); context supports the claim as worded. Report says the area is listed as \"la Doma\" in the IPAC, with a double site type (burial and Roman villa)."
+  },
+  {
+    "id": "F-medieval-first-document-966",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-966-executors-miro",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-966-miro-son-of-sunyer",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 12, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-966-is-la-doma",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-1139-estany",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-1139-date",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-estany-until-1592",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-romanesque-11th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-three-domers",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-name-three-domers",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 7, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-name-two-priests",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-fortified",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-necropolis",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 12, original URL); context supports the claim as worded. The report states four burials (\"quatre enterraments\") in the 6 x 3 m trench, dated provisionally."
+  },
+  {
+    "id": "F-medieval-doma-bell-tower-15th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-bell-tower-16th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 7, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-doma-retable-vergos",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-921-tentative",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-921-gec",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-945",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-epitaph-date",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-parassols-sunyer",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-12th-building",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-portal-late-12th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded. Same section places the church within the influence of the Ripoll-Vic sculptural centre."
+  },
+  {
+    "id": "F-medieval-cami-hospital-13th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-1266-beatriu",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-1307-closure",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-cami (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-cami-documented-1227",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-plana (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-placa-de-la-garriga",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-plana (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-medieval-lake-1314",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-llac (CDH web page text, original URL); context supports the claim as worded. Preceding sentences place the lake at the north-east end of the alluvial plain, north of Santa Maria del Camí."
+  },
+  {
+    "id": "F-medieval-lake-became-field",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-llac (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-mills-dates",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-plana (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-rec-monar-centelles",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-plana (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-ca-nilla-1298",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-plana (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-rosanes-10th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-rosanes (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-rosanes-12th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-rosanes (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-rosanes-walls-towers",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-rosanes (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-rosanes-extinct-16th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-rosanes (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-rosanes-urgell",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-not-franqueses-1267",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-alienations",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-centelles-1380",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-batllia-1397",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-first-batlle-vilanova",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-baths-1326",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-baths-pia-almoina",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-baths-hospital-1347",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-sant-macari-chapel",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-nucleus-14th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-nucleus-around-spring",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-pilgrims-hospital",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-drove-road",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-medieval-hearths",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-stay-1400-dates",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-stay-1400-purpose",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-stay-1400-letters",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-pagina-dor",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 53, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-king-illness",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 53, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-king-convalescent",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 53, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-king-letter-bath",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 54, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-king-barcelona-26-april",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 55, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-king-left-27-april",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 55, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-royal-lodging",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 58, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-can-surell-claim",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 58, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-mayol-licence",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 118, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-mayol-licence-reason",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 118, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-mayol-licence-date",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 120, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-queen-left-26-may",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 120, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-stay-ended-28-29",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v1r2 (PDF page 123, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-blancafort-tradition",
+    "verified": true,
+    "verifierNote": "Passage found (OCR-garbled match) in g1-blanc1977 (PDF page 2, original URL); context supports the claim as worded. OCR text layer splits words (e.g. \"tradic ión\", \"Lun a\"); wording otherwise identical."
+  },
+  {
+    "id": "F-royal-blancafort-tradition-spring",
+    "verified": true,
+    "verifierNote": "Passage found (OCR-garbled match) in g1-blanc1977 (PDF page 2, original URL); context supports the claim as worded. OCR text layer splits words and the sentence is broken by a photo caption (\"Exis- ... ten indicios\"); wording otherwise identical."
+  },
+  {
+    "id": "F-royal-old-bath-building-1881",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-doma-additions-1563",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-doma-portal-felip",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 7, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-doma-gothic-naves-1559",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-doma2008 (PDF page 12, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-doma-1551-licence",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-doma-french-chapel",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-town-gates-16th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-pere-gil-1600",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-rec-monar-community",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-concordia-1616",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-hemp-18th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-hemp-workshops",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-vines-olives",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-reason",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-1686-1737",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-decision-1685",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v2r2 (PDF page 22, original URL); context supports the claim as worded. Section heading (no. 308); note 2 on the same page says it was a general council of all inhabitants."
+  },
+  {
+    "id": "F-royal-church-1686-in-book",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v2r2 (PDF page 22, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-begun-1685",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-ruin-soon",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-collective-work",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-giralt-cerda",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-plan-changed",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-zamora-1787",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-accident-1691",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 1, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-church-blessed-1737",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v3r1 (PDF page 11, original URL); context supports the claim as worded. Found as a section heading in the table of contents of vol. III."
+  },
+  {
+    "id": "F-royal-church-aguado-1737",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded. Next sentence adds that in winter, with the river full, access was difficult."
+  },
+  {
+    "id": "F-royal-parishes-1740-1860",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-cr-doma (enciclopedia.cat Catalunya Romànica entry, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-doma-unchanged-1685",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-succession-sided-archduke",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v2r1 (PDF page 20, original URL); context supports the claim as worded. Found as a section heading in the table of contents of vol. II part 1 (\"La Garriga és arrenglerada al partit de l'Arxiduc\"); OCR interleaves page numbers."
+  },
+  {
+    "id": "F-royal-succession-letter-july-1705",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v2r3 (PDF page 107, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-succession-planell",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-mauri-v2r3 (PDF page 108, original URL); context supports the claim as worded. Context (p. 336 of the book): \"des del de juliol de 1705, perdem l'esment del batlle reial de La Garriga, Antic Planell\"."
+  },
+  {
+    "id": "F-royal-congost-1705-29-july",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-moragues (enciclopedia.cat article text, original URL); context supports the claim as worded. The year 1705 comes from the surrounding paragraph (pacte de Gènova, 20 June 1705)."
+  },
+  {
+    "id": "F-royal-congost-1705-3-august",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-moragues (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-congost-1705-first-clash",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-wiki-combat (Viquipèdia article, lead section, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-congost-1705-4-august",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-costa2015 (PDF page 51, original URL); context supports the claim as worded. Costa quotes the chronicle inline without naming it; his bibliography lists Feliu de la Peña, Anales de Cataluña, vol. III (Barcelona, 1709), which supports \"contemporary\"."
+  },
+  {
+    "id": "F-royal-congost-1705-15-august",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-costa2015 (PDF page 52, original URL); context supports the claim as worded. \"dicho mes\" follows the 4 August episode, so the month is August; the force was sent by Velasco against the Congost."
+  },
+  {
+    "id": "F-royal-population-1718-1857",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-placeta-southern-edge",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-royal-grant-1756",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-new-irrigation-1757-1784",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-menador-1773",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-great-flood-18th",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-besos-floods-list",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-llac (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-can-terrers-mill-1766",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-can-terrers-mill-1772",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-llac-horta (CDH web page text, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-malda-1808",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  },
+  {
+    "id": "F-royal-cami-ral-main-street",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-secreta (PDF page 2, original URL); context supports the claim as worded."
+  }
+]
