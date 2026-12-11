@@ -1,0 +1,134 @@
+// The ingester's checks and its publish gate. Nothing reaches the calendar
+// unless this script lists it: a draft must pass the FORMAT.md check, and a
+// separate reviewer must have approved that exact draft (its fingerprint).
+//
+//   node ingest/gate.mjs check <runDir> <id>       format problems of one draft (exit 1 if any)
+//   node ingest/gate.mjs fingerprint <runDir> <id> fingerprint of a draft, for the reviewer
+//   node ingest/gate.mjs publish-list <runDir>     create_event arguments for every publishable draft
+//   node ingest/gate.mjs record <runDir> <id> <calendarEventId>   note that a draft was published
+//   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
+//
+// Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
+// reviews/<id>.json, published.json.
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { checkDraft, createArgs, draftFingerprint, sourceKey } from "./lib.mjs";
+
+const readJson = async (p, def) => {
+  try {
+    return JSON.parse(await readFile(p, "utf8"));
+  } catch (err) {
+    if (def !== undefined && err.code === "ENOENT") return def;
+    throw new Error(`${p}: ${err.message}`);
+  }
+};
+
+async function load(dir) {
+  const { report, candidates } = await readJson(path.join(dir, "candidates.json"));
+  return { today: report.today, cands: new Map(candidates.map((c) => [c.id, c])) };
+}
+
+async function draftOf(dir, id) {
+  const d = await readJson(path.join(dir, "drafts", `${id}.json`), null);
+  if (d && d.id !== id) throw new Error(`drafts/${id}.json has id ${d.id}`);
+  return d;
+}
+
+async function reviewOf(dir, id) {
+  return readJson(path.join(dir, "reviews", `${id}.json`), null);
+}
+
+// Why a draft may not be published, or null when it may.
+async function blocker(dir, today, cand, id) {
+  const d = await draftOf(dir, id);
+  if (!d) return "no draft";
+  if (d.decision === "skip") return `skipped by drafter: ${d.reason || "no reason given"}`;
+  if (d.decision !== "add") return `draft decision must be "add" or "skip"`;
+  const problems = checkDraft(d.event, cand, today);
+  if (problems.length) return `format: ${problems.join("; ")}`;
+  const r = await reviewOf(dir, id);
+  if (!r) return "not reviewed";
+  if (r.fingerprint !== draftFingerprint(d.event)) return "review is for a different version of the draft";
+  if (r.verdict !== "APPROVE") return `rejected by reviewer: ${(r.issues || []).join("; ") || "no issues listed"}`;
+  return null;
+}
+
+const [cmd, dirArg, id, extra] = process.argv.slice(2);
+const dir = dirArg && path.resolve(dirArg);
+
+async function main() {
+  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]");
+  const { today, cands } = await load(dir);
+  const cand = id ? cands.get(id) : null;
+  if (id && !cand && cmd !== "summary") throw new Error(`no candidate ${id}`);
+  const published = await readJson(path.join(dir, "published.json"), {});
+
+  if (cmd === "check") {
+    const d = await draftOf(dir, id);
+    if (!d) throw new Error(`no draft for ${id}`);
+    if (d.decision === "skip") { console.log(d.reason ? "OK (skip)" : "skip needs a reason"); process.exit(d.reason ? 0 : 1); }
+    const problems = checkDraft(d.event, cand, today);
+    if (!problems.length) { console.log("OK"); return; }
+    for (const p of problems) console.log(`- ${p}`);
+    process.exit(1);
+  }
+
+  if (cmd === "fingerprint") {
+    const d = await draftOf(dir, id);
+    if (!d || d.decision !== "add") throw new Error(`no draft to add for ${id}`);
+    console.log(draftFingerprint(d.event));
+    return;
+  }
+
+  if (cmd === "publish-list") {
+    const out = [];
+    for (const [cid, c] of cands) {
+      if (published[cid]) continue;
+      if (await blocker(dir, today, c, cid)) continue;
+      out.push({ id: cid, args: createArgs((await draftOf(dir, cid)).event) });
+    }
+    console.log(JSON.stringify(out, null, 2));
+    return;
+  }
+
+  if (cmd === "record") {
+    if (!extra) throw new Error("record needs the calendar event id");
+    if (await blocker(dir, today, cand, id)) throw new Error(`${id} was not publishable; nothing recorded`);
+    published[id] = { eventId: extra, at: new Date().toISOString() };
+    await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
+    console.log(`recorded ${id}`);
+    return;
+  }
+
+  if (cmd === "summary") {
+    const rows = [];
+    const skips = {};
+    for (const [cid, c] of cands) {
+      let status;
+      if (published[cid]) status = "ADDED";
+      else {
+        const why = await blocker(dir, today, c, cid);
+        status = why === null ? "APPROVED, NOT PUBLISHED" : why;
+        const d = await draftOf(dir, cid);
+        // Remember the drafter's "not for this calendar" decisions so later runs don't redo them.
+        if (d?.decision === "skip" && d.permanent === true)
+          skips[`${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };
+      }
+      rows.push(`- ${status === "ADDED" ? "ADDED" : status.startsWith("skipped") ? "SKIP" : status.startsWith("APPROVED") ? "NOT PUBLISHED" : "HELD"} ${c.date.dateStart} ${c.town}: ${c.feedTitle} (${c.url})${status === "ADDED" ? "" : `\n    ${status}`}`);
+    }
+    const counts = rows.reduce((m, r) => ((m[r.split(" ")[1]] = (m[r.split(" ")[1]] || 0) + 1), m), {});
+    const text = `# Ingest run ${today}\n\n${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ")}\n\n${rows.join("\n")}\n`;
+    await writeFile(path.join(dir, "summary.md"), text);
+    await writeFile(path.join(dir, "new-skips.json"), JSON.stringify(skips, null, 2));
+    console.log(text);
+    return;
+  }
+
+  throw new Error(`unknown command ${cmd}`);
+}
+
+main().catch((err) => {
+  console.error(err.message || err);
+  process.exit(2);
+});
+

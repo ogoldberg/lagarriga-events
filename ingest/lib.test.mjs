@@ -1,0 +1,112 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs } from "./lib.mjs";
+
+const RSS = `<rss><channel>
+<atom:link rel="self" href="https://www.x.cat/rss/12?page=1" type="application/rss+xml" />
+<atom:link rel="next" href="https://www.x.cat/rss/12?page=2"/>
+<item>
+  <title><![CDATA[Varietés Show]]></title>
+  <link>https://www.x.cat/actualitat/agenda/varietes-show.html</link>
+  <description><![CDATA[1r i 2n de primària.]]></description>
+  <events:dates><events:date>
+    <events:date_start>2026-12-11</events:date_start><events:time_start>17:00:00</events:time_start>
+    <events:date_end>2026-12-11</events:date_end><events:time_end>17:00:00</events:time_end>
+  </events:date></events:dates>
+  <ev:location><![CDATA[Can Muntanyola]]></ev:location>
+</item></channel></rss>`;
+
+test("parseRss reads title, link, dates, location and the next page", () => {
+  const { items, nextUrl } = parseRss(RSS);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].title, "Varietés Show");
+  assert.equal(items[0].location, "Can Muntanyola");
+  assert.deepEqual(items[0].dates, [{ dateStart: "2026-12-11", timeStart: "17:00", dateEnd: "2026-12-11", timeEnd: "17:00" }]);
+  assert.equal(nextUrl, "https://www.x.cat/rss/12?page=2");
+});
+
+test("parseRss has no next page when next equals self", () => {
+  const xml = RSS.replace("page=2", "page=1");
+  assert.equal(parseRss(xml).nextUrl, null);
+});
+
+test("sourceKey matches one DIBA event under different paths and hosts", () => {
+  assert.equal(sourceKey("https://www.lagarriga.cat/21560-mercat-de-nadal"), sourceKey("https://lagarriga.cat/actualitat/agenda/21560-mercat-de-nadal"));
+  assert.notEqual(sourceKey("https://lagarriga.cat/actualitat/agenda/21560-a"), sourceKey("https://lagarriga.cat/actualitat/agenda/21561-a"));
+  assert.equal(normUrl("http://WWW.x.cat/a/#top"), "https://x.cat/a");
+});
+
+test("decodeEntities handles numeric and accented named entities", () => {
+  assert.equal(decodeEntities("Variet&eacute;s &#101;&#64;x &amp; Pla&ccedil;a"), "Varietés e@x & Plaça");
+});
+
+test("htmlToText keeps main text and absolute links, drops scripts and menus", () => {
+  const t = htmlToText('<main><nav>menu</nav><script>x()</script><p>Hola <a href="/info">web</a></p></main>', "https://x.cat/a/b.html");
+  assert.equal(t, "Hola web [https://x.cat/info]");
+});
+
+const TODAY = "2026-12-11";
+const cand = { town: "L'Ametlla del Vallès", url: "https://www.ametlla.cat/actualitat/agenda/varietes-show.html", date: { dateStart: "2026-12-12", timeStart: "17:00", dateEnd: "2026-12-12", timeEnd: "17:00" } };
+const good = () => ({
+  summary: "Variety Show | Espectacle de varietats | Espectáculo de variedades",
+  location: "Can Muntanyola, Carrer Torregassa 35-37, 08480 L'Ametlla del Vallès",
+  description: [
+    "[en]", "A variety show for older people. Price not published.",
+    "[ca]", "Un espectacle de varietats per a la gent gran. Preu no publicat.",
+    "[es]", "Un espectáculo de variedades para personas mayores. Precio no publicado.",
+    "[links]", "web: https://www.ametlla.cat/actualitat/agenda/varietes-show.html",
+    "[meta]", "source: https://www.ametlla.cat/actualitat/agenda/varietes-show.html", `added: ${TODAY}`,
+  ].join("\n"),
+  startTime: "2026-12-12T17:00:00",
+  endTime: "2026-12-12T17:00:00",
+  allDay: false,
+});
+
+test("checkDraft passes a correct draft", () => {
+  assert.deepEqual(checkDraft(good(), cand, TODAY), []);
+});
+
+test("checkDraft catches the format mistakes", () => {
+  const cases = [
+    [{ summary: "Variety Show | Varietats" }, /three non-empty parts/],
+    [{ location: "Can Muntanyola" }, /must end with the town name/],
+    [{ startTime: "2026-12-13T17:00:00", endTime: "2026-12-13T18:00:00" }, /start date must be 2026-12-12/],
+    [{ startTime: "2026-12-12T18:00:00", endTime: "2026-12-12T19:00:00" }, /start time must be 17:00/],
+    [{ endTime: "2026-12-12T16:00:00" }, /before startTime/],
+    [{ description: good().description.replace("[es]", "[fr]") }, /blocks must be/],
+    [{ description: good().description.replace("web: ", "website: ") }, /\[links\] line/],
+    [{ description: good().description.replace("varietes-show.html\nadded", "other.html\nadded") }, /source must be the candidate URL/],
+    [{ description: good().description.replace(`added: ${TODAY}`, "added: 2026-01-01") }, /added must be/],
+    [{ description: good().description.replace("Price not published.", "Free! \u{1F389}") }, /emoji/],
+    [{ description: good().description.replace("Price not published.", "<b>Free</b>") }, /HTML/],
+    [{ allDay: true, startTime: "2026-12-12", endTime: "2026-12-14" }, /runs past 2026-12-12/],
+  ];
+  for (const [patch, re] of cases) {
+    const p = checkDraft({ ...good(), ...patch }, cand, TODAY);
+    assert.ok(p.some((x) => re.test(x)), `${JSON.stringify(patch)} -> ${JSON.stringify(p)}`);
+  }
+});
+
+test("checkDraft accepts a correct all-day multi-day event", () => {
+  const c = { ...cand, date: { dateStart: "2026-12-12", timeStart: null, dateEnd: "2026-12-14", timeEnd: null } };
+  assert.deepEqual(checkDraft({ ...good(), allDay: true, startTime: "2026-12-12", endTime: "2026-12-15" }, c, TODAY), []);
+});
+
+test("draftFingerprint changes when any published field changes", () => {
+  const a = good();
+  assert.equal(draftFingerprint(a), draftFingerprint(good()));
+  assert.notEqual(draftFingerprint(a), draftFingerprint({ ...a, location: a.location + " " }));
+});
+
+test("addDays crosses month ends", () => {
+  assert.equal(addDays("2026-12-31", 1), "2027-01-01");
+});
+
+test("createArgs gives an event with no stated end a 1-minute length (the connector refuses end == start)", () => {
+  const ev = { summary: "S", location: "L", description: "D", allDay: false };
+  assert.equal(createArgs({ ...ev, startTime: "2026-12-11T17:00:00", endTime: "2026-12-11T17:00:00" }).endTime, "2026-12-11T17:01:00");
+  assert.equal(createArgs({ ...ev, startTime: "2026-12-31T23:59:00", endTime: "2026-12-31T23:59:00" }).endTime, "2027-01-01T00:00:00");
+  assert.equal(createArgs({ ...ev, startTime: "2026-12-11T09:15:00", endTime: "2026-12-11T11:00:00" }).endTime, "2026-12-11T11:00:00");
+  const all = createArgs({ ...ev, allDay: true, startTime: "2026-12-11", endTime: "2026-12-12" });
+  assert.deepEqual([all.allDay, all.startTime, all.endTime], [true, "2026-12-11T00:00:00", "2026-12-12T00:00:00"]);
+});

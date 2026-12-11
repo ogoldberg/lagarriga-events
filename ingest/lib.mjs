@@ -1,0 +1,276 @@
+// Shared helpers for the daily ingester: feed parsing, page-to-text,
+// URL normalising, dates in La Garriga time, and the draft format check.
+import ICAL from "ical.js";
+import { createHash } from "node:crypto";
+
+export const TZ = "Europe/Madrid";
+export const CALENDAR_ID =
+  "2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e@group.calendar.google.com";
+
+// Today's date (YYYY-MM-DD) in La Garriga.
+export function todayMadrid(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+export function addDays(ymd, n) {
+  const d = new Date(ymd + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+export function sha256(s) {
+  return createHash("sha256").update(s).digest("hex");
+}
+
+const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
+const ACC = { acute: "́", grave: "̀", uml: "̈", circ: "̂", tilde: "̃", cedil: "̧" };
+export function decodeEntities(s) {
+  return String(s)
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, name) => {
+      if (NAMED[name] !== undefined) return NAMED[name];
+      const k = name.match(/^([a-z])(acute|grave|uml|circ|tilde|cedil)$/i);
+      return k ? (k[1] + ACC[k[2].toLowerCase()]).normalize("NFC") : m;
+    });
+}
+
+// Readable text of an event page: the <main> part, without scripts, menus
+// and sidebars, links kept as "text [absolute url]".
+export function htmlToText(html, baseUrl) {
+  let h = String(html);
+  const main = h.match(/<main\b[\s\S]*?<\/main>/i);
+  if (main) h = main[0];
+  else {
+    const body = h.match(/<body\b[\s\S]*?<\/body>/i);
+    if (body) h = body[0];
+  }
+  h = h
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button|select)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<div[^>]*class="[^"]*(leftSidebar|breadcrumb|readspeaker|share|social)[^"]*"[\s\S]*?<\/div>/gi, "");
+  h = h.replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
+    const text = inner.replace(/<[^>]+>/g, " ").trim();
+    let url = decodeEntities(href).trim();
+    if (!url || url.startsWith("#") || url.startsWith("javascript:")) return text;
+    try { url = new URL(url, baseUrl).href; } catch { return text; }
+    return text ? `${text} [${url}]` : `[${url}]`;
+  });
+  h = h.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h[1-6]|dt|dd|tr|section|article|table)>/gi, "\n").replace(/<li\b[^>]*>/gi, "- ");
+  h = h.replace(/<[^>]+>/g, " ");
+  h = decodeEntities(h);
+  return h
+    .split("\n")
+    .map((l) => l.replace(/[ \t ]+/g, " ").trim())
+    .filter((l) => l && !/^(Tanca|Escoltar|Facebook|X|Amplieu el mapa|Contingut relacionat)$/i.test(l))
+    .join("\n")
+    .replace(/\n{2,}/g, "\n");
+}
+
+// Key for "same event page": host without www, and the page's numeric id when the
+// last path segment starts with one (the DIBA platform serves one event under
+// several paths, e.g. /21560-mercat... and /actualitat/agenda/21560-mercat...).
+export function sourceKey(u) {
+  const n = normUrl(u);
+  try {
+    const x = new URL(n);
+    const last = x.pathname.split("/").filter(Boolean).pop() || "";
+    const id = last.match(/^(\d{3,})-/);
+    return id ? `${x.hostname}#${id[1]}` : n;
+  } catch {
+    return n;
+  }
+}
+
+export function normUrl(u) {
+  try {
+    const x = new URL(String(u).trim());
+    x.protocol = "https:";
+    x.hostname = x.hostname.toLowerCase().replace(/^www\./, "");
+    x.hash = "";
+    let s = x.href;
+    if (s.endsWith("/")) s = s.slice(0, -1);
+    return s;
+  } catch {
+    return String(u).trim();
+  }
+}
+
+const tag = (xml, name) => {
+  const m = xml.match(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}>`, "i"));
+  if (!m) return "";
+  return decodeEntities(m[1].replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, "$1")).trim();
+};
+
+// Diputacio de Barcelona agenda RSS (/rss/12).
+export function parseRss(xml) {
+  const items = [];
+  for (const m of String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const dates = [];
+    for (const d of it.matchAll(/<events:date>([\s\S]*?)<\/events:date>/g)) {
+      const dateStart = tag(d[1], "events:date_start");
+      if (!dateStart) continue;
+      dates.push({
+        dateStart,
+        timeStart: tag(d[1], "events:time_start").slice(0, 5) || null,
+        dateEnd: tag(d[1], "events:date_end") || dateStart,
+        timeEnd: tag(d[1], "events:time_end").slice(0, 5) || null,
+      });
+    }
+    items.push({
+      title: tag(it, "title"),
+      url: tag(it, "link"),
+      feedText: tag(it, "description"),
+      location: tag(it, "ev:location"),
+      dates,
+    });
+  }
+  const next = String(xml).match(/<atom:link\s+rel="next"\s+href="([^"]+)"/i);
+  const self = String(xml).match(/<atom:link\s+rel="self"\s+href="([^"]+)"/i);
+  const nextUrl = next && (!self || next[1] !== self[1]) ? decodeEntities(next[1]) : null;
+  return { items, nextUrl };
+}
+
+const pad = (n) => String(n).padStart(2, "0");
+const ymdOf = (t) => `${t.year}-${pad(t.month)}-${pad(t.day)}`;
+const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
+
+// iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time.
+export function parseIcalFeed(text, { from, to }) {
+  const comp = new ICAL.Component(ICAL.parse(text));
+  for (const vtz of comp.getAllSubcomponents("vtimezone")) {
+    const tz = new ICAL.Timezone(vtz);
+    if (!ICAL.TimezoneService.has(tz.tzid)) ICAL.TimezoneService.register(tz);
+  }
+  const madrid = ICAL.TimezoneService.has(TZ) ? ICAL.TimezoneService.get(TZ) : null;
+  const local = (t) => (t.isDate || !madrid ? t : t.convertToZone(madrid));
+  const items = [];
+  for (const ve of comp.getAllSubcomponents("vevent")) {
+    const ev = new ICAL.Event(ve);
+    if (ve.getFirstPropertyValue("status") === "CANCELLED") continue;
+    const s = local(ev.startDate);
+    const e = ev.endDate ? local(ev.endDate) : s;
+    const dateStart = ymdOf(s);
+    if (dateStart < from || dateStart > to) continue;
+    // DTEND of an all-day event is the day after the last day.
+    const dateEnd = e.isDate ? addDays(ymdOf(e), -1) : ymdOf(e);
+    items.push({
+      title: decodeEntities(ev.summary || ""),
+      url: String(ve.getFirstPropertyValue("url") || ""),
+      feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
+      location: decodeEntities(ev.location || ""),
+      dates: [{
+        dateStart,
+        timeStart: s.isDate ? null : hmOf(s),
+        dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
+        timeEnd: e.isDate ? null : hmOf(e),
+      }],
+    });
+  }
+  return items;
+}
+
+// ---- Draft format check (FORMAT.md) -------------------------------------------------
+
+const BLOCKS = ["en", "ca", "es", "links", "meta"];
+const LINK_KEYS = new Set(["web", "tickets", "info"]);
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00$/;
+
+// Returns a list of problems with a draft event, empty when it is fine.
+// cand is the collected candidate the draft was written from; today is YYYY-MM-DD.
+export function checkDraft(ev, cand, today) {
+  const p = [];
+  const str = (k) => typeof ev?.[k] === "string";
+  for (const k of ["summary", "location", "description", "startTime", "endTime"]) if (!str(k)) p.push(`${k} missing`);
+  if (p.length) return p;
+  if (typeof ev.allDay !== "boolean") p.push("allDay must be true or false");
+
+  const all = [ev.summary, ev.location, ev.description].join("\n");
+  if (/[\u{10000}-\u{10FFFF}]/u.test(all)) p.push("contains emoji or other characters outside the basic plane");
+  if (/<\/?[a-z][^>]*>/i.test(all)) p.push("contains HTML");
+
+  const parts = ev.summary.split(" | ");
+  if (parts.length !== 3 || parts.some((x) => !x.trim() || x !== x.trim()))
+    p.push('summary must be "English | Català | Español": three non-empty parts separated by " | "');
+  if (/\n/.test(ev.summary)) p.push("summary has a line break");
+
+  if (/\n/.test(ev.location)) p.push("location has a line break");
+  if (cand?.town && !ev.location.toLowerCase().endsWith(cand.town.toLowerCase()))
+    p.push(`location must end with the town name "${cand.town}"`);
+
+  // Description blocks in order, each a line of its own.
+  const lines = ev.description.split("\n");
+  const heads = lines.map((l, i) => [l.trim(), i]).filter(([l]) => /^\[[a-z]+\]$/.test(l));
+  const names = heads.map(([l]) => l.slice(1, -1));
+  if (names.join(",") !== BLOCKS.join(",")) p.push(`description blocks must be [en] [ca] [es] [links] [meta] in that order, found ${names.map((n) => `[${n}]`).join(" ") || "none"}`);
+  else {
+    const body = (name) => {
+      const i = names.indexOf(name);
+      const startLine = heads[i][1] + 1;
+      const endLine = i + 1 < heads.length ? heads[i + 1][1] : lines.length;
+      return lines.slice(startLine, endLine).map((l) => l.trim()).filter(Boolean);
+    };
+    for (const l of ["en", "ca", "es"]) if (!body(l).length) p.push(`[${l}] block is empty`);
+    const seen = new Set();
+    for (const l of body("links")) {
+      const m = l.match(/^([a-z]+): (\S.*)$/);
+      if (!m || !LINK_KEYS.has(m[1])) { p.push(`[links] line "${l}" must be "web: ", "tickets: " or "info: " then a value`); continue; }
+      if (seen.has(m[1])) p.push(`[links] has "${m[1]}" twice`);
+      seen.add(m[1]);
+      if (m[1] !== "info" && !/^https?:\/\/\S+$/.test(m[2])) p.push(`[links] ${m[1]} must be one URL`);
+    }
+    const meta = Object.fromEntries(body("meta").map((l) => l.match(/^([a-z]+): (.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()]));
+    if (!meta.source) p.push("[meta] source missing");
+    else if (cand && normUrl(meta.source) !== normUrl(cand.url)) p.push(`[meta] source must be the candidate URL ${cand.url}`);
+    if (meta.added !== today) p.push(`[meta] added must be ${today}`);
+  }
+
+  // Dates: the start date must be one the feed published; times as the feed gives them.
+  if (ev.allDay) {
+    if (!DATE.test(ev.startTime) || !DATE.test(ev.endTime)) p.push("allDay events take startTime and endTime as YYYY-MM-DD");
+  } else if (!DATETIME.test(ev.startTime) || !DATETIME.test(ev.endTime)) p.push("timed events take startTime and endTime as YYYY-MM-DDTHH:MM:00 (La Garriga time, no offset)");
+  if (!p.some((x) => x.includes("startTime"))) {
+    if (ev.allDay ? ev.endTime <= ev.startTime : ev.endTime < ev.startTime) p.push("endTime is before startTime (all-day endTime is the day after the last day)");
+    if (cand) {
+      const d = cand.date;
+      const sd = ev.startTime.slice(0, 10);
+      if (sd !== d.dateStart) p.push(`start date must be ${d.dateStart}, the date the source publishes`);
+      if (!ev.allDay && d.timeStart && d.timeStart !== "00:00" && ev.startTime.slice(11, 16) !== d.timeStart)
+        p.push(`start time must be ${d.timeStart}, the time the source feed publishes`);
+      const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
+      if (lastDay > d.dateEnd) p.push(`event runs past ${d.dateEnd}, the last date the source publishes`);
+    }
+    if (ev.startTime.slice(0, 10) < today) p.push("event starts in the past");
+  }
+  return p;
+}
+
+// The fields of a draft that the reviewer approves; its hash ties a review to one exact draft.
+export function draftFingerprint(ev) {
+  const keys = ["summary", "location", "description", "startTime", "endTime", "allDay"];
+  return sha256(JSON.stringify(keys.map((k) => ev?.[k] ?? null)));
+}
+
+// Arguments for the Google Calendar connector's create_event. A timed event whose source gives no end
+// is drafted with endTime == startTime; the connector refuses that, so it gets a 1-minute length,
+// which the site shows as "no end time" (public/index.html).
+export function createArgs(ev) {
+  const a = {
+    calendarId: CALENDAR_ID,
+    summary: ev.summary,
+    location: ev.location,
+    description: ev.description,
+    timeZone: TZ,
+    notificationLevel: "NONE",
+    useDefaultReminders: false,
+  };
+  if (ev.allDay) Object.assign(a, { allDay: true, startTime: `${ev.startTime}T00:00:00`, endTime: `${ev.endTime}T00:00:00` });
+  else {
+    let end = ev.endTime;
+    if (end === ev.startTime) end = new Date(Date.parse(ev.startTime + "Z") + 60000).toISOString().slice(0, 19);
+    Object.assign(a, { startTime: ev.startTime, endTime: end });
+  }
+  return a;
+}
