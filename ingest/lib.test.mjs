@@ -32,6 +32,17 @@ test("parseRss has no next page when next equals self", () => {
   assert.equal(parseRss(xml).nextUrl, null);
 });
 
+test("parseRss drops a doubled scheme such as 'https, https://' from links", () => {
+  // Seen from the cloud runner: the town-hall site builds absolute links from a forwarded-proto
+  // header that a proxy chain sent as "https, https".
+  const xml = RSS.replaceAll("https://www.x.cat/", "https, https://www.x.cat/");
+  const { items, nextUrl } = parseRss(xml);
+  assert.equal(items[0].url, "https://www.x.cat/actualitat/agenda/varietes-show.html");
+  assert.equal(nextUrl, "https://www.x.cat/rss/12?page=2");
+  assert.equal(parseRss(xml.replace("page=2", "page=1")).nextUrl, null);
+  assert.equal(htmlToText('<main><a href="https, https://www.x.cat/a.html">More</a></main>', "https://www.x.cat/"), "More [https://www.x.cat/a.html]");
+});
+
 test("sourceKey matches one DIBA event under different paths and hosts", () => {
   assert.equal(sourceKey("https://www.lagarriga.cat/21560-mercat-de-nadal"), sourceKey("https://lagarriga.cat/actualitat/agenda/21560-mercat-de-nadal"));
   assert.notEqual(sourceKey("https://lagarriga.cat/actualitat/agenda/21560-a"), sourceKey("https://lagarriga.cat/actualitat/agenda/21561-a"));
