@@ -102,6 +102,15 @@ const cases = [
   ["image alt missing ca", ({ images }) => { delete images.get("doma-tower").alt.ca; }, /images.*alt.*ca/],
   ["duplicate chapter id", ({ chapters }, war) => { war.id = chapters[0].id; }, /duplicate/],
   ["chapter id not a slug", (_, war) => { war.id = "War!"; }, /slug/],
+  ["chapter title may not contain a digit", (_, war) => {
+    war.title.es = "La Guerra Civil, 1936-1939";
+  }, /08-war\.json title es: contains a digit/],
+  ["chapter title may not cite a note", (_, war) => {
+    war.title.en += " {a}";
+  }, /08-war\.json title en: a title may not cite a note/],
+  ["overview title may not contain a digit", ({ overview }) => {
+    overview.title.ca += " 1961";
+  }, /overview\.json title ca: contains a digit/],
   ["overview intro needs a note in every language", ({ overview }) => { overview.intro.ca = "Un breu resum"; }, /intro.*ca.*no note/],
   ["overview intro translations cite the same notes", ({ overview }) => {
     overview.notes.b = structuredClone(overview.notes.a);
@@ -110,6 +119,12 @@ const cases = [
   ["overview intro reports unknown notes", ({ overview }) => { overview.intro.en += " {zz}"; }, /intro.*en.*unknown note zz/],
   ["timeline points at a missing chapter", ({ overview }) => { overview.timeline[0].chapter = "missing"; }, /timeline.*chapter/],
   ["timeline text needs notes", ({ overview }) => { overview.timeline[0].text.es = "Excavaciones"; }, /overview.*timeline 0.*es.*no note/],
+  ["timeline year not in a cited fact", ({ overview }) => {
+    overview.timeline[0].year = "1962";
+  }, /timeline 0.*year 1962.*no cited fact/],
+  ["timeline year in the source passage needs to appear in the fact claim", ({ facts }) => {
+    facts.get("F-can-terrers-baths-1961").claim = "The first excavation examined the baths.";
+  }, /timeline 0.*year 1961.*no cited fact/],
   ["figure with unknown image", ({ chapters }) => { chapters[0].blocks[2].image = "missing"; }, /before.*block 2.*unknown image/],
   ["heading with a claim needs a note", (_, war) => {
     war.blocks[1].text.en = "The 1939 bombing";
@@ -117,6 +132,12 @@ const cases = [
   ["label text may not contain digits", (_, war) => {
     war.blocks[2].text.es = "Vida cotidiana 1939";
   }, /label.*es.*digit/],
+  ["heading label may not cite a note", (_, war) => {
+    war.blocks[2].text.ca += " {a}";
+  }, /war.*block 2.*label ca: marker a is not allowed/],
+  ["figure caption label may not cite a note", ({ chapters }) => {
+    chapters[0].blocks[2].label = true;
+  }, /before.*block 2.*label en: marker a is not allowed/],
   ["caption without note or label", (_, war) => {
     war.blocks[3].caption.es = "El campanario de la Doma";
   }, /figure.*caption.*es.*no note/],
@@ -138,6 +159,31 @@ for (const [name, breakContent, error] of cases) {
     assert.match(validate(content).join("\n"), error);
   });
 }
+
+test("a timeline year found in any cited fact passes", () => {
+  const content = fixture();
+  const { overview, chapters } = content;
+  overview.notes = { b: chapters[1].notes.a, ...overview.notes };
+  const { text } = overview.timeline[0];
+  for (const lang of LANGS) text[lang] = text[lang].replace("{a}", "{b} {a}");
+  assert.deepEqual(validate(content), []);
+});
+
+test("a matching fact cited elsewhere does not support a timeline year", () => {
+  const content = fixture();
+  const { overview, chapters } = content;
+  overview.notes.b = chapters[1].notes.a;
+  const { text } = overview.timeline[0];
+  for (const lang of LANGS) text[lang] = text[lang].replace("{a}", "{b}");
+  assert.deepEqual(validate(content), ["overview.json timeline 0: year 1961 appears in no cited fact"]);
+});
+
+test("unknown timeline notes suppress the year citation error", () => {
+  const content = fixture();
+  const { text } = content.overview.timeline[0];
+  for (const lang of LANGS) text[lang] = text[lang].replace("{a}", "{zz}");
+  assert.deepEqual(validate(content), LANGS.map((lang) => `overview.json timeline 0 ${lang}: unknown note zz`));
+});
 
 for (const id of ["overview", "sources", "credits", "src-crat2022", "src-unlisted", "before-n1", "before-n12"]) {
   test(`chapter id ${id} is reserved for generated anchors`, () => {

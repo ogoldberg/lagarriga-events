@@ -68,21 +68,28 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
 
     function checkCitations(text, at, required = true) {
       let reference;
+      let englishKeys;
+      let hasUnknownNote = false;
       checkTranslations(text, at, (translation, lang) => {
         const keys = new Set(markers(translation));
+        if (lang === "en") englishKeys = keys;
         if (required && keys.size === 0) {
           errors.push(`${at} ${lang}: no note`);
           return;
         }
         for (const key of keys) {
           used.add(key);
-          if (!Object.hasOwn(notes, key)) errors.push(`${at} ${lang}: unknown note ${key}`);
+          if (!Object.hasOwn(notes, key)) {
+            errors.push(`${at} ${lang}: unknown note ${key}`);
+            hasUnknownNote = true;
+          }
         }
         if (!reference) reference = keys;
         else if (keys.size !== reference.size || [...keys].some((key) => !reference.has(key))) {
           errors.push(`${at} ${lang}: different notes across languages`);
         }
       });
+      return hasUnknownNote ? undefined : englishKeys;
     }
 
     function checkClaim(text, at, labelAt, label) {
@@ -98,7 +105,13 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
       });
     }
 
-    checkTranslations(section?.title, `${location} title`);
+    const titleFile = !isOverview && Number.isInteger(section?.order) && hasText(section?.id)
+      ? `${String(section.order).padStart(2, "0")}-${section.id}.json`
+      : location;
+    checkTranslations(section?.title, `${titleFile} title`, (translation, lang) => {
+      if (markers(translation).length) errors.push(`${titleFile} title ${lang}: a title may not cite a note`);
+      if (/\p{N}/u.test(translation)) errors.push(`${titleFile} title ${lang}: contains a digit`);
+    });
     if (isOverview) {
       checkCitations(section?.intro, `${location} intro`);
     } else {
@@ -137,8 +150,21 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
       array(section?.timeline, `${location} timeline`).forEach((entry, index) => {
         const at = `${location} timeline ${index}`;
         if (!chapterIds.has(entry?.chapter)) errors.push(`${at}: unknown chapter ${entry?.chapter}`);
-        if (!hasText(entry?.year)) errors.push(`${at}: missing year`);
-        checkCitations(entry?.text, at);
+        const year = entry?.year;
+        const hasYear = hasText(year);
+        if (!hasYear) errors.push(`${at}: missing year`);
+        const keys = checkCitations(entry?.text, at);
+        if (!hasYear || !keys) return;
+
+        const factIds = [...keys].flatMap((key) => {
+          const ids = notes[key]?.facts;
+          return Array.isArray(ids) ? ids : [];
+        });
+        const yearIsCited = factIds.some((id) => {
+          const claim = facts.get(id)?.claim;
+          return typeof claim === "string" && claim.includes(year);
+        });
+        if (!yearIsCited) errors.push(`${at}: year ${year} appears in no cited fact`);
       });
     }
 
