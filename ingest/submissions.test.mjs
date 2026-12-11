@@ -46,6 +46,7 @@ test("candidate evidence includes the submitted details and Madrid calendar day"
     id: s.id, kind: "submission", town: s.town, url: null, submission: s,
     date: { dateStart: today, timeStart: "00:00", dateEnd: today, timeEnd: "01:00" },
     sameDayOnCalendar: known,
+    revisedOnCalendar: [],
     sameDayInRun: [],
   });
   const bad = await candidateOf(submission(2, today, "http://127.0.0.1/"), new Map());
@@ -545,4 +546,133 @@ test("a revised cross-IP copy of a submission is staged on the next pull, not de
   assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, original.id, revision.id]);
   assert.equal(candidates[2].etag, "v2");
   assert.equal(candidates[2].submission.title, "Edited concert");
+});
+
+test("pull deletes a cross-IP duplicate only against the current version of a live record, not an obsolete staged one", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key", title: "Concert A" };
+  const copy = { ...submission(2, "2026-12-12"), idempotencyId: "shared-key", ipHash: "998877665544", title: "Concert B" };
+  const blobs = versionedStore([original, copy]);
+  const originalPath = "submissions/001122334455/shared-key.json";
+  const copyPath = "submissions/998877665544/shared-key.json";
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  t.mock.method(console, "error", () => {});
+  await pull(dir, 15, store, today);
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, original.id, copy.id]);
+  // Before the next pull, the staged record at IP 1 is edited to B and the copy at IP 2 to A.
+  const editedOriginal = { ...original, id: "sub-20261211-0000000e", revises: [original.id], title: "Concert B" };
+  const editedCopy = { ...copy, id: "sub-20261211-0000000f", revises: [copy.id], title: "Concert A" };
+  blobs.set(originalPath, { item: editedOriginal, etag: "v2" });
+  blobs.set(copyPath, { item: editedCopy, etag: "v2" });
+  await pull(dir, 15, store, today);
+  assert.ok(!deleted.includes(copyPath), "the copy matched only the obsolete staged version of IP 1's record");
+  assert.equal(blobs.get(copyPath).item.title, "Concert A");
+  const ids = (await json(dir, "candidates.json")).candidates.map(c => c.id);
+  assert.ok(ids.includes(editedCopy.id), ids.join(", "));
+});
+
+test("pull still deletes a cross-IP duplicate of a staged record that is still current", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key" };
+  const blobs = versionedStore([original]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  await pull(dir, 15, store, today);
+  const copyPath = "submissions/998877665544/shared-key.json";
+  blobs.set(copyPath, { item: { ...submission(2, "2026-12-12"), idempotencyId: "shared-key", ipHash: "998877665544" }, etag: "v1" });
+  await pull(dir, 15, store, today);
+  assert.deepEqual(deleted, [copyPath]);
+});
+
+test("pull rejects after an ordinary delete error on an expired record, having tried the later deletes", async t => {
+  const dir = await runDir(t);
+  const [broken, fine] = [1, 2].map(n => ({ ...submission(n, "2026-12-10"), idempotencyId: `expired-${n}` }));
+  const blobs = versionedStore([broken, fine]);
+  const brokenPath = "submissions/001122334455/expired-1.json";
+  const finePath = "submissions/001122334455/expired-2.json";
+  const tried = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    tried.push(pathname);
+    if (pathname === brokenPath) throw new Error("store unavailable");
+    assert.equal(blobs.get(pathname).etag, ifMatch);
+    blobs.delete(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  await assert.rejects(pull(dir, 15, store, today), new RegExp(`${brokenPath}: store unavailable`));
+  assert.deepEqual(tried, [brokenPath, finePath]);
+  assert.ok(!blobs.has(finePath));
+  assert.ok(blobs.has(brokenPath));
+});
+
+test("done refuses a published.json entry without a calendar event id, naming the file, and deletes nothing", async t => {
+  const dir = await runDir(t);
+  const s = submission(1);
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: [await pulled(s)] }));
+  stubs.del = async () => assert.fail("nothing may be deleted on malformed publication state");
+  for (const entry of [{}, { eventId: "" }, { eventId: 7 }, null, "e1", { eventId: "e1", event: { summary: "S" } }]) {
+    await writeFile(path.join(dir, "published.json"), JSON.stringify({ [s.id]: entry }));
+    await assert.rejects(done(dir, store), err => err.message.includes(path.join(dir, "published.json")) && err.message.includes(s.id),
+      JSON.stringify(entry));
+  }
+  await writeFile(path.join(dir, "published.json"), "[]");
+  await assert.rejects(done(dir, store), new RegExp("published\\.json"));
+});
+
+test("done deletes a finished submission whose record a matching resend re-stamped after pull", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const [restamped, edited] = [1, 2].map(n => ({ ...submission(n), idempotencyId: `stamp-key-${n}` }));
+  const blobs = versionedStore([restamped, edited]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  await pull(dir, 15, store, today);
+  // After pull: the first visitor sends the same form again (same id, later updatedAt); the second edits it.
+  const restampedPath = "submissions/001122334455/stamp-key-1.json";
+  const editedPath = "submissions/001122334455/stamp-key-2.json";
+  blobs.set(restampedPath, { item: { ...restamped, updatedAt: "2026-12-11T12:00:00Z" }, etag: "v2" });
+  blobs.set(editedPath, { item: { ...edited, id: "sub-20261211-0000000e", revises: [edited.id], title: "Edited" }, etag: "v2" });
+  for (const s of [restamped, edited])
+    await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [restampedPath]);
+  assert.equal(blobs.get(editedPath).item.title, "Edited");
+});
+
+test("pull gives a revision the earlier version already on the calendar on another day", async t => {
+  const dir = await runDir(t);
+  const earlierId = "sub-20261211-00000001";
+  const revision = { ...submission(2, "2026-12-13"), id: "sub-20261211-0000000e", revises: [earlierId], idempotencyId: "moved-key" };
+  versionedStore([revision]);
+  stubs.del = async () => assert.fail("nothing to delete");
+  t.mock.method(globalThis, "fetch", async () => new Response([
+    "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:earlier", "DTSTART;VALUE=DATE:20261212",
+    "DTEND;VALUE=DATE:20261213", "SUMMARY:Concert | Concert | Concierto", "LOCATION:Auditori Municipal\\, La Garriga",
+    `DESCRIPTION:[en]\\nA concert.\\n[meta]\\nsource: submission:${earlierId}`,
+    "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n")));
+  await pull(dir, 15, store, today);
+  const staged = (await json(dir, "candidates.json")).candidates.find(c => c.id === revision.id);
+  assert.deepEqual(staged.sameDayOnCalendar, []);
+  assert.deepEqual(staged.revisedOnCalendar, [{
+    day: "2026-12-12", title: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga", source: `submission:${earlierId}`,
+  }]);
 });

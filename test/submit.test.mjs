@@ -152,13 +152,13 @@ test("same-IP retries succeed at capacity and concurrent retries keep a single r
   assert.equal((await request({ idempotencyId: "over-the-cap" })).status, 429);
   assert.deepEqual(await request(), ok);
   assert.equal(saved.size, 5);
-  assert.equal(saved.values().next().value, original);
-  assert.ok(!calls.some(call => call[0] === "put" && call[2].allowOverwrite === true));
+  // A retry keeps the one record: same id, fields and history (it may only advance updatedAt).
+  assert.deepEqual({ ...saved.values().next().value, updatedAt: undefined }, { ...original, updatedAt: undefined });
   assert.deepEqual(await request({}, { headers: { "x-forwarded-for": "203.0.113.29" } }), ok);
   assert.equal(saved.size, 6);
 });
 
-test("an identical resend stores nothing; an edited resend replaces the record, even at the caps", async () => {
+test("an identical resend keeps the record and advances its order; an edited resend replaces the record, even at the caps", async () => {
   const saved = memoryStore();
   const ok = { status: 200, body: { ok: true } };
   assert.deepEqual(await request(), ok);
@@ -166,9 +166,14 @@ test("an identical resend stores nothing; an edited resend replaces the record, 
   const original = saved.get(pathname);
   const puts = () => calls.filter(call => call[0] === "put").length;
   assert.equal(puts(), 1);
+  await new Promise(resolve => setTimeout(resolve, 5));
+  // An identical resend keeps the record and only advances its receipt order.
   assert.deepEqual(await request({ title: "Concert d’estiu" }), ok);
-  assert.equal(puts(), 1);
-  assert.equal(saved.get(pathname), original);
+  assert.equal(puts(), 2);
+  const restamped = saved.get(pathname);
+  assert.deepEqual({ ...restamped, updatedAt: undefined }, { ...original, updatedAt: undefined });
+  assert.ok(Date.parse(restamped.updatedAt) > Date.parse(original.receivedAt));
+  const restampedEtag = saved.etags.get(pathname);
 
   // Fill the daily cap for this IP, then fill the pending queue.
   for (let i = 0; i < 4; i++) assert.deepEqual(await request({ idempotencyId: `other-id-${i}` }), ok);
@@ -182,7 +187,7 @@ test("an identical resend stores nothing; an edited resend replaces the record, 
   const overwrite = calls.filter(call => call[0] === "put").at(-1);
   assert.equal(overwrite[1], pathname);
   assert.equal(overwrite[2].allowOverwrite, true);
-  assert.equal(overwrite[2].ifMatch, "v1", "the overwrite is conditional on the version it compared against");
+  assert.equal(overwrite[2].ifMatch, restampedEtag, "the overwrite is conditional on the version it compared against");
   assert.equal(overwrite[2].access, "private");
   // An edit gets a new id, so an edit of a submission that was already published goes through
   // drafting and review again instead of matching the published one's source.
@@ -288,6 +293,47 @@ test("a request that stalls inside BotID is ordered by when it arrived, not when
   assert.deepEqual(await original, ok);
   assert.equal(saved.get(pathname).title, "Edited concert");
   assert.ok(!calls.some(call => call[0] === "put" && call[2].allowOverwrite === true), "the older request wrote nothing");
+});
+
+test("a resend matching the stored fields advances the receipt order, so an earlier parked request cannot replace it", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  assert.deepEqual(await request({ title: "Concert A" }), ok);
+  const original = saved.get(pathname);
+  await new Promise(resolve => setTimeout(resolve, 5));
+  let markParked, releaseEarlier;
+  const parked = new Promise(resolve => { markParked = resolve; });
+  const resume = new Promise(resolve => { releaseEarlier = resolve; });
+  let stall = true;
+  // An edit to B arrives and stalls in verification; then the visitor sends A again, later.
+  stubs.checkBotId = async () => {
+    if (stall) {
+      stall = false;
+      markParked();
+      await resume;
+    }
+    return { isBot: false };
+  };
+  const earlier = request({ title: "Concert B" });
+  await parked;
+  await new Promise(resolve => setTimeout(resolve, 5));
+  try {
+    assert.deepEqual(await request({ title: "Concert A" }), ok);
+  } finally {
+    releaseEarlier();
+  }
+  assert.deepEqual(await earlier, ok);
+  const stored = saved.get(pathname);
+  assert.equal(stored.title, "Concert A", "the parked earlier request must not replace the later resend");
+  // The resend keeps the submission id and history; only the receipt order moved.
+  assert.equal(stored.id, original.id);
+  assert.equal(stored.revises, undefined);
+  assert.equal(stored.receivedAt, original.receivedAt);
+  assert.ok(Date.parse(stored.updatedAt) > Date.parse(original.receivedAt));
+  const overwrite = calls.filter(call => call[0] === "put" && call[2].allowOverwrite === true);
+  assert.equal(overwrite.length, 1, "only the matching resend wrote, to advance the order");
+  assert.equal(overwrite[0][2].ifMatch, "v1", "the order is advanced conditionally on the version compared");
 });
 
 test("an edit whose write loses the ETag race to an older edit reads again and saves the newest title", async () => {

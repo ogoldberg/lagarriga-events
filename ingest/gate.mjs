@@ -17,7 +17,7 @@
 // unreadable or invalid (JSON null, a draft without a valid decision, an add draft without an event,
 // a review without a valid verdict) is an error naming the file: it makes only that candidate
 // unpublishable and is reported on stderr with its path. A bad candidates.json or published.json
-// still fails the command.
+// (including an entry without a calendar event id) still fails the command.
 import { realpathSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -103,6 +103,25 @@ export function holdOf(held, id, draft) {
 
 export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 
+// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime } } }, written by
+// `record`. Cleanup deletes submissions and holds approved drafts on the strength of these entries, so
+// an entry without a calendar event id (or with a malformed event) is an error naming the file, before
+// anything trusts it.
+export async function readPublished(dir) {
+  const p = path.join(dir, "published.json");
+  const published = await readJson(p, {});
+  if (!isObject(published)) throw new Error(`${p}: is not a JSON object`);
+  for (const [id, entry] of Object.entries(published)) {
+    const problem = !isObject(entry) ? "is not an object"
+      : typeof entry.eventId !== "string" || !entry.eventId.trim() ? "has no calendar event id"
+      : entry.event !== undefined && (!isObject(entry.event) || typeof entry.event.summary !== "string" ||
+          typeof entry.event.startTime !== "string") ? "has an event without a summary and start time"
+      : null;
+    if (problem) throw new Error(`${p}: entry ${JSON.stringify(id)} ${problem}`);
+  }
+  return published;
+}
+
 async function main() {
   const [cmd, dirArg, id, extra] = process.argv.slice(2);
   const dir = dirArg && path.resolve(dirArg);
@@ -110,7 +129,7 @@ async function main() {
   const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
   if (id && !cand && cmd !== "summary") throw new Error(`no candidate ${id}`);
-  const published = await readRunState(dir, "published.json");
+  const published = await readPublished(dir);
 
   if (cmd === "check") {
     const d = await draftOf(dir, id);

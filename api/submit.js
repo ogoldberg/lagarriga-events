@@ -1,6 +1,7 @@
 // POST /api/submit. Accepted suggestions wait in a private store for the daily ingester.
 // A resend with the same idempotency id from the same IP replaces the stored record when the
-// event fields changed (the visitor edited the form after a timeout), so the latest request wins.
+// event fields changed (the visitor edited the form after a timeout), so the latest request wins;
+// a resend with the same fields records its receipt time, so an earlier request cannot win later.
 import { randomBytes } from "node:crypto";
 import { checkBotId } from "botid/server";
 import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
@@ -112,7 +113,8 @@ async function queueStatus(pathname, ipHash, today, token) {
 
 const newId = now => `sub-${todayMadrid(now).replaceAll("-", "")}-${randomBytes(4).toString("hex")}`;
 
-// The record already stored under this IP and idempotency id. Same event fields: keep it. Different:
+// The record already stored under this IP and idempotency id. Same event fields: keep the record
+// (id, revises, fields) and only advance its receipt order (updatedAt) to this request's. Different:
 // overwrite it with the new fields under a new id, keeping receivedAt and listing the earlier ids in
 // `revises`. The ingester may already have read (or even published) the earlier version, whose
 // calendar source is submission:<old id>; the new id makes the edit a submission of its own that is
@@ -131,12 +133,17 @@ async function replaceIfEdited(pathname, values, lang, now, token) {
     if (!result || result.statusCode !== 200 || !result.stream || !result.blob?.etag)
       throw new Error(`could not read ${pathname}`);
     const stored = JSON.parse(await new Response(result.stream).text());
-    if (sameSubmittedEvent(stored, values)) return;
     const storedAt = Date.parse(stored.updatedAt ?? stored.receivedAt);
     if (!(storedAt <= now.getTime())) return;
+    const same = sameSubmittedEvent(stored, values);
+    if (same && storedAt === now.getTime()) return;
     const { id, receivedAt, ipHash, idempotencyId } = stored;
     const revises = [...(Array.isArray(stored.revises) ? stored.revises : []), id];
-    const submission = { id: newId(now), revises, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
+    // Same fields: the same submission (id, history, language) re-stamped with this receipt time, so
+    // a request received before this one and still in flight cannot replace it afterwards.
+    const submission = same
+      ? { ...stored, updatedAt: now.toISOString() }
+      : { id: newId(now), revises, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
     try {
       await put(pathname, JSON.stringify(submission), {
         access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true,

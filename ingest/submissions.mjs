@@ -7,7 +7,7 @@ import {
   addPageEvidence, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
 } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
-import { holdOf, judge, readRunState } from "./gate.mjs";
+import { holdOf, judge, readPublished, readRunState } from "./gate.mjs";
 
 const readJson = async (dir, filename) => JSON.parse(await readFile(path.join(dir, filename), "utf8"));
 const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), JSON.stringify(data, null, 2));
@@ -25,12 +25,16 @@ function pathnameOf(submission) {
   return `${SUBMISSIONS_PREFIX}${year}-${month}-${day}/${submission.ipHash}-${random}.json`;
 }
 
-export async function candidateOf(submission, byDay) {
+// bySource (readCalendar): calendar events by their [meta] source on every day. revisedOnCalendar
+// lists the published versions of the submissions this one revises, wherever the edit moved the date.
+export async function candidateOf(submission, byDay, bySource = new Map()) {
   const { id, town, link, date, timeStart, timeEnd } = submission;
+  const revises = Array.isArray(submission.revises) ? submission.revises : [];
   const candidate = {
     id, kind: "submission", town, url: link || null, submission,
     date: { dateStart: date, timeStart: timeStart || null, dateEnd: date, timeEnd: timeEnd || null },
     sameDayOnCalendar: byDay.get(date) || [],
+    revisedOnCalendar: revises.flatMap(earlier => bySource.get(`submission:${earlier}`) || []),
     sameDayInRun: [],
   };
   if (link) await addPageEvidence(candidate, getPublicText);
@@ -51,18 +55,12 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 
   const seen = new Set(run.candidates.map(c => c.id));
   const taken = run.candidates.filter(c => c.kind === "submission");
-  // The records kept so far under each idempotency id. A record at another pathname (the same form
-  // sent again from another IP) is a duplicate only if its event fields equal one of them; a copy the
-  // visitor edited since is a submission of its own and stays.
-  const keptByKey = new Map();
-  for (const c of taken) {
-    const key = c.submission?.idempotencyId;
-    if (key) keptByKey.set(key, [...keptByKey.get(key) || [], { pathname: pathnameOf(c.submission), submission: c.submission }]);
-  }
   const picked = [];
   const remove = [];
   const duplicates = [];
   const malformed = [];
+  // Read every record first: duplicates are judged against the versions stored now.
+  const records = [];
   for (const blob of blobs) {
     const { pathname } = blob;
     const result = await get(pathname, { access: "private", useCache: false, token });
@@ -80,6 +78,23 @@ export async function pull(dir, max, token, today = todayMadrid()) {
       malformed.push(pathname);
       continue;
     }
+    records.push({ pathname, etag, submission });
+  }
+  const current = new Map(records.map(r => [r.pathname, r.submission]));
+  // The live records kept so far under each idempotency id. A record at another pathname (the same
+  // form sent again from another IP) is a duplicate only if its event fields equal one of them; a copy
+  // the visitor edited since is a submission of its own and stays. A record staged by an earlier pull
+  // counts only while it is still the version stored at its pathname: once the visitor edited or the
+  // run removed it, the staged copy is no evidence that the event stays pending.
+  const keptByKey = new Map();
+  for (const c of taken) {
+    const key = c.submission?.idempotencyId;
+    if (!key) continue;
+    const pathname = pathnameOf(c.submission);
+    if (current.get(pathname)?.id !== c.submission.id) continue;
+    keptByKey.set(key, [...keptByKey.get(key) || [], { pathname, submission: current.get(pathname) }]);
+  }
+  for (const { pathname, etag, submission } of records) {
     const { idempotencyId } = submission;
     if (idempotencyId) {
       const kept = keptByKey.get(idempotencyId) || [];
@@ -112,10 +127,10 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 
   if (picked.length) {
     // Submissions are accepted up to 365 days ahead. The public listing has a shorter window.
-    const { byDay } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
+    const { byDay, bySource } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
     // etag: the stored version this run read. `done` deletes the record only if it is still that version.
     for (const { submission, etag } of picked) {
-      run.candidates.push({ ...await candidateOf(submission, byDay), etag });
+      run.candidates.push({ ...await candidateOf(submission, byDay, bySource), etag });
     }
   }
   for (const candidate of run.candidates) {
@@ -145,13 +160,27 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 // approved submission that was not published (its create failed, or the publish step did not run),
 // one with no draft or review yet, a draft that fails the format check or whose review is for another
 // version, and one whose draft or review file is unreadable or invalid (the error names the file).
-// A record is deleted only if it is still the version pull read (its etag): a visitor who edits the
-// form after pull overwrites the record with a new id (api/submit.js), and that edit stays pending
-// for the next run, which drafts and reviews it as a new submission.
+// A record is deleted only if it is still the version pull read (its etag), or a re-stamp of it by a
+// resend with the same id and fields: a visitor who edits the form after pull overwrites the record
+// with a new id (api/submit.js), and that edit stays pending for the next run, which drafts and
+// reviews it as a new submission.
 export async function done(dir, token) {
-  const { del, BlobPreconditionFailedError } = await import("@vercel/blob");
+  const { del, get, BlobPreconditionFailedError } = await import("@vercel/blob");
+  // A resend of the same form re-stamps the record (api/submit.js advances its receipt order) without
+  // changing its id or fields: the version stored now is still the submission this run finished with.
+  const restamped = async (pathname, c) => {
+    const result = await get(pathname, { access: "private", useCache: false, token });
+    if (!result || result.statusCode !== 200 || !result.stream || !result.blob?.etag) return null;
+    let stored;
+    try {
+      stored = JSON.parse(await new Response(result.stream).text());
+    } catch {
+      return null;
+    }
+    return stored?.id === c.id && sameSubmittedEvent(stored, c.submission) ? result.blob.etag : null;
+  };
   const { report, candidates } = await readJson(dir, "candidates.json");
-  const published = await readRunState(dir, "published.json");
+  const published = await readPublished(dir);
   const held = await readRunState(dir, "held.json");
   let deleted = 0;
   const failures = [];
@@ -171,7 +200,13 @@ export async function done(dir, token) {
       continue;
     }
     try {
-      await del(pathname, { ifMatch: c.etag, token });
+      try {
+        await del(pathname, { ifMatch: c.etag, token });
+      } catch (err) {
+        const etag = err instanceof BlobPreconditionFailedError && await restamped(pathname, c);
+        if (!etag) throw err;
+        await del(pathname, { ifMatch: etag, token });
+      }
       deleted++;
     } catch (err) {
       if (err instanceof BlobPreconditionFailedError)

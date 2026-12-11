@@ -225,3 +225,40 @@ test("a draft or review file holding JSON null or an add without an event is an 
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("publish-list emits two sessions of one event at distinct start times, and holds neither", async () => {
+  const morning = { ...event(), startTime: "2026-12-12T10:00:00", endTime: "2026-12-12T11:00:00" };
+  const evening = { ...event(), startTime: "2026-12-12T18:00:00", endTime: "2026-12-12T19:00:00" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ "a-morning": approved(morning), "b-evening": approved(evening) });
+  try {
+    for (const [id, timeStart] of [["a-morning", "10:00"], ["b-evening", "18:00"]]) {
+      const candidates = JSON.parse(await readFile(path.join(dir, "candidates.json"), "utf8"));
+      candidates.candidates.find(c => c.id === id).date.timeStart = timeStart;
+      await writeFile(path.join(dir, "candidates.json"), JSON.stringify(candidates));
+    }
+    assert.deepEqual(publishList(dir).map(o => o.id), ["a-morning", "b-evening"]);
+    execFileSync("node", [GATE, "record", dir, "a-morning", "created"], { encoding: "utf8" });
+    assert.deepEqual(publishList(dir).map(o => o.id), ["b-evening"]);
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), {});
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("a published.json entry without a calendar event id fails the command, naming the file", async () => {
+  const ok = event();
+  const dir = await runDir({ "a-good": { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } } });
+  try {
+    await writeFile(path.join(dir, "published.json"), JSON.stringify({ "a-good": {} }));
+    for (const cmd of ["publish-list", "summary"]) {
+      const result = spawnSync("node", [GATE, cmd, dir], { encoding: "utf8" });
+      assert.equal(result.status, 2, cmd);
+      assert.equal(result.stdout, "");
+      assert.ok(result.stderr.includes(path.join(dir, "published.json")), result.stderr);
+      assert.match(result.stderr, /a-good/);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

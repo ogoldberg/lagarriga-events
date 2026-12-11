@@ -270,3 +270,33 @@ test("checkDraft enforces the submission id, optional link, town, date and midni
   assert.match(problems(withWeb), /web must be omitted/);
   assert.equal(problems(withWeb, { ...c, url: link }), "");
 });
+
+test("sessions with distinct explicit start times on one day are different events, whatever their titles", () => {
+  const a = {
+    summary: "Winter Concert | Concert d’hivern | Concierto de invierno", location: "Auditori Municipal, La Garriga",
+    allDay: false, startTime: "2026-12-12T10:00:00", endTime: "2026-12-12T11:00:00",
+  };
+  assert.equal(sameEvent(a, { ...a, startTime: "2026-12-12T18:00:00", endTime: "2026-12-12T19:00:00" }), false);
+  // A recorded publication keeps only the summary and start time.
+  assert.equal(sameEvent({ summary: a.summary, startTime: "2026-12-12T18:00:00" }, a), false);
+  assert.equal(sameEvent(a, { ...a, endTime: "2026-12-12T12:00:00" }), true);
+  // An all-day entry has no explicit time: the title decides.
+  assert.equal(sameEvent(a, { ...a, allDay: true, startTime: "2026-12-12", endTime: "2026-12-13" }), true);
+});
+
+test("checkDraft refuses a submission whose revised earlier version is already on the calendar on any day", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const earlier = "sub-20261211-00000001";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { revises: [earlier] },
+    date: { dateStart: "2026-12-13", timeStart: "18:00", dateEnd: "2026-12-13", timeEnd: null },
+    sameDayOnCalendar: [], revisedOnCalendar: [{ day: "2026-12-12", title: "Concert", location: "Auditori", source: `submission:${earlier}` }],
+  };
+  const d = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:${id}\nadded: ${today}`,
+    startTime: "2026-12-13T18:00:00", endTime: "2026-12-13T18:00:00", allDay: false,
+  };
+  assert.match(checkDraft(d, c, today).join("\n"), new RegExp(`earlier version.*submission:${earlier}.*2026-12-12`));
+  assert.deepEqual(checkDraft(d, { ...c, revisedOnCalendar: [] }, today), []);
+});

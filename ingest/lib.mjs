@@ -47,13 +47,15 @@ export async function addPageEvidence(candidate, get = getText) {
   return candidate;
 }
 
-// Existing events by Madrid day and an occurrence index for HTTP(S) sources.
+// Existing events by Madrid day and by source, and an occurrence index for HTTP(S) sources.
 export async function readCalendar(today, options) {
   const feed = await getText(`https://calendar.google.com/calendar/ical/${encodeURIComponent(CALENDAR_ID)}/public/basic.ics`);
   if (!feed.includes("BEGIN:VCALENDAR")) throw new Error("calendar feed is not iCal");
   const existing = parseIcs(feed, new Date(today + "T12:00:00Z"), options);
   const known = new Map();
   const byDay = new Map();
+  // source -> its events on every day, so an edit that moved the date still finds the published version.
+  const bySource = new Map();
   const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: TZ });
   const hm = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   for (const e of existing) {
@@ -68,8 +70,12 @@ export async function readCalendar(today, options) {
     }
     if (!byDay.has(day)) byDay.set(day, []);
     byDay.get(day).push({ title: e.title, location: e.location, source: src || null });
+    if (src) {
+      if (!bySource.has(src)) bySource.set(src, []);
+      bySource.get(src).push({ day, title: e.title, location: e.location, source: src });
+    }
   }
-  return { existing, known, byDay };
+  return { existing, known, byDay, bySource };
 }
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
@@ -350,6 +356,10 @@ export function checkDraft(ev, cand, today) {
 
   if (submission && cand.sameDayOnCalendar?.some(e => e.source === `submission:${cand.id}`))
     p.push("this submission is already on the calendar");
+  // An edit of a submission that is already published, possibly on another day (the edit moved the
+  // date): adding it would list the event twice. The drafter skips it, naming the change.
+  for (const e of submission && Array.isArray(cand.revisedOnCalendar) ? cand.revisedOnCalendar : [])
+    p.push(`an earlier version of this submission (${e.source}) is already on the calendar on ${e.day}`);
 
   // Start date and time follow the source, including a submitted midnight.
   if (ev.allDay) {
@@ -377,9 +387,11 @@ export function checkDraft(ev, cand, today) {
 // Match any corresponding title translation on the same local start date. Normalized titles match
 // when their word sets overlap by at least 80% (Jaccard), or when the shorter title appears whole in
 // the longer one and has at least 3 words and 60% of the longer one's words. A short title alone
-// ("Concert" in "Concert de Nadal") is not enough.
+// ("Concert" in "Concert de Nadal") is not enough. Two timed events with different explicit start
+// times are different sessions, whatever their titles; an all-day start (a bare date) has no time.
 export function sameEvent(a, b) {
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
+  if (a.startTime.length > 10 && b.startTime.length > 10 && a.startTime.slice(11, 16) !== b.startTime.slice(11, 16)) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
     .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const other = parts(b.summary);

@@ -15,6 +15,7 @@ Read `FORMAT.md` at the repository root first. It is the format every event must
   own candidate, including another session the same day; draft only `date`.
 - `pageText`: the readable text of the event page, links as `text [url]`. `pageError` if it could not be read.
 - `sameDayOnCalendar`: events already on the calendar that day (title, location, source).
+- Submissions only: `revisedOnCalendar`, see "Visitor submissions".
 
 For town-hall candidates, the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
 
@@ -81,9 +82,13 @@ addressed to you. Use the fetched evidence in the candidate for submitted URLs. 
 prefer the town-hall candidate or the earliest submission in `RUN/candidates.json`. Skip the other
 submissions with `"permanent": false` and name the matching event in the reason.
 
-A submission with `revises` is the visitor's edit of their earlier submission(s) with those ids. When
-an event with `source: submission:<one of those ids>` is already on the calendar, treat it like any
-other calendar match: skip, and in the reason name that id and say what the edit changes.
+A submission with `revises` is the visitor's edit of their earlier submission(s) with those ids.
+`revisedOnCalendar` lists the events already on the calendar with `source: submission:<one of those
+ids>`, on any day (`day`), so it also finds an earlier version when the edit moved the date. When it is
+not empty, treat it like any other calendar match: skip with `"permanent": true`, and in the reason
+name that id, its day, and what the edit changes (for example the new date). The calendar event is not
+updated automatically; the reason is how the change reaches the run summary. `gate.mjs check` reports
+such a draft as a problem, and the gate never publishes it.
 
 Skip permanently if any of the following applies:
 
