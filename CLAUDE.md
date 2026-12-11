@@ -9,7 +9,7 @@ adds town-hall agenda events to that calendar.
 
 ## Commands
 - `npm install` once.
-- Tests: `npm test` (runs `api/events.test.mjs`, `ingest/lib.test.mjs`, `ingest/gate.test.mjs`). One test: `node --test --test-name-pattern "<name>" <file>`.
+- Tests: `npm test` (runs `test/events.test.mjs`, `test/page.test.mjs`, `ingest/lib.test.mjs`, `ingest/gate.test.mjs`). One test: `node --test --test-name-pattern "<name>" <file>`.
 - Local site: `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
 - Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
 - Gate: `node ingest/gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]`.

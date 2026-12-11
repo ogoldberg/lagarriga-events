@@ -88,6 +88,9 @@ details.ev>summary:hover{background:var(--card)}
 .quick .btn{min-height:40px;padding:0 12px;font-size:14px;gap:6px}
 .quick .btn svg{flex:none}
 .quick .every{font-size:13px;color:var(--mute)}
+.shareurl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);padding:0 4px 14px calc(4.2em + 18px)}
+.shareurl input{font:14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px;width:100%;box-sizing:border-box}
+aside .shareurl{padding:10px 0 0}
 aside .quick{padding:10px 0 0}
 aside section{background:var(--card);border-radius:16px;padding:20px;margin-bottom:20px}
 aside h2{font:700 20px/1.2 Outfit,sans-serif;margin:0 0 10px}
@@ -105,7 +108,7 @@ aside details p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
 .frame iframe{width:100%;height:100%;border:0}
 .frame .ph{height:100%;display:grid;place-items:center;text-align:center;color:#56655f;padding:24px}
 footer{font-size:14px;color:var(--mute)}
-@media(max-width:600px){details.ev>summary{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.t{font-size:18px}.body,.quick{padding-left:calc(3.6em + 14px)}}
+@media(max-width:600px){details.ev>summary{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.t{font-size:18px}.body,.quick,.shareurl{padding-left:calc(3.6em + 14px)}}
 @media(prefers-reduced-motion:no-preference){#sunG{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
 </style>
 </head>
@@ -165,9 +168,9 @@ const CAL_ID = "2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e
 const TZ = "Europe/Madrid";
 const FEED = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(CAL_ID) + "/public/basic.ics";
 const T = {
-  en:{subTop:"Subscribe to the calendar",tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Share",shared:"Link copied",every:"Adds every date",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",links:{web:"Website",tickets:"Tickets",info:"Info"},preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
-  ca:{subTop:"Subscriu-te al calendari",tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"En marxa ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Comparteix",shared:"Enllaç copiat",every:"Afegeix totes les dates",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Ara mateix no hi ha res.",links:{web:"Web",tickets:"Entrades",info:"Informació"},preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
-  es:{subTop:"Suscríbete al calendario",tagline:"Qué hacer en La Garriga y los pueblos de alrededor",today:"Hoy",tomorrow:"Mañana",weekend:"Este fin de semana",week:"Próximos 7 días",month:"Próximos 30 días",all:"Todo",search:"Buscar actividades y lugares",allTowns:"Todos los pueblos",showClasses:"Mostrar clases semanales",events:n=>n+(n===1?" actividad":" actividades"),allDay:"Todo el día",ongoing:"En marcha ahora y esta temporada",until:"hasta el",weekly:"Clases semanales",addG:"Añadir a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Compartir",shared:"Enlace copiado",every:"Añade todas las fechas",map:"Mapa",empty:"No hay nada. Prueba un periodo más largo u otro pueblo.",calTitle:"Todo el calendario",calText:"¿Prefieres la vista de Google? Está aquí abajo. Si te suscribes, las nuevas actividades aparecen solas en tu calendario.",subG:"Suscríbete en Google Calendar",subA:"Suscríbete en Apple u Outlook",copy:"Copiar enlace del calendario",copied:"Copiado",foot:"Un listado de actividades públicas. Las horas son de La Garriga. Los detalles pueden cambiar, así que consulta la página del organizador antes de ir.",loading:"Cargando actividades…",error:"Ahora mismo no se han podido cargar las actividades. El calendario de abajo funciona igualmente.",none:"Ahora mismo no hay nada.",links:{web:"Web",tickets:"Entradas",info:"Información"},preview:d=>"Vista previa hecha con una copia del calendario del "+d+". La web real lee el calendario directamente.",phIframe:"Aquí irá la vista del calendario de Google en la web real."}
+  en:{subTop:"Subscribe to the calendar",tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Share",shared:"Link copied",every:"Adds every date",everyIcs:"Apple / Outlook adds every date",shareLink:"Link to this event",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",links:{web:"Website",tickets:"Tickets",info:"Info"},preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
+  ca:{subTop:"Subscriu-te al calendari",tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"En marxa ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Comparteix",shared:"Enllaç copiat",every:"Afegeix totes les dates",everyIcs:"Apple / Outlook afegeix totes les dates",shareLink:"Enllaç a aquesta activitat",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Ara mateix no hi ha res.",links:{web:"Web",tickets:"Entrades",info:"Informació"},preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
+  es:{subTop:"Suscríbete al calendario",tagline:"Qué hacer en La Garriga y los pueblos de alrededor",today:"Hoy",tomorrow:"Mañana",weekend:"Este fin de semana",week:"Próximos 7 días",month:"Próximos 30 días",all:"Todo",search:"Buscar actividades y lugares",allTowns:"Todos los pueblos",showClasses:"Mostrar clases semanales",events:n=>n+(n===1?" actividad":" actividades"),allDay:"Todo el día",ongoing:"En marcha ahora y esta temporada",until:"hasta el",weekly:"Clases semanales",addG:"Añadir a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Compartir",shared:"Enlace copiado",every:"Añade todas las fechas",everyIcs:"Apple / Outlook añade todas las fechas",shareLink:"Enlace a esta actividad",map:"Mapa",empty:"No hay nada. Prueba un periodo más largo u otro pueblo.",calTitle:"Todo el calendario",calText:"¿Prefieres la vista de Google? Está aquí abajo. Si te suscribes, las nuevas actividades aparecen solas en tu calendario.",subG:"Suscríbete en Google Calendar",subA:"Suscríbete en Apple u Outlook",copy:"Copiar enlace del calendario",copied:"Copiado",foot:"Un listado de actividades públicas. Las horas son de La Garriga. Los detalles pueden cambiar, así que consulta la página del organizador antes de ir.",loading:"Cargando actividades…",error:"Ahora mismo no se han podido cargar las actividades. El calendario de abajo funciona igualmente.",none:"Ahora mismo no hay nada.",links:{web:"Web",tickets:"Entradas",info:"Información"},preview:d=>"Vista previa hecha con una copia del calendario del "+d+". La web real lee el calendario directamente.",phIframe:"Aquí irá la vista del calendario de Google en la web real."}
 };
 const TOWNS = ["La Garriga","Granollers","Cardedeu","Les Franqueses del Vallès","Corró d'Avall:Les Franqueses del Vallès","Bellavista:Les Franqueses del Vallès","L'Ametlla del Vallès","Figaró-Montmany","Figaró:Figaró-Montmany","Canovelles","Lliçà d'Amunt","Sant Feliu de Codines","Sant Antoni de Vilamajor","Santa Eulàlia de Ronçana","Tagamanent","Fogars de Montclús","Mosqueroles:Fogars de Montclús","Viladrau","Espinelves","Arbúcies","Abrera","L'Hospitalet de Llobregat","Barcelona","Montseny"];
 const RANGES = ["today","weekend","week","month","all"];
@@ -177,7 +180,7 @@ let lang = store.get("lang") || (["ca","es"].includes(nav) ? nav : "en");
 let range = store.get("range") || "month";
 let showCls = store.get("cls") === "1";
 let townSel = "";
-let all = [], updated = null;
+let all = [], updated = null, pinned = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fold = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’`]/g,"'").toLowerCase();
@@ -231,33 +234,41 @@ function window_() {
   return [tk, "9999-12-31"];
 }
 
-// Calendar times: UTC for one date; La Garriga wall time for a series, so a weekly 18:30 stays 18:30 across summer time.
+// Calendar times: UTC for one date; for a series, wall time in the series' own zone (or UTC),
+// so a weekly 18:30 stays 18:30 across summer time.
 const zUTC = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-const zLocal = d => new Intl.DateTimeFormat("sv-SE",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(d).replace(" ","T").replace(/[-:]/g,"");
+const zIn = (d, tz) => new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(d).replace(" ","T").replace(/[-:]/g,"");
 const ymd = k => k.replace(/-/g,"");
 // What to add: the whole series for a repeating event, otherwise this one date.
 const span = e => {
   const r = e.series;
   if (!r) return e.allDay ? {start: ymd(e.start), end: ymd(e.end || addDays(e.start,1))} : {start: zUTC(e.s), end: zUTC(e.en)};
-  if (e.allDay) return {start: ymd(r.start), end: ymd(r.end || addDays(r.start,1)), rrule: r.rrule, exdates: r.exdates.map(ymd)};
-  return {start: zLocal(new Date(r.start)), end: zLocal(new Date(r.end || r.start)), rrule: r.rrule, exdates: r.exdates.map(x => zLocal(new Date(x)))};
+  if (e.allDay) return {start: ymd(r.start), end: ymd(r.end || addDays(r.start,1)), rrule: r.rrule, rdates: r.rdates.map(ymd), exdates: r.exdates.map(ymd)};
+  const z = x => r.tzid === "UTC" ? zUTC(new Date(x)) : zIn(new Date(x), r.tzid);
+  return {start: z(r.start), end: z(r.end || r.start), rrule: r.rrule, rdates: r.rdates.map(z), exdates: r.exdates.map(z), tzid: r.tzid};
 };
+// Google's add link takes one rule and no extra or skipped dates; any other series adds this one date there.
+const wholeOnGoogle = e => !!(e.series && e.series.rrule && !e.series.rdates.length && !e.series.exdates.length);
 function gLink(e) {
-  const w = span(e);
-  const p = new URLSearchParams({action:"TEMPLATE", text:ttl(e), dates: w.start + "/" + w.end, location:e.location||"", details:descText(e).slice(0,1500), ctz:TZ});
-  if (w.rrule) p.set("recur", "RRULE:" + w.rrule);
+  const whole = wholeOnGoogle(e);
+  const w = span(whole ? e : {...e, series: null});
+  const p = new URLSearchParams({action:"TEMPLATE", text:ttl(e), dates: w.start + "/" + w.end, location:e.location||"", details:descText(e).slice(0,1500), ctz: w.tzid || TZ});
+  if (whole) p.set("recur", "RRULE:" + w.rrule);
   return "https://calendar.google.com/calendar/render?" + p;
 }
 const VTZ = "BEGIN:VTIMEZONE\r\nTZID:Europe/Madrid\r\nBEGIN:DAYLIGHT\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nTZNAME:CEST\r\nDTSTART:19700329T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nTZNAME:CET\r\nDTSTART:19701025T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nEND:STANDARD\r\nEND:VTIMEZONE";
 function icsFor(e) {
   const x = s => String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/[,;]/g,m=>"\\"+m);
   const w = span(e);
-  const k = e.allDay ? ";VALUE=DATE:" : w.rrule ? ";TZID=" + TZ + ":" : ":";
+  const k = e.allDay ? ";VALUE=DATE:" : w.tzid && w.tzid !== "UTC" ? ";TZID=" + w.tzid + ":" : ":";
   const lines = [`UID:${x(e.series ? e.seriesId : e.id)}@lagarriga-events`, `DTSTAMP:${zUTC(new Date())}`, `DTSTART${k}${w.start}`, `DTEND${k}${w.end}`];
   if (w.rrule) lines.push("RRULE:" + w.rrule);
+  if (w.rdates && w.rdates.length) lines.push(`RDATE${k}${w.rdates.join(",")}`);
   if (w.exdates && w.exdates.length) lines.push(`EXDATE${k}${w.exdates.join(",")}`);
-  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Agenda La Garriga//EN", ...(w.rrule && !e.allDay ? [VTZ] : []), "BEGIN:VEVENT", ...lines, `SUMMARY:${x(ttl(e))}`,`LOCATION:${x(e.location)}`,`DESCRIPTION:${x(descText(e))}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Agenda La Garriga//EN", ...(w.tzid === "Europe/Madrid" ? [VTZ] : []), "BEGIN:VEVENT", ...lines, `SUMMARY:${x(ttl(e))}`,`LOCATION:${x(e.location)}`,`DESCRIPTION:${x(descText(e))}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
+// Under the buttons of a repeating event: which of them add every date.
+const quickNote = e => !e.series ? "" : wholeOnGoogle(e) ? T[lang].every : T[lang].everyIcs;
 const shareURL = e => location.origin + location.pathname + "?" + new URLSearchParams({e: e.id});
 const mapLink = l => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l);
 const pin = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
@@ -271,7 +282,7 @@ function quick(e) {
     <a class="btn pri" target="_blank" rel="noopener" href="${esc(gLink(e))}" aria-label="${esc(t.addG)}">${plus} ${t.gShort}</a>
     <button class="btn" type="button" data-ics="${esc(e.id)}">${plus} ${t.ics}</button>
     <button class="btn" type="button" data-share="${esc(e.id)}">${shareIco} <span>${t.share}</span></button>
-    ${e.series ? `<span class="every">${t.every}</span>` : ""}</div>`;
+    ${quickNote(e) ? `<span class="every">${quickNote(e)}</span>` : ""}</div>`;
 }
 function evBody(e) {
   const t = T[lang];
@@ -293,7 +304,7 @@ function render() {
 
   const now = new Date(), [from, to] = window_(), q = fold($("#q").value).split(/\s+/).filter(Boolean);
   const match = e => (!townSel || e.town === townSel) && q.every(w => e.hay.includes(w));
-  const list = all.filter(e => !e.multi && (showCls || !e.seriesId) && e.sk >= from && e.sk <= to && e.en > now && match(e));
+  const list = all.filter(e => !e.multi && (e.id === pinned || (showCls || !e.seriesId) && e.sk >= from && e.sk <= to && e.en > now && match(e)));
   const days = new Map();
   list.forEach(e => { if (!days.has(e.sk)) days.set(e.sk, []); days.get(e.sk).push(e); });
   const tk = keyOf(now);
@@ -304,7 +315,7 @@ function render() {
     : `<p class="empty">${t.empty}</p>`;
   $("#status").textContent = t.events(list.length);
 
-  const og = all.filter(e => e.multi && e.ek >= tk && e.sk <= to && match(e));
+  const og = all.filter(e => e.multi && (e.id === pinned || e.ek >= tk && e.sk <= to && match(e)));
   $("#ongoing").innerHTML = og.length ? og.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(ttl(e))}<span class="when">${t.until} ${esc(fmt(noon(e.ek),{day:"numeric",month:"long"}))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
 
   const ser = new Map();
@@ -327,19 +338,33 @@ document.addEventListener("click", async ev => {
   const text = [ttl(e), when, e.location].filter(Boolean).join("\n");
   const props = {event_id: e.id, event_title: (e.title || "").split(" | ")[0], event_town: e.town || null};
   if (navigator.share) {
-    try { await navigator.share({title: ttl(e), text, url}); track("event_shared", Object.assign({method: "native"}, props)); }
-    catch (err) { track("event_share_cancelled", Object.assign({method: "native", reason: err && err.name || "error"}, props)); }
-    return;
+    try { await navigator.share({title: ttl(e), text, url}); return track("event_shared", Object.assign({method: "native"}, props)); }
+    catch (err) {
+      if (err && err.name === "AbortError") return track("event_share_cancelled", Object.assign({method: "native"}, props));
+      track("event_share_failed", Object.assign({method: "native", reason: err && err.name || "error"}, props));
+    }
   }
   const label = b.querySelector("span");
   try { await navigator.clipboard.writeText(url); track("event_shared", Object.assign({method: "copy_link"}, props)); label.textContent = T[lang].shared; setTimeout(() => label.textContent = T[lang].share, 1800); }
-  catch (err) { track("event_share_failed", Object.assign({method: "copy_link", reason: err && err.name || "error"}, props)); }
+  catch (err) { track("event_share_failed", Object.assign({method: "copy_link", reason: err && err.name || "error"}, props)); showLink(b, url); }
 });
+// When neither the share sheet nor the clipboard works, show the link selected, ready to copy by hand.
+function showLink(b, url) {
+  const row = b.closest(".quick");
+  let box = row.nextElementSibling;
+  if (!box || !box.classList.contains("shareurl")) {
+    row.insertAdjacentHTML("afterend", `<label class="shareurl"><span>${esc(T[lang].shareLink)}</span><input type="text" readonly></label>`);
+    box = row.nextElementSibling;
+  }
+  const input = box.querySelector("input");
+  input.value = url; input.focus(); input.select();
+}
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-ics]"); if (!b) return;
   const e = all.find(x => x.id === b.dataset.ics); if (!e) return;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([icsFor(e)], {type:"text/calendar"}));
+  a.dataset.synthetic = "1"; // the download itself; the button click is what analytics counts
   a.download = (ttl(e) || "event").replace(/[^\w\- ]+/g,"").slice(0,40).trim() + ".ics";
   document.body.append(a); a.click(); a.remove();
 });
@@ -360,7 +385,7 @@ document.addEventListener("toggle", ev => {
   track("event_opened", Object.assign({list: d.classList.contains("ev") ? "day" : d.closest("#weekly") ? "weekly" : "ongoing"}, evCtx(d).props));
 }, true);
 document.addEventListener("click", ev => {
-  const el = ev.target.closest("a,button"); if (!el) return;
+  const el = ev.target.closest("a,button"); if (!el || el.dataset.synthetic) return;
   const {e, props} = evCtx(el);
   const href = el.getAttribute("href") || "";
   if (el.dataset.ics) return track("add_to_calendar", Object.assign({method: "ics", series: !!(e && e.series)}, props));
@@ -369,7 +394,7 @@ document.addEventListener("click", ev => {
   if (el.dataset.r) return track("range_changed", {range: el.dataset.r});
   if (el.id === "subG" || el.id === "subA" || el.id === "copy") return track("calendar_subscribe", {method: {subG: "google", subA: "apple_outlook", copy: "copy_link"}[el.id]});
   if (el.classList.contains("subtop")) return track("subscribe_top_link");
-  if (href.startsWith("https://calendar.google.com/calendar/render?action=TEMPLATE")) return track("add_to_calendar", Object.assign({method: "google", series: !!(e && e.series)}, props));
+  if (href.startsWith("https://calendar.google.com/calendar/render?action=TEMPLATE")) return track("add_to_calendar", Object.assign({method: "google", series: !!(e && wholeOnGoogle(e))}, props));
   if (href.startsWith("https://www.google.com/maps/")) return track("map_opened", props);
   if (/^https?:/.test(href) && el.host !== location.host) {
     const k = e && e.desc && e.desc.links ? (e.desc.links.find(([, v]) => href.startsWith(v.replace(/[.,;:)\]]+$/, ""))) || [])[0] : undefined;
@@ -416,6 +441,7 @@ function openShared() {
   const e = all.find(x => x.id === id);
   if (!e) return track("shared_link_opened", {event_id: id, found: false});
   range = "all"; townSel = ""; $("#q").value = ""; if (e.seriesId) showCls = true;
+  pinned = id; // stays listed even once its date has passed (a link opened after midnight)
   render();
   const host = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
   const d = host && (host.matches("details") ? host : host.querySelector("details"));
