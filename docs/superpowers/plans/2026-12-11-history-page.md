@@ -1,0 +1,213 @@
+# History of La Garriga page: implementation plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Publish `/history`, a trilingual (en/ca/es), fully cited history of La Garriga, built from a verified research record.
+
+**Architecture:** The page is generated, not hand-written. Content lives in JSON (`history/content/`: overview, one file per chapter, sources, images), each note pointing at facts in `docs/history/facts.json` that an independent verifier has marked `verified: true`. A validator refuses any content that breaks the citation rules; a renderer turns valid content into one self-contained `public/history.html` (inline CSS/JS), which is committed and checked to be up to date by `npm test`. Part A builds the tooling against test fixtures (Codex). Part B does the research, verification, writing and translation (Claude sub-agents with web access) and ships the page.
+
+**Tech Stack:** Node 20+ ESM, `node:test`, no new dependencies. Images resized with macOS `sips`.
+
+**Spec:** `docs/superpowers/specs/2026-12-11-history-page-design.md` (research input: `docs/superpowers/specs/2026-12-11-history-research-survey.md`).
+
+## Global Constraints
+
+- Languages, always all three: `en`, `ca`, `es`.
+- Language choice shared with the events page via localStorage key `lge.lang` (prefix `lge.` must not change).
+- Page path `/history`; file `public/history.html`; images under `public/history/img/`, never hotlinked.
+- Chapter anchors are the chapter ids, e.g. `/history#war`, identical in all languages.
+- Place and institution names stay in Catalan in every language (Balneari Blancafort, Teatre de la Natura).
+- No statement without a note; no note without a verified fact; no fact without an opened source and its verbatim passage.
+- Where sources disagree, the text says so and cites both (bombing deaths 13 vs 15, Raspall death year 1937 vs 1954, Blancafort founded 1840 vs 1875, Can Terrers end date).
+- Lore the survey could not source stays out (Republican government in La Garriga, "Barri Rosa", la Doma retable "dated 1492").
+- War chapters name only people the town publicly commemorates; everyone else only in counts cited to the 2024 "Cost humà" list.
+- Online sources only. Wikipedia only when nothing better exists.
+- Chapters 600 to 1,200 words in English; thin sourcing means a shorter chapter, not padding.
+- Plain HTML/CSS, no framework, no chart library, no new npm dependency.
+- PostHog cookieless, same init as `public/index.html`.
+- No emojis in any JSON.
+- Every production deploy needs the owner's OK.
+- The per-chapter "Report a mistake" link is not in this plan; the corrections plan adds it.
+
+## Review Focus
+
+1. Text with HTML-special characters (`l'Església`, `&`, `<`, quotes in titles) must render escaped, both in text and in `href`/`alt` attributes. Tests: Task A2 `escapes text and attributes`.
+2. A translation that moves note markers around inside a paragraph must still number notes the same as English and link correctly. Test: Task A2 `numbers notes by first appearance in English`.
+3. A note cited in two paragraphs gets one number and one entry. Test: Task A2 `reuses one number for a repeated note`.
+4. A stored `lge.lang` of `fr`, or a localStorage that throws (Safari private mode), must fall back to the browser language or English without breaking the page. Test: Task A2 `language script survives bad storage`.
+5. Source URLs containing `'`, `%` and `&` (the cdh.lagarriga.cat PDFs) must survive into `href` unchanged except for `&` -> `&amp;`. Test: Task A2 `escapes text and attributes`.
+
+---
+
+## Content model (decided here; Tasks A1 and A2 implement it)
+
+`docs/history/facts.json`: array of
+```json
+{"id": "F-can-terrers-baths-1961", "chapter": "before", "claim": "The first dig, in 1961, found the villa's private baths.",
+ "source": "crat2022", "passage": "no va ser fins a l'any 1961 que es realitzà la primera intervenció arqueològica a la zona dels banys", "passageLang": "ca",
+ "verified": true, "verifierNote": "p. 6, matches"}
+```
+
+`history/content/sources.json`: array of
+`{"id": "crat2022", "title": "...", "author": "..." | null, "publisher": "...", "year": "2022" | null, "url": "https://...", "lang": "ca", "kind": "primary|scholarly|heritage|official|encyclopedia|news|wikipedia"}`
+
+`history/content/images.json`: array of
+`{"id": "doma-tower", "file": "doma-tower.jpg", "width": 1600, "height": 1067, "sourceUrl": "https://commons.wikimedia.org/wiki/File:...", "author": "...", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "alt": {"en","ca","es"}, "caption": {"en","ca","es"}}`
+
+`history/content/chapters/<NN>-<id>.json`:
+```json
+{"id": "war", "order": 8, "title": {"en": "...", "ca": "...", "es": "..."},
+ "notes": {"a": {"source": "costhuma2024", "facts": ["F-..."], "locator": {"en": "p. 3", "ca": "p. 3", "es": "p. 3"}}},
+ "blocks": [
+   {"type": "p", "text": {"en": "Text {a}.", "ca": "Text {a}.", "es": "Text {a}."}},
+   {"type": "h3", "text": {"en": "...", "ca": "...", "es": "..."}},
+   {"type": "ul", "items": [{"en": "... {a}", "ca": "... {a}", "es": "... {a}"}]},
+   {"type": "figure", "image": "doma-tower"}
+ ]}
+```
+`history/content/overview.json`: `{"title": {..}, "intro": {..}, "notes": {..}, "blocks": [..same p/ul only..], "timeline": [{"year": "966", "chapter": "medieval", "text": {"en": "... {a}", ..}}]}`; timeline markers resolve against the overview's `notes`.
+
+Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (book titles). Everything else is literal text and is escaped.
+
+---
+
+## Part A: tooling (Codex)
+
+### Task A1: Content loader and validator
+
+**Files:**
+- Create: `history/lib/load.mjs`, `history/lib/validate.mjs`
+- Create: `test/fixtures/history/` (a valid minimal content set: overview, two chapters `before` and `war`, three sources, one image, `facts.json`, and `img/doma-tower.jpg` as a 1x1 JPEG)
+- Test: `test/history-validate.test.mjs`
+
+**Interfaces:**
+- Produces: `loadHistory(dir: string, factsPath: string) -> {overview, chapters: Chapter[] (sorted by order), sources: Map<id,Source>, images: Map<id,Image>, facts: Map<id,Fact>}`; `validateHistory(content, {imageExists: (file: string) => boolean}) -> string[]` (empty when valid; each error names the file/chapter, block index and language); `LANGS = ["en","ca","es"]`; `markers(text: string) -> string[]` (keys in order of appearance).
+
+- [ ] **Step 1: Write the failing tests.** `the fixture set is valid` asserts `validateHistory(...)` deep-equals `[]`. Then one test per rule, each cloning the fixture, breaking one thing and asserting an error matching a regex:
+  - `missing language` (delete `text.es` of a p) -> `/war.*block 0.*es.*missing/`
+  - `paragraph without a note` (strip markers from ca only) -> `/block 0.*ca.*no note/`
+  - `languages cite different notes` (en `{a}{b}`, es `{a}`) -> `/different notes/`
+  - `unknown marker` (`{zz}`) -> `/unknown note zz/`
+  - `unused note` -> `/note b.*never cited/`
+  - `unknown source` -> `/unknown source/`
+  - `note without facts` -> `/no facts/`
+  - `unverified fact` (`verified: false`) -> `/F-.*not verified/`
+  - `fact from another source` -> `/F-.*source.*does not match/`
+  - `source url not https` -> `/https/`
+  - `image without licence`, `image alt missing ca`, `image file missing` (imageExists returns false) -> `/licence/`, `/alt.*ca/`, `/file/`
+  - `duplicate chapter id`, `chapter id not a slug` (`War!`) -> `/duplicate/`, `/slug/`
+  - `timeline points at a missing chapter` -> `/timeline.*chapter/`
+  - `figure with unknown image` -> `/unknown image/`
+  - `lists need notes per item` (a `ul` item without marker) -> `/item 0.*no note/`
+
+- [ ] **Step 2: Run** `node --test test/history-validate.test.mjs`. Expected: FAIL, module not found.
+- [ ] **Step 3: Implement** `load.mjs` (reads JSON with `fs.readFileSync`, chapter files matched by `/^\d\d-[a-z0-9-]+\.json$/`, a JSON parse error rethrown with the file name) and `validate.mjs` (pure; collects every error rather than stopping at the first). h3 and figure blocks need no notes; p, ul items and timeline text need at least one marker per language and the same marker set in every language.
+- [ ] **Step 4: Run** `npm test`. Expected: all pass.
+- [ ] **Step 5: Commit** `Add the history content loader and validator`.
+
+### Task A2: Renderer, page shell and build script
+
+**Files:**
+- Create: `history/lib/render.mjs`, `history/page.css`, `history/page.js`, `scripts/build-history.mjs`
+- Modify: `package.json` (add script `"history": "node scripts/build-history.mjs"`)
+- Test: `test/history-render.test.mjs`
+
+**Interfaces:**
+- Consumes: `loadHistory`, `validateHistory`, `LANGS`, `markers` from A1.
+- Produces: `renderHistory(content) -> string` (whole HTML document; deterministic: same input, byte-identical output; no dates or random ids); `scripts/build-history.mjs [--content DIR] [--facts FILE] [--out FILE]` defaulting to `history/content`, `docs/history/facts.json`, `public/history.html`; it runs `validateHistory` first and exits 1 printing every error without writing anything.
+
+Rendering decisions:
+- Each p/li/h3/title/caption is emitted once per language as sibling elements with `data-lang="xx" lang="xx"`. CSS shows only `html[data-show=xx] [data-lang=xx]`; `<html lang="en" data-show="en">` is the no-JS default.
+- Markers become `<sup class="nref"><a href="#<chapter>-n<k>">k</a></sup>`. `k` counts per chapter (overview uses id `overview`), by first appearance in the English text of that chapter, blocks in order. A repeated key reuses its number.
+- After each chapter: `<ol class="notes">`, one `<li id="<chapter>-n<k>">` per note: the locator per language, then a link `<a href="#src-<sourceId>">` to the source list.
+- Chapter: `<section class="chapter" id="<id>">` with `<h2>` titles. Overview first (`id="overview"`) with the timeline strip as an `<ol class="timeline">` of `<li><a href="#<chapter>">year</a> text</li>`, then a chapter table of contents.
+- Figures: one `<img src="/history/img/<file>" loading="lazy" width height alt="<en alt>" data-alt-ca data-alt-es>`; captions per language; a credit line `Author, <a href=licenceUrl>licence</a>, <a href=sourceUrl>source</a>`.
+- End sections: `<section id="sources">` (only sources cited anywhere, sorted by title, each `<li id="src-<id>">` with author, title, publisher, year, link) and `<section id="credits">` (every image used).
+- Header: same band, fonts, `:root` palette and `.langs` buttons as `public/index.html` (copy those rules into `page.css`), a link back to `/` labelled per language ("Events" / "Agenda" / "Agenda"). Same PostHog snippet and init as `index.html`.
+- `page.js`: picks `lge.lang` from localStorage if it is one of `LANGS`, else `navigator.language` prefix if in `LANGS`, else `en`; every localStorage access in try/catch; sets `data-show` and `<html lang>`, swaps `img.alt` from `data-alt-<lang>` (English from a `data-alt-en` copy), stores the choice on button click, and calls `posthog.capture("language_changed", {to, page: "history"})` when PostHog is present.
+- `*text*` -> `<em>text</em>`; all text and attribute values HTML-escaped (`& < > " '`).
+
+- [ ] **Step 1: Write the failing tests** (render the A1 fixture):
+  - `every internal link resolves`: collect all `href="#x"` and all `id="x"`; every href target exists.
+  - `each chapter is a section with its anchor and three titles`: `id="war"` present; inside it `<h2` with `data-lang="en"`, `"ca"`, `"es"`.
+  - `numbers notes by first appearance in English`: fixture paragraph en `A {b} B {a}`, ca `A {a} B {b}`; in the rendered `war` section the en paragraph shows `>1<` before `>2<` linking `#war-n1` for b; the ca paragraph links `{a}` to `#war-n2`.
+  - `reuses one number for a repeated note`: `{a}` in two paragraphs -> exactly one `id="war-n1"`, two `href="#war-n1"` per language.
+  - `escapes text and attributes`: fixture text `l'Església & <b>Doma</b>` renders as `l&#39;Església &amp; &lt;b&gt;Doma&lt;/b&gt;`; source URL `https://cdh.lagarriga.cat/x/14_El%20termalisme%20i%20l%27evoluci%C3%B3.pdf?a=1&b=2` appears as `href="https://cdh.lagarriga.cat/x/14_El%20termalisme%20i%20l%27evoluci%C3%B3.pdf?a=1&amp;b=2"`.
+  - `italics`: `*Història de la Garriga*` -> `<em>Història de la Garriga</em>`.
+  - `sources list holds only cited sources`: the fixture's third, uncited source is absent.
+  - `image credit and alts`: `loading="lazy"`, `data-alt-ca=`, `data-alt-es=`, licence link and source link present.
+  - `deterministic`: two renders are equal.
+  - `language script survives bad storage`: run `page.js` in `vm` with a fake `document` (record `data-show`), `localStorage.getItem` returning `"fr"` and `navigator.language "es-ES"` -> `es`; with `getItem` throwing and `navigator.language "de"` -> `en`; with `"ca"` stored -> `ca`.
+  - `build refuses invalid content`: run `scripts/build-history.mjs` on a broken copy of the fixture with `--out` in a temp dir; exit code 1, stderr lists the error, output file not created.
+- [ ] **Step 2: Run** `node --test test/history-render.test.mjs`. Expected: FAIL.
+- [ ] **Step 3: Implement** `render.mjs`, `page.css`, `page.js`, `scripts/build-history.mjs`, and the package script.
+- [ ] **Step 4: Run** `npm test`. Expected: all pass. Then `node scripts/build-history.mjs --content test/fixtures/history --facts test/fixtures/history/facts.json --out /tmp/h.html`, open it in a browser at 1280 px and 390 px wide, and check the language switch, notes links and timeline by eye.
+- [ ] **Step 5: Commit** `Render the history page from validated content`.
+
+### Task A3: Routing and source link check
+
+**Files:**
+- Modify: `vercel.json` (rewrite `{"source": "/history", "destination": "/history.html"}`, placed after the BotID rewrites)
+- Modify: `test/vercel-config.test.mjs` (add `vercel.json serves /history`)
+- Create: `scripts/check-history-links.mjs`
+- Test: `test/history-links.test.mjs`
+
+**Interfaces:**
+- Produces: `checkLinks(urls: string[], {fetch, timeoutMs = 15000, concurrency = 4}) -> Promise<{url, ok: boolean, status: number | null, error?: string}[]>` exported from the script; CLI reads `history/content/sources.json` and `images.json` (sourceUrl and licenceUrl), prints one line per failure and exits 1 if any fail, 0 otherwise. Tries `HEAD`, retries with `GET` when HEAD gives 403/405/501 or a network error. `User-Agent: agendalagarriga-linkcheck`. Not part of `npm test` runs against the network.
+
+- [ ] **Step 1: Write the failing tests** with an injected fake `fetch`: 200 -> ok; HEAD 405 then GET 200 -> ok with status 200; 404 -> not ok; a fetch that never resolves -> not ok with `error` matching `/timeout/` (use `timeoutMs: 50`); and the vercel config test.
+- [ ] **Step 2: Run** `npm test`. Expected: the new tests fail.
+- [ ] **Step 3: Implement.**
+- [ ] **Step 4: Run** `npm test`. Expected: all pass.
+- [ ] **Step 5: Commit** `Route /history and add a source link checker`.
+
+---
+
+## Part B: content and release (Claude, sequential after Part A merges)
+
+The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
+
+### Task B1: Research
+
+- [ ] **Step 1:** Dispatch four research sub-agents in parallel, one per chapter group: (valley, before, medieval, royal), (spa, railway, modernisme), (war, memory), (industry, culture, people, growth). Each gets the spec, the survey section for its chapters, the source order rule and the commemoration rule, and writes `docs/history/research/<group>.json` as an array of facts in the `facts.json` shape with `verified: false`, plus new sources in the `sources.json` shape. Rules in the brief: open every page you cite; quote the supporting passage verbatim in its language; no fact from a search-result summary; where sources disagree, record both facts; list every gap you could not fill in `docs/history/research/<group>-gaps.md`.
+- [ ] **Step 2:** Merge the four files into `docs/history/facts.json` and `history/content/sources.json` (dedupe sources by URL; fact ids unique). Check: `node -e` that every fact's source exists.
+- [ ] **Step 3:** Commit `Add history research record`.
+
+### Task B2: Independent verification
+
+- [ ] **Step 1:** Dispatch fresh verifier sub-agents (not the researchers; one per group) with only `facts.json` filtered to their group and `sources.json`. For each fact: open the URL, find the passage, decide whether it supports `claim` as written; set `verified` true or false and `verifierNote` (page or section where found, or why it failed). They also flag any person named in war or memory facts who is not on a town commemoration source.
+- [ ] **Step 2:** Apply the results to `facts.json`; rewrite failed claims to what the source says (then re-verify those) or drop them. Write `docs/history/verification.md`: date, counts per chapter (checked, passed, rewritten, dropped), and each failure with its reason.
+- [ ] **Step 3:** Commit `Verify the history research record`.
+
+### Task B3: Images
+
+- [ ] **Step 1:** From the survey's 38 candidates pick at most two per chapter. For each, open the Commons (or other) file page and record author, licence and licence URL exactly as the page states; skip any whose licence is unclear.
+- [ ] **Step 2:** Download into a new empty scratch directory, then `sips -Z 1600 -s format jpeg -s formatOptions 80 <in> --out public/history/img/<id>.jpg`; record width and height from `sips -g pixelWidth -g pixelHeight`.
+- [ ] **Step 3:** Write `history/content/images.json` with alt and caption in English (ca/es come in B5). Commit `Add licensed history images`.
+
+### Task B4: Write the English text
+
+- [ ] **Step 1:** For each chapter with enough verified facts, a writer sub-agent writes `history/content/chapters/<NN>-<id>.json` in English only (put the English text in `en`; `ca` and `es` copy the English for now) and the overview with its timeline, using only verified facts, each paragraph citing the notes whose facts it uses. Disagreements are stated, with both sources. 600 to 1,200 words, fewer if the facts are thin.
+- [ ] **Step 2:** A fresh claim-checker sub-agent reads each English paragraph against the facts its notes cite and lists every phrase the facts do not support. Fix each one (cut or rewrite) and rerun until the list is empty. Keep its last report in `docs/history/verification.md` under "Text check".
+- [ ] **Step 3:** Commit `Write the history chapters in English`.
+
+### Task B5: Translate
+
+- [ ] **Step 1:** Translator sub-agents (one per language) translate `title`, `text`, `items`, `locator`, alt and caption into Catalan and Spanish, keeping every `{marker}` and every Catalan place name, adding nothing.
+- [ ] **Step 2:** A fresh reviewer per language compares each paragraph with the English and lists additions, omissions and unnatural phrasing; fix and repeat until clean.
+- [ ] **Step 3:** Run `node scripts/build-history.mjs`. Expected: exit 0 (the validator passes). Commit `Translate the history page into Catalan and Spanish` including the generated `public/history.html`.
+
+### Task B6: Wire in, check and ship
+
+**Files:**
+- Modify: `public/index.html` (header link `<a class="subtop" href="/history" data-i="historyLink">`; `T.en.historyLink = "History of La Garriga"`, `T.ca.historyLink = "Història de la Garriga"`, `T.es.historyLink = "Historia de La Garriga"`)
+- Create: `test/history-page.test.mjs`
+
+- [ ] **Step 1: Write the tests:** `public/history.html is up to date` (equals `renderHistory(loadHistory("history/content", "docs/history/facts.json"))`); `the real content is valid` (`validateHistory` returns `[]`, with `imageExists` checking `public/history/img/`); `the events page links to /history in all languages` (index.html contains `href="/history"` and `T` from the existing vm harness in `test/page.test.mjs` has `historyLink` in en, ca, es).
+- [ ] **Step 2: Run** `npm test`; fix until all pass.
+- [ ] **Step 3:** Run `node scripts/check-history-links.mjs`; every source answers (replace or drop a dead source and its facts, then rebuild).
+- [ ] **Step 4:** `npm run build`, copy `.vercel/` from the main checkout, serve locally with `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes --scope oren-goldbergs-projects-c0a37bd5'`, screenshot `/history` and `/history#war` at 1280 and 390 px in each language, and check the events page link, the back link and that the chosen language carries over both ways.
+- [ ] **Step 5:** Commit, open the PR, get a Codex review (Claude wrote this part), merge on APPROVE.
+- [ ] **Step 6:** Ask the owner before deploying. After the deploy, purge the CDN cache and open `https://agendalagarriga.org/history` to confirm.
+
+Chapters whose facts are too thin to pass B2/B4 stay out of `history/content/chapters/` for this release; they ship later by repeating B1 to B6 for those chapters only.
