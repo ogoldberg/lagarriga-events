@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages, sameEvent } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, sameEvent } from "./lib.mjs";
 
 test("duplicate drafts compare normalized titles on the same start date", () => {
   const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
@@ -299,4 +299,25 @@ test("checkDraft refuses a submission whose revised earlier version is already o
   };
   assert.match(checkDraft(d, c, today).join("\n"), new RegExp(`earlier version.*submission:${earlier}.*2026-12-12`));
   assert.deepEqual(checkDraft(d, { ...c, revisedOnCalendar: [] }, today), []);
+});
+
+test("readCalendar indexes submission sources outside the listing's date window", async (t) => {
+  const src = "submission:sub-20261211-00000001";
+  t.mock.method(globalThis, "fetch", async () => new Response([
+    "BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:past", "DTSTART:20261211T170000Z", "DTEND:20261211T180000Z", "SUMMARY:Concert",
+    "LOCATION:Hall\\, La Garriga", `DESCRIPTION:[en]\\nA concert.\\n[meta]\\nsource: ${src}`, "END:VEVENT",
+    "BEGIN:VEVENT", "UID:far", "DTSTART;VALUE=DATE:20280101", "DTEND;VALUE=DATE:20280102", "SUMMARY:Far",
+    "DESCRIPTION:[meta]\\nsource: submission:sub-20261211-00000002", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:gone", "DTSTART;VALUE=DATE:20261201", "STATUS:CANCELLED", "SUMMARY:Gone",
+    "DESCRIPTION:[meta]\\nsource: submission:sub-20261211-00000003", "END:VEVENT",
+    "END:VCALENDAR", "",
+  ].join("\r\n")));
+  // Three days later the listing window no longer holds the event, but the feed still does.
+  const { existing, byDay, bySource } = await readCalendar("2026-12-14", { daysAhead: 366, maxPerSeries: 10000 });
+  assert.equal(existing.length, 0);
+  assert.equal(byDay.size, 0);
+  assert.deepEqual(bySource.get(src), [{ day: "2026-12-11", title: "Concert", location: "Hall, La Garriga", source: src }]);
+  assert.equal(bySource.get("submission:sub-20261211-00000002")?.[0].day, "2028-01-01");
+  assert.equal(bySource.has("submission:sub-20261211-00000003"), false);
 });

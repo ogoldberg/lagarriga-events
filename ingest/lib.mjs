@@ -47,21 +47,25 @@ export async function addPageEvidence(candidate, get = getText) {
   return candidate;
 }
 
+const sourceOf = description => {
+  const meta = description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
+  return (meta ?? description).match(/^[ \t]*source:[ \t]*(\S+)/m)?.[1] || null;
+};
+
 // Existing events by Madrid day and by source, and an occurrence index for HTTP(S) sources.
+// byDay and known follow the listing's date window (parseIcs). bySource is read from every event in
+// the feed, whatever its date: a revision pulled days after the earlier version's event still finds it.
 export async function readCalendar(today, options) {
   const feed = await getText(`https://calendar.google.com/calendar/ical/${encodeURIComponent(CALENDAR_ID)}/public/basic.ics`);
   if (!feed.includes("BEGIN:VCALENDAR")) throw new Error("calendar feed is not iCal");
   const existing = parseIcs(feed, new Date(today + "T12:00:00Z"), options);
   const known = new Map();
   const byDay = new Map();
-  // source -> its events on every day, so an edit that moved the date still finds the published version.
-  const bySource = new Map();
   const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: TZ });
   const hm = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   for (const e of existing) {
     const day = e.allDay ? e.start : ymd.format(new Date(e.start));
-    const meta = e.description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
-    const src = (meta ?? e.description).match(/^[ \t]*source:[ \t]*(\S+)/m)?.[1];
+    const src = sourceOf(e.description);
     if (/^https?:\/\//i.test(src || "")) {
       const k = sourceKey(src);
       if (!known.has(k)) known.set(k, new Map());
@@ -69,11 +73,18 @@ export async function readCalendar(today, options) {
       known.get(k).get(day).add(e.allDay ? "all" : hm.format(new Date(e.start)));
     }
     if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push({ title: e.title, location: e.location, source: src || null });
-    if (src) {
-      if (!bySource.has(src)) bySource.set(src, []);
-      bySource.get(src).push({ day, title: e.title, location: e.location, source: src });
-    }
+    byDay.get(day).push({ title: e.title, location: e.location, source: src });
+  }
+  // source -> its events on every day, so an edit that moved the date still finds the published version.
+  const bySource = new Map();
+  for (const ve of new ICAL.Component(ICAL.parse(feed)).getAllSubcomponents("vevent")) {
+    const ev = new ICAL.Event(ve);
+    if (ev.component.getFirstPropertyValue("status") === "CANCELLED" || !ev.startDate) continue;
+    const src = sourceOf(ev.description || "");
+    if (!src) continue;
+    const day = ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate());
+    if (!bySource.has(src)) bySource.set(src, []);
+    bySource.get(src).push({ day, title: ev.summary || "", location: ev.location || "", source: src });
   }
   return { existing, known, byDay, bySource };
 }

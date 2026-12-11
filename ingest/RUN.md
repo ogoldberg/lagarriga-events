@@ -56,8 +56,9 @@ then a new reviewer sub-agent (step 3 prompt) for those ids that are still `add`
 node ingest/gate.mjs publish-list RUN
 ```
 It prints a JSON list of `{id, args}`. It reports on stderr any approved draft it holds back as a
-duplicate of another event in this run (also written to `RUN/held.json`), and any draft or review file
-it could not read (that candidate is not published; the others are). For each entry call the Google Calendar connector's
+duplicate of another event in this run (also written to `RUN/held.json`; a held submission stays
+pending), any older version of a submission the visitor edited during the run (only the newest is
+listed), and any draft or review file it could not read (that candidate is not published; the others are). For each entry call the Google Calendar connector's
 `create_event` with exactly `args`, changing nothing. When it succeeds, run
 `node ingest/gate.mjs record RUN <id> <the created event's id>`. If a create fails, note the error and
 go on with the next one; do not retry more than once.
@@ -65,12 +66,14 @@ go on with the next one; do not retry more than once.
 ## 6. Process submissions, remember skips and report
 
 Once you have recorded all successful creates, remove the submissions this run finished with.
-Run this if the pull succeeded. It deletes submissions that were published, skipped, rejected by the
-reviewer, or held back as a duplicate of a published event (`RUN/held.json`, for the draft that is
-approved now). An approved submission whose calendar create failed stays pending for the next run, as
-does one whose drafting or review did not finish (no draft or review, a format failure, an invalid
-draft or review file, which is reported with its path), and a submission the visitor edited after the
-pull (it is reported as changed since pull and comes back next run under a new id).
+Run this if the pull succeeded. A submission is deleted only on the strength of its own state, never
+another submission's: it was published (recorded for the draft that is approved now), skipped by the
+drafter, or rejected by the reviewer. Past-dated submissions are deleted by the pull. Everything else
+stays pending for the next run: an approved submission whose calendar create failed or that
+`publish-list` held back as a duplicate (it expires with its date if nothing else removes it), one
+whose drafting or review did not finish (no draft or review, a format failure, an invalid draft or
+review file, which is reported with its path), and a submission the visitor edited after the pull (it
+is reported as changed since pull and comes back next run under a new id).
 
 ```
 node ingest/submissions.mjs done RUN

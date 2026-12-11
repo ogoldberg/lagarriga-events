@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import https from "node:https";
 import dns from "node:dns";
@@ -159,7 +160,7 @@ test("pull paginates, takes oldest, expires past entries, and can be retried", a
   assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, items[0].id]);
 });
 
-test("pull removes later idempotency copies and includes same-day feed and submission evidence", async t => {
+test("pull stages idempotency copies from other IPs and includes same-day feed and submission evidence", async t => {
   const dir = await runDir(t);
   const oldest = { ...submission(1), idempotencyId: "shared-id" };
   const copy = { ...submission(2), idempotencyId: "shared-id", ipHash: "998877665544" };
@@ -186,14 +187,16 @@ test("pull removes later idempotency copies and includes same-day feed and submi
   };
   t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
   await pull(dir, 1, store, today);
-  await pull(dir, 3, store, today);
+  await pull(dir, 4, store, today);
   const { candidates } = await json(dir, "candidates.json");
-  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, oldest.id, peer.id, differentDay.id]);
-  assert.deepEqual(deleted, ["submissions/998877665544/shared-id.json"]);
+  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, oldest.id, copy.id, peer.id, differentDay.id]);
+  assert.deepEqual(deleted, [], "a copy from another IP is never deleted because of the other copy");
   const official = { title: "Council Concert", location: "Can Raspall", url: townCandidate.url };
-  assert.deepEqual(candidates[1].sameDayInRun, [official, { title: "Exhibition", location: "Library", url: null }]);
-  assert.deepEqual(candidates[2].sameDayInRun, [official, { title: "Concert", location: "Auditori Municipal", url: null }]);
-  assert.deepEqual(candidates[3].sameDayInRun, []);
+  const concert = { title: "Concert", location: "Auditori Municipal", url: null };
+  const exhibition = { title: "Exhibition", location: "Library", url: null };
+  assert.deepEqual(candidates[1].sameDayInRun, [official, concert, exhibition]);
+  assert.deepEqual(candidates[3].sameDayInRun, [official, concert, concert]);
+  assert.deepEqual(candidates[4].sameDayInRun, []);
   assert.deepEqual(await json(dir, `candidates/${oldest.id}.json`), candidates[1]);
   await writeFile(path.join(dir, `drafts/${oldest.id}.json`), JSON.stringify({ id: oldest.id, decision: "skip" }));
   assert.equal(await done(dir, store), 1);
@@ -286,7 +289,7 @@ test("done keeps submissions whose present draft or review is invalid, naming th
   assert.ok(logged.some(line => line.includes(badFormat) && /format/.test(line)), logged.join("\n"));
 });
 
-test("done does not use a hold recorded for an earlier version of the draft", async t => {
+test("done never deletes a held duplicate, whichever draft the hold was recorded for", async t => {
   const dir = await runDir(t);
   const [twin, revised, stillHeld] = [1, 2, 3].map(n => submission(n));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
@@ -311,19 +314,22 @@ test("done does not use a hold recorded for an earlier version of the draft", as
     [revised.id]: { duplicates: twin.id, fingerprint: draftFingerprint(heldDraft) },
     [stillHeld.id]: { duplicates: twin.id, fingerprint: draftFingerprint(event(stillHeld.id)) },
   }));
-  await writeFile(path.join(dir, "published.json"), JSON.stringify({ [twin.id]: { eventId: "e1" } }));
+  await writeFile(path.join(dir, "published.json"), JSON.stringify({
+    [twin.id]: { eventId: "e1", fingerprint: draftFingerprint(event(twin.id)) },
+  }));
   // Then the held draft was revised into a different event and approved again.
   await approve(revised.id, event(revised.id, "Piano Recital | Recital de piano | Recital de piano"));
   const deleted = [];
   stubs.del = async name => { deleted.push(name); };
   const errors = t.mock.method(console, "error", () => {});
-  assert.equal(await done(dir, store), 2);
-  assert.deepEqual(deleted, [twin, stillHeld].map(pathnameOf));
-  assert.ok(errors.mock.calls.some(call => /approved but not published/.test(call.arguments.join(" ")) &&
-    call.arguments.join(" ").includes(revised.id)));
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [pathnameOf(twin)]);
+  for (const id of [revised.id, stillHeld.id])
+    assert.ok(errors.mock.calls.some(call => /approved but not published/.test(call.arguments.join(" ")) &&
+      call.arguments.join(" ").includes(id)), id);
 });
 
-test("done keeps an approved submission unless it was published or held as a duplicate of a published event", async t => {
+test("done keeps an approved submission unless it was published, even one held as a duplicate of a published event", async t => {
   const dir = await runDir(t);
   const items = [1, 2, 3, 4, 5, 6].map(n => submission(n));
   const candidates = await Promise.all(items.map(pulled));
@@ -345,7 +351,7 @@ test("done keeps an approved submission unless it was published or held as a dup
   }
   await writeFile(path.join(dir, "drafts", skipped + ".json"), JSON.stringify({ id: skipped, decision: "skip", reason: "not public" }));
   await writeFile(path.join(dir, "published.json"), JSON.stringify({
-    [published]: { eventId: "e1" }, official: { eventId: "e2" },
+    [published]: { eventId: "e1", fingerprint: draftFingerprint(event(published)) }, official: { eventId: "e2" },
   }));
   await writeFile(path.join(dir, "held.json"), JSON.stringify({
     [heldPublished]: { duplicates: "official", fingerprint: draftFingerprint(event(heldPublished)) },
@@ -353,8 +359,9 @@ test("done keeps an approved submission unless it was published or held as a dup
   }));
   const deleted = [];
   stubs.del = async name => { deleted.push(name); };
-  assert.equal(await done(dir, store), 4);
-  assert.deepEqual(deleted, [items[0], items[1], items[4], items[5]].map(pathnameOf));
+  t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 3);
+  assert.deepEqual(deleted, [items[0], items[4], items[5]].map(pathnameOf));
 });
 
 // A blob store that versions each record, as Vercel Blob does with ETags.
@@ -471,7 +478,7 @@ test("done keeps a submission whose review has no verdict, names the review, and
   assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(reviewPath)));
 });
 
-test("pull deletes expired and duplicate records only at the version it read, and keeps edited ones", async t => {
+test("pull deletes expired records only at the version it read, keeps edited ones, and stages copies", async t => {
   const { BlobPreconditionFailedError } = await import("@vercel/blob");
   const dir = await runDir(t);
   const key = (s, idempotencyId, ipHash = s.ipHash) => ({ ...s, idempotencyId, ipHash });
@@ -502,16 +509,14 @@ test("pull deletes expired and duplicate records only at the version it read, an
   t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
   const errors = t.mock.method(console, "error", () => {});
   await pull(dir, 15, store, today);
-  assert.deepEqual(deleted, [pathOf(copyUnchanged), pathOf(expiredUnchanged)]);
-  for (const s of [copyEdited, expiredEdited]) {
-    assert.equal(blobs.get(pathOf(s)).item.title, "Corrected");
-    assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(pathOf(s))));
-  }
+  assert.deepEqual(deleted, [pathOf(expiredUnchanged)]);
+  for (const s of [copyEdited, expiredEdited]) assert.equal(blobs.get(pathOf(s)).item.title, "Corrected");
+  assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(pathOf(expiredEdited))));
   const { candidates } = await json(dir, "candidates.json");
-  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, original.id]);
+  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, original.id, copyEdited.id, copyUnchanged.id]);
 });
 
-test("a revised cross-IP copy of a submission is staged on the next pull, not deleted as a duplicate", async t => {
+test("a cross-IP copy edited during pull is staged, then replaced by its edit on the next pull", async t => {
   const { BlobPreconditionFailedError } = await import("@vercel/blob");
   const dir = await runDir(t);
   const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key" };
@@ -536,8 +541,8 @@ test("a revised cross-IP copy of a submission is staged on the next pull, not de
   t.mock.method(console, "error", () => {});
   await pull(dir, 15, store, today);
   assert.deepEqual(deleted, []);
-  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, original.id]);
-  // The second pull has no further writes; the original is still pending.
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, original.id, copy.id]);
+  // The second pull has no further writes; it replaces the copy's superseded version with the edit.
   stubs.get = read;
   await pull(dir, 15, store, today);
   assert.deepEqual(deleted, []);
@@ -548,7 +553,7 @@ test("a revised cross-IP copy of a submission is staged on the next pull, not de
   assert.equal(candidates[2].submission.title, "Edited concert");
 });
 
-test("pull deletes a cross-IP duplicate only against the current version of a live record, not an obsolete staged one", async t => {
+test("pull replaces both staged copies when each is edited, and deletes neither", async t => {
   const { BlobPreconditionFailedError } = await import("@vercel/blob");
   const dir = await runDir(t);
   const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key", title: "Concert A" };
@@ -572,29 +577,9 @@ test("pull deletes a cross-IP duplicate only against the current version of a li
   blobs.set(originalPath, { item: editedOriginal, etag: "v2" });
   blobs.set(copyPath, { item: editedCopy, etag: "v2" });
   await pull(dir, 15, store, today);
-  assert.ok(!deleted.includes(copyPath), "the copy matched only the obsolete staged version of IP 1's record");
+  assert.deepEqual(deleted, []);
   assert.equal(blobs.get(copyPath).item.title, "Concert A");
-  const ids = (await json(dir, "candidates.json")).candidates.map(c => c.id);
-  assert.ok(ids.includes(editedCopy.id), ids.join(", "));
-});
-
-test("pull still deletes a cross-IP duplicate of a staged record that is still current", async t => {
-  const { BlobPreconditionFailedError } = await import("@vercel/blob");
-  const dir = await runDir(t);
-  const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key" };
-  const blobs = versionedStore([original]);
-  const deleted = [];
-  stubs.del = async (pathname, { ifMatch }) => {
-    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
-    blobs.delete(pathname);
-    deleted.push(pathname);
-  };
-  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
-  await pull(dir, 15, store, today);
-  const copyPath = "submissions/998877665544/shared-key.json";
-  blobs.set(copyPath, { item: { ...submission(2, "2026-12-12"), idempotencyId: "shared-key", ipHash: "998877665544" }, etag: "v1" });
-  await pull(dir, 15, store, today);
-  assert.deepEqual(deleted, [copyPath]);
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, editedOriginal.id, editedCopy.id]);
 });
 
 test("pull rejects after an ordinary delete error on an expired record, having tried the later deletes", async t => {
@@ -675,4 +660,176 @@ test("pull gives a revision the earlier version already on the calendar on anoth
   assert.deepEqual(staged.revisedOnCalendar, [{
     day: "2026-12-12", title: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga", source: `submission:${earlierId}`,
   }]);
+});
+
+// Round 6: deletion is authorized only by a record's own state, never by another record's.
+const GATE = fileURLToPath(new URL("./gate.mjs", import.meta.url));
+const emptyFeed = () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n");
+const keyPath = s => `submissions/${s.ipHash}/${s.idempotencyId}.json`;
+const submissionEvent = (s, summary = "Concert | Concert | Concierto") => ({
+  summary, location: "Auditori Municipal, La Garriga",
+  description: ["[en]", "A concert.", "[ca]", "Un concert.", "[es]", "Un concierto.", "[links]", "[meta]",
+    `source: submission:${s.id}`, `added: ${today}`].join("\n"),
+  startTime: `${s.date}T00:00:00`, endTime: `${s.date}T01:00:00`, allDay: false,
+});
+async function approveIn(dir, s, draft = submissionEvent(s)) {
+  await mkdir(path.join(dir, "reviews"), { recursive: true });
+  await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "add", event: draft }));
+  await writeFile(path.join(dir, "reviews", `${s.id}.json`), JSON.stringify({ id: s.id, verdict: "APPROVE", fingerprint: draftFingerprint(draft) }));
+}
+const gate = (verb, dir, ...args) => {
+  const result = spawnSync(process.execPath, [GATE, verb, dir, ...args], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  return result;
+};
+const publishIds = dir => JSON.parse(gate("publish-list", dir).stdout).map(o => o.id);
+const exists = p => readFile(p).then(() => true, () => false);
+
+test("pull never deletes a cross-IP copy because of another record, even one edited mid-pull", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "shared-key" };
+  // B is an acknowledged edit (it revises an earlier id) whose fields match A as first read.
+  const b = { ...submission(3), idempotencyId: "shared-key", ipHash: "998877665544", revises: [submission(2).id] };
+  const blobs = versionedStore([a, b]);
+  const read = stubs.get;
+  // A changes after pull reads it, before any delete: B is now the only live copy of its content.
+  stubs.get = async (pathname, options) => {
+    const result = await read(pathname, options);
+    if (pathname === keyPath(b))
+      blobs.set(keyPath(a), { item: { ...a, id: "sub-20261211-0000000e", title: "New title", revises: [a.id] }, etag: "v2" });
+    return result;
+  };
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  const report = await pull(dir, 0, store, today);
+  assert.equal(blobs.get(keyPath(b)).item.title, "Concert");
+  assert.equal(report.duplicates, undefined);
+  // With room in the run, B is staged as a submission of its own.
+  await pull(dir, 15, store, today);
+  const ids = (await json(dir, "candidates.json")).candidates.map(c => c.id);
+  assert.ok(ids.includes(b.id), ids.join(", "));
+});
+
+test("pull stages a cross-IP copy with equal fields instead of deleting it", async t => {
+  const dir = await runDir(t);
+  const original = { ...submission(1, "2026-12-12"), idempotencyId: "shared-key" };
+  const blobs = versionedStore([original]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  const copy = { ...submission(2, "2026-12-12"), idempotencyId: "shared-key", ipHash: "998877665544" };
+  blobs.set(keyPath(copy), { item: copy, etag: "v1" });
+  await pull(dir, 15, store, today);
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, original.id, copy.id]);
+});
+
+test("a later pull replaces a staged candidate the visitor edited, so only the newest version can be published", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "edit-key" };
+  const blobs = versionedStore([a]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  await approveIn(dir, a);
+  // The visitor moves the date: same pathname, new id, revises the staged one.
+  const b = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  blobs.set(keyPath(a), { item: b, etag: "v2" });
+  await pull(dir, 15, store, today);
+  const { candidates } = await json(dir, "candidates.json");
+  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, b.id]);
+  assert.equal(candidates[1].etag, "v2");
+  for (const file of [`candidates/${a.id}.json`, `drafts/${a.id}.json`, `reviews/${a.id}.json`])
+    assert.equal(await exists(path.join(dir, file)), false, `${file} of the superseded version was left`);
+  // Even if a late drafter writes the old version's files again, only the newest is offered.
+  await approveIn(dir, a);
+  await approveIn(dir, b);
+  assert.deepEqual(publishIds(dir), [b.id]);
+});
+
+test("publish-list refuses an approved draft that another candidate revises, and one whose earlier version was published", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "edit-key" };
+  const b = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  const c = { ...submission(3), idempotencyId: "other-key", title: "Exhibition" };
+  const d = { ...c, id: "sub-20261211-0000000f", date: "2026-12-14", revises: [c.id] };
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([a, b, c, d].map(pulled)),
+  }));
+  await approveIn(dir, a);
+  await approveIn(dir, b);
+  await approveIn(dir, c, submissionEvent(c, "Exhibition | Exposició | Exposición"));
+  await approveIn(dir, d, submissionEvent(d, "Exhibition | Exposició | Exposición"));
+  await writeFile(path.join(dir, "published.json"), JSON.stringify({ [c.id]: { eventId: "e1" } }));
+  const result = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), [b.id]);
+  assert.match(result.stderr, new RegExp(`${a.id}.*revised by ${b.id}`));
+  assert.match(result.stderr, new RegExp(`${d.id}.*${c.id}.*published`));
+});
+
+test("a held duplicate is never deleted, even when a publication is recorded for another version of the event it duplicates", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "shared-key" };
+  const b = { ...submission(2), idempotencyId: "shared-key", ipHash: "998877665544" };
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([a, b].map(async s => ({ ...await candidateOf(s, new Map()), etag: "v1" }))),
+  }));
+  await approveIn(dir, a, submissionEvent(a, "Film | Cinema | Cine"));
+  await approveIn(dir, b);
+  const first = JSON.parse(gate("publish-list", dir).stdout);
+  assert.equal(first.find(o => o.id === a.id).args.summary, "Film | Cinema | Cine");
+  // A's draft changes to Concert; a newer list holds B against it; a pass records A (Film was sent).
+  await approveIn(dir, a);
+  assert.deepEqual(publishIds(dir), [a.id]);
+  assert.ok(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8"))[b.id]);
+  gate("record", dir, a.id, "published-film");
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  const errors = t.mock.method(console, "error", () => {});
+  await done(dir, store);
+  assert.deepEqual(deleted, [keyPath(a)]);
+  assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(b.id) && /approved but not published/.test(call.arguments.join(" "))));
+});
+
+test("done deletes a published submission only when the publication was recorded for its current approved draft", async t => {
+  const dir = await runDir(t);
+  const [matching, changed, legacy] = [1, 2, 3].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([matching, changed, legacy].map(pulled)),
+  }));
+  for (const s of [matching, changed, legacy]) await approveIn(dir, s);
+  const fingerprint = s => draftFingerprint(submissionEvent(s));
+  const event = { summary: "Concert | Concert | Concierto", startTime: `${today}T00:00:00` };
+  await writeFile(path.join(dir, "published.json"), JSON.stringify({
+    [matching.id]: { eventId: "e1", event, fingerprint: fingerprint(matching) },
+    [changed.id]: { eventId: "e2", event, fingerprint: fingerprint(matching) },
+    [legacy.id]: { eventId: "e3", event },
+  }));
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [pathnameOf(matching)]);
+});
+
+test("done keeps a record the visitor edited back to the pulled fields under a new id", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const s = { ...submission(1), idempotencyId: "back-key" };
+  const blobs = versionedStore([s]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, today);
+  // Edited A -> B -> A after pull: the fields equal the pulled ones, but the id is new.
+  blobs.set(keyPath(s), { item: { ...s, id: "sub-20261211-0000000e", revises: [s.id, "sub-20261211-0000000d"] }, etag: "v3" });
+  await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", reason: "test" }));
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 0);
+  assert.deepEqual(deleted, []);
+  assert.equal(blobs.get(keyPath(s)).item.id, "sub-20261211-0000000e");
+  assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" "))));
 });

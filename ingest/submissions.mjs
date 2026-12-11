@@ -1,13 +1,23 @@
 //   node ingest/submissions.mjs pull <RUN> [--max N]
 //   node ingest/submissions.mjs done <RUN>
-import { readFile, rename, writeFile } from "node:fs/promises";
+//
+// When a submission Blob is deleted. Only for one of these, judged on THAT Blob alone:
+//   (a) its exact version (its own id, and the etag pull read) was recorded as published, in a valid
+//       published.json entry whose fingerprint is that of the version's currently approved draft;
+//   (b) its event date has passed (pull);
+//   (c) the run decided against it: the drafter's skip, or the reviewer's REJECT of its current draft.
+// No deletion is ever authorized by another Blob's state. A copy of the same form sent from another
+// IP is staged like any submission, and an approved draft that publish-list held back as a duplicate
+// of another event stays pending and expires with its date. Every delete is conditional on the
+// version read, so an edit made after the read stays pending.
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  addPageEvidence, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
+  addPageEvidence, draftFingerprint, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
 } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
-import { holdOf, judge, readPublished, readRunState } from "./gate.mjs";
+import { judge, readPublished } from "./gate.mjs";
 
 const readJson = async (dir, filename) => JSON.parse(await readFile(path.join(dir, filename), "utf8"));
 const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), JSON.stringify(data, null, 2));
@@ -53,14 +63,9 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   } while (cursor);
   blobs.sort((a, b) => a.uploadedAt - b.uploadedAt || a.pathname.localeCompare(b.pathname));
 
-  const seen = new Set(run.candidates.map(c => c.id));
-  const taken = run.candidates.filter(c => c.kind === "submission");
-  const picked = [];
   const remove = [];
-  const duplicates = [];
   const malformed = [];
-  // Read every record first: duplicates are judged against the versions stored now.
-  const records = [];
+  const current = new Map();
   for (const blob of blobs) {
     const { pathname } = blob;
     const result = await get(pathname, { access: "private", useCache: false, token });
@@ -78,41 +83,38 @@ export async function pull(dir, max, token, today = todayMadrid()) {
       malformed.push(pathname);
       continue;
     }
-    records.push({ pathname, etag, submission });
+    current.set(pathname, { etag, submission });
   }
-  const current = new Map(records.map(r => [r.pathname, r.submission]));
-  // The live records kept so far under each idempotency id. A record at another pathname (the same
-  // form sent again from another IP) is a duplicate only if its event fields equal one of them; a copy
-  // the visitor edited since is a submission of its own and stays. A record staged by an earlier pull
-  // counts only while it is still the version stored at its pathname: once the visitor edited or the
-  // run removed it, the staged copy is no evidence that the event stays pending.
-  const keptByKey = new Map();
-  for (const c of taken) {
-    const key = c.submission?.idempotencyId;
-    if (!key) continue;
-    const pathname = pathnameOf(c.submission);
-    if (current.get(pathname)?.id !== c.submission.id) continue;
-    keptByKey.set(key, [...keptByKey.get(key) || [], { pathname, submission: current.get(pathname) }]);
+
+  // A staged candidate whose pathname now holds another version (the visitor edited it since an
+  // earlier pull of this run) is superseded: it and its draft and review leave the run, so only the
+  // newest version per pathname can be drafted and published. One already published stays, as the
+  // record of what was created; publish-list refuses any version that revises it.
+  const published = await readPublished(dir);
+  const superseded = run.candidates.filter(c => {
+    if (c.kind !== "submission" || published[c.id]) return false;
+    const now = current.get(pathnameOf(c.submission));
+    return now && now.submission.id !== c.id;
+  });
+  for (const c of superseded) {
+    console.error(`replaced ${c.id}: ${pathnameOf(c.submission)} now holds ${current.get(pathnameOf(c.submission)).submission.id}`);
+    for (const file of [`candidates/${c.id}.json`, `drafts/${c.id}.json`, `reviews/${c.id}.json`])
+      await rm(path.join(dir, file), { force: true });
   }
-  for (const { pathname, etag, submission } of records) {
-    const { idempotencyId } = submission;
-    if (idempotencyId) {
-      const kept = keptByKey.get(idempotencyId) || [];
-      if (kept.some(k => k.pathname !== pathname && sameSubmittedEvent(k.submission, submission))) {
-        duplicates.push(pathname);
-        remove.push({ pathname, etag });
-        continue;
-      }
-      if (!kept.some(k => k.pathname === pathname)) keptByKey.set(idempotencyId, [...kept, { pathname, submission }]);
-    }
+  run.candidates = run.candidates.filter(c => !superseded.includes(c));
+
+  const seen = new Set(run.candidates.map(c => c.id));
+  const taken = run.candidates.filter(c => c.kind === "submission");
+  const picked = [];
+  for (const [pathname, { etag, submission }] of current) {
     if (submission.date < today) remove.push({ pathname, etag });
     else if (taken.length + picked.length < max && !seen.has(submission.id)) {
       seen.add(submission.id);
       picked.push({ submission, etag });
     }
   }
-  // Each delete is conditional on the version read: a visitor may correct an expired date or resend
-  // after this read, and that edit stays pending for the next run.
+  // Each delete is conditional on the version read: a visitor may correct an expired date after this
+  // read, and that edit stays pending for the next run.
   const failures = [];
   for (const { pathname, etag } of remove) {
     try {
@@ -146,24 +148,20 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   }
   run.report.candidates = run.candidates.length;
   run.report.submissions = { pending: blobs.length, taken: taken.length + picked.length };
-  if (duplicates.length) run.report.submissions.duplicates = duplicates;
   if (malformed.length) run.report.submissions.malformed = malformed;
   await writeJson(dir, "candidates.json.tmp", run);
   await rename(path.join(dir, "candidates.json.tmp"), path.join(dir, "candidates.json"));
   return run.report.submissions;
 }
 
-// Deletes the submissions this run finished with: published ones, ones with an explicit decision
-// against publishing (the drafter's skip, or the reviewer's REJECT of the current draft), and approved
-// ones that publish-list held back as a duplicate of a published event (held.json), when the hold was
-// recorded for the draft that is approved now. Anything else stays pending for the next run: an
-// approved submission that was not published (its create failed, or the publish step did not run),
-// one with no draft or review yet, a draft that fails the format check or whose review is for another
-// version, and one whose draft or review file is unreadable or invalid (the error names the file).
-// A record is deleted only if it is still the version pull read (its etag), or a re-stamp of it by a
-// resend with the same id and fields: a visitor who edits the form after pull overwrites the record
-// with a new id (api/submit.js), and that edit stays pending for the next run, which drafts and
-// reviews it as a new submission.
+// Deletes the submissions this run finished with (rules (a) and (c) at the top of this file).
+// Anything else stays pending for the next run: an approved submission that was not published (its
+// create failed, the publish step did not run, or publish-list held it as a duplicate), one with no
+// draft or review yet, a draft that fails the format check or whose review is for another version,
+// and one whose draft or review file is unreadable or invalid (the error names the file). A record is
+// deleted only if it is still the version pull read (its etag), or a re-stamp of it by a resend with
+// the same id and fields: a visitor who edits the form after pull overwrites the record with a new id
+// (api/submit.js), and that edit stays pending for the next run, which drafts and reviews it anew.
 export async function done(dir, token) {
   const { del, get, BlobPreconditionFailedError } = await import("@vercel/blob");
   // A resend of the same form re-stamps the record (api/submit.js advances its receipt order) without
@@ -181,7 +179,6 @@ export async function done(dir, token) {
   };
   const { report, candidates } = await readJson(dir, "candidates.json");
   const published = await readPublished(dir);
-  const held = await readRunState(dir, "held.json");
   let deleted = 0;
   const failures = [];
   for (const c of candidates) {
@@ -190,7 +187,7 @@ export async function done(dir, token) {
     let pathname;
     try {
       pathname = pathnameOf(c.submission);
-      if (!await finished(dir, report.today, c, published, held)) continue;
+      if (!await finished(dir, report.today, c, published)) continue;
     } catch (err) {
       console.error(`kept ${c.id} (${draftPath}): ${err.message}`);
       continue;
@@ -220,17 +217,16 @@ export async function done(dir, token) {
 
 // Whether this run finished with a submission candidate. Throws, naming the file, when its draft or
 // review is present but unreadable or invalid.
-async function finished(dir, today, c, published, held) {
-  if (published[c.id]) return true;
+async function finished(dir, today, c, published) {
   const { why, draft, decided } = await judge(dir, today, c, c.id);
   if (decided) return true;
-  if (why === null) {
-    const hold = holdOf(held, c.id, draft);
-    if (hold && published[hold.duplicates]) return true;
-    console.error(`kept ${c.id}: approved but not published`);
+  if (published[c.id]) {
+    // The publication counts only for the version whose approved draft it recorded.
+    if (why === null && published[c.id].fingerprint === draftFingerprint(draft.event)) return true;
+    console.error(`kept ${c.id}: its publication was not recorded for its current approved draft`);
     return false;
   }
-  console.error(`kept ${c.id}: ${why}`);
+  console.error(`kept ${c.id}: ${why === null ? "approved but not published" : why}`);
   return false;
 }
 

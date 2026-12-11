@@ -116,20 +116,20 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     fetch it like collect.mjs does (`pageText`/`pageError`). `sameDayOnCalendar` built the same way as
     collect.mjs (factor the shared calendar-reading code into lib.mjs rather than duplicating it).
     `sameDayInRun` contains the titles, locations and URLs of the other candidates starting that day.
-    The pull deletes past submissions and later records with a duplicate idempotency ID at another
-    pathname (a retry sent from another IP) whose event fields equal a kept record's; a copy with
-    different event fields (edited by the visitor) is a submission of its own and is staged. Each
-    delete is conditional on the ETag it read; a record the visitor changed since that read stays
-    pending. It reports malformed records by pathname and continues with valid records.
+    The pull deletes past submissions only; a copy with the same idempotency ID at another pathname
+    (sent from another IP) is staged like any submission, never deleted because of another record.
+    When a later pull finds a new version at a pathname already staged in the run, the superseded
+    candidate and its draft and review leave the run. Each delete is conditional on the ETag it read;
+    a record the visitor changed since that read stays pending. It reports malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
-  - `done <RUN>`: deletes the Blob file of every submission candidate that was published, has a skip
-    draft, has an add draft the reviewer rejected (a `REJECT` review whose fingerprint matches the
-    current draft), or has an approved draft that `gate.mjs publish-list` held back as a duplicate of a
-    published event (`RUN/held.json`). Each hold records `{duplicates, fingerprint}`, the fingerprint
-    of the draft it compared; `done` and the summary use a hold only while it matches the currently
-    approved draft. Everything else stays pending for the next run: an approved submission that was
-    neither published nor held, one with no draft or review yet, a draft that fails the format check or
+  - `done <RUN>`: deletes the Blob file of every submission candidate that was published (its
+    `published.json` entry carries the fingerprint of its currently approved draft), has a skip
+    draft, or has an add draft the reviewer rejected (a `REJECT` review whose fingerprint matches the
+    current draft). No deletion is authorized by another Blob's state: an approved draft that
+    `gate.mjs publish-list` held back as a duplicate (`RUN/held.json`, used by the summary) stays
+    pending and expires with its date. Everything else stays pending for the next run: an approved
+    submission that was not published, one with no draft or review yet, a draft that fails the format check or
     whose review is for another version, and one whose draft or review file is present but unreadable
     or invalid (JSON `null`, a draft without a valid decision, an add draft without an event object, a
     review without an `APPROVE` or `REJECT` verdict). A missing file is not an error; an invalid one is

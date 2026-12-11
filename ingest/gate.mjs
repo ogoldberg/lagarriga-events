@@ -6,8 +6,10 @@
 //   node ingest/gate.mjs fingerprint <runDir> <id> fingerprint of a draft, for the reviewer
 //   node ingest/gate.mjs publish-list <runDir>     create_event arguments for every publishable draft;
 //                                                  writes held.json (approved drafts held back as duplicates,
-//                                                  each { duplicates: <id>, fingerprint: <held draft's> })
-//   node ingest/gate.mjs record <runDir> <id> <calendarEventId>   note that a draft was published
+//                                                  each { duplicates: <id>, fingerprint: <held draft's> }), for
+//                                                  the summary only: a held submission stays pending
+//   node ingest/gate.mjs record <runDir> <id> <calendarEventId>   note that a draft was published, with the
+//                                                  fingerprint of the approved draft it was listed from
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
@@ -92,9 +94,9 @@ export async function judge(dir, today, cand, id) {
   return { why: null, draft: d, decided: false };
 }
 
-// The hold publish-list recorded for this approved draft, or null. A hold names the published event
-// the draft duplicates and the fingerprint of the draft it compared; a draft revised since then is
-// not covered by it.
+// The hold publish-list recorded for this approved draft, or null, for the summary. A hold names the
+// event the draft duplicates and the fingerprint of the draft it compared; a draft revised since then
+// is not covered by it. A hold never deletes a submission (submissions.mjs).
 export function holdOf(held, id, draft) {
   const hold = held[id];
   if (!isObject(hold) || typeof hold.duplicates !== "string" || hold.fingerprint !== draftFingerprint(draft?.event)) return null;
@@ -103,10 +105,11 @@ export function holdOf(held, id, draft) {
 
 export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 
-// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime } } }, written by
-// `record`. Cleanup deletes submissions and holds approved drafts on the strength of these entries, so
-// an entry without a calendar event id (or with a malformed event) is an error naming the file, before
-// anything trusts it.
+// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint? } },
+// written by `record`; fingerprint is that of the approved draft recorded. Cleanup deletes a
+// submission only when that fingerprint matches its current approved draft, and publish-list holds
+// approved drafts on the strength of these entries, so an entry without a calendar event id (or with a
+// malformed event or fingerprint) is an error naming the file, before anything trusts it.
 export async function readPublished(dir) {
   const p = path.join(dir, "published.json");
   const published = await readJson(p, {});
@@ -116,6 +119,7 @@ export async function readPublished(dir) {
       : typeof entry.eventId !== "string" || !entry.eventId.trim() ? "has no calendar event id"
       : entry.event !== undefined && (!isObject(entry.event) || typeof entry.event.summary !== "string" ||
           typeof entry.event.startTime !== "string") ? "has an event without a summary and start time"
+      : entry.fingerprint !== undefined && (typeof entry.fingerprint !== "string" || !entry.fingerprint) ? "has an invalid fingerprint"
       : null;
     if (problem) throw new Error(`${p}: entry ${JSON.stringify(id)} ${problem}`);
   }
@@ -163,8 +167,23 @@ async function main() {
       }
       if (event) accepted.set(cid, event);
     }
+    // A submission edited during the run: only the newest version may be published. Refuse a version
+    // another candidate revises, and a version whose earlier version this run already published.
+    const revisedBy = new Map();
+    for (const [cid, c] of cands)
+      for (const earlier of Array.isArray(c.submission?.revises) ? c.submission.revises : []) revisedBy.set(earlier, cid);
     for (const cid of [...cands.keys()].sort()) {
       if (published[cid]) continue;
+      if (revisedBy.has(cid)) {
+        console.error(`${cid}: not publishable, revised by ${revisedBy.get(cid)} in this run`);
+        continue;
+      }
+      const earlier = (Array.isArray(cands.get(cid).submission?.revises) ? cands.get(cid).submission.revises : [])
+        .find(e => published[e]);
+      if (earlier) {
+        console.error(`${cid}: not publishable, its earlier version ${earlier} was published in this run`);
+        continue;
+      }
       let judged;
       try {
         judged = await judge(dir, today, cands.get(cid), cid);
@@ -193,7 +212,7 @@ async function main() {
     const { why, draft } = await judge(dir, today, cand, id);
     if (why) throw new Error(`${id} was not publishable; nothing recorded`);
     const { summary, startTime } = draft.event;
-    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime } };
+    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime }, fingerprint: draftFingerprint(draft.event) };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
     return;

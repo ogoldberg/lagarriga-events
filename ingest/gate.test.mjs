@@ -262,3 +262,30 @@ test("a published.json entry without a calendar event id fails the command, nami
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("a review with a missing, empty or non-string fingerprint is an error naming the review file", async () => {
+  const ok = event();
+  const other = n => ({ ...ok, summary: `Show ${n} | Espectacle ${n} | Espectáculo ${n}` });
+  const bad = [
+    ["b-approve-missing", "APPROVE", undefined], ["c-approve-empty", "APPROVE", ""], ["d-approve-number", "APPROVE", 7],
+    ["e-reject-missing", "REJECT", undefined], ["f-reject-empty", "REJECT", ""], ["g-reject-object", "REJECT", { v: 1 }],
+  ];
+  const cases = { "a-good": { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } } };
+  bad.forEach(([id], i) => { cases[id] = { draft: other(i) }; });
+  const dir = await runDir(cases);
+  try {
+    for (const [id, verdict, fingerprint] of bad)
+      await writeFile(path.join(dir, "reviews", `${id}.json`), JSON.stringify({ id, verdict, fingerprint, issues: ["x"] }));
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-good"]);
+    for (const [id] of bad)
+      assert.match(result.stderr, new RegExp(`${path.join(dir, "reviews", `${id}.json`).replace(/[.\\/]/g, "\\$&")}: has no fingerprint`));
+    const summary = spawnSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.equal(summary.status, 0, summary.stderr);
+    for (const [id] of bad) assert.match(summary.stdout, new RegExp(`unreadable: .*${id}\\.json: has no fingerprint`));
+    assert.doesNotMatch(summary.stdout, /different version|rejected by reviewer/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
