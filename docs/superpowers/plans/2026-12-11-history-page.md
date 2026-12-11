@@ -4,7 +4,7 @@
 
 **Goal:** Publish `/history`, a trilingual (en/ca/es), fully cited history of La Garriga, built from a verified research record.
 
-**Architecture:** The page is generated, not hand-written. Content lives in JSON (`history/content/`: overview, one file per chapter, sources, images), each note pointing at facts in `docs/history/facts.json` that an independent verifier has marked `verified: true`. A validator refuses any content that breaks the citation rules; a renderer turns valid content into one self-contained `public/history.html` (inline CSS/JS), which is committed and checked to be up to date by `npm test`. Part A built the tooling against test fixtures (Codex; merged in PR #7 at `5d9ccdd`). Part A2 (Codex) brings that merged tooling in line with the content model below, which was revised after PR #7: cited per-figure captions, timeline-year validation and all three languages visible without JavaScript. Part B does the research, verification, writing and translation (Claude sub-agents with web access) and ships the page.
+**Architecture:** The page is generated, not hand-written. Content lives in JSON (`history/content/`: overview, one file per chapter, sources, images), each note pointing at facts in `docs/history/facts.json` that an independent verifier has marked `verified: true`. A validator refuses any content that breaks the citation rules; a renderer turns valid content into one self-contained `public/history.html` (inline CSS/JS), which is committed and checked to be up to date by `npm test`. Part A built the tooling against test fixtures (Codex; merged in PR #7 at `5d9ccdd`). Part A2 (Codex) brings that merged tooling in line with the content model below, which was revised after PR #7: cited per-figure captions and heading claims (Task A4, merged in PR #9 at `1ac9b43`), then claim-free titles and timeline-year validation (Task A5) and all three languages visible without JavaScript (Task A6), which remain. Part B does the research, verification, writing and translation (Claude sub-agents with web access) and ships the page.
 
 **Tech Stack:** Node 20+ ESM, `node:test`, no new dependencies. Images resized with macOS `sips`.
 
@@ -28,7 +28,7 @@
 - No emojis in any JSON.
 - Every production deploy needs the owner's OK.
 - The per-chapter "Report a mistake" link is added to the renderer by corrections plan Task C3, tested there on this plan's fixtures as Part A2 leaves them (C3 starts after Part A2 is merged). Task B5 starts only after C3 is merged, so the committed `public/history.html` is generated with the links from the start; B5 and B6 verify them on the production page.
-- Claim checks cover every statement the page makes, in all three languages: paragraphs, list items, the overview intro, every timeline entry as a whole (its year included), and every heading and image caption that states a fact. Chapter and overview titles may carry no claim at all (no marker, no digit; validator Task A4) and the claim checker confirms each asserts nothing.
+- Claim checks cover every statement the page makes, in all three languages: paragraphs, list items, the overview intro, every timeline entry as a whole (its year included), and every heading and image caption that states a fact. Chapter and overview titles may carry no claim at all (no marker, no digit; validator Task A5) and the claim checker confirms each asserts nothing.
 
 ## Review Focus
 
@@ -37,13 +37,13 @@
 3. A note cited in two paragraphs gets one number and one entry. Test: Task A2 `reuses one number for a repeated note`.
 4. A stored `lge.lang` of `fr`, or a localStorage that throws (Safari private mode), must fall back to the browser language or English without breaking the page. Test: Task A2 `language script survives bad storage`.
 5. Source URLs containing `'`, `%` and `&` (the cdh.lagarriga.cat PDFs) must survive into `href` unchanged except for `&` -> `&amp;`. Test: Task A2 `escapes text and attributes`.
-6. A timeline year changed while its text keeps a valid note, a heading or caption that states a date with only an image credit, or a chapter or overview title that carries a date or a note marker in any language, must fail validation. Tests: Task A5 `timeline year not in a cited fact`, Task A4 `heading with a claim needs a note`, `caption without note or label`, `a title may not carry a claim`.
+6. A timeline year changed while its text keeps a valid note, a heading or caption that states a date with only an image credit, or a chapter or overview title that carries a date or a note marker in any language, must fail validation. Tests: Task A5 `timeline year not in a cited fact`, `a title may not carry a claim`; Task A4 (merged in PR #9) `heading with a claim needs a note`, `caption without note or label`.
 7. With JavaScript disabled, all three languages are readable, each block labelled with its language. Test: Task A6 `without JavaScript all three languages show, labelled`.
-8. A caption that states a fact is cited where it appears: the caption lives on the figure block, its notes are numbered in block order, and `images.json` carries no caption. Tests: Task A4 `image caption outside the chapter is refused`, `heading and caption notes`.
+8. A caption that states a fact is cited where it appears: the caption lives on the figure block, its notes are numbered in block order, and `images.json` carries no caption. Tests: Task A4 (merged in PR #9) `image caption outside the chapter is refused`, `heading and caption notes`.
 
 ---
 
-## Content model (decided here; Tasks A1 and A2 implemented its first version in PR #7, Part A2 Tasks A4 to A6 implement the rest)
+## Content model (decided here; Tasks A1 and A2 implemented its first version in PR #7, Task A4 the per-figure captions, heading claims and labels in PR #9; Tasks A5 and A6 implement the rest)
 
 `docs/history/facts.json`: array of
 ```json
@@ -85,7 +85,7 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
 
 ## Part A: tooling (Codex) -- merged in PR #7 (`5d9ccdd`)
 
-Status: Tasks A1 to A3 are merged. The A1 and A2 text below states the target behaviour, revised after PR #7. These parts of it are **not** in the merged code and are scheduled in Part A2: the A1 tests `heading with a claim needs a note`, `label text may not contain digits`, `caption without note or label`, `caption cites different notes across languages`, `image caption outside the chapter is refused` and `a title may not carry a claim` (Task A4), `timeline year not in a cited fact` (Task A5); the A2 rules and tests for per-figure captions, `heading and caption notes` (Task A4) and `without JavaScript all three languages show, labelled` (Task A6). The merged validator still requires a `caption` in `images.json` and checks timeline years only for presence; the merged renderer reads the caption from the image and emits `<html lang="en" data-show="en">`.
+Status: Tasks A1 to A3 are merged (PR #7), and so is Part A2's Task A4 (PR #9, `1ac9b43`). The A1 and A2 text below states the target behaviour, revised after PR #7. Current merged code, after PR #9: captions live on the figure block (`caption` optional; with notes, the same non-empty marker set in every language, or `label: true` on the block, which then allows no digit and no marker in any language); an h3 follows the same rule; a `caption` key in `images.json` is an error; the renderer takes the caption from the block, numbers h3 and caption notes in block position, renders a figure without a caption with its credit only, and lists used images in the credits with their alt text. These parts are **not** in the merged code and remain in Part A2: the A1 tests `a title may not carry a claim` and `timeline year not in a cited fact` (Task A5; the merged validator checks titles and timeline years only for presence), and the A2 rule and test `without JavaScript all three languages show, labelled` (Task A6; the merged renderer still emits `<html lang="en" data-show="en">`).
 
 ### Task A1: Content loader and validator
 
@@ -192,9 +192,11 @@ Rendering decisions:
 
 ## Part A2: tooling follow-up to PR #7 (Codex; prerequisite for Part B)
 
-Each task is one PR against main with its tests; Part B starts only after all three are merged. They touch the merged files `history/lib/validate.mjs`, `history/lib/render.mjs`, `history/page.css`, `history/page.js`, the fixtures in `test/fixtures/history/` and the tests `test/history-validate.test.mjs` and `test/history-render.test.mjs`. Run them in order (A4, A5, A6): they edit the same files.
+Each task is one PR against main with its tests; Part B starts only after all three are merged. Task A4 is merged (PR #9, `1ac9b43`), without the title rule it was first planned with, which moved to Task A5; Tasks A5 and A6 are the remaining tooling prerequisites. They touch the merged files `history/lib/validate.mjs`, `history/lib/render.mjs`, `history/page.css`, `history/page.js`, the fixtures in `test/fixtures/history/` and the tests `test/history-validate.test.mjs` and `test/history-render.test.mjs`. Run the remaining ones in order (A5, then A6): they edit the same files.
 
-### Task A4: Cited per-figure captions, heading claims and claim-free titles
+### Task A4: Cited per-figure captions and heading claims (merged in PR #9, `1ac9b43`)
+
+Done; kept as the record of what PR #9 implemented. The title rule first planned here was not part of PR #9 and is in Task A5.
 
 **Files:**
 - Modify: `history/lib/validate.mjs`, `history/lib/render.mjs`
@@ -205,16 +207,15 @@ Each task is one PR against main with its tests; Part B starts only after all th
 - `images.json`: a `caption` key is an error (`images.json image <id>: caption belongs to the figure block in the chapter`); alt text stays required in all three languages.
 - Figure block: `caption` optional. When present it follows the h3 rule: the same non-empty marker set in every language, or `label: true`. A figure without a caption is valid and renders only the credit.
 - h3 (and a figure caption): without `label: true`, every language needs at least one marker (`block <n> h3 <lang>: no note`, `block <n> figure caption <lang>: no note`), the same set across languages (`... caption ...: different notes across languages`). With `label: true`: no digit in any language (`block <n> label <lang>: contains a digit`) and no marker.
-- Titles: a chapter's or the overview's `title` with a marker in any language is an error (`<file> title <lang>: a title may not cite a note`), and so is one with a digit (`<file> title <lang>: contains a digit`); titles are labels (content model, "Claims and citations").
 - Renderer: the figure's caption comes from the block, rendered per language with note markers formatted as in paragraphs; `noteNumbers` counts h3 and caption markers in their block's position; the credits section lists each used image with its alt text per language and its credit line (no caption, which may be absent).
 
-- [ ] **Step 1: Write the failing tests.** Validator: `the fixture set is valid` still deep-equals `[]` on the updated fixture; `heading with a claim needs a note` (an h3 `The 1939 bombing` with no marker and no `label`) -> `/block \d+.*h3.*no note/`; `label text may not contain digits` (`label: true` h3 with `1939` in es) -> `/label.*es.*digit/`; `caption without note or label` -> `/figure.*caption.*no note/`; `caption cites different notes across languages` (en `{b}`, ca `{a}`) -> `/caption.*different notes/`; `image caption outside the chapter is refused` (a `caption` key back in `images.json`) -> `/images.*caption/`; `a figure without a caption is valid`; `a title may not carry a claim` (the war chapter's es title `La Guerra Civil, 1936-1939` -> `/war.*title.*es.*digit/`; its en title with `{a}` -> `/war.*title.*en.*marker/`; the overview's ca title with a digit -> `/overview.*title.*ca.*digit/`). Renderer: `heading and caption notes` (the h3 citing `{a}` and the caption citing `{b}` link to existing `#war-n<k>` entries in all three languages, numbered in block order; the `label: true` heading has no `nref`); `a figure without a caption renders its credit only`; the existing `image credit and alts` and `every internal link resolves` pass on the new fixture.
-- [ ] **Step 2: Run** `node --test test/history-validate.test.mjs test/history-render.test.mjs`. Expected: the new tests fail.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** `npm test`. Expected: all pass.
-- [ ] **Step 5: Commit** `Cite figure captions and headings in the chapter`.
+- [x] **Step 1: Write the failing tests.** Validator: `the fixture set is valid` still deep-equals `[]` on the updated fixture; `heading with a claim needs a note` (an h3 `The 1939 bombing` with no marker and no `label`) -> `/block \d+.*h3.*no note/`; `label text may not contain digits` (`label: true` h3 with `1939` in es) -> `/label.*es.*digit/`; `caption without note or label` -> `/figure.*caption.*no note/`; `caption cites different notes across languages` (en `{b}`, ca `{a}`) -> `/caption.*different notes/`; `image caption outside the chapter is refused` (a `caption` key back in `images.json`) -> `/images.*caption/`; `a figure without a caption is valid`. Renderer: `heading and caption notes` (the h3 citing `{a}` and the caption citing `{b}` link to existing `#war-n<k>` entries in all three languages, numbered in block order; the `label: true` heading has no `nref`); `a figure without a caption renders its credit only`; the existing `image credit and alts` and `every internal link resolves` pass on the new fixture.
+- [x] **Step 2: Run** `node --test test/history-validate.test.mjs test/history-render.test.mjs`. Expected: the new tests fail.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** `npm test`. Expected: all pass.
+- [x] **Step 5: Commit** `Cite figure captions and headings in the chapter`.
 
-### Task A5: Timeline years validated against cited facts
+### Task A5: Timeline years validated against cited facts, and claim-free titles
 
 **Files:**
 - Modify: `history/lib/validate.mjs`
@@ -222,12 +223,13 @@ Each task is one PR against main with its tests; Part B starts only after all th
 
 **Interfaces:**
 - For each overview timeline entry, after the existing presence check: the `year` string must appear verbatim in the `claim` of at least one fact cited by the notes the entry's text cites (the marker set is the same in every language, so English is used). Otherwise `overview.json timeline <i>: year <year> appears in no cited fact`. An entry whose notes are unknown reports only the unknown-note error, not this one.
+- Titles (moved from Task A4, not in PR #9): after the existing presence check, a chapter's or the overview's `title` with a marker in any language is an error (`<file> title <lang>: a title may not cite a note (marker <key>)`), and so is one with a digit (`<file> title <lang>: contains a digit`); titles are labels (content model, "Claims and citations").
 
-- [ ] **Step 1: Write the failing tests:** `timeline year not in a cited fact` (the fixture's year `1961` changed to `1962`, notes unchanged) -> `/timeline 0.*year 1962.*no cited fact/`; `a timeline year found in any cited fact passes` (an entry citing two notes, the year only in the second note's fact); `the fixture set is valid` unchanged.
+- [ ] **Step 1: Write the failing tests:** `timeline year not in a cited fact` (the fixture's year `1961` changed to `1962`, notes unchanged) -> `/timeline 0.*year 1962.*no cited fact/`; `a timeline year found in any cited fact passes` (an entry citing two notes, the year only in the second note's fact); `a title may not carry a claim` (the war chapter's es title `La Guerra Civil, 1936-1939` -> `/war.*title.*es.*digit/`; its en title with `{a}` -> `/war.*title.*en.*marker/`; the overview's ca title with a digit -> `/overview.*title.*ca.*digit/`); `the fixture set is valid` unchanged.
 - [ ] **Step 2: Run** `node --test test/history-validate.test.mjs`. Expected: the new tests fail.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** `npm test`. Expected: all pass.
-- [ ] **Step 5: Commit** `Check each timeline year against the facts it cites`.
+- [ ] **Step 5: Commit** `Check timeline years against the facts they cite and keep titles claim-free`.
 
 ### Task A6: All three languages visible without JavaScript
 
@@ -247,7 +249,7 @@ Each task is one PR against main with its tests; Part B starts only after all th
 
 ## Part B: content and release (Claude, sequential after Part A2 merges)
 
-**Starts after:** Part A2 (Tasks A4, A5, A6) is merged; B3 to B6 rely on its figure-caption schema, timeline-year check and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
+**Starts after:** Part A2 is merged (Task A4 in PR #9; Tasks A5 and A6 remaining); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
 
 ### Task B1: Research
 
@@ -265,7 +267,7 @@ Each task is one PR against main with its tests; Part B starts only after all th
 
 - [ ] **Step 1:** From the survey's 38 candidates pick at most two per chapter. For each, open the Commons (or other) file page and record author, licence and licence URL exactly as the page states; skip any whose licence is unclear.
 - [ ] **Step 2:** Download into a new empty scratch directory, then `sips -Z 1600 -s format jpeg -s formatOptions 80 <in> --out public/history/img/<id>.jpg`; record width and height from `sips -g pixelWidth -g pixelHeight`.
-- [ ] **Step 3:** Write `history/content/images.json` with alt text in English (ca/es come in B5) and no `caption` key (Task A4 refuses one); captions are written on the figure blocks with the chapters in B4, citing notes or marked `label: true`. Commit `Add licensed history images`.
+- [ ] **Step 3:** Write `history/content/images.json` with alt text in English (ca/es come in B5) and no `caption` key (the validator refuses one since Task A4, PR #9); captions are written on the figure blocks with the chapters in B4, citing notes or marked `label: true`. Commit `Add licensed history images`.
 
 ### Task B4: Write the English text
 
