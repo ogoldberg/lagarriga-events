@@ -36,7 +36,7 @@ export async function candidateOf(submission, byDay) {
 }
 
 export async function pull(dir, max, token, today = todayMadrid()) {
-  const { list, get, del } = await import("@vercel/blob");
+  const { list, get, del, BlobPreconditionFailedError } = await import("@vercel/blob");
   const run = await readJson(dir, "candidates.json");
   const blobs = [];
   let cursor;
@@ -77,18 +77,30 @@ export async function pull(dir, max, token, today = todayMadrid()) {
       const first = firstByKey.get(idempotencyId);
       if (first && first !== pathname) {
         duplicates.push(pathname);
-        remove.push(pathname);
+        remove.push({ pathname, etag });
         continue;
       }
       firstByKey.set(idempotencyId, pathname);
     }
-    if (submission.date < today) remove.push(pathname);
+    if (submission.date < today) remove.push({ pathname, etag });
     else if (taken.length + picked.length < max && !seen.has(submission.id)) {
       seen.add(submission.id);
       picked.push({ submission, etag });
     }
   }
-  if (remove.length) await del(remove, { token });
+  // Each delete is conditional on the version read: a visitor may correct an expired date or resend
+  // after this read, and that edit stays pending for the next run.
+  const failures = [];
+  for (const { pathname, etag } of remove) {
+    try {
+      await del(pathname, { ifMatch: etag, token });
+    } catch (err) {
+      if (err instanceof BlobPreconditionFailedError)
+        console.error(`kept ${pathname}: changed since it was read (edited by the visitor); it stays pending`);
+      else failures.push(`${pathname}: ${err.message}`);
+    }
+  }
+  if (failures.length) throw new Error(`could not delete ${failures.join("; ")}`);
 
   if (picked.length) {
     // Submissions are accepted up to 365 days ahead. The public listing has a shorter window.

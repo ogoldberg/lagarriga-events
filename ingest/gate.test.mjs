@@ -153,3 +153,31 @@ test("publish-list reports an unreadable draft or review and still emits the oth
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("a review without a valid verdict is an error naming the file, not a rejection", async () => {
+  const ok = event();
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const other = n => ({ ...ok, summary: `Show ${n} | Espectacle ${n} | Espectáculo ${n}` });
+  const dir = await runDir({
+    "a-good": approved(ok), "b-no-verdict": approved(other(1)), "c-odd-verdict": approved(other(2)),
+    "d-bad-issues": approved(other(3)), "e-wrong-id": approved(other(4)),
+  });
+  try {
+    const review = (id, fields) => writeFile(path.join(dir, "reviews", `${id}.json`), JSON.stringify(fields));
+    await review("b-no-verdict", { id: "b-no-verdict", fingerprint: draftFingerprint(other(1)) });
+    await review("c-odd-verdict", { id: "c-odd-verdict", verdict: "approve", fingerprint: draftFingerprint(other(2)) });
+    await review("d-bad-issues", { id: "d-bad-issues", verdict: "REJECT", fingerprint: draftFingerprint(other(3)), issues: "wrong" });
+    await review("e-wrong-id", { id: "other", verdict: "APPROVE", fingerprint: draftFingerprint(other(4)) });
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-good"]);
+    for (const id of ["b-no-verdict", "c-odd-verdict", "d-bad-issues", "e-wrong-id"])
+      assert.ok(result.stderr.includes(path.join(dir, "reviews", `${id}.json`)), result.stderr);
+    const summary = spawnSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.equal(summary.status, 0, summary.stderr);
+    assert.match(summary.stdout, /unreadable: .*b-no-verdict\.json/);
+    assert.doesNotMatch(summary.stdout, /rejected by reviewer/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

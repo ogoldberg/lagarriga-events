@@ -12,8 +12,9 @@
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
 // reviews/<id>.json, published.json, held.json.
 //
-// An unreadable or invalid draft or review file makes only that candidate unpublishable; it is
-// reported on stderr with its path. A bad candidates.json or published.json still fails the command.
+// An unreadable or invalid draft or review file (a review without a valid verdict included) makes
+// only that candidate unpublishable; it is reported on stderr with its path. A bad candidates.json or
+// published.json still fails the command.
 import { realpathSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -41,8 +42,20 @@ async function draftOf(dir, id) {
   return d;
 }
 
+// A review must be the REVIEWER.md object: { id, verdict: "APPROVE"|"REJECT", fingerprint, issues? }.
+// Anything else is an error naming the file, never read as a rejection (or an approval).
 async function reviewOf(dir, id) {
-  return readJson(path.join(dir, "reviews", `${id}.json`), null);
+  const p = path.join(dir, "reviews", `${id}.json`);
+  const r = await readJson(p, null);
+  if (r === null) return null;
+  const problem = !r || typeof r !== "object" || Array.isArray(r) ? "is not a JSON object"
+    : r.id !== id ? `has id ${r.id}`
+    : !["APPROVE", "REJECT"].includes(r.verdict) ? `has no valid verdict (APPROVE or REJECT): ${JSON.stringify(r.verdict)}`
+    : typeof r.fingerprint !== "string" || !r.fingerprint ? "has no fingerprint"
+    : r.issues !== undefined && (!Array.isArray(r.issues) || r.issues.some(i => typeof i !== "string")) ? "has issues that are not a list of strings"
+    : null;
+  if (problem) throw new Error(`${p}: ${problem}`);
+  return r;
 }
 
 // Reads a draft once and judges that one reading: { why, draft }, where why says why it may

@@ -78,8 +78,13 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
 6. List pending blobs. At `submissions/<iphash12>/<idempotencyId>.json`, an existing record returns
    200. If its event fields (title, date, timeStart, timeEnd, town, venue, description, link) differ
    from the request's (the visitor edited the form after a timeout), the record is overwritten with
-   the new fields, keeping its `id` and `receivedAt` and adding `updatedAt`, so the latest version
-   wins. This replace does not count against the caps below. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
+   the new fields under a new `id`, keeping `receivedAt`, listing the earlier ids in `revises` and
+   setting `updatedAt`. The new id makes the edit a submission of its own that the ingester drafts
+   and reviews again. Requests are ordered by the time the server received them: a request received
+   before the stored version (its `updatedAt`, else `receivedAt`) changes nothing and returns 200, as
+   does an identical resend. The overwrite is conditional on the ETag read (`ifMatch`); if another
+   request wrote in between, the record is read and compared again. This replace does not count
+   against the caps below. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
    (the first `x-forwarded-for` entry). At five pending blobs for the same IP hash uploaded on the
    current Madrid day, return 429. At 200 pending blobs across all IPs, return 503. Legacy dated
    pathnames count toward both limits.
@@ -110,14 +115,16 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     fetch it like collect.mjs does (`pageText`/`pageError`). `sameDayOnCalendar` built the same way as
     collect.mjs (factor the shared calendar-reading code into lib.mjs rather than duplicating it).
     `sameDayInRun` contains the titles, locations and URLs of the other candidates starting that day.
-    The pull deletes past submissions and later records with a duplicate idempotency ID. It reports
-    malformed records by pathname and continues with valid records.
+    The pull deletes past submissions and later records with a duplicate idempotency ID, one delete
+    per record conditional on the ETag it read; a record the visitor changed since that read stays
+    pending. It reports malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
   - `done <RUN>`: deletes the Blob file of every submission candidate that has a skip draft or an add
     draft that was published, not approved, or held back by `gate.mjs publish-list` as a duplicate of a
     published event (`RUN/held.json`). An approved submission that was neither published nor held stays
-    pending for the next run.
+    pending for the next run, as does one whose draft or review file is unreadable or invalid (a review
+    without an `APPROVE` or `REJECT` verdict); the error names the file and cleanup continues.
 - Draft format for a submission: `[meta] source: submission:<id>`; `[links] web: <link>` only when a
   link was given (no `web` line otherwise; the `[links]` block may then be empty). `checkDraft` must
   accept this for `kind: "submission"` candidates: source must equal `submission:<id>`, start date must

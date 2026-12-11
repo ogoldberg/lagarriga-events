@@ -133,7 +133,11 @@ test("pull paginates, takes oldest, expires past entries, and can be retried", a
     return { statusCode: 200, stream: new Response(JSON.stringify(item)).body, blob: { etag: `etag-${item.id}` } };
   };
   const deleted = [];
-  stubs.del = async (names, { token }) => { assert.equal(token, store); deleted.push(...names); };
+  stubs.del = async (name, { ifMatch, token }) => {
+    assert.equal(token, store);
+    assert.equal(ifMatch, `etag-${items.find(s => pathnameOf(s) === name).id}`, "delete only the version read");
+    deleted.push(name);
+  };
   t.mock.method(globalThis, "fetch", async () => new Response([
     "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:other", "DTSTART;VALUE=DATE:20261212",
     "SUMMARY:A previous submission",
@@ -360,4 +364,69 @@ test("done fails loudly on a delete error after trying the other submissions", a
   };
   await assert.rejects(done(dir, store), new RegExp(`${pathnameOf(broken)}: store unavailable`));
   assert.deepEqual(deleted, [pathnameOf(fine)]);
+});
+
+test("done keeps a submission whose review has no verdict, names the review, and cleans up the others", async t => {
+  const dir = await runDir(t);
+  const [malformed, skipped] = [1, 2].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
+    report: { today }, candidates: await Promise.all([malformed, skipped].map(pulled)),
+  }));
+  const event = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: ["[en]", "A concert.", "[ca]", "Un concert.", "[es]", "Un concierto.", "[links]", "[meta]",
+      `source: submission:${malformed.id}`, `added: ${today}`].join("\n"),
+    startTime: `${today}T00:00:00`, endTime: `${today}T01:00:00`, allDay: false,
+  };
+  await writeFile(path.join(dir, "drafts", `${malformed.id}.json`), JSON.stringify({ id: malformed.id, decision: "add", event }));
+  await writeFile(path.join(dir, "drafts", `${skipped.id}.json`), JSON.stringify({ id: skipped.id, decision: "skip", reason: "listed" }));
+  await mkdir(path.join(dir, "reviews"));
+  const reviewPath = path.join(dir, "reviews", `${malformed.id}.json`);
+  await writeFile(reviewPath, JSON.stringify({ id: malformed.id, fingerprint: draftFingerprint(event) }));
+  const deleted = [];
+  stubs.del = async name => { deleted.push(name); };
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [pathnameOf(skipped)]);
+  assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(reviewPath)));
+});
+
+test("pull deletes expired and duplicate records only at the version it read, and keeps edited ones", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const dir = await runDir(t);
+  const key = (s, idempotencyId, ipHash = s.ipHash) => ({ ...s, idempotencyId, ipHash });
+  const original = key(submission(1, "2026-12-12"), "shared-key");
+  const copyEdited = key(submission(2, "2026-12-12"), "shared-key", "998877665544");
+  const copyUnchanged = key(submission(3, "2026-12-12"), "shared-key", "aabbccddeeff");
+  const expiredEdited = key(submission(4, "2026-12-10"), "expired-edited");
+  const expiredUnchanged = key(submission(5, "2026-12-10"), "expired-unchanged");
+  const blobs = versionedStore([original, copyEdited, copyUnchanged, expiredEdited, expiredUnchanged]);
+  const pathOf = s => `submissions/${s.ipHash}/${s.idempotencyId}.json`;
+  // The visitor corrects these two right after pull reads them (a new version, a new etag).
+  const read = stubs.get;
+  stubs.get = async (pathname, options) => {
+    const result = await read(pathname, options);
+    for (const s of [copyEdited, expiredEdited]) {
+      if (pathname === pathOf(s)) blobs.set(pathname, { item: { ...s, date: today, title: "Corrected" }, etag: "v2" });
+    }
+    return result;
+  };
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch, token }) => {
+    assert.equal(token, store);
+    assert.equal(typeof pathname, "string", "one delete per record, each with its own etag");
+    if (blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => new Response("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n"));
+  const errors = t.mock.method(console, "error", () => {});
+  await pull(dir, 15, store, today);
+  assert.deepEqual(deleted, [pathOf(copyUnchanged), pathOf(expiredUnchanged)]);
+  for (const s of [copyEdited, expiredEdited]) {
+    assert.equal(blobs.get(pathOf(s)).item.title, "Corrected");
+    assert.ok(errors.mock.calls.some(call => call.arguments.join(" ").includes(pathOf(s))));
+  }
+  const { candidates } = await json(dir, "candidates.json");
+  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, original.id]);
 });

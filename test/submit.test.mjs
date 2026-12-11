@@ -4,6 +4,7 @@ import { stubs } from "./submission-dependencies.mjs";
 import { addDays, todayMadrid, sha256 } from "../ingest/lib.mjs";
 
 const { default: submit } = await import("../api/submit.js");
+const { BlobPreconditionFailedError } = await import("@vercel/blob");
 const token = process.env.BLOB_READ_WRITE_TOKEN;
 const salt = process.env.SUBMIT_SALT;
 const day = todayMadrid();
@@ -111,8 +112,12 @@ test("requires a submission id of 8 to 64 ASCII letters, digits or hyphens", asy
   }
 });
 
+// A blob store that versions each record with an etag and honors ifMatch, as Vercel Blob does.
+// `saved.etags` holds the current etag of each pathname.
 function memoryStore() {
   const saved = new Map();
+  const etags = saved.etags = new Map();
+  let version = 0;
   stubs.list = async ({ prefix }) => ({
     blobs: [...saved.keys()].filter(pathname => pathname.startsWith(prefix)).map(pathname => ({
       pathname, uploadedAt: new Date(),
@@ -122,12 +127,15 @@ function memoryStore() {
     assert.equal(options.access, "private");
     if (!saved.has(pathname)) return null;
     calls.push(["get", pathname]);
-    return { statusCode: 200, stream: new Response(JSON.stringify(saved.get(pathname))).body };
+    return { statusCode: 200, stream: new Response(JSON.stringify(saved.get(pathname))).body, blob: { etag: etags.get(pathname) } };
   };
   stubs.put = async (pathname, data, options) => {
     calls.push(["put", pathname, options]);
     if (saved.has(pathname) && options.allowOverwrite !== true) throw new Error("Blob pathname already exists");
+    if (options.ifMatch !== undefined && etags.get(pathname) !== options.ifMatch)
+      throw new BlobPreconditionFailedError("etag mismatch");
     saved.set(pathname, JSON.parse(data));
+    etags.set(pathname, `v${++version}`);
   };
   return saved;
 }
@@ -174,6 +182,7 @@ test("an identical resend stores nothing; an edited resend replaces the record, 
   const overwrite = calls.filter(call => call[0] === "put").at(-1);
   assert.equal(overwrite[1], pathname);
   assert.equal(overwrite[2].allowOverwrite, true);
+  assert.equal(overwrite[2].ifMatch, "v1", "the overwrite is conditional on the version it compared against");
   assert.equal(overwrite[2].access, "private");
   // An edit gets a new id, so an edit of a submission that was already published goes through
   // drafting and review again instead of matching the published one's source.
@@ -197,7 +206,8 @@ test("a resend compares against the latest stored record, not a stale CDN copy",
     // The CDN keeps serving the first version it saw unless the read bypasses it.
     if (!cached.has(pathname)) cached.set(pathname, saved.get(pathname));
     const value = options.useCache === false ? saved.get(pathname) : cached.get(pathname);
-    return { statusCode: 200, stream: new Response(JSON.stringify(value)).body };
+    const etag = options.useCache === false ? saved.etags.get(pathname) : "stale";
+    return { statusCode: 200, stream: new Response(JSON.stringify(value)).body, blob: { etag } };
   };
   const ok = { status: 200, body: { ok: true } };
   const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
@@ -206,6 +216,48 @@ test("a resend compares against the latest stored record, not a stale CDN copy",
   assert.equal(saved.get(pathname).title, "Edited concert");
   assert.deepEqual(await request({ title: "Original concert" }), ok);
   assert.equal(saved.get(pathname).title, "Original concert");
+});
+
+test("a delayed earlier request never replaces a newer acknowledged edit", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  const storedPut = stubs.put;
+  let markParked, releaseOriginal;
+  const parked = new Promise(resolve => { markParked = resolve; });
+  const resume = new Promise(resolve => { releaseOriginal = resolve; });
+  // The original create stalls just before its write, while the visitor's edit is stored and acknowledged.
+  stubs.put = async (name, data, options) => {
+    if (JSON.parse(data).title === "Original concert" && !options.allowOverwrite) {
+      markParked();
+      await resume;
+    }
+    return storedPut(name, data, options);
+  };
+  const original = request({ title: "Original concert" });
+  await parked;
+  await new Promise(resolve => setTimeout(resolve, 5));
+  try {
+    assert.deepEqual(await request({ title: "Edited concert" }), ok);
+  } finally {
+    releaseOriginal();
+  }
+  assert.deepEqual(await original, ok);
+  assert.equal(saved.get(pathname).title, "Edited concert");
+  assert.ok(!calls.some(call => call[0] === "put" && call[2].allowOverwrite === true), "the older request wrote nothing");
+
+  // A newer edit whose conditional write loses to a write made after its read reads again and
+  // compares with that write: here a later edit, which it must not replace.
+  stubs.put = async (name, data, options) => {
+    if (options.allowOverwrite && JSON.parse(data).title === "Second edit") {
+      stubs.put = storedPut;
+      saved.set(name, { ...saved.get(name), title: "Third edit", updatedAt: new Date(Date.now() + 60000).toISOString() });
+      saved.etags.set(name, "concurrent");
+    }
+    return storedPut(name, data, options);
+  };
+  assert.deepEqual(await request({ title: "Second edit" }), ok);
+  assert.equal(saved.get(pathname).title, "Third edit");
 });
 
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {

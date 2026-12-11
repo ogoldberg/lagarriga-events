@@ -1,9 +1,9 @@
 // POST /api/submit. Accepted suggestions wait in a private store for the daily ingester.
 // A resend with the same idempotency id from the same IP replaces the stored record when the
-// event fields changed (the visitor edited the form after a timeout), so the latest version wins.
+// event fields changed (the visitor edited the form after a timeout), so the latest request wins.
 import { randomBytes } from "node:crypto";
 import { checkBotId } from "botid/server";
-import { get, list, put } from "@vercel/blob";
+import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
 import { addDays, IDEMPOTENCY_ID, sha256, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
@@ -117,17 +117,35 @@ const newId = now => `sub-${todayMadrid(now).replaceAll("-", "")}-${randomBytes(
 // calendar source is submission:<old id>; the new id makes the edit a submission of its own that is
 // drafted and reviewed again, and lets the ingester's cleanup tell the edit from the version it read.
 // This replaces one pending record, so it does not count against the per-IP or pending caps.
+//
+// Requests are ordered by the time the server received them (`now`), which every stored version
+// records (updatedAt, or receivedAt for the first one). A request received before the stored version
+// (an original create that stalled while a later edit was stored and acknowledged) changes nothing.
+// The write is conditional on the version read (its etag); if another request wrote in between,
+// read again and compare with that one.
 async function replaceIfEdited(pathname, values, lang, now, token) {
-  const result = await get(pathname, { access: "private", useCache: false, token });
-  if (!result || result.statusCode !== 200 || !result.stream) throw new Error(`could not read ${pathname}`);
-  const stored = JSON.parse(await new Response(result.stream).text());
-  if (EVENT_FIELDS.every(key => stored[key] === values[key])) return;
-  const { id, receivedAt, ipHash, idempotencyId } = stored;
-  const revises = [...(Array.isArray(stored.revises) ? stored.revises : []), id];
-  const submission = { id: newId(now), revises, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
-  await put(pathname, JSON.stringify(submission), {
-    access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true, token,
-  });
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const result = await get(pathname, { access: "private", useCache: false, token });
+    if (!result || result.statusCode !== 200 || !result.stream || !result.blob?.etag)
+      throw new Error(`could not read ${pathname}`);
+    const stored = JSON.parse(await new Response(result.stream).text());
+    if (EVENT_FIELDS.every(key => stored[key] === values[key])) return;
+    const storedAt = Date.parse(stored.updatedAt ?? stored.receivedAt);
+    if (!(storedAt <= now.getTime())) return;
+    const { id, receivedAt, ipHash, idempotencyId } = stored;
+    const revises = [...(Array.isArray(stored.revises) ? stored.revises : []), id];
+    const submission = { id: newId(now), revises, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
+    try {
+      await put(pathname, JSON.stringify(submission), {
+        access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true,
+        ifMatch: result.blob.etag, token,
+      });
+      return;
+    } catch (err) {
+      if (!(err instanceof BlobPreconditionFailedError)) throw err;
+    }
+  }
+  throw new Error(`${pathname} kept changing while it was being replaced`);
 }
 
 function json(body, status = 200) {
