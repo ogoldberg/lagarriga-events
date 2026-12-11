@@ -16,8 +16,12 @@ function indexJson(file, errors) {
   const entries = readJson(file);
   if (!Array.isArray(entries)) throw new TypeError(`${file}: expected an array`);
   const index = new Map();
-  for (const entry of entries) {
+  for (const [position, entry] of entries.entries()) {
     const id = entry?.id;
+    if (typeof id !== "string" || !id.trim()) {
+      errors.push(`${file} entry ${position}: id must be a non-empty string`);
+      continue;
+    }
     if (index.has(id)) errors.push(`${file}: duplicate id ${id}`);
     index.set(id, entry);
   }

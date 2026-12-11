@@ -30,11 +30,12 @@ test("JSON parse errors name the input file", () => {
   assert.throws(() => loadHistory(dir, badJson), { message: /doma-tower\.jpg/ });
 });
 
-for (const [file, id] of [
-  ["sources.json", "crat2022"],
-  ["images.json", "doma-tower"],
-  ["facts.json", "F-war-record"],
+for (const [collection, id] of [
+  ["sources", "crat2022"],
+  ["images", "doma-tower"],
+  ["facts", "F-war-record"],
 ]) {
+  const file = `${collection}.json`;
   test(`duplicate id in ${file} names the file and id`, (t) => {
     const scratch = mkdtempSync(join(tmpdir(), "history-validate-"));
     t.after(() => rmSync(scratch, { recursive: true, force: true }));
@@ -49,6 +50,28 @@ for (const [file, id] of [
     assert.ok(errors[0].includes(file));
     assert.ok(errors[0].includes(id));
     assert.match(errors[0], /duplicate/);
+  });
+
+  test(`entries without a non-empty id in ${file} are reported and skipped`, (t) => {
+    const scratch = mkdtempSync(join(tmpdir(), "history-validate-"));
+    t.after(() => rmSync(scratch, { recursive: true, force: true }));
+    cpSync(dir, scratch, { recursive: true });
+    const path = join(scratch, file);
+    const entries = JSON.parse(readFileSync(path, "utf8"));
+    const invalidIds = [undefined, "", " \t", null, 0];
+    writeFileSync(path, JSON.stringify([
+      ...entries,
+      ...invalidIds.map((id) => ({ ...entries[0], id })),
+    ]));
+
+    const content = loadHistory(scratch, join(scratch, "facts.json"));
+    const errors = validate(content);
+    assert.equal(errors.length, invalidIds.length);
+    for (const error of errors) {
+      assert.ok(error.includes(file));
+      assert.match(error, /id.*non-empty/);
+    }
+    assert.equal(content[collection].size, entries.length);
   });
 }
 
@@ -101,6 +124,33 @@ for (const [name, breakContent, error] of cases) {
     const content = fixture();
     breakContent(content, content.chapters[1]);
     assert.match(validate(content).join("\n"), error);
+  });
+}
+
+for (const id of ["overview", "sources", "credits", "src-crat2022", "src-unlisted", "before-n1", "before-n12"]) {
+  test(`chapter id ${id} is reserved for generated anchors`, () => {
+    const content = fixture();
+    content.chapters[1].id = id;
+    assert.match(validate(content).join("\n"), new RegExp(`chapter ${id}.*reserved`));
+  });
+}
+
+test("chapter ids may contain reserved patterns outside their reserved positions", () => {
+  const content = fixture();
+  for (const id of ["overview-notes", "resources", "credits-archive", "old-src-guide", "before-n1-appendix", "before-n"]) {
+    content.chapters[1].id = id;
+    assert.deepEqual(validate(content), [], id);
+  }
+});
+
+for (const field of ["intro", "timeline"]) {
+  test(`chapter ${field} is reserved for the overview`, () => {
+    const content = fixture();
+    const chapter = content.chapters[1];
+    for (const value of [content.overview[field], null]) {
+      chapter[field] = value;
+      assert.match(validate(content).join("\n"), new RegExp(`chapter war.*${field}.*overview`));
+    }
   });
 }
 

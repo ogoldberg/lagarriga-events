@@ -1,6 +1,7 @@
 export const LANGS = ["en", "ca", "es"];
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const RESERVED_CHAPTER_ID = /^(?:overview|sources|credits)$|^src-|-n\d+$/;
 const hasText = (value) => typeof value === "string" && value.trim().length > 0;
 const isHttps = (value) => hasText(value) && /^https:\/\//i.test(value) && URL.canParse(value);
 
@@ -83,7 +84,13 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     }
 
     checkTranslations(section?.title, `${location} title`);
-    if (isOverview) checkCitations(section?.intro, `${location} intro`);
+    if (isOverview) {
+      checkCitations(section?.intro, `${location} intro`);
+    } else {
+      for (const field of ["intro", "timeline"]) {
+        if (Object.hasOwn(section ?? {}, field)) errors.push(`${location}: ${field} is only allowed in the overview`);
+      }
+    }
     array(section?.blocks, `${location} blocks`).forEach((block, index) => {
       const at = `${location} block ${index}`;
       switch (block?.type) {
@@ -140,6 +147,7 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     const id = chapter?.id;
     const location = `chapter ${id ?? index}`;
     if (typeof id !== "string" || !SLUG.test(id)) errors.push(`${location}: id must be a slug`);
+    else if (RESERVED_CHAPTER_ID.test(id)) errors.push(`${location}: id is reserved for generated anchors`);
     if (chapterIds.has(id)) errors.push(`${location}: duplicate chapter id`);
     chapterIds.add(id);
     if (!Number.isInteger(chapter?.order)) errors.push(`${location}: order must be an integer`);
