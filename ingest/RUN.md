@@ -64,7 +64,17 @@ listed), and any draft or review file it could not read (that candidate is not p
 fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created. If a create fails, note the error and
 go on with the next one; do not retry more than once. When it has definitely failed (the retry failed
 too, and no event was created), run `node ingest/gate.mjs record-failed RUN <id> <the entry's fingerprint>`.
-Until a create is recorded either way, `publish-list` will not list a later edit of that submission.
+Until a create is recorded either way, `publish-list` will not list that candidate again, a later edit
+of that submission, or another copy of the same form sent from another IP.
+
+Run `publish-list` again only after reconciling: if the publish step was interrupted (or you are not
+sure every create was recorded), first run `node ingest/gate.mjs unresolved RUN`. It lists every
+issued create with neither receipt as `{id, fingerprint, summary, startTime}`. For each, look on the
+calendar (Google Calendar connector) for an event with that summary at that start time whose
+description has `source:` for that candidate. If it is there, run `record` with its event id and the
+listed fingerprint; if it is not, run `record-failed` with the listed fingerprint. Never create an
+event for an unresolved entry directly: once it is recorded as failed, the next `publish-list` issues
+it again.
 
 ## 6. Process submissions, remember skips and report
 

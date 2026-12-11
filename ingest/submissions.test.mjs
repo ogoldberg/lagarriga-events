@@ -198,7 +198,7 @@ test("pull stages idempotency copies from other IPs and includes same-day feed a
   assert.deepEqual(candidates[3].sameDayInRun, [official, concert, concert]);
   assert.deepEqual(candidates[4].sameDayInRun, []);
   assert.deepEqual(await json(dir, `candidates/${oldest.id}.json`), candidates[1]);
-  await writeFile(path.join(dir, `drafts/${oldest.id}.json`), JSON.stringify({ id: oldest.id, decision: "skip" }));
+  await writeFile(path.join(dir, `drafts/${oldest.id}.json`), JSON.stringify({ id: oldest.id, decision: "skip", reason: "test" }));
   assert.equal(await done(dir, store), 1);
   assert.equal(deleted.at(-1), "submissions/001122334455/shared-id.json");
 });
@@ -235,8 +235,8 @@ test("done deletes only submissions with a skip draft, and keeps those with an i
   for (const [id, draft] of [
     ["official", { decision: "add" }],
     [items[0].id, { decision: "add" }],
-    [items[1].id, { decision: "skip", permanent: true }],
-    [items[2].id, { decision: "skip", permanent: false }],
+    [items[1].id, { decision: "skip", reason: "not public", permanent: true }],
+    [items[2].id, { decision: "skip", reason: "not public", permanent: false }],
     [items[3].id, { id: "other", decision: "add" }],
   ]) await writeFile(path.join(dir, "drafts", id + ".json"), JSON.stringify({ id, ...draft }));
   const deleted = [];
@@ -833,9 +833,11 @@ test("a publication is recorded for the draft that was sent, so cleanup keeps a 
   const sent = first.find(o => o.id === a.id);
   assert.equal(sent.args.summary, "Film | Cinema | Cine");
   assert.equal(sent.fingerprint, draftFingerprint(film));
-  // A's draft changes to Concert; a newer list holds B against it; a pass records A with what was sent (Film).
+  // B, a copy of the same form, is held against A's issued create. A's draft changes to Concert; a newer
+  // list does not reissue A while its create is unresolved; a pass records A with what was sent (Film).
+  assert.ok(!first.some(o => o.id === b.id));
   await approveIn(dir, a);
-  assert.deepEqual(publishIds(dir), [a.id]);
+  assert.deepEqual(publishIds(dir), []);
   assert.ok(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8"))[b.id]);
   gate("record", dir, a.id, "published-film", sent.fingerprint);
   const recorded = (await json(dir, "published.json"))[a.id];
@@ -1020,4 +1022,47 @@ test("done's retry after a re-stamp deletes only at the version it re-read, so a
   assert.deepEqual(deleted, []);
   assert.equal(blobs.get(keyPath(s)).item.title, "Edited");
   assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" "))));
+});
+
+// Round 10.
+test("an edited copy of the same form from another IP is not issued while the first copy's create is unresolved or recorded", async t => {
+  const dir = await runDir(t);
+  const a = { ...submission(1), idempotencyId: "shared-key" };
+  const b = { ...submission(2), idempotencyId: "shared-key", ipHash: "998877665544" };
+  const write = list => writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: list }));
+  await write(await Promise.all([a, b].map(pulled)));
+  await approveIn(dir, a);
+  await approveIn(dir, b);
+  const [sent] = JSON.parse(gate("publish-list", dir).stdout);
+  assert.equal(sent.id, a.id);
+  // B's visitor moves the date while A's create is outstanding; a re-pull replaces B with its edit, which
+  // revises only B and is no longer on A's day.
+  const moved = { ...b, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [b.id] };
+  await write(await Promise.all([a, moved].map(pulled)));
+  await approveIn(dir, moved);
+  const outstanding = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(outstanding.stdout), []);
+  assert.match(outstanding.stderr, new RegExp(`${moved.id}.*same form.*${a.id}`));
+  // A's receipt is recorded; the Calendar feed the pull read is still the earlier snapshot (no A on it).
+  gate("record", dir, a.id, "calendar-a", sent.fingerprint);
+  assert.equal((await json(dir, "published.json"))[a.id].formKey, formKeyOf("shared-key"));
+  const recorded = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(recorded.stdout), []);
+  assert.match(recorded.stderr, new RegExp(`${moved.id}.*same form.*${a.id}`));
+});
+
+test("done keeps a submission whose skip draft has no reason, naming the file, and deletes nothing for it", async t => {
+  const dir = await runDir(t);
+  const items = [1, 2, 3, 4].map(n => submission(n));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: await Promise.all(items.map(pulled)) }));
+  for (const [s, extra] of [[items[0], {}], [items[1], { reason: "" }], [items[2], { reason: 7 }], [items[3], { reason: "not public" }]])
+    await writeFile(path.join(dir, "drafts", `${s.id}.json`), JSON.stringify({ id: s.id, decision: "skip", ...extra }));
+  const deleted = [];
+  stubs.del = async (name, options) => { deleted.push([name, options.ifMatch]); };
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(deleted, [[pathnameOf(items[3]), `etag-${items[3].id}`]]);
+  const logged = errors.mock.calls.map(call => call.arguments.join(" "));
+  for (const s of items.slice(0, 3))
+    assert.ok(logged.some(line => line.includes(path.join(dir, "drafts", `${s.id}.json`)) && /skip without a reason/.test(line)), logged.join("\n"));
 });

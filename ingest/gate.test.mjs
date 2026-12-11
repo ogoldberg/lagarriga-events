@@ -51,6 +51,8 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     const held = { "b-copy": { duplicates: "a-first", fingerprint: draftFingerprint(duplicate) } };
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
     execFileSync("node", [GATE, "record", dir, "a-first", "created", draftFingerprint(first)], { encoding: "utf8" });
+    // z-other is not reissued while its create is unresolved; once it is recorded as failed it is listed again.
+    execFileSync("node", [GATE, "record-failed", dir, "z-other", draftFingerprint(different)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
     const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
@@ -241,6 +243,7 @@ test("publish-list emits two sessions of one event at distinct start times, and 
     }
     assert.deepEqual(publishList(dir).map(o => o.id), ["a-morning", "b-evening"]);
     execFileSync("node", [GATE, "record", dir, "a-morning", "created", draftFingerprint(morning)], { encoding: "utf8" });
+    execFileSync("node", [GATE, "record-failed", dir, "b-evening", draftFingerprint(evening)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["b-evening"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), {});
   } finally {
@@ -300,10 +303,11 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
   try {
     const [entry] = publishList(dir);
     assert.equal(entry.fingerprint, draftFingerprint(sent));
-    // The draft is revised and approved again after the list was taken, and a newer list emits it.
+    // The draft is revised and approved again after the list was taken; a newer list does not issue it
+    // while the first create is unresolved.
     await writeFile(path.join(dir, "drafts", "a-first.json"), JSON.stringify({ id: "a-first", decision: "add", event: revised }));
     await writeFile(path.join(dir, "reviews", "a-first.json"), JSON.stringify({ id: "a-first", verdict: "APPROVE", fingerprint: draftFingerprint(revised) }));
-    assert.equal(publishList(dir)[0].fingerprint, draftFingerprint(revised));
+    assert.deepEqual(publishList(dir), []);
     for (const args of [[], ["0".repeat(64)]]) {
       const refused = spawnSync("node", [GATE, "record", dir, "a-first", "created", ...args], { encoding: "utf8" });
       assert.notEqual(refused.status, 0, args.join(" "));
@@ -383,6 +387,31 @@ test("a complete legacy receipt still holds a real duplicate of its event", asyn
     assert.match(result.stderr, /b-copy: duplicates a-legacy/);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")),
       { "b-copy": { duplicates: "a-legacy", fingerprint: draftFingerprint(copy) } });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("a second publish-list does not reissue an unresolved create; unresolved lists it, and a recorded failure allows a retry", async () => {
+  const ok = event();
+  const dir = await runDir({ a: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } } });
+  try {
+    const [first] = publishList(dir);
+    assert.equal(first.id, "a");
+    const again = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(again.status, 0, again.stderr);
+    assert.deepEqual(JSON.parse(again.stdout), []);
+    assert.match(again.stderr, /a: .*unresolved/);
+    const open = JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" }));
+    assert.deepEqual(open, [{ id: "a", fingerprint: first.fingerprint, summary: ok.summary, startTime: ok.startTime }]);
+    execFileSync("node", [GATE, "record-failed", dir, "a", first.fingerprint], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" })), []);
+    const retry = publishList(dir);
+    assert.deepEqual(retry.map(o => [o.id, o.fingerprint]), [["a", first.fingerprint]]);
+    assert.deepEqual(publishList(dir), []);
+    execFileSync("node", [GATE, "record", dir, "a", "created", first.fingerprint], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" })), []);
+    assert.deepEqual(publishList(dir), []);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

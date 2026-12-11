@@ -374,3 +374,16 @@ test("readCalendar indexes calendar events by their submission form key", async 
   const { byForm } = await readCalendar("2026-12-11", { daysAhead: 366, maxPerSeries: 10000 });
   assert.deepEqual(byForm.get(form), [{ day: "2026-12-12", title: "Concert", location: "", source: "submission:sub-20261211-00000001" }]);
 });
+
+test("checkDraft refuses a [meta] source the calendar index would read differently (indented header, other source line earlier)", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { id },
+    date: { dateStart: today, timeStart: "18:00", dateEnd: today, timeEnd: null } };
+  const draft = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\nsource: https://example.org/other\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n  [meta]\nsource: submission:${id}\nadded: ${today}`,
+    startTime: today + "T18:00:00", endTime: today + "T18:00:00", allDay: false,
+  };
+  assert.match(checkDraft(draft, c, today).join("\n"), /source must be one value/);
+});

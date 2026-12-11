@@ -14,6 +14,9 @@
 //                                                  (accepted even after a later pull superseded the candidate)
 //   node ingest/gate.mjs record-failed <runDir> <id> <fingerprint>   note that the Calendar create of the draft
 //                                                  listed with that fingerprint definitely failed (after its retry)
+//   node ingest/gate.mjs unresolved <runDir>       { id, fingerprint, summary, startTime } for every create
+//                                                  publish-list issued that has neither receipt; the publisher
+//                                                  checks the calendar for each and records it or its failure
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
@@ -26,7 +29,11 @@
 //
 // A submission edited during the run is not listed while a Calendar create of an earlier version it
 // revises is unresolved: listed (listed.json) but neither recorded nor recorded as failed. Otherwise
-// both creates could succeed and the event would be on the calendar twice.
+// both creates could succeed and the event would be on the calendar twice. For the same reason a
+// candidate already issued is not listed again until its create is recorded as failed, and a copy of
+// the same form (formKey, the idempotency id shared by records sent from several IPs) is not listed
+// while another copy's create is unresolved or recorded: an edited copy on another day revises only
+// its own earlier id, and the calendar feed may not show the other copy yet.
 //
 // A missing draft or review file means that step has not happened yet. A present file that is
 // unreadable or invalid (JSON null, a draft without a valid decision, an add draft without an event,
@@ -56,7 +63,7 @@ async function load(dir) {
   return { today: report.today, submissions: report.submissions, cands: new Map(candidates.map((c) => [c.id, c])) };
 }
 
-// A draft must be { id, decision: "add", event: {...} }, { id, decision: "skip", reason? } or
+// A draft must be { id, decision: "add", event: {...} }, { id, decision: "skip", reason } or
 // { id, decision: "hold", duplicateOf: <another candidate id>, reason }.
 // Returns null when there is no draft file; anything else that is not such an object is an error.
 async function draftOf(dir, id) {
@@ -67,13 +74,15 @@ async function draftOf(dir, id) {
     : d.id !== id ? `has id ${JSON.stringify(d.id)}`
     : !["add", "skip", "hold"].includes(d.decision) ? `has no valid decision ("add", "skip" or "hold"): ${JSON.stringify(d.decision)}`
     : d.decision === "add" && !isObject(d.event) ? "is an add draft without an event object"
+    : d.decision === "skip" && !nonEmpty(d.reason) ? "is a skip without a reason"
     : d.decision === "hold" && !validDuplicateOf(d.duplicateOf, id) ? "is a hold without duplicateOf naming another candidate"
-    : d.decision === "hold" && (typeof d.reason !== "string" || !d.reason.trim()) ? "is a hold without a reason"
+    : d.decision === "hold" && !nonEmpty(d.reason) ? "is a hold without a reason"
     : null;
   if (problem) throw new Error(`${p}: ${problem}`);
   return d;
 }
 
+const nonEmpty = v => typeof v === "string" && v.trim() !== "";
 const validDuplicateOf = (v, id) => typeof v === "string" && v.trim() !== "" && v !== id;
 
 // A review must be the REVIEWER.md object: { id, verdict: "APPROVE"|"REJECT"|"HOLD", fingerprint, issues?,
@@ -104,7 +113,7 @@ export async function judge(dir, today, cand, id) {
   const d = await draftOf(dir, id);
   const no = (why, decided = false) => ({ why, draft: d, decided });
   if (!d) return no("no draft");
-  if (d.decision === "skip") return no(`skipped by drafter: ${d.reason || "no reason given"}`, true);
+  if (d.decision === "skip") return no(`skipped by drafter: ${d.reason}`, true);
   if (d.decision === "hold") return { ...no(`held by drafter as a duplicate of ${d.duplicateOf}: ${d.reason}`), heldFor: d.duplicateOf };
   const problems = checkDraft(d.event, cand, today);
   if (problems.length) return no(`format: ${problems.join("; ")}`);
@@ -128,7 +137,12 @@ export function holdOf(held, id, draft) {
 
 export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 
-// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint? } },
+// listed.json: { <candidate id>: { <fingerprint>: { summary, startTime, formKey?, failed? } } }, written by
+// publish-list. A version without failed is an issued create: unresolved until `record` lands.
+const unresolvedOf = (listed, id) =>
+  isObject(listed[id]) ? Object.entries(listed[id]).filter(([, v]) => !isObject(v) || !v.failed) : [];
+
+// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint?, formKey? } },
 // written by `record`; fingerprint and event are those of the draft publish-list listed and the run
 // sent to Calendar (listed.json), whatever the draft on disk says by then. Cleanup deletes a
 // submission only when that fingerprint matches its current approved draft, and publish-list holds
@@ -144,6 +158,7 @@ export async function readPublished(dir) {
       : entry.event !== undefined && (!isObject(entry.event) || typeof entry.event.summary !== "string" ||
           typeof entry.event.startTime !== "string") ? "has an event without a summary and start time"
       : entry.fingerprint !== undefined && (typeof entry.fingerprint !== "string" || !entry.fingerprint) ? "has an invalid fingerprint"
+      : entry.formKey !== undefined && !nonEmpty(entry.formKey) ? "has an invalid form key"
       : null;
     if (problem) throw new Error(`${p}: entry ${JSON.stringify(id)} ${problem}`);
   }
@@ -153,7 +168,7 @@ export async function readPublished(dir) {
 async function main() {
   const [cmd, dirArg, id, extra, listedFingerprint] = process.argv.slice(2);
   const dir = dirArg && path.resolve(dirArg);
-  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|record-failed|summary <runDir> [id]");
+  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|record-failed|unresolved|summary <runDir> [id]");
   const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
   // record and record-failed are authorized by listed.json alone: a later pull may have removed the candidate it issued
@@ -164,7 +179,7 @@ async function main() {
   if (cmd === "check") {
     const d = await draftOf(dir, id);
     if (!d) throw new Error(`no draft for ${id}`);
-    if (d.decision === "skip") { console.log(d.reason ? "OK (skip)" : "skip needs a reason"); process.exit(d.reason ? 0 : 1); }
+    if (d.decision === "skip") { console.log("OK (skip)"); return; }
     if (d.decision === "hold") {
       const ok = cands.has(d.duplicateOf);
       console.log(ok ? "OK (hold)" : `hold names ${d.duplicateOf}, which is not a candidate in this run`);
@@ -229,6 +244,14 @@ async function main() {
           `(record it, or record its failure with record-failed)`);
         continue;
       }
+      if (unresolvedOf(listed, cid).length) {
+        console.error(`${cid}: not listed again, its issued Calendar create is unresolved ` +
+          `(check the calendar, then record it, or record its failure with record-failed)`);
+        continue;
+      }
+      const formKey = cands.get(cid).formKey;
+      const sameForm = nonEmpty(formKey) && Object.keys({ ...listed, ...published }).sort().find(other => other !== cid &&
+        (published[other]?.formKey === formKey || unresolvedOf(listed, other).some(([, v]) => v?.formKey === formKey)));
       let judged;
       try {
         judged = await judge(dir, today, cands.get(cid), cid);
@@ -238,6 +261,11 @@ async function main() {
       }
       const { why, draft } = judged;
       if (why) continue;
+      if (sameForm) {
+        console.error(`${cid}: not publishable, a copy of the same form, ${sameForm}, was ${published[sameForm] ? "published" : "issued and is unresolved"} in this run`);
+        held[cid] = { duplicates: sameForm, fingerprint: draftFingerprint(draft.event) };
+        continue;
+      }
       const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
       if (duplicate) {
         console.error(`${cid}: duplicates ${duplicate[0]} in this run`);
@@ -248,7 +276,8 @@ async function main() {
       const fingerprint = draftFingerprint(draft.event);
       // Every version ever listed stays, so `record` can name the one that was actually sent.
       // Listing a version again (even one whose create failed) makes its create outstanding again.
-      listed[cid] = { ...(isObject(listed[cid]) ? listed[cid] : {}), [fingerprint]: { summary: draft.event.summary, startTime: draft.event.startTime } };
+      listed[cid] = { ...(isObject(listed[cid]) ? listed[cid] : {}),
+        [fingerprint]: { summary: draft.event.summary, startTime: draft.event.startTime, ...nonEmpty(formKey) ? { formKey } : {} } };
       out.push({ id: cid, args: createArgs(draft.event), fingerprint });
     }
     await writeFile(listedPath, JSON.stringify(listed, null, 2));
@@ -264,7 +293,8 @@ async function main() {
     const sent = (await readRunState(dir, "listed.json"))[id]?.[fingerprint];
     if (!isObject(sent) || typeof sent.summary !== "string" || typeof sent.startTime !== "string")
       throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
-    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint };
+    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint,
+      ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {} };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
     return;
@@ -282,6 +312,19 @@ async function main() {
     listed[id][fingerprint] = { ...sent, failed: new Date().toISOString() };
     await writeFile(listedPath, JSON.stringify(listed, null, 2));
     console.log(`recorded the failed create of ${id}`);
+    return;
+  }
+
+  if (cmd === "unresolved") {
+    const listed = await readJson(path.join(dir, "listed.json"), {});
+    if (!isObject(listed)) throw new Error(`${path.join(dir, "listed.json")}: is not a JSON object`);
+    const out = [];
+    for (const cid of Object.keys(listed).sort()) {
+      if (published[cid]) continue;
+      for (const [fingerprint, v] of unresolvedOf(listed, cid))
+        out.push({ id: cid, fingerprint, summary: v?.summary, startTime: v?.startTime });
+    }
+    console.log(JSON.stringify(out, null, 2));
     return;
   }
 
