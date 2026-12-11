@@ -1,6 +1,6 @@
 # La Garriga: history scoping survey
 
-Research date: 2026-12-11. Every fact below comes from a page or PDF that was opened during this survey. Quotes are verbatim from the source and in its own language (mostly Catalan). Paraphrases are marked "para.".
+Research date: 2026-12-11. Every fact below comes from a page or PDF that was opened during this survey, except entries marked "search summary only" or "not opened": those are leads, not facts, and must be opened and verified before any use. Quotes are verbatim from the source and in its own language (mostly Catalan). Paraphrases are marked "para.".
 
 Source tags used repeatedly:
 - **[GEC]** Gran Enciclopèdia Catalana, "la Garriga": https://www.enciclopedia.cat/EC-GEC-0029246

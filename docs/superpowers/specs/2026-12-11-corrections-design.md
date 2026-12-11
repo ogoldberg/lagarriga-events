@@ -25,25 +25,27 @@ Let visitors tell us when something on the site is wrong: an event on the calend
 - (b) The agent handles everything: no work for the owner, but history changes without a person looking.
 - (c) **Chosen by the owner:** the mix above.
 
+Owner decisions of 2026-12-11: owner handoffs go to a private repository, never this public one; a confirmed cancellation relabels the event (title parts prefixed `CANCELLED: ` / `CANCEL·LAT: ` / `CANCELADO: ` and a first description line with the source link) instead of deleting it; a report on one date of a repeating event fixes only that occurrence unless the source page says the whole series changed.
+
 ## How it works
 
 ### Form and API
 
 - Reuses the "propose an event" machinery: BotID, the minimum form age, per-IP and global caps, the private Blob store and the same validation style. A new endpoint `api/report.js` stores records under `reports/` (separate caps, e.g. 5 per IP per day, 300 pending).
-- Event report fields: the event (its UID and start, filled in by the page), what is wrong (required text), the correct information (optional), a source link (optional).
+- Event report fields: the occurrence, filled in by the page as the event's UID plus the occurrence's original start (for a repeating event its recurrence id, which stays the same when one date is moved; `api/events.js` adds it to each item) and the start shown; what is wrong (required text), the correct information (optional), a source link (optional). The ingester resolves UID + original start to the calendar's writable instance id through the connector; a target that does not resolve to exactly one occurrence goes to the owner.
 - History report fields: the chapter (filled in by the page), what is wrong (required), a source link (required, checked as a public http(s) URL the same way submission links are).
 
 ### Daily ingester
 
 - `ingest/reports.mjs pull <RUN>` reads pending reports into the run directory (same consistent-read and per-record error handling as submissions).
-- **Event report:** a sub-agent (instructions in `ingest/REPORTS.md`) compares the report with the event's `[meta] source:` page and the calendar. If the source page confirms a change (new date or time, venue, cancellation), it prepares an update or cancellation; a separate fresh reviewer approves it, and the gate applies it through the Google Calendar connector, like new events. If the event has no source page, or the page does not confirm the report, the report goes to the owner.
-- **History report:** the agent opens the cited source, checks the claim, and if it holds, opens a GitHub pull request with the corrected text in all three languages and the new or changed note. The owner merges it, or not; a merge does not deploy by itself (deploys stay manual).
-- **Reports for the owner** become one GitHub issue each in the repository (title, what was reported, the event or chapter, why the agent did not act). GitHub emails the owner. The agent closes nothing itself.
-- Processed reports are deleted from the store, as submissions are; the run summary lists them.
+- **Event report:** a sub-agent (instructions in `ingest/REPORTS.md`) compares the report with the event's `[meta] source:` page and the calendar. If the source page confirms a change (new date or time, venue, cancellation), it prepares a fix naming: the target occurrence's writable event id, the operation (update or cancel), the scope (this occurrence, or the whole series only when the source page says the series changed), the event's revision as read (its `etag`/`updated`), and the new fields. A separate fresh reviewer approves that whole fix by fingerprint, and the gate applies it through the Google Calendar connector only if it rereads the target and its revision is unchanged. If the event has no source page, the page does not confirm the report, the target cannot be matched to exactly one occurrence, or the revision changed since review, the report goes to the owner.
+- **History report:** the agent opens the cited source, checks the claim, and if it holds, opens a GitHub pull request that keeps the page's evidence chain whole: the new or changed fact in `docs/history/facts.json` with its verbatim passage, any new source in `sources.json`, a fresh independent verifier's check of that fact (recorded in `docs/history/verification.md`, `verified: true` only after it), the corrected text and notes in all three languages, and `public/history.html` rebuilt by `npm run history` (the build check fails if it does not match the inputs). The owner merges it, or not; a merge does not deploy by itself (deploys stay manual).
+- **Reports for the owner** become one issue each in a **private** GitHub repository (`ogoldberg/lagarriga-reports`, chosen by the owner on 2026-12-11; GitHub emails the owner), titled with the report id so a retry finds it, carrying what was reported, the event or chapter, and why the agent did not act. This repository is public: visitor text, links and anything that could identify a person never go into a public issue, a pull request description or a commit. A history correction PR quotes only the cited source, never the report. The agent closes nothing itself.
+- **Report outcomes.** A report is terminal only after a durable outcome is recorded: the calendar fix applied (confirmed by rereading the event), the history PR opened, or the owner handoff created; or it was a duplicate of a report already handled. Each outcome carries the report id (in the fix's `[meta]`, the PR body and the handoff), so a retry first looks for an existing outcome with that id and does not apply or file twice. Only terminal reports are deleted from the store, conditional on the ETag read (as submissions are). A report whose calendar write, PR or handoff failed stays pending for the next run, and the run summary lists it as failed with the reason.
 
 ### Checks
 
-- Tests for `api/report.js` validation and caps, `reports.mjs` pull/done, and the gate's handling of approved event fixes (an update is applied only with a matching reviewer fingerprint, as for new events).
+- Tests for `api/report.js` validation and caps, `reports.mjs` pull/done, and the gate's handling of approved event fixes: an update is applied only with a matching reviewer fingerprint covering target, operation, scope, revision and fields; cancelling one moved occurrence of a series leaves the series and its other dates unchanged; an edit to the event after review (revision changed) stops the write and sends the report to the owner; a failed write keeps the report pending; a retry after a crash finds the existing outcome by report id and does not repeat it.
 
 ## Left to the builder
 
@@ -52,4 +54,5 @@ Let visitors tell us when something on the site is wrong: an event on the calend
 
 ## Owner setup needed
 
-- The daily ingest task needs GitHub access (to open issues and PRs) in its cloud environment, as well as `BLOB_READ_WRITE_TOKEN`.
+- The owner creates the private repository `ogoldberg/lagarriga-reports`.
+- The daily ingest task needs GitHub access (to open PRs here and issues in the private `lagarriga-reports` repository) in its cloud environment, as well as `BLOB_READ_WRITE_TOKEN`.

@@ -65,7 +65,7 @@
    {"type": "figure", "image": "doma-tower"}
  ]}
 ```
-`history/content/overview.json`: `{"title": {..}, "intro": {..}, "notes": {..}, "blocks": [..same p/ul only..], "timeline": [{"year": "966", "chapter": "medieval", "text": {"en": "... {a}", ..}}]}`; timeline markers resolve against the overview's `notes`.
+`history/content/overview.json`: `{"title": {..}, "intro": {..}, "notes": {..}, "blocks": [..same p/ul only..], "timeline": [{"year": "966", "chapter": "medieval", "text": {"en": "... {a}", ..}}]}`; the intro and timeline markers resolve against the overview's `notes`. The overview's order, for both validation and note numbering, is: intro, then blocks, then timeline (the order the page shows them).
 
 Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (book titles). Everything else is literal text and is escaped.
 
@@ -99,9 +99,10 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
   - `timeline points at a missing chapter` -> `/timeline.*chapter/`
   - `figure with unknown image` -> `/unknown image/`
   - `lists need notes per item` (a `ul` item without marker) -> `/item 0.*no note/`
+  - `overview intro needs a note` (strip markers from the intro's ca text) -> `/intro.*ca.*no note/`
 
 - [ ] **Step 2: Run** `node --test test/history-validate.test.mjs`. Expected: FAIL, module not found.
-- [ ] **Step 3: Implement** `load.mjs` (reads JSON with `fs.readFileSync`, chapter files matched by `/^\d\d-[a-z0-9-]+\.json$/`, a JSON parse error rethrown with the file name) and `validate.mjs` (pure; collects every error rather than stopping at the first). h3 and figure blocks need no notes; p, ul items and timeline text need at least one marker per language and the same marker set in every language.
+- [ ] **Step 3: Implement** `load.mjs` (reads JSON with `fs.readFileSync`, chapter files matched by `/^\d\d-[a-z0-9-]+\.json$/`, a JSON parse error rethrown with the file name) and `validate.mjs` (pure; collects every error rather than stopping at the first). h3 and figure blocks need no notes; p, ul items, the overview intro and timeline text need at least one marker per language and the same marker set in every language.
 - [ ] **Step 4: Run** `npm test`. Expected: all pass.
 - [ ] **Step 5: Commit** `Add the history content loader and validator`.
 
@@ -118,7 +119,7 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
 
 Rendering decisions:
 - Each p/li/h3/title/caption is emitted once per language as sibling elements with `data-lang="xx" lang="xx"`. CSS shows only `html[data-show=xx] [data-lang=xx]`; `<html lang="en" data-show="en">` is the no-JS default.
-- Markers become `<sup class="nref"><a href="#<chapter>-n<k>">k</a></sup>`. `k` counts per chapter (overview uses id `overview`), by first appearance in the English text of that chapter, blocks in order. A repeated key reuses its number.
+- Markers become `<sup class="nref"><a href="#<chapter>-n<k>">k</a></sup>`. `k` counts per chapter (overview uses id `overview`), by first appearance in the English text of that chapter, blocks in order; in the overview the intro comes first and the timeline last. A repeated key reuses its number, and a note cited only in the timeline still gets a number and a notes entry.
 - After each chapter: `<ol class="notes">`, one `<li id="<chapter>-n<k>">` per note: the locator per language, then a link `<a href="#src-<sourceId>">` to the source list.
 - Chapter: `<section class="chapter" id="<id>">` with `<h2>` titles. Overview first (`id="overview"`) with the timeline strip as an `<ol class="timeline">` of `<li><a href="#<chapter>">year</a> text</li>`, then a chapter table of contents.
 - Figures: one `<img src="/history/img/<file>" loading="lazy" width height alt="<en alt>" data-alt-ca data-alt-es>`; captions per language; a credit line `Author, <a href=licenceUrl>licence</a>, <a href=sourceUrl>source</a>`.
@@ -131,6 +132,7 @@ Rendering decisions:
   - `every internal link resolves`: collect all `href="#x"` and all `id="x"`; every href target exists.
   - `each chapter is a section with its anchor and three titles`: `id="war"` present; inside it `<h2` with `data-lang="en"`, `"ca"`, `"es"`.
   - `numbers notes by first appearance in English`: fixture paragraph en `A {b} B {a}`, ca `A {a} B {b}`; in the rendered `war` section the en paragraph shows `>1<` before `>2<` linking `#war-n1` for b; the ca paragraph links `{a}` to `#war-n2`.
+  - `overview intro and timeline notes`: an intro marker links to `#overview-n1` in all three languages; a note cited only in the timeline links to an existing `#overview-n<k>` entry in all three languages.
   - `reuses one number for a repeated note`: `{a}` in two paragraphs -> exactly one `id="war-n1"`, two `href="#war-n1"` per language.
   - `escapes text and attributes`: fixture text `l'Església & <b>Doma</b>` renders as `l&#39;Església &amp; &lt;b&gt;Doma&lt;/b&gt;`; source URL `https://cdh.lagarriga.cat/x/14_El%20termalisme%20i%20l%27evoluci%C3%B3.pdf?a=1&b=2` appears as `href="https://cdh.lagarriga.cat/x/14_El%20termalisme%20i%20l%27evoluci%C3%B3.pdf?a=1&amp;b=2"`.
   - `italics`: `*Història de la Garriga*` -> `<em>Història de la Garriga</em>`.
