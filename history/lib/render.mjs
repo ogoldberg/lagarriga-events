@@ -1,0 +1,227 @@
+import { readFileSync } from "node:fs";
+import { LANGS, markers } from "./validate.mjs";
+
+const css = readFileSync(new URL("../page.css", import.meta.url), "utf8");
+const page = readFileSync(new URL("../page.js", import.meta.url), "utf8");
+
+const labels = {
+  events: { en: "Events", ca: "Agenda", es: "Agenda" },
+  chapters: { en: "Chapters", ca: "Capítols", es: "Capítulos" },
+  sources: { en: "Sources", ca: "Fonts", es: "Fuentes" },
+  credits: { en: "Image credits", ca: "Crèdits de les imatges", es: "Créditos de las imágenes" },
+  source: { en: "source", ca: "font", es: "fuente" },
+};
+
+const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escape = (value) => String(value).replace(/[&<>"']/g, (char) => entities[char]);
+const langAttrs = (lang) => `data-lang="${escape(lang)}" lang="${escape(lang)}"`;
+const link = (href, text) => `<a href="${escape(href)}">${text}</a>`;
+
+function translations(tag, text, format = inline) {
+  return LANGS.map((lang) => `<${tag} ${langAttrs(lang)}>${format(text[lang])}</${tag}>`).join("\n");
+}
+
+function inline(text, noteRef) {
+  const format = (part) => {
+    const escaped = escape(part);
+    return noteRef ? escaped.replace(/\{([a-z0-9]+)\}/g, (_, key) => noteRef(key)) : escaped;
+  };
+  return text.split(/\*([^*]+)\*/g).map((part, index) =>
+    index % 2 ? `<em>${format(part)}</em>` : format(part)
+  ).join("");
+}
+
+function imageCredit(image) {
+  const sourceLinks = LANGS.map((lang) =>
+    `<a href="${escape(image.sourceUrl)}" ${langAttrs(lang)}>${escape(labels.source[lang])}</a>`
+  ).join("");
+  return `${escape(image.author)}, ${link(image.licenceUrl, escape(image.licence))}, ${sourceLinks}`;
+}
+
+function figure(image) {
+  const alts = LANGS.map((lang) => `data-alt-${lang}="${escape(image.alt[lang])}"`).join(" ");
+  return `<figure>
+<img src="/history/img/${escape(encodeURIComponent(image.file))}" loading="lazy" width="${escape(image.width)}" height="${escape(image.height)}" alt="${escape(image.alt.en)}" ${alts}>
+<figcaption>
+${translations("span", image.caption)}
+<div class="credit">${imageCredit(image)}</div>
+</figcaption>
+</figure>`;
+}
+
+function noteNumbers(blocks, timeline = []) {
+  const numbers = new Map();
+  const texts = blocks.flatMap((block) => {
+    if (block.type === "ul") return block.items;
+    if (block.type === "figure") return [];
+    return [block.text];
+  });
+  for (const { en } of [...texts, ...timeline.map(({ text }) => text)]) {
+    for (const key of markers(en)) {
+      if (!numbers.has(key)) numbers.set(key, numbers.size + 1);
+    }
+  }
+  return numbers;
+}
+
+export function renderHistory({ overview, chapters, sources, images }) {
+  const citedSources = new Set();
+  const usedImages = new Set();
+
+  function chapter(id, { title, intro, blocks, notes, timeline }) {
+    const numbers = noteNumbers(blocks, timeline);
+    const noteId = (number) => `${id}-n${number}`;
+    const format = (text) => inline(text, (key) => {
+      const number = numbers.get(key);
+      return `<sup class="nref">${link(`#${noteId(number)}`, number)}</sup>`;
+    });
+
+    const body = blocks.map((block) => {
+      switch (block.type) {
+        case "p":
+        case "h3":
+          return translations(block.type, block.text, format);
+        case "ul":
+          return `<ul>\n${block.items.map((item) => translations("li", item, format)).join("\n")}\n</ul>`;
+        case "figure":
+          usedImages.add(block.image);
+          return figure(images.get(block.image));
+      }
+    }).join("\n");
+
+    const timelineHtml = timeline?.map(({ year, chapter, text }) =>
+      LANGS.map((lang) =>
+        `<li ${langAttrs(lang)}>${link(`#${chapter}`, escape(year))} ${format(text[lang])}</li>`
+      ).join("\n")
+    ).join("\n");
+
+    const entries = Array.from(numbers, ([key, number]) => {
+      const { source, locator } = notes[key];
+      citedSources.add(source);
+      const locators = translations("span", locator).replaceAll("\n", " ");
+      return `<li id="${escape(noteId(number))}">${locators} ${link(`#src-${source}`, inline(sources.get(source).title))}</li>`;
+    }).join("\n");
+
+    return `<section class="chapter" id="${escape(id)}">
+${translations("h2", title)}
+${intro ? `${translations("p", intro)}\n` : ""}${body}
+${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="notes">${entries ? `\n${entries}\n` : ""}</ol>
+</section>`;
+  }
+
+  const overviewHtml = chapter("overview", overview);
+  const chaptersHtml = chapters.map((entry) => chapter(entry.id, entry)).join("\n");
+  const contents = chapters.map(({ id, title }) =>
+    LANGS.map((lang) => `<li ${langAttrs(lang)}>${link(`#${id}`, inline(title[lang]))}</li>`).join("\n")
+  ).join("\n");
+
+  const sourceList = Array.from(citedSources, (id) => sources.get(id))
+    .sort((a, b) => a.title.localeCompare(b.title, "en"))
+    .map(({ id, author, title, publisher, year, url }) => {
+      const details = [author, title, publisher, year].filter(Boolean).map((part) => inline(String(part)));
+      return `<li id="src-${escape(id)}">${details.join(", ")}. ${link(url, escape(url))}</li>`;
+    }).join("\n");
+
+  const credits = Array.from(usedImages, (id) => {
+    const image = images.get(id);
+    return `<li>${translations("span", image.caption)} <span class="credit">${imageCredit(image)}</span></li>`;
+  }).join("\n");
+
+  const backLinks = LANGS.map((lang) =>
+    `<a class="subtop" href="/" ${langAttrs(lang)}>${escape(labels.events[lang])}</a>`
+  ).join("\n");
+  const buttons = LANGS.map((lang) =>
+    `<button type="button" data-l="${lang}" aria-pressed="${lang === "en"}">${lang.toUpperCase()}</button>`
+  ).join("");
+
+  return `<!DOCTYPE html>
+<html lang="en" data-show="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(overview.title.en.replace(/\*([^*]+)\*/g, "$1"))}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#13392f">
+${posthog}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+${css.trimEnd()}
+</style>
+</head>
+<body>
+<header class="band">
+${scene}
+  <div class="wrap">
+    <div>
+${translations("h1", overview.title)}
+${backLinks}
+    </div>
+    <div class="langs" role="group" aria-label="Language" translate="no">${buttons}</div>
+  </div>
+</header>
+<main class="band wrap history">
+${overviewHtml}
+<nav>
+${translations("h2", labels.chapters)}
+<ul>
+${contents}
+</ul>
+</nav>
+${chaptersHtml}
+<section id="sources">
+${translations("h2", labels.sources)}
+<ol>
+${sourceList}
+</ol>
+</section>
+<section id="credits">
+${translations("h2", labels.credits)}
+<ul>
+${credits}
+</ul>
+</section>
+</main>
+<script>
+${page.trimEnd()}
+</script>
+</body>
+</html>
+`;
+}
+
+const posthog = `<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
+posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+  api_host: "https://us.i.posthog.com",
+  cookieless_mode: "always",
+  person_profiles: "identified_only",
+  autocapture: false,
+  disable_session_recording: true,
+  capture_pageview: true,
+  capture_pageleave: true
+});
+</script>`;
+
+// Scene: Montseny ridges, the town, La Doma's bell tower
+const scene = (() => {
+  let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  const ridge = (y, amp, step) => { let d = `M0 330 L0 ${y}`; for (let x = 0; x <= 1440; x += step) d += ` L${x} ${(y - amp * (0.5 + 0.5*Math.sin(x/230 + y)) - rnd()*amp*0.5).toFixed(1)}`; return d + " L1440 330Z"; };
+  let houses = "";
+  for (let x = -20; x < 1460; x += 34 + rnd()*30) { const w = 30 + rnd()*36, h = 18 + rnd()*34; houses += `<rect x="${x.toFixed(0)}" y="${(300-h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h+40).toFixed(0)}"/><path d="M${(x-3).toFixed(0)} ${(300-h).toFixed(0)} l${(w/2+3).toFixed(0)} -12 l${(w/2+3).toFixed(0)} 12Z"/>`; if (rnd() > .45) houses += `<rect x="${(x+w*.35).toFixed(0)}" y="${(300-h+10).toFixed(0)}" width="5" height="7" fill="#f2b632" opacity=".85"/>`; }
+  return `<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 330">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
+  <rect width="1440" height="330" fill="url(#sky)"/>
+  <g id="sunG"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
+  <path d="${ridge(190,60,40)}" fill="#5f9a7c" opacity=".55"/>
+  <path d="${ridge(225,45,30)}" fill="#2f6b55"/>
+  <path d="${ridge(262,26,24)}" fill="#1f5242"/>
+  <g fill="#0f2c24">${houses}
+    <rect x="300" y="196" width="26" height="110"/><path d="M296 198 l17 -30 l17 30Z"/><rect x="308" y="214" width="10" height="16" fill="#1d4b3f"/>
+    <rect x="262" y="250" width="70" height="60"/><path d="M258 252 l39 -22 l39 22Z"/></g>
+  <rect y="306" width="1440" height="24" fill="#0f2c24"/></svg>`;
+})();

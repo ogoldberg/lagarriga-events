@@ -8,8 +8,8 @@ export function markers(text) {
   return Array.from(text.matchAll(/\{([a-z0-9]+)\}/g), (match) => match[1]);
 }
 
-export function validateHistory({ overview, chapters, sources, images, facts }, { imageExists }) {
-  const errors = [];
+export function validateHistory({ overview, chapters, sources, images, facts, loadErrors = [] }, { imageExists }) {
+  const errors = [...loadErrors];
   const chapterIds = new Set();
 
   function checkTranslations(text, location, checkText) {
@@ -26,6 +26,7 @@ export function validateHistory({ overview, chapters, sources, images, facts }, 
   }
 
   for (const [id, source] of sources) {
+    if (!hasText(source?.title)) errors.push(`sources.json source ${id}: missing title`);
     if (!isHttps(source?.url)) errors.push(`sources.json source ${id}: url must be https`);
   }
 

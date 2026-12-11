@@ -5,6 +5,7 @@
   "description": "Agenda La Garriga: public site for the La Garriga Events Google calendar",
   "scripts": {
     "test": "node --test test/*.test.mjs ingest/*.test.mjs",
+    "history": "node scripts/build-history.mjs",
     "build": "mkdir -p dist && cp -R public/. dist && echo 'export {initBotId} from \"botid/client/core\"' | esbuild --bundle --platform=browser --format=esm --outfile=dist/botid-client.js"
   },
   "dependencies": {

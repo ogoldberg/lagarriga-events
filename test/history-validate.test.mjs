@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadHistory } from "../history/lib/load.mjs";
@@ -29,6 +30,28 @@ test("JSON parse errors name the input file", () => {
   assert.throws(() => loadHistory(dir, badJson), { message: /doma-tower\.jpg/ });
 });
 
+for (const [file, id] of [
+  ["sources.json", "crat2022"],
+  ["images.json", "doma-tower"],
+  ["facts.json", "F-war-record"],
+]) {
+  test(`duplicate id in ${file} names the file and id`, (t) => {
+    const scratch = mkdtempSync(join(tmpdir(), "history-validate-"));
+    t.after(() => rmSync(scratch, { recursive: true, force: true }));
+    cpSync(dir, scratch, { recursive: true });
+    const path = join(scratch, file);
+    const entries = JSON.parse(readFileSync(path, "utf8"));
+    entries.push(entries.find((entry) => entry.id === id));
+    writeFileSync(path, JSON.stringify(entries));
+
+    const errors = validate(loadHistory(scratch, join(scratch, "facts.json")));
+    assert.equal(errors.length, 1);
+    assert.ok(errors[0].includes(file));
+    assert.ok(errors[0].includes(id));
+    assert.match(errors[0], /duplicate/);
+  });
+}
+
 test("LANGS and markers preserve the supported order", () => {
   assert.deepEqual(LANGS, ["en", "ca", "es"]);
   assert.deepEqual(markers("{b2} *title* {a} {b2} {A} {a-b} {}"), ["b2", "a", "b2"]);
@@ -50,6 +73,7 @@ const cases = [
   ["unverified fact", ({ facts }) => { facts.get("F-war-record").verified = false; }, /F-.*not verified/],
   ["fact from another source", ({ facts }) => { facts.get("F-war-record").source = "crat2022"; }, /F-.*source.*does not match/],
   ["fact without a passage", ({ facts }) => { facts.get("F-war-record").passage = " "; }, /F-.*passage/],
+  ["source without a title", ({ sources }) => { delete sources.get("costhuma2024").title; }, /sources\.json.*costhuma2024.*missing title/],
   ["source url not https", ({ sources }) => { sources.get("costhuma2024").url = "http://example.com"; }, /sources.*https/],
   ["image without licence", ({ images }) => { delete images.get("doma-tower").licence; }, /images.*licence/],
   ["image alt missing ca", ({ images }) => { delete images.get("doma-tower").alt.ca; }, /images.*alt.*ca/],

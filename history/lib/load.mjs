@@ -12,10 +12,16 @@ function readJson(file) {
   }
 }
 
-function indexJson(file) {
+function indexJson(file, errors) {
   const entries = readJson(file);
   if (!Array.isArray(entries)) throw new TypeError(`${file}: expected an array`);
-  return new Map(entries.map((entry) => [entry?.id, entry]));
+  const index = new Map();
+  for (const entry of entries) {
+    const id = entry?.id;
+    if (index.has(id)) errors.push(`${file}: duplicate id ${id}`);
+    index.set(id, entry);
+  }
+  return index;
 }
 
 export function loadHistory(dir, factsPath) {
@@ -25,11 +31,14 @@ export function loadHistory(dir, factsPath) {
     .map((entry) => readJson(join(chaptersDir, entry.name)))
     .sort((a, b) => a?.order - b?.order);
 
-  return {
+  const loadErrors = [];
+  const content = {
     overview: readJson(join(dir, "overview.json")),
     chapters,
-    sources: indexJson(join(dir, "sources.json")),
-    images: indexJson(join(dir, "images.json")),
-    facts: indexJson(factsPath),
+    sources: indexJson(join(dir, "sources.json"), loadErrors),
+    images: indexJson(join(dir, "images.json"), loadErrors),
+    facts: indexJson(factsPath, loadErrors),
   };
+  if (loadErrors.length) content.loadErrors = loadErrors;
+  return content;
 }
