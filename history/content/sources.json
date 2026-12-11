@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "g1-gec-garriga",
+  "title": "la Garriga",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/EC-GEC-0029246",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g1-cr-doma",
+  "title": "Sant Esteve de la Doma (la Garriga), Catalunya Romànica",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/catalunya-romanica/sant-esteve-de-la-doma-la-garriga",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g1-cr-cami",
+  "title": "Santa Maria del Camí (la Garriga), Catalunya Romànica",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/catalunya-romanica/santa-maria-del-cami-la-garriga",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g1-cr-rosanes",
+  "title": "Casal fortificat de Rosanes (la Garriga), Catalunya Romànica",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/catalunya-romanica/casal-fortificat-de-rosanes-la-garriga",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g1-gec-moragues",
+  "title": "El general Moragues i els vigatans (Història. Política, societat i cultura dels Països Catalans)",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/historia.-politica-societat-i-cultura-dels-paisos-catalans/el-general-moragues-i-els-vigatans",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g1-crat2022",
+  "title": "Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022",
+  "author": "CRAT Conservació i Restauració (Isabel Parra Alé, dir.)",
+  "publisher": "Ajuntament de la Garriga, Centre de Documentació Històrica",
+  "year": "2023",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/MEM%C3%92RIA%20%20INTERVENCI%C3%93%20DE%20MANTENIMENT%20AL%20JACIMENT%20DE%20LA%20VIL%C2%B7LA%20ROMANA%20DE%20CAN%20TERRERS.%20LA%20GARRIGA%202022.pdf",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g1-doma2008",
+  "title": "Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)",
+  "author": "Òscar Matas Pareja; Jordi Roig Buxó (Arqueologia i Patrimoni ARRAGO)",
+  "publisher": "Ajuntament de la Garriga, Centre de Documentació Històrica",
+  "year": "2008",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2016-06/5_Sant%20Esteve%20de%20la%20Doma_maig%202008.pdf",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g1-secreta",
+  "title": "La Garriga Secreta (itinerari: La Garriga rural)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2016",
+  "url": "https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g1-blanc1977",
+  "title": "El Balneario Blancafort de La Garriga (informe)",
+  "author": "Comissió de Defensa del Patrimoni Arquitectònic, Delegació de Barcelona",
+  "publisher": "Cuadernos de Arquitectura y Urbanismo (hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "1977",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/3_El_Balneario_Blancafort_de_La_Garriga.pdf",
+  "lang": "es",
+  "kind": "heritage"
+ },
+ {
+  "id": "g1-mauri-v1r2",
+  "title": "Història de la Garriga, volum I (part 2 of the digitised copy)",
+  "author": "Josep Maurí i Serra",
+  "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+  "year": "1949",
+  "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v1r2@amatller.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-mauri-v2r1",
+  "title": "Història de la Garriga, volum II (part 1 of the digitised copy)",
+  "author": "Josep Maurí i Serra",
+  "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+  "year": "1953",
+  "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v2r1@amatller.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-mauri-v2r2",
+  "title": "Història de la Garriga, volum II (part 2 of the digitised copy)",
+  "author": "Josep Maurí i Serra",
+  "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+  "year": "1953",
+  "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v2r2@amatller.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-mauri-v2r3",
+  "title": "Història de la Garriga, volum II (part 3 of the digitised copy)",
+  "author": "Josep Maurí i Serra",
+  "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+  "year": "1953",
+  "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v2r3@amatller.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-mauri-v3r1",
+  "title": "Història de la Garriga, volum III (part 1 of the digitised copy)",
+  "author": "Josep Maurí i Serra",
+  "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+  "year": "1954",
+  "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r1@amatller.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-llac-intro",
+  "title": "Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga",
+  "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+  "publisher": "Centre de Documentació Històrica de la Garriga",
+  "year": null,
+  "url": "https://cdh.lagarriga.cat/contingut/introduccio-la-recerca-dels-paisatges-garriguencs-desapareguts-el-llac-de-la-garriga",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-llac-llac",
+  "title": "El llac de la Garriga (A la recerca de paisatges garriguencs desapareguts)",
+  "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+  "publisher": "Centre de Documentació Històrica de la Garriga",
+  "year": null,
+  "url": "https://cdh.lagarriga.cat/contingut/el-llac-de-la-garriga",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-llac-plana",
+  "title": "La plana al·luvial entre l'edat mitjana i l'edat moderna (segles X-XVIII)",
+  "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+  "publisher": "Centre de Documentació Històrica de la Garriga",
+  "year": null,
+  "url": "https://cdh.lagarriga.cat/contingut/la-plana-alluvial-entre-ledat-mitjana-i-ledat-moderna-segles-x-xviii",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-llac-horta",
+  "title": "El gran moment de l'horta garriguenca (c.1750-1850)",
+  "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+  "publisher": "Centre de Documentació Històrica de la Garriga",
+  "year": null,
+  "url": "https://cdh.lagarriga.cat/contingut/el-gran-moment-de-lhorta-garriguenca-c1750-1850",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-geot1988",
+  "title": "Aproximación a la anomalía geotérmica de La Garriga - Samalús (Vallès - Penedès)",
+  "author": "M. Fernández; E. Banda",
+  "publisher": "Acta Geologica Hispanica 23 (1), pp. 1-20 (hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "1988",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/1_Aproximacion_a_la_anomalia_geotermica_de_La_Garriga-Samalus.pdf",
+  "lang": "es",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-riu2006",
+  "title": "El riu Congost: ecologia i conservació d'un ecosistema «més estable»",
+  "author": null,
+  "publisher": "Anuari del Centre d'Estudis de Granollers (hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "2006",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/El_riu_Congost_ecologia_i_conservacio_dun_ecosistema_mes_estable.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-costa2015",
+  "title": "Congost. Un viatge cultural i històric",
+  "author": "Francesc Costa Oller",
+  "publisher": "La història a peu (hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "2015",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Francesc%20Costa%20-%20Congost.%20Un%20viatge%20cultural%20i%20hist%C3%B2ric.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-turon",
+  "title": "Can Terrers abans de Can Terrers",
+  "author": "Ramon Turon",
+  "publisher": "Centre de Documentació Històrica de la Garriga",
+  "year": null,
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/ramon_turon_can_terrers_abans_de_can_terrers.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g1-mev17149",
+  "title": "Fragment of mosaic with the depiction of a female figure (MEV 17149)",
+  "author": null,
+  "publisher": "Museu d'Art Medieval (Museu Episcopal de Vic)",
+  "year": null,
+  "url": "https://museuartmedieval.cat/en/colleccions/archaeology/fragment-of-mosaic-with-the-depiction-of-a-female-figure-mev-17149",
+  "lang": "en",
+  "kind": "heritage"
+ },
+ {
+  "id": "g1-wiki-combat",
+  "title": "Combat del Congost",
+  "author": null,
+  "publisher": "Viquipèdia",
+  "year": null,
+  "url": "https://ca.wikipedia.org/wiki/Combat_del_Congost",
+  "lang": "ca",
+  "kind": "wikipedia"
+ },
+ {
+  "id": "g1-cawiki",
+  "title": "La Garriga",
+  "author": null,
+  "publisher": "Viquipèdia",
+  "year": null,
+  "url": "https://ca.wikipedia.org/wiki/La_Garriga",
+  "lang": "ca",
+  "kind": "wikipedia"
+ },
+ {
+  "id": "g2-molina2001",
+  "title": "El termalisme i l'evolució dels nuclis urbans: el cas de la Garriga (Treballs de la Societat Catalana de Geografia, 51, pp. 99-125)",
+  "author": "Juan José Molina Villar",
+  "publisher": "Societat Catalana de Geografia (copy hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "2001",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2016-06/14_El%20termalisme%20i%20l%27evoluci%C3%B3%20dels%20nuclis%20urbans%20el%20cas%20de%20la%20Garriga.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g2-vinas1997",
+  "title": "El Teatre de la Natura: els modernistes a la Garriga (Lauro: revista del Museu de Granollers, 13)",
+  "author": "Francesc Viñas i Faura",
+  "publisher": "Museu de Granollers (copy hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "1997",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/11_El_Teatre_de_la_Natura_els_modernistes_a_la_Garriga.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g2-cuadernos1975",
+  "title": "La Garriga, vacaciones modernistas (Cuadernos de Arquitectura y Urbanismo, 107; Noticias del Arxiu Històric del COAC)",
+  "author": null,
+  "publisher": "Col·legi d'Arquitectes de Catalunya i Balears (copy hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "1975",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/2_La_Garriga_vacaciones_modernistas.pdf",
+  "lang": "es",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-cantarell2000",
+  "title": "El pont del ferrocarril de can Palau (la Garriga) (Lauro: revista del Museu de Granollers, 18)",
+  "author": "Cinta Cantarell i Jordi Planas",
+  "publisher": "Museu de Granollers (copy hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "2000",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/12_El_pont_del_ferrocarril_de_can_Palau_la_Garriga.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g2-salvador1994",
+  "title": "Casa Barbey (fitxa, Lauro: revista del Museu de Granollers, 6)",
+  "author": "Montserrat Salvador i Corros",
+  "publisher": "Museu de Granollers (copy hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "1994",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/18_Casa_Barbey.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g2-roquer2018",
+  "title": "La Solfa des de dins. Els secrets del paper perforat per Victoria",
+  "author": "Jordi Roquer González",
+  "publisher": "Ajuntament de la Garriga (Àrea de Patrimoni)",
+  "year": "2018",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g2-carner2013",
+  "title": "Els Suñol i la Garriga. Una petita història per reviure l'oblit",
+  "author": "Alfons Carner i Suñol",
+  "publisher": "Alfons Carner i Suñol (copy hosted by the Centre de Documentació Històrica de la Garriga)",
+  "year": "2013",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2021-11/Els%20Su%C3%B1ol%20a%20la%20Garriga.pdf",
+  "lang": "ca",
+  "kind": "primary"
+ },
+ {
+  "id": "g2-mauri1954",
+  "title": "Història de la Garriga, volum III (digitised edition, part 3 of 3)",
+  "author": "Josep Maurí i Serra",
+  "publisher": "Fundació Maurí; digitised by the Universitat Autònoma de Barcelona (Dipòsit Digital de Documents, Institut Amatller)",
+  "year": "1954",
+  "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g2-gec-raspall",
+  "title": "Manuel Joaquim Raspall i Mayol",
+  "author": null,
+  "publisher": "Gran Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-joaquim-raspall-i-mayol",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g2-gec-mblancafort",
+  "title": "Manuel Blancafort i de Rosselló",
+  "author": null,
+  "publisher": "Gran Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-blancafort-i-de-rossello",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g2-lv1937",
+  "title": "La Vanguardia, 17 September 1937, p. 2 (death notice of Manuel J. Raspall Mayol; Internet Archive copy of the newspaper's archive page)",
+  "author": null,
+  "publisher": "La Vanguardia",
+  "year": "1937",
+  "url": "https://web.archive.org/web/20240409143726/https://hemeroteca-paginas.lavanguardia.com/LVE07/HEM/1937/09/17/LVG19370917-002.pdf",
+  "lang": "es",
+  "kind": "primary"
+ },
+ {
+  "id": "g2-aj-raspall2022",
+  "title": "Jo sóc Raspall. Modernisme del Vallès, 27, 28 i 29 de maig de 2022 (programme leaflet)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2022",
+  "url": "https://www.lagarriga.cat/media/repository/documents/noticies/2022-05/triptic_Llegat_Raspall.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g2-aj-jornades2023",
+  "title": "Jornades Modernistes de la Garriga, del 13 al 15 d'octubre de 2023 (programme)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2023",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2023-10/PROGRAMA_jornadesModernistes_laGarriga.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g2-ipac-384",
+  "title": "Casa Barbey: Inventari del Patrimoni Arquitectònic de Catalunya, card 384 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/384",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-384-proteccions",
+  "title": "Casa Barbey: Inventari del Patrimoni Arquitectònic de Catalunya, card 384 (protection data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/384/proteccions",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-17675-proteccions",
+  "title": "Torre Iris: Inventari del Patrimoni Arquitectònic de Catalunya, card 17675 (protection data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/17675/proteccions",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-17674-proteccions",
+  "title": "La Bombonera: Inventari del Patrimoni Arquitectònic de Catalunya, card 17674 (protection data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/17674/proteccions",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-17676-proteccions",
+  "title": "Casa Barraquer: Inventari del Patrimoni Arquitectònic de Catalunya, card 17676 (protection data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/17676/proteccions",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-17676-autors",
+  "title": "Casa Barraquer: Inventari del Patrimoni Arquitectònic de Catalunya, card 17676 (authorship data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/17676/autors",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28873",
+  "title": "Can Raspall: Inventari del Patrimoni Arquitectònic de Catalunya, card 28873 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/28873",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-32625",
+  "title": "Ponts del ferrocarril de Can Palau i de Gallicant: Inventari del Patrimoni Arquitectònic de Catalunya, card 32625 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/32625",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28904",
+  "title": "Ronda del Carril: Inventari del Patrimoni Arquitectònic de Catalunya, card 28904 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/28904",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-49568",
+  "title": "El Casino: Inventari del Patrimoni Arquitectònic de Catalunya, card 49568 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/49568",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-49568-autors",
+  "title": "El Casino: Inventari del Patrimoni Arquitectònic de Catalunya, card 49568 (authorship data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/49568/autors",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28874",
+  "title": "Casa Agustí Furriols: Inventari del Patrimoni Arquitectònic de Catalunya, card 28874 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/28874",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28874-autors",
+  "title": "Casa Agustí Furriols: Inventari del Patrimoni Arquitectònic de Catalunya, card 28874 (authorship data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/28874/autors",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28826",
+  "title": "Balneari Blancafort: Inventari del Patrimoni Arquitectònic de Catalunya, card 28826 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/28826",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28826-proteccions",
+  "title": "Balneari Blancafort: Inventari del Patrimoni Arquitectònic de Catalunya, card 28826 (protection data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/28826/proteccions",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28826-autors",
+  "title": "Balneari Blancafort: Inventari del Patrimoni Arquitectònic de Catalunya, card 28826 (authorship data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Inventary/28826/autors",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-32559",
+  "title": "Pou Calent: Inventari del Patrimoni Arquitectònic de Catalunya, card 32559 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/32559",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g2-ipac-28878",
+  "title": "Torre Sant Miquel - Julio Marial Tey: Inventari del Patrimoni Arquitectònic de Catalunya, card 28878 (record data)",
+  "author": null,
+  "publisher": "Generalitat de Catalunya, Departament de Cultura (invarquit.cultura.gencat.cat)",
+  "year": null,
+  "url": "https://invarquit.cultura.gencat.cat/api/Card/28878",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g3-costhuma2024",
+  "title": "El Cost humà. La Garriga: relació de les persones mortes a conseqüència de la guerra (revisat gener de 2024)",
+  "author": "Associació La Garriga Secreta (equip dirigit per Joan Garriga i Andreu)",
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2024",
+  "url": "https://www.lagarriga.cat/media/repository//documents/noticies/2024-01/Cost_huma-Guerra-_Revisat_24_gener_de_2024.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-costhuma2022",
+  "title": "El cost humà. La Garriga: relació de les persones mortes a conseqüència de la guerra (febrer de 2022)",
+  "author": "Associació La Garriga Secreta",
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2022",
+  "url": "https://lagarriga.cat/media/repository//documents/noticies/2021-01/Opuscle-Cost_huma-Guerra_22.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-triptic2024",
+  "title": "Actes de commemoració del 85 aniversari del bombardeig i de foment de la pau (programa, gener i febrer de 2024)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2024",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2024-01/TripticBombardeig2024.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2023",
+  "title": "Actes de commemoració del 84 aniversari del bombardeig i de foment de la pau (programa, gener a març de 2023)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2023",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2023-01/TripticBombardeig_def.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2022",
+  "title": "Programa d'actes de commemoració del bombardeig (gener de 2022): La privació de llibertat i els treballs forçats segueixen sent avui, com al 1939, una arma de guerra",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2022",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2022-01/TripticBombardeig_def_baixa.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2020",
+  "title": "Actes de commemoració del 81 aniversari del bombardeig i de foment de la pau (programa, gener a març de 2020)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2020",
+  "url": "https://lagarriga.cat/media/repository//documents/noticies/2020-01/tripticbombardeig_2020_def.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2019",
+  "title": "Actes de commemoració del bombardeig i de foment de la pau (programa, gener a abril de 2019)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2019",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2019-01/tripticbombardeig_baixa_def.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2015",
+  "title": "Actes de commemoració del bombardeig i de foment de la pau (programa, 2015)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2015",
+  "url": "https://www.lagarriga.cat/media/repository//imatges/actualitat/2015-02/1002150225_actesbombardeig.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2014",
+  "title": "Commemoració del 75è aniversari del bombardeig de la Garriga (programa, gener i febrer de 2014)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2014",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/1701141213_dipticprogramaciobombardeig-lagarriga2014.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2010",
+  "title": "Commemoració del 71è aniversari del bombardeig de la Garriga (programa, 28, 29 i 30 de gener de 2010)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2010",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/temes/patrimoni/bombardeig/3009130232_2010.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2008",
+  "title": "Febrer 2008, el mes de la memòria (programa)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2008",
+  "url": "https://lagarriga-prd.diba.cat/media/repository//documents/temes/patrimoni/bombardeig/3009130232_2008.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-rosanes-diba",
+  "title": "Camp d'aviació de Rosanes (fitxa 08005-385, Inventari del Patrimoni Cultural)",
+  "author": "Virgínia Cepero González",
+  "publisher": "Diputació de Barcelona, Patrimoni Cultural",
+  "year": "2009",
+  "url": "https://patrimonicultural.diba.cat/print/pdf/node/40254",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g3-granollers-monument-diba",
+  "title": "Monument a les víctimes de la Guerra Civil (1988), Granollers (fitxa 08096-527)",
+  "author": "Jordi Piñero Subirana",
+  "publisher": "Diputació de Barcelona, Patrimoni Cultural",
+  "year": "2024",
+  "url": "https://patrimonicultural.diba.cat/print/pdf/node/97670",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g3-ebre38-dominguez",
+  "title": "El camp d'aviació de Rosanes i els espais de memòria a l'Alt Congost",
+  "author": "Cristian Domínguez Bolaños",
+  "publisher": "Ebre 38, núm. 5",
+  "year": "2010",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/19_El_camp_daviacio_de_Rosanes_i_els_espais_de_memoria_a_lalt_Congost.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-aerodroms2005",
+  "title": "Els aeròdroms del Vallès Oriental durant la Guerra Civil",
+  "author": "David Gesalí Barrera; Albert Reche Ontillera",
+  "publisher": "Anuari del Centre d'Estudis de Granollers",
+  "year": "2005",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/Els_aerodroms_del_Valles_Oriental_durant_la_Guerra_civil.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-gesali2008",
+  "title": "L'aviació militar al Vallès Oriental durant la Guerra Civil",
+  "author": "David Gesalí",
+  "publisher": "Anuari del Centre d'Estudis de Granollers",
+  "year": "2008",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/Laviacio_militar_al_Valles_Oriental_durant_la_Guerra_civil.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-refugi-hernandez",
+  "title": "El refugi antiaeri de l'estació de la Garriga. Espai museístic",
+  "author": "Francesc Xavier Hernàndez",
+  "publisher": "Eines, hivern 2008",
+  "year": "2008",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/5_El_refugi_antiaeri_de_lestacio_de_la_Garriga.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-comacosta2008",
+  "title": "El projecte museogràfic del refugi antiaeri de l'estació de la Garriga",
+  "author": "Laia Coma Quintana; Enric Costa i Argemí",
+  "publisher": "Ebre 38, núm. 3",
+  "year": "2008",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/4_El_projecte_museografic_del_refugi_antiaeri_de_lestacio_de_la_Garriga.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-xirau2010",
+  "title": "Els refugis antiaeris al Vallès Oriental. La gestió cultural dels espais de la Guerra Civil Espanyola (Treball final de carrera)",
+  "author": "Montserrat Xirau Pena",
+  "publisher": "Universitat Oberta de Catalunya",
+  "year": "2010",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/MontserratXirau_TFC_Els_Refugis_Antiaeris_2.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-bulbena-dietari",
+  "title": "La Guerra Civil a la Garriga (1936-1939). Dietari d'Antoni Bulbena-Tosell (edició i pròleg de Jordi Serra i Massansalvador)",
+  "author": "Antoni Bulbena-Tosell; Jordi Serra i Massansalvador (ed.)",
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2023",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2023-09/AAFF_DIETARI_ANTONI_BULBENA_PDF.pdf",
+  "lang": "ca",
+  "kind": "primary"
+ },
+ {
+  "id": "g3-murs-gesali-iniguez",
+  "title": "La lluita no ha acabat (la Garriga, febrer 2023), text historic del projecte Brigadistes",
+  "author": "David Gesalí Barrera; David Íñiguez Gracia",
+  "publisher": "Murs de Bitàcola",
+  "year": "2023",
+  "url": "https://mursdebitacola.com/portfolio/la-lluita-no-ha-acabat/",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-cuspinera1996",
+  "title": "Casa i hangar Esteve Fernández a la Garriga, 1933",
+  "author": "Lluís Cuspinera i Font",
+  "publisher": "Lauro. Revista del Museu de Granollers, núm. 11",
+  "year": "1996",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/10_Casa_i_hangar_Esteve_Fernandez_a_la_Garriga_1933.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g3-aig-bombardeig",
+  "title": "Espais bombardejats de la Garriga (web El camp d'aviació de Rosanes i els espais de memòria a l'Alt Congost; còpia arxivada a l'Internet Archive, 10/04/2015)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": null,
+  "url": "https://web.archive.org/web/20150410033716/http://www.aviacioiguerra.cat/espais-bombardejats.php",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-aig-camp",
+  "title": "Camp d'aviació de Rosanes (web aviacioiguerra.cat; còpia arxivada a l'Internet Archive, 10/04/2015)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": null,
+  "url": "https://web.archive.org/web/20150410034932/http://www.aviacioiguerra.cat/camp-aviacio.php",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-aig-refugi",
+  "title": "Refugi Antiaeri de l'Estació (web aviacioiguerra.cat; còpia arxivada a l'Internet Archive, 10/04/2015)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": null,
+  "url": "https://web.archive.org/web/20150410033722/http://www.aviacioiguerra.cat/espais.php?id=17",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-nacio-mauthausen2022",
+  "title": "Identifiquen dos veïns més de la Garriga que van morir al camp de Mauthausen",
+  "author": "Jaume Ventura Busquets",
+  "publisher": "NacióDigital (NacióGranollers)",
+  "year": "2022",
+  "url": "https://naciodigital.cat/granollers/societat/identifiquen-dos-veins-mes-de-la-garriga-que-van-morir-al-camp-de-mauthausen.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g3-nacio-adn2016",
+  "title": "Comencen les extraccions d'ADN a La Garriga per trobar familiars desapareguts a la Guerra Civil",
+  "author": null,
+  "publisher": "NacióDigital (NacióGranollers)",
+  "year": "2016",
+  "url": "https://naciodigital.cat/granollers/societat/comencen-les-extraccions-dadn-a-la-garriga-per-trobar-familiars-desapareguts-a-la-guerra-civil.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g3-enwiki-bombing",
+  "title": "Bombing of La Garriga",
+  "author": null,
+  "publisher": "Wikipedia (English)",
+  "year": null,
+  "url": "https://en.wikipedia.org/wiki/Bombing_of_La_Garriga",
+  "lang": "en",
+  "kind": "wikipedia"
+ },
+ {
+  "id": "g4-canluna2015",
+  "title": "Definició de les línies estratègiques i usos culturals de can Luna",
+  "author": "Eugènia Argimon; Xavier Coca (CERC, Diputació de Barcelona)",
+  "publisher": "Ajuntament de la Garriga / Diputació de Barcelona",
+  "year": "2015",
+  "url": "https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-tello-congost",
+  "title": "Looking backwards into a Mediterranean edge environment: Landscape changes in El Congost Valley (Catalonia), 1850-2005",
+  "author": "Enric Tello; Natàlia Valldeperas; Anna Ollés; Joan Marull; Francesc Coll; Paul Warde; Paul Thomas Wilcox",
+  "publisher": "Centre de Documentació Històrica de la Garriga (author's text)",
+  "year": null,
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf",
+  "lang": "en",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g4-lginvisible2021",
+  "title": "La Garriga Invisible: carrer Nord (Pisos del Secretari), projecte",
+  "author": "Adhoc Cultura SL",
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2021",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-nd-moble2011",
+  "title": "Reportatge: El moble de la Garriga, en perill d'extinció",
+  "author": null,
+  "publisher": "NacióDigital (Granollers)",
+  "year": "2011",
+  "url": "https://naciodigital.cat/granollers/societat/reportatge-el-moble-de-la-garriga-en-perill-dextincio.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g4-nd-sati-oct2013a",
+  "title": "La tèxtil Sati s'adjudica els dos oferents i farà fora 169 treballadors",
+  "author": null,
+  "publisher": "NacióDigital (Granollers)",
+  "year": "2013",
+  "url": "https://naciodigital.cat/granollers/societat/la-textil-sati-sadjudica-els-dos-oferents-i-fara-fora-169-treballadors.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g4-nd-sati-oct2013b",
+  "title": "Uns 200 treballadors de la Sati es manifesten a la Garriga contra els 169 acomiadaments",
+  "author": null,
+  "publisher": "NacióDigital (Granollers)",
+  "year": "2013",
+  "url": "https://naciodigital.cat/granollers/societat/uns-200-treballadors-de-la-sati-es-manifesten-a-la-garriga-contra-els-169-acomiadaments.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g4-nd-sati2022",
+  "title": "Els terrenys de la SATI, a la Garriga, acolliran nova indústria",
+  "author": null,
+  "publisher": "NacióDigital (Granollers)",
+  "year": "2022",
+  "url": "https://naciodigital.cat/granollers/societat/els-terrenys-de-la-sati-a-la-garriga-acolliran-nova-industria.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g4-emad2013",
+  "title": "\"EMAD, 25 anys fent projectes\", propera exposició a l'Espai d'Arts de Roca Umbert",
+  "author": null,
+  "publisher": "Ajuntament de Granollers",
+  "year": "2013",
+  "url": "https://www.granollers.cat/printpdf/noticies/cultura/emad-25-anys-fent-projectes-propera-exposici%C3%B3-lespai-darts-roca-umbert",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-piera2005",
+  "title": "El disseny de mobles: reflexions per a una professió",
+  "author": "Mónica Piera Miquel",
+  "publisher": "Estudi del Moble, núm. 2 (via Centre de Documentació Històrica de la Garriga)",
+  "year": "2005",
+  "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/6_El_disseny_de_mobles_reflexions_per_a_una_professio.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g4-botifarra2025",
+  "title": "Modificació de les Bases Reguladores de la Fira de la Botifarra de la Garriga",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2025",
+  "url": "https://lagarriga.cat/media/repository//documents/tramits/comerc/2026/Fira_botifarra/Bases.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-nd-corpus2008",
+  "title": "La Garriga celebra el Corpus optant a ser declarada Festa Tradicional d'Interès Nacional",
+  "author": null,
+  "publisher": "NacióDigital (Granollers)",
+  "year": "2008",
+  "url": "https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g4-pci-montseny-corpus",
+  "title": "Festes, fires i aplecs - Festes de Corpus de la Garriga",
+  "author": null,
+  "publisher": "Diputació de Barcelona, El Patrimoni cultural immaterial del Montseny (inventari)",
+  "year": null,
+  "url": "https://parcs.diba.cat/en/web/el-patrimoni-cultural-immaterial-del-montseny/inventari/detall/-/contingut/29193465/festes-fires-i-aplecs-festes-de-corpus",
+  "lang": "ca",
+  "kind": "heritage"
+ },
+ {
+  "id": "g4-garric136",
+  "title": "El Garric, núm. 136 (juny 2015)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2015",
+  "url": "https://www.lagarriga.cat/media/repository/documents/noticies/2015-06/0206151132_garric136.def21.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-corpus2019",
+  "title": "Corpus la Garriga 2019 (programa)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga / Associació Cultural Corpus la Garriga",
+  "year": "2019",
+  "url": "https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-corpus2022",
+  "title": "Corpus la Garriga 2022 (programa)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga / Associació Cultural Corpus la Garriga",
+  "year": "2022",
+  "url": "https://lagarriga.cat/media/repository/documents/noticies/2022-06/Corpus_lagarriga.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-manyosa2018",
+  "title": "Les danses vives del Vallès",
+  "author": "Tomàs Manyosa i Ribatallada",
+  "publisher": "Fundació Bosch i Cardellach, in El Vallès: Festa, Cultura popular i Patrimoni Cultural Immaterial (UAB DDD)",
+  "year": "2018",
+  "url": "https://ddd.uab.cat/pub/caplli/2018/202229/Manyosa.pdf",
+  "lang": "ca",
+  "kind": "scholarly"
+ },
+ {
+  "id": "g4-commons-gitanes1907",
+  "title": "File:La Garriga - Ball de Gitanes -1907 - Colla del Grans.jpg (scan from La Ilustració Catalana, 1907)",
+  "author": "Jover",
+  "publisher": "Wikimedia Commons",
+  "year": "1907",
+  "url": "https://commons.wikimedia.org/wiki/File:La_Garriga_-_Ball_de_Gitanes_-1907_-_Colla_del_Grans.jpg",
+  "lang": "ca",
+  "kind": "primary"
+ },
+ {
+  "id": "g4-fm2022",
+  "title": "Festa Major la Garriga 2022 (programa)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2022",
+  "url": "https://www.lagarriga.cat/media/repository/documents/noticies/2022-07/Programa_FESTA_MAJOR_La_Garriga_v5_2022_OK.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-garric205",
+  "title": "El Garric, núm. 205 (setembre-octubre 2022): entrevista a Albert Benzekry i Fortuny",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2022",
+  "url": "https://lagarriga.cat/media/repository//elgarric/2022/El_Garric_206_novembre_desembre22_laGarriga_entrevista.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-garric210",
+  "title": "El Garric, núm. 210 (juliol-agost 2023)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2023",
+  "url": "https://lagarriga-prd.diba.cat/media/repository/elgarric/2023/El_Garric_210_juliol_agost23_laGarriga.pdf",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g4-gec-albo",
+  "title": "Núria Albó i Corrons",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-mauri",
+  "title": "Josep Maurí i Serra",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-mauri-i-serra",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-sancho",
+  "title": "Josep Sancho i Marraco",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-sancho-i-marraco",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-dameson",
+  "title": "Andreu Dameson i Aspa",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-benet",
+  "title": "Benet de la Garriga",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/benet-de-la-garriga",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-ablancafort",
+  "title": "Albert Blancafort i París",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/albert-blancafort-i-paris",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-gblancafort",
+  "title": "Gabriel Blancafort i París",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/gabriel-blancafort-i-paris",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-cuspinera",
+  "title": "Lluís Cuspinera i Font",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-cuspinera-i-font",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-budo",
+  "title": "Meritxell Budó i Pla",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/meritxell-budo-i-pla",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-fornells",
+  "title": "Francesc Fornells i Pla",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/francesc-fornells-i-pla",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ },
+ {
+  "id": "g4-gec-sindreu",
+  "title": "Carles Sindreu i Pons",
+  "author": null,
+  "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+  "year": null,
+  "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/carles-sindreu-i-pons",
+  "lang": "ca",
+  "kind": "encyclopedia"
+ }
+]

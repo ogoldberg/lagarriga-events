@@ -1,0 +1,1719 @@
+{
+ "facts": [
+  {
+   "id": "F-war-summer-1936-break",
+   "chapter": "war",
+   "claim": "The summer-resort life of La Garriga broke off abruptly in summer 1936, and its grand summering spaces were taken over by soldiers, refugees, hospitals, unions, political parties and war industries.",
+   "source": "g3-triptic2024",
+   "passage": "Aquesta nova realitat es va trencar en sec l’estiu de 1936, i l’espai fastuós de l’estiueig va ser ocupat per soldats, refugiades, hospitals, sindicats, partits polítics, indústries de guerra, locals populars…",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-war-transformed-town",
+   "chapter": "war",
+   "claim": "Over the 1936-1939 conflict the town was transformed economically, socially and ideologically, above all by deaths, agricultural and urban occupations and the arrival of large numbers of evacuees and refugees.",
+   "source": "g3-gec",
+   "passage": "Al llarg del conflicte de 1936-1939, la població es veié transformada econòmicament, socialment i ideològicament per les conseqüències de la guerra i la revolta, i de manera especial per les morts, les ocupacions agrícoles i urbanes i l’arribada de gran quantitat d’evacuats i refugiats.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-church-burned-21-july",
+   "chapter": "war",
+   "claim": "On the morning of Tuesday 21 July, at the start of the war, a group of militiamen from Granollers came to La Garriga to burn the parish church.",
+   "source": "g3-bulbena-dietari",
+   "passage": "El matí del dimarts 21 de juliol un grup de milicians de Granollers es van presentar a la Garriga per cremar l’església.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-church-roof-collapsed",
+   "chapter": "war",
+   "claim": "The militiamen piled the benches and chairs in the middle of the church, set them alight with fuel, and the roof soon collapsed; the parish archive and library burned and the bells were thrown down from the bell tower.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Van apilar els bancs i les cadires al mig de l’edifici, els van ruixar amb carburant i van encendre-hi foc. L’església va començar a cremar i al cap de poc es va ensorrar el sostre. La rectoria va quedar pràcticament destruïda per les flames, que van devorar també l’Arxiu i la Biblioteca Pública Parroquial. Les campanes van ser llançades daltabaix del campanar i van quedar totalment destrossades.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-doma-spared",
+   "chapter": "war",
+   "claim": "The church of la Doma was spared this violence, while the chapel and convent of the Franciscan nuns on carrer Cardedeu were also set on fire.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Mentre que l’església de la Doma es va salvar d’aquesta violència extrema, la capella i el convent de les monges franciscanes del carrer Cardedeu també van ser incendiats.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-doma-retable-saved",
+   "chapter": "war",
+   "claim": "The Gothic retable of Sant Esteve de la Doma was among the town's art objects handed to the Museu Arxiu de Granollers for safekeeping during the conflict, which saved it from destruction.",
+   "source": "g3-bulbena-dietari",
+   "passage": "tots els objectes del patrimoni artístic del poble al Museu Arxiu de Granollers i Comarca, on van ser custodiats durant el conflicte. Entre aquests objectes hi havia el retaule gòtic de Sant Esteve de la Doma, que gràcies a això es va salvar de les flames o de la destrucció per altres vies.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-militia-committee",
+   "chapter": "war",
+   "claim": "As in other Catalan towns, La Garriga organised a Local Committee of Antifascist Militias, in which CNT-FAI men played a dominant role.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A la Garriga, igual que als altres pobles de Catalunya, es va organitzar el Comitè Local de Milícies Antifeixistes, en el qual els homes de la CNT-FAI van tenir un paper preponderant.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-council-stopped-meeting",
+   "chapter": "war",
+   "claim": "From 18 August the members of the town council stopped meeting, their power completely overridden by the Committee.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A partir del 18 d’agost, els membres del consistori van deixar de reunir-se. El seu poder estava completament anul·lat pel Comitè.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-mayor-secretary-killed",
+   "chapter": "war",
+   "claim": "After the last council meeting, the mayor and the town secretary of La Garriga were murdered.",
+   "source": "g3-bulbena-dietari",
+   "passage": "després de l’última reunió municipal van ser assassinats l’alcalde i el secretari de la Garriga",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-conflict-1-jan-1937",
+   "chapter": "war",
+   "claim": "On 1 January 1937 a confrontation in La Garriga exposed the tensions between organisations competing for control of municipal power.",
+   "source": "g3-bulbena-dietari",
+   "passage": "L’1 de gener del 1937 es va produir un conflicte a la Garriga que va evidenciar les tensions existents entre diverses organitzacions pel control del poder polític municipal.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-conflict-200-men",
+   "chapter": "war",
+   "claim": "In that confrontation about 200 men, armed with clubs, farm tools and the odd shotgun, escorted the three summoned men to the Committee's premises.",
+   "source": "g3-bulbena-dietari",
+   "passage": "En total van aconseguir reunir uns 200 homes, que, armats amb garrots, eines del camp i alguna escopeta, van escortar els tres citats al local del Comitè.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-cnt-loses-to-psuc",
+   "chapter": "war",
+   "claim": "After the January 1937 confrontation, the CNT men gradually lost control of municipal power to the PSUC.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A partir d’aquest moment, els homes de la CNT van anar perdent el control del poder municipal a favor dels del PSUC.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-psuc-mayor-july-1937",
+   "chapter": "war",
+   "claim": "On 22 July 1937 the municipal political forces reorganised the council and appointed a PSUC man as mayor.",
+   "source": "g3-bulbena-dietari",
+   "passage": "les forces polítiques municipals van reorganitzar l’estructura de l’Ajuntament i van nomenar alcalde el 22 de juliol del 1937 un home del PSUC",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-commissioner-june-1938",
+   "chapter": "war",
+   "claim": "In June 1938 a Generalitat inspection judged the council's administration very deficient; the mayor and all councillors were dismissed and a municipal commissioner was appointed to run the town.",
+   "source": "g3-bulbena-dietari",
+   "passage": "fins al mes de juny del 1938, quan l’Ajuntament va ser sotmès a una inspecció de la Direcció General d’Administració Local de la Generalitat de Catalunya. Aquesta va considerar que la gestió administrativa i comptable municipal efectuada pels consellers i l’alcalde garriguenc havia estat molt deficient i plena d’irregularitats. Per aquest motiu, van ser destituïts tots els consellers municipals, així com l’alcalde, i es va nomenar un comissari municipal per fer-se càrrec de la gestió municipal.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-industries-small",
+   "chapter": "war",
+   "claim": "Most industries in La Garriga employed fewer than fifty workers, and many owners stayed involved in their businesses under the control of a workers' council.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A la Garriga, la majoria d’indústries ocupaven menys de cinquanta treballadors. Molts dels seus propietaris van continuar participant dels negocis, tot i que van quedar subjectes al control d’un consell obrer.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-farms-collectivised",
+   "chapter": "war",
+   "claim": "In La Garriga the estates of Can Nualart, Can Terrers and Ca n'Illa were collectivised.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A la Garriga van ser col·lectivitzades les finques Can Nualart, Can Terrers i Ca n’Illa.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-rationing-nov-1936",
+   "chapter": "war",
+   "claim": "Ration books for some basic goods were introduced in La Garriga from November 1936 because of severe shortages.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A la Garriga, des del novembre del 1936 s’havien establert cartilles de racionament per a alguns articles bàsics, a causa de la gran escassetat que n’hi havia.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-paper-money-1937",
+   "chapter": "war",
+   "claim": "On 22 April 1937 the town council agreed to issue its own paper money to ease trade within the town.",
+   "source": "g3-bulbena-dietari",
+   "passage": "el 22 d’abril del 1937 l’Ajuntament va acordar l’emissió de paper moneda per facilitar les operacions comercials dins de la localitat",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bread-protest-1938",
+   "chapter": "war",
+   "claim": "On 21 February 1938 women demonstrated in front of the town hall shouting \"We want bread!\".",
+   "source": "g3-bulbena-dietari",
+   "passage": "Bulbena explica com el 21 de febrer de 1938 es va organitzar una manifestació de dones davant l’Ajuntament al crit de “Volem pa!”.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-refugees-in-villas",
+   "chapter": "war",
+   "claim": "La Garriga took in a very large number of refugees and people passing through, housed in municipalised buildings, especially summer villas.",
+   "source": "g3-bulbena-dietari",
+   "passage": "La Garriga va acollir una quantitat molt destacada de refugiats i passavolants, que van ser instal·lats en edificis municipalitzats, sobretot en diverses torres d’estiueig de la vila.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-population-10000-700-900-refugees",
+   "chapter": "war",
+   "claim": "Several sources state that between March and June 1938 La Garriga had 10,000 inhabitants, of whom between 700 and 900 were refugees.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Entre el març i el juny del 1938 hi ha diverses fonts que afirmen que a la Garriga hi havia una població de 10.000 habitants, dels quals entre 700 i 900 eren refugiats.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-population-3400-to-8000",
+   "chapter": "war",
+   "claim": "During 1936-39 the population rose from just over about 3,400 to more than 8,000, though only for a few months of the war.",
+   "source": "g3-gec",
+   "passage": "Cal destacar que durant el període de 1936-39, hi hagué a la Garriga un augment de població important, que de poc més d’uns 3.400 h arribà, tot i que només durant uns mesos de la contesa, a superar, segons dades provades, la xifra de més de 8.000 h.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-population-3000-to-10000",
+   "chapter": "war",
+   "claim": "La Garriga had just over 3,000 inhabitants at the start of the war and 10,000 shortly before it ended.",
+   "source": "g3-prog2020",
+   "passage": "La Garriga tenia poc més de 3.000 habitants a l’inici de la Guerra. Poc abans d’acabar-la, en tenia 10.000.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-population-wiki-7000-refugees",
+   "chapter": "war",
+   "claim": "English Wikipedia states that at the time of the bombing La Garriga had 10,000 inhabitants, among them 7,000 refugees from Madrid and the Basque Country.",
+   "source": "g3-enwiki-bombing",
+   "passage": "La Garriga was a tiny town of 10,000 inhabitants (among them 7,000 refugees from Madrid and the Basque Country), without air defenses.",
+   "passageLang": "en",
+   "verified": false
+  },
+  {
+   "id": "F-war-school-groups",
+   "chapter": "war",
+   "claim": "During the Civil War La Garriga took in many school groups from parts of Spain occupied by Franco's troops or under systematic bombing; hundreds of children continued their schooling there with their teachers.",
+   "source": "g3-prog2020",
+   "passage": "La Garriga va acollir, durant la Guerra Civil, nombrosos grups escolars provinents de llocs de l’Estat espanyol que havien estat ocupats per les tropes franquistes o que patien bombardejos sistemàtics. Centenars de nens i nenes, i les seves mestres, van seguir amb la seva tasca a la Garriga, en condicions molt difícils.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bulbena-diary",
+   "chapter": "war",
+   "claim": "Antoni Bulbena, an intellectual of the Catalan Renaixença known for translating and editing many literary classics, took refuge in his La Garriga house during the war and there wrote his memoirs and a diary recording his experiences, opinions and news of the conflict, especially in the town.",
+   "source": "g3-triptic2024",
+   "passage": "Antoni Bulbena va ser un inteŀlectual de la Renaixença catalana reconegut per la traducció i edició de molts clàssics de la literatura. Des de la seva casa de la Garriga, on es va refugiar durant la guerra, va escriure les seves memòries i aquest Dietari, on relata les seves vivències, les seves opinions i les informacions que recollia sobre el conflicte, especialment al poble.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bulbena-digital-edition",
+   "chapter": "war",
+   "claim": "The Ajuntament de la Garriga promoted a digital edition of Bulbena's diary.",
+   "source": "g3-triptic2024",
+   "passage": "L’Ajuntament de la Garriga ha impulsat una edició digital del dietari.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-saf25-factory",
+   "chapter": "war",
+   "claim": "The aviation factory SAF-25 was set up in La Garriga to build on the town's many carpentry workshops; it became operational in November 1938 and repaired and built Polikarpov I-15 \"Chato\" fighters.",
+   "source": "g3-gesali2008",
+   "passage": "La segona és la SAF-25 de la Garriga, una fàbrica que, probablement, va ser projectada temps abans del seu desenvolupament. Pensada com un aprofitament dels nombrosos tallers de fusteria que hi havia a la vila, es decideix la possibilitat de fabricar íntegrament un tipus d’avió de transport amb nul valor per al combat, però amb l’avantatge que és tot construït de fusta i, per tant, les empreses garriguenques són autosuficients per desenvolupar-lo. Finalment, i pel fet que comença a ser operativa el novembre de 1938, s’encarregarà únicament de la reparació i fabricació del Polikarpov I-15 Chato.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-saf25-seven-workshops",
+   "chapter": "war",
+   "claim": "All the premises of SAF-25 in La Garriga have been located: seven workshops in total.",
+   "source": "g3-gesali2008",
+   "passage": "En el cas de la Garriga es tenen localitzats tots els locals de la SAF-25, que de moment constitueixen un total de set tallers.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-saf25-october-1938",
+   "chapter": "war",
+   "claim": "According to the editor of Bulbena's diary, SAF-25 began operating in October 1938 and had its main premises in the Morera factory, known as the Serradora Garriguenca.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Va entrar en funcionament a partir de l’octubre del 1938 i tenia el local principal a la fàbrica Morera, coneguda com la Serradora Garriguenca.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-saf25-end-jan-1939",
+   "chapter": "war",
+   "claim": "SAF-25 worked until the third week of January 1939.",
+   "source": "g3-bulbena-dietari",
+   "passage": "La SAF-25 va funcionar fins a la tercera setmana de gener del 1939.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-hospitals",
+   "chapter": "war",
+   "claim": "The Asil Hospital became a war hospital, the Balneari Blancafort a hospital for rheumatic patients and convalescents, and the Torre del Padró was used first as a field hospital and then as a supply farm for the air force.",
+   "source": "g3-bulbena-dietari",
+   "passage": "l’Asil Hospital es va convertir en hospital de guerra, el balneari Blancafort en hospital per a reumàtics i de convalescència, i la torre del Padró també va tenir usos militars, primer com a hospital de sang i després com a granja de proveïment de les forces aèries.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-ebro-wounded-600",
+   "chapter": "war",
+   "claim": "About 600 men wounded in the Battle of the Ebro arrived in La Garriga and were installed in the Balneari Blancafort, converted into a military hospital.",
+   "source": "g3-bulbena-dietari",
+   "passage": "A la Garriga van arribar uns 600 d’aquests últims, que es van instal·lar al balneari Blancafort, reconvertit en hospital militar.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-hospital-45-soldiers",
+   "chapter": "war",
+   "claim": "45 soldiers from outside the town died at the Military Hospital in the Balneari Blancafort.",
+   "source": "g3-costhuma2024",
+   "passage": "Els 68 restants eren forasters: soldats morts (45) a l’Hospital Militar del balneari Blancafort",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-signals-unit",
+   "chapter": "war",
+   "claim": "From spring 1938 a signals unit of the Republican People's Army was based in La Garriga and Samalús, with a barracks at the Banys Martí.",
+   "source": "g3-bulbena-dietari",
+   "passage": "a la Garriga i a Samalús, des de la primavera del 1938, s’hi va instal·lar un escamot de transmissions de l’Exèrcit Popular de la República. Aquest va establir una caserna militar als Banys Martí",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-private-1930s",
+   "chapter": "war",
+   "claim": "The Rosanes airfield was built as a private aerodrome at the start of the 1930s by Esteve Fernández, an Argentine businessman living in Barcelona, the Mercedes agent there and an aviation enthusiast.",
+   "source": "g3-rosanes-diba",
+   "passage": "Va ser construït com a aeròdrom privat, a l'inici de la dècada dels anys 30 del segle passat, per part d'un empresari argentí afincat a Barcelona, Esteve Fernández, representant de Mercedes a Barcelona i apassionat per l'aviació.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-1933",
+   "chapter": "war",
+   "claim": "Aviation came to La Garriga in 1933, when Esteve Fernández, owner of the Mercedes dealership in Barcelona, looked for a site to build a house with room for a runway and a hangar.",
+   "source": "g3-gesali2008",
+   "passage": "La segona iniciativa relacionada amb l’aeronàutica sorgeix a la Garriga l’any 1933, moment en què irromp amb veritable empenta dins del panorama de l’aviació catalana l’Esteve Fernández, propietari del concessionari dels automòbils Mercedes a Barcelona, el qual, totalment seduït per l’aeronàutica, cerca un lloc per construir una casa que disposi de prou espai per fer-hi una pista i un hangar",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-second-decade",
+   "chapter": "war",
+   "claim": "Molina Villar states that in the second decade of the 20th century La Garriga had a private, non-commercial landing strip used by Esteve Fernández, which the military expropriated during the Civil War.",
+   "source": "g3-molina2001",
+   "passage": "A la segona dècada del segle XX la Garriga té una pista d’aterratge, tot i que és d’ús privat i no comercial (la utilitza el senyor Esteve Fernández); durant la Guerra Civil serà expropiada pels militars",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-model-1934",
+   "chapter": "war",
+   "claim": "In 1934 the airfield's rationalist chalet became the model the Generalitat wanted to copy for its network of civil aerodromes.",
+   "source": "g3-aig-camp",
+   "passage": "un xalet racionalista que, l’any 1934, es va convertir en el model a imitar per la Generalitat per a la seva xarxa d’aeròdroms civils.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-model-ebre38",
+   "chapter": "war",
+   "claim": "During the Republic the Rosanes aerodrome became the model the Generalitat sought to imitate for its network of civil aerodromes.",
+   "source": "g3-ebre38-dominguez",
+   "passage": "Del caprici d’un ric empresari argentí apassionat per l’aviació, passà a ser durant els anys de la República espanyola el model a imitar per la Generalitat republicana per a la seva xarxa d’aeròdroms civils.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-network-never-built",
+   "chapter": "war",
+   "claim": "None of the planned Generalitat civil aerodromes was built, and Rosanes is the only one that has survived.",
+   "source": "g3-aig-camp",
+   "passage": "Finalment, no es va poder construir cap d’aquests aeròdroms, i el de Rosanes és l’únic que ha perviscut fins avui.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-generalitat-residence",
+   "chapter": "war",
+   "claim": "In late 1936 and early 1937 the Can Fernández estate was used by Generalitat political authorities as an occasional residence.",
+   "source": "g3-gesali2008",
+   "passage": "A final de 1936 i principi de 1937 la finca de can Fernández és utilitzada per diferents autoritats polítiques de la Generalitat com a lloc de residència ocasional.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-requisition-13-aug-1937",
+   "chapter": "war",
+   "claim": "The oldest document on military aviation in the district, in the La Garriga municipal archive, records the requisition of the old Can Fernández airfield on 13 August 1937.",
+   "source": "g3-gesali2008",
+   "passage": "El primer fet documentat de la presència d’unitats de les forces aèries republicanes a la comarca es pot trobar a l’arxiu municipal de l’Ajuntament de la Garriga en forma d’un ofici que esmenta la requisa dels terrenys de l’antic aeròdrom de la finca de can Fernández, fet que succeeix el dia 13 d’agost de 1937.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-pool-1937",
+   "chapter": "war",
+   "claim": "During the war the town government confiscated the Fernández estate and opened its swimming pool to the public from June 1937; on 13 August 1937 the pool was closed and the estate taken over as an airfield under Republican military jurisdiction.",
+   "source": "g3-cuspinera1996",
+   "passage": "Durant la guerra, el govern municipal confiscà la finca i convertí la piscina en àrea pública; s’obria els dissabtes i els diumenges a partir del juny de 1937. El 13 d’agost de 1937 es clausurà la piscina i s’apropià com a camp d’aviació, amb la qual cosa passà a dependre de la jurisdicció militar al servei de l’exèrcit republicà.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-seized-enlarged",
+   "chapter": "war",
+   "claim": "When the war came, the Republican government seized the airfield and enlarged it into a war aerodrome over farmland on the boundary of La Garriga, les Franqueses and l'Ametlla.",
+   "source": "g3-rosanes-diba",
+   "passage": "En arribar la guerra, el govern republicà el va incautar per tal de convertir-lo en aeròdrom de guerra, per la qual cosa el va ampliar, ocupant diverses finques agrícoles d'uns terrenys molt plans al límit dels termes municipals de La Garriga, Les Franqueses i L'Ametlla.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-325-1937",
+   "chapter": "war",
+   "claim": "The private airfield was transformed and enlarged in 1937 into the La Garriga aerodrome, or aerodrome 325, a Republican military airfield.",
+   "source": "g3-xirau2010",
+   "passage": "es transformà i amplià per convertir-se en el 1937 en l’aeròdrom de la Garriga, o l’aeròdrom 325, un aeròdrom militar per l’aviació de guerra republicana",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-runway-construction-gesali",
+   "chapter": "war",
+   "claim": "The old private strip was only 400 metres long, so a new runway of about 1,100 metres was built further south, mostly on the Pla de Llerona, with work beginning the month after the August 1937 requisition.",
+   "source": "g3-gesali2008",
+   "passage": "La petita pista de només 400 metres de longitud no és adient per a usos militars, i les autoritats militars ja han decidit la construcció d’una nova pista més al sud. Les tasques de construcció comencen el mes següent, en gran part en terrenys del pla de Llerona. Juntament amb el terreny de vol, que farà uns 1.100 metres",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-runway-construction-spring-1937",
+   "chapter": "war",
+   "claim": "According to the editor of Bulbena's diary, preparation of the runway on the Pla de Llerona began in spring 1937, with gangs of men from La Garriga, les Franqueses and l'Ametlla.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Les tasques de preparació de la pista d’aterratge, situada al pla de Llerona, van començar la primavera del 1937, amb brigades d’homes d’aquests tres pobles que van ser destinats a aplanar la zona i cobrir qualsevol tipus d’irregularitat del terreny.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-runway-1200m",
+   "chapter": "war",
+   "claim": "The Diputació heritage record describes the airfield as 1,200 metres long.",
+   "source": "g3-rosanes-diba",
+   "passage": "Tenia 1.200 metres de llarg",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-runway-1500m",
+   "chapter": "war",
+   "claim": "The same Diputació heritage record also says the airfield had a runway of compacted earth 1.5 kilometres long and was one of the largest of the Republican army.",
+   "source": "g3-rosanes-diba",
+   "passage": "el camp d'aviació de Rosanes va ser un dels més amplis de l'exèrcit de la República ja que disposava d'una pista de 'terra piconada' d'1,5 quilòmetres",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-150-soldiers",
+   "chapter": "war",
+   "claim": "A farmhouse served as barracks, housing about 150 soldiers daily with dining rooms and dormitories.",
+   "source": "g3-rosanes-diba",
+   "passage": "un 'mas amb funcions de caserna' que permetia l'allotjament diari d'uns 150 soldats amb les respectives instal·lacions de menjadors i dormitoris",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-labour",
+   "chapter": "war",
+   "claim": "Building such a runway meant mobilising hundreds of men from the neighbouring towns for levelling work, done by men over 14 and under 60 who were not of military age, often nearly a thousand people at a time.",
+   "source": "g3-gesali2008",
+   "passage": "La construcció de la pista de vol sempre suposa mobilitzar (per part dels esmentats subsectors d’obres de forces aèries) centenars d’homes de les poblacions veïnes per fer les tasques d’esplanació, que bàsicament consisteixen a moure terres, tapar sèquies i treure arbres, pedres, etc. Aquestes feines són fetes en jornades de sol a sol, generalment en un nombre no superior a deu, pels homes de més de 14 anys i de menys de 60 que no estiguin en edat militar, és a dir, a la lleva o al front. Les feines, sovint fetes per prop d’un miler de persones",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-barracks-shelter-150",
+   "chapter": "war",
+   "claim": "In La Garriga the air force chose the empty Can Riembau and Ca l'Antoja as barracks, and built the large shelter on Can Sorgues land, designed for 150 people and to withstand a direct hit by a 200-kilo bomb.",
+   "source": "g3-gesali2008",
+   "passage": "En el cas de la Garriga, trien la casa de can Riembau, que és buida, i la de ca l’Antoja, als usufructuaris de la qual donen menys de 24 hores per deixar-la lliure. Al davant de can Riembau, els amos de can Sorgues conserven el mas negociant, procurant aliments per a les forces aèries i cedint terrenys per a la construcció del gran refugi antiaeri que tots els aeròdroms tenen al costat de la caserna. El gran refugi és un element constructiu subterrani fet amb la previsió d’allotjar 150 persones i resistir un impacte directe d’una bomba de 200 quilos sense que es col·lapsi.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-shelter-120",
+   "chapter": "war",
+   "claim": "According to the editor of Bulbena's diary, the barracks were at Can Riembau and the main bomb shelter, for 120 people, at Can Sorgues; Esteve Fernández's house served as the infirmary.",
+   "source": "g3-bulbena-dietari",
+   "passage": "La caserna militar es va situar a Can Riembau i el refugi antibombes principal, amb capacitat per a 120 persones, a Can Sorgues, al pla de Llerona. La casa d’Esteve Fernández, dins el terme municipal de la Garriga, es va integrar dins el complex militar, fent les funcions d’infermeria.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-features-2005",
+   "chapter": "war",
+   "claim": "A 2005 study lists the surviving features of the La Garriga aerodrome: the command farmhouse-barracks, the entrance guard post, a General Staff shelter for 200 people, two basic shelters, a powder store, the troops' canteen and the duty sergeant's hut.",
+   "source": "g3-aerodroms2005",
+   "passage": "1. Aeròdrom de la Garriga. • Masia-caserna de comandament • Garita d’entrada • Refugi d’Estat Major (capacitat: 200 persones) • Dos refugis elementals • Polvorí • Menjador de tropa • Caseta del sergent informador (cos de guàrdia dels aviadors)",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-features-gesali",
+   "chapter": "war",
+   "claim": "Still visible today are the whole barracks with the sentry box, four basic shelters in perfect condition, the remains of the other two and the trenches of the powder store, as well as the civil aerodrome's house, hangar and runway.",
+   "source": "g3-gesali2008",
+   "passage": "avui en dia encara és visible tot el conjunt de la caserna (juntament amb la garita del sentinella a l’entrada del complex), quatre dels refugis elementals, que estan en perfecte estat, les restes dels altres dos, i les rases de la zona del polvorí, un conjunt que fa que l’aeròdrom de la Garriga tingui un alt valor patrimonial, i més si recordem que també perviuen perfectament les instal·lacions de l’aeròdrom civil, que són la casa de can Fernández, el seu hangar i la pista de vol.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-natacha-14-may-1938",
+   "chapter": "war",
+   "claim": "On 14 May 1938 a squadron of 12 outdated Polikarpov RZ \"Natacha\" two-seat biplane bombers flew in to the La Garriga aerodrome.",
+   "source": "g3-gesali2008",
+   "passage": "La veritable entrada en combat dels camps d’aviació del Vallès Oriental es produeix el maig de 1938, moment en què hi arriben dues unitats de combat. El 14 de maig arriba en vol a l’aeròdrom de la Garriga una esquadrilla (12 avions) d’antiquats biplans biplaces de bombardeig Polikarpov RZ Natacha.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-natacha-period",
+   "chapter": "war",
+   "claim": "From May to December 1938 the aerodrome was home to the second squadron of the Republican \"Natatxes\" group, relatively large biplane bombers.",
+   "source": "g3-rosanes-diba",
+   "passage": "La primera, compresa entre el mes de maig fins el mes de desembre del 1938 correspon a l'etapa de l'aeròdrom quan pertanyia a la segona esquadreta del grup de 'Natatxes' republicà, que eren avions de bombardeig biplans relativament grans.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-segre-ebro-barcelona",
+   "chapter": "war",
+   "claim": "Between 1937 and 1938 the airfield played a very important role on the Segre and Ebro fronts and then in the air defence of Barcelona.",
+   "source": "g3-rosanes-diba",
+   "passage": "Entre 1937 i 1938 va tenir un paper molt important als fronts del Segre i de l'Ebre i, després, en la defensa aèria de Barcelona.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-natacha-segre",
+   "chapter": "war",
+   "claim": "Because their planes were obsolete, the Natacha squadron barely took part in the Ebro operations and flew its bombing missions in support of operations on the Segre front.",
+   "source": "g3-gesali2008",
+   "passage": "trauran tímidament el nas a les operacions de l’Ebre, i faran sempre les seves missions de bombardeig en suport de les operacions al front del Segre.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-christmas-eve-1938",
+   "chapter": "war",
+   "claim": "On Christmas Eve 1938, left without fighter cover, only three of the squadron's nine planes returned; of the eighteen crew, three were killed, nine wounded and two taken prisoner.",
+   "source": "g3-gesali2008",
+   "passage": "la vigília de Nadal de 1938, un error dels avions de caça Mosca que els protegeixen, fa que els Natacha quedin sols enfront de la caça enemiga. Dels nou avions de la missió, només tres tornen a casa. Dels restants, tres són tombats i els altres tres surten malparats en aterratges d’emergència o tocats per les bales. Dels divuit tripulants, el balanç final serà de tres morts, dos ferits molt greus, dos ferits greus, cinc ferits i dos presoners.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-unit-dissolved",
+   "chapter": "war",
+   "claim": "The Natacha unit was dissolved on 24 December 1938 after an operation in the Segre area.",
+   "source": "g3-rosanes-diba",
+   "passage": "Aquesta unitat de les forces aèries va ser dissolta el 24 de desembre del 1938 després d'una operació a la zona del Segre",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-fighters-15-jan-1939",
+   "chapter": "war",
+   "claim": "From 15 January 1939 the Vallès Oriental aerodromes became the centre of Republican fighter aviation during the final battle for Barcelona.",
+   "source": "g3-gesali2008",
+   "passage": "a partir del 15 de gener de 1939, passaran a ser l’epicentre de l’aviació de caça republicana, mentre aquesta lluita a la batalla final per Barcelona.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-second-stage",
+   "chapter": "war",
+   "claim": "The aerodrome's second stage ran from 15 January 1939 to the end of the war.",
+   "source": "g3-rosanes-diba",
+   "passage": "La segona etapa d'aquest aeròdrom, compresa entre el 15 de gener del 1939 i la fi de la guerra",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-last-combat-25-jan",
+   "chapter": "war",
+   "claim": "On 25 January 1939 the last great air battle of the Spanish war took place over the Rosanes aerodrome, with more than a hundred aircraft in the sky for three quarters of an hour.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "25 de gener de 1939, just un dia abans de la pèrdua de la ciutat de Barcelona per a la República, el caos s’apodera de la capital. L’estat major republicà ha decidit que Barcelona no resistirà i que la defensa s’establirà a les muntanyes més a l’est, produint-se una sensació general de fallida. Més al nord, la Garriga esdevindrà part d’un eix vertical que, passant per Vic i Puigcerdà, s’haurà de fer fort. Per a la preparació de les operacions militars han estat evacuats de la Garriga els tallers d’aviació, els seus dos hospitals militars i un seguit d’oficines i entitats militars, entre les quals l’escola de transmissions de l’exèrcit. Però no és una fugida, és una preparació de la resistència final. Mentre uns es retiren, altres lluiten o es preparen per afegir-se a la lluita. Aquell jorn sobre el cel de l’aeròdrom de Rosanes es produeix el darrer gran combat aeri de la guerra d’Espanya. Durant tres quarts d’hora el brunzit de més de cent avions simultàniament al cel serà l’epitafi de les ales republicanes a la Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-airfield-last-fighter-26-jan",
+   "chapter": "war",
+   "claim": "On 26 January, the same day Barcelona was conquered by Franco's forces, the last Republican fighter took off from La Garriga for the aerodromes of Osona.",
+   "source": "g3-gesali2008",
+   "passage": "El dia 26 de gener, el mateix dia que Barcelona passa a ser territori conquerit de les forces franquistes, el darrer avió de caça republicà s’enlaira de la Garriga en direcció als aeròdroms d’Osona",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-granollers-raid-target",
+   "chapter": "war",
+   "claim": "The objectives of the bombing of Granollers on 31 May 1938 included the Llerona-la Garriga airfield.",
+   "source": "g3-granollers-monument-diba",
+   "passage": "Els objectius del bombardeig eren punts estratègics de comunicació, com l’estació de ferrocarril de la línia del Nord, el pont sobre el riu Congost i el camp d’aviació de Llerona-la Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-defence-board-1938",
+   "chapter": "war",
+   "claim": "La Garriga's Passive Defence Board was constituted on 11 February 1938, though its officers were not appointed until 25 May, five days before the bombing of Granollers.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Des de l’atac aeri a Granollers el 31 de maig del 1938, la Junta de Defensa Passiva de la Garriga va intensificar la seva activitat en la tasca de protecció de la població. Aquesta s’havia constituït l’11 de febrer del 1938, tot i que no se’n van designar els càrrecs fins al 25 de maig, cinc dies abans del bombardeig de Granollers.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-defence-sirens-three-shelters",
+   "chapter": "war",
+   "claim": "The Board installed two sirens on the old church bell tower to warn of air raids and organised the building of three air-raid shelters.",
+   "source": "g3-bulbena-dietari",
+   "passage": "La Junta es va encarregar d’instal·lar dues sirenes dalt de l’antic campanar de l’església per avisar d’atacs aeris, i va organitzar la construcció de tres refugis antiaeris que havien de protegir la població en cas de bombardeig",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-plaque-march-1938",
+   "chapter": "war",
+   "claim": "The plaque at the station shelter says that in early March 1938 the authorities decided to build three shelters for the population because of the bombing and the many refugees in the town.",
+   "source": "g3-xirau2010",
+   "passage": "A inicis de març del 1938, en un moment en el qual Catalunya patia un veritable setge aeri, les autoritats de La Garriga van decidir endegar la construcció de tres refugis per a la població a causa del bombardeig i dels nombrosos refugiats establerts a la població.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-built-by-residents",
+   "chapter": "war",
+   "claim": "The station shelter was built by the residents of La Garriga in 1938 under the orders of the local Passive Defence Board.",
+   "source": "g3-aig-refugi",
+   "passage": "El refugi va ser construït pel veïnat de la Garriga, l’any 1938, sota les ordres de la Junta de Defensa Passiva local",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-boys-14-60",
+   "chapter": "war",
+   "claim": "All males aged 14 to 60 were obliged to work on building the shelters.",
+   "source": "g3-bulbena-dietari",
+   "passage": "es va obligar tots els nois entre 14 i 60 anys d’edat a treballar en la seva construcció",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-women-builders",
+   "chapter": "war",
+   "claim": "Women played a fundamental role in building the station air-raid shelter.",
+   "source": "g3-prog2019",
+   "passage": "Sabíeu que les dones varen tenir un paper fonamental en la construcció del refugi antiaeri de l’estació?",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-no2-30m",
+   "chapter": "war",
+   "claim": "According to the editor of Bulbena's diary, Shelter No. 2, at the station, had a gallery thirty metres long and was fully finished on 10 August 1938.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Refugi núm. 2, situat a l’estació. La galeria tenia una llargada de trenta metres i estava totalment acabada el 10 d’agost del 1938.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-110m-granite",
+   "chapter": "war",
+   "claim": "The station shelter is well preserved, dug into granite rock in 1938, with 110 metres of galleries and two entrances.",
+   "source": "g3-gec",
+   "passage": "Es tracta d’un refugi ben conservat, excavat en roca granítica l’any 1938; té 110 m de galeries i dues boques d’entrada.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-100m",
+   "chapter": "war",
+   "claim": "Xirau describes the station shelter as having 100 metres of galleries and as the only shelter preserved in the town centre, the other two having been destroyed by building development.",
+   "source": "g3-xirau2010",
+   "passage": "Si bé des del punt de vista arquitectònic el bé patrimonial en qüestió destacaria potser només per les seves dimensions -100 metres de galeries-, pren molta més rellevància i valor pel fet de ser l’únic refugi que es conserva al nucli urbà de la Garriga, tenint en compte que els altres 2 construïts han estat destruïts per la construcció immobiliària.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-shelter-zigzag",
+   "chapter": "war",
+   "claim": "The shelter's zigzag galleries with right angles follow almost exactly the models of the Catalan Passive Defence Board, to stop shrapnel and blast waves.",
+   "source": "g3-comacosta2008",
+   "passage": "La tipologia formal del refugi respon de forma pràcticament idèntica als models proposats per la Junta de Defensa Passiva de Catalunya, amb galeries en ziga-zaga, amb angles de 90° per a evitar l’entrada de la metralla i l’ona expansiva de possibles impactes de bombes a la zona.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombs-24-june-1938",
+   "chapter": "war",
+   "claim": "On 24 June 1938 four or five aircraft flew over La Garriga and dropped four or five bombs near the Can Palau bridge.",
+   "source": "g3-bulbena-dietari",
+   "passage": "el 24 de juny de 1938 quatre o cinc avions van sobrevolar la Garriga, descarregant 4 o 5 bombes a la zona del pont de can Palau.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-evacuation-jan-1939",
+   "chapter": "war",
+   "claim": "By 25 January 1939, the day before Barcelona fell, the aviation workshops, the town's two military hospitals and various military offices, including the army signals school, had been evacuated from La Garriga to prepare military operations.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "25 de gener de 1939, just un dia abans de la pèrdua de la ciutat de Barcelona per a la República, el caos s’apodera de la capital. L’estat major republicà ha decidit que Barcelona no resistirà i que la defensa s’establirà a les muntanyes més a l’est, produint-se una sensació general de fallida. Més al nord, la Garriga esdevindrà part d’un eix vertical que, passant per Vic i Puigcerdà, s’haurà de fer fort. Per a la preparació de les operacions militars han estat evacuats de la Garriga els tallers d’aviació, els seus dos hospitals militars i un seguit d’oficines i entitats militars, entre les quals l’escola de transmissions de l’exèrcit.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-refugees-cinemas-jan-1939",
+   "chapter": "war",
+   "claim": "In January 1939 La Garriga filled with refugees heading chaotically for the French border, and the town's two cinemas became improvised lodgings.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Bulbena recorda com durant el mes de gener la Garriga es va omplir de refugiats que caòticament es dirigien cap a la frontera francesa. Els dos cinemes de la població es van convertir en allotjament improvisat per a aquesta gent.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-brigades-regroup-25-jan",
+   "chapter": "war",
+   "claim": "On 25 January 1939 the International Brigades regrouped at La Garriga, an event the historians Gesalí and Íñiguez describe as erased from history.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "El 25 de gener de 1939 —simultàniament a tot el que hem explicat fins aquí— es produeix un fet de rellevància històrica: el reagrupament de les Brigades Internacionals a la Garriga, un esdeveniment que ha estat esborrat de la història",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-brigades-trains-station",
+   "chapter": "war",
+   "claim": "In those days trains from the cantonment centres of the Ripollès and Osona unloaded international troops at La Garriga station, with uniforms and food arriving from the supply centre in Vic.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "En aquelles frenètiques jornades els trens procedents dels centres d’acantonament del Ripollès i d’Osona descarregaven les tropes a l’estació de la població. Des del centre d’intendència de Vic arribaven els uniformes i els queviures per tal de nodrir i avituallar els combatents.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-brigades-four-companies",
+   "chapter": "war",
+   "claim": "The international brigaders who had not gone home reorganised in La Garriga, informing the Republican authorities in a document signed there on 25 January; Bulbena recalls four companies of internationals marching along the carrer Gran that day.",
+   "source": "g3-bulbena-dietari",
+   "passage": "la Garriga, els brigadistes internacionals que no havien retornat als seus països es van reorganitzar per tornar a les armes i així ho van comunicar a les autoritats republicanes en un document signat el 25 de gener a la població. Bulbena recorda a les seves memòries com quatre companyies d’internacionals desfilaven marcant el pas pel carrer Gran el mateix dia.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-brigades-44th-division",
+   "chapter": "war",
+   "claim": "The remaining international soldiers in the La Garriga area formed the 44th Division, which went into combat in the les Franqueses-Caldes de Montbui area.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "A la zona de la Garriga la resta de soldats internacionals es van constituir en la 44a divisió que, per la mateixa pressió del front, va entrar en combat a la zona de les Franqueses-Caldes de Montbui",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-request-ctv",
+   "chapter": "war",
+   "claim": "Knowing that La Garriga was a concentration centre for international troops, the Italian CTV asked its air force to bomb the town.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "La coneixença per part dels italians del CTV del fet que la Garriga és centre de concentració de tropes internacionals els fa sol·licitar a la seva força aèria, l’aviació legionària peninsular, que es faci un bombardeig sobre la població de la Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-ten-savoia",
+   "chapter": "war",
+   "claim": "The bombing by ten Savoia S79 aircraft caused no casualties among the international soldiers but killed 15 civilians and caused much destruction; the collapsed station became one of its iconic images.",
+   "source": "g3-murs-gesali-iniguez",
+   "passage": "El bombardeig per deu avions Savoia S79 no ocasionarà baixes als soldats internacionals però sí la mort de 15 civils i nombroses destruccions al poble. L’estació ensorrada serà una de les imatges icòniques d’aquella destrucció.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-120-bombs",
+   "chapter": "war",
+   "claim": "On 29 January 1939 Italian fascist aviation serving Franco's army bombed La Garriga, using the reorganisation of what remained of the International Brigades in the town as a pretext: two squadrons of Savoia S-79s carrying 120 bombs struck the town at 14:44 and again at 14:45, killing at least 15 people.",
+   "source": "g3-xirau2010",
+   "passage": "El dia 29 de gener de 1939, l’aviació feixista italiana al servei de l’exèrcit franquista va bombardejar la Garriga. La reorganització del que quedava de les brigades internacionals al municipi va servir d’excusa per a que dues esquadrilles d’avions Savoia S-79, carregats amb 120 bombes, ataquessin la població, per tal d’eliminar tota possible resistència. A les 14:44 i altre cop a les 14:45 h (hora local), les bombes van colpejar la població, causant un mínim de 15 víctimes mortals i nombrosos danys materials.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-15-dead-dietari",
+   "chapter": "war",
+   "claim": "At a quarter to three in the afternoon of 29 January 1939, two squadrons of the Italian Legionary Air Force bombed the centre of La Garriga, killing fifteen people.",
+   "source": "g3-bulbena-dietari",
+   "passage": "El 29 de gener del 1939, a tres quarts de tres de la tarda, el centre de la Garriga va ser bombardejat per dues esquadrilles de l’aviació legionària italiana, bombardeig que va causar quinze morts",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-15-costhuma",
+   "chapter": "war",
+   "claim": "Of the 15 people killed in the bombing of 29 January 1939, 8 were garriguencs.",
+   "source": "g3-costhuma2024",
+   "passage": "en bombardeigs (en el del 29 de gener de 1939 a la Garriga, 8 víctimes d’un total de 15)",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-7-refugees",
+   "chapter": "war",
+   "claim": "Seven of the bombing's victims were refugees and people passing through.",
+   "source": "g3-costhuma2024",
+   "passage": "refugiats i gent de pas víctimes del bombardeig de la Garriga (7)",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-13-dead-2008",
+   "chapter": "war",
+   "claim": "The town's 2008 memory programme said the bombing of 29 January caused at least 13 deaths.",
+   "source": "g3-prog2008",
+   "passage": "del 29 de gener, que va causar un mínim de 13 morts.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-13-dead-wiki",
+   "chapter": "war",
+   "claim": "English Wikipedia says the raids caused 13 civilian deaths, among them five refugees and seven children.",
+   "source": "g3-enwiki-bombing",
+   "passage": "There were 13 civilian deaths, among them five refugees and seven children.",
+   "passageLang": "en",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-no-doctors",
+   "chapter": "war",
+   "claim": "Residents had to help the wounded as best they could, because the military hospitals had been evacuated in the preceding days and there were no doctors or nurses; the railway station was completely destroyed and the town lost electricity.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Els veïns de la Garriga van haver de socórrer els ferits com van poder, ja que no hi havia metges ni infermeres a la població perquè els hospitals militars havien estat evacuats els dies anteriors. L’estació de ferrocarril va quedar completament anorreada a causa de les bombes i la població es va quedar sense electricitat.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-bombing-aerial-photos",
+   "chapter": "war",
+   "claim": "Research by the historians David Gesalí and David Íñiguez located aerial photographs of the bombing in the Ufficio Storico in Rome.",
+   "source": "g3-aig-bombardeig",
+   "passage": "La investigació duta a terme pels historiadors David Gesalí i David Íñiguez en els darrers anys ha permès, entre altres coses, localitzar les imatges aèries del bombardeig a l’Ufficio Storico de Roma.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-occupation-1-feb-1939",
+   "chapter": "war",
+   "claim": "On 1 February 1939, three days after the bombing, the 12th Division of the Navarre Army Corps occupied the town, ending the war in La Garriga.",
+   "source": "g3-bulbena-dietari",
+   "passage": "L’1 de febrer del 1939, tres dies després del terrible bombardeig, la 12a divisió del cos d’exèrcit de Navarra va ocupar la població. La guerra, a la Garriga, s’havia acabat.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-occupation-1-feb-xirau",
+   "chapter": "war",
+   "claim": "Franco's soldiers entered La Garriga on 1 February.",
+   "source": "g3-xirau2010",
+   "passage": "El dia 1 de febrer, els soldats de Franco entraven a la Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-occupation-diary-quote",
+   "chapter": "war",
+   "claim": "Bulbena wrote in his diary that the Nationalist troops entered at one in the afternoon and were received with delirious joy, and that many balconies were then decked with the Spanish flag or bedspreads.",
+   "source": "g3-bulbena-dietari",
+   "passage": "“a la una del migdia, han entrat els deslliuradors nacionals, i han estat rebuts amb delirant alegria per la població en pes, tal com era d’esperar. I tot seguit han aparegut gran nombre de balcons engalanats amb la bandera espanyola o amb cobrellits.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-war-dead-135",
+   "chapter": "war",
+   "claim": "New research gives information on 135 people who died as a result of the war in La Garriga.",
+   "source": "g3-costhuma2024",
+   "passage": "Les noves dades donen informació de les 135 persones que van morir a resultes de la guerra.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-war-dead-67-garriguencs",
+   "chapter": "war",
+   "claim": "Of the 135, 67 (64 men and 3 women) were very young garriguencs who died at the front (probably 27), in bombings, in Francoist repression or in rearguard repression.",
+   "source": "g3-costhuma2024",
+   "passage": "D’aquestes, 67 (64 homes i 3 dones) eren garriguencs molt joves morts al front (probablement 27), en bombardeigs (en el del 29 de gener de 1939 a la Garriga, 8 víctimes d’un total de 15), per la repressió franquista (7) o la repressió a la rereguarda (14).",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-war-dead-2-percent",
+   "chapter": "war",
+   "claim": "The figures mean that 2% of garriguencs (3,408 inhabitants in 1936) died as a result of the war.",
+   "source": "g3-costhuma2024",
+   "passage": "Les xifres indiquen, doncs, que un 2% dels garriguencs (3.408 habitants l’any 1936) va morir a conseqüència de la guerra.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-war-dead-68-outsiders",
+   "chapter": "war",
+   "claim": "The other 68 were outsiders: 45 soldiers who died at the Military Hospital in the Balneari Blancafort, 7 refugees and passers-by killed in the bombing, and others buried in the cemetery.",
+   "source": "g3-costhuma2024",
+   "passage": "Els 68 restants eren forasters: soldats morts (45) a l’Hospital Militar del balneari Blancafort, refugiats i gent de pas víctimes del bombardeig de la Garriga (7) i altres persones que per diferents causes van ser enterrades al cementiri.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-war-war-dead-unidentified",
+   "chapter": "war",
+   "claim": "In addition, three unidentified people died in La Garriga at the beginning of February 1939.",
+   "source": "g3-costhuma2024",
+   "passage": "A més, hi ha tres persones no identificades mortes a la Garriga a inicis de febrer de 1939.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-repression-prolonged",
+   "chapter": "memory",
+   "claim": "When the conflict ended, the victors' repression prolonged the deaths of the previous period, and cultural and political activity was practically directed by the Falange and the town council until the end of the 1950s.",
+   "source": "g3-gec",
+   "passage": "En acabar-se el conflicte, la repressió dels guanyadors prolongà les morts hagudes en el període anterior, i el sistema dictatorial implantat arreu arribà fins al canvi democràtic, en què les activitats culturals i polítiques, que foren pràcticament dirigides per la Falange i l’ajuntament fins a la fi de la dècada del 1950",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-revival-after-1950s",
+   "chapter": "memory",
+   "claim": "From the end of the 1950s, outside official channels, there was a significant revival of collective life.",
+   "source": "g3-gec",
+   "passage": "contribuïren d’ençà de llavors, i fora de les vies oficials, a un important rebrot de la vida col·lectiva.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-francoist-repression-7",
+   "chapter": "memory",
+   "claim": "Seven garriguencs died as a result of Francoist repression.",
+   "source": "g3-costhuma2024",
+   "passage": "per la repressió franquista (7)",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-camp-de-la-bota",
+   "chapter": "memory",
+   "claim": "The 2024 list records a death from Francoist repression at the Camp de la Bota (Barcelona) dated 2 February 1939.",
+   "source": "g3-costhuma2024",
+   "passage": "Camp de la Bota, repressió franquista 02/02/1939",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-camp-de-la-bota-march",
+   "chapter": "memory",
+   "claim": "The 2024 list also records a death from Francoist repression at the Camp de la Bota dated 12 March 1939.",
+   "source": "g3-costhuma2024",
+   "passage": "Camp de la Bota, repressió franquista 12/03/1939",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-courts-martial-72",
+   "chapter": "memory",
+   "claim": "In La Garriga up to 72 people were punished by Francoist courts martial: 6 sentenced to death, 38 imprisoned for terms from 6 years to life, 5 given disqualification, lesser penalties or fines, and 23 acquitted, all held in preventive detention awaiting trial.",
+   "source": "g3-prog2023",
+   "passage": "A la Garriga, fins a 72 persones van ser castigades: 6, condemnades a mort; 38, empresonades entre 6 anys i cadena perpètua; 5, amb inhabilitació, penes menors i multes; 23, absoltes. Totes amb presó preventiva a l’espera del consell de guerra.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-nullity-declaration-2023",
+   "chapter": "memory",
+   "claim": "In 2023 the town announced that its full council would condemn the Francoist courts martial and help victims' families seek annulment of the sentences, under the new Democratic Memory law.",
+   "source": "g3-prog2023",
+   "passage": "D’acord amb els principis d’aquesta llei, el Ple de l’Ajuntament condemnarà els consells de guerra i es posarà a disposició de les famílies de les víctimes, per informar sobre les demandes de nul·litat de les condemnes.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-postwar-food-mass",
+   "chapter": "memory",
+   "claim": "In the days after the occupation free food (bread, lentils, chickpeas, rice) was handed out, and Catholic worship was restored using the Cèntric Club as a church while the parish church was repaired.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Els dies posteriors van repartir menjar de franc als habitants del poble (pa, llenties, cigrons, arròs…) i van restablir el culte catòlic habilitant el Cèntric Club com a temple, mentre no s’iniciaven les obres per arreglar l’església parroquial i la capella de les monges del carrer de Cardedeu.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-postwar-book-burning",
+   "chapter": "memory",
+   "claim": "In February 1939 the new authorities burned the left-wing pamphlets and posters of the library in the Cèntric Club, renamed Hogar del Soldado; Bulbena rescued more than a dozen documents from the pile.",
+   "source": "g3-bulbena-dietari",
+   "passage": "un cop entrats ací els nacionals franquistes els primers dies de febrer d’enguany, no podia faltar la recíproca crema de fascicles i cartells dels marxistes en aquesta biblioteca. I vet aquí que, al punt mateix que jo passava per davant del pati del Club –ara anomenat Hogar del Soldado—, on anaven a fer un d’aquells autos de fe, vaig acostar-me al munt de paper, d’on vaig salvar més d’una dotzena de documents prou interessants per a la meva col·lecció.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-postwar-catalan-banned",
+   "chapter": "memory",
+   "claim": "The new regime brought a total ban on the use of the Catalan language and on Catalan identity symbols and any attempt at self-government.",
+   "source": "g3-bulbena-dietari",
+   "passage": "Fanatisme un altre cop, però de diferent signe, que comportaria també la total prohibició de l’ús de la llengua catalana, així com els símbols d’identitat catalans i qualsevol temptativa d’autogovern nacional.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-airfield-land-returned",
+   "chapter": "memory",
+   "claim": "After the war the mayors of the affected towns sought the return of the airfield land; Montornès's was returned in 1939 and Cardedeu's and La Garriga's during the following year.",
+   "source": "g3-gesali2008",
+   "passage": "Els primers terrenys a ser retornats són els de l’aeròdrom de Montornès, fet que es produeix en el transcurs de l’any 1939. Durant l’any següent es tornen els de Cardedeu i la Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-termes-reopen-1941",
+   "chapter": "memory",
+   "claim": "The Termes Victòria reopened in 1941 after a temporary closure and changed their name to Termes La Garriga.",
+   "source": "g3-molina2001",
+   "passage": "que passaran a ser les Termes Victòria i que després d’un tancament temporal es reobriran el 1941 i canviaran la seva denominació per la de Termes La Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-fernandez-house-1940s",
+   "chapter": "memory",
+   "claim": "In the 1940s the Fernández house was enlarged in a way that seriously altered its original appearance.",
+   "source": "g3-cuspinera1996",
+   "passage": "En la dècada dels anys quaranta l’habitatge unifamiliar va patir una ampliació que comportà una greu alteració de la seva imatge original.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-nazi-camps-four",
+   "chapter": "memory",
+   "claim": "Four garriguencs were deported to Nazi camps: Felip Codina Codina, Obdulio Garcia Navarro and the brothers Miquel and Josep Azuaga Villalonga.",
+   "source": "g3-prog2022",
+   "passage": "D’entre aquestes, quatre garriguencs: en Felip Codina Codina, l’Obdulio Garcia Navarro i els germans Miquel i Josep Azuaga Villalonga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-nazi-camps-homage-2022",
+   "chapter": "memory",
+   "claim": "Of the four deportees only Felip Codina survived; the town's 2022 programme announced an act to remember and honour them 76 years after the camps' liberation.",
+   "source": "g3-prog2022",
+   "passage": "Els garriguencs Felip Codina, Obdulio García i els germans Miquel i Josep Azuaga van ser deportats a camps de concentració nazis. Només el primer va sobreviure. 76 anys després de l’alliberament dels camps, la Garriga vol recordar-los i retre’ls homenatge.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-azuaga-identified",
+   "chapter": "memory",
+   "claim": "Research by the history teacher Quim Fornés, helped by the municipal heritage officer and the municipal archivist, identified two more La Garriga residents who passed through Mauthausen: the brothers Miquel and Josep Azuaga.",
+   "source": "g3-nacio-mauthausen2022",
+   "passage": "Ara, la recerca que han fet el professor d'història Quim Fornés, amb l'ajuda del tècnic de Patrimoni Enric Costa i l'arxivera municipal, Almudena Gutiérrez, ha permès identificar-ne dos més: els germans Miquel i Josep Azuaga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-azuaga-residence",
+   "chapter": "memory",
+   "claim": "The municipal register showed the Azuaga brothers had lived in La Garriga between 1933 and 1940.",
+   "source": "g3-nacio-mauthausen2022",
+   "passage": "Després de consultar al padró, comproven que havien viscut entre els anys 1933 i 1940 en un punt del municipi",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-azuaga-fate",
+   "chapter": "memory",
+   "claim": "The Azuaga brothers volunteered for the Republican army in 1936, went into exile in France, were arrested by the Gestapo at the end of 1940 and deported to Mauthausen, where Miquel died of illness on 22 October 1942 and Josep was gassed on 31 January 1943.",
+   "source": "g3-nacio-mauthausen2022",
+   "passage": "Van anar voluntaris a l’exercit republicà l'any 1936, es van exiliar a França i van ser detinguts a finals del 1940 per la Gestapo. Tot seguit, van ser deportats a Mauthausen. En Miquel morí de malaltia el 22 d'octubre de 1942 als 31 anys, i en Josep va ser gasejat, com molts altres republicans espanyols, el 31 de gener de l'any següent als 24 anys.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-azuaga-miquel-list",
+   "chapter": "memory",
+   "claim": "The 2024 list records Miquel Azuaga Villalonga, aged 31, as dying in the Mauthausen extermination camp in Austria on 22/10/1942.",
+   "source": "g3-costhuma2024",
+   "passage": "Azuaga Villalonga, Miquel 31 Àustria, camp d’extermini de Mauthausen 22/10/1942",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-azuaga-josep-list",
+   "chapter": "memory",
+   "claim": "The 2024 list records Josep Azuaga Villalonga, aged 24, as dying in the Mauthausen extermination camp in Austria on 31/01/1943.",
+   "source": "g3-costhuma2024",
+   "passage": "Azuaga Villalonga, Josep 24 Àustria, camp d’extermini de Mauthausen 31/01/1943",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-garcia-navarro-list",
+   "chapter": "memory",
+   "claim": "The 2024 list records Obduli Garcia Navarro, aged 42, as dying in the Gusen extermination camp in Austria on 10/09/1941.",
+   "source": "g3-costhuma2024",
+   "passage": "Garcia Navarro, Obduli 42 Àustria, camp d’extermini de Gusen 10/09/1941",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-silence-common-graves",
+   "chapter": "memory",
+   "claim": "The list was compiled to remember those who died in the war and after, with the aim of breaking the silence imposed by Francoism about people who died, disappeared or were buried in common graves such as the one at la Doma.",
+   "source": "g3-costhuma2024",
+   "passage": "es fan per recordar les persones que van perdre la vida durant la guerra i en anys posteriors. L’objectiu és trencar el silenci obligat pel franquisme en relació a persones mortes, desaparegudes o enterrades en fosses comunes com la de la Doma.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-list-presented-1986",
+   "chapter": "memory",
+   "claim": "The list of the town's war dead was first presented publicly in 1986 and has been revised since as new reliable data appear.",
+   "source": "g3-costhuma2022",
+   "passage": "La llista de les pèrdues humanes que es presenta en relació a la Garriga, és el resultat de molts anys de recerca que es tanca a hores d’ara amb la idea que, igual com ha passat des que es va presentar públicament a l’any 1986, pugui ser modificada a mesura que apareguin diverses observacions contrastades i fiables",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-list-team-2024",
+   "chapter": "memory",
+   "claim": "The 2024 revision of the list was made by a team of the La Garriga Secreta association led by Joan Garriga i Andreu, a doctor in history who studies the war in La Garriga.",
+   "source": "g3-costhuma2024",
+   "passage": "L’equip de l’associació La Garriga Secreta que ha revisat aquesta llista està dirigit per Joan Garriga i Andreu, doctor en història i estudiós de la guerra a la Garriga",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-fossa-bombing-victims",
+   "chapter": "memory",
+   "claim": "In January 2009 the space of the common grave in the cemetery of la Doma, where the bodies of some victims of the bombing ended up, was marked and dignified.",
+   "source": "g3-aig-bombardeig",
+   "passage": "Així mateix, també s’ha senyalitzat i dignificat l’espai que ocupa la fossa comuna al cementiri de la Doma, un espai on, entre d’altres, hi van anar a parar els cossos d’algunes de les víctimes del tràgic bombardeig feixista.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-bombed-sites-tiles-2009",
+   "chapter": "memory",
+   "claim": "For the 70th anniversary of the bombing, in January 2009, the bombed sites in the town centre were marked with tiles designed and made by the artist Fina Tuneu.",
+   "source": "g3-aig-bombardeig",
+   "passage": "En motiu de la commemoració del 70è aniversari del bombardeig de la Garriga, durant el gener de 2009 s’han senyalitzat els espais del nucli urbà que van ser bombardejats. Les rajoles han estat dissenyades i realitzades per l’artista Fina Tuneu.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-guernica-tree-2009",
+   "chapter": "memory",
+   "claim": "The 70th-anniversary commemoration in 2009 included marking the Civil War common grave at la Doma cemetery and planting a sapling of the Gernika tree.",
+   "source": "g3-xirau2010",
+   "passage": "Homenatge a les víctimes del bombardeig, dignificació de l’espai de la fossa comuna de la Guerra Civil al cementiri de la Doma mitjançant la seva senyalització, i plantada d’un plançó de l’arbre de Guernika.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-fossa-offering-2010",
+   "chapter": "memory",
+   "claim": "The 2010 commemoration included a floral offering at the war's common grave in the old cemetery of la Doma.",
+   "source": "g3-prog2010",
+   "passage": "a les 12 h, al Cementiri vell de la Doma Ofrena floral a la fossa comuna de la guerra",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-bosc-memoria",
+   "chapter": "memory",
+   "claim": "The town has a Bosc de la Memòria (Memory Wood) on carrer Vulcà, beside the bridge of the Carretera de l'Ametlla.",
+   "source": "g3-prog2010",
+   "passage": "al Bosc de la Memòria (carrer Vulcà, al costat del pont de la Carretera de l’Ametlla)",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-trees-for-victims",
+   "chapter": "memory",
+   "claim": "Among the traces of the war in La Garriga are trees that remember the victims of the bombing and a common grave.",
+   "source": "g3-triptic2024",
+   "passage": "uns arbres que recorden les víctimes del bombardeig, una fossa comuna",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-act-1445",
+   "chapter": "memory",
+   "claim": "In 2014 the institutional act for the 75th anniversary was held on 29 January at 14:45 in front of the station shelter, the same day and hour as the 1939 bombing, with speeches and a floral offering at the monument.",
+   "source": "g3-prog2014",
+   "passage": "a les 14.45 h, davant del Refugi Antiaeri de l’Estació: Acte institucional de commemoració del 75è aniversari del bombardeig de la Garriga. Parlaments i ofrena floral al monument, davant del Refugi antiaeri de l’Estació, el mateix dia i hora en què es va produir el bombardeig l’any 1939.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-plaque-2019",
+   "chapter": "memory",
+   "claim": "The 2019 programme for the 80th anniversary announced the unveiling of a plaque in memory of the people who died in the bombing, which left fifteen dead.",
+   "source": "g3-prog2019",
+   "passage": "bombardeig, que va deixar quinze víctimes mortals a la Garriga, es farà un petit acte d’homenatge que consistirà en una ofrena floral i la descoberta d’una placa en record de les persones que hi van morir.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-fossa-signage-2019",
+   "chapter": "memory",
+   "claim": "The 2019 programme announced the unveiling of new memorial signage at the common grave of the la Doma cemetery.",
+   "source": "g3-prog2019",
+   "passage": "descoberta de la nova senyalització memorial de la fossa comuna del cementiri de la Doma i ofrena floral.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-fossa-act-2023",
+   "chapter": "memory",
+   "claim": "The 2023 programme placed the institutional act in memory of the bombing victims at the common grave of the la Doma cemetery.",
+   "source": "g3-prog2023",
+   "passage": "13 h • Fossa comuna del cementiri de la Doma (Camí de la Doma, s/n) ACTE INSTITUCIONAL DE RECORD DE LES VÍCTIMES DEL BOMBARDEIG A LA GARRIGA",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-commemoration-since-2005",
+   "chapter": "memory",
+   "claim": "According to the town, it has commemorated the anniversary of the fascist bombing of 29 January 1939 every year since 2005.",
+   "source": "g3-triptic2024",
+   "passage": "Com cada any des del 2005, la Garriga commemora l’aniversari del bombardeig feixista sobre la població del 29 de gener de 1939",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-first-commemoration-2006",
+   "chapter": "memory",
+   "claim": "According to Xirau, the commemoration of the 67th anniversary of the bombing was the first commemorative act and homage to the victims held by the town council.",
+   "source": "g3-xirau2010",
+   "passage": "L’Acte de Commemoració del 67è aniversari del bombardeig a la Garriga fou, de fet, el primer acte commemoratiu i d’homenatge a les víctimes dut a terme per l’Ajuntament.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-memory-work-2002-2004",
+   "chapter": "memory",
+   "claim": "The full town council approved starting \"historical memory tasks\" in 2002, and the Heritage Department created in 2004 began recovering the local history and heritage of the Civil War.",
+   "source": "g3-xirau2010",
+   "passage": "L’aprovació de l’inici de les “tasques de memòria històrica” pel Ple Municipal de l’Ajuntament de La Garriga, en el 2002, i la creació de l’Àrea de Patrimoni, en el 2004, va suposar l’inici de la recuperació de la història local i dels elements patrimonials vinculats a la Guerra Civil.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-project-2004",
+   "chapter": "memory",
+   "claim": "In 2004 the town council began a historical-memory recovery project focused on studying, documenting and spreading knowledge of the town's Civil War heritage.",
+   "source": "g3-refugi-hernandez",
+   "passage": "El 2004 l’Ajuntament de la Garriga iniciava el projecte de recuperació de la memòria històrica centrat en l’estudi, documentació i difusió del patrimoni de la Guerra Civil (1936-1939) al municipi.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-oral-history-70",
+   "chapter": "memory",
+   "claim": "Between 2004 and 2006 the town's Heritage Department recorded and transcribed some seventy in-depth interviews with local people about the period 1931-1980.",
+   "source": "g3-prog2008",
+   "passage": "Entre els anys 2004 i 2006, amb la convocatòria de diverses beques de recerca, l’Àrea de Patrimoni de l’Ajuntament de la Garriga ha realitzat una setantena d’entrevistes en profunditat a persones de la Garriga, per a parlar del període comprès entre els anys 1931 i 1980. Les entrevistes s’han gravat i transcrit.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-cdh-2006",
+   "chapter": "memory",
+   "claim": "Work to create the Centre de Documentació Històrica de la Garriga began in 2006 through a research grant.",
+   "source": "g3-prog2008",
+   "passage": "L’any 2006 es va iniciar, a través d’una beca de recerca, el treball de creació del Centre de Documentació Històrica de la Garriga.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-mushrooms",
+   "chapter": "memory",
+   "claim": "Like many others, the station shelter was used to grow mushrooms in the 1960s and 1970s, and afterwards was again left abandoned and open.",
+   "source": "g3-comacosta2008",
+   "passage": "El refugi de l’estació, com tants d’altres, fou aprofitat per al conreu de xampinyons, a les dècades dels anys 60 i 70, però després tornà a quedar abandonat i obert.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-sealed-1980s",
+   "chapter": "memory",
+   "claim": "At the end of the 1980s the council landscaped the area and the shelter's only remaining open entrance was sealed off.",
+   "source": "g3-comacosta2008",
+   "passage": "Fou a finals dels anys 80 quan l’Ajuntament de l’època decidí ajardinar la zona i l’única de les dues entrades que quedava oberta restà definitivament tapada i inaccessible.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-found-2005",
+   "chapter": "memory",
+   "claim": "In June 2005 the Heritage Department dug test pits where the sealed entrance was thought to be, found it and confirmed the shelter was in very good condition.",
+   "source": "g3-comacosta2008",
+   "passage": "el juny del 2005 l’Àrea de Patrimoni de l’Ajuntament decidí realitzar unes cates a l’indret on se suposava que hi havia la boca d’entrada tapada als anys 80 i el resultat fou positiu.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-monument-14-april-2007",
+   "chapter": "memory",
+   "claim": "With Memorial Democràtic grants in 2005 and 2006 the council adapted the area in front of the shelter, where on 14 April 2007 a monument was installed to those who fought to recover democratic freedoms.",
+   "source": "g3-comacosta2008",
+   "passage": "coincidint amb l’aniversari de la proclamació de la II República el 14 d’abril de 2007, s’ha instal·lat un monument en record de la gent que ha lluitat per la recuperació de les llibertats democràtiques",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-museum-2006",
+   "chapter": "memory",
+   "claim": "The station shelter opened as a museum on 22 July 2006, the first element of its kind turned into a museum in Catalonia.",
+   "source": "g3-refugi-hernandez",
+   "passage": "El dia 22 de juliol de 2006 s’inaugurava aquest nou equipament, i el refugi antiaeri de l’estació es va convertir en el primer element d’aquest tipus museïtzat a Catalunya.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-corpus-2006",
+   "chapter": "memory",
+   "claim": "During Corpus 2006 more than 1,000 people visited the shelter on an open day.",
+   "source": "g3-refugi-hernandez",
+   "passage": "com en el cas de la diada de Corpus de 2006, en què hi van passar més de 1.000 persones",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-new-museum-2018",
+   "chapter": "memory",
+   "claim": "A new museum installation of the shelter opened in 2018.",
+   "source": "g3-gec",
+   "passage": "El 2018 s’inaugurà una nova museïtzació de l’espai.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-shelter-schools",
+   "chapter": "memory",
+   "claim": "Since the town's memory project began in 2004, every school in La Garriga works on the 1939 bombing, and all the town's pupils visit the station shelter on guided tours at some point.",
+   "source": "g3-prog2019",
+   "passage": "Des que, l’any 2004, l’Àrea de Patrimoni de l’Ajuntament va iniciar el Projecte de Recuperació de la Memòria Històrica, s’ha aconseguit que tots els centres educatius treballin a l’entorn del bombardeig que va patir la Garriga l’any 1939 i de tot allò que l’envolta. Actualment, en aquest sentit, tot l’alumnat de la Garriga passa, en un o altre moment, per les visites guiades al refugi Antiaeri de l’Estació.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-rosanes-study-2006-2007",
+   "chapter": "memory",
+   "claim": "In 2006 and 2007 the historian David Gesalí carried out an in-depth study of the Rosanes aerodrome commissioned by the town council.",
+   "source": "g3-prog2008",
+   "passage": "Durant els anys 2006 i 2007, l’historiador David Gesalí ha realitzat, per encàrrec de l’Ajuntament de la Garriga, un profund estudi sobre l’aeròdrom de Rosanes",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-rosanes-route",
+   "chapter": "memory",
+   "claim": "The Rosanes airfield can be visited on a signposted route promoted by the councils of La Garriga, les Franqueses and l'Ametlla del Vallès together with the Memorial Democràtic.",
+   "source": "g3-rosanes-diba",
+   "passage": "El camp d'aviació de Rosanes es pot visitar a través d'un itinerari senyalitzat impulsat pels ajuntaments de la Garriga, les Franqueses i l'Ametlla del Vallès, juntament amb el Memorial Democràtic.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-mayors-for-peace",
+   "chapter": "memory",
+   "claim": "La Garriga has belonged to Mayors for Peace since 2005.",
+   "source": "g3-prog2015",
+   "passage": "La Garriga pertany a l’organització mundial Alcaldes per la Pau- Mayors for Peace des de l’any 2005",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-dna-2016",
+   "chapter": "memory",
+   "claim": "In 2016 five La Garriga families took part in free DNA sampling to find relatives who disappeared in the Civil War, the town council being the first in Catalonia to pay for the analysis.",
+   "source": "g3-nacio-adn2016",
+   "passage": "Un total de cinc famílies de La Garriga s'han acollit a les extraccions gratuïtes d'ADN per trobar familiars desapareguts durant la Guerra Civil. L'Ajuntament d'aquest municipi és el primer de Catalunya que finança aquesta anàlisi, que té un cost de 150 euros.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-act-2022-dead-1936-1941",
+   "chapter": "memory",
+   "claim": "In 2022 the town held an act in memory of the people of La Garriga who died between 1936 and 1941 in the war and the Francoist repression, and of the boys of the Lleva del Biberó.",
+   "source": "g3-prog2022",
+   "passage": "Acte en record de la gent de la Garriga morta entre els anys 1936 i 1941, durant la guerra i la repressió franquista, així com dels nois de la Lleva del Biberó.",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-brigades-mural-2023",
+   "chapter": "memory",
+   "claim": "The 2023 programme announced that the artist Roc Blackbloc would paint a mural at the pista núm. 1, within his \"Brigadistes\" project, to remember the International Brigades' episode in La Garriga.",
+   "source": "g3-prog2023",
+   "passage": "Per recordar aquest episodi, Roc Blackbloc pintarà un mural a la pista núm. 1, dins del seu projecte “Brigadistes”",
+   "passageLang": "ca",
+   "verified": false
+  },
+  {
+   "id": "F-memory-families-2023-act",
+   "chapter": "memory",
+   "claim": "The 2023 programme's act of homage to the bombing victims included a floral offering, the participation of La Garriga families who were victims of Francoism and an institutional speech.",
+   "source": "g3-prog2023",
+   "passage": "amb una ofrena floral, la participació de famílies garriguenques víctimes del Franquisme i un parlament institucional.",
+   "passageLang": "ca",
+   "verified": false
+  }
+ ],
+ "sources": [
+  {
+   "id": "g3-costhuma2024",
+   "title": "El Cost humà. La Garriga: relació de les persones mortes a conseqüència de la guerra (revisat gener de 2024)",
+   "author": "Associació La Garriga Secreta (equip dirigit per Joan Garriga i Andreu)",
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2024",
+   "url": "https://www.lagarriga.cat/media/repository//documents/noticies/2024-01/Cost_huma-Guerra-_Revisat_24_gener_de_2024.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-costhuma2022",
+   "title": "El cost humà. La Garriga: relació de les persones mortes a conseqüència de la guerra (febrer de 2022)",
+   "author": "Associació La Garriga Secreta",
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2022",
+   "url": "https://lagarriga.cat/media/repository//documents/noticies/2021-01/Opuscle-Cost_huma-Guerra_22.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-triptic2024",
+   "title": "Actes de commemoració del 85 aniversari del bombardeig i de foment de la pau (programa, gener i febrer de 2024)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2024",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2024-01/TripticBombardeig2024.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2023",
+   "title": "Actes de commemoració del 84 aniversari del bombardeig i de foment de la pau (programa, gener a març de 2023)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2023",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2023-01/TripticBombardeig_def.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2022",
+   "title": "Programa d'actes de commemoració del bombardeig (gener de 2022): La privació de llibertat i els treballs forçats segueixen sent avui, com al 1939, una arma de guerra",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2022",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2022-01/TripticBombardeig_def_baixa.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2020",
+   "title": "Actes de commemoració del 81 aniversari del bombardeig i de foment de la pau (programa, gener a març de 2020)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2020",
+   "url": "https://lagarriga.cat/media/repository//documents/noticies/2020-01/tripticbombardeig_2020_def.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2019",
+   "title": "Actes de commemoració del bombardeig i de foment de la pau (programa, gener a abril de 2019)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2019",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/2019-01/tripticbombardeig_baixa_def.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2015",
+   "title": "Actes de commemoració del bombardeig i de foment de la pau (programa, 2015)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2015",
+   "url": "https://www.lagarriga.cat/media/repository//imatges/actualitat/2015-02/1002150225_actesbombardeig.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2014",
+   "title": "Commemoració del 75è aniversari del bombardeig de la Garriga (programa, gener i febrer de 2014)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2014",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/noticies/1701141213_dipticprogramaciobombardeig-lagarriga2014.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2010",
+   "title": "Commemoració del 71è aniversari del bombardeig de la Garriga (programa, 28, 29 i 30 de gener de 2010)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2010",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/temes/patrimoni/bombardeig/3009130232_2010.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-prog2008",
+   "title": "Febrer 2008, el mes de la memòria (programa)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2008",
+   "url": "https://lagarriga-prd.diba.cat/media/repository//documents/temes/patrimoni/bombardeig/3009130232_2008.pdf",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-rosanes-diba",
+   "title": "Camp d'aviació de Rosanes (fitxa 08005-385, Inventari del Patrimoni Cultural)",
+   "author": "Virgínia Cepero González",
+   "publisher": "Diputació de Barcelona, Patrimoni Cultural",
+   "year": "2009",
+   "url": "https://patrimonicultural.diba.cat/print/pdf/node/40254",
+   "lang": "ca",
+   "kind": "heritage"
+  },
+  {
+   "id": "g3-granollers-monument-diba",
+   "title": "Monument a les víctimes de la Guerra Civil (1988), Granollers (fitxa 08096-527)",
+   "author": "Jordi Piñero Subirana",
+   "publisher": "Diputació de Barcelona, Patrimoni Cultural",
+   "year": "2024",
+   "url": "https://patrimonicultural.diba.cat/print/pdf/node/97670",
+   "lang": "ca",
+   "kind": "heritage"
+  },
+  {
+   "id": "g3-ebre38-dominguez",
+   "title": "El camp d'aviació de Rosanes i els espais de memòria a l'Alt Congost",
+   "author": "Cristian Domínguez Bolaños",
+   "publisher": "Ebre 38, núm. 5",
+   "year": "2010",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/19_El_camp_daviacio_de_Rosanes_i_els_espais_de_memoria_a_lalt_Congost.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-aerodroms2005",
+   "title": "Els aeròdroms del Vallès Oriental durant la Guerra Civil",
+   "author": "David Gesalí Barrera; Albert Reche Ontillera",
+   "publisher": "Anuari del Centre d'Estudis de Granollers",
+   "year": "2005",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/Els_aerodroms_del_Valles_Oriental_durant_la_Guerra_civil.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-gesali2008",
+   "title": "L'aviació militar al Vallès Oriental durant la Guerra Civil",
+   "author": "David Gesalí",
+   "publisher": "Anuari del Centre d'Estudis de Granollers",
+   "year": "2008",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/Laviacio_militar_al_Valles_Oriental_durant_la_Guerra_civil.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-refugi-hernandez",
+   "title": "El refugi antiaeri de l'estació de la Garriga. Espai museístic",
+   "author": "Francesc Xavier Hernàndez",
+   "publisher": "Eines, hivern 2008",
+   "year": "2008",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/5_El_refugi_antiaeri_de_lestacio_de_la_Garriga.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-comacosta2008",
+   "title": "El projecte museogràfic del refugi antiaeri de l'estació de la Garriga",
+   "author": "Laia Coma Quintana; Enric Costa i Argemí",
+   "publisher": "Ebre 38, núm. 3",
+   "year": "2008",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/4_El_projecte_museografic_del_refugi_antiaeri_de_lestacio_de_la_Garriga.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-xirau2010",
+   "title": "Els refugis antiaeris al Vallès Oriental. La gestió cultural dels espais de la Guerra Civil Espanyola (Treball final de carrera)",
+   "author": "Montserrat Xirau Pena",
+   "publisher": "Universitat Oberta de Catalunya",
+   "year": "2010",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/MontserratXirau_TFC_Els_Refugis_Antiaeris_2.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-bulbena-dietari",
+   "title": "La Guerra Civil a la Garriga (1936-1939). Dietari d'Antoni Bulbena-Tosell (edició i pròleg de Jordi Serra i Massansalvador)",
+   "author": "Antoni Bulbena-Tosell; Jordi Serra i Massansalvador (ed.)",
+   "publisher": "Ajuntament de la Garriga",
+   "year": "2023",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2023-09/AAFF_DIETARI_ANTONI_BULBENA_PDF.pdf",
+   "lang": "ca",
+   "kind": "primary"
+  },
+  {
+   "id": "g3-murs-gesali-iniguez",
+   "title": "La lluita no ha acabat (la Garriga, febrer 2023), text historic del projecte Brigadistes",
+   "author": "David Gesalí Barrera; David Íñiguez Gracia",
+   "publisher": "Murs de Bitàcola",
+   "year": "2023",
+   "url": "https://mursdebitacola.com/portfolio/la-lluita-no-ha-acabat/",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-gec",
+   "title": "la Garriga",
+   "author": null,
+   "publisher": "Gran Enciclopèdia Catalana (enciclopedia.cat)",
+   "year": null,
+   "url": "https://www.enciclopedia.cat/EC-GEC-0029246",
+   "lang": "ca",
+   "kind": "encyclopedia"
+  },
+  {
+   "id": "g3-molina2001",
+   "title": "El termalisme i l'evolució dels nuclis urbans: el cas de la Garriga",
+   "author": "Juan José Molina Villar",
+   "publisher": "Treballs de la Societat Catalana de Geografia, 51",
+   "year": "2001",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2016-06/14_El%20termalisme%20i%20l%27evoluci%C3%B3%20dels%20nuclis%20urbans%20el%20cas%20de%20la%20Garriga.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-cuspinera1996",
+   "title": "Casa i hangar Esteve Fernández a la Garriga, 1933",
+   "author": "Lluís Cuspinera i Font",
+   "publisher": "Lauro. Revista del Museu de Granollers, núm. 11",
+   "year": "1996",
+   "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/10_Casa_i_hangar_Esteve_Fernandez_a_la_Garriga_1933.pdf",
+   "lang": "ca",
+   "kind": "scholarly"
+  },
+  {
+   "id": "g3-aig-bombardeig",
+   "title": "Espais bombardejats de la Garriga (web El camp d'aviació de Rosanes i els espais de memòria a l'Alt Congost; còpia arxivada a l'Internet Archive, 10/04/2015)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": null,
+   "url": "https://web.archive.org/web/20150410033716/http://www.aviacioiguerra.cat/espais-bombardejats.php",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-aig-camp",
+   "title": "Camp d'aviació de Rosanes (web aviacioiguerra.cat; còpia arxivada a l'Internet Archive, 10/04/2015)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": null,
+   "url": "https://web.archive.org/web/20150410034932/http://www.aviacioiguerra.cat/camp-aviacio.php",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-aig-refugi",
+   "title": "Refugi Antiaeri de l'Estació (web aviacioiguerra.cat; còpia arxivada a l'Internet Archive, 10/04/2015)",
+   "author": null,
+   "publisher": "Ajuntament de la Garriga",
+   "year": null,
+   "url": "https://web.archive.org/web/20150410033722/http://www.aviacioiguerra.cat/espais.php?id=17",
+   "lang": "ca",
+   "kind": "official"
+  },
+  {
+   "id": "g3-nacio-mauthausen2022",
+   "title": "Identifiquen dos veïns més de la Garriga que van morir al camp de Mauthausen",
+   "author": "Jaume Ventura Busquets",
+   "publisher": "NacióDigital (NacióGranollers)",
+   "year": "2022",
+   "url": "https://naciodigital.cat/granollers/societat/identifiquen-dos-veins-mes-de-la-garriga-que-van-morir-al-camp-de-mauthausen.html",
+   "lang": "ca",
+   "kind": "news"
+  },
+  {
+   "id": "g3-nacio-adn2016",
+   "title": "Comencen les extraccions d'ADN a La Garriga per trobar familiars desapareguts a la Guerra Civil",
+   "author": null,
+   "publisher": "NacióDigital (NacióGranollers)",
+   "year": "2016",
+   "url": "https://naciodigital.cat/granollers/societat/comencen-les-extraccions-dadn-a-la-garriga-per-trobar-familiars-desapareguts-a-la-guerra-civil.html",
+   "lang": "ca",
+   "kind": "news"
+  },
+  {
+   "id": "g3-enwiki-bombing",
+   "title": "Bombing of La Garriga",
+   "author": null,
+   "publisher": "Wikipedia (English)",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Bombing_of_La_Garriga",
+   "lang": "en",
+   "kind": "wikipedia"
+  }
+ ]
+}

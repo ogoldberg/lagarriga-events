@@ -1,0 +1,1934 @@
+{
+  "facts": [
+    {
+      "id": "F-industry-wine-olive-past",
+      "chapter": "industry",
+      "claim": "For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at once.",
+      "source": "g4-lgsecreta2016",
+      "passage": "La Garriga va ser durant segles un poble envoltat de vinyes i olivars, fins al punt que durant molt de temps va tenir quatre trulls funcionant al mateix temps.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-vineyards-1858",
+      "chapter": "industry",
+      "claim": "In 1858 vineyards in La Garriga covered 504.8 hectares.",
+      "source": "g4-tello-congost",
+      "passage": "Vineyards acreage (has 1858) 504.8",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-hemp-vegetables",
+      "chapter": "industry",
+      "claim": "Nineteenth-century descriptions of La Garriga noted the growing of hemp and vegetables.",
+      "source": "g4-tello-congost",
+      "passage": "The cultivation of hemp and vegetables was pointed out in the descriptions of la Garriga township given in V. de Frigola, Relación de los pueblos de que consta el Principado de Cataluña (Barcelona: Imprenta de la viuda de Antonio Brusi, 1824), and P. Madoz",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-taxpayers-1852",
+      "chapter": "industry",
+      "claim": "In 1852 La Garriga had one taxpayer in industry or commerce for every five farm ratepayers, against one in nine in Figaró-Montmany.",
+      "source": "g4-tello-congost",
+      "passage": "In 1852 La Garriga had one taxpayer in industrial or commercial activities for every five agricultural ratepayers, compared to one for every nine in Figaró- Montmany.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-textiles-furniture-developed",
+      "chapter": "industry",
+      "claim": "Traditional and modern textile industries and furniture making developed in La Garriga.",
+      "source": "g4-tello-congost",
+      "passage": "Traditional as well as modern textile industries, and furniture making were developed in La Garriga.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-phylloxera-1880s",
+      "chapter": "industry",
+      "claim": "According to Tello and colleagues, phylloxera killed all the vines in the 1880s and only a small part of the old vineyards was replanted with American rootstock.",
+      "source": "g4-tello-congost",
+      "passage": "during the 1880s all vines were killed by the Phylloxera Vastarix plague, and only a small fraction of the former vineyards were replanted in La Garriga with resistant strains coming from America.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-vines-1956-2pct",
+      "chapter": "industry",
+      "claim": "By 1956 the new vines occupied only 2 per cent of the municipal area.",
+      "source": "g4-tello-congost",
+      "passage": "In 1956 the new vines only occupied 2 per cent of the municipal area",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-phylloxera-near-1900",
+      "chapter": "industry",
+      "claim": "The La Garriga Secreta leaflet dates the phylloxera that killed the vines to around 1900.",
+      "source": "g4-lgsecreta2016",
+      "passage": "Va patir una primera sotragada forta amb la fil·loxera que va matar les vinyes, prop del 1900",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-phylloxera-1895-neighbours",
+      "chapter": "industry",
+      "claim": "In June 1895 the council answered the civil governor that neighbouring Les Franqueses, Cànoves and Montmany had lost their harvests to phylloxera.",
+      "source": "g4-mauri-hg3c",
+      "passage": "de juny de 1895 s'acordà contestar a una comunicació del govern civil dient que efectivament los pueblos colindantes de Las Franquesas, Cànoves y Montmany, por la pérdida de sus cosechas, a consecuencia de la invasión de la plaga filoxera",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-phylloxera-garriga-mauri",
+      "chapter": "industry",
+      "claim": "Maurí adds that phylloxera also hit the vineyards of La Garriga catastrophically.",
+      "source": "g4-mauri-hg3c",
+      "passage": "no cal dir que la fil·loxera afectà també catastròficament les vinyes",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-frost-1956-olives",
+      "chapter": "industry",
+      "claim": "The great frosts of 1956 killed the olive trees.",
+      "source": "g4-lgsecreta2016",
+      "passage": "una segona sotragada amb les grans glaçades de 1956, que van matar les oliveres",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-trull-tresserras-1972",
+      "chapter": "industry",
+      "claim": "The Tresserras oil mill was already working in the second half of the 19th century and did not close until 1972.",
+      "source": "g4-lgsecreta2016",
+      "passage": "El trull dels Tresserras ja funcionava a la segona meitat del segle XIX i no va tancar fins el 1972.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-trull-motor-1920s",
+      "chapter": "industry",
+      "claim": "The Tresserras oil mill kept the first three-phase motor installed in La Garriga, from the 1920s.",
+      "source": "g4-lgsecreta2016",
+      "passage": "hi ha el primer motor trifàsic que es va instal·lar a la Garriga, als anys 20 del segle XX",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-bagulaire",
+      "chapter": "industry",
+      "claim": "Cal Bagulaire, one of the oldest carpenter's workshops in La Garriga, already existed in the mid-19th century.",
+      "source": "g4-lgsecreta2016",
+      "passage": "Cal Bagulaire era una de les fusteries més antigues de la Garriga. Ja existia a meitat del segle XIX.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-bagulaire-trunks",
+      "chapter": "industry",
+      "claim": "Cal Bagulaire took its name from the trunks it made for people who died in La Garriga and could not afford a coffin.",
+      "source": "g4-lgsecreta2016",
+      "passage": "el nom el va agafar dels baguls que hi fabricaven per a les persones que morien a la Garriga i que, o bé no podien pagar-se un taüt",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-tejidos-1885",
+      "chapter": "industry",
+      "claim": "By February 1885 there was a textile factory near the Crous dance hall.",
+      "source": "g4-mauri-hg3c",
+      "passage": "Sabem que a 7 de febrer de 1885 hi havia una fàbrica de tejidos prop de la sala de ball d'Fn Crous",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-1905",
+      "chapter": "industry",
+      "claim": "Maurí dates the setting up of a pianola roll factory in La Garriga to around 1905.",
+      "source": "g4-mauri-hg3c",
+      "passage": "Cap allà a l'any 1905 va establir-se a La Garriga una fàbrica de rotlles",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-first-spain",
+      "chapter": "industry",
+      "claim": "Maurí says the pianola roll factory, popularly called la Solfa, was the first and the most important in Spain.",
+      "source": "g4-mauri-hg3c",
+      "passage": "anomenada vulgarment la Solfa; va ésser la primera i la més important d'Espanya",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-cellar-workshop",
+      "chapter": "industry",
+      "claim": "Joan Baptista Blancafort first set up a small workshop in the basement of the spa to produce pianola rolls commercially.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "ja tenia instal·lat un petit taller al soterrani del balneari per a la producció comercial de rotlles",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-1912-building",
+      "chapter": "industry",
+      "claim": "The success of the rolls led to a new factory building by the architect Manuel Joaquim Raspall, finished in 1912.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "l’enorme èxit de la producció en aquesta primera fase obligà a construir un nou edifici, tasca que s’encarregà a l’arquitecte Manuel Joaquim Raspall (1877-1937). L’edifici fou acabat l’any 1912",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-name",
+      "chapter": "industry",
+      "claim": "Locals spoke of 'picar solfa' for perforating the rolls, so the factory was popularly known as La Solfa.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "la gent parlava de “picar solfa” per referir-se a la perforació dels rotlles; per això la fàbrica era coneguda popularment com La Solfa.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-only-own-rolls",
+      "chapter": "industry",
+      "claim": "Victoria was the only Catalan pianola business that produced its own rolls.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "Si bé Victoria no va ser l’única empresa catalana dedicada al negoci de la pianola, sí que fou l’única que produí rotlles propis",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-35-workers",
+      "chapter": "industry",
+      "claim": "The Solfa employed up to about 35 workers, with its peak from 1920 to 1925.",
+      "source": "g4-mauri-hg3c",
+      "passage": "arribà a ocupar uns 35 treballadors ; el moment àlgid fou del 1920 al 1925",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-catalogue-4000",
+      "chapter": "industry",
+      "claim": "Maurí writes that the 1929 general catalogue of Rollos musicales Victoria held about four thousand items.",
+      "source": "g4-mauri-hg3c",
+      "passage": "el catàleg general editat l'any 1929 dels Rollos musicales Victoria comprenia uns quatre mil exemplars",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-catalogue-8000",
+      "chapter": "industry",
+      "claim": "Roquer counts more than 8,000 reference numbers in the 1929 Victoria catalogue.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "els més de 8.000 números de referència del catàleg de 1929",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-end-mauri",
+      "chapter": "industry",
+      "claim": "Maurí says roll making declined with competition from the phonograph until it stopped around 1932, and that around 1931 a Blancafort perfumery was installed in the same building, employing the former Solfa workers.",
+      "source": "g4-mauri-hg3c",
+      "passage": "amb la competència del fonògraf la fabricació va decaure, fins haver de plegar cap allà a l'any 1932. Vers l'any 1931 en el mateix edifici s'instal·là una fàbrica de perfumeria Blancafort, que donà treball als antics obrers de la Solfa",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-end-roquer",
+      "chapter": "industry",
+      "claim": "Roquer dates the factory's switch to colognes and soaps, under the trade name Blavi SL, to 1933.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "el 1933 la fàbrica va passar a produir colònies i sabons amb el nom comercial Blavi SL.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-solfa-fire-1965",
+      "chapter": "industry",
+      "claim": "In 1965 an accidental fire completely destroyed the 1912 factory and much of its documentation.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "El 1965 un incendi fortuït va destruir totalment la fàbrica de 1912 que encara conservava una quantitat importantíssima de documentació",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-oris-most-important",
+      "chapter": "industry",
+      "claim": "Maurí describes a cotton spinning and twisting mill as the most important of La Garriga's factories, with 84 workers.",
+      "source": "g4-mauri-hg3c",
+      "passage": "una indústria de filats i retorts de cotó; aquesta ha estat la més important de les fàbriques de La Garriga, car en ella han treballat 84 obrers",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-oris-88",
+      "chapter": "industry",
+      "claim": "In Maurí's 1954 survey of current industries, Hilatures Oris S.A. had 88 workers.",
+      "source": "g4-mauri-hg3c",
+      "passage": "Hilatures Oris Sociedad Anónima, amb els seus 88 obrers",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-textile-300-1954",
+      "chapter": "industry",
+      "claim": "Maurí, writing in 1954, gives the textile industry about 300 workers.",
+      "source": "g4-mauri-hg3c",
+      "passage": "La indústria textil comprèn uns 300 treballadors",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-luna-1930",
+      "chapter": "industry",
+      "claim": "From 1 August 1930 Carlos Luna Cabrera leased the buildings known as the Panificadora.",
+      "source": "g4-mauri-hg3c",
+      "passage": "Carlos Luna Cabrera des del primer d'agost de l'any 1930 prengué en arrendament els edificis anomenats de la Panificadora",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-luna-1934-permit",
+      "chapter": "industry",
+      "claim": "On 21 August 1934 the council allowed Carles Luna to build an industrial shed on the carretera nova.",
+      "source": "g4-mauri-hg3c",
+      "passage": "a 21 d'agost de l'any 1934 l'ajuntament concedí permís al mateix Carles Luna per a construir a la carretera nova una quadra per a fins industrials",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-luna-terry",
+      "chapter": "industry",
+      "claim": "Carlos Luna's new industry was devoted to making terry cloth.",
+      "source": "g4-mauri-hg3c",
+      "passage": "la nova indústria estava dedicada a la fabricació de teixits de ris",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-luna-1936-move",
+      "chapter": "industry",
+      "claim": "In July 1936 Carlos Luna's industry moved to new premises, where it kept working during the war; when Maurí wrote (1954) it had 50 workers and 30 looms.",
+      "source": "g4-mauri-hg3c",
+      "passage": "pel juliol de l'any 1936 la indústria va traslladarse als nous locals, en els quals continuà treballant durant la guerra ; actualment ocupa 50 treballadors i posseeix 30 telers.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-canluna-towels",
+      "chapter": "industry",
+      "claim": "Can Luna was a towel factory that the town is converting into a cultural centre.",
+      "source": "g4-canluna2015",
+      "passage": "la reconversió de l’antiga fàbrica de tovalloles can Luna en un nou equipament cultural de la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-ebenisteria-60",
+      "chapter": "industry",
+      "claim": "Maurí, writing in 1954, says cabinetmaking had taken root in a good number of workshops that had employed about sixty workers.",
+      "source": "g4-mauri-hg3c",
+      "passage": "La indústria d'ebenisteria ha arrelat un bon nombre de tallers, que han ocupat una seixantena de treballadors",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-cluster-1956",
+      "chapter": "industry",
+      "claim": "In 1956 La Garriga combined farmland with a growing residential town, a resort area and a small industrial cluster of textiles and furniture.",
+      "source": "g4-tello-congost",
+      "passage": "In 1956 its landscape was still a combination of agro-forest mosaics with a growing residential town and a blooming resort area joined to a small industrial cluster of textiles and furniture.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-lorries-planks",
+      "chapter": "industry",
+      "claim": "With the cheap oil of the 1960s, lorry transport cut the furniture makers of La Garriga and L'Ametlla off from their old supply of planks from Figaró-Montmany.",
+      "source": "g4-tello-congost",
+      "passage": "The new era of cheap oil in the 1960s saw the diffusion of gas butane cylinders, putting a sudden end to local charcoal making. Lorry transportation allowed the delinking of the small cluster of furniture makers located in La Garriga and L’Ametlla de Vallès from their former supply of planks in Figaró-Montmany.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-industry-sati-1961",
+      "chapter": "industry",
+      "claim": "The textile firm Sati began work in 1961 in technical fabrics at its La Garriga plant and later moved into decorative fabrics.",
+      "source": "g4-nd-sati-oct2013a",
+      "passage": "Sati va iniciar les seves activitats el 1961 al camp dels teixits tècnics en la seva planta de La Garriga i després es va introduir al camp dels teixits de decoració",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-wood-1960s-boom",
+      "chapter": "industry",
+      "claim": "The strong economic growth of the 1960s in La Garriga was tied to the wood and furniture sector.",
+      "source": "g4-canluna2015",
+      "passage": "El fort creixement econòmic dels anys 60 del segle XX, en el cas de la Garriga relacionat amb el sector mencionat",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-newcomers-furniture-jobs",
+      "chapter": "industry",
+      "claim": "Many of the newcomers of the 1960s and 1970s worked in the furniture factories, tanneries and slaughterhouse then operating in La Garriga.",
+      "source": "g4-lginvisible2021",
+      "passage": "Aleshores, l’escorxador encara estava en funcionament a la Garriga, tal com les pelleteries i les fàbriques de mobles on gran part de la població nouvinguda va treballar.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-agri-decline-gec",
+      "chapter": "industry",
+      "claim": "Agriculture declined markedly from the end of the 1950s; vines, olives and irrigated crops have practically disappeared.",
+      "source": "g4-gec-garriga",
+      "passage": "Amb una manifesta regressió de l’agricultura des del final de la dècada del 1950, els únics conreus que mantenen una certa importància són els cereals per a gra (ordi, blat, civada, blat de moro) i el farratge. Ha desaparegut pràcticament el conreu de vinya i d’oliveres i també els conreus de regadiu.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-ebenisteria-1980s",
+      "chapter": "industry",
+      "claim": "Cabinetmaking is the town's leading industry by number of establishments, with many factories and workshops founded mainly from the 1980s.",
+      "source": "g4-gec-garriga",
+      "passage": "en la qual es destaca, per nombre d’establiments, l’ebenisteria, que té nombroses fàbriques i tallers sorgits principalment a partir de la dècada del 1980",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-fira-moble",
+      "chapter": "industry",
+      "claim": "A Fira del Moble (furniture fair) is held in La Garriga in March.",
+      "source": "g4-gec-garriga",
+      "passage": "Fruit de la importància del sector al terme és la celebració, pel març, de la Fira del Moble la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-textile-declined",
+      "chapter": "industry",
+      "claim": "The textile industry, which once employed many workers, has lost importance.",
+      "source": "g4-gec-garriga",
+      "passage": "La indústria tèxtil, que anys enrere ocupava molts obrers, ha vist minvar la seva importància",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-emad-25-years",
+      "chapter": "industry",
+      "claim": "In 2013 the Escola Municipal d'Art i Disseny de la Garriga marked a quarter of a century with an exhibition that included work from its furniture and wood departments.",
+      "source": "g4-emad2013",
+      "passage": "un recull dels projectes i obres finals dels alumnes de disseny gràfic, industrial, d'interiors i del moble de l'Escola Municipal d'Art i Disseny de la Garriga, al llarg d'un quart de segle d'existència del centre.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-setmana-fusta-2005",
+      "chapter": "industry",
+      "claim": "A Setmana de la Fusta (wood week) was held in La Garriga in March 2005.",
+      "source": "g4-piera2005",
+      "passage": "una conferència que l’autora va fer a La Garriga durant la Setmana de la Fusta, el març de 2005",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-union-20-to-4",
+      "chapter": "industry",
+      "claim": "In 2011 the Unió de Fabricants de Mobles de la Garriga had only four member firms, down from more than twenty before the recession.",
+      "source": "g4-nd-moble2011",
+      "passage": "La Unió de Fabricants de Mobles de la Garriga, ens compost pels principals fabricants de mobles de la zona, compta actualment amb només quatre empreses associades. N'havien arribat a ser més de vint abans dels anys de recessió.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-union-crisis-quote",
+      "chapter": "industry",
+      "claim": "The union's president said in 2011 that most furniture firms had closed because of the economic crisis.",
+      "source": "g4-nd-moble2011",
+      "passage": "\"La majoria han anat tancant per la crisi econòmica\", explica el president de la Unió",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-wood-crisis-2015",
+      "chapter": "industry",
+      "claim": "In 2015 the town's traditional wood-based industry was described as in crisis.",
+      "source": "g4-canluna2015",
+      "passage": "El teixit industrial tradicional relacionat amb la fusta està actualment en crisi",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-sati-2013-layoffs",
+      "chapter": "industry",
+      "claim": "In October 2013 a Barcelona commercial court awarded Sati to the two bidders, which meant keeping 87 of its 256 workers.",
+      "source": "g4-nd-sati-oct2013a",
+      "passage": "El Jutjat Mercantil número 1 de Barcelona ha adjudicat aquest dimecres l'empresa tèxtil Sati de la Garriga els dos compradors que havien presentat oferta, el que suposarà mantenir a 87 dels 256 treballadors de la plantilla",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-sati-2013-march",
+      "chapter": "industry",
+      "claim": "More than 200 people, most of them Sati workers, marched from the factory to the town hall against the layoffs.",
+      "source": "g4-nd-sati-oct2013b",
+      "passage": "Més de 200 persones, la gran majoria treballadors de Sati, s'han manifestat aquest divendres a la tarda des de la fàbrica fins a l'Ajuntament del municipi per protestar contra l'expedient de regulació (ERO)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-sati-site-2022",
+      "chapter": "industry",
+      "claim": "In 2022 the council approved a plan keeping the former Sati land for large-scale industry.",
+      "source": "g4-nd-sati2022",
+      "passage": "Un estudi que detalla les qüestions urbanístiques de la unitat formada pels terrenys que ocupava la SATI, mantenint l’ús de gran indústria.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-service-shift",
+      "chapter": "industry",
+      "claim": "By the end of the 20th century industry had been overtaken by services and commerce, driven largely by residential growth and tourism.",
+      "source": "g4-gec-garriga",
+      "passage": "aquest sector s’ha vist relegat els últims anys del segle XX per les activitats terciàries i el comerç, activades en gran mesura per l’auge del fenòmen residencial i turístic",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-embotits",
+      "chapter": "industry",
+      "claim": "Artisan sausage-making is a local tradition, and products from some houses are known even internationally.",
+      "source": "g4-gec-garriga",
+      "passage": "Cal destacar especialment la tradicional elaboració menestral d’embotits, que ha fet que productes d’algunes cases determinades tinguin ressò, fins i tot, en l’àmbit internacional.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-fira-botifarra",
+      "chapter": "industry",
+      "claim": "The town holds an annual Fira de la Botifarra between February and March to promote La Garriga's sausages.",
+      "source": "g4-botifarra2025",
+      "passage": "L’Ajuntament de la Garriga celebra anualment, entre els mesos febrer i març, la Fira de la Botifarra, una fira-mercat gastronòmica i agroalimentària amb producte de proximitat, orientada a la promoció del territori, i en particular, a les botifarres de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-industry-polygons",
+      "chapter": "industry",
+      "claim": "Most industrial establishments are on the Sud-Oest and Congost industrial estates.",
+      "source": "g4-gec-garriga",
+      "passage": "la majoria dels quals emplaçats en els polígons industrials del Sud-Oest i del Congost",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-festa-major-3-agost",
+      "chapter": "culture",
+      "claim": "The Festa Major is held on 3 August.",
+      "source": "g4-gec-garriga",
+      "passage": "La festa major té lloc el 3 d’agost.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-festa-major-1740",
+      "chapter": "culture",
+      "claim": "The parish customary of 1740 lists 3 August as the festa major of the Invention of Saint Stephen.",
+      "source": "g4-mauri-hg3a",
+      "passage": "Agost. Dia 3: festa major de la Invenció de Sant Esteve",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-festa-major-1737",
+      "chapter": "culture",
+      "claim": "Solemn festivities were held on 4 and 5 August 1737.",
+      "source": "g4-mauri-hg3a",
+      "passage": "Els dies 4 i 5 del mes d'agost de l'any 1737 se feren solemnes festes",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-envelat",
+      "chapter": "culture",
+      "claim": "The Festa Major dance tent was almost always put up in the square in front of the church for 3, 4 and 5 August.",
+      "source": "g4-mauri-hg3c",
+      "passage": "L'envelat de festa major s'ha aixecat quasi sempre a la plaça de davant l'església, per a servir durant els dies 3, 4 i 5 d'agost",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-santa-rita-1892",
+      "chapter": "culture",
+      "claim": "During a smallpox epidemic around 1892 a small image of Santa Rita was placed in a niche on carrer dels Banys.",
+      "source": "g4-mauri-hg3c",
+      "passage": "En ocasió d'una pesta de verola, cap allà l'any 1892 va col·locar-se en una fornícula al carrer dels banys una petita imatge de Santa Rita",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-barri-festes-declined",
+      "chapter": "culture",
+      "claim": "Maurí noted that neighbourhood festivals had declined greatly over the previous twenty-five years.",
+      "source": "g4-mauri-hg3c",
+      "passage": "totes les festes de barri han baixat molt d'uns vint-i-cinc anys ençà",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-biggest",
+      "chapter": "culture",
+      "claim": "Corpus, in June, is the festival that draws the most people, attracted by the flower carpets on the streets.",
+      "source": "g4-gec-garriga",
+      "passage": "De les festivitats que se celebren al poble de la Garriga, la del Corpus, al juny, és la que mobilitza més gent i més visitants, atrets per la bellesa de les catifes de flors que guarneixen els carrers.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-14c",
+      "chapter": "culture",
+      "claim": "A 2008 report says the La Garriga Corpus has been celebrated since the 14th century and carpets have been made without interruption since the 1930s or 1940s.",
+      "source": "g4-nd-corpus2008",
+      "passage": "se celebra des del segle XIV i es fan catifes ininterrumpudament des dels anys 30 o 40",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-200-years",
+      "chapter": "culture",
+      "claim": "The 2019 Corpus programme says the town has celebrated Corpus for more than 200 years.",
+      "source": "g4-corpus2019",
+      "passage": "Fa més de 200 anys que celebrem el Corpus.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-carpets-mid20c",
+      "chapter": "culture",
+      "claim": "The Diputació's intangible-heritage inventory says the carpets were introduced in the mid-20th century by a local man who had seen them on a trip.",
+      "source": "g4-pci-montseny-corpus",
+      "passage": "A mitjan segle XX, un garriguenc observà durant un viatge que en altres contrades se celebrava el Corpus guarnint els carrers amb catifes florals i ho va introduir a la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-organisers",
+      "chapter": "culture",
+      "claim": "The Corpus is organised by the Associació Cultural Corpus la Garriga, a member of the Federació Catalana de Catifaires, with the town council and the parish of Sant Esteve.",
+      "source": "g4-nd-corpus2008",
+      "passage": "La Festa de Corpus l'organitza l'Associació Cultural Corpus la Garriga, que és membre de la Federació Catalana de Catifaires, amb l'ajuda de l'Ajuntament de la Garriga i de la Parròquia de Sant Esteve.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-carnation",
+      "chapter": "culture",
+      "claim": "The carnation is the main flower of the La Garriga Corpus and is laid whole in the carpets.",
+      "source": "g4-nd-corpus2008",
+      "passage": "El clavell és la flor reina del Corpus de la Garriga, ja que es col·loca sencer a les catifes.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-guerra-clavells",
+      "chapter": "culture",
+      "claim": "At the end of the procession comes a carnation battle, one of the festival's most distinctive features.",
+      "source": "g4-nd-corpus2008",
+      "passage": "al final de la qual té un lloc un dels trets més significatius de la festa garriguenca: la guerra de clavells",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-carnations-2008",
+      "chapter": "culture",
+      "claim": "In 2008, 300,000 carnations were bought in Murcia for the carpets.",
+      "source": "g4-nd-corpus2008",
+      "passage": "enguany es compren 300.000 clavells a Múrcia",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-carpets-materials",
+      "chapter": "culture",
+      "claim": "The carpets are always made from plant material such as flowers, grass, cypress, heather, rice husk or earth.",
+      "source": "g4-nd-corpus2008",
+      "passage": "Les catifes de la Garriga es confeccionen sempre amb elements vegetals, com ara flors (clavells, roses, gerberes, ginesta...), gespa, xiprer, bruc, esclòfia d'arròs o terra (podrit de castanyer o terra de pinyó).",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-2008-candidate",
+      "chapter": "culture",
+      "claim": "In 2008 the La Garriga Corpus was being assessed for the Catalog of Festive Heritage of Catalonia, valued among other things for its survival over time.",
+      "source": "g4-nd-corpus2008",
+      "passage": "Per entrar a formar part del Catàleg del Patrimoni Festiu de Catalunya s'ha valorat del Corpus de la Garriga la pervivència en el temps",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-carpets-2015-national",
+      "chapter": "culture",
+      "claim": "In 2015 the Corpus flower carpets were declared an Element Festiu Tradicional d'Interès Nacional as an example of ephemeral floral art.",
+      "source": "g4-corpus2022",
+      "passage": "L’any 2015 les catifes de ﬂors de la festa del Corpus a la Garriga varen ser declarades Element Festiu Tradicional d’Interès Nacional, com a mostra d’art ﬂoral efímer.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-2015-29carpets",
+      "chapter": "culture",
+      "claim": "For Corpus 2015, 29 flower carpets with 300,000 carnations were planned.",
+      "source": "g4-garric136",
+      "passage": "Durant el dia de Corpus es confeccionaran 29 catifes florals, on hi lluiran 300.000 clavells",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-enramada",
+      "chapter": "culture",
+      "claim": "On the Saturday before Corpus the streets are decked with riverside greenery in the traditional enramada.",
+      "source": "g4-garric136",
+      "passage": "tindrà lloc la tradicional enramada, en què es guarneixen els carrers del poble amb vegetació de ribera.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-gegants-1959",
+      "chapter": "culture",
+      "claim": "The 2019 Corpus programme says the town's giants had arrived 60 years earlier from the parish of Santa Maria de la Geltrú, through the parish of Sant Esteve de la Garriga.",
+      "source": "g4-corpus2019",
+      "passage": "Els nostres gegants fa 60 anys que van arribar a la Garriga de les mans de la Parròquia de Sant Esteve de la Garriga, procedents de la parròquia de Santa Maria de la Geltrú.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-geganters-1989",
+      "chapter": "culture",
+      "claim": "The Colla de Geganters de la Garriga was formed in 1989.",
+      "source": "g4-corpus2019",
+      "passage": "Seria al 1989 quan es crearia la colla de geganters de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-trobada-2008",
+      "chapter": "culture",
+      "claim": "The 19th Trobada de Gegants de la Garriga was held during Corpus week in 2008.",
+      "source": "g4-nd-corpus2008",
+      "passage": "El diumenge es va fer la 19a Trobada de Gegants de la Garriga –un element molt vinculat al Corpus–",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-dances-2015",
+      "chapter": "culture",
+      "claim": "Since 2015 a set of dances has been performed in Plaça Dachs on the Sunday after Corpus, before the procession, by the association La Garriga Balla.",
+      "source": "g4-manyosa2018",
+      "passage": "El diumenge següent de Corpus, una vegada acabades les catifes i abans de la processó, a la Plaça Dachs, des del 2015 es ballen un seguit de balls",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-ball-cintes-amades",
+      "chapter": "culture",
+      "claim": "The Ball de Cintes danced at Corpus follows the choreography and music recorded in Joan Amades's Costumari Català.",
+      "source": "g4-manyosa2018",
+      "passage": "El Ball de Cintes, segueix la coreografia i la música que consta al Costumari Català de Joan Amades.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-corpus-imaginari-cd",
+      "chapter": "culture",
+      "claim": "In 2015 the council and the Corpus association released the CD Corpus Imaginari, 11 pieces meant as the music of the day.",
+      "source": "g4-garric136",
+      "passage": "l’Ajuntament i l’Associació Cultural Corpus la Garriga han editat el CD Corpus Imaginari: un àlbum amb 11 peces pensades per ser la música de la diada.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-gitanes-1907",
+      "chapter": "culture",
+      "claim": "In February 1907 La Ilustració Catalana published a picture of La Garriga's Ball de Gitanes.",
+      "source": "g4-commons-gitanes1907",
+      "passage": "Ball de Gitanes de la Garriga a la Ilustració Catalana nº 195 (2a època) (24/2/1907)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-gitanes-carnival",
+      "chapter": "culture",
+      "claim": "Maurí records that the Vallès Ball de Gitanes was danced in La Garriga at carnival, with many interruptions.",
+      "source": "g4-mauri-hg3c",
+      "passage": "El popular ball de les gitanes del Vallès ha tingut també la seva representació a La Garriga, en ocasió de les festes de carnestoltes, però hi ha hagut moltes intermitències",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-gitanes-2022",
+      "chapter": "culture",
+      "claim": "In 2022 the Ball de Gitanes de la Garriga was among the popular-culture groups that signed the Corpus programme's text on the festival's popular heritage.",
+      "source": "g4-corpus2022",
+      "passage": "Agrupació Sardanista de la Garriga i Ball de Gitanes de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-sardana-1949",
+      "chapter": "culture",
+      "claim": "After the war Acció Catòlica gave new impetus to the sardana, leading to sardana contests and aplecs held in La Garriga from 1949.",
+      "source": "g4-mauri-hg3c",
+      "passage": "després de la guerra, l'Acció Catòlica ha donat major impuls i continuïtat a l'activitat sardanista, que ha culminat en els meravellosos concursos i aplecs de sardanistes celebrats a La Garriga des de 1949",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-orfeo-1920",
+      "chapter": "culture",
+      "claim": "Josep Aymerich founded the Orfeó Garriguenc in 1919, and it gave its first public concert on 30 May 1920.",
+      "source": "g4-mauri-hg3c",
+      "passage": "l'any 1919, però, el mateix senyor ja havia fundat l'Orfeó garriguenc; el dia 30 de maig de 1920 l'Orfeó va inaugurar la seva vida pública amb un concert",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-pastorets",
+      "chapter": "culture",
+      "claim": "Parish amateur theatre groups kept up the Christmas tradition of Els Pastorets.",
+      "source": "g4-mauri-hg3c",
+      "passage": "ells han mantingut la tradició nadalenca à'Els Pastorets",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-mauri-museum-1968",
+      "chapter": "culture",
+      "claim": "The Fundació Maurí building opened as a museum in 1968.",
+      "source": "g4-gec-garriga",
+      "passage": "l’edifici fou inaugurat com a museu el 1968",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-mauri-bequest",
+      "chapter": "culture",
+      "claim": "The Museu-Biblioteca Fundació Maurí is the testamentary bequest of the notary and historian Josep Maurí i Serra (1912-1967).",
+      "source": "g4-gec-garriga",
+      "passage": "Museu-Biblioteca Fundació Maurí, llegat testamentari de Josep Maurí i Serra (1912-1967), notari i historiador especialitzat en història local i religiosa",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-mauri-collections",
+      "chapter": "culture",
+      "claim": "The Fundació Maurí holds Iberian and Roman archaeology, 15th-18th century sculpture and drawings by artists linked to La Garriga; its main piece is the 14th-century choir stalls of Girona Cathedral.",
+      "source": "g4-gec-garriga",
+      "passage": "Conté col·leccions d’arqueologia ibèrica i romana, d’escultura dels segles XV al XVIII i dibuixos d’artistes nascuts o vinculats a la Garriga (Baixeras, Galwey, Canals, Rogent, Nogués, Gudiol). La peça principal és el cadirat del cor de la catedral de Girona, del segle XIV.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-mauri-founded-1968",
+      "chapter": "culture",
+      "claim": "A 2022 El Garric profile describes the Fundació Maurí as created in 1968.",
+      "source": "g4-garric205",
+      "passage": "Josep Maurí i Serra el va fer marmessor de la Fundació Maurí, creada el 1968",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-mauri-founded-1969",
+      "chapter": "culture",
+      "claim": "The 2019 Corpus programme says the Fundació Maurí was created in 1969 by Josep Maurí i Serra's will.",
+      "source": "g4-corpus2019",
+      "passage": "La Fundació Maurí fou creada el 1969 per voluntat testamentària de Josep Maurí i Serra",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-mauri-holdings",
+      "chapter": "culture",
+      "claim": "The Fundació Maurí's library has more than 5,000 volumes and its archive more than 800 parchments and more than 100,000 historical photographs.",
+      "source": "g4-corpus2019",
+      "passage": "La biblioteca consta de més de 5.000 volums i l’arxiu conté més de 800 pergamins, diversos fons consultables i més de 100.000 fotografies històriques sobre la població.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-fornells-pla-1993",
+      "chapter": "culture",
+      "claim": "In 1993 the painter Francesc Fornells-Pla and his wife Conxa Sisquella created a foundation in La Garriga devoted to contemporary art.",
+      "source": "g4-gec-fornells",
+      "passage": "el 1993, amb la seva esposa Conxa Sisquella, també pintora, creà a La Garriga una fundació dedicada a la difusió de l’art contemporani.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-refugi-2006",
+      "chapter": "culture",
+      "claim": "Visits to the station air-raid shelter began in 2006, the first museum-ised shelter in Catalonia.",
+      "source": "g4-gec-garriga",
+      "passage": "L’any 2006 s’iniciaren les visites del refugi antiaeri de l’estació, el primer museïtzat de Catalunya.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-puiggracios",
+      "chapter": "culture",
+      "claim": "The Puiggraciós aplec is held on the fourth Sunday of April with sardanes, a mass and a communal lunch.",
+      "source": "g4-gec-garriga",
+      "passage": "destaca el de la Mare de Déu de Puiggraciós, el quart diumenge d’abril, on fan una ballada de sardanes, la tradicional missa i un dinar de germanor.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-41-entitats",
+      "chapter": "culture",
+      "claim": "In 2015 the town had 41 cultural associations.",
+      "source": "g4-canluna2015",
+      "passage": "Les 41 entitats culturals de la Garriga constitueixen un bon calidoscopi de la vitalitat",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-culture-immigrants-no-festivals",
+      "chapter": "culture",
+      "claim": "According to the carrer Nord study, the well-known Andalusian celebrations never took root in the neighbourhood or in La Garriga.",
+      "source": "g4-lginvisible2021",
+      "passage": "Així, les conegudes celebracions andaluses no van arribar mai a implementar-se al barri ni a la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-benet-1711",
+      "chapter": "people",
+      "claim": "Benet de la Garriga, born Josep Busquets in La Garriga in 1711, was a Capuchin missionary in Guayana.",
+      "source": "g4-gec-benet",
+      "passage": "Benet de la Garriga (La Garriga, Vallès Oriental, 1711 — San Francisco de Alta Gracia, Guaiana, Veneçuela, ?) Missioner caputxí. Per bé que fou conegut amb aquest nom religiós, el seu nom de naixement fou el de Josep Busquets.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-benet-prefect",
+      "chapter": "people",
+      "claim": "Benet de la Garriga was prefect of the missions from 1756 to 1779.",
+      "source": "g4-gec-benet",
+      "passage": "El 1756 fou elegit prefecte de les missions, càrrec que exercí fins al 1779.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-benet-upata",
+      "chapter": "people",
+      "claim": "Benet de la Garriga founded the mission of San Antonio de Upata in 1762.",
+      "source": "g4-gec-benet",
+      "passage": "Fundà la missió de San Antonio d’Upata (1762)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-sancho-1879",
+      "chapter": "people",
+      "claim": "The composer and organist Josep Sancho i Marraco was born in La Garriga on 27 February 1879.",
+      "source": "g4-gec-sancho",
+      "passage": "Josep Sancho i Marraco (la Garriga, Vallès Oriental, 27 de febrer de 1879 — Barcelona, 16 de setembre de 1960) Compositor, organista i mestre de capella.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-sancho-cathedral",
+      "chapter": "people",
+      "claim": "Sancho i Marraco directed the music chapel of Barcelona Cathedral from 1923 to 1957.",
+      "source": "g4-gec-sancho",
+      "passage": "Del 1923 al 1957 dirigí la capella de la catedral de Barcelona.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-aymerich-school",
+      "chapter": "people",
+      "claim": "The municipal music school is named after Josep Aymerich i Subirachs (1889-1971), a La Garriga musician.",
+      "source": "g4-gec-garriga",
+      "passage": "l’escola municipal de música dedicada a la memòria de Josep Aymerich i Subirachs (1889-1971), músic garriguenc",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-aymerich-half-century",
+      "chapter": "people",
+      "claim": "Maurí described Josep Aymerich as the key reference of La Garriga's music for almost half a century.",
+      "source": "g4-mauri-hg3c",
+      "passage": "Ell ha estat punt crucial de referència de la música garriguenca gairebé durant mig segle.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-blancafort-1897",
+      "chapter": "people",
+      "claim": "The composer Manuel Blancafort i de Rosselló was born in La Garriga on 12 August 1897 and died in Barcelona on 8 January 1987.",
+      "source": "g4-gec-mblancafort",
+      "passage": "Manuel Blancafort i de Rosselló (la Garriga, Vallès Oriental, 12 d’agost de 1897 — Barcelona, 8 de gener de 1987) Compositor.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-blancafort-mompou-1914",
+      "chapter": "people",
+      "claim": "Manuel Blancafort met Frederic Mompou at the La Garriga spa in 1914, and their friendship spurred his first works.",
+      "source": "g4-gec-mblancafort",
+      "passage": "L’encontre, el 1914, amb Frederic Mompou al balneari de la Garriga, el feu reconsiderar la seva personalitat compositiva.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-blancafort-rolls",
+      "chapter": "people",
+      "claim": "Manuel Blancafort worked at his father's pianola roll factory, Rollos Victoria.",
+      "source": "g4-gec-mblancafort",
+      "passage": "La necessitat de treballar a la fàbrica de rotlles de pianola (Rollos Victoria) propietat del pare",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-blancafort-puiggracios",
+      "chapter": "people",
+      "claim": "Manuel Blancafort's Matí de festa a Puiggraciós premiered at the Liceu in 1929.",
+      "source": "g4-gec-mblancafort",
+      "passage": "Matí de festa a Puiggraciós , estrenada al Liceu el 1929",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-ablancafort",
+      "chapter": "people",
+      "claim": "Albert Blancafort i París, son of the composer Manuel Blancafort, was born in La Garriga on 28 April 1928 and died in Madrid in 2004.",
+      "source": "g4-gec-ablancafort",
+      "passage": "Albert Blancafort i París (la Garriga, Vallès Oriental, 28 d’abril de 1928 — Madrid, 10 de desembre de 2004)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-ablancafort-rtve",
+      "chapter": "people",
+      "claim": "Albert Blancafort directed the Radiotelevisión Española choir for more than twenty-five years.",
+      "source": "g4-gec-ablancafort",
+      "passage": "Posteriorment dirigí el cor de Radiotelevisión Española durant més de vint-i-cinc anys.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-gblancafort",
+      "chapter": "people",
+      "claim": "Gabriel Blancafort i París was born in La Garriga on 10 May 1929 and died in Collbató in 2001.",
+      "source": "g4-gec-gblancafort",
+      "passage": "Gabriel Blancafort i París (la Garriga, Vallès Oriental, 10 de maig de 1929 — Collbató, Baix Llobregat, 24 d’agost de 2001)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-gblancafort-134",
+      "chapter": "people",
+      "claim": "Gabriel Blancafort's workshop built, rebuilt or restored 134 organs between 1963 and 1998.",
+      "source": "g4-gec-gblancafort",
+      "passage": "En total, del 1963 al 1998 el taller construí, reconstruí o restaurà 134 orgues.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-dameson-born",
+      "chapter": "people",
+      "claim": "The cartoonist Andreu Dameson i Aspa was born in La Garriga on 17 September 1897.",
+      "source": "g4-gec-dameson",
+      "passage": "Andreu Dameson i Aspa (la Garriga, Vallès Oriental, 17 de setembre de 1897 — Buenos Aires, 11 d’abril de 1967) Dibuixant.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-dameson-death-gec",
+      "chapter": "people",
+      "claim": "The Gran Enciclopèdia Catalana gives Dameson's death as Buenos Aires, 11 April 1967.",
+      "source": "g4-gec-dameson",
+      "passage": "Buenos Aires, 11 d’abril de 1967",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-dameson-death-wiki",
+      "chapter": "people",
+      "claim": "The Catalan Wikipedia lists Dameson's dates as 1897-1968.",
+      "source": "g4-cawiki-garriga",
+      "passage": "Andreu Dameson i Aspa (1897-1968): dibuixant.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-dameson-nyc-1932",
+      "chapter": "people",
+      "claim": "In 1932 Dameson won first prize in an international caricature contest in New York with a caricature of Francesc Macià.",
+      "source": "g4-gec-dameson",
+      "passage": "L’any 1932 prengué part en un concurs internacional de caricatura celebrat a Nova York, on obtingué el primer premi amb una caricatura de Francesc Macià i Llussà .",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-dameson-fill-predilecte",
+      "chapter": "people",
+      "claim": "Dameson returned to Catalonia in 1931 and the following year was declared favourite son of his home town.",
+      "source": "g4-gec-dameson",
+      "passage": "Aquest mateix any tornà a Catalunya, i l’any següent fou declarat fill predilecte de la seva vila natal.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-dameson-exile",
+      "chapter": "people",
+      "claim": "Dameson went into exile, first in France and then in Argentina, where he settled.",
+      "source": "g4-gec-dameson",
+      "passage": "Exiliat primer a França i després a l’Argentina, on s’establí",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-mauri-bio",
+      "chapter": "people",
+      "claim": "The historian Josep Maurí i Serra was born in La Garriga in 1912 and died there in 1967.",
+      "source": "g4-gec-mauri",
+      "passage": "Josep Maurí i Serra (la Garriga, Vallès Oriental, 1912 — la Garriga, Vallès Oriental, 1967) Historiador.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-mauri-notary",
+      "chapter": "people",
+      "claim": "Maurí was a notary in Blanes and specialised in local and religious history.",
+      "source": "g4-gec-mauri",
+      "passage": "Notari de Blanes, s’especialitzà en història local i religiosa",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-mauri-history",
+      "chapter": "people",
+      "claim": "Maurí wrote the Història de la Garriga in three volumes, published in 1949, 1953 and 1954.",
+      "source": "g4-gec-mauri",
+      "passage": "Història de la Garriga (tres volums, 1949, 1953, 1954)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-albo-born",
+      "chapter": "people",
+      "claim": "The writer Núria Albó i Corrons was born in La Garriga on 2 July 1930.",
+      "source": "g4-gec-albo",
+      "passage": "Núria Albó i Corrons (la Garriga, Vallès Oriental, 2 de juliol de 1930) Escriptora.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-albo-mayor",
+      "chapter": "people",
+      "claim": "Núria Albó was mayor of La Garriga from 1979 to 1987.",
+      "source": "g4-gec-albo",
+      "passage": "En 1979-87 fou alcaldessa de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-albo-books",
+      "chapter": "people",
+      "claim": "Albó's first book was the poetry collection La mà pel front (1962).",
+      "source": "g4-gec-albo",
+      "passage": "S’inicià amb el recull de poesia, La mà pel front (1962)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-cuspinera",
+      "chapter": "people",
+      "claim": "Lluís Cuspinera i Font, born in La Garriga in 1942, is an architect.",
+      "source": "g4-gec-cuspinera",
+      "passage": "Lluís Cuspinera i Font (la Garriga, 1942) Arquitecte.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-cuspinera-museu",
+      "chapter": "people",
+      "claim": "Cuspinera's joint work includes the Museu de Granollers building.",
+      "source": "g4-gec-cuspinera",
+      "passage": "Obra conjunta és l’edifici del Museu de Granollers",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-sindreu",
+      "chapter": "people",
+      "claim": "The writer and journalist Carles Sindreu i Pons died in La Garriga on 6 July 1974.",
+      "source": "g4-gec-sindreu",
+      "passage": "Carles Sindreu i Pons (Barcelona, 6 de novembre de 1900 — la Garriga, Vallès Oriental, 6 de juliol de 1974) Escriptor i periodista.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-benzekry",
+      "chapter": "people",
+      "claim": "Albert Benzekry i Fortuny, born in 1938, has built an archive of about 120,000 photographs of La Garriga.",
+      "source": "g4-garric205",
+      "passage": "Albert Benzekry i Fortuny va néixer el 1938.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-benzekry-archive",
+      "chapter": "people",
+      "claim": "Benzekry has created a large archive of about 120,000 photographs of La Garriga.",
+      "source": "g4-garric205",
+      "passage": "Ha creat un gran arxiu amb unes 120.000 fotografies de la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-benzekry-illustre",
+      "chapter": "people",
+      "claim": "Albert Benzekry has been a Persona Il·lustre de la Garriga since 2010.",
+      "source": "g4-garric205",
+      "passage": "Persona Il·lustre de la Garriga des del 2010",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-budo-gec",
+      "chapter": "people",
+      "claim": "Meritxell Budó joined the La Garriga council in 2006, became mayor the following year, returned to opposition in 2008 and won the municipal elections in 2011.",
+      "source": "g4-gec-budo",
+      "passage": "El 2006 s’incorporà a l’ajuntament d’aquest municipi com a regidora i l’any següent n’accedí a l’alcaldia amb el suport d’un regidor del PP, però el 2008 tornà a l’oposició fins el 2011, que guanyà les eleccions municipals.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-people-budo-2019",
+      "chapter": "people",
+      "claim": "In March 2019 Budó stepped down as mayor to become minister of the Presidency of the Catalan government.",
+      "source": "g4-gec-budo",
+      "passage": "El març del 2019 cessà com a alcaldessa de la Garriga per substituir Elsa Artadi com a consellera de la Presidència",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-fogs-14c",
+      "chapter": "growth",
+      "claim": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497.",
+      "source": "g4-gec-garriga",
+      "passage": "Durant el segle XIV els diversos fogatjaments registraren una població ( garriguencs o garrigans ) de 30 focs a la Garriga, que havien augmentat fins a 34 el 1470 i a 43 el 1497.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-pop-1718-1857",
+      "chapter": "growth",
+      "claim": "Thanks to agricultural prosperity the population rose from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857.",
+      "source": "g4-gec-garriga",
+      "passage": "Per causa de la prosperitat agrícola, els 773 habitants registrats el 1718 augmentaren a 1.188 h el 1787 i 1.518 el 1857.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-village-1000",
+      "chapter": "growth",
+      "claim": "About 150 years ago La Garriga had a small, compact centre where barely a thousand people lived.",
+      "source": "g4-lgsecreta2016",
+      "passage": "Fa tan sols 150 anys, la Garriga era un poble ben diferent de l’actual. Tenia un nucli urbà petit i concentrat, on amb prou feines hi vivien un miler de persones.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-pop-1900-1950",
+      "chapter": "growth",
+      "claim": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970.",
+      "source": "g4-gec-garriga",
+      "passage": "L’any 1900 es registraren 1.767 h, el 1930 n’hi havia 3.115, 3.517 el 1950, i 6.558 el 1970.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-pop-doubled-1900-1930",
+      "chapter": "growth",
+      "claim": "Between 1900 and 1930 the town's population doubled.",
+      "source": "g4-roquer-solfa2018",
+      "passage": "demogràfic del poble, que, entre 1900 i 1930, va duplicar el nombre d’habitants.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-growth-accelerated-1950s",
+      "chapter": "growth",
+      "claim": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside.",
+      "source": "g4-gec-garriga",
+      "passage": "procés que s’accelerà a partir de la dècada del 1950 i del 1960, gràcies a la transformació industrial, la construcció de segones residències al terme i l’empadronament de persones de fora de la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-war-8000",
+      "chapter": "growth",
+      "claim": "During the 1936-39 war the population rose for a few months from just over 3,400 to more than 8,000.",
+      "source": "g4-gec-garriga",
+      "passage": "durant el període de 1936-39, hi hagué a la Garriga un augment de població important, que de poc més d’uns 3.400 h arribà, tot i que només durant uns mesos de la contesa, a superar, segons dades provades, la xifra de més de 8.000 h.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-literacy-1940",
+      "chapter": "growth",
+      "claim": "In 1940, out of a population of 3,380, 158 men and 226 women were illiterate.",
+      "source": "g4-mauri-hg3c",
+      "passage": "En 1940, en una població de 3.380 habitants, els analfabets s'havien reduït a 158 homes i 226 dones.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-literacy-1877",
+      "chapter": "growth",
+      "claim": "In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578.",
+      "source": "g4-mauri-hg3c",
+      "passage": "451 homes i 580 dones analfabets, en una població de 1578 persones",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-series-canluna",
+      "chapter": "growth",
+      "claim": "A Diputació table based on Idescat data gives 1,767 inhabitants in 1900, 3,380 in 1940, 4,121 in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990.",
+      "source": "g4-canluna2015",
+      "passage": "1900 1920 1940 1960 1970 1981 1990 1992 1994 1996 1998 1.767 2.427 3.380 4.121 6.558 8.164 9.273 9.592 10.060 10.476 10.929",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-pop-1981-8178",
+      "chapter": "growth",
+      "claim": "The Gran Enciclopèdia Catalana gives 8,178 inhabitants in the 1981 census, 9,447 in 1991 and 11,953 in 2001.",
+      "source": "g4-gec-garriga",
+      "passage": "En el cens del 1981 es registraren 8.178 habitants, que, seguint la tendència creixent esperonada pel desenvolupament industrial i el fenòmen turístic augmentaren fins a 9.447 h el 1991 i 11.953 h el 2001.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-pop-2013",
+      "chapter": "growth",
+      "claim": "The same table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013.",
+      "source": "g4-canluna2015",
+      "passage": "2000 2002 2004 2006 2008 2010 2012 2013 11.547 12.333 12.923 13.942 14.585 14.876 15.472 15.586",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-pop-2025",
+      "chapter": "growth",
+      "claim": "The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2.",
+      "source": "g4-gec-garriga",
+      "passage": "Extensió 19 km 2 Població 17386 h. (2025)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-tenfold",
+      "chapter": "growth",
+      "claim": "Between 1860 and 2010 La Garriga's population grew tenfold.",
+      "source": "g4-tello-congost",
+      "passage": "In 2010 the number of inhabitants of Figaró- Montmany was only 52 per cent higher than in 1860, whereas in La Garriga increased tenfold",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-growth-andalusia-1960s",
+      "chapter": "growth",
+      "claim": "The 1960s boom brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods such as Secretariat and Can Noguera.",
+      "source": "g4-canluna2015",
+      "passage": "genera un fort increment de la població amb l’arribada de grans contingents de persones d’altres llocs d’Espanya, especialment d’Andalusia, que s’ubicaran, sobretot, en barris de nova creació (Secretariat, can Noguera, etc).",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-valles-from-1960",
+      "chapter": "growth",
+      "claim": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry.",
+      "source": "g4-lginvisible2021",
+      "passage": "al Vallès Oriental va arribar a partir del 1960, coincidint amb la descentralització de la industrialització.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-1975-339pct",
+      "chapter": "growth",
+      "claim": "In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura.",
+      "source": "g4-lginvisible2021",
+      "passage": "L’any 1975 la Garriga tenia un 33,9% de la seva població total nouvinguda i un 22,3% d’aquesta era d’Andalusia, seguida d’Extremadura i molt per darrere, les Castelles, Galicia i Aragó.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-reasons-construction-textile",
+      "chapter": "growth",
+      "claim": "The study sums up the reasons newcomers came as word of mouth and plentiful work in construction and textiles.",
+      "source": "g4-lginvisible2021",
+      "passage": "Les raons que van portar a totes aquestes persones a viure a la Garriga són diverses però en gran mesura les podem resumir en dues: el boca-orella i el gran volum de feina en la indústria de la construcció i el tèxtil.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-carrer-nord-40pct",
+      "chapter": "growth",
+      "claim": "More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood.",
+      "source": "g4-lginvisible2021",
+      "passage": "amb la construcció del barri del carrer Nord, on va anar a viure més del 40% de la població nouvinguda.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-carrer-nord-fields",
+      "chapter": "growth",
+      "claim": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings.",
+      "source": "g4-lginvisible2021",
+      "passage": "Una zona plena de camps d’alfals i menjar pel bestiar, sense cap construcció",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-carrer-nord-unpaved",
+      "chapter": "growth",
+      "claim": "Unlike the south of the town, the carrer Nord neighbourhood was not paved until years later.",
+      "source": "g4-lginvisible2021",
+      "passage": "El barri, a diferència de la zona sud del municipi, no va ser asfaltat ﬁns anys més tard.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-segregated",
+      "chapter": "growth",
+      "claim": "The study concludes that migrants and La Garriga-born residents were segregated, at least territorially.",
+      "source": "g4-lginvisible2021",
+      "passage": "les persones migrades i les garriguenques de naixement van estar segregades, com a mínim, a nivell territorial.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-secretari-name",
+      "chapter": "growth",
+      "claim": "The carrer Nord flats are known as the Pisos del Secretari because of the active role of the municipal secretary, Mr Soler, in building them.",
+      "source": "g4-lginvisible2021",
+      "passage": "se sap que el carrer Nord ha estat anomenat els Pisos del Secretari pel clar rol actiu que va tenir el senyor Soler en la construcció.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-secretari-deficiencies",
+      "chapter": "growth",
+      "claim": "Some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years.",
+      "source": "g4-cawiki-garriga",
+      "passage": "barris de nova planta, que patiren durant anys importants deficiències d'infraestructures (barri del Secretari, barri de can Noguera, etc.)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-bypass-1966",
+      "chapter": "growth",
+      "claim": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966.",
+      "source": "g4-cawiki-garriga",
+      "passage": "la circumval·lació va ser inaugurada el dia 2 de juliol de l'any 1966",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-highway-1970s",
+      "chapter": "growth",
+      "claim": "During the 1970s the old cart road to Vic was turned into a highway.",
+      "source": "g4-tello-congost",
+      "passage": "Then, during the 1970s the old cart-road was turned into a highway up to Vic.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-growth-commuters",
+      "chapter": "growth",
+      "claim": "In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region.",
+      "source": "g4-tello-congost",
+      "passage": "in the last quarter of the twentieth century many former second residences were turned into permanent homes occupied by commuters. First La Garriga and then Figaró-Montmany became new edge residential areas of the metropolitan region.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-growth-wildfire-1994",
+      "chapter": "growth",
+      "claim": "In 1994 there was a dangerous wildfire between La Garriga and Figaró-Montmany.",
+      "source": "g4-tello-congost",
+      "passage": "there was a dangerous one between La Garriga and Figaró-Montmany in 1994",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-growth-2000-2013-30pct",
+      "chapter": "growth",
+      "claim": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad.",
+      "source": "g4-canluna2015",
+      "passage": "Un augment de més del 30% de la població durant el període 2000-2013 que es deu, en gran part, a l’arribada de persones de l’àrea d’influència de la ciutat de Barcelona i de la mateixa comarca i, en menor mesura, de població estrangera.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-second-homes-main",
+      "chapter": "growth",
+      "claim": "Many second homes have become main residences, often by the children of former summer residents.",
+      "source": "g4-canluna2015",
+      "passage": "Molts fills i filles de persones que tenien segones residències l’han convertir en vivenda habitual",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-foreign-7pct",
+      "chapter": "growth",
+      "claim": "In 2015 the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia.",
+      "source": "g4-canluna2015",
+      "passage": "La taxa d’estrangeria és baixa (7,38%), molt allunyada del 13,93% de la província de Barcelona o del conjunt de Catalunya (15,34%).",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-high-commuting",
+      "chapter": "growth",
+      "claim": "Local job supply is small and many residents travel elsewhere to work.",
+      "source": "g4-canluna2015",
+      "passage": "L’oferta laboral al poble és reduïda, amb una alta mobilitat de la població per motiu de treball.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-urbanitzacions",
+      "chapter": "growth",
+      "claim": "The municipality includes the town, Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments.",
+      "source": "g4-gec-garriga",
+      "passage": "El terme comprèn el poble i cap de municipi de la Garriga, la caseria de les Casetes de Can Figueres, els barris de Gallicant i Querol i les urbanitzacions dels Tremolencs, Can Poi del Bosc i Can Vilanova",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-falange-1950s",
+      "chapter": "growth",
+      "claim": "Cultural and political activity was practically run by the Falange and the town council until the end of the 1950s; after that, outside official channels, community life revived.",
+      "source": "g4-gec-garriga",
+      "passage": "les activitats culturals i polítiques, que foren pràcticament dirigides per la Falange i l’ajuntament fins a la fi de la dècada del 1950, contribuïren d’ençà de llavors, i fora de les vies oficials, a un important rebrot de la vida col·lectiva",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-mayor-albo",
+      "chapter": "growth",
+      "claim": "Núria Albó was mayor from 1979 to 1987, the first of the democratic period.",
+      "source": "g4-gec-albo",
+      "passage": "En 1979-87 fou alcaldessa de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-mayor-castella-2022",
+      "chapter": "growth",
+      "claim": "In 2022 Dolors Castellà i Puig was mayor of La Garriga.",
+      "source": "g4-fm2022",
+      "passage": "Dolors Castellà i Puig Alcaldessa de la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-growth-mayor-budo-2023",
+      "chapter": "growth",
+      "claim": "On 17 June 2023 Meritxell Budó was invested as mayor with 10 votes.",
+      "source": "g4-garric210",
+      "passage": "Dissabte 17 de juny, es va celebrar a l’Auditori de l’Escola Municipal de Música el ple de constitució del nou consistori de la Garriga, en què Meritxell Budó va ser investida com a alcaldessa amb 10 vots.",
+      "passageLang": "ca",
+      "verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "g4-gec-garriga",
+      "title": "la Garriga",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/EC-GEC-0029246",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-canluna2015",
+      "title": "Definició de les línies estratègiques i usos culturals de can Luna",
+      "author": "Eugènia Argimon; Xavier Coca (CERC, Diputació de Barcelona)",
+      "publisher": "Ajuntament de la Garriga / Diputació de Barcelona",
+      "year": "2015",
+      "url": "https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-tello-congost",
+      "title": "Looking backwards into a Mediterranean edge environment: Landscape changes in El Congost Valley (Catalonia), 1850-2005",
+      "author": "Enric Tello; Natàlia Valldeperas; Anna Ollés; Joan Marull; Francesc Coll; Paul Warde; Paul Thomas Wilcox",
+      "publisher": "Centre de Documentació Històrica de la Garriga (author's text)",
+      "year": null,
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf",
+      "lang": "en",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g4-lgsecreta2016",
+      "title": "La Garriga Secreta (itinerary leaflet)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2016",
+      "url": "https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-lginvisible2021",
+      "title": "La Garriga Invisible: carrer Nord (Pisos del Secretari), projecte",
+      "author": "Adhoc Cultura SL",
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2021",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-roquer-solfa2018",
+      "title": "La Solfa des de dins. Els secrets del paper perforat per Victoria",
+      "author": "Jordi Roquer González",
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2018",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g4-mauri-hg3a",
+      "title": "Història de la Garriga, volum III (digitised part 1)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Fundació Maurí; digitised by the Universitat Autònoma de Barcelona (DDD)",
+      "year": "1954",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r1@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g4-mauri-hg3c",
+      "title": "Història de la Garriga, volum III (digitised part 3)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Fundació Maurí; digitised by the Universitat Autònoma de Barcelona (DDD)",
+      "year": "1954",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g4-nd-moble2011",
+      "title": "Reportatge: El moble de la Garriga, en perill d'extinció",
+      "author": null,
+      "publisher": "NacióDigital (Granollers)",
+      "year": "2011",
+      "url": "https://naciodigital.cat/granollers/societat/reportatge-el-moble-de-la-garriga-en-perill-dextincio.html",
+      "lang": "ca",
+      "kind": "news"
+    },
+    {
+      "id": "g4-nd-sati-oct2013a",
+      "title": "La tèxtil Sati s'adjudica els dos oferents i farà fora 169 treballadors",
+      "author": null,
+      "publisher": "NacióDigital (Granollers)",
+      "year": "2013",
+      "url": "https://naciodigital.cat/granollers/societat/la-textil-sati-sadjudica-els-dos-oferents-i-fara-fora-169-treballadors.html",
+      "lang": "ca",
+      "kind": "news"
+    },
+    {
+      "id": "g4-nd-sati-oct2013b",
+      "title": "Uns 200 treballadors de la Sati es manifesten a la Garriga contra els 169 acomiadaments",
+      "author": null,
+      "publisher": "NacióDigital (Granollers)",
+      "year": "2013",
+      "url": "https://naciodigital.cat/granollers/societat/uns-200-treballadors-de-la-sati-es-manifesten-a-la-garriga-contra-els-169-acomiadaments.html",
+      "lang": "ca",
+      "kind": "news"
+    },
+    {
+      "id": "g4-nd-sati2022",
+      "title": "Els terrenys de la SATI, a la Garriga, acolliran nova indústria",
+      "author": null,
+      "publisher": "NacióDigital (Granollers)",
+      "year": "2022",
+      "url": "https://naciodigital.cat/granollers/societat/els-terrenys-de-la-sati-a-la-garriga-acolliran-nova-industria.html",
+      "lang": "ca",
+      "kind": "news"
+    },
+    {
+      "id": "g4-emad2013",
+      "title": "\"EMAD, 25 anys fent projectes\", propera exposició a l'Espai d'Arts de Roca Umbert",
+      "author": null,
+      "publisher": "Ajuntament de Granollers",
+      "year": "2013",
+      "url": "https://www.granollers.cat/printpdf/noticies/cultura/emad-25-anys-fent-projectes-propera-exposici%C3%B3-lespai-darts-roca-umbert",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-piera2005",
+      "title": "El disseny de mobles: reflexions per a una professió",
+      "author": "Mónica Piera Miquel",
+      "publisher": "Estudi del Moble, núm. 2 (via Centre de Documentació Històrica de la Garriga)",
+      "year": "2005",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/6_El_disseny_de_mobles_reflexions_per_a_una_professio.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g4-botifarra2025",
+      "title": "Modificació de les Bases Reguladores de la Fira de la Botifarra de la Garriga",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2025",
+      "url": "https://lagarriga.cat/media/repository//documents/tramits/comerc/2026/Fira_botifarra/Bases.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-nd-corpus2008",
+      "title": "La Garriga celebra el Corpus optant a ser declarada Festa Tradicional d'Interès Nacional",
+      "author": null,
+      "publisher": "NacióDigital (Granollers)",
+      "year": "2008",
+      "url": "https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html",
+      "lang": "ca",
+      "kind": "news"
+    },
+    {
+      "id": "g4-pci-montseny-corpus",
+      "title": "Festes, fires i aplecs - Festes de Corpus de la Garriga",
+      "author": null,
+      "publisher": "Diputació de Barcelona, El Patrimoni cultural immaterial del Montseny (inventari)",
+      "year": null,
+      "url": "https://parcs.diba.cat/en/web/el-patrimoni-cultural-immaterial-del-montseny/inventari/detall/-/contingut/29193465/festes-fires-i-aplecs-festes-de-corpus",
+      "lang": "ca",
+      "kind": "heritage"
+    },
+    {
+      "id": "g4-garric136",
+      "title": "El Garric, núm. 136 (juny 2015)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2015",
+      "url": "https://www.lagarriga.cat/media/repository/documents/noticies/2015-06/0206151132_garric136.def21.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-corpus2019",
+      "title": "Corpus la Garriga 2019 (programa)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga / Associació Cultural Corpus la Garriga",
+      "year": "2019",
+      "url": "https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-corpus2022",
+      "title": "Corpus la Garriga 2022 (programa)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga / Associació Cultural Corpus la Garriga",
+      "year": "2022",
+      "url": "https://lagarriga.cat/media/repository/documents/noticies/2022-06/Corpus_lagarriga.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-manyosa2018",
+      "title": "Les danses vives del Vallès",
+      "author": "Tomàs Manyosa i Ribatallada",
+      "publisher": "Fundació Bosch i Cardellach, in El Vallès: Festa, Cultura popular i Patrimoni Cultural Immaterial (UAB DDD)",
+      "year": "2018",
+      "url": "https://ddd.uab.cat/pub/caplli/2018/202229/Manyosa.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g4-commons-gitanes1907",
+      "title": "File:La Garriga - Ball de Gitanes -1907 - Colla del Grans.jpg (scan from La Ilustració Catalana, 1907)",
+      "author": "Jover",
+      "publisher": "Wikimedia Commons",
+      "year": "1907",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Garriga_-_Ball_de_Gitanes_-1907_-_Colla_del_Grans.jpg",
+      "lang": "ca",
+      "kind": "primary"
+    },
+    {
+      "id": "g4-fm2022",
+      "title": "Festa Major la Garriga 2022 (programa)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2022",
+      "url": "https://www.lagarriga.cat/media/repository/documents/noticies/2022-07/Programa_FESTA_MAJOR_La_Garriga_v5_2022_OK.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-garric205",
+      "title": "El Garric, núm. 205 (setembre-octubre 2022): entrevista a Albert Benzekry i Fortuny",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2022",
+      "url": "https://lagarriga.cat/media/repository//elgarric/2022/El_Garric_206_novembre_desembre22_laGarriga_entrevista.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-garric210",
+      "title": "El Garric, núm. 210 (juliol-agost 2023)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2023",
+      "url": "https://lagarriga-prd.diba.cat/media/repository/elgarric/2023/El_Garric_210_juliol_agost23_laGarriga.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g4-cawiki-garriga",
+      "title": "La Garriga",
+      "author": null,
+      "publisher": "Viquipèdia",
+      "year": null,
+      "url": "https://ca.wikipedia.org/wiki/La_Garriga",
+      "lang": "ca",
+      "kind": "wikipedia"
+    },
+    {
+      "id": "g4-gec-mblancafort",
+      "title": "Manuel Blancafort i de Rosselló",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-blancafort-i-de-rossello",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-albo",
+      "title": "Núria Albó i Corrons",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-mauri",
+      "title": "Josep Maurí i Serra",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-mauri-i-serra",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-sancho",
+      "title": "Josep Sancho i Marraco",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-sancho-i-marraco",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-dameson",
+      "title": "Andreu Dameson i Aspa",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-benet",
+      "title": "Benet de la Garriga",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/benet-de-la-garriga",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-ablancafort",
+      "title": "Albert Blancafort i París",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/albert-blancafort-i-paris",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-gblancafort",
+      "title": "Gabriel Blancafort i París",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/gabriel-blancafort-i-paris",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-cuspinera",
+      "title": "Lluís Cuspinera i Font",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-cuspinera-i-font",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-budo",
+      "title": "Meritxell Budó i Pla",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/meritxell-budo-i-pla",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-fornells",
+      "title": "Francesc Fornells i Pla",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/francesc-fornells-i-pla",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g4-gec-sindreu",
+      "title": "Carles Sindreu i Pons",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/carles-sindreu-i-pons",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    }
+  ]
+}
