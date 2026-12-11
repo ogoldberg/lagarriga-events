@@ -39,8 +39,26 @@ export function parseIcs(text, now = new Date()) {
     }
   }
 
+  const stamp = (t) => (t.isDate ? t.toString() : t.toJSDate().toISOString());
+  // The whole series, so a visitor can add every repeat, not one date.
+  const seriesOf = (ev) => {
+    const rrule = ev.component.getFirstPropertyValue("rrule");
+    if (!rrule) return null;
+    const exdates = new Set();
+    for (const p of ev.component.getAllProperties("exdate"))
+      for (const v of p.getValues()) exdates.add(stamp(v));
+    for (const x of (exceptions.get(ev.uid) || new Map()).values())
+      if (x.component.getFirstPropertyValue("status") === "CANCELLED") exdates.add(stamp(x.recurrenceId));
+    return {
+      rrule: rrule.toString(),
+      exdates: [...exdates].sort(),
+      start: stamp(ev.startDate),
+      end: ev.endDate ? stamp(ev.endDate) : null,
+    };
+  };
+
   const out = [];
-  const push = (ev, start, end, seriesId) => {
+  const push = (ev, start, end, seriesId, series) => {
     if (ev.component.getFirstPropertyValue("status") === "CANCELLED") return;
     const s = start.toJSDate();
     const e = end ? end.toJSDate() : s;
@@ -54,6 +72,7 @@ export function parseIcs(text, now = new Date()) {
       location: ev.location || "",
       description: ev.description || "",
       seriesId: seriesId || null,
+      series: series || null,
     });
   };
 
@@ -62,6 +81,7 @@ export function parseIcs(text, now = new Date()) {
       push(ev, ev.startDate, ev.endDate, null);
       continue;
     }
+    const series = seriesOf(ev);
     const iter = ev.iterator();
     const exc = exceptions.get(ev.uid) || new Map();
     let next;
@@ -75,7 +95,7 @@ export function parseIcs(text, now = new Date()) {
       const start = moved ? moved.startDate : details.startDate;
       const end = moved ? moved.endDate : details.endDate;
       const before = out.length;
-      push(item, start, end, ev.uid);
+      push(item, start, end, ev.uid, series);
       if (out.length > before) n++;
     }
   }

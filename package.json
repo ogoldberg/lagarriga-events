@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Agenda La Garriga: public site for the La Garriga Events Google calendar",
-  "scripts": { "test": "node --test ingest/lib.test.mjs ingest/gate.test.mjs" },
+  "scripts": { "test": "node --test api/events.test.mjs ingest/lib.test.mjs ingest/gate.test.mjs" },
   "dependencies": {
     "ical.js": "^2.2.1"
   },

@@ -9,7 +9,7 @@ adds town-hall agenda events to that calendar.
 
 ## Commands
 - `npm install` once.
-- Tests: `npm test` (runs `node --test ingest/lib.test.mjs`). One test: `node --test --test-name-pattern "<name>" ingest/lib.test.mjs`.
+- Tests: `npm test` (runs `api/events.test.mjs`, `ingest/lib.test.mjs`, `ingest/gate.test.mjs`). One test: `node --test --test-name-pattern "<name>" <file>`.
 - Local site: `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
 - Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
 - Gate: `node ingest/gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]`.
@@ -21,6 +21,9 @@ adds town-hall agenda events to that calendar.
 - `public/index.html` is the whole site (inline CSS/JS). It fetches `/api/events`. `vercel.json` sets `outputDirectory: public`.
 - `api/events.js` (Vercel function) reads the calendar's public iCal feed, expands repeats with `ical.js`,
   returns JSON, CDN-cached 15 min. `parseIcs` is also used by the ingester for dedupe.
+  Each repeat of a series carries `series` (RRULE, first start/end, EXDATEs) so the page's per-event
+  "add to calendar" buttons add the whole series. Every event row has Google / Apple-Outlook / Share buttons;
+  a shared link is `/?e=<event id>`. Every button and link sends a PostHog event (catch-all `ui_click`).
 - Event text follows `FORMAT.md`: title `English | Català | Español`; description blocks `[en] [ca] [es] [links] [meta]`;
   `[meta] source:` is the dedupe key. The page picks the language part/block; `TOWNS` in index.html maps a
   location to a town tag (a new ingest source's town must be added there).
