@@ -14,9 +14,9 @@ const DAYS_BACK = 1; // keep today's earlier events
 const DAYS_AHEAD = 200; // about six months
 const MAX_PER_SERIES = 60;
 
-export function parseIcs(text, now = new Date()) {
+export function parseIcs(text, now = new Date(), { daysAhead = DAYS_AHEAD, maxPerSeries = MAX_PER_SERIES } = {}) {
   const from = new Date(now.getTime() - DAYS_BACK * 864e5);
-  const to = new Date(now.getTime() + DAYS_AHEAD * 864e5);
+  const to = new Date(now.getTime() + daysAhead * 864e5);
   const comp = new ICAL.Component(ICAL.parse(text));
   // Google puts the Europe/Madrid rules in the feed; register them so
   // "18:30 Madrid" is read as 17:30 UTC in winter, not as 18:30 UTC.
@@ -114,7 +114,7 @@ export function parseIcs(text, now = new Date()) {
         firstSeen = true;
       }
       const occ = next.toJSDate();
-      if (occ > to || n >= MAX_PER_SERIES) break;
+      if (occ > to || n >= maxPerSeries) break;
       const moved = exc.get(occ.toISOString());
       const details = ev.getOccurrenceDetails(next);
       const item = moved || details.item;

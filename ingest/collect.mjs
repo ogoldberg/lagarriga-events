@@ -14,14 +14,12 @@
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { parseIcs } from "../api/events.js";
-import { CALENDAR_ID, TZ, todayMadrid, addDays, readRssPages, parseIcalFeed, htmlToText, sourceKey, sha256, occurrenceKey, isOnCalendar } from "./lib.mjs";
+import { TZ, todayMadrid, addDays, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
 const MAX_PAGES = 8; // feed pages per source
 const PER_URL = 6; // occurrences of one event page per run
-const UA = "AgendaLaGarriga-ingester (+https://agendalagarriga.org)";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => {
@@ -35,15 +33,9 @@ const outDir = path.resolve(opt("--out", path.join(HERE, "work", `${today}-${clo
 const to = addDays(today, WINDOW_DAYS);
 const skipsFile = opt("--skips", null);
 
-async function get(url) {
-  const r = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(25000), redirect: "follow" });
-  if (!r.ok) throw new Error(`${url} answered ${r.status}`);
-  return r.text();
-}
-
 async function readSource(src) {
-  if (src.type === "ical") return parseIcalFeed(await get(src.url), { from: today, to });
-  return readRssPages(get, src.url, MAX_PAGES);
+  if (src.type === "ical") return parseIcalFeed(await getText(src.url), { from: today, to });
+  return readRssPages(getText, src.url, MAX_PAGES);
 }
 
 async function main() {
@@ -52,25 +44,7 @@ async function main() {
   const { sources } = JSON.parse(await readFile(path.join(HERE, "sources.json"), "utf8"));
   const skips = skipsFile ? JSON.parse(await readFile(skipsFile, "utf8")) : {};
 
-  // What is on the calendar already: source page -> day -> start times, and titles by day.
-  const feed = await get(`https://calendar.google.com/calendar/ical/${encodeURIComponent(CALENDAR_ID)}/public/basic.ics`);
-  if (!feed.includes("BEGIN:VCALENDAR")) throw new Error("calendar feed is not iCal");
-  const existing = parseIcs(feed, new Date(today + "T12:00:00Z"));
-  const known = new Map();
-  const byDay = new Map();
-  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  for (const e of existing) {
-    const day = e.allDay ? e.start : new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(e.start));
-    const src = (e.description.match(/^\s*source:\s*(\S+)/m) || [])[1];
-    if (src) {
-      const k = sourceKey(src);
-      if (!known.has(k)) known.set(k, new Map());
-      if (!known.get(k).has(day)) known.get(k).set(day, new Set());
-      known.get(k).get(day).add(e.allDay ? "all" : hm.format(new Date(e.start)));
-    }
-    if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push({ title: e.title, location: e.location, source: src || null });
-  }
+  const { existing, known, byDay } = await readCalendar(today);
 
   const report = { today, window: [today, to], calendarEvents: existing.length, sources: [], candidates: 0, skippedKnown: 0, skippedBefore: 0, overCap: 0 };
   const cands = [];
@@ -125,14 +99,7 @@ async function main() {
   const pool = 4;
   let i = 0;
   await Promise.all(Array.from({ length: pool }, async () => {
-    while (i < picked.length) {
-      const c = picked[i++];
-      try {
-        c.pageText = htmlToText(await get(c.url), c.url).slice(0, 8000);
-      } catch (err) {
-        c.pageError = String(err.message || err);
-      }
-    }
+    while (i < picked.length) await addPageEvidence(picked[i++]);
   }));
 
   report.candidates = picked.length;

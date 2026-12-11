@@ -5,31 +5,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 Agenda La Garriga (agendalagarriga.org): a static page that shows the public Google calendar
 "La Garriga Events" as a filterable list in English, Catalan and Spanish, plus a daily ingester that
-adds town-hall agenda events to that calendar.
+adds town-hall events and approved visitor submissions to that calendar.
 
 ## Commands
 - `npm install` once.
-- Tests: `npm test` (runs `test/events.test.mjs`, `test/page.test.mjs`, `ingest/lib.test.mjs`, `ingest/gate.test.mjs`). One test: `node --test --test-name-pattern "<name>" <file>`.
-- Local site: `portless lagarriga-events sh -c 'npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
+- Tests: `npm test` (runs the suites in `test/` and `ingest/`). One test: `node --test --test-name-pattern "<name>" <file>`.
+- Local site: `portless lagarriga-events sh -c 'npm run build && npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
 - Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
+- Submissions: `node ingest/submissions.mjs pull <runDir> [--max N]` and `node ingest/submissions.mjs done <runDir>`.
 - Gate: `node ingest/gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]`.
 - Deploy (no Git integration; pushing does not deploy): `vercel deploy --prod --scope oren-goldbergs-projects-c0a37bd5`,
   then `vercel cache purge --type cdn --yes --scope oren-goldbergs-projects-c0a37bd5` (the cached API answer survives a redeploy).
   Never use the `workitlabs` team.
 
 ## Architecture
-- `public/index.html` is the whole site (inline CSS/JS). It fetches `/api/events`. `vercel.json` sets `outputDirectory: public`.
+- `public/index.html` is the whole site (inline CSS/JS). It fetches `/api/events`. The build stages the static page and BotID client in `dist/` (git-ignored).
 - `api/events.js` (Vercel function) reads the calendar's public iCal feed, expands repeats with `ical.js`,
   returns JSON, CDN-cached 15 min. `parseIcs` is also used by the ingester for dedupe.
   Each repeat of a series carries `series` (RRULE, first start/end, EXDATEs) so the page's per-event
   "add to calendar" buttons add the whole series. Every event row has Google / Apple-Outlook / Share buttons;
   a shared link is `/?e=<event id>`. Every button and link sends a PostHog event (catch-all `ui_click`).
 - Event text follows `FORMAT.md`: title `English | Català | Español`; description blocks `[en] [ca] [es] [links] [meta]`;
-  `[meta] source:` is the dedupe key. The page picks the language part/block; `TOWNS` in index.html maps a
-  location to a town tag (a new ingest source's town must be added there).
+  `[meta] source:` stores the official URL or `submission:<id>`. The page picks the language part and block.
+  Keep canonical towns in `TOWNS` and `api/submit.js` in sync when adding a town.
+- `api/submit.js` takes anonymous event suggestions, checks BotID and rate limits, and writes to private
+  Vercel Blob. Its deployment needs `BLOB_READ_WRITE_TOKEN` and `SUBMIT_SALT`. The ingester needs the
+  same Blob token.
 - `ingest/`: daily ingester, run as a cloud scheduled Claude task that follows `ingest/RUN.md`.
   `collect.mjs` reads `sources.json` (Diputació de Barcelona agenda RSS `/rss/12`, one iCal), drops events
   already on the calendar (by `sourceKey`: host + DIBA numeric page id) or in the skip ledger, fetches pages.
+  `submissions.mjs pull` appends private suggestions to that run. `submissions.mjs done` removes suggestions
+  with an add or skip draft after the publish step.
   Drafter sub-agents (`DRAFTER.md`) write `drafts/<id>.json`; separate fresh reviewer sub-agents (`REVIEWER.md`)
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar

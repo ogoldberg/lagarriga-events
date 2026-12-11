@@ -3,10 +3,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import "./submission-dependencies.mjs";
+
+const { submissionTowns } = await import("../api/submit.js");
 
 const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const code = html.slice(html.indexOf("const CAL_ID"), html.indexOf("const shareURL"));
-const page = vm.runInNewContext(code + ";({gLink, icsFor, seriesNote: e => quickNote(e)})", {
+const page = vm.runInNewContext(code + ";({gLink, icsFor, submissionTowns, parseDesc, T, seriesNote: e => quickNote(e)})", {
   navigator: { language: "en" },
   URLSearchParams,
   localStorage: { getItem: () => null, setItem() {} },
@@ -93,4 +96,88 @@ test("a series in another zone keeps that zone's wall time, without a Madrid VTI
   const p = q(ev(lon));
   assert.equal(p.get("dates"), "20261006T173000/20261006T183000");
   assert.equal(p.get("ctz"), "Europe/London");
+});
+
+test("the submission select uses every canonical town once and no aliases", () => {
+  const names = Array.from(page.submissionTowns);
+  assert.deepEqual(names, submissionTowns);
+  assert.equal(names.length, new Set(names).size);
+  assert.ok(names.includes("Les Franqueses del Vallès"));
+  assert.ok(!names.includes("Corró d'Avall"));
+  assert.ok(!names.some(name => name.includes(":")));
+  assert.match(html, /#submit-town/);
+  assert.match(html, /submissionTowns\.map/);
+});
+
+test("submission source metadata stays hidden and links can be empty", () => {
+  const desc = page.parseDesc("[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:sub-20261211-abcd1234");
+  assert.equal(desc.en, "A concert.");
+  assert.equal(desc.links.length, 0);
+  assert.equal(desc.meta, undefined);
+});
+
+test("the submission dialog keeps input and id on retries, then resets them after success", async () => {
+  const elements = new Map();
+  const element = key => {
+    if (!elements.has(key)) elements.set(key, {
+      handlers: {},
+      addEventListener(name, fn) { this.handlers[name] = fn; },
+      showModal() { this.open = true; },
+      focus() { this.focused = true; },
+    });
+    return elements.get(key);
+  };
+  const form = element("#submit-form");
+  form.elements = { date: {}, t: {}, title: { value: "A private draft title" } };
+  form.reset = () => { form.elements.title.value = ""; };
+  const dialogCode = html.slice(html.indexOf("const submitDialog ="), html.indexOf("const evCtx ="));
+  let response = { ok: false, json: async () => ({ error: "Tria una data." }) };
+  const tracking = [];
+  const sentIds = [];
+  let generated = 0;
+  vm.runInNewContext(dialogCode, {
+    $: element, T: page.T, lang: "ca", esc: String, submissionTowns, AbortSignal,
+    crypto: { randomUUID: () => `idempotency-id-${++generated}` },
+    keyOf: () => "2026-12-11", addDays: () => "2027-12-11",
+    submitBotIdReady: Promise.resolve(true),
+    fetch: async (url, opts) => {
+      assert.equal(url, "/api/submit");
+      assert.equal(opts.headers["Accept-Language"], "ca");
+      assert.equal(JSON.parse(opts.body).title, "A private draft title");
+      sentIds.push(JSON.parse(opts.body).idempotencyId);
+      if (!response) throw new DOMException("Timed out", "TimeoutError");
+      return response;
+    },
+    FormData: class {
+      constructor(node) { return Object.entries(node.elements).map(([k, v]) => [k, String(v.value || "")]); }
+    },
+    track: (...args) => tracking.push(args),
+  });
+  const evt = { preventDefault() {} };
+  element("#submit-open").handlers.click();
+  assert.ok(element("#submit-dialog").open);
+  assert.equal(form.elements.date.min, "2026-12-11");
+  assert.equal(form.elements.date.max, "2027-12-11");
+  assert.ok(form.elements.t.value > 0);
+  form.handlers.input();
+  assert.equal(generated, 1);
+  await form.handlers.submit(evt);
+  assert.equal(form.elements.title.value, "A private draft title");
+  assert.equal(element("#submit-status").textContent, "Tria una data.");
+  assert.deepEqual(tracking, []);
+  response = null;
+  await form.handlers.submit(evt);
+  assert.equal(form.elements.title.value, "A private draft title");
+  assert.equal(element("#submit-status").textContent, page.T.ca.submitFailed);
+  response = { ok: true, json: async () => ({ ok: true }) };
+  await form.handlers.submit(evt);
+  assert.equal(form.elements.title.value, "");
+  assert.equal(element("#submit-status").textContent, page.T.ca.submitThanks);
+  assert.ok(form.hidden);
+  assert.deepEqual(tracking, [["submit_event"]]);
+  element("#submit-open").handlers.click();
+  form.elements.title.value = "A private draft title";
+  form.handlers.input();
+  await form.handlers.submit(evt);
+  assert.deepEqual(sentIds, ["idempotency-id-1", "idempotency-id-1", "idempotency-id-1", "idempotency-id-2"]);
 });

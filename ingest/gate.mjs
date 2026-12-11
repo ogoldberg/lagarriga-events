@@ -12,7 +12,7 @@
 // reviews/<id>.json, published.json.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { checkDraft, createArgs, draftFingerprint, sourceKey } from "./lib.mjs";
+import { checkDraft, createArgs, draftFingerprint, sameEvent, sourceKey } from "./lib.mjs";
 
 const readJson = async (p, def) => {
   try {
@@ -25,7 +25,7 @@ const readJson = async (p, def) => {
 
 async function load(dir) {
   const { report, candidates } = await readJson(path.join(dir, "candidates.json"));
-  return { today: report.today, cands: new Map(candidates.map((c) => [c.id, c])) };
+  return { today: report.today, submissions: report.submissions, cands: new Map(candidates.map((c) => [c.id, c])) };
 }
 
 async function draftOf(dir, id) {
@@ -61,7 +61,7 @@ const dir = dirArg && path.resolve(dirArg);
 
 async function main() {
   if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]");
-  const { today, cands } = await load(dir);
+  const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
   if (id && !cand && cmd !== "summary") throw new Error(`no candidate ${id}`);
   const published = await readJson(path.join(dir, "published.json"), {});
@@ -85,10 +85,21 @@ async function main() {
 
   if (cmd === "publish-list") {
     const out = [];
-    for (const [cid, c] of cands) {
+    const accepted = new Map();
+    for (const cid of Object.keys(published).sort()) {
+      const event = published[cid].event || (await draftOf(dir, cid))?.event;
+      if (event) accepted.set(cid, event);
+    }
+    for (const cid of [...cands.keys()].sort()) {
       if (published[cid]) continue;
-      const { why, draft } = await judge(dir, today, c, cid);
+      const { why, draft } = await judge(dir, today, cands.get(cid), cid);
       if (why) continue;
+      const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
+      if (duplicate) {
+        console.error(`${cid}: duplicates ${duplicate[0]} in this run`);
+        continue;
+      }
+      accepted.set(cid, draft.event);
       out.push({ id: cid, args: createArgs(draft.event) });
     }
     console.log(JSON.stringify(out, null, 2));
@@ -97,8 +108,10 @@ async function main() {
 
   if (cmd === "record") {
     if (!extra) throw new Error("record needs the calendar event id");
-    if ((await judge(dir, today, cand, id)).why) throw new Error(`${id} was not publishable; nothing recorded`);
-    published[id] = { eventId: extra, at: new Date().toISOString() };
+    const { why, draft } = await judge(dir, today, cand, id);
+    if (why) throw new Error(`${id} was not publishable; nothing recorded`);
+    const { summary, startTime } = draft.event;
+    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime } };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
     return;
@@ -106,21 +119,31 @@ async function main() {
 
   if (cmd === "summary") {
     const rows = [];
+    const submissionRows = [];
+    const counts = {};
     const skips = {};
     for (const [cid, c] of cands) {
+      const submission = c.kind === "submission";
       let status;
       if (published[cid]) status = "ADDED";
       else {
         const { why, draft: d } = await judge(dir, today, c, cid);
         status = why === null ? "APPROVED, NOT PUBLISHED" : why;
         // Remember the drafter's "not for this calendar" decisions so later runs don't redo them.
-        if (d?.decision === "skip" && d.permanent === true)
+        if (!submission && d?.decision === "skip" && d.permanent === true)
           skips[c.key || `${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };
       }
-      rows.push(`- ${status === "ADDED" ? "ADDED" : status.startsWith("skipped") ? "SKIP" : status.startsWith("APPROVED") ? "NOT PUBLISHED" : "HELD"} ${c.date.dateStart} ${c.town}: ${c.feedTitle} (${c.url})${status === "ADDED" ? "" : `\n    ${status}`}`);
+      const label = status === "ADDED" ? "ADDED" : status.startsWith("skipped") ? "SKIP" : status.startsWith("APPROVED") ? "NOT PUBLISHED" : "HELD";
+      counts[label] = (counts[label] || 0) + 1;
+      const title = submission ? c.submission.title.replace(/[\r\n]+/g, " ") : c.feedTitle;
+      const link = c.url ? ` (${c.url})` : "";
+      const row = `- ${label} ${c.date.dateStart} ${c.town}: ${title}${link}${status === "ADDED" ? "" : `\n    ${status}`}`;
+      (submission ? submissionRows : rows).push(row);
     }
-    const counts = rows.reduce((m, r) => ((m[r.split(" ")[1]] = (m[r.split(" ")[1]] || 0) + 1), m), {});
-    const text = `# Ingest run ${today}\n\n${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ")}\n\n${rows.join("\n")}\n`;
+    const submissionSection = submissions || submissionRows.length
+      ? `\n## Submissions\n\n${submissions ? `${submissions.pending} pending, ${submissions.taken} taken\n\n` : ""}${submissionRows.join("\n")}\n`
+      : "";
+    const text = `# Ingest run ${today}\n\n${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ")}\n\n${rows.join("\n")}\n${submissionSection}`;
     await writeFile(path.join(dir, "summary.md"), text);
     await writeFile(path.join(dir, "new-skips.json"), JSON.stringify(skips, null, 2));
     console.log(text);

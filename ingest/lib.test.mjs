@@ -1,6 +1,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages, sameEvent } from "./lib.mjs";
+
+test("duplicate drafts compare normalized titles on the same start date", () => {
+  const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
+  const show = draft("Winter Show | Espectacle d’hivern | Espectáculo de invierno");
+  assert.equal(sameEvent(show, show), true);
+  assert.equal(sameEvent(show, draft("Another Name | ESPECTACLE D'HÍVERN! | Otro nombre", "2026-12-12T17:00:00")), true);
+  assert.equal(sameEvent(show, draft("Winter Show at the Theatre | Altres paraules | Otro nombre")), true);
+  assert.equal(sameEvent(
+    draft("Orchestra presents winter songs | Una cosa | Otra cosa"),
+    draft("Songs orchestra presents traditional winter | Un títol | Un título"),
+  ), true);
+  assert.equal(sameEvent(
+    draft("Orchestra presents winter songs | Una cosa | Otra cosa"),
+    draft("Songs orchestra presents summer | Un títol | Un título"),
+  ), false);
+  assert.equal(sameEvent(show, draft("Spring Concert | Concert de primavera | Concierto de primavera")), false);
+  assert.equal(sameEvent(show, draft(show.summary, "2026-12-13")), false);
+});
 
 const RSS = `<rss><channel>
 <atom:link rel="self" href="https://www.x.cat/rss/12?page=1" type="application/rss+xml" />
@@ -192,4 +210,29 @@ test("createArgs gives an event with no stated end a 1-minute length (the connec
   assert.equal(createArgs({ ...ev, startTime: "2026-12-11T09:15:00", endTime: "2026-12-11T11:00:00" }).endTime, "2026-12-11T11:00:00");
   const all = createArgs({ ...ev, allDay: true, startTime: "2026-12-11", endTime: "2026-12-12" });
   assert.deepEqual([all.allDay, all.startTime, all.endTime], [true, "2026-12-11T00:00:00", "2026-12-12T00:00:00"]);
+});
+
+test("checkDraft enforces the submission id, optional link, town, date and midnight start", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const link = "https://example.org/concert";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, date: {
+    dateStart: today, timeStart: "00:00", dateEnd: today, timeEnd: null,
+  } };
+  const d = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:${id}\nadded: ${today}`,
+    startTime: today + "T00:00:00", endTime: today + "T00:00:00", allDay: false,
+  };
+  const problems = (draft, candidate = c) => checkDraft(draft, candidate, today).join("\n");
+  assert.equal(problems(d), "");
+  assert.match(problems({ ...d, location: "Auditori Municipal, Barcelona" }), /location/);
+  assert.match(problems({ ...d, allDay: true, startTime: today, endTime: addDays(today, 1) }), /start time/);
+  assert.match(problems({ ...d, startTime: "2026-12-12T00:00:00", endTime: "2026-12-12T00:00:00" }), /start date/);
+  assert.match(problems({ ...d, description: d.description.replace(id, "sub-20261211-dcba4321") }), /source must be/);
+  assert.match(problems(d, { ...c, sameDayOnCalendar: [{ source: `submission:${id}` }] }), /already on the calendar/);
+  assert.match(problems(d, { ...c, url: link }), /web must be/);
+  const withWeb = { ...d, description: d.description.replace("[links]\n", `[links]\nweb: ${link}\n`) };
+  assert.match(problems(withWeb), /web must be omitted/);
+  assert.equal(problems(withWeb, { ...c, url: link }), "");
 });

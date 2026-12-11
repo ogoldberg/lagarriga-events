@@ -1,0 +1,206 @@
+import { test, beforeEach, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import { stubs } from "./submission-dependencies.mjs";
+import { addDays, todayMadrid, sha256 } from "../ingest/lib.mjs";
+
+const { default: submit } = await import("../api/submit.js");
+const token = process.env.BLOB_READ_WRITE_TOKEN;
+const salt = process.env.SUBMIT_SALT;
+const day = todayMadrid();
+const ip = "203.0.113.4";
+const ipHash = sha256("test-salt" + ip).slice(0, 12);
+const body = {
+  title: "  Concert d’estiu\u0000 ",
+  date: day,
+  timeStart: "18:00",
+  timeEnd: "19:00",
+  town: "La Garriga",
+  venue: "Auditori Municipal",
+  description: "Concert obert a tothom. Entrada gratuïta.",
+  link: "https://example.org/concert",
+  website: "",
+  lang: "ca",
+  idempotencyId: "6d5f17e6-d058-452d-86d4-a5089efab5ae",
+};
+let calls;
+beforeEach(() => {
+  process.env.BLOB_READ_WRITE_TOKEN = "test-token";
+  process.env.SUBMIT_SALT = "test-salt";
+  calls = [];
+  stubs.checkBotId = async () => { calls.push("bot"); return { isBot: false }; };
+  stubs.list = async options => { calls.push(["list", options]); return { blobs: [], hasMore: false }; };
+  stubs.put = async (...args) => { calls.push(["put", ...args]); };
+});
+afterEach(() => {
+  if (token === undefined) delete process.env.BLOB_READ_WRITE_TOKEN;
+  else process.env.BLOB_READ_WRITE_TOKEN = token;
+  if (salt === undefined) delete process.env.SUBMIT_SALT;
+  else process.env.SUBMIT_SALT = salt;
+});
+
+async function request(fields = {}, overrides = {}) {
+  const { headers, method = "POST", body: payload = JSON.stringify({ ...body, t: Date.now() - 4000, ...fields }) } = overrides;
+  const req = new Request("https://example.org/api/submit", {
+    method,
+    headers: { "content-type": "application/json", "x-forwarded-for": ip + ", 203.0.113.5", ...headers },
+    body: method === "POST" ? payload : undefined,
+    duplex: "half",
+  });
+  const res = await submit.fetch(req);
+  assert.equal(res.headers.get("Cache-Control"), "no-store");
+  if (res.status === 405) assert.equal(res.headers.get("Allow"), "POST");
+  return { status: res.status, body: await res.json() };
+}
+
+test("stores only the cleaned submission fields in private Blob", async () => {
+  assert.deepEqual(await request({ email: "discard@example.org" }), { status: 200, body: { ok: true } });
+  const put = calls.find(call => call[0] === "put");
+  const [, pathname, data, options] = put;
+  const stored = JSON.parse(data);
+  assert.match(stored.id, new RegExp("^sub-" + day.replaceAll("-", "") + "-[0-9a-f]{8}$"));
+  assert.ok(Math.abs(Date.now() - Date.parse(stored.receivedAt)) < 5000);
+  assert.deepEqual(stored, {
+    id: stored.id, receivedAt: stored.receivedAt, ipHash, lang: "ca", idempotencyId: body.idempotencyId,
+    title: "Concert d’estiu", date: day, timeStart: "18:00", timeEnd: "19:00",
+    town: "La Garriga", venue: body.venue, description: body.description, link: body.link,
+  });
+  assert.equal(pathname, `submissions/${ipHash}/${body.idempotencyId}.json`);
+  assert.equal(options.access, "private");
+  assert.equal(options.contentType, "application/json");
+  assert.equal(options.addRandomSuffix, false);
+  assert.ok(!data.includes(ip));
+});
+
+test("rejects malformed or oversized requests before calling BotID", async () => {
+  for (const [options, want] of [
+    [{ method: "GET" }, 405],
+    [{ headers: { "content-type": "text/plain" } }, 415],
+    [{ headers: { "content-length": "8193" } }, 413],
+    [{ body: JSON.stringify({ big: "é".repeat(4096) }) }, 413],
+    [{ body: "{invalid" }, 400],
+    [{ body: "[]" }, 400],
+    [{ body: new ReadableStream({ start(c) { c.enqueue(new Uint8Array(8193)); c.close(); } }) }, 413],
+  ]) assert.equal((await request({}, options)).status, want);
+  assert.deepEqual(calls, []);
+});
+
+test("BotID precedes the honeypot, which precedes timing and storage", async () => {
+  stubs.checkBotId = async () => ({ isBot: true });
+  assert.equal((await request({ website: "spam" })).status, 403);
+  stubs.checkBotId = async () => { calls.push("bot"); return { isBot: false }; };
+  delete process.env.SUBMIT_SALT;
+  assert.deepEqual(await request({ website: " ", t: null }), { status: 200, body: { ok: true } });
+  assert.deepEqual(calls, ["bot"]);
+});
+
+test("timing must be a recent epoch time at least three seconds ago", async () => {
+  for (const t of [undefined, null, "", [Date.now() - 4000], Date.now(), Date.now() + 4000, Date.now() - 864e5 - 1000]) {
+    assert.equal((await request({ t })).status, 400);
+  }
+  assert.ok(calls.every(call => call === "bot"));
+  assert.equal((await request({ t: String(Date.now() - 3000) })).status, 200);
+});
+
+test("requires a submission id of 8 to 64 ASCII letters, digits or hyphens", async () => {
+  for (const idempotencyId of [undefined, null, 12345678, "short-1", "x".repeat(65), "abcd/efgh", "with spaces", "català-123", "valid-id\n"]) {
+    assert.equal((await request({ idempotencyId })).status, 400, JSON.stringify(idempotencyId));
+  }
+  assert.ok(!calls.some(call => call[0] === "put"));
+  for (const idempotencyId of ["abc-DE12", "X".repeat(64)]) {
+    assert.equal((await request({ idempotencyId })).status, 200);
+  }
+});
+
+test("same-IP retries succeed at capacity and concurrent retries keep a single record", async () => {
+  const saved = new Map();
+  stubs.list = async ({ prefix }) => ({
+    blobs: [...saved.keys()].filter(pathname => pathname.startsWith(prefix)).map(pathname => ({
+      pathname, uploadedAt: new Date(),
+    })),
+  });
+  stubs.put = async (pathname, data, options) => {
+    assert.notEqual(options.allowOverwrite, true);
+    if (saved.has(pathname)) throw new Error("Blob pathname already exists");
+    saved.set(pathname, JSON.parse(data));
+  };
+  const ok = { status: 200, body: { ok: true } };
+  assert.deepEqual(await Promise.all([request(), request()]), [ok, ok]);
+  assert.equal(saved.size, 1);
+  const original = saved.values().next().value;
+  for (let i = 0; i < 4; i++) {
+    assert.deepEqual(await request({ idempotencyId: `other-id-${i}` }), ok);
+  }
+  assert.equal((await request({ idempotencyId: "over-the-cap" })).status, 429);
+  assert.deepEqual(await request({ title: "Keep the original event" }), ok);
+  assert.equal(saved.size, 5);
+  assert.equal(saved.values().next().value, original);
+  assert.deepEqual(await request({}, { headers: { "x-forwarded-for": "203.0.113.29" } }), ok);
+  assert.equal(saved.size, 6);
+});
+
+test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {
+  for (const invalid of [
+    { title: "ab" }, { title: "x".repeat(121) }, { title: "<b>Concert</b>" },
+    { date: "2027-02-29" }, { date: addDays(day, -1) }, { date: addDays(day, 366) },
+    { timeStart: "24:00" }, { timeEnd: "18:00" }, { timeEnd: "17:59" },
+    { town: "Corró d'Avall" }, { town: "la Garriga" }, { venue: "  x  " }, { venue: "x".repeat(161) },
+    { description: "x".repeat(19) }, { description: "x".repeat(1501) },
+    { description: "<!-- markup --> Concert obert al públic." },
+    { description: "See https://one.test, http://two.test, www.three.test and https://four.test" },
+    { link: "javascript:alert(1)" }, { link: "https://example.org https://example.net" },
+    { link: "https://unclosed[" }, { link: 7 },
+  ]) assert.equal((await request(invalid)).status, 400, JSON.stringify(invalid));
+  assert.ok(calls.every(call => call === "bot"));
+  assert.equal((await request({ date: addDays(day, 365), timeStart: "", timeEnd: "", link: "" })).status, 200);
+});
+
+test("rejects known tags and event handlers while accepting angle brackets in prose", async () => {
+  for (const description of [
+    'Concert obert amb <a href="https://example.org">més informació</a>.',
+    "Concert obert amb <script>alert('hello')</script>.",
+    "Concert obert al públic. onclick = test",
+  ]) assert.equal((await request({ description })).status, 400);
+  for (const description of [
+    "entrada <a partir de 12 anys> gratuita",
+    "A public maths workshop: x<y i z>w.",
+  ]) assert.equal((await request({ description })).status, 200);
+});
+
+test("five per Madrid day and 200 pending are the maximums", async () => {
+  const count = n => Array.from({ length: n }, (_, i) => ({ pathname: `submissions/ffffffffffff/pending-${i}.json`, uploadedAt: new Date() }));
+  const today = [
+    { pathname: `submissions/${day}/${ipHash}-00000000.json` },
+    ...Array.from({ length: 4 }, (_, i) => ({
+      pathname: `submissions/${ipHash}/pending-${i}.json`, uploadedAt: new Date(),
+    })),
+  ];
+  const yesterday = { pathname: `submissions/${ipHash}/yesterday.json`, uploadedAt: new Date(Date.now() - 864e5) };
+  stubs.list = async ({ prefix }) => {
+    assert.equal(prefix, "submissions/");
+    return { blobs: today, hasMore: false };
+  };
+  assert.equal((await request()).status, 429);
+  stubs.list = async () => ({ blobs: [...today.slice(0, 4), yesterday, ...count(195)], hasMore: false });
+  assert.equal((await request()).status, 503);
+  assert.ok(!calls.some(call => call[0] === "put"));
+  stubs.list = async ({ cursor }) => cursor
+    ? { blobs: [...today.slice(0, 4), yesterday, ...count(193)], hasMore: false }
+    : { blobs: count(1), hasMore: true, cursor: "next" };
+  assert.equal((await request()).status, 200);
+});
+
+test("a missing token or salt fails closed", async () => {
+  for (const name of ["BLOB_READ_WRITE_TOKEN", "SUBMIT_SALT"]) {
+    const value = process.env[name];
+    delete process.env[name];
+    assert.deepEqual(await request(), { status: 500, body: { error: "submissions are not configured" } });
+    process.env[name] = value;
+  }
+  assert.deepEqual(calls, ["bot", "bot"]);
+});
+
+test("server validation messages match the form language", async () => {
+  const { status, body } = await request({ title: "x" }, { headers: { "Accept-Language": "es" } });
+  assert.equal(status, 400);
+  assert.equal(body.error, "Escribe un nombre de 3 a 120 caracteres.");
+});
