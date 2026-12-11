@@ -76,14 +76,18 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
    today (Europe/Madrid) to +365 days; times `HH:MM`; end after start when both given; town is one of
    the canonical towns; link is one http(s) URL; description has at most 3 URLs in total).
 6. List pending blobs. At `submissions/<iphash12>/<idempotencyId>.json`, an existing record returns
-   200. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
+   200. If its event fields (title, date, timeStart, timeEnd, town, venue, description, link) differ
+   from the request's (the visitor edited the form after a timeout), the record is overwritten with
+   the new fields, keeping its `id` and `receivedAt` and adding `updatedAt`, so the latest version
+   wins. This replace does not count against the caps below. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
    (the first `x-forwarded-for` entry). At five pending blobs for the same IP hash uploaded on the
    current Madrid day, return 429. At 200 pending blobs across all IPs, return 503. Legacy dated
    pathnames count toward both limits.
 7. Store with `@vercel/blob` `put(..., {access: "private", contentType: "application/json",
    addRandomSuffix: false})`: `{id, receivedAt, ipHash, lang, title, date, timeStart, timeEnd, town,
    venue, description, link, idempotencyId}`. `id` = `sub-<YYYYMMDD>-<8 hex random>`. Store without
-   overwriting so concurrent retries of the same request keep one record.
+   overwriting so concurrent retries of the same request keep one record (`allowOverwrite: true` is
+   used only for the replace in step 6).
 8. Respond 200 `{ok: true}`.
 - Missing `BLOB_READ_WRITE_TOKEN` or `SUBMIT_SALT` -> 500 `{error: "submissions are not configured"}`.
   No fallback storage.
@@ -110,8 +114,10 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
-  - `done <RUN>`: deletes the Blob file of every submission candidate that has a draft (add or skip,
-    permanent or not). Submissions are processed once.
+  - `done <RUN>`: deletes the Blob file of every submission candidate that has a skip draft or an add
+    draft that was published, not approved, or held back by `gate.mjs publish-list` as a duplicate of a
+    published event (`RUN/held.json`). An approved submission that was neither published nor held stays
+    pending for the next run.
 - Draft format for a submission: `[meta] source: submission:<id>`; `[links] web: <link>` only when a
   link was given (no `web` line otherwise; the `[links]` block may then be empty). `checkDraft` must
   accept this for `kind: "submission"` candidates: source must equal `submission:<id>`, start date must

@@ -55,22 +55,26 @@ then a new reviewer sub-agent (step 3 prompt) for those ids that are still `add`
 ```
 node ingest/gate.mjs publish-list RUN
 ```
-It prints a JSON list of `{id, args}`. For each entry call the Google Calendar connector's
+It prints a JSON list of `{id, args}`. It reports on stderr any approved draft it holds back as a
+duplicate of another event in this run (also written to `RUN/held.json`), and any draft or review file
+it could not read (that candidate is not published; the others are). For each entry call the Google Calendar connector's
 `create_event` with exactly `args`, changing nothing. When it succeeds, run
 `node ingest/gate.mjs record RUN <id> <the created event's id>`. If a create fails, note the error and
 go on with the next one; do not retry more than once.
 
 ## 6. Process submissions, remember skips and report
 
-Once you have recorded all successful creates, remove submissions that have an add or skip draft.
-Run this if the pull succeeded. It applies to all drafted submissions, including rejected drafts
-and drafts whose calendar create failed.
+Once you have recorded all successful creates, remove the submissions this run finished with.
+Run this if the pull succeeded. It deletes submissions that were published, skipped, not approved, or
+held back as a duplicate of a published event (`RUN/held.json`). An approved submission whose
+calendar create failed stays pending for the next run.
 
 ```
 node ingest/submissions.mjs done RUN
 ```
 
-Report any cleanup error and continue to the summary, which lists submissions separately.
+Report any cleanup error and continue to the summary, which lists submissions and duplicates held
+back by `publish-list` under their own headings.
 
 ```
 node ingest/gate.mjs summary RUN

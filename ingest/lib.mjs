@@ -371,7 +371,10 @@ export function checkDraft(ev, cand, today) {
   return p;
 }
 
-// Match any corresponding title translation on the same local start date.
+// Match any corresponding title translation on the same local start date. Normalized titles match
+// when their word sets overlap by at least 80% (Jaccard), or when the shorter title appears whole in
+// the longer one and has at least 3 words and 60% of the longer one's words. A short title alone
+// ("Concert" in "Concert de Nadal") is not enough.
 export function sameEvent(a, b) {
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
@@ -380,7 +383,10 @@ export function sameEvent(a, b) {
   return parts(a.summary).some((title, i) => {
     const match = other[i];
     if (!title || !match) return false;
-    if (title.includes(match) || match.includes(title)) return true;
+    const [shorter, longer] = title.length <= match.length ? [title, match] : [match, title];
+    const shortCount = shorter.split(" ").length;
+    if (` ${longer} `.includes(` ${shorter} `) && shortCount >= 3 &&
+        shortCount >= 0.6 * longer.split(" ").length) return true;
     const tokens = new Set(title.split(" "));
     const matchTokens = new Set(match.split(" "));
     const shared = [...tokens].filter(token => matchTokens.has(token)).length;

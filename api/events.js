@@ -47,11 +47,12 @@ export function parseIcs(text, now = new Date(), { daysAhead = DAYS_AHEAD, maxPe
     return set;
   };
   // The zone a timed series repeats in, so an export keeps its wall time across summer time:
-  // "UTC", or a zone the feed defines. Anything else (floating, an undefined name) is null.
+  // "UTC", or "Europe/Madrid" when the feed defines it. Anything else (floating, an undefined name,
+  // or another zone the feed defines, which calendar apps may not know) is null.
   const zoneOf = (t) => {
     const id = t.zone && t.zone.tzid;
     if (id === "UTC") return "UTC";
-    return id && ICAL.TimezoneService.has(id) ? id : null;
+    return id === "Europe/Madrid" && ICAL.TimezoneService.has(id) ? id : null;
   };
   // The whole series, so a visitor can add every repeat, not one date. A timed series whose
   // zone is unknown has none: its exports could shift by an hour, so they add one date.

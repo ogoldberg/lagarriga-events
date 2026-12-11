@@ -4,14 +4,20 @@
 //
 //   node ingest/gate.mjs check <runDir> <id>       format problems of one draft (exit 1 if any)
 //   node ingest/gate.mjs fingerprint <runDir> <id> fingerprint of a draft, for the reviewer
-//   node ingest/gate.mjs publish-list <runDir>     create_event arguments for every publishable draft
+//   node ingest/gate.mjs publish-list <runDir>     create_event arguments for every publishable draft;
+//                                                  writes held.json (approved drafts held back as duplicates)
 //   node ingest/gate.mjs record <runDir> <id> <calendarEventId>   note that a draft was published
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
-// reviews/<id>.json, published.json.
+// reviews/<id>.json, published.json, held.json.
+//
+// An unreadable or invalid draft or review file makes only that candidate unpublishable; it is
+// reported on stderr with its path. A bad candidates.json or published.json still fails the command.
+import { realpathSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { checkDraft, createArgs, draftFingerprint, sameEvent, sourceKey } from "./lib.mjs";
 
 const readJson = async (p, def) => {
@@ -29,8 +35,9 @@ async function load(dir) {
 }
 
 async function draftOf(dir, id) {
-  const d = await readJson(path.join(dir, "drafts", `${id}.json`), null);
-  if (d && d.id !== id) throw new Error(`drafts/${id}.json has id ${d.id}`);
+  const p = path.join(dir, "drafts", `${id}.json`);
+  const d = await readJson(p, null);
+  if (d && d.id !== id) throw new Error(`${p}: has id ${d.id}`);
   return d;
 }
 
@@ -41,7 +48,7 @@ async function reviewOf(dir, id) {
 // Reads a draft once and judges that one reading: { why, draft }, where why says why it may
 // not be published, or is null when it may. Whatever is published must come from this same
 // draft object, never from a second read of the file.
-async function judge(dir, today, cand, id) {
+export async function judge(dir, today, cand, id) {
   const d = await draftOf(dir, id);
   const no = (why) => ({ why, draft: d });
   if (!d) return no("no draft");
@@ -56,15 +63,16 @@ async function judge(dir, today, cand, id) {
   return { why: null, draft: d };
 }
 
-const [cmd, dirArg, id, extra] = process.argv.slice(2);
-const dir = dirArg && path.resolve(dirArg);
+export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 
 async function main() {
+  const [cmd, dirArg, id, extra] = process.argv.slice(2);
+  const dir = dirArg && path.resolve(dirArg);
   if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]");
   const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
   if (id && !cand && cmd !== "summary") throw new Error(`no candidate ${id}`);
-  const published = await readJson(path.join(dir, "published.json"), {});
+  const published = await readRunState(dir, "published.json");
 
   if (cmd === "check") {
     const d = await draftOf(dir, id);
@@ -85,23 +93,40 @@ async function main() {
 
   if (cmd === "publish-list") {
     const out = [];
+    const held = {};
     const accepted = new Map();
     for (const cid of Object.keys(published).sort()) {
-      const event = published[cid].event || (await draftOf(dir, cid))?.event;
+      let event = published[cid].event;
+      if (!event) {
+        try {
+          event = (await draftOf(dir, cid))?.event;
+        } catch (err) {
+          console.error(`${cid}: not compared for duplicates, ${err.message}`);
+        }
+      }
       if (event) accepted.set(cid, event);
     }
     for (const cid of [...cands.keys()].sort()) {
       if (published[cid]) continue;
-      const { why, draft } = await judge(dir, today, cands.get(cid), cid);
+      let judged;
+      try {
+        judged = await judge(dir, today, cands.get(cid), cid);
+      } catch (err) {
+        console.error(`${cid}: not publishable, ${err.message}`);
+        continue;
+      }
+      const { why, draft } = judged;
       if (why) continue;
       const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
       if (duplicate) {
         console.error(`${cid}: duplicates ${duplicate[0]} in this run`);
+        held[cid] = { duplicates: duplicate[0] };
         continue;
       }
       accepted.set(cid, draft.event);
       out.push({ id: cid, args: createArgs(draft.event) });
     }
+    await writeFile(path.join(dir, "held.json"), JSON.stringify(held, null, 2));
     console.log(JSON.stringify(out, null, 2));
     return;
   }
@@ -118,8 +143,10 @@ async function main() {
   }
 
   if (cmd === "summary") {
+    const held = await readRunState(dir, "held.json");
     const rows = [];
     const submissionRows = [];
+    const heldRows = [];
     const counts = {};
     const skips = {};
     for (const [cid, c] of cands) {
@@ -127,23 +154,35 @@ async function main() {
       let status;
       if (published[cid]) status = "ADDED";
       else {
-        const { why, draft: d } = await judge(dir, today, c, cid);
-        status = why === null ? "APPROVED, NOT PUBLISHED" : why;
+        let judged;
+        try {
+          judged = await judge(dir, today, c, cid);
+        } catch (err) {
+          judged = { why: `unreadable: ${err.message}`, draft: null };
+        }
+        const { why, draft: d } = judged;
+        status = why === null ? (held[cid] ? "DUPLICATE" : "APPROVED, NOT PUBLISHED") : why;
         // Remember the drafter's "not for this calendar" decisions so later runs don't redo them.
         if (!submission && d?.decision === "skip" && d.permanent === true)
           skips[c.key || `${sourceKey(c.url)}|${c.date.dateStart}`] = { reason: d.reason, title: c.feedTitle, at: today };
       }
-      const label = status === "ADDED" ? "ADDED" : status.startsWith("skipped") ? "SKIP" : status.startsWith("APPROVED") ? "NOT PUBLISHED" : "HELD";
+      const label = status === "ADDED" ? "ADDED" : status === "DUPLICATE" ? "DUPLICATE" : status.startsWith("skipped") ? "SKIP" : status.startsWith("APPROVED") ? "NOT PUBLISHED" : "HELD";
       counts[label] = (counts[label] || 0) + 1;
       const title = submission ? c.submission.title.replace(/[\r\n]+/g, " ") : c.feedTitle;
       const link = c.url ? ` (${c.url})` : "";
-      const row = `- ${label} ${c.date.dateStart} ${c.town}: ${title}${link}${status === "ADDED" ? "" : `\n    ${status}`}`;
+      const line = `- ${c.date.dateStart} ${c.town}: ${title}${link}`;
+      if (label === "DUPLICATE") {
+        heldRows.push(`${line}\n    ${cid} duplicates ${held[cid].duplicates}`);
+        continue;
+      }
+      const row = `- ${label} ${line.slice(2)}${status === "ADDED" ? "" : `\n    ${status}`}`;
       (submission ? submissionRows : rows).push(row);
     }
     const submissionSection = submissions || submissionRows.length
       ? `\n## Submissions\n\n${submissions ? `${submissions.pending} pending, ${submissions.taken} taken\n\n` : ""}${submissionRows.join("\n")}\n`
       : "";
-    const text = `# Ingest run ${today}\n\n${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ")}\n\n${rows.join("\n")}\n${submissionSection}`;
+    const heldSection = heldRows.length ? `\n## Held as duplicates\n\n${heldRows.join("\n")}\n` : "";
+    const text = `# Ingest run ${today}\n\n${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ")}\n\n${rows.join("\n")}\n${submissionSection}${heldSection}`;
     await writeFile(path.join(dir, "summary.md"), text);
     await writeFile(path.join(dir, "new-skips.json"), JSON.stringify(skips, null, 2));
     console.log(text);
@@ -153,7 +192,10 @@ async function main() {
   throw new Error(`unknown command ${cmd}`);
 }
 
-main().catch((err) => {
-  console.error(err.message || err);
-  process.exit(2);
-});
+// Run as a command, not when submissions.mjs imports judge.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(err.message || err);
+    process.exit(2);
+  });
+}

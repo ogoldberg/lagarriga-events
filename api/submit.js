@@ -1,7 +1,9 @@
 // POST /api/submit. Accepted suggestions wait in a private store for the daily ingester.
+// A resend with the same idempotency id from the same IP replaces the stored record when the
+// event fields changed (the visitor edited the form after a timeout), so the latest version wins.
 import { randomBytes } from "node:crypto";
 import { checkBotId } from "botid/server";
-import { list, put } from "@vercel/blob";
+import { get, list, put } from "@vercel/blob";
 import { addDays, IDEMPOTENCY_ID, sha256, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
@@ -57,9 +59,11 @@ async function readJson(req) {
   return { body };
 }
 
+const EVENT_FIELDS = ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"];
+
 function eventFields(body, today) {
   const values = {};
-  for (const key of ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"]) {
+  for (const key of EVENT_FIELDS) {
     if (body[key] != null && typeof body[key] !== "string") return { error: "body" };
     const text = body[key] || "";
     values[key] = (key === "description" ? text.replace(/[\r\n\t]+/g, " ") : text)
@@ -105,6 +109,21 @@ async function queueStatus(pathname, ipHash, today, token) {
   return null;
 }
 
+// The record already stored under this IP and idempotency id. Same event fields: keep it. Different:
+// overwrite it with the new fields, keeping its id and receivedAt. This replaces one pending record,
+// so it does not count against the per-IP or pending caps.
+async function replaceIfEdited(pathname, values, lang, now, token) {
+  const result = await get(pathname, { access: "private", token });
+  if (!result || result.statusCode !== 200 || !result.stream) throw new Error(`could not read ${pathname}`);
+  const stored = JSON.parse(await new Response(result.stream).text());
+  if (EVENT_FIELDS.every(key => stored[key] === values[key])) return;
+  const { id, receivedAt, ipHash, idempotencyId } = stored;
+  const submission = { id, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
+  await put(pathname, JSON.stringify(submission), {
+    access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true, token,
+  });
+}
+
 function json(body, status = 200) {
   const headers = { "Cache-Control": "no-store" };
   if (status === 405) headers.Allow = "POST";
@@ -148,13 +167,16 @@ async function submit(req) {
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
     const ipHash = sha256(salt + ip).slice(0, 12);
     const pathname = submissionPath(ipHash, idempotencyId);
+    const lang = LANGS.includes(body.lang) ? body.lang : LANGS.includes(language) ? language : "en";
     const status = await queueStatus(pathname, ipHash, today, token);
-    if (status === "saved") return json({ ok: true });
+    if (status === "saved") {
+      await replaceIfEdited(pathname, fields.values, lang, now, token);
+      return json({ ok: true });
+    }
     if (status) return fail(status);
 
     const random = randomBytes(4).toString("hex");
     const id = `sub-${today.replaceAll("-", "")}-${random}`;
-    const lang = LANGS.includes(body.lang) ? body.lang : LANGS.includes(language) ? language : "en";
     const submission = { id, receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
     try {
       await put(pathname, JSON.stringify(submission), {
@@ -164,6 +186,7 @@ async function submit(req) {
       // Another request may have stored the same id since the queue was listed.
       const { blobs } = await list({ prefix: pathname, limit: 1, token });
       if (!blobs.some(blob => blob.pathname === pathname)) throw err;
+      await replaceIfEdited(pathname, fields.values, lang, now, token);
     }
     return json({ ok: true });
   } catch {

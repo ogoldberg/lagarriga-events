@@ -35,7 +35,8 @@ adds town-hall events and approved visitor submissions to that calendar.
   `collect.mjs` reads `sources.json` (Diputació de Barcelona agenda RSS `/rss/12`, one iCal), drops events
   already on the calendar (by `sourceKey`: host + DIBA numeric page id) or in the skip ledger, fetches pages.
   `submissions.mjs pull` appends private suggestions to that run. `submissions.mjs done` removes suggestions
-  with an add or skip draft after the publish step.
+  after the publish step, except approved ones that were neither published nor held as a duplicate
+  of a published event (`held.json`, written by `publish-list`).
   Drafter sub-agents (`DRAFTER.md`) write `drafts/<id>.json`; separate fresh reviewer sub-agents (`REVIEWER.md`)
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar

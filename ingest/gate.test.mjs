@@ -48,9 +48,14 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-first", "z-other"]);
     assert.match(result.stderr, /b-copy.*a-first/);
+    const held = { "b-copy": { duplicates: "a-first" } };
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
     execFileSync("node", [GATE, "record", dir, "a-first", "created"], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
-    execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
+    const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.match(summary, /## Held as duplicates\n\n- 2026-12-12 L'Ametlla del Vallès: Varietés \(\S+\)\n {4}b-copy duplicates a-first/);
+    assert.match(summary, /DUPLICATE: 1/);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "new-skips.json"), "utf8")), {});
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -111,6 +116,37 @@ test("the gate requires an independent review for a linkless submission and list
     assert.match(summary, /## Submissions/);
     assert.match(summary, /Varietés/);
     assert.doesNotMatch(summary, /\(null\)|undefined/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("publish-list reports an unreadable draft or review and still emits the others", async () => {
+  const ok = event();
+  const other = { ...ok, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({
+    "a-good": approved(ok), "b-bad-draft": approved(other), "c-bad-review": approved(other), "d-wrong-id": approved(other),
+  });
+  try {
+    await writeFile(path.join(dir, "drafts", "b-bad-draft.json"), "{not json");
+    await writeFile(path.join(dir, "reviews", "c-bad-review.json"), "");
+    await writeFile(path.join(dir, "drafts", "d-wrong-id.json"), JSON.stringify({ id: "other", decision: "add", event: other }));
+    const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["a-good"]);
+    assert.ok(result.stderr.includes(path.join(dir, "drafts", "b-bad-draft.json")), result.stderr);
+    assert.ok(result.stderr.includes(path.join(dir, "reviews", "c-bad-review.json")), result.stderr);
+    assert.ok(result.stderr.includes(path.join(dir, "drafts", "d-wrong-id.json")), result.stderr);
+    const summary = spawnSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.equal(summary.status, 0, summary.stderr);
+    assert.match(summary.stdout, /unreadable: .*b-bad-draft\.json/);
+
+    await writeFile(path.join(dir, "candidates.json"), "{not json");
+    const broken = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+    assert.equal(broken.status, 2);
+    assert.equal(broken.stdout, "");
+    assert.match(broken.stderr, /candidates\.json/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

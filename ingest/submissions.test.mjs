@@ -8,7 +8,7 @@ import dns from "node:dns";
 import { syncBuiltinESMExports } from "node:module";
 import { Readable } from "node:stream";
 import { stubs } from "../test/submission-dependencies.mjs";
-import { readCalendar } from "./lib.mjs";
+import { draftFingerprint, readCalendar } from "./lib.mjs";
 import { publicLookup } from "./public-link.mjs";
 
 const { candidateOf, pull, done } = await import("./submissions.mjs");
@@ -228,4 +228,37 @@ test("done deletes only submissions with a matching add or skip draft", async t 
     assert.deepEqual(options, { token: store });
   };
   assert.equal(await done(dir, store), 3);
+});
+
+test("done keeps an approved submission unless it was published or held as a duplicate of a published event", async t => {
+  const dir = await runDir(t);
+  const items = [1, 2, 3, 4, 5, 6].map(n => submission(n));
+  const candidates = await Promise.all(items.map(s => candidateOf(s, new Map())));
+  await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: [townCandidate, ...candidates] }));
+  const event = id => ({
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: ["[en]", "A concert.", "[ca]", "Un concert.", "[es]", "Un concierto.", "[links]", "[meta]",
+      `source: submission:${id}`, `added: ${today}`].join("\n"),
+    startTime: `${today}T00:00:00`, endTime: `${today}T01:00:00`, allDay: false,
+  });
+  const [published, heldPublished, kept, heldUnpublished, rejected, skipped] = items.map(s => s.id);
+  for (const id of [published, heldPublished, kept, heldUnpublished, rejected]) {
+    const draft = event(id);
+    await writeFile(path.join(dir, "drafts", id + ".json"), JSON.stringify({ id, decision: "add", event: draft }));
+    await mkdir(path.join(dir, "reviews"), { recursive: true });
+    await writeFile(path.join(dir, "reviews", id + ".json"), JSON.stringify({
+      id, verdict: id === rejected ? "REJECT" : "APPROVE", fingerprint: draftFingerprint(draft), issues: ["wrong"],
+    }));
+  }
+  await writeFile(path.join(dir, "drafts", skipped + ".json"), JSON.stringify({ id: skipped, decision: "skip", reason: "not public" }));
+  await writeFile(path.join(dir, "published.json"), JSON.stringify({
+    [published]: { eventId: "e1" }, official: { eventId: "e2" },
+  }));
+  await writeFile(path.join(dir, "held.json"), JSON.stringify({
+    [heldPublished]: { duplicates: "official" }, [heldUnpublished]: { duplicates: kept },
+  }));
+  let deleted;
+  stubs.del = async names => { deleted = names; };
+  assert.equal(await done(dir, store), 4);
+  assert.deepEqual(deleted, [items[0], items[1], items[4], items[5]].map(pathnameOf));
 });

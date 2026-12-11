@@ -5,6 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { addPageEvidence, IDEMPOTENCY_ID, readCalendar, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
+import { judge, readRunState } from "./gate.mjs";
 
 const readJson = async (dir, filename) => JSON.parse(await readFile(path.join(dir, filename), "utf8"));
 const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), JSON.stringify(data, null, 2));
@@ -115,9 +116,15 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   return run.report.submissions;
 }
 
+// Deletes the submissions this run finished with: skipped, rejected (or otherwise not approved) and
+// published ones, and approved ones that publish-list held back as a duplicate of a published event
+// (held.json). An approved submission that was not published (its create failed, or the publish
+// step did not run) stays pending for the next run, as does one whose draft or review is unreadable.
 export async function done(dir, token) {
   const { del } = await import("@vercel/blob");
-  const { candidates } = await readJson(dir, "candidates.json");
+  const { report, candidates } = await readJson(dir, "candidates.json");
+  const published = await readRunState(dir, "published.json");
+  const held = await readRunState(dir, "held.json");
   const processed = [];
   for (const c of candidates) {
     if (c.kind !== "submission" || c.id !== c.submission?.id) continue;
@@ -126,7 +133,21 @@ export async function done(dir, token) {
       if (err.code !== "ENOENT") throw err;
       return null;
     });
-    if (draft?.id === c.id && ["add", "skip"].includes(draft.decision)) processed.push(pathname);
+    if (draft?.id !== c.id || !["add", "skip"].includes(draft.decision)) continue;
+    if (draft.decision === "add" && !published[c.id]) {
+      let why;
+      try {
+        ({ why } = await judge(dir, report.today, c, c.id));
+      } catch (err) {
+        console.error(`kept ${c.id}: ${err.message}`);
+        continue;
+      }
+      if (why === null && !published[held[c.id]?.duplicates]) {
+        console.error(`kept ${c.id}: approved but not published`);
+        continue;
+      }
+    }
+    processed.push(pathname);
   }
   if (processed.length) await del(processed, { token });
   return processed.length;

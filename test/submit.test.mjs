@@ -111,18 +111,29 @@ test("requires a submission id of 8 to 64 ASCII letters, digits or hyphens", asy
   }
 });
 
-test("same-IP retries succeed at capacity and concurrent retries keep a single record", async () => {
+function memoryStore() {
   const saved = new Map();
   stubs.list = async ({ prefix }) => ({
     blobs: [...saved.keys()].filter(pathname => pathname.startsWith(prefix)).map(pathname => ({
       pathname, uploadedAt: new Date(),
     })),
   });
+  stubs.get = async (pathname, options) => {
+    assert.equal(options.access, "private");
+    if (!saved.has(pathname)) return null;
+    calls.push(["get", pathname]);
+    return { statusCode: 200, stream: new Response(JSON.stringify(saved.get(pathname))).body };
+  };
   stubs.put = async (pathname, data, options) => {
-    assert.notEqual(options.allowOverwrite, true);
-    if (saved.has(pathname)) throw new Error("Blob pathname already exists");
+    calls.push(["put", pathname, options]);
+    if (saved.has(pathname) && options.allowOverwrite !== true) throw new Error("Blob pathname already exists");
     saved.set(pathname, JSON.parse(data));
   };
+  return saved;
+}
+
+test("same-IP retries succeed at capacity and concurrent retries keep a single record", async () => {
+  const saved = memoryStore();
   const ok = { status: 200, body: { ok: true } };
   assert.deepEqual(await Promise.all([request(), request()]), [ok, ok]);
   assert.equal(saved.size, 1);
@@ -131,11 +142,46 @@ test("same-IP retries succeed at capacity and concurrent retries keep a single r
     assert.deepEqual(await request({ idempotencyId: `other-id-${i}` }), ok);
   }
   assert.equal((await request({ idempotencyId: "over-the-cap" })).status, 429);
-  assert.deepEqual(await request({ title: "Keep the original event" }), ok);
+  assert.deepEqual(await request(), ok);
   assert.equal(saved.size, 5);
   assert.equal(saved.values().next().value, original);
+  assert.ok(!calls.some(call => call[0] === "put" && call[2].allowOverwrite === true));
   assert.deepEqual(await request({}, { headers: { "x-forwarded-for": "203.0.113.29" } }), ok);
   assert.equal(saved.size, 6);
+});
+
+test("an identical resend stores nothing; an edited resend replaces the record, even at the caps", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  assert.deepEqual(await request(), ok);
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  const original = saved.get(pathname);
+  const puts = () => calls.filter(call => call[0] === "put").length;
+  assert.equal(puts(), 1);
+  assert.deepEqual(await request({ title: "Concert d’estiu" }), ok);
+  assert.equal(puts(), 1);
+  assert.equal(saved.get(pathname), original);
+
+  // Fill the daily cap for this IP, then fill the pending queue.
+  for (let i = 0; i < 4; i++) assert.deepEqual(await request({ idempotencyId: `other-id-${i}` }), ok);
+  for (let i = 0; i < 195; i++) saved.set(`submissions/ffffffffffff/pending-${i}.json`, {});
+  assert.equal((await request({ idempotencyId: "over-the-cap" })).status, 429);
+
+  const date = addDays(day, 2);
+  assert.deepEqual(await request({ title: "Concert de Nadal", date }), ok);
+  assert.equal(saved.size, 200);
+  const replaced = saved.get(pathname);
+  const overwrite = calls.filter(call => call[0] === "put").at(-1);
+  assert.equal(overwrite[1], pathname);
+  assert.equal(overwrite[2].allowOverwrite, true);
+  assert.equal(overwrite[2].access, "private");
+  assert.equal(replaced.id, original.id);
+  assert.equal(replaced.receivedAt, original.receivedAt);
+  assert.equal(replaced.title, "Concert de Nadal");
+  assert.equal(replaced.date, date);
+  assert.ok(Math.abs(Date.now() - Date.parse(replaced.updatedAt)) < 5000);
+  assert.deepEqual({ ...replaced, title: original.title, date: original.date, updatedAt: undefined },
+    { ...original, updatedAt: undefined });
 });
 
 test("checks field lengths, date, canonical town, time order, markup and URLs", async () => {

@@ -7,7 +7,9 @@ test("duplicate drafts compare normalized titles on the same start date", () => 
   const show = draft("Winter Show | Espectacle d’hivern | Espectáculo de invierno");
   assert.equal(sameEvent(show, show), true);
   assert.equal(sameEvent(show, draft("Another Name | ESPECTACLE D'HÍVERN! | Otro nombre", "2026-12-12T17:00:00")), true);
-  assert.equal(sameEvent(show, draft("Winter Show at the Theatre | Altres paraules | Otro nombre")), true);
+  // Two words are too few for containment alone ("Winter Show" vs "Winter Show at the Theatre").
+  assert.equal(sameEvent(show, draft("Winter Show at the Theatre | Altres paraules | Otro nombre")), false);
+  assert.equal(sameEvent(show, draft("Another | Espectacle d’hivern 2026 | Otro nombre")), true);
   assert.equal(sameEvent(
     draft("Orchestra presents winter songs | Una cosa | Otra cosa"),
     draft("Songs orchestra presents traditional winter | Un títol | Un título"),
@@ -18,6 +20,25 @@ test("duplicate drafts compare normalized titles on the same start date", () => 
   ), false);
   assert.equal(sameEvent(show, draft("Spring Concert | Concert de primavera | Concierto de primavera")), false);
   assert.equal(sameEvent(show, draft(show.summary, "2026-12-13")), false);
+});
+
+test("a title contained in another is the same event only when it is long enough", () => {
+  const draft = (summary, startTime = "2026-12-20T18:00:00") => ({ summary, startTime });
+  assert.equal(sameEvent(draft("Concert | Concert | Concierto"),
+    draft("Christmas Concert | Concert de Nadal | Concierto de Navidad")), false);
+  assert.equal(sameEvent(draft("Christmas Concert | Concert de Nadal | Concierto de Navidad"),
+    draft("Concert | Concert | Concierto")), false);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadal 2026 | Mercado")), true);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal 2026 | Feria"),
+    draft("Market | Fira de Nadal | Mercado")), true);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | FIRA DE NADAL de la Garriga, 2026 | Mercado")), false);
+  assert.equal(sameEvent(draft("Fair | Fira de Nàdal! | Feria"),
+    draft("Market | fira-de-nadal 2026 | Mercado")), true);
+  assert.equal(sameEvent(draft("Concert | Concert | Concierto"), draft("Concert | Concert | Concierto")), true);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Firal de Nadal 2026 | Mercado")), false);
 });
 
 const RSS = `<rss><channel>
