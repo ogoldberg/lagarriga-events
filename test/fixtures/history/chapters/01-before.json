@@ -10,7 +10,7 @@
     }
   },
   "blocks": [
-    {"type": "h3", "text": {"en": "The Roman villa", "ca": "La vil·la romana", "es": "La villa romana"}},
+    {"type": "h3", "text": {"en": "The Roman villa {a}", "ca": "La vil·la romana {a}", "es": "La villa romana {a}"}},
     {"type": "ul", "items": [
       {
         "en": "The first dig examined the baths in 1961. {a}",
@@ -18,6 +18,10 @@
         "es": "La primera excavación estudió los baños en 1961. {a}"
       }
     ]},
-    {"type": "figure", "image": "doma-tower"}
+    {"type": "figure", "image": "doma-tower", "caption": {
+      "en": "La Doma tower {a}",
+      "ca": "Torre de la Doma {a}",
+      "es": "Torre de la Doma {a}"
+    }}
   ]
 }

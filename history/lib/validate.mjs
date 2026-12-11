@@ -39,7 +39,10 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
 
   for (const [id, image] of images) {
     const location = `images.json image ${id}`;
-    const { file, width, height, author, licence, licenceUrl, sourceUrl, alt, caption } = image ?? {};
+    const { file, width, height, author, licence, licenceUrl, sourceUrl, alt } = image ?? {};
+    if (Object.hasOwn(image ?? {}, "caption")) {
+      errors.push(`${location}: caption belongs to the figure block in the chapter`);
+    }
     if (!hasText(file) || /[/\\]/.test(file) || file === "." || file === "..") {
       errors.push(`${location}: expected a local file name`);
     } else if (!imageExists(file)) {
@@ -53,7 +56,6 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     if (!isHttps(licenceUrl)) errors.push(`${location}: licenceUrl must be https`);
     if (!isHttps(sourceUrl)) errors.push(`${location}: sourceUrl must be https`);
     checkTranslations(alt, `${location} alt`);
-    checkTranslations(caption, `${location} caption`);
   }
 
   function checkSection(section, location, isOverview = false) {
@@ -83,6 +85,19 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
       });
     }
 
+    function checkClaim(text, at, labelAt, label) {
+      if (!label) {
+        checkCitations(text, at);
+        return;
+      }
+      checkTranslations(text, `${labelAt} label`, (translation, lang) => {
+        if (/\p{N}/u.test(translation)) errors.push(`${labelAt} label ${lang}: contains a digit`);
+        for (const key of new Set(markers(translation))) {
+          errors.push(`${labelAt} label ${lang}: marker ${key} is not allowed`);
+        }
+      });
+    }
+
     checkTranslations(section?.title, `${location} title`);
     if (isOverview) {
       checkCitations(section?.intro, `${location} intro`);
@@ -102,11 +117,16 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
           break;
         case "h3":
           if (isOverview) errors.push(`${at}: h3 is not allowed in the overview`);
-          else checkCitations(block.text, at, false);
+          else checkClaim(block.text, `${at} h3`, at, block.label === true);
           break;
         case "figure":
           if (isOverview) errors.push(`${at}: figure is not allowed in the overview`);
-          else if (!images.has(block.image)) errors.push(`${at}: unknown image ${block.image}`);
+          else {
+            if (!images.has(block.image)) errors.push(`${at}: unknown image ${block.image}`);
+            if (Object.hasOwn(block, "caption")) {
+              checkClaim(block.caption, `${at} figure caption`, at, block.label === true);
+            }
+          }
           break;
         default:
           errors.push(`${at}: unknown block type ${block?.type}`);

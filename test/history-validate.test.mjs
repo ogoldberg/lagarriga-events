@@ -89,7 +89,7 @@ const cases = [
     war.blocks[0].text.ca = "Text {a}{b}.";
   }, /war.*block 0.*es.*different notes/],
   ["unknown marker", (_, war) => { war.blocks[0].text.en += " {zz}"; }, /unknown note zz/],
-  ["unused note", (_, war) => { war.notes.b = structuredClone(war.notes.a); }, /note b.*never cited/],
+  ["unused note", (_, war) => { war.notes.c = structuredClone(war.notes.a); }, /note c.*never cited/],
   ["unknown source", (_, war) => { war.notes.a.source = "missing"; }, /unknown source/],
   ["note without facts", (_, war) => { war.notes.a.facts = []; }, /no facts/],
   ["unknown fact", (_, war) => { war.notes.a.facts = ["F-missing"]; }, /unknown fact F-missing/],
@@ -100,7 +100,6 @@ const cases = [
   ["source url not https", ({ sources }) => { sources.get("costhuma2024").url = "http://example.com"; }, /sources.*https/],
   ["image without licence", ({ images }) => { delete images.get("doma-tower").licence; }, /images.*licence/],
   ["image alt missing ca", ({ images }) => { delete images.get("doma-tower").alt.ca; }, /images.*alt.*ca/],
-  ["image caption missing es", ({ images }) => { delete images.get("doma-tower").caption.es; }, /images.*caption.*es/],
   ["duplicate chapter id", ({ chapters }, war) => { war.id = chapters[0].id; }, /duplicate/],
   ["chapter id not a slug", (_, war) => { war.id = "War!"; }, /slug/],
   ["overview intro needs a note in every language", ({ overview }) => { overview.intro.ca = "Un breu resum"; }, /intro.*ca.*no note/],
@@ -112,6 +111,19 @@ const cases = [
   ["timeline points at a missing chapter", ({ overview }) => { overview.timeline[0].chapter = "missing"; }, /timeline.*chapter/],
   ["timeline text needs notes", ({ overview }) => { overview.timeline[0].text.es = "Excavaciones"; }, /overview.*timeline 0.*es.*no note/],
   ["figure with unknown image", ({ chapters }) => { chapters[0].blocks[2].image = "missing"; }, /before.*block 2.*unknown image/],
+  ["heading with a claim needs a note", (_, war) => {
+    war.blocks[1].text.en = "The 1939 bombing";
+  }, /block \d+.*h3.*en.*no note/],
+  ["label text may not contain digits", (_, war) => {
+    war.blocks[2].text.es = "Vida cotidiana 1939";
+  }, /label.*es.*digit/],
+  ["caption without note or label", (_, war) => {
+    war.blocks[3].caption.es = "El campanario de la Doma";
+  }, /figure.*caption.*es.*no note/],
+  ["figure caption missing a language", ({ chapters }) => { delete chapters[0].blocks[2].caption.ca; }, /before.*block 2.*caption.*ca.*missing text/],
+  ["caption cites different notes across languages", (_, war) => {
+    war.blocks[3].caption.ca = "La Doma {a}";
+  }, /caption.*different notes/],
   ["lists need notes per item", ({ chapters }) => { chapters[0].blocks[1].items[0].en = "A dig."; }, /item 0.*en.*no note/],
   ["overview only allows paragraphs and lists", ({ overview }) => {
     overview.blocks.push({ type: "figure", image: "doma-tower" });
@@ -156,6 +168,20 @@ for (const field of ["intro", "timeline"]) {
 
 test("image file missing", () => {
   assert.match(validate(fixture(), () => false).join("\n"), /images.*file.*doma-tower\.jpg/);
+});
+
+test("image caption outside the chapter is refused", () => {
+  const content = fixture();
+  content.images.get("doma-tower").caption = { en: "Doma", ca: "Doma", es: "Doma" };
+  assert.match(validate(content).join("\n"), /images.*caption/);
+});
+
+test("a figure without a caption is valid", () => {
+  const content = fixture();
+  const war = content.chapters[1];
+  delete war.blocks[3].caption;
+  delete war.notes.b;
+  assert.deepEqual(validate(content), []);
 });
 
 test("translations may reorder or repeat note markers", () => {

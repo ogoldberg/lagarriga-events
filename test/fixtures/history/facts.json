@@ -18,5 +18,15 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Fixture, p. 3"
+  },
+  {
+    "id": "F-doma-tower-rebuilt",
+    "chapter": "war",
+    "claim": "The bell tower of la Doma was rebuilt after the war.",
+    "source": "costhuma2024",
+    "passage": "El campanar de la Doma va ser reconstruït després de la guerra",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Fixture, p. 4"
   }
 ]
