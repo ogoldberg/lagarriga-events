@@ -1,6 +1,6 @@
 {
   "title": {"en": "History of La Garriga", "ca": "Història de la Garriga", "es": "Historia de La Garriga"},
-  "intro": {"en": "A brief overview", "ca": "Un breu resum", "es": "Un breve resumen"},
+  "intro": {"en": "A brief overview {a}", "ca": "Un breu resum {a}", "es": "Un breve resumen {a}"},
   "notes": {
     "a": {
       "source": "crat2022",

@@ -80,6 +80,12 @@ const cases = [
   ["image caption missing es", ({ images }) => { delete images.get("doma-tower").caption.es; }, /images.*caption.*es/],
   ["duplicate chapter id", ({ chapters }, war) => { war.id = chapters[0].id; }, /duplicate/],
   ["chapter id not a slug", (_, war) => { war.id = "War!"; }, /slug/],
+  ["overview intro needs a note in every language", ({ overview }) => { overview.intro.ca = "Un breu resum"; }, /intro.*ca.*no note/],
+  ["overview intro translations cite the same notes", ({ overview }) => {
+    overview.notes.b = structuredClone(overview.notes.a);
+    overview.intro.es += " {b}";
+  }, /intro.*es.*different notes/],
+  ["overview intro reports unknown notes", ({ overview }) => { overview.intro.en += " {zz}"; }, /intro.*en.*unknown note zz/],
   ["timeline points at a missing chapter", ({ overview }) => { overview.timeline[0].chapter = "missing"; }, /timeline.*chapter/],
   ["timeline text needs notes", ({ overview }) => { overview.timeline[0].text.es = "Excavaciones"; }, /overview.*timeline 0.*es.*no note/],
   ["figure with unknown image", ({ chapters }) => { chapters[0].blocks[2].image = "missing"; }, /before.*block 2.*unknown image/],
@@ -110,11 +116,16 @@ test("translations may reorder or repeat note markers", () => {
   assert.deepEqual(validate(content), []);
 });
 
-test("a note cited only in the timeline is used", () => {
-  const content = fixture();
-  content.overview.blocks = [];
-  assert.deepEqual(validate(content), []);
-});
+for (const part of ["intro", "timeline"]) {
+  test(`a note cited only in the overview ${part} is used`, () => {
+    const content = fixture();
+    const { overview } = content;
+    overview.notes.b = structuredClone(overview.notes.a);
+    const text = part === "intro" ? overview.intro : overview.timeline[0].text;
+    for (const lang of LANGS) text[lang] += " {b}";
+    assert.deepEqual(validate(content), []);
+  });
+}
 
 test("validation accumulates errors without changing the content", () => {
   const content = fixture();

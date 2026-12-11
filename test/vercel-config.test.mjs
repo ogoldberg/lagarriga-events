@@ -13,3 +13,12 @@ test("vercel.json proxies the BotID challenge and its API", () => {
   const order = config.rewrites.map(r => r.source);
   assert.ok(order.indexOf(`${BOTID}/a-4-a/c.js`) < order.indexOf(`${BOTID}/:path*`), "challenge rewrite must come first");
 });
+
+test("vercel.json serves /history", () => {
+  const index = config.rewrites.findIndex(({ source }) => source === "/history");
+  assert.equal(config.rewrites[index]?.destination, "/history.html");
+  for (const suffix of ["/a-4-a/c.js", "/:path*"]) {
+    const botIndex = config.rewrites.findIndex(({ source }) => source === `${BOTID}${suffix}`);
+    assert.ok(botIndex >= 0 && botIndex < index, "BotID rewrites must come before /history");
+  }
+});

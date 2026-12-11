@@ -49,13 +49,14 @@ ${translations("span", image.caption)}
 </figure>`;
 }
 
-function noteNumbers(blocks, timeline = []) {
+function noteNumbers(blocks, intro, timeline = []) {
   const numbers = new Map();
   const texts = blocks.flatMap((block) => {
     if (block.type === "ul") return block.items;
     if (block.type === "figure") return [];
     return [block.text];
   });
+  if (intro) texts.unshift(intro);
   for (const { en } of [...texts, ...timeline.map(({ text }) => text)]) {
     for (const key of markers(en)) {
       if (!numbers.has(key)) numbers.set(key, numbers.size + 1);
@@ -69,7 +70,7 @@ export function renderHistory({ overview, chapters, sources, images }) {
   const usedImages = new Set();
 
   function chapter(id, { title, intro, blocks, notes, timeline }) {
-    const numbers = noteNumbers(blocks, timeline);
+    const numbers = noteNumbers(blocks, intro, timeline);
     const noteId = (number) => `${id}-n${number}`;
     const format = (text) => inline(text, (key) => {
       const number = numbers.get(key);
@@ -104,7 +105,7 @@ export function renderHistory({ overview, chapters, sources, images }) {
 
     return `<section class="chapter" id="${escape(id)}">
 ${translations("h2", title)}
-${intro ? `${translations("p", intro)}\n` : ""}${body}
+${intro ? `${translations("p", intro, format)}\n` : ""}${body}
 ${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="notes">${entries ? `\n${entries}\n` : ""}</ol>
 </section>`;
   }

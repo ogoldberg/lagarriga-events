@@ -83,6 +83,7 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     }
 
     checkTranslations(section?.title, `${location} title`);
+    if (isOverview) checkCitations(section?.intro, `${location} intro`);
     array(section?.blocks, `${location} blocks`).forEach((block, index) => {
       const at = `${location} block ${index}`;
       switch (block?.type) {
@@ -106,7 +107,6 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     });
 
     if (isOverview) {
-      checkTranslations(section?.intro, `${location} intro`);
       array(section?.timeline, `${location} timeline`).forEach((entry, index) => {
         const at = `${location} timeline ${index}`;
         if (!chapterIds.has(entry?.chapter)) errors.push(`${at}: unknown chapter ${entry?.chapter}`);

@@ -44,6 +44,28 @@ test("overview timeline and chapter table of contents precede chapters", () => {
   assert.match(html, /<\/section>\s*<nav[\s\S]*?<a href="#before">Before the town<\/a>[\s\S]*?<a href="#war">The Civil War<\/a>[\s\S]*?<\/nav>\s*<section class="chapter" id="before">/);
 });
 
+test("overview numbers intro, block and timeline notes in page order in every language", () => {
+  const content = fixture();
+  const { overview } = content;
+  overview.notes.b = structuredClone(overview.notes.a);
+  overview.notes.c = {
+    ...overview.notes.a,
+    locator: { en: "Timeline locator", ca: "Referència cronològica", es: "Referencia cronológica" },
+  };
+  const intro = { en: "Intro", ca: "Introducció", es: "Introducción" };
+  overview.intro = { en: "Intro {b}", ca: "Introducció {b}", es: "Introducción {b}" };
+  overview.timeline[0].text = { en: "Timeline {c}", ca: "Cronologia {c}", es: "Cronología {c}" };
+
+  const rendered = section(render(content), "overview");
+  const timeline = rendered.match(/<ol class="timeline">([\s\S]*?)<\/ol>/)?.[1] ?? "";
+  for (const [lang, text] of Object.entries(intro)) {
+    assert.match(rendered, new RegExp(`<p data-lang="${lang}" lang="${lang}">${text} <sup class="nref"><a href="#overview-n1">1</a>`));
+    assert.match(rendered, new RegExp(`<p data-lang="${lang}" lang="${lang}">[^\\n]*<a href="#overview-n2">2</a>`));
+    assert.match(timeline, new RegExp(`<li data-lang="${lang}" lang="${lang}">[^\\n]*<a href="#overview-n3">3</a>`));
+  }
+  assert.match(rendered, /<ol class="notes">\s*<li id="overview-n1">[^\n]*\n<li id="overview-n2">[^\n]*\n<li id="overview-n3">[^\n]*Timeline locator[^\n]*Referència cronològica[^\n]*Referencia cronológica/);
+});
+
 test("numbers notes by first appearance in English", () => {
   const content = fixture();
   const war = content.chapters[1];
