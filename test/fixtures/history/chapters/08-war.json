@@ -1,0 +1,19 @@
+{
+  "id": "war",
+  "order": 8,
+  "title": {"en": "The Civil War", "ca": "La Guerra Civil", "es": "La Guerra Civil"},
+  "notes": {
+    "a": {
+      "source": "costhuma2024",
+      "facts": ["F-war-record"],
+      "locator": {"en": "p. 3", "ca": "p. 3", "es": "p. 3"}
+    }
+  },
+  "blocks": [
+    {"type": "p", "text": {
+      "en": "The town keeps a record of the human cost of the war. {a}",
+      "ca": "El poble conserva un registre del cost humà de la guerra. {a}",
+      "es": "El pueblo conserva un registro del coste humano de la guerra. {a}"
+    }}
+  ]
+}

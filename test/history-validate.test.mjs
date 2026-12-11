@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadHistory } from "../history/lib/load.mjs";
+import { LANGS, markers, validateHistory } from "../history/lib/validate.mjs";
+
+const dir = fileURLToPath(new URL("./fixtures/history/", import.meta.url));
+const fixture = () => loadHistory(dir, join(dir, "facts.json"));
+const imageExists = (file) => existsSync(join(dir, "img", file));
+const validate = (content, exists = imageExists) => validateHistory(content, { imageExists: exists });
+
+test("the fixture set is valid", () => {
+  assert.deepEqual(validate(fixture()), []);
+});
+
+test("loadHistory returns ordered chapters and maps keyed by id", () => {
+  const { chapters, sources, images, facts } = fixture();
+  assert.deepEqual(chapters.map(({ id }) => id), ["before", "war"]);
+  assert.equal(sources.size, 3);
+  assert.equal(sources.get("costhuma2024").id, "costhuma2024");
+  assert.equal(images.get("doma-tower").file, "doma-tower.jpg");
+  assert.equal(facts.get("F-war-record").verified, true);
+});
+
+test("JSON parse errors name the input file", () => {
+  const badJson = join(dir, "img", "doma-tower.jpg");
+  assert.throws(() => loadHistory(dir, badJson), { message: /doma-tower\.jpg/ });
+});
+
+test("LANGS and markers preserve the supported order", () => {
+  assert.deepEqual(LANGS, ["en", "ca", "es"]);
+  assert.deepEqual(markers("{b2} *title* {a} {b2} {A} {a-b} {}"), ["b2", "a", "b2"]);
+});
+
+const cases = [
+  ["missing language", (_, war) => { delete war.blocks[0].text.es; }, /war.*block 0.*es.*missing/],
+  ["paragraph without a note", (_, war) => { war.blocks[0].text.ca = "Text sense nota."; }, /block 0.*ca.*no note/],
+  ["languages cite different notes", (_, war) => {
+    war.notes.b = structuredClone(war.notes.a);
+    war.blocks[0].text.en = "Text {a}{b}.";
+    war.blocks[0].text.ca = "Text {a}{b}.";
+  }, /war.*block 0.*es.*different notes/],
+  ["unknown marker", (_, war) => { war.blocks[0].text.en += " {zz}"; }, /unknown note zz/],
+  ["unused note", (_, war) => { war.notes.b = structuredClone(war.notes.a); }, /note b.*never cited/],
+  ["unknown source", (_, war) => { war.notes.a.source = "missing"; }, /unknown source/],
+  ["note without facts", (_, war) => { war.notes.a.facts = []; }, /no facts/],
+  ["unknown fact", (_, war) => { war.notes.a.facts = ["F-missing"]; }, /unknown fact F-missing/],
+  ["unverified fact", ({ facts }) => { facts.get("F-war-record").verified = false; }, /F-.*not verified/],
+  ["fact from another source", ({ facts }) => { facts.get("F-war-record").source = "crat2022"; }, /F-.*source.*does not match/],
+  ["fact without a passage", ({ facts }) => { facts.get("F-war-record").passage = " "; }, /F-.*passage/],
+  ["source url not https", ({ sources }) => { sources.get("costhuma2024").url = "http://example.com"; }, /sources.*https/],
+  ["image without licence", ({ images }) => { delete images.get("doma-tower").licence; }, /images.*licence/],
+  ["image alt missing ca", ({ images }) => { delete images.get("doma-tower").alt.ca; }, /images.*alt.*ca/],
+  ["image caption missing es", ({ images }) => { delete images.get("doma-tower").caption.es; }, /images.*caption.*es/],
+  ["duplicate chapter id", ({ chapters }, war) => { war.id = chapters[0].id; }, /duplicate/],
+  ["chapter id not a slug", (_, war) => { war.id = "War!"; }, /slug/],
+  ["timeline points at a missing chapter", ({ overview }) => { overview.timeline[0].chapter = "missing"; }, /timeline.*chapter/],
+  ["timeline text needs notes", ({ overview }) => { overview.timeline[0].text.es = "Excavaciones"; }, /overview.*timeline 0.*es.*no note/],
+  ["figure with unknown image", ({ chapters }) => { chapters[0].blocks[2].image = "missing"; }, /before.*block 2.*unknown image/],
+  ["lists need notes per item", ({ chapters }) => { chapters[0].blocks[1].items[0].en = "A dig."; }, /item 0.*en.*no note/],
+  ["overview only allows paragraphs and lists", ({ overview }) => {
+    overview.blocks.push({ type: "figure", image: "doma-tower" });
+  }, /overview.*block 1.*figure/],
+  ["note locator needs every language", (_, war) => { delete war.notes.a.locator.ca; }, /war.*note a.*locator.*ca/],
+];
+
+for (const [name, breakContent, error] of cases) {
+  test(name, () => {
+    const content = fixture();
+    breakContent(content, content.chapters[1]);
+    assert.match(validate(content).join("\n"), error);
+  });
+}
+
+test("image file missing", () => {
+  assert.match(validate(fixture(), () => false).join("\n"), /images.*file.*doma-tower\.jpg/);
+});
+
+test("translations may reorder or repeat note markers", () => {
+  const content = fixture();
+  const war = content.chapters[1];
+  war.notes.b = structuredClone(war.notes.a);
+  war.blocks[0].text = { en: "{a} {b}", ca: "{b} {a} {b}", es: "{a} {b}" };
+  assert.deepEqual(validate(content), []);
+});
+
+test("a note cited only in the timeline is used", () => {
+  const content = fixture();
+  content.overview.blocks = [];
+  assert.deepEqual(validate(content), []);
+});
+
+test("validation accumulates errors without changing the content", () => {
+  const content = fixture();
+  delete content.chapters[1].blocks[0].text.es;
+  delete content.images.get("doma-tower").licence;
+  const before = structuredClone(content);
+  const errors = validate(content).join("\n");
+  assert.match(errors, /war.*block 0.*es.*missing/);
+  assert.match(errors, /images.*licence/);
+  assert.deepEqual(content, before);
+});

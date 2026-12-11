@@ -1,0 +1,25 @@
+{
+  "title": {"en": "History of La Garriga", "ca": "Història de la Garriga", "es": "Historia de La Garriga"},
+  "intro": {"en": "A brief overview", "ca": "Un breu resum", "es": "Un breve resumen"},
+  "notes": {
+    "a": {
+      "source": "crat2022",
+      "facts": ["F-can-terrers-baths-1961"],
+      "locator": {"en": "p. 6", "ca": "p. 6", "es": "p. 6"}
+    }
+  },
+  "blocks": [
+    {"type": "p", "text": {
+      "en": "Excavations at Can Terrers began in 1961. {a}",
+      "ca": "Les excavacions a Can Terrers van començar el 1961. {a}",
+      "es": "Las excavaciones en Can Terrers comenzaron en 1961. {a}"
+    }}
+  ],
+  "timeline": [
+    {"year": "1961", "chapter": "before", "text": {
+      "en": "First excavations at Can Terrers {a}",
+      "ca": "Primeres excavacions a Can Terrers {a}",
+      "es": "Primeras excavaciones en Can Terrers {a}"
+    }}
+  ]
+}

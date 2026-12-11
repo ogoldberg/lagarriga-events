@@ -1,0 +1,14 @@
+[
+  {
+    "id": "doma-tower",
+    "file": "doma-tower.jpg",
+    "width": 1,
+    "height": 1,
+    "sourceUrl": "https://example.com/doma-tower",
+    "author": "Fixture author",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {"en": "La Doma tower", "ca": "Torre de la Doma", "es": "Torre de la Doma"},
+    "caption": {"en": "La Doma", "ca": "La Doma", "es": "La Doma"}
+  }
+]

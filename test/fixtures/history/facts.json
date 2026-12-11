@@ -1,0 +1,22 @@
+[
+  {
+    "id": "F-can-terrers-baths-1961",
+    "chapter": "before",
+    "claim": "The first excavation examined the baths in 1961.",
+    "source": "crat2022",
+    "passage": "no va ser fins a l'any 1961 que es realitzà la primera intervenció arqueològica a la zona dels banys",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Fixture, p. 6"
+  },
+  {
+    "id": "F-war-record",
+    "chapter": "war",
+    "claim": "The town keeps a record of the human cost of the war.",
+    "source": "costhuma2024",
+    "passage": "Registre del cost humà de la guerra",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Fixture, p. 3"
+  }
+]
