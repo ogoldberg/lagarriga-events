@@ -119,6 +119,8 @@ test("image credit and alts", () => {
   assert.match(html, /<img src="\/history\/img\/doma-tower\.jpg" loading="lazy" width="1" height="1" alt="La Doma tower" data-alt-en="La Doma tower" data-alt-ca="Torre de la Doma" data-alt-es="Torre de la Doma"/);
   assert.match(html, /<figcaption>[\s\S]*<span data-lang="ca" lang="ca">Torre de la Doma <sup class="nref"><a href="#before-n1">1<\/a><\/sup><\/span>[\s\S]*Fixture author, <a href="https:\/\/creativecommons.org\/licenses\/by-sa\/4.0\/">CC BY-SA 4.0<\/a>, <a href="https:\/\/example.com\/doma-tower" data-lang="en" lang="en">source<\/a>[\s\S]*<\/figcaption>/);
   assert.match(html, /<section id="credits">[\s\S]*Fixture author/);
+  assert.match(html, /<section id="credits">[\s\S]*La Doma tower[\s\S]*Torre de la Doma/);
+  assert.doesNotMatch(html.match(/<section id="credits">([\s\S]*?)<\/section>/)?.[1] ?? "", /rebuilt|reconstru/);
 });
 
 test("heading claims and per-figure captions render cited text", () => {
@@ -126,6 +128,26 @@ test("heading claims and per-figure captions render cited text", () => {
   assert.match(before, /<h3 data-lang="en" lang="en">The Roman villa <sup class="nref"><a href="#before-n1">1<\/a><\/sup><\/h3>/);
   assert.match(before, /<figcaption>\s*<span data-lang="en" lang="en">La Doma tower <sup class="nref"><a href="#before-n1">1<\/a><\/sup><\/span>/);
   assert.equal(before.match(/id="before-n1"/g)?.length, 1);
+});
+
+test("heading and caption notes", () => {
+  const war = section(render(), "war");
+  for (const lang of ["en", "ca", "es"]) {
+    assert.match(war, new RegExp(`<h3 data-lang="${lang}" lang="${lang}">[^\\n]*href="#war-n1"`));
+    assert.match(war, new RegExp(`<span data-lang="${lang}" lang="${lang}">[^\\n]*href="#war-n2"`));
+  }
+  assert.match(war, /<li id="war-n1">/);
+  assert.match(war, /<li id="war-n2">/);
+  assert.match(war, /<h3 data-lang="en" lang="en">Daily life<\/h3>/);
+  assert.doesNotMatch(war, /Daily life[^<]*<sup class="nref">/);
+});
+
+test("a figure without a caption renders its credit only", () => {
+  const content = fixture();
+  delete content.chapters[1].blocks[3].caption;
+  const war = section(render(content), "war");
+  assert.match(war, /<figcaption>\s*<div class="credit">Fixture author,/);
+  assert.doesNotMatch(war, /<figcaption>\s*<span/);
 });
 
 test("deterministic", () => {

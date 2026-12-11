@@ -43,8 +43,7 @@ function figure(image, caption, format) {
   return `<figure>
 <img src="/history/img/${escape(encodeURIComponent(image.file))}" loading="lazy" width="${escape(image.width)}" height="${escape(image.height)}" alt="${escape(image.alt.en)}" ${alts}>
 <figcaption>
-${translations("span", caption, format)}
-<div class="credit">${imageCredit(image)}</div>
+${caption ? `${translations("span", caption, format)}\n` : ""}<div class="credit">${imageCredit(image)}</div>
 </figcaption>
 </figure>`;
 }
@@ -53,7 +52,7 @@ function noteNumbers(blocks, intro, timeline = []) {
   const numbers = new Map();
   const texts = blocks.flatMap((block) => {
     if (block.type === "ul") return block.items;
-    if (block.type === "figure") return [block.caption];
+    if (block.type === "figure") return block.caption ? [block.caption] : [];
     return [block.text];
   });
   if (intro) texts.unshift(intro);
@@ -125,7 +124,7 @@ ${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="n
 
   const credits = Array.from(usedImages, (id) => {
     const image = images.get(id);
-    return `<li>${translations("span", image.caption)} <span class="credit">${imageCredit(image)}</span></li>`;
+    return `<li>${translations("span", image.alt)} <span class="credit">${imageCredit(image)}</span></li>`;
   }).join("\n");
 
   const backLinks = LANGS.map((lang) =>

@@ -7,6 +7,11 @@
       "source": "costhuma2024",
       "facts": ["F-war-record"],
       "locator": {"en": "p. 3", "ca": "p. 3", "es": "p. 3"}
+    },
+    "b": {
+      "source": "costhuma2024",
+      "facts": ["F-doma-tower-rebuilt"],
+      "locator": {"en": "p. 4", "ca": "p. 4", "es": "p. 4"}
     }
   },
   "blocks": [
@@ -14,6 +19,19 @@
       "en": "The town keeps a record of the human cost of the war. {a}",
       "ca": "El poble conserva un registre del cost humà de la guerra. {a}",
       "es": "El pueblo conserva un registro del coste humano de la guerra. {a}"
+    }},
+    {"type": "h3", "text": {
+      "en": "The human cost of the war {a}",
+      "ca": "El cost humà de la guerra {a}",
+      "es": "El coste humano de la guerra {a}"
+    }},
+    {"type": "h3", "label": true, "text": {
+      "en": "Daily life", "ca": "Vida quotidiana", "es": "Vida cotidiana"
+    }},
+    {"type": "figure", "image": "doma-tower", "caption": {
+      "en": "The bell tower of la Doma, rebuilt after the war {b}",
+      "ca": "El campanar de la Doma, reconstruït després de la guerra {b}",
+      "es": "El campanario de la Doma, reconstruido después de la guerra {b}"
     }}
   ]
 }
