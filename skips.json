@@ -83,5 +83,40 @@
   "reason": "Already on the calendar: 'Emergency Services Day | Diada de les Emergències' (visitalagarriga.cat/ca/diada-de-les-emergencies), same event, same day, Plaça de Can Dachs.",
   "title": "Diada de les Emergències",
   "at": "2026-12-12"
+ },
+ "https://santantonidevilamajor.cat/actualitat/agenda/jornada-solidaria-al-casal-de-la-gent-gran.html|2026-12-13|10:00": {
+  "reason": "Already on the calendar: Solidarity day at the Casal de la Gent Gran (Sant Antoni de Vilamajor), same source URL.",
+  "title": "Jornada solidària al Casal de la Gent Gran",
+  "at": "2026-12-12"
+ },
+ "https://ametlla.cat/actualitat/agenda/cinema-infantil-en-catala-el-meu-vei-totoro.html|2026-12-13|12:00": {
+  "reason": "Already on the calendar: \"My Neighbor Totoro — family film in Catalan\" at La Sala – Espai Cultural, same day.",
+  "title": "Cinema infantil en català: “El meu veí Totoro”",
+  "at": "2026-12-12"
+ },
+ "https://cardedeu.cat/actualitat/agenda/musica-operetta-cor-de-teatre-musica-a-capella-teatre-gestual-i-molt-dhumor.html|2026-12-13|18:00": {
+  "reason": "Already on the calendar: Operetta — Cor de Teatre, directed by Jordi Purtí, Teatre Auditori Cardedeu, same day 18:00 (source teatreauditoricardedeu.cat).",
+  "title": "MÚSICA: OPERETTA.  COR DE TEATRE. MÚSICA A CAPELLA, TEATRE GESTUAL I MOLT D'HUMOR!",
+  "at": "2026-12-12"
+ },
+ "lagarriga.cat#21330|2026-12-13|18:30": {
+  "reason": "Already on the calendar: Older Residents' Social Dance | Ball de la Gent Gran at Can Luna, La Garriga, same day.",
+  "title": "Ball de la Gent Gran",
+  "at": "2026-12-12"
+ },
+ "lesfranqueses.cat#20309|2026-12-14|20:30": {
+  "reason": "Village council meeting (Consell de Poble), not a public event to attend.",
+  "title": "Consell de Poble de Llerona",
+  "at": "2026-12-12"
+ },
+ "ser.cat#23375|2026-12-15|13:00": {
+  "reason": "Youth office job-counselling service by appointment, not a public event.",
+  "title": "Oficina Jove: servei d'assessorament i acompanyament laboral",
+  "at": "2026-12-12"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/hora-del-conte-animalons-del-bosc-a-la-taula-de-nadal.html|2026-12-15|17:30": {
+  "reason": "Same event as the calendar entry 'Woodland Animals for the Christmas Table' (taller-de-nadal-animalons-del-bosc...): same library, day, 17:30, ages 5+, same registration date.",
+  "title": "Hora del conte: Animalons del bosc a la taula de Nadal",
+  "at": "2026-12-12"
  }
 }
