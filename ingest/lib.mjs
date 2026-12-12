@@ -54,7 +54,7 @@ const metaValue = (description, key) => {
   const meta = description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
   return (meta ?? description).match(new RegExp(`^[ \\t]*${key}:[ \\t]*(\\S+)`, "m"))?.[1] || null;
 };
-const sourceOf = description => metaValue(description, "source");
+export const sourceOf = description => metaValue(description, "source");
 const formOf = description => metaValue(description, "form");
 
 // The form key of a submission: links the copies of one form (one idempotency id) sent from several
@@ -385,7 +385,9 @@ export function checkDraft(ev, cand, today) {
     if (metaLines.filter((l) => /^source\s*:/i.test(l)).length > 1) p.push("[meta] has more than one source line");
     else if (meta.source && sourceOf(ev.description) !== meta.source) p.push("[meta] source must be one value on a \"source: \" line");
     const form = submission && typeof cand.submission?.idempotencyId === "string" ? formKeyOf(cand.submission.idempotencyId) : null;
-    if (metaLines.filter((l) => /^form\s*:/i.test(l)).length > (form ? 1 : 0) || (meta.form ?? null) !== form || (form && formOf(ev.description) !== form))
+    // What the calendar index reads (formOf) must be the expected value, null included: a stray form
+    // line it would pick up (an indented [meta] header, a form line in another block) is refused.
+    if (metaLines.filter((l) => /^form\s*:/i.test(l)).length > (form ? 1 : 0) || (meta.form ?? null) !== form || formOf(ev.description) !== form)
       p.push(form ? `[meta] form must be ${form}, once` : "[meta] form must be omitted (only a submission with a form key has one)");
     if (!meta.source) p.push("[meta] source missing");
     else if (submission && meta.source !== `submission:${cand.id}`) p.push(`[meta] source must be submission:${cand.id}`);

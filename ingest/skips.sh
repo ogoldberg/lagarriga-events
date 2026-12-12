@@ -5,8 +5,14 @@
 #   bash ingest/skips.sh load <out.json>          write the saved skip ledger to out.json ({} when the branch does not exist yet)
 #   bash ingest/skips.sh save <new-skips.json>    merge new skips into the skip ledger and push one commit
 #   bash ingest/skips.sh issued-load <out.json>   write the saved issued ledger to out.json ({} when there is none yet)
-#   bash ingest/skips.sh issued-save <issued.json>  replace the saved issued ledger with this file and push one commit
+#                                                 and the branch commit it was read from to out.json.base
+#   bash ingest/skips.sh issued-save <issued.json>  replace the saved issued ledger with this file and push one commit,
+#                                                 only if the branch is still at the commit in issued.json.base
 #
+# issued-save is a compare-and-swap: two workers that loaded the same ledger must not both reserve the
+# same event, so a save is refused (exit 1) when the branch moved since this file was loaded (another
+# worker saved, skips included). The pushed commit's parent is the loaded commit and the push is never
+# forced, so a save racing another is refused by the remote too. After a save, .base names the new commit.
 # Each commit carries both files; saving one keeps the other as it is on the branch.
 # Works in any clone (shallow, single-branch): it fetches the branch to an explicit ref and never
 # checks anything out. A failed fetch is an error, not an empty ledger. Exit 0 on success.
@@ -41,6 +47,7 @@ push_state() {
   export GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-$GIT_AUTHOR_NAME}" GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-$GIT_AUTHOR_EMAIL}"
   commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$4")
   git push --quiet "$REMOTE" "$commit:refs/heads/$BRANCH"
+  pushed=$commit
 }
 
 cmd=${1:-}
@@ -75,17 +82,26 @@ case "$cmd" in
   issued-load)
     commit=$(fetch_state)
     state_file "$commit" issued.json "$file"
+    echo "${commit:-none}" > "$file.base"
     node -e 'const n=Object.keys(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))).length;console.error(`skips.sh: ${n} unresolved issued creates loaded`)' "$file"
     ;;
   issued-save)
     n=$(node -e 'const v=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(!v||typeof v!=="object"||Array.isArray(v))throw new Error("not a JSON object");console.log(Object.keys(v).length)' "$file")
+    [ -s "$file.base" ] || { echo "skips.sh: $file.base missing: run issued-load first; nothing saved" >&2; exit 1; }
+    base=$(cat "$file.base")
     parent=$(fetch_state)
+    if [ "${parent:-none}" != "$base" ]; then
+      echo "skips.sh: the ledger on $BRANCH moved since issued-load (loaded ${base}, now ${parent:-none}); nothing saved." >&2
+      echo "skips.sh: another run saved in between. Create nothing from this list; a later run loads the new ledger." >&2
+      exit 1
+    fi
     old=$(mktemp)
     state_file "$parent" issued.json "$old"
     if [ -n "$parent" ] && cmp -s "$old" "$file"; then echo "skips.sh: issued ledger unchanged"; exit 0; fi
     skips=$(mktemp)
     state_file "$parent" skips.json "$skips"
     push_state "$parent" "$skips" "$file" "Ingest issued $(date +%F): $n unresolved"
+    echo "$pushed" > "$file.base"
     echo "skips.sh: saved the issued ledger ($n unresolved)"
     ;;
   *) echo "skips.sh: unknown command $cmd" >&2; exit 2 ;;

@@ -37,6 +37,15 @@ async function runDir(cases, root, name = "run") {
   return dir;
 }
 
+// Moves every issued create's issue time back by hours, as if that much time had passed since
+// publish-list: record-failed accepts a failure only SETTLE_HOURS after the create was issued.
+const ledgerOf = async root => JSON.parse(await readFile(path.join(root, "issued.json"), "utf8"));
+async function age(root, hours) {
+  const ledger = await ledgerOf(root);
+  for (const e of Object.values(ledger)) e.issuedAt = new Date(Date.parse(e.issuedAt) - hours * 3600e3).toISOString();
+  await writeFile(path.join(root, "issued.json"), JSON.stringify(ledger));
+}
+
 const publishList = (dir) => JSON.parse(execFileSync("node", [GATE, "publish-list", dir], { encoding: "utf8" }));
 
 test("publish-list emits sorted ids and holds a duplicate of an emitted or recorded event", async () => {
@@ -53,7 +62,9 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     const held = { "b-copy": { duplicates: "a-first", fingerprint: draftFingerprint(duplicate) } };
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
     execFileSync("node", [GATE, "record", dir, "a-first", "created", draftFingerprint(first)], { encoding: "utf8" });
-    // z-other is not reissued while its create is unresolved; once it is recorded as failed it is listed again.
+    // z-other is not reissued while its create is unresolved; once it is recorded as failed (after the
+    // settle time) it is listed again.
+    await age(path.dirname(dir), 13);
     execFileSync("node", [GATE, "record-failed", dir, "z-other", draftFingerprint(different)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
@@ -245,6 +256,7 @@ test("publish-list emits two sessions of one event at distinct start times, and 
     }
     assert.deepEqual(publishList(dir).map(o => o.id), ["a-morning", "b-evening"]);
     execFileSync("node", [GATE, "record", dir, "a-morning", "created", draftFingerprint(morning)], { encoding: "utf8" });
+    await age(path.dirname(dir), 13);
     execFileSync("node", [GATE, "record-failed", dir, "b-evening", draftFingerprint(evening)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["b-evening"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), {});
@@ -406,7 +418,9 @@ test("a second publish-list issues nothing while a create is unresolved; unresol
     assert.match(again.stderr, /unresolved.*\n.*run\/a /);
     assert.match(again.stderr, /gate\.mjs unresolved/);
     const open = JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" }));
-    assert.deepEqual(open, [{ run: "run", id: "a", fingerprint: first.fingerprint, summary: ok.summary, startTime: ok.startTime }]);
+    assert.deepEqual(open.map(({ issuedAt, failureFrom, ...rest }) => rest),
+      [{ run: "run", id: "a", fingerprint: first.fingerprint, summary: ok.summary, startTime: ok.startTime, source: URL_ }]);
+    await age(path.dirname(dir), 13);
     execFileSync("node", [GATE, "record-failed", dir, "a", first.fingerprint], { encoding: "utf8" });
     assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" })), []);
     const retry = publishList(dir);
@@ -472,7 +486,8 @@ test("an unresolved create from an earlier run blocks a fresh run's list until i
       assert.equal(blocked.stdout, "");
       assert.match(blocked.stderr, /one\/a /);
       const open = JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" }));
-      assert.deepEqual(open, [{ run: "one", id: "a", fingerprint: sent.fingerprint, summary: ok.summary, startTime: ok.startTime }]);
+      assert.deepEqual(open.map(({ issuedAt, failureFrom, ...rest }) => rest),
+        [{ run: "one", id: "a", fingerprint: sent.fingerprint, summary: ok.summary, startTime: ok.startTime, source: URL_ }]);
       if (outcome === "created") {
         // The create is on the calendar: record it in the fresh run, which then does not issue it again.
         execFileSync("node", [GATE, "record", fresh, "a", "created-a", sent.fingerprint], { encoding: "utf8" });
@@ -480,7 +495,8 @@ test("an unresolved create from an earlier run blocks a fresh run's list until i
         assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" })), []);
         assert.deepEqual(publishList(fresh), []);
       } else {
-        // The create is not on the calendar: once recorded as failed, the fresh run issues it.
+        // The create is not on the calendar a day later: once recorded as failed, the fresh run issues it.
+        await age(root, 24);
         execFileSync("node", [GATE, "record-failed", fresh, "a", sent.fingerprint], { encoding: "utf8" });
         assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" })), []);
         assert.deepEqual(publishList(fresh).map(o => o.id), ["a"]);
@@ -490,5 +506,58 @@ test("an unresolved create from an earlier run blocks a fresh run's list until i
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  }
+});
+
+// Round 12.
+
+test("the issued ledger keeps the exact source the gate sent, and unresolved shows it to a run without the candidate", async () => {
+  const ok = event();
+  const root = await mkdtemp(path.join(tmpdir(), "gate-test-"));
+  try {
+    const earlier = await runDir({ a: approvedCase(ok) }, root, "one");
+    const [sent] = publishList(earlier);
+    assert.match(sent.args.description, new RegExp(`\\nsource: ${URL_.replace(/[.]/g, "\\.")}\\n`));
+    const entry = Object.values(await ledgerOf(root))[0];
+    assert.equal(entry.source, URL_);
+    assert.match(entry.issuedAt, /^\d{4}-\d\d-\d\dT/);
+    // A fresh run whose collector skipped the occurrence: no candidate file for the issued id at all.
+    const fresh = await runDir({}, root, "two");
+    const [open] = JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" }));
+    assert.deepEqual({ ...open, issuedAt: undefined, failureFrom: undefined },
+      { run: "one", id: "a", fingerprint: sent.fingerprint, summary: ok.summary, startTime: ok.startTime, source: URL_, issuedAt: undefined, failureFrom: undefined });
+    assert.equal(open.issuedAt, entry.issuedAt);
+    // It matches the calendar row by that source and records it there.
+    execFileSync("node", [GATE, "record", fresh, "a", "created-a", sent.fingerprint], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" })), []);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a lookup miss soon after the create was issued leaves it unresolved; only a miss after the settle time records the failure", async () => {
+  const ok = event();
+  const root = await mkdtemp(path.join(tmpdir(), "gate-test-"));
+  try {
+    const earlier = await runDir({ a: approvedCase(ok) }, root, "one");
+    const [sent] = publishList(earlier);
+    // The create may still be in flight: a miss in this run or the next, within the settle time, is refused.
+    for (const dir of [earlier, await runDir({ a: approvedCase(ok) }, root, "two")]) {
+      const early = spawnSync("node", [GATE, "record-failed", dir, "a", sent.fingerprint], { encoding: "utf8" });
+      assert.equal(early.status, 1, early.stderr);
+      assert.match(early.stderr, /still unresolved/);
+      assert.equal(Object.keys(await ledgerOf(root)).length, 1);
+      assert.equal(listOf(dir).status, 1);
+    }
+    // After 11 hours it is still too early; after 13 the miss is a confirmed failure and the event may be issued again.
+    const later = await runDir({ a: approvedCase(ok) }, root, "three");
+    await age(root, 11);
+    assert.equal(spawnSync("node", [GATE, "record-failed", later, "a", sent.fingerprint], { encoding: "utf8" }).status, 1);
+    await age(root, 2);
+    execFileSync("node", [GATE, "record-failed", later, "a", sent.fingerprint], { encoding: "utf8" });
+    assert.deepEqual(await ledgerOf(root), {});
+    assert.deepEqual(publishList(later).map(o => o.id), ["a"]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
   }
 });

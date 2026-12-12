@@ -43,7 +43,8 @@ adds town-hall events and approved visitor submissions to that calendar.
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar
   connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`),
   and so do issued-but-unreconciled creates (`issued.json`, via `skips.sh issued-load|issued-save`): `publish-list`
-  lists nothing while any is unresolved (`gate.mjs unresolved`).
+  lists nothing while any is unresolved (`gate.mjs unresolved`); `issued-save` is refused if the branch moved since
+  `issued-load`, and `record-failed` only accepts a failure 12 h after the create was issued.
 
 ## Keep as is
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.

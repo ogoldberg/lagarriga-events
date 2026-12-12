@@ -398,3 +398,26 @@ test("checkDraft refuses a [meta] source the calendar index would read different
   };
   assert.match(checkDraft(draft, c, today).join("\n"), /source must be one value/);
 });
+
+// Round 12: what the calendar index reads must agree with the draft even when the draft should carry no form key.
+test("checkDraft refuses a town-hall draft whose stray form line the calendar index would read (index to draft)", async (t) => {
+  const stray = formKeyOf("someone-elses-form");
+  // An indented [meta] header: the index reads the whole description and takes the form line in [en].
+  const draft = { ...good(), description: good().description
+    .replace("Price not published.", `Price not published.\nform: ${stray}`).replace("\n[meta]\n", "\n  [meta]\n") };
+  // A form line in [en] under a proper [meta] header is not read by the index, and is accepted as text.
+  const plain = { ...good(), description: good().description.replace("Price not published.", `Price not published.\nform: ${stray}`) };
+  const ics = ev => ev.description.replace(/\\/g, "\\\\").replace(/[;,]/g, m => `\\${m}`).replace(/\n/g, "\\n");
+  const feed = ev => ["BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:a", "DTSTART;TZID=Europe/Madrid:20261212T170000", "DTEND;TZID=Europe/Madrid:20261212T180000",
+    "SUMMARY:Variety Show", `DESCRIPTION:${ics(ev)}`, "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  for (const [ev, indexed] of [[draft, true], [plain, false], [good(), false]]) {
+    t.mock.method(globalThis, "fetch", async () => new Response(feed(ev)));
+    const { byForm } = await readCalendar(TODAY, { daysAhead: 366, maxPerSeries: 10000 });
+    t.mock.restoreAll();
+    assert.equal(byForm.has(stray), indexed, ev.description);
+    const problems = checkDraft(ev, cand, TODAY).join("\n");
+    if (indexed) assert.match(problems, /form must be omitted/);
+    else assert.doesNotMatch(problems, /form/);
+  }
+});

@@ -21,8 +21,10 @@ node ingest/collect.mjs --max 30 --skips /tmp/skips.json
 `skips.sh load` reads the saved skip ledger (branch `claude/ingest-state`); it starts empty only when
 that branch does not exist yet. `skips.sh issued-load` reads the issued ledger from the same branch:
 Calendar creates an earlier run issued and never reconciled (for example because it was interrupted).
-`gate.mjs` keeps it at `ingest/work/issued.json`, beside the run directories. If either fails, stop
-and report the error. `collect.mjs` prints a report
+`gate.mjs` keeps it at `ingest/work/issued.json`, beside the run directories; `issued-load` also
+writes `ingest/work/issued.json.base`, the branch commit it read, and every later `issued-save` is
+refused if the branch has moved since (another run saved in between). Load it once, here, and never
+again during the run. If either fails, stop and report the error. `collect.mjs` prints a report
 and the run directory (`ingest/work/<today>-<HHMMSS>`, new for every run; call it RUN). If it exits
 with an error, stop and report the error: nothing can be added safely. A source with an `error` in the
 report is skipped for this run. Mention it at the end. Then pull the oldest pending submissions:
@@ -61,24 +63,34 @@ First reconcile every create issued before, by this run or an earlier one:
 ```
 node ingest/gate.mjs unresolved RUN
 ```
-It lists every issued create with neither receipt as `{run, id, fingerprint, summary, startTime}`
-(`run` is the run directory that issued it). For each, look on the calendar (Google Calendar
-connector) for an event with that summary at that start time whose description has `source:` for
-that candidate. If it is there, run `node ingest/gate.mjs record RUN <id> <its event id> <fingerprint>`;
-if it is not, run `node ingest/gate.mjs record-failed RUN <id> <fingerprint>`, always with this run's
-RUN, even for an entry an earlier run issued. Never create an event for an unresolved entry directly:
-once it is recorded as failed, a later `publish-list` issues it again if its draft is still approved.
-If there were any, save the ledger: `bash ingest/skips.sh issued-save ingest/work/issued.json`.
+It lists every issued create with neither receipt as
+`{run, id, fingerprint, summary, startTime, source, issuedAt, failureFrom}` (`run` is the run directory
+that issued it; `source` is the exact `source:` value the gate sent, which you need even when this run
+has no candidate for that id). For each, look on the calendar (Google Calendar connector) for an event
+at that start time whose description's `[meta]` block has the line `source: <source>`, with exactly
+that value (the summary helps you find it; the source decides). If it is there, run
+`node ingest/gate.mjs record RUN <id> <its event id> <fingerprint>`. If it is not, run
+`node ingest/gate.mjs record-failed RUN <id> <fingerprint>`; it records the failure only from
+`failureFrom` (12 hours after the create was issued: until then the create may still be in flight and
+land late). Before that it refuses (exit 1) and the entry stays unresolved: leave it, do not retry, and
+let a later run look again. Always use this run's RUN, even for an entry an earlier run issued. Never
+create an event for an unresolved entry directly: once it is recorded as failed, a later
+`publish-list` issues it again if its draft is still approved.
+If you recorded any, save the ledger: `bash ingest/skips.sh issued-save ingest/work/issued.json`.
+If that save is refused, stop the publish step (create nothing) and go to step 6.
 Then:
 ```
 node ingest/gate.mjs publish-list RUN
 bash ingest/skips.sh issued-save ingest/work/issued.json
 ```
 `publish-list` refuses (exit 1, nothing listed) while any issued create is unresolved, naming them on
-stderr; reconcile as above and run it again. It adds every create it lists to the issued ledger;
-`issued-save` stores that ledger on `claude/ingest-state` before anything is created, so a later run
-sees these creates even if this one is interrupted. If `issued-save` fails, create nothing: stop and
-report the error.
+stderr; if any entry is still unresolved after reconciling, publish nothing this run and go to step 6.
+`publish-list` adds every create it lists to the issued ledger; `issued-save` stores that ledger on
+`claude/ingest-state`. **Call `create_event` only after this `issued-save` has succeeded (exit 0).**
+It is refused when another run saved the ledger after this run loaded it: that run may be publishing
+the same events. If it is refused or fails for any reason, create nothing from this list: stop the
+publish step, report the error, and go to step 6. The list is dropped (it never reached the saved
+ledger), and the next run loads the newer ledger and lists again.
 
 `publish-list` prints a JSON list of `{id, args, fingerprint}`. It reports on stderr any approved draft it holds back as a
 duplicate of another event in this run (also written to `RUN/held.json`; a held submission stays
@@ -87,10 +99,12 @@ listed), and any draft or review file it could not read (that candidate is not p
 `create_event` with exactly `args`, changing nothing. When it succeeds, run
 `node ingest/gate.mjs record RUN <id> <the created event's id> <the entry's fingerprint>`, with the
 fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created. If a create fails, note the error and
-go on with the next one; do not retry more than once. When it has definitely failed (the retry failed
-too, and no event was created), run `node ingest/gate.mjs record-failed RUN <id> <the entry's fingerprint>`.
-Until every create is recorded either way, `publish-list` lists nothing at all. When every entry is
-recorded, save the ledger again:
+go on with the next one; do not retry it (the failed call may have created the event after all, and a
+retry would add it twice). Do not run `record-failed` for it in this run: an error does not prove that
+no event was created, so the entry stays unresolved and a run at least
+12 hours later checks the calendar for it (by its source) and records it or its failure. Until every
+create is recorded either way, `publish-list` lists nothing at all. When you have recorded every
+create that succeeded, save the ledger again:
 ```
 bash ingest/skips.sh issued-save ingest/work/issued.json
 ```

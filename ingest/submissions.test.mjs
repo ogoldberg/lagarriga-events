@@ -948,6 +948,15 @@ test("done keeps a record the visitor edited back to the pulled fields under a n
   assert.ok(errors.mock.calls.some(call => /changed since pull/.test(call.arguments.join(" "))));
 });
 
+// Moves every issued create's issue time back by hours: record-failed accepts a failure only SETTLE_HOURS
+// after the create was issued (a create in flight may still land).
+async function age(dir, hours) {
+  const p = path.join(path.dirname(dir), "issued.json");
+  const ledger = JSON.parse(await readFile(p, "utf8"));
+  for (const e of Object.values(ledger)) e.issuedAt = new Date(Date.parse(e.issuedAt) - hours * 3600e3).toISOString();
+  await writeFile(p, JSON.stringify(ledger));
+}
+
 // Round 9.
 test("a revision stays pending while its earlier version's Calendar create is unresolved, until it is recorded as failed", async t => {
   const dir = await runDir(t);
@@ -969,6 +978,7 @@ test("a revision stays pending while its earlier version's Calendar create is un
   // A failure can be recorded only for a version publish-list listed, and not for one recorded as published.
   const refused = spawnSync(process.execPath, [GATE, "record-failed", dir, a.id, "0".repeat(64)], { encoding: "utf8" });
   assert.notEqual(refused.status, 0);
+  await age(dir, 13);
   gate("record-failed", dir, a.id, sent.fingerprint);
   const [sentB] = JSON.parse(gate("publish-list", dir).stdout);
   assert.equal(sentB.id, b.id);
@@ -976,6 +986,7 @@ test("a revision stays pending while its earlier version's Calendar create is un
   // then refused because its earlier version is published.
   gate("record", dir, a.id, "calendar-a", sent.fingerprint);
   refusedList(dir);
+  await age(dir, 13);
   gate("record-failed", dir, b.id, sentB.fingerprint);
   const after = gate("publish-list", dir);
   assert.deepEqual(JSON.parse(after.stdout), []);
