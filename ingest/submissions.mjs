@@ -117,14 +117,6 @@ export async function pull(dir, max, token, today = todayMadrid()) {
     const now = current.get(pathnameOf(c.submission));
     return now && now.submission.id !== c.id;
   });
-  // Known gap (issue #15): these files are removed before the Calendar read and the candidates.json
-  // rename below, so a failed Calendar read leaves the old id listed with its files gone. Re-run the
-  // whole collect for that run until #15 moves the removal after the rename.
-  for (const c of superseded) {
-    console.error(`replaced ${c.id}: ${pathnameOf(c.submission)} now holds ${current.get(pathnameOf(c.submission)).submission.id}`);
-    for (const file of [`candidates/${c.id}.json`, `drafts/${c.id}.json`, `reviews/${c.id}.json`])
-      await rm(path.join(dir, file), { force: true });
-  }
   run.candidates = run.candidates.filter(c => !superseded.includes(c));
 
   const seen = new Set(run.candidates.map(c => c.id));
@@ -182,6 +174,14 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   if (malformed.length) run.report.submissions.malformed = malformed;
   await writeJson(dir, "candidates.json.tmp", run);
   await rename(path.join(dir, "candidates.json.tmp"), path.join(dir, "candidates.json"));
+  // Remove superseded files only after the new candidates.json is in place, so a failed Calendar
+  // read leaves the previous run state intact.
+  for (const c of superseded) {
+    if (seen.has(c.id)) continue;
+    console.error(`replaced ${c.id}: ${pathnameOf(c.submission)} now holds ${current.get(pathnameOf(c.submission)).submission.id}`);
+    for (const file of [`candidates/${c.id}.json`, `drafts/${c.id}.json`, `reviews/${c.id}.json`])
+      await rm(path.join(dir, file), { force: true });
+  }
   return run.report.submissions;
 }
 
