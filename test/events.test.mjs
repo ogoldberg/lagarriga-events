@@ -131,3 +131,103 @@ END:VEVENT`;
   assert.ok(out.length > 0);
   for (const e of out) assert.equal(e.series, null);
 });
+
+test("a series keeps only UTC or Europe/Madrid as its zone, even when the feed defines another", () => {
+  const custom = `BEGIN:VTIMEZONE
+TZID:Custom/Zone
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+TZNAME:CZ
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE`;
+  const series = (uid, tzid) => `BEGIN:VEVENT
+UID:${uid}
+DTSTART;TZID=${tzid}:20261214T190000
+DTEND;TZID=${tzid}:20261214T200000
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Talks | Xerrades | Charlas
+END:VEVENT`;
+  const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", TZ, custom,
+    series("custom@test", "Custom/Zone"), series("madrid@test", "Europe/Madrid"), "END:VCALENDAR"].join("\r\n");
+  const out = parseIcs(text, now);
+  const customOut = out.filter((e) => e.seriesId === "custom@test");
+  assert.equal(customOut.length, 3);
+  for (const e of customOut) assert.equal(e.series, null);
+  const madrid = out.filter((e) => e.seriesId === "madrid@test");
+  assert.equal(madrid.length, 3);
+  for (const e of madrid) assert.equal(e.series.tzid, "Europe/Madrid");
+});
+
+// Round 19: each parse judges zones by the feed it reads, never by what an earlier parse left in the
+// process (a warm serverless instance parses many feeds).
+const madridSeries = `BEGIN:VEVENT
+UID:warm@test
+DTSTART;TZID=Europe/Madrid:20261214T190000
+DTEND;TZID=Europe/Madrid:20261214T200000
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Choir | Coral | Coral
+END:VEVENT`;
+const bare = (events) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", ...events, "END:VCALENDAR"].join("\r\n");
+
+test("a warm process: a feed that references Europe/Madrid without defining it gets no series, after a feed that defined it", async () => {
+  const ICAL = (await import("ical.js")).default;
+  const first = parseIcs(feed([weekly]), now);
+  assert.ok(first.some((e) => e.series?.tzid === "Europe/Madrid"));
+  assert.equal(ICAL.TimezoneService.has("Europe/Madrid"), false, "a parse leaves no zone in the process registry");
+  const second = parseIcs(bare([madridSeries]), now);
+  assert.equal(second.length, 3);
+  for (const e of second) assert.equal(e.series, null);
+  // The feed that defines it still exports its series.
+  const third = parseIcs(feed([madridSeries]), now);
+  for (const e of third) assert.equal(e.series?.tzid, "Europe/Madrid");
+});
+
+test("each feed's own Europe/Madrid definition converts its times, not one an earlier feed registered", () => {
+  const wrong = `BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:STANDARD
+TZOFFSETFROM:+0500
+TZOFFSETTO:+0500
+TZNAME:XX
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE`;
+  const single = `BEGIN:VEVENT
+UID:one@test
+DTSTART;TZID=Europe/Madrid:20261215T183000
+DTEND;TZID=Europe/Madrid:20261215T193000
+SUMMARY:Talk | Xerrada | Charla
+END:VEVENT`;
+  const off = parseIcs(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", wrong, single, "END:VCALENDAR"].join("\r\n"), now);
+  assert.equal(off[0].start, "2026-12-15T13:30:00.000Z");
+  const real = parseIcs(feed([single]), now);
+  assert.equal(real[0].start, "2026-12-15T17:30:00.000Z");
+});
+
+// Round 20. ical.js fills its registry (with the built-in UTC alias) lazily, on first use; a feed that
+// defines its own UTC zone must not take that alias away from the feeds a warm process parses after it.
+test("a feed that defines UTC leaves the built-in UTC alias for a later feed, as in a fresh process", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const events = new URL("../api/events.js", import.meta.url).href;
+  const utcZone = ["BEGIN:VTIMEZONE", "TZID:UTC", "BEGIN:STANDARD", "TZOFFSETFROM:+0000", "TZOFFSETTO:+0000",
+    "TZNAME:UTC", "DTSTART:19700101T000000", "END:STANDARD", "END:VTIMEZONE"].join("\r\n");
+  const oneOff = ["BEGIN:VEVENT", "UID:once@test", "DTSTART;TZID=UTC:20261213T100000", "SUMMARY:Once", "END:VEVENT"].join("\r\n");
+  const series = ["BEGIN:VEVENT", "UID:named-utc@test", "DTSTART;TZID=UTC:20261212T100000", "DTEND;TZID=UTC:20261212T110000",
+    "RRULE:FREQ=WEEKLY;COUNT=4", "SUMMARY:Named UTC", "END:VEVENT"].join("\r\n");
+  const script = `
+    import { parseIcs } from ${JSON.stringify(events)};
+    const [defining, naming, now] = JSON.parse(process.argv[1]);
+    const run = text => parseIcs(text, new Date(now)).map(e => e.series && e.series.tzid);
+    if (process.argv[2] !== "fresh") run(defining);
+    console.log(JSON.stringify(run(naming)));`;
+  const args = JSON.stringify([bare([utcZone, oneOff]), bare([series]), now.toISOString()]);
+  const zones = mode => {
+    const child = spawnSync(process.execPath, ["--input-type=module", "-e", script, args, mode], { encoding: "utf8" });
+    assert.equal(child.status, 0, child.stderr);
+    return JSON.parse(child.stdout);
+  };
+  assert.deepEqual(zones("fresh"), ["UTC", "UTC", "UTC", "UTC"]);
+  assert.deepEqual(zones("warm"), ["UTC", "UTC", "UTC", "UTC"], "a feed's own UTC zone must not remove the built-in alias");
+});

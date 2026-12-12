@@ -1,8 +1,10 @@
 // Shared helpers for the daily ingester: feed parsing, page-to-text,
 // URL normalising, dates in La Garriga time, and the draft format check.
 import ICAL from "ical.js";
-import { createHash } from "node:crypto";
-import { parseIcs } from "../api/events.js";
+import { createHash, randomBytes } from "node:crypto";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+import { parseIcs, withFeedZones } from "../api/events.js";
 
 export const TZ = "Europe/Madrid";
 export const CALENDAR_ID =
@@ -12,6 +14,23 @@ export const CALENDAR_ID =
 export function todayMadrid(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
+
+// A run directory's name: today and the time in La Garriga, and a random suffix, so two runs started in
+// the same second still get different directories (and different run names in the issued ledger).
+export function newRunName(now = new Date()) {
+  const clock = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .format(now).replaceAll(":", "");
+  return `${todayMadrid(now)}-${clock}-${randomBytes(4).toString("hex")}`;
+}
+// Creates root/name and returns its path. The final mkdir is not recursive, so it fails (EEXIST) when
+// the directory exists: no two runs ever share a run directory.
+export async function allocateRunDir(root, name) {
+  await mkdir(root, { recursive: true });
+  const dir = path.join(root, name);
+  await mkdir(dir);
+  return dir;
+}
+export const newRunDir = root => allocateRunDir(root, newRunName());
 
 export function addDays(ymd, n) {
   const d = new Date(ymd + "T12:00:00Z");
@@ -25,7 +44,23 @@ export function sha256(s) {
 
 export const SUBMISSIONS_PREFIX = "submissions/";
 export const IDEMPOTENCY_ID = /^[A-Za-z0-9-]{8,64}$/;
+// The fields a visitor fills in. Two records with equal values describe the same submission.
+export const SUBMISSION_EVENT_FIELDS = ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"];
+export const sameSubmittedEvent = (a, b) => SUBMISSION_EVENT_FIELDS.every(key => a?.[key] === b?.[key]);
 export const submissionPath = (ipHash, idempotencyId) => `${SUBMISSIONS_PREFIX}${ipHash}/${idempotencyId}.json`;
+// Receipt order survives cleanup. api/submit.js orders requests with the same id by the time each was
+// received, against the receipt time the stored record carries (updatedAt, or receivedAt). Once cleanup
+// deletes that record, there is nothing left to compare with, so cleanup keeps it until no request
+// received before its last receipt can still create it again: the API creates no record once
+// SUBMIT_DEADLINE_MS have passed since a request was received (Vercel also stops the function at 10 s;
+// a write over an existing record is compared with it and needs no deadline), and cleanup deletes a
+// record only RECEIPT_HOLD_MS after its last receipt, far beyond that deadline.
+export const SUBMIT_DEADLINE_MS = 10_000;
+export const RECEIPT_HOLD_MS = 10 * 60_000;
+export const lastReceiptOf = record => Date.parse(record?.updatedAt ?? record?.receivedAt);
+// Whether cleanup may delete this stored version: false while an earlier request may still be in flight,
+// and for a record without a valid receipt time.
+export const receiptSettled = (record, now = Date.now()) => lastReceiptOf(record) + RECEIPT_HOLD_MS <= now;
 
 const UA = "AgendaLaGarriga-ingester (+https://agendalagarriga.org)";
 
@@ -44,7 +79,23 @@ export async function addPageEvidence(candidate, get = getText) {
   return candidate;
 }
 
-// Existing events by Madrid day and an occurrence index for HTTP(S) sources.
+// A [meta] value as the calendar index reads it: the first "<key>:" line after the [meta] line (or
+// anywhere, for older events without blocks). checkDraft refuses a draft for which this reading and
+// its own differ, so what was approved is what the index finds.
+const metaValue = (description, key) => {
+  const meta = description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
+  return (meta ?? description).match(new RegExp(`^[ \\t]*${key}:[ \\t]*(\\S+)`, "m"))?.[1] || null;
+};
+export const sourceOf = description => metaValue(description, "source");
+const formOf = description => metaValue(description, "form");
+
+// The form key of a submission: links the copies of one form (one idempotency id) sent from several
+// IPs, which are stored as separate records. A hash, so the public feed does not carry the id itself.
+export const formKeyOf = idempotencyId => sha256(`form:${idempotencyId}`).slice(0, 16);
+
+// Existing events by Madrid day and by source, and an occurrence index for HTTP(S) sources.
+// byDay and known follow the listing's date window (parseIcs). bySource is read from every event in
+// the feed, whatever its date: a revision pulled days after the earlier version's event still finds it.
 export async function readCalendar(today, options) {
   const feed = await getText(`https://calendar.google.com/calendar/ical/${encodeURIComponent(CALENDAR_ID)}/public/basic.ics`);
   if (!feed.includes("BEGIN:VCALENDAR")) throw new Error("calendar feed is not iCal");
@@ -55,8 +106,7 @@ export async function readCalendar(today, options) {
   const hm = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   for (const e of existing) {
     const day = e.allDay ? e.start : ymd.format(new Date(e.start));
-    const meta = e.description.match(/^\[meta\][ \t]*\r?\n([\s\S]*)/m)?.[1];
-    const src = (meta ?? e.description).match(/^[ \t]*source:[ \t]*(\S+)/m)?.[1];
+    const src = sourceOf(e.description);
     if (/^https?:\/\//i.test(src || "")) {
       const k = sourceKey(src);
       if (!known.has(k)) known.set(k, new Map());
@@ -64,9 +114,95 @@ export async function readCalendar(today, options) {
       known.get(k).get(day).add(e.allDay ? "all" : hm.format(new Date(e.start)));
     }
     if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push({ title: e.title, location: e.location, source: src || null });
+    byDay.get(day).push({ title: e.title, location: e.location, source: src });
   }
-  return { existing, known, byDay };
+  // source -> its events on every day, so an edit that moved the date still finds the published version.
+  // byForm: the same, by submission form key (formKeyOf), so a copy of the form finds the published one.
+  const bySource = new Map();
+  const byForm = new Map();
+  // The feed's own zones (withFeedZones), so a day is never read through a zone another feed left behind.
+  const days = withFeedZones(feed, comp => comp.getAllSubcomponents("vevent").map(ve => {
+    const ev = new ICAL.Event(ve);
+    if (ev.component.getFirstPropertyValue("status") === "CANCELLED" || !ev.startDate) return null;
+    return { ev, day: ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate()) };
+  }).filter(Boolean));
+  for (const { ev, day } of days) {
+    const src = sourceOf(ev.description || "");
+    if (!src) continue;
+    const entry = { day, title: ev.summary || "", location: ev.location || "", source: src };
+    if (!bySource.has(src)) bySource.set(src, []);
+    bySource.get(src).push(entry);
+    const form = formOf(ev.description || "");
+    if (form) {
+      if (!byForm.has(form)) byForm.set(form, []);
+      byForm.get(form).push(entry);
+    }
+  }
+  return { existing, known, byDay, bySource, byForm };
+}
+
+// One occurrence: a source key and a start time (to the minute; an all-day start is its date), or null.
+export const occurrenceOf = (source, startTime) =>
+  typeof source === "string" && source.trim() !== "" && typeof startTime === "string" ? `${sourceKey(source)}|${startTime.slice(0, 16)}` : null;
+
+// Receipts on the issued ledger (gate.mjs record): a create that succeeded, kept on the shared ledger so
+// that a later run whose calendar snapshot lags does not list it again. A receipt is kept for at least
+// RECEIPT_DAYS after it was recorded and until its day has passed, whichever is later (so a create
+// recorded at 23:59 Madrid is still there for a run at 00:01, when its day has just passed), far longer
+// than any feed cache (the public iCal feed and the site's CDN cache are about 15 minutes); it is never
+// pruned because a calendar snapshot shows the event:
+// two reads of the feed in one run (collect, then the submission pull) or in two runs may disagree, and
+// a receipt dropped on the strength of one read would be missing when another read lags.
+export const RECEIPT_DAYS = 7;
+export const isReceipt = e => e !== null && typeof e === "object" && e.createdAt !== undefined;
+
+// { ledger, pruned: [{ key, why }] }: the ledger without the receipts that are no longer needed.
+// Reservations are never touched.
+export function pruneReceipts(ledger, today, now = Date.now()) {
+  const out = {};
+  const pruned = [];
+  for (const [key, e] of Object.entries(ledger)) {
+    // Both must hold: its day has passed, and it was recorded more than RECEIPT_DAYS ago. A createdAt
+    // that does not parse never counts as old.
+    const why = isReceipt(e) && e.startTime.slice(0, 10) < today && now - Date.parse(e.createdAt) > RECEIPT_DAYS * 864e5
+      ? `its day has passed and it was recorded more than ${RECEIPT_DAYS} days ago` : null;
+    if (why) pruned.push({ key, why });
+    else out[key] = e;
+  }
+  return { ledger: out, pruned };
+}
+
+// Adds every receipt with a web source to known (readCalendar's index: sourceKey -> day -> start times),
+// so the collector treats a recorded create as on the calendar before the feed shows it.
+export function addReceiptsToKnown(known, ledger) {
+  for (const e of Object.values(ledger)) {
+    if (!isReceipt(e) || !/^https?:\/\//i.test(e.source || "")) continue;
+    const k = sourceKey(e.source);
+    const day = e.startTime.slice(0, 10);
+    if (!known.has(k)) known.set(k, new Map());
+    if (!known.get(k).has(day)) known.get(k).set(day, new Set());
+    known.get(k).get(day).add(e.startTime.length > 10 ? e.startTime.slice(11, 16) : "all");
+  }
+  return known;
+}
+
+// Adds every receipt to the submission pull's calendar index (readCalendar's byDay, bySource, byForm),
+// as the feed would show the event once it catches up: a revision or a copy of the same form then finds
+// a create an earlier run recorded, and so does the recorded submission itself.
+export function addReceiptsToCalendar({ byDay, bySource, byForm }, ledger) {
+  for (const e of Object.values(ledger)) {
+    if (!isReceipt(e)) continue;
+    const day = e.startTime.slice(0, 10);
+    const entry = { day, title: e.summary, location: "", source: e.source };
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push({ title: e.summary, location: "", source: e.source });
+    if (!bySource.has(e.source)) bySource.set(e.source, []);
+    bySource.get(e.source).push(entry);
+    if (typeof e.formKey === "string" && e.formKey) {
+      if (!byForm.has(e.formKey)) byForm.set(e.formKey, []);
+      byForm.get(e.formKey).push(entry);
+    }
+  }
 }
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };
@@ -238,39 +374,47 @@ const pad = (n) => String(n).padStart(2, "0");
 const ymdOf = (t) => `${t.year}-${pad(t.month)}-${pad(t.day)}`;
 const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
 
-// iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time.
+// iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time: a UTC
+// time, or one in a zone the feed itself defines (withFeedZones), is an instant, shown as the wall time
+// Europe/Madrid has then (Intl, not a VTIMEZONE, so it never depends on a zone another feed left in
+// ical.js's process-wide registry). A floating time, or one in a zone the feed does not define, keeps
+// the wall time it was written with.
+const madridParts = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
 export function parseIcalFeed(text, { from, to }) {
-  const comp = new ICAL.Component(ICAL.parse(text));
-  for (const vtz of comp.getAllSubcomponents("vtimezone")) {
-    const tz = new ICAL.Timezone(vtz);
-    if (!ICAL.TimezoneService.has(tz.tzid)) ICAL.TimezoneService.register(tz);
-  }
-  const madrid = ICAL.TimezoneService.has(TZ) ? ICAL.TimezoneService.get(TZ) : null;
-  const local = (t) => (t.isDate || !madrid ? t : t.convertToZone(madrid));
-  const items = [];
-  for (const ve of comp.getAllSubcomponents("vevent")) {
-    const ev = new ICAL.Event(ve);
-    if (ve.getFirstPropertyValue("status") === "CANCELLED") continue;
-    const s = local(ev.startDate);
-    const e = ev.endDate ? local(ev.endDate) : s;
-    const dateStart = ymdOf(s);
-    if (dateStart < from || dateStart > to) continue;
-    // DTEND of an all-day event is the day after the last day.
-    const dateEnd = e.isDate ? addDays(ymdOf(e), -1) : ymdOf(e);
-    items.push({
-      title: decodeEntities(ev.summary || ""),
-      url: fixScheme(ve.getFirstPropertyValue("url") || ""),
-      feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
-      location: decodeEntities(ev.location || ""),
-      dates: [{
-        dateStart,
-        timeStart: s.isDate ? null : hmOf(s),
-        dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
-        timeEnd: e.isDate ? null : hmOf(e),
-      }],
-    });
-  }
-  return items;
+  return withFeedZones(text, (comp, feedZones) => {
+    const local = (t) => {
+      const id = t.zone && t.zone.tzid;
+      if (t.isDate || !(id === "UTC" || feedZones.has(id))) return { ymd: ymdOf(t), hm: t.isDate ? null : hmOf(t), isDate: t.isDate };
+      const p = Object.fromEntries(madridParts.formatToParts(t.toJSDate()).map(x => [x.type, x.value]));
+      return { ymd: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`, isDate: false };
+    };
+    const items = [];
+    for (const ve of comp.getAllSubcomponents("vevent")) {
+      const ev = new ICAL.Event(ve);
+      if (ve.getFirstPropertyValue("status") === "CANCELLED") continue;
+      const s = local(ev.startDate);
+      const e = ev.endDate ? local(ev.endDate) : s;
+      const dateStart = s.ymd;
+      if (dateStart < from || dateStart > to) continue;
+      // DTEND of an all-day event is the day after the last day.
+      const dateEnd = e.isDate ? addDays(e.ymd, -1) : e.ymd;
+      items.push({
+        title: decodeEntities(ev.summary || ""),
+        url: fixScheme(ve.getFirstPropertyValue("url") || ""),
+        feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
+        location: decodeEntities(ev.location || ""),
+        dates: [{
+          dateStart,
+          timeStart: s.hm,
+          dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
+          timeEnd: e.hm,
+        }],
+      });
+    }
+    return items;
+  });
 }
 
 // ---- Draft format check (FORMAT.md) -------------------------------------------------
@@ -338,7 +482,20 @@ export function checkDraft(ev, cand, today) {
       if (cand.url && web !== cand.url) p.push(`[links] web must be the submitted URL ${cand.url}`);
       if (!cand.url && web) p.push("[links] web must be omitted when the submission has no link");
     }
-    const meta = Object.fromEntries(body("meta").map((l) => l.match(/^([a-z]+): (.*)$/)).filter(Boolean).map((m) => [m[1], m[2].trim()]));
+    const metaLines = body("meta");
+    const meta = {};
+    for (const m of metaLines.map((l) => l.match(/^([a-z]+): (.*)$/)).filter(Boolean)) {
+      if (Object.hasOwn(meta, m[1])) p.push(`[meta] has "${m[1]}" twice`);
+      meta[m[1]] = m[2].trim();
+    }
+    // One source line, read the same way here and by the calendar index (readCalendar's sourceOf).
+    if (metaLines.filter((l) => /^source\s*:/i.test(l)).length > 1) p.push("[meta] has more than one source line");
+    else if (meta.source && sourceOf(ev.description) !== meta.source) p.push("[meta] source must be one value on a \"source: \" line");
+    const form = submission && typeof cand.submission?.idempotencyId === "string" ? formKeyOf(cand.submission.idempotencyId) : null;
+    // What the calendar index reads (formOf) must be the expected value, null included: a stray form
+    // line it would pick up (an indented [meta] header, a form line in another block) is refused.
+    if (metaLines.filter((l) => /^form\s*:/i.test(l)).length > (form ? 1 : 0) || (meta.form ?? null) !== form || formOf(ev.description) !== form)
+      p.push(form ? `[meta] form must be ${form}, once` : "[meta] form must be omitted (only a submission with a form key has one)");
     if (!meta.source) p.push("[meta] source missing");
     else if (submission && meta.source !== `submission:${cand.id}`) p.push(`[meta] source must be submission:${cand.id}`);
     else if (!submission && cand && normUrl(meta.source) !== normUrl(cand.url)) p.push(`[meta] source must be the candidate URL ${cand.url}`);
@@ -347,6 +504,11 @@ export function checkDraft(ev, cand, today) {
 
   if (submission && cand.sameDayOnCalendar?.some(e => e.source === `submission:${cand.id}`))
     p.push("this submission is already on the calendar");
+  // An edit of a submission that is already published, possibly on another day (the edit moved the
+  // date), or a copy of the same form from another IP whose twin is published: adding it would list
+  // the event twice. The drafter skips it, naming the change.
+  for (const e of submission && Array.isArray(cand.revisedOnCalendar) ? cand.revisedOnCalendar : [])
+    p.push(`an earlier version or copy of this submission (${e.source}) is already on the calendar on ${e.day}`);
 
   // Start date and time follow the source, including a submitted midnight.
   if (ev.allDay) {
@@ -371,16 +533,24 @@ export function checkDraft(ev, cand, today) {
   return p;
 }
 
-// Match any corresponding title translation on the same local start date.
+// Match any corresponding title translation on the same local start date. Normalized titles match
+// when their word sets overlap by at least 80% (Jaccard), or when the shorter title appears whole in
+// the longer one and has at least 3 words and 60% of the longer one's words. A short title alone
+// ("Concert" in "Concert de Nadal") is not enough. Two timed events with different explicit start
+// times are different sessions, whatever their titles; an all-day start (a bare date) has no time.
 export function sameEvent(a, b) {
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
+  if (a.startTime.length > 10 && b.startTime.length > 10 && a.startTime.slice(11, 16) !== b.startTime.slice(11, 16)) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
     .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const other = parts(b.summary);
   return parts(a.summary).some((title, i) => {
     const match = other[i];
     if (!title || !match) return false;
-    if (title.includes(match) || match.includes(title)) return true;
+    const [shorter, longer] = title.length <= match.length ? [title, match] : [match, title];
+    const shortCount = shorter.split(" ").length;
+    if (` ${longer} `.includes(` ${shorter} `) && shortCount >= 3 &&
+        shortCount >= 0.6 * longer.split(" ").length) return true;
     const tokens = new Set(title.split(" "));
     const matchTokens = new Set(match.split(" "));
     const shared = [...tokens].filter(token => matchTokens.has(token)).length;
