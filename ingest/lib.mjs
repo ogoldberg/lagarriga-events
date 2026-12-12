@@ -130,9 +130,11 @@ export const occurrenceOf = (source, startTime) =>
   typeof source === "string" && source.trim() !== "" && typeof startTime === "string" ? `${sourceKey(source)}|${startTime.slice(0, 16)}` : null;
 
 // Receipts on the issued ledger (gate.mjs record): a create that succeeded, kept on the shared ledger so
-// that a later run whose calendar snapshot lags does not list it again. A receipt is pruned only once its
-// day has passed or RECEIPT_DAYS after it was recorded, far longer than any feed cache (the public iCal
-// feed and the site's CDN cache are about 15 minutes), never because a calendar snapshot shows the event:
+// that a later run whose calendar snapshot lags does not list it again. A receipt is kept for at least
+// RECEIPT_DAYS after it was recorded and until its day has passed, whichever is later (so a create
+// recorded at 23:59 Madrid is still there for a run at 00:01, when its day has just passed), far longer
+// than any feed cache (the public iCal feed and the site's CDN cache are about 15 minutes); it is never
+// pruned because a calendar snapshot shows the event:
 // two reads of the feed in one run (collect, then the submission pull) or in two runs may disagree, and
 // a receipt dropped on the strength of one read would be missing when another read lags.
 export const RECEIPT_DAYS = 7;
@@ -144,10 +146,10 @@ export function pruneReceipts(ledger, today, now = Date.now()) {
   const out = {};
   const pruned = [];
   for (const [key, e] of Object.entries(ledger)) {
-    const why = !isReceipt(e) ? null
-      : e.startTime.slice(0, 10) < today ? "its day has passed"
-      : now - Date.parse(e.createdAt) > RECEIPT_DAYS * 864e5 ? `recorded more than ${RECEIPT_DAYS} days ago`
-      : null;
+    // Both must hold: its day has passed, and it was recorded more than RECEIPT_DAYS ago. A createdAt
+    // that does not parse never counts as old.
+    const why = isReceipt(e) && e.startTime.slice(0, 10) < today && now - Date.parse(e.createdAt) > RECEIPT_DAYS * 864e5
+      ? `its day has passed and it was recorded more than ${RECEIPT_DAYS} days ago` : null;
     if (why) pruned.push({ key, why });
     else out[key] = e;
   }

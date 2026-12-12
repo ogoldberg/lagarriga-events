@@ -82,8 +82,12 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
    setting `updatedAt`. The new id makes the edit a submission of its own that the ingester drafts
    and reviews again. Requests are ordered by the time the server received them, taken when the
    handler starts, before it reads the body or awaits BotID: a request received
-   before the stored version (its `updatedAt`, else `receivedAt`) changes nothing and returns 200, as
-   does an identical resend. A request with different fields received in the same millisecond as the
+   before the stored version (its `updatedAt`, else `receivedAt`) changes nothing and returns 200. An
+   identical resend received later keeps the record's fields, `id`, `revises` and `lang` but advances
+   its receipt order: `updatedAt` is set to the resend's receipt time (a conditional overwrite, like an
+   edit), so a request received before the resend and still in flight cannot replace the record
+   afterwards. An identical resend received in the same millisecond as the stored version changes
+   nothing and returns 200. A request with different fields received in the same millisecond as the
    stored version has an ambiguous order: it changes nothing and returns 409. The overwrite is conditional on the ETag read (`ifMatch`); if another
    request wrote in between, the record is read and compared again. This replace does not count
    against the caps below. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP

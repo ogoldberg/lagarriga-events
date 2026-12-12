@@ -422,7 +422,7 @@ test("checkDraft refuses a town-hall draft whose stray form line the calendar in
   }
 });
 
-// Round 16: receipts of recorded creates stay on the shared ledger (round 17: until their day or horizon passes).
+// Round 16: receipts of recorded creates stay on the shared ledger (round 18: until both their day and horizon pass).
 const receiptUrl = "https://www.ametlla.cat/actualitat/agenda/varietes-show.html";
 const receiptLedger = createdAt => ({
   "A|x|ff": { run: "A", id: "x", fingerprint: "ff", summary: "Show | Espectacle | Espectáculo", startTime: "2026-12-12T17:00:00",
@@ -450,15 +450,18 @@ test("a receipt is kept whatever a calendar snapshot shows: pruning never depend
   assert.deepEqual(kept.pruned, []);
 });
 
-test("a receipt older than the horizon, or for a day already past, is pruned without the calendar showing it", () => {
-  const now = Date.parse("2026-12-11T12:00:00Z");
+test("a receipt older than the horizon and for a day already past is pruned without the calendar showing it", () => {
+  const now = Date.parse("2026-12-14T12:00:00Z");
   assert.ok(RECEIPT_DAYS >= 7);
+  // On 2026-12-14 both receipts (2026-12-12, 2026-12-13) are for a past day; the young ones stay.
   const young = receiptLedger(new Date(now - (RECEIPT_DAYS * 24 - 1) * 3600e3).toISOString());
-  assert.deepEqual(Object.keys(pruneReceipts(young, "2026-12-11", now).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
+  assert.deepEqual(Object.keys(pruneReceipts(young, "2026-12-14", now).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
   const old = receiptLedger(new Date(now - (RECEIPT_DAYS * 24 + 1) * 3600e3).toISOString());
-  assert.deepEqual(Object.keys(pruneReceipts(old, "2026-12-11", now).ledger), ["A|z|dd"]);
-  // On 2026-12-13 the x receipt (2026-12-12) is for a past day; y (that day) stays.
-  assert.deepEqual(Object.keys(pruneReceipts(young, "2026-12-13", now).ledger).sort(), ["A|y|ee", "A|z|dd"]);
+  assert.deepEqual(Object.keys(pruneReceipts(old, "2026-12-14", now).ledger), ["A|z|dd"]);
+  // On 2026-12-13 the x receipt (2026-12-12) is old and for a past day; y (that day) stays, old as it is.
+  assert.deepEqual(Object.keys(pruneReceipts(old, "2026-12-13", now).ledger).sort(), ["A|y|ee", "A|z|dd"]);
+  // A receipt whose createdAt does not parse is never counted as old.
+  assert.deepEqual(Object.keys(pruneReceipts(receiptLedger("not a time"), "2026-12-14", now).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
 });
 
 test("receipts count as on the calendar for the collector, by source page, day and start time", () => {
@@ -468,4 +471,21 @@ test("receipts count as on the calendar for the collector, by source page, day a
   assert.equal(isOnCalendar(known, receiptUrl, { dateStart: "2026-12-12", timeStart: "18:00" }), false);
   // A reservation is not a receipt: the collector does not drop it (publish-list blocks on it instead).
   assert.equal(isOnCalendar(known, receiptUrl.replace("varietes-show", "talk"), { dateStart: "2026-12-12", timeStart: "19:00" }), false);
+});
+
+// Round 18: a receipt is kept for at least RECEIPT_DAYS after it was recorded, and until its day has
+// passed, whichever is later: a create recorded at 23:59 Madrid is still on the ledger at 00:01.
+test("a receipt recorded just before Madrid midnight survives a run just after it", () => {
+  // 23:59 Madrid on 2026-12-12 is 22:59 UTC (CET); the next run is two minutes later, on 2026-12-13.
+  const recorded = "2026-12-12T22:59:00.000Z";
+  const now = Date.parse("2026-12-12T23:01:00Z");
+  const ledger = receiptLedger(recorded);
+  const kept = pruneReceipts(ledger, "2026-12-13", now);
+  assert.deepEqual(kept.ledger, ledger);
+  assert.deepEqual(kept.pruned, []);
+  // Only once both its day has passed and RECEIPT_DAYS have gone by is a receipt pruned.
+  const later = Date.parse(recorded) + RECEIPT_DAYS * 864e5 + 60e3;
+  assert.deepEqual(Object.keys(pruneReceipts(ledger, "2026-12-20", later).ledger), ["A|z|dd"]);
+  // A receipt older than RECEIPT_DAYS for a day still to come stays until that day has passed.
+  assert.deepEqual(Object.keys(pruneReceipts(ledger, "2026-12-12", later).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
 });

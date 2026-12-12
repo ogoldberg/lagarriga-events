@@ -48,8 +48,8 @@
 // candidate can still find it), issuedAt when publish-list listed it. record-failed removes an entry,
 // only from SETTLE_HOURS after issuedAt, so a late success and a retry never both reach the calendar.
 // record turns it into a receipt, the same entry plus { eventId, createdAt }: the create succeeded. A
-// receipt is not an unresolved create; it stays on the shared ledger until its day has passed or
-// RECEIPT_DAYS after it was recorded (collect.mjs prunes it, lib.mjs pruneReceipts; never because one
+// receipt is not an unresolved create; it stays on the shared ledger for at least RECEIPT_DAYS after it
+// was recorded and until its day has passed, whichever is later (collect.mjs prunes it, lib.mjs pruneReceipts; never because one
 // calendar read shows the event, as another read may lag), so a later run whose feed snapshot does not
 // show the event still holds back that occurrence (same source and start), any same-titled event
 // (sameEvent), any revision of that submission (revises) and any copy of its form (formKey), on any day,
@@ -358,7 +358,7 @@ async function main() {
       }
       if (event) accepted.set(cid, event);
     }
-    // Receipts on the shared ledger: creates recorded by any run, kept until their day or horizon passes.
+    // Receipts on the shared ledger: creates recorded by any run, kept until both their day and horizon have passed.
     // An occurrence or same-titled event among them is on the calendar already, even when this run's
     // feed snapshot does not show it yet.
     const receipts = new Map(); // "<run>/<id>" -> its receipt

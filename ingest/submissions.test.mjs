@@ -1175,3 +1175,50 @@ globalThis.fetch = async url => String(url).includes("calendar.google.com")
   assert.deepEqual(JSON.parse(result.stdout), [], "A is listed a second time");
   assert.ok(Object.values(await json(dir, "issued.json")).some(e => e.id === a.id && e.createdAt), "the receipt is still on the run's ledger");
 });
+
+// Round 18: a receipt recorded at 23:59 Madrid survives a collect at 00:01, when its event's day has
+// just passed, so the pull's lagging calendar read still finds the published version of a moved edit.
+test("a moved edit of a create recorded just before Madrid midnight is not listed again by a run just after it", async t => {
+  const a = { ...submission(1), idempotencyId: "midnight-key" };
+  const sent = submissionEvent(a);
+  // The visitor moved the date after the earlier run published A (a new id revising A).
+  const revision = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  const dir = await runDir(t);
+  await rm(path.join(dir, "candidates.json"));
+  // Recorded at 23:59 Madrid on 2026-12-11 (22:59 UTC); this run starts at 00:01 Madrid on 2026-12-12.
+  const recorded = "2026-12-11T22:59:00.000Z";
+  const receipt = receiptOf(a, sent);
+  for (const e of Object.values(receipt)) e.issuedAt = e.createdAt = recorded;
+  await writeFile(path.join(dir, "issued.json"), JSON.stringify(receipt));
+  // Collect's calendar read shows A (on 2026-12-11); no town-hall source answers.
+  const feedFile = path.join(dir, "..", "feed.ics");
+  await writeFile(feedFile, ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:a",
+    "DTSTART;TZID=Europe/Madrid:20261211T000000", "DTEND;TZID=Europe/Madrid:20261211T010000",
+    `SUMMARY:${sent.summary}`, `DESCRIPTION:${sent.description.replaceAll("\n", "\\n")}`, "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"));
+  const preload = path.join(dir, "..", "fetch-stub.mjs");
+  await writeFile(preload, `import { readFileSync } from "node:fs";
+const RealDate = Date;
+const fixed = RealDate.parse("2026-12-11T23:01:00Z");
+globalThis.Date = class extends RealDate {
+  constructor(...a) { super(...(a.length ? a : [fixed])); }
+  static now() { return fixed; }
+};
+globalThis.fetch = async url => String(url).includes("calendar.google.com")
+  ? new Response(readFileSync(${JSON.stringify(feedFile)}, "utf8")) : new Response("no", { status: 404 });\n`);
+  const collect = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, fileURLToPath(new URL("./collect.mjs", import.meta.url)),
+    "--max", "30", "--out", dir], { encoding: "utf8" });
+  assert.equal(collect.status, 0, collect.stderr);
+  assert.equal(JSON.parse(await readFile(path.join(dir, "candidates.json"), "utf8")).report.today, "2026-12-12");
+  assert.ok(Object.values(await json(dir, "issued.json")).some(e => e.id === a.id && e.createdAt), "collect dropped the two-minute-old receipt");
+  // The pull's own calendar read lags: A is not on it.
+  versionedStore([revision]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, "2026-12-12");
+  assert.ok((await json(dir, "candidates.json")).candidates.some(c => c.id === revision.id));
+  // Drafted on this run's day (checkDraft wants added: to be the run's day).
+  await approveIn(dir, revision, { ...submissionEvent(revision), description: submissionEvent(revision).description.replace(`added: ${today}`, "added: 2026-12-12") });
+  const result = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(result.stdout), [], "the moved edit is listed for a second create");
+  assert.match(result.stderr, new RegExp(`${revision.id}: not publishable, its earlier version earlier-run/${a.id}`));
+});

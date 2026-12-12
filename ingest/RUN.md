@@ -56,16 +56,16 @@ that branch does not exist yet. `issued-load` reads the issued ledger from the s
 creates an earlier run issued and never reconciled (for example because it was interrupted).
 `gate.mjs` keeps this run's copy at `RUN/issued.json`; `issued-load` also writes `RUN/issued.json.base`,
 the branch commit it read, and every later `issued-save` is refused if the branch has moved since.
-The issued ledger also holds receipts: creates a run recorded (step 5), kept until the event's day has
-passed or for 7 days, so this run does not list them again while its calendar snapshot lags. A receipt
+The issued ledger also holds receipts: creates a run recorded (step 5), kept for at least 7 days after it was
+recorded and until the event's day has passed, whichever is later, so this run does not list them again while its calendar snapshot lags. A receipt
 is never dropped because one read of the calendar shows the event: another read may still lag.
 If either fails, stop, release the lease and report the error. Then read the calendar and collect:
 ```
 node ingest/collect.mjs --max 30 --skips RUN/skips.json --out RUN
 ```
 `collect.mjs` reads the calendar, prints a report and writes `RUN/candidates.json`. It counts every
-receipt in `RUN/issued.json` as on the calendar, and removes from that file the receipts for a past day
-or recorded more than 7 days ago; the next `issued-save` stores that. The submission pull and
+receipt in `RUN/issued.json` as on the calendar, and removes from that file the receipts that are both for a
+past day and recorded more than 7 days ago; the next `issued-save` stores that. The submission pull and
 `publish-list` also count those receipts as on the calendar (a revision of a recorded submission or a
 copy of its form, on any day, is held back). If it fails, stop,
 release the lease and report the error: nothing can be added safely. A source with an `error` in the
@@ -155,8 +155,8 @@ When a create succeeds, run
 fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created.
 `record` turns the entry's reservation into a receipt (source, start, summary, event id, time); once
 saved, every later run holds back that occurrence (same source and start, or the same event by title),
-and any revision or copy of the same form of that submission, until the receipt expires (its day passed,
-or 7 days), even if its own calendar snapshot does not show it. If a create fails, note the error and
+and any revision or copy of the same form of that submission, until the receipt expires (its day has passed and
+it was recorded more than 7 days ago), even if its own calendar snapshot does not show it. If a create fails, note the error and
 go on with the next one; do not retry it (the failed call may have created the event after all, and a
 retry would add it twice). Do not run `record-failed` for it in this run: an error does not prove that
 no event was created, so the entry stays unresolved and a run at least

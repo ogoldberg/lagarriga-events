@@ -303,3 +303,130 @@ test("a commit whose files cannot be read is never taken for one without them (n
     await rm(root, { recursive: true, force: true });
   }
 });
+
+// Round 18: every push is fenced on the exact tip that was read (force-with-lease on that commit, or on
+// the branch being absent), so a rollback to an ancestor or a deletion between the read and the push
+// makes the write fail instead of fast-forwarding over it or recreating the branch.
+test("every write is refused when the branch was rolled back to an ancestor or deleted after it was read", async () => {
+  const BRANCH = "refs/heads/claude/ingest-state";
+  for (const change of ["rollback", "delete"]) {
+    for (const cmd of ["lock-acquire", "save", "issued-save", "lock-release"]) {
+      const label = `${cmd} after a ${change}`;
+      const { root, remote, workers, run } = await setup();
+      const tip = () => spawnSync("git", ["--git-dir", remote, "rev-parse", "--verify", "--quiet", BRANCH], { encoding: "utf8" }).stdout.trim();
+      try {
+        // History: A's lease (old), then A's issued save; the tip is the second commit.
+        ok(run("a", "lock-acquire", workers.a));
+        const old = tip();
+        const a = path.join(workers.a, "issued.json");
+        ok(run("a", "issued-load", a));
+        await writeFile(a, JSON.stringify(entry("a")));
+        ok(run("a", "issued-save", a));
+        let worker = "a";
+        let arg;
+        if (cmd === "lock-acquire") {
+          // B acquires once A released: then a rollback restores A's live lease, a fast-forward would
+          // overwrite it.
+          ok(run("a", "lock-release", workers.a));
+          worker = "b";
+          arg = workers.b;
+        } else if (cmd === "save") {
+          arg = path.join(workers.a, "new-skips.json");
+          await writeFile(arg, JSON.stringify({ "k|2026-12-12": { reason: "x", title: "x", at: "2026-12-11" } }));
+        } else if (cmd === "issued-save") {
+          await writeFile(a, JSON.stringify({ ...entry("a"), ...entry("a2") }));
+          arg = a;
+        } else arg = workers.a;
+        const marker = path.join(root, "hook-ran");
+        const hook = change === "rollback"
+          ? `git --git-dir ${shq(remote)} update-ref ${BRANCH} ${old}`
+          : `git --git-dir ${shq(remote)} update-ref -d ${BRANCH}`;
+        const r = run(worker, cmd, arg, { ...await fakeGit(root), FAKE_GIT_ONCE: marker, FAKE_GIT_BEFORE_PUSH: hook });
+        assert.equal(await hookStatus(marker), 0, `${label}: the change ran before the push`);
+        assert.notEqual(r.status, 0, `${label}: ${r.stdout}${r.stderr}`);
+        assert.doesNotMatch(r.stdout, /saved|acquired|released/, label);
+        assert.equal(tip(), change === "rollback" ? old : "", `${label}: the branch was moved or recreated`);
+        if (cmd === "lock-acquire") assert.equal(await readFile(path.join(workers.b, "run-lock.json"), "utf8").catch(() => null), null, label);
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    }
+  }
+});
+
+test("lock-acquire on a branch that does not exist yet is refused when the branch appears before its push", async () => {
+  const { root, workers, run, remoteFile } = await setup();
+  try {
+    const marker = path.join(root, "hook-ran");
+    const race = { ...await fakeGit(root), FAKE_GIT_ONCE: marker,
+      FAKE_GIT_BEFORE_PUSH: `cd ${shq(workers.b)} && bash ${shq(SKIPS)} lock-acquire ${shq(workers.b)}` };
+    const a = run("a", "lock-acquire", workers.a, race);
+    assert.equal(await hookStatus(marker), 0, "B created the branch between A's read and A's push");
+    assert.notEqual(a.status, 0, a.stderr);
+    assert.equal(remoteFile("run-lock.json").run, "b");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Round 18: a blob read that fails while the tree listing works (git show <commit>:<file>) is an error,
+// never an absent lease or an empty ledger.
+test("a failed read of the lease blob alone never lets another run take the held lease", async () => {
+  const { root, remote, workers, run, remoteFile } = await setup();
+  const tip = () => spawnSync("git", ["--git-dir", remote, "rev-parse", "--verify", "--quiet", "refs/heads/claude/ingest-state"], { encoding: "utf8" }).stdout.trim();
+  try {
+    ok(run("a", "lock-acquire", workers.a));
+    const before = tip();
+    const broken = { ...await fakeGit(root), FAKE_GIT_FAIL_SHOW: "run-lock.json" };
+    const b = run("b", "lock-acquire", workers.b, broken);
+    assert.notEqual(b.status, 0, b.stderr);
+    assert.match(b.stderr, /cannot read run-lock\.json/);
+    assert.equal(tip(), before, "B advanced the branch");
+    assert.equal(await readFile(path.join(workers.b, "run-lock.json"), "utf8").catch(() => null), null);
+    // A's own commands do not take the unreadable lease for none either.
+    const check = run("a", "lock-check", workers.a, broken);
+    assert.notEqual(check.status, 0, check.stderr);
+    assert.doesNotMatch(check.stderr, /no run holds the lease/);
+    assert.equal(remoteFile("run-lock.json").run, "a");
+    ok(run("a", "lock-check", workers.a));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a failed read of a ledger blob alone never saves an empty ledger over the real one", async () => {
+  const { root, remote, workers, run, remoteFile } = await setup();
+  const tip = () => spawnSync("git", ["--git-dir", remote, "rev-parse", "--verify", "--quiet", "refs/heads/claude/ingest-state"], { encoding: "utf8" }).stdout.trim();
+  try {
+    ok(run("a", "lock-acquire", workers.a));
+    const a = path.join(workers.a, "issued.json");
+    ok(run("a", "issued-load", a));
+    await writeFile(a, JSON.stringify(entry("a")));
+    ok(run("a", "issued-save", a));
+    const skips = path.join(workers.a, "new-skips.json");
+    await writeFile(skips, JSON.stringify({ "k|2026-12-12": { reason: "x", title: "x", at: "2026-12-11" } }));
+    ok(run("a", "save", skips));
+    ok(run("a", "issued-load", a));
+    const before = tip();
+    const fails = file => ({ FAKE_GIT_FAIL_SHOW: file });
+    const env = await fakeGit(root);
+    const refused = (label, r) => {
+      assert.notEqual(r.status, 0, `${label}: ${r.stdout}${r.stderr}`);
+      assert.equal(tip(), before, `${label} advanced the branch`);
+    };
+    // issued.json unreadable: a skip save (which carries the issued ledger over) and a release must fail.
+    await writeFile(skips, JSON.stringify({ "k2|2026-12-13": { reason: "y", title: "y", at: "2026-12-11" } }));
+    refused("save, issued.json unreadable", run("a", "save", skips, { ...env, ...fails("issued.json") }));
+    refused("lock-release, issued.json unreadable", run("a", "lock-release", workers.a, { ...env, ...fails("issued.json") }));
+    // skips.json unreadable: an issued save (which carries the skips over), a skip save and a release must fail.
+    await writeFile(a, JSON.stringify({ ...entry("a"), ...entry("a2") }));
+    refused("issued-save, skips.json unreadable", run("a", "issued-save", a, { ...env, ...fails("skips.json") }));
+    refused("save, skips.json unreadable", run("a", "save", skips, { ...env, ...fails("skips.json") }));
+    refused("lock-release, skips.json unreadable", run("a", "lock-release", workers.a, { ...env, ...fails("skips.json") }));
+    assert.deepEqual(remoteFile("issued.json"), entry("a"));
+    assert.deepEqual(Object.keys(remoteFile("skips.json")), ["k|2026-12-12"]);
+    assert.equal(remoteFile("run-lock.json").run, "a");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

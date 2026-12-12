@@ -48,9 +48,11 @@ adds town-hall events and approved visitor submissions to that calendar.
   reservation on the saved ledger, within 2 h of issue); `record-failed` only accepts a failure 12 h after issue.
   A candidate with the source and start time of a recorded or listed create is held, whatever its id or title.
   `record` turns a reservation into a receipt on `issued.json` (eventId, createdAt): later runs treat it as on
-  the calendar (collect and publish-list) until `collect.mjs` sees the event in the feed (or 7 days / its day pass).
+  the calendar (collect, the submission pull and publish-list) whatever the feed shows. `collect.mjs` prunes a
+  receipt only once its day has passed and it was recorded more than 7 days ago (`pruneReceipts` in lib.mjs),
+  never because one calendar read shows the event (another read may lag).
   One run at a time: `skips.sh lock-acquire|lock-check|lock-release RUN` (run lease `run-lock.json` on the same
-  branch, CAS push, 6 h); `save`/`issued-save` write only on top of this run's live lease, and every branch read
+  branch, 6 h; every push is fenced on the exact tip it read, `--force-with-lease`); `save`/`issued-save` write only on top of this run's live lease, and every branch read
   fetches into a fresh ref (a failed fetch is an error, never a stale copy). Tests use `ingest/fake-git.mjs`.
 
 ## Keep as is

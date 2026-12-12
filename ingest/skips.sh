@@ -19,7 +19,7 @@
 # The run lease: one ingest run at a time. run-lock.json on the branch is { run, holder, token, acquiredAt,
 # expiresAt }: run is RUN's name, holder its path, token a random id that only RUN/run-lock.json (written
 # on success) also holds. lock-acquire pushes it as a compare-and-swap (the parent is the commit it read
-# and the push is never forced), so of two runs acquiring at once only one succeeds. A lease past its
+# and the push is fenced on that exact tip), so of two runs acquiring at once only one succeeds. A lease past its
 # expiresAt (LEASE_HOURS after it was taken) may be taken over the same way. Every other command keeps
 # the lease as it is on the branch. save and issued-save write only on top of a commit whose run-lock.json
 # is this run's (its token in RUN/run-lock.json, not expired): a run that lost its lease (taken over, or
@@ -29,8 +29,11 @@
 # so two runs sharing a checkout never overwrite each other's copy or loaded version.
 # issued-save is a compare-and-swap: two workers that loaded the same ledger must not both reserve the
 # same event, so a save is refused (exit 1) when the branch moved since this file was loaded (another
-# worker saved, skips included). The pushed commit's parent is the loaded commit and the push is never
-# forced, so a save racing another is refused by the remote too. After a save, .base names the new commit.
+# worker saved, skips included). The pushed commit's parent is the loaded commit and every push in this
+# script is fenced on the exact tip it read (git push --force-with-lease=<branch>:<that commit>, or
+# <branch>: when it read no branch), so a save racing another is refused by the remote too, and so is
+# one after the branch was rolled back to an ancestor or deleted: it never restores the rolled-back
+# history or recreates the branch. After a save, .base names the new commit.
 # Each commit carries both files; saving one keeps the other as it is on the branch.
 # Works in any clone (shallow, single-branch): every read fetches the branch into a new ref of its own and
 # reads the commit that fetch brought, never a ref an earlier command left behind, and it never checks
@@ -107,7 +110,8 @@ push_fail() { echo "skips.sh: cannot make the commit ($1); nothing pushed, $BRAN
 
 # Pushes one commit on top of parent $1 (may be empty) holding skips.json from $2, issued.json from $3 and,
 # when $4 is not empty, run-lock.json from $4; message $5. Sets pushed to the new commit. Returns 1 when
-# the push is refused and 2 when the commit could not be made (nothing pushed). Callers test its status
+# the push is refused (the branch is no longer exactly at $1, or exists when $1 is empty) and 2 when the
+# commit could not be made (nothing pushed). Callers test its status
 # (`push_state ... || code=$?`), which turns errexit off inside it, so every step checks its own result:
 # an empty commit name would make the push a deletion of the branch.
 push_state() {
@@ -126,7 +130,10 @@ push_state() {
   commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$5") && [ -n "$commit" ] || { push_fail "git commit-tree"; return 2; }
   # Push only a commit made here, never an empty or other name.
   [ "$(git cat-file -t "$commit" 2>/dev/null)" = commit ] || { push_fail "git commit-tree gave no commit"; return 2; }
-  git push --quiet "$REMOTE" "$commit:refs/heads/$BRANCH" || return 1
+  # Fenced on the exact tip that was read: the remote takes the push only while the branch is still at
+  # $parent, or still absent when $parent is empty (an empty lease value means "must not exist"). A
+  # rollback to an ancestor or a deletion after the read makes it fail, never a fast-forward over it.
+  git push --quiet --force-with-lease="refs/heads/$BRANCH:$parent" "$REMOTE" "$commit:refs/heads/$BRANCH" || return 1
   pushed=$commit
 }
 

@@ -15,7 +15,7 @@
 //
 // Receipts on DIR/issued.json (this run's copy of the issued ledger, from `skips.sh issued-load`): a
 // create an earlier run recorded counts as on the calendar even when the feed does not show it yet.
-// Receipts past their day or RECEIPT_DAYS old are pruned from DIR/issued.json (never because this
+// Receipts both past their day and more than RECEIPT_DAYS old are pruned from DIR/issued.json (never because this
 // calendar read shows them: the submission pull and the gate still need them if a later read lags);
 // the run's next issued-save stores that.
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
