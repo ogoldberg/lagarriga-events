@@ -30,7 +30,7 @@ The owner's rule, in their words: "Make sure everything has a citation and we ca
 
 ## Chapters (from the scoping survey)
 
-The survey (`2026-12-11-history-research-survey.md`, 99 sourced facts, 38 licensed images) proposes 13 chapters. This is the starting list; research may merge or split them.
+The survey (`2026-12-11-history-research-survey.md`, 100 sourced facts, 38 licensed images) proposes 13 chapters. This is the starting list; research may merge or split them.
 
 1. The valley and the hot water (Congost, springs over 60 °C, Rec Monar)
 2. Before La Garriga (Can Terrers Roman villa and baths)
