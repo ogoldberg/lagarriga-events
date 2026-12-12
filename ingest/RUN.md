@@ -61,7 +61,7 @@ recorded and until the event's day has passed, whichever is later, so this run d
 is never dropped because one read of the calendar shows the event: another read may still lag.
 If either fails, stop, release the lease and report the error. Then read the calendar and collect:
 ```
-node ingest/collect.mjs --max 30 --skips RUN/skips.json --out RUN
+node ingest/collect.mjs --max 100 --skips RUN/skips.json --out RUN
 ```
 `collect.mjs` reads the calendar, prints a report and writes `RUN/candidates.json`. It counts every
 receipt in `RUN/issued.json` as on the calendar, and removes from that file the receipts that are both for a
