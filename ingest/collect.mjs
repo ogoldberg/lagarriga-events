@@ -1,4 +1,4 @@
-// Step 1 of the daily ingester: read every town-hall agenda in sources.json,
+// Step 1 of the daily ingester: read every agenda in sources.json,
 // keep event occurrences that overlap the window from today through WINDOW_DAYS days ahead and are not on
 // the calendar yet (same source page, day and start time), fetch each one's page,
 // and write the candidates for the drafter.
@@ -21,7 +21,7 @@
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown, inCollectWindow } from "./lib.mjs";
+import { todayMadrid, addDays, newRunDir, readRssPages, readGencat, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown, inCollectWindow } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
@@ -42,6 +42,7 @@ const skipsFile = opt("--skips", null);
 
 async function readSource(src) {
   if (src.type === "ical") return parseIcalFeed(await getText(src.url), { from: today, to });
+  if (src.type === "gencat") return readGencat(getText, src, { from: today, to });
   return readRssPages(getText, src.url, MAX_PAGES);
 }
 
@@ -76,6 +77,7 @@ async function main() {
     }
     row.items = items.length;
     if (items.pageError) row.error = `later page failed: ${items.pageError}`;
+    if (items.dropped) row.dropped = items.dropped;
     for (const it of items) {
       if (!it.url || !it.title) continue;
       for (const d of it.dates) {
@@ -92,7 +94,8 @@ async function main() {
         cands.push({
           id: `${d.dateStart}-${sha256(key).slice(0, 8)}`,
           key,
-          town: src.town,
+          town: it.town || src.town,
+          ...(src.type === "gencat" ? { origin: "gencat" } : {}),
           url: it.url,
           feedTitle: it.title,
           feedLocation: it.location,
