@@ -114,6 +114,11 @@ A new block type, `narration`, carries the connective voice: framing, transition
 - Tests for the old-link mapping (each chapter id and a note anchor go to the right part) and for language-before-paint.
 - Before release: screenshots of the welcome page and each part in all three languages, on desktop and phone width.
 
+## Owner decisions after the builder check (2026-12-12)
+
+- Legends: a page of its own beside the five parts (`/history/legends`), written in the narrative voice after the five-part restructure ships. It is a follow-up project, not part of this release; this design only leaves room for it (navigation can list it once it exists). Legend text must say plainly that it is legend, and still cite where each legend is recorded.
+- Release: all at once. The v1 page stays live and untouched until all five parts, the welcome page and the sources page are rewritten, claim-checked and translated; then everything ships in one release. No interim mixed-voice pages. The old-link redirects and the issue #12 fix ship in that same release.
+
 ## Left to the builder
 
 - Part slugs in the URL (proposed: `spring`, `owners`, `resort`, `war`, `town`; must not collide with chapter ids in a way that breaks the old-link mapping) and the exact English label wording of each part title; translated titles go through the same check.
