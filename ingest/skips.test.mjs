@@ -221,3 +221,85 @@ test("issued-save is refused when another save lands between its check and its p
     await rm(root, { recursive: true, force: true });
   }
 });
+
+// Round 17.
+
+test("a write whose commit cannot be made pushes nothing: every write command fails and the branch tip stays", async () => {
+  const { root, remote, workers, run, remoteFile } = await setup();
+  const tip = () => spawnSync("git", ["--git-dir", remote, "rev-parse", "--verify", "--quiet", "refs/heads/claude/ingest-state"], { encoding: "utf8" }).stdout.trim();
+  // GIT_AUTHOR_DATE=invalid makes git commit-tree fail; every other git command still works.
+  const broken = { GIT_AUTHOR_DATE: "invalid" };
+  try {
+    ok(run("a", "lock-acquire", workers.a));
+    const a = path.join(workers.a, "issued.json");
+    ok(run("a", "issued-load", a));
+    await writeFile(a, JSON.stringify(entry("a")));
+    ok(run("a", "issued-save", a));
+    const skips = path.join(workers.a, "new-skips.json");
+    await writeFile(skips, JSON.stringify({ "k|2026-12-12": { reason: "x", title: "x", at: "2026-12-11" } }));
+    ok(run("a", "save", skips));
+    ok(run("a", "issued-load", a));
+    const before = tip();
+    assert.match(before, /^[0-9a-f]{40}$/);
+    const check = async (label, r) => {
+      assert.notEqual(r.status, 0, `${label}: ${r.stdout}${r.stderr}`);
+      assert.doesNotMatch(r.stdout, /saved|acquired|released/, label);
+      assert.equal(tip(), before, `${label} moved or deleted the branch`);
+    };
+    await writeFile(a, JSON.stringify({ ...entry("a"), ...entry("a2") }));
+    await check("issued-save", run("a", "issued-save", a, broken));
+    await writeFile(skips, JSON.stringify({ "k2|2026-12-13": { reason: "y", title: "y", at: "2026-12-11" } }));
+    await check("save", run("a", "save", skips, broken));
+    await check("lock-release", run("a", "lock-release", workers.a, broken));
+    // The lease, both ledgers and the issued base survived; with commits working again, A goes on.
+    assert.deepEqual(remoteFile("issued.json"), entry("a"));
+    assert.deepEqual(Object.keys(remoteFile("skips.json")), ["k|2026-12-12"]);
+    assert.equal(remoteFile("run-lock.json").run, "a");
+    ok(run("a", "issued-save", a));
+    ok(run("a", "lock-release", workers.a));
+    // A new run's acquire whose commit fails takes no lease and leaves the branch as it was.
+    const released = tip();
+    const b = run("b", "lock-acquire", workers.b, broken);
+    assert.notEqual(b.status, 0, b.stderr);
+    assert.equal(tip(), released);
+    assert.equal(await readFile(path.join(workers.b, "run-lock.json"), "utf8").catch(() => null), null);
+    ok(run("b", "lock-acquire", workers.b));
+    assert.equal(remoteFile("run-lock.json").run, "b");
+    assert.deepEqual(Object.keys(remoteFile("issued.json")), Object.keys({ ...entry("a"), ...entry("a2") }));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a commit whose files cannot be read is never taken for one without them (no lease, empty ledgers)", async () => {
+  const { root, remote, workers, run, remoteFile } = await setup();
+  const tip = () => spawnSync("git", ["--git-dir", remote, "rev-parse", "--verify", "--quiet", "refs/heads/claude/ingest-state"], { encoding: "utf8" }).stdout.trim();
+  try {
+    ok(run("a", "lock-acquire", workers.a));
+    const a = path.join(workers.a, "issued.json");
+    ok(run("a", "issued-load", a));
+    await writeFile(a, JSON.stringify(entry("a")));
+    ok(run("a", "issued-save", a));
+    const before = tip();
+    for (const cmds of ["cat-file", "ls-tree", "cat-file ls-tree"]) {
+      const broken = { ...await fakeGit(root), FAKE_GIT_FAIL_CMDS: cmds };
+      // B must not read A's live lease as no lease, take it over, and push empty ledgers.
+      const b = run("b", "lock-acquire", workers.b, broken);
+      assert.notEqual(b.status, 0, `${cmds}: ${b.stderr}`);
+      assert.equal(tip(), before, cmds);
+      assert.equal(await readFile(path.join(workers.b, "run-lock.json"), "utf8").catch(() => null), null, cmds);
+      // Nor may A's own commands read its lease or ledgers as absent: they read them or fail.
+      const check = run("a", "lock-check", workers.a, broken);
+      if (check.status === 0) assert.match(check.stderr, /lease is this run's/, cmds);
+      else assert.doesNotMatch(check.stderr, /no run holds the lease/, cmds);
+      const loaded = path.join(workers.c, "loaded.json");
+      const load = run("c", "issued-load", loaded, broken);
+      if (load.status === 0) assert.deepEqual(JSON.parse(await readFile(loaded, "utf8")), entry("a"), cmds);
+      assert.equal(tip(), before, cmds);
+    }
+    assert.equal(remoteFile("run-lock.json").run, "a");
+    assert.deepEqual(remoteFile("issued.json"), entry("a"));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

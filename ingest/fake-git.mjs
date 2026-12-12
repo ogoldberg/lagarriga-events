@@ -2,6 +2,9 @@
 // fetch fail or run another command right before a push. Every other call goes to the real git.
 //
 //   FAKE_GIT_FAIL_FETCH=1         `git fetch` exits 128, as an unreachable remote does
+//   FAKE_GIT_FAIL_FETCH_FROM=<n>  with FAKE_GIT_COUNT=<file>: only the n-th `git fetch` and later ones fail
+//                                 (the file counts the fetches)
+//   FAKE_GIT_FAIL_CMDS="<a> <b>"  these git subcommands (cat-file, ls-tree, ...) exit 128, as a broken object store does
 //   FAKE_GIT_BEFORE_PUSH=<cmd>    the first `git push` (per FAKE_GIT_ONCE marker file) first runs <cmd> with sh;
 //   FAKE_GIT_ONCE=<file>          the marker, created before <cmd> runs and then holding its exit status
 import { execFileSync } from "node:child_process";
@@ -17,9 +20,17 @@ export async function fakeGit(root) {
   const bin = path.join(root, "fake-bin");
   await mkdir(bin, { recursive: true });
   const script = `#!/bin/sh
+for cmd in $FAKE_GIT_FAIL_CMDS; do
+  if [ "$1" = "$cmd" ]; then echo "fatal: fake git: $cmd failed" >&2; exit 128; fi
+done
 case "$1" in
   fetch)
-    if [ -n "$FAKE_GIT_FAIL_FETCH" ]; then echo "fatal: fake git: the remote cannot be reached" >&2; exit 128; fi ;;
+    if [ -n "$FAKE_GIT_FAIL_FETCH" ]; then echo "fatal: fake git: the remote cannot be reached" >&2; exit 128; fi
+    if [ -n "$FAKE_GIT_FAIL_FETCH_FROM" ] && [ -n "$FAKE_GIT_COUNT" ]; then
+      n=$(( $(cat "$FAKE_GIT_COUNT" 2>/dev/null || echo 0) + 1 ))
+      echo "$n" > "$FAKE_GIT_COUNT"
+      if [ "$n" -ge "$FAKE_GIT_FAIL_FETCH_FROM" ]; then echo "fatal: fake git: the remote cannot be reached (fetch $n)" >&2; exit 128; fi
+    fi ;;
   push)
     if [ -n "$FAKE_GIT_BEFORE_PUSH" ] && [ -n "$FAKE_GIT_ONCE" ] && [ ! -e "$FAKE_GIT_ONCE" ]; then
       : > "$FAKE_GIT_ONCE"

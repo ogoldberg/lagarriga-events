@@ -48,10 +48,12 @@
 // candidate can still find it), issuedAt when publish-list listed it. record-failed removes an entry,
 // only from SETTLE_HOURS after issuedAt, so a late success and a retry never both reach the calendar.
 // record turns it into a receipt, the same entry plus { eventId, createdAt }: the create succeeded. A
-// receipt is not an unresolved create; it stays on the shared ledger until the calendar feed shows the
-// event (collect.mjs prunes it, lib.mjs pruneReceipts), so a later run whose feed snapshot does not show
-// the event yet still holds back that occurrence (same source and start) and any same-titled event
-// (sameEvent) instead of listing it again. RUN.md loads it from and saves it to branch claude/ingest-state
+// receipt is not an unresolved create; it stays on the shared ledger until its day has passed or
+// RECEIPT_DAYS after it was recorded (collect.mjs prunes it, lib.mjs pruneReceipts; never because one
+// calendar read shows the event, as another read may lag), so a later run whose feed snapshot does not
+// show the event still holds back that occurrence (same source and start), any same-titled event
+// (sameEvent), any revision of that submission (revises) and any copy of its form (formKey), on any day,
+// instead of listing it again. RUN.md loads it from and saves it to branch claude/ingest-state
 // (skips.sh), so an interrupted run's creates are reconciled before any later run issues anything.
 // One run at a time is the supported model: a run first takes the run lease on claude/ingest-state
 // (skips.sh lock-acquire) and stops if another run holds it. may-send also requires the lease to be this
@@ -77,7 +79,8 @@
 // whatever its candidate id or title. A feed that later adds a start time gives the occurrence a new id.
 //
 // A copy of the same form (formKey, the idempotency id shared by records sent from several IPs) is not
-// listed beside another copy the same list issues, or once another copy's create is recorded: an edited
+// listed beside another copy the same list issues, or once another copy's create is recorded (in this run,
+// or by an earlier run: its receipt): an edited
 // copy on another day revises only its own earlier id, and the calendar feed may not show the other copy yet.
 //
 // A missing draft or review file means that step has not happened yet. A present file that is
@@ -355,7 +358,7 @@ async function main() {
       }
       if (event) accepted.set(cid, event);
     }
-    // Receipts on the shared ledger: creates recorded by any run, kept until the calendar feed shows them.
+    // Receipts on the shared ledger: creates recorded by any run, kept until their day or horizon passes.
     // An occurrence or same-titled event among them is on the calendar already, even when this run's
     // feed snapshot does not show it yet.
     const receipts = new Map(); // "<run>/<id>" -> its receipt
@@ -380,14 +383,19 @@ async function main() {
         continue;
       }
       const revises = Array.isArray(cands.get(cid).submission?.revises) ? cands.get(cid).submission.revises : [];
-      const earlier = revises.find(e => published[e]);
+      // An earlier version recorded in this run, or by an earlier run (its receipt, wherever the edit
+      // moved the date: this run's calendar read may not show it yet).
+      const earlier = revises.find(e => published[e]) ??
+        [...receipts].find(([, r]) => revises.some(e => r.id === e || r.source === `submission:${e}`))?.[0];
       if (earlier) {
-        console.error(`${cid}: not publishable, its earlier version ${earlier} was published in this run`);
+        console.error(`${cid}: not publishable, its earlier version ${earlier} was ${published[earlier] ? "published in this run" : whereRecorded(earlier)}`);
         continue;
       }
       const formKey = cands.get(cid).formKey;
+      // A copy of the same form issued in this list, recorded in this run, or recorded by an earlier run.
       const sameForm = nonEmpty(formKey) && (issuedForms.get(formKey) ??
-        Object.keys(published).sort().find(other => other !== cid && published[other].formKey === formKey));
+        Object.keys(published).sort().find(other => other !== cid && published[other].formKey === formKey) ??
+        [...receipts].find(([, r]) => r.formKey === formKey)?.[0]);
       let judged;
       try {
         judged = await judge(dir, today, cands.get(cid), cid);
@@ -398,7 +406,7 @@ async function main() {
       const { why, draft } = judged;
       if (why) continue;
       if (sameForm) {
-        console.error(`${cid}: not publishable, a copy of the same form, ${sameForm}, was ${published[sameForm] ? "published in this run" : "issued in this list"}`);
+        console.error(`${cid}: not publishable, a copy of the same form, ${sameForm}, was ${published[sameForm] ? "published in this run" : whereRecorded(sameForm)}`);
         held[cid] = { duplicates: sameForm, fingerprint: draftFingerprint(draft.event) };
         continue;
       }
@@ -450,7 +458,7 @@ async function main() {
       ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, ...nonEmpty(sent.source) ? { source: sent.source } : {} };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     // The reservation becomes a receipt, saved to the shared ledger by the next issued-save: until the
-    // calendar feed shows the event, later runs hold back its occurrence by it.
+    // receipt expires, later runs hold back its occurrence, revisions and form copies by it.
     const { run: issuedBy = path.basename(dir), issuedAt = sent.issuedAt } = isObject(ledger[key]) ? ledger[key] : {};
     ledger[key] = { run: issuedBy, id, fingerprint, summary: sent.summary, startTime: sent.startTime, source: sent.source,
       issuedAt, ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, eventId: extra, createdAt: published[id].at };

@@ -17,12 +17,18 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  addPageEvidence, draftFingerprint, formKeyOf, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
+  addPageEvidence, addReceiptsToCalendar, draftFingerprint, formKeyOf, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
 } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
 import { judge, readPublished } from "./gate.mjs";
 
 const readJson = async (dir, filename) => JSON.parse(await readFile(path.join(dir, filename), "utf8"));
+// This run's copy of the issued ledger (skips.sh issued-load), {} when there is none yet.
+const readLedgerOf = async dir => {
+  const ledger = await readJson(dir, "issued.json").catch(err => { if (err.code === "ENOENT") return {}; throw err; });
+  if (ledger === null || typeof ledger !== "object" || Array.isArray(ledger)) throw new Error(`${path.join(dir, "issued.json")}: is not a JSON object`);
+  return ledger;
+};
 const writeJson = (dir, filename, data) => writeFile(path.join(dir, filename), JSON.stringify(data, null, 2));
 
 // Rebuild the private pathname from the record, never from a link or a draft supplied to the gate.
@@ -141,7 +147,11 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 
   if (picked.length) {
     // Submissions are accepted up to 365 days ahead. The public listing has a shorter window.
-    const { byDay, bySource, byForm } = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
+    const calendar = await readCalendar(today, { daysAhead: 366, maxPerSeries: 10000 });
+    // Receipts on this run's copy of the issued ledger (creates recorded by earlier runs) count as on the
+    // calendar, as they do for collect.mjs and publish-list: this read of the feed may not show them yet.
+    addReceiptsToCalendar(calendar, await readLedgerOf(dir));
+    const { byDay, bySource, byForm } = calendar;
     // etag: the stored version this run read. `done` deletes the record only if it is still that version.
     for (const { submission, etag } of picked) {
       run.candidates.push({ ...await candidateOf(submission, byDay, bySource, byForm), etag });

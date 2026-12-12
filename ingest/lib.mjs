@@ -103,13 +103,6 @@ export async function readCalendar(today, options) {
     if (!byDay.has(day)) byDay.set(day, []);
     byDay.get(day).push({ title: e.title, location: e.location, source: src });
   }
-  // occurrences: occurrenceOf(source, local start) of every event, the listing's expanded repeats and each
-  // event's own first start, so pruneReceipts can tell a recorded create the feed now shows.
-  const occurrences = new Set();
-  for (const e of existing) {
-    const occ = occurrenceOf(sourceOf(e.description), e.allDay ? e.start : localStart(new Date(e.start)));
-    if (occ) occurrences.add(occ);
-  }
   // source -> its events on every day, so an edit that moved the date still finds the published version.
   // byForm: the same, by submission form key (formKeyOf), so a copy of the form finds the published one.
   const bySource = new Map();
@@ -121,8 +114,6 @@ export async function readCalendar(today, options) {
     if (!src) continue;
     const day = ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate());
     const entry = { day, title: ev.summary || "", location: ev.location || "", source: src };
-    const occ = occurrenceOf(src, ev.startDate.isDate ? day : localStart(ev.startDate.toJSDate()));
-    if (occ) occurrences.add(occ);
     if (!bySource.has(src)) bySource.set(src, []);
     bySource.get(src).push(entry);
     const form = formOf(ev.description || "");
@@ -131,34 +122,29 @@ export async function readCalendar(today, options) {
       byForm.get(form).push(entry);
     }
   }
-  return { existing, known, byDay, bySource, byForm, occurrences };
+  return { existing, known, byDay, bySource, byForm };
 }
-
-const madridDay = new Intl.DateTimeFormat("en-CA", { timeZone: TZ });
-const madridTime = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-// "YYYY-MM-DDTHH:MM" in La Garriga time, the form of a draft's startTime to the minute.
-const localStart = d => `${madridDay.format(d)}T${madridTime.format(d)}`;
 
 // One occurrence: a source key and a start time (to the minute; an all-day start is its date), or null.
 export const occurrenceOf = (source, startTime) =>
   typeof source === "string" && source.trim() !== "" && typeof startTime === "string" ? `${sourceKey(source)}|${startTime.slice(0, 16)}` : null;
 
-// Receipts on the issued ledger (gate.mjs record): a create that succeeded, kept on the shared ledger
-// until the calendar feed shows it, so a later run whose feed snapshot lags does not list it again.
-// A receipt is pruned once a calendar snapshot holds its occurrence, once its day has passed, or
-// RECEIPT_DAYS after it was recorded, far longer than any feed cache (the public iCal feed and the
-// site's CDN cache are about 15 minutes).
+// Receipts on the issued ledger (gate.mjs record): a create that succeeded, kept on the shared ledger so
+// that a later run whose calendar snapshot lags does not list it again. A receipt is pruned only once its
+// day has passed or RECEIPT_DAYS after it was recorded, far longer than any feed cache (the public iCal
+// feed and the site's CDN cache are about 15 minutes), never because a calendar snapshot shows the event:
+// two reads of the feed in one run (collect, then the submission pull) or in two runs may disagree, and
+// a receipt dropped on the strength of one read would be missing when another read lags.
 export const RECEIPT_DAYS = 7;
 export const isReceipt = e => e !== null && typeof e === "object" && e.createdAt !== undefined;
 
 // { ledger, pruned: [{ key, why }] }: the ledger without the receipts that are no longer needed.
-// onCalendar: a Set of occurrenceOf keys (readCalendar's occurrences). Reservations are never touched.
-export function pruneReceipts(ledger, onCalendar, today, now = Date.now()) {
+// Reservations are never touched.
+export function pruneReceipts(ledger, today, now = Date.now()) {
   const out = {};
   const pruned = [];
   for (const [key, e] of Object.entries(ledger)) {
     const why = !isReceipt(e) ? null
-      : onCalendar.has(occurrenceOf(e.source, e.startTime)) ? "on the calendar"
       : e.startTime.slice(0, 10) < today ? "its day has passed"
       : now - Date.parse(e.createdAt) > RECEIPT_DAYS * 864e5 ? `recorded more than ${RECEIPT_DAYS} days ago`
       : null;
@@ -180,6 +166,25 @@ export function addReceiptsToKnown(known, ledger) {
     known.get(k).get(day).add(e.startTime.length > 10 ? e.startTime.slice(11, 16) : "all");
   }
   return known;
+}
+
+// Adds every receipt to the submission pull's calendar index (readCalendar's byDay, bySource, byForm),
+// as the feed would show the event once it catches up: a revision or a copy of the same form then finds
+// a create an earlier run recorded, and so does the recorded submission itself.
+export function addReceiptsToCalendar({ byDay, bySource, byForm }, ledger) {
+  for (const e of Object.values(ledger)) {
+    if (!isReceipt(e)) continue;
+    const day = e.startTime.slice(0, 10);
+    const entry = { day, title: e.summary, location: "", source: e.source };
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push({ title: e.summary, location: "", source: e.source });
+    if (!bySource.has(e.source)) bySource.set(e.source, []);
+    bySource.get(e.source).push(entry);
+    if (typeof e.formKey === "string" && e.formKey) {
+      if (!byForm.has(e.formKey)) byForm.set(e.formKey, []);
+      byForm.get(e.formKey).push(entry);
+    }
+  }
 }
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };

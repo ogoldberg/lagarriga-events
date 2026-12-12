@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import https from "node:https";
 import dns from "node:dns";
 import { syncBuiltinESMExports } from "node:module";
@@ -1087,4 +1087,91 @@ test("done keeps a submission whose skip draft has no reason, naming the file, a
   const logged = errors.mock.calls.map(call => call.arguments.join(" "));
   for (const s of items.slice(0, 3))
     assert.ok(logged.some(line => line.includes(path.join(dir, "drafts", `${s.id}.json`)) && /skip without a reason/.test(line)), logged.join("\n"));
+});
+
+// Round 17: receipts on the shared ledger (creates an earlier run recorded) count as published for
+// revisions and copies of the same form, wherever they moved the date, and survive a calendar snapshot
+// that shows the event while a later snapshot in the same run does not.
+const receiptOf = (s, draft, run = "earlier-run") => {
+  const fingerprint = draftFingerprint(draft);
+  const at = new Date(Date.now() - 3600e3).toISOString();
+  return { [`${run}|${s.id}|${fingerprint}`]: { run, id: s.id, fingerprint, summary: draft.summary, startTime: draft.startTime,
+    source: `submission:${s.id}`, issuedAt: at, ...s.idempotencyId ? { formKey: formKeyOf(s.idempotencyId) } : {},
+    eventId: `calendar-${s.id.slice(-1)}`, createdAt: at } };
+};
+
+test("a fresh run holds a moved revision, and a moved copy from another IP, of a submission an earlier run recorded", async t => {
+  const a = { ...submission(1), idempotencyId: "shared-key" };
+  // Trial 1: the visitor moved A's date (same pathname, a new id revising A).
+  const revision = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  // Trial 2: a copy of A's form from another IP, moved to another day; it revises only its own earlier id.
+  const copy = { ...submission(2), idempotencyId: "shared-key", ipHash: "998877665544" };
+  const movedCopy = { ...copy, id: "sub-20261211-0000000f", date: "2026-12-14", revises: [copy.id] };
+  // Trial 3: a revision of a record without a form key: only its revises list ties it to A's receipt.
+  const legacy = submission(3);
+  const legacyRevision = { ...legacy, id: "sub-20261211-0000000d", date: "2026-12-15", revises: [legacy.id] };
+  for (const [label, earlier, later] of [["revision", a, revision], ["moved copy", a, movedCopy], ["revision without a form key", legacy, legacyRevision]]) {
+    const dir = await runDir(t);
+    // The earlier run published it and saved its receipt; this run's issued-load brought it.
+    await writeFile(path.join(dir, "issued.json"), JSON.stringify(receiptOf(earlier, submissionEvent(earlier))));
+    // Staged without any calendar evidence (the feed has not caught up): only the gate can hold it.
+    await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today }, candidates: [await pulled(later)] }));
+    await approveIn(dir, later);
+    const result = gate("publish-list", dir);
+    assert.deepEqual(JSON.parse(result.stdout), [], label);
+    assert.match(result.stderr, new RegExp(`${later.id}: .*earlier-run/${earlier.id}.*earlier run`), label);
+  }
+});
+
+test("pull gives a revision, and a copy of the same form, the earlier run's receipt as calendar evidence", async t => {
+  const a = { ...submission(1), idempotencyId: "shared-key" };
+  const revision = { ...a, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [a.id] };
+  const movedCopy = { ...submission(2), idempotencyId: "shared-key", ipHash: "998877665544", id: "sub-20261211-0000000f",
+    date: "2026-12-14", revises: ["sub-20261211-00000002"] };
+  for (const later of [revision, movedCopy]) {
+    const dir = await runDir(t);
+    await writeFile(path.join(dir, "issued.json"), JSON.stringify(receiptOf(a, submissionEvent(a))));
+    versionedStore([later]);
+    stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+    t.mock.method(globalThis, "fetch", async () => emptyFeed());
+    await pull(dir, 15, store, today);
+    const staged = (await json(dir, "candidates.json")).candidates.find(c => c.id === later.id);
+    assert.deepEqual(staged.revisedOnCalendar.map(e => [e.source, e.day]), [[`submission:${a.id}`, today]], later.id);
+  }
+});
+
+test("a receipt survives a collect whose calendar snapshot shows the event when the pull's snapshot does not", async t => {
+  const { addDays: plusDays, todayMadrid: madridToday } = await import("./lib.mjs");
+  // collect.mjs works on the real date; so does this run.
+  const day = madridToday();
+  const a = { ...submission(1, plusDays(day, 2)), idempotencyId: "snapshot-key" };
+  const sent = { ...submissionEvent(a), description: submissionEvent(a).description.replace(`added: ${today}`, `added: ${day}`) };
+  const dir = await runDir(t);
+  await rm(path.join(dir, "candidates.json"));
+  await writeFile(path.join(dir, "issued.json"), JSON.stringify(receiptOf(a, sent)));
+  // Collect's calendar read shows A (the earlier run's create, 00:00 Madrid); no town-hall source answers.
+  const feedFile = path.join(dir, "..", "feed.ics");
+  await writeFile(feedFile, ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:a",
+    `DTSTART;TZID=Europe/Madrid:${a.date.replaceAll("-", "")}T000000`, `DTEND;TZID=Europe/Madrid:${a.date.replaceAll("-", "")}T010000`,
+    `SUMMARY:${sent.summary}`, `DESCRIPTION:${sent.description.replaceAll("\n", "\\n")}`, "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"));
+  const preload = path.join(dir, "..", "fetch-stub.mjs");
+  await writeFile(preload, `import { readFileSync } from "node:fs";
+globalThis.fetch = async url => String(url).includes("calendar.google.com")
+  ? new Response(readFileSync(${JSON.stringify(feedFile)}, "utf8")) : new Response("no", { status: 404 });\n`);
+  const collect = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, fileURLToPath(new URL("./collect.mjs", import.meta.url)),
+    "--max", "30", "--out", dir], { encoding: "utf8" });
+  assert.equal(collect.status, 0, collect.stderr);
+  // The pull's own calendar read lags: A is not on it. Its Blob is still pending (an earlier cleanup failed).
+  versionedStore([a]);
+  stubs.del = async pathname => assert.fail(`${pathname} must not be deleted`);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  await pull(dir, 15, store, day);
+  assert.ok((await json(dir, "candidates.json")).candidates.some(c => c.id === a.id));
+  await mkdir(path.join(dir, "reviews"), { recursive: true });
+  await writeFile(path.join(dir, "drafts", `${a.id}.json`), JSON.stringify({ id: a.id, decision: "add", event: sent }));
+  await writeFile(path.join(dir, "reviews", `${a.id}.json`), JSON.stringify({ id: a.id, verdict: "APPROVE", fingerprint: draftFingerprint(sent) }));
+  const result = spawnSync(process.execPath, [GATE, "publish-list", dir], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), [], "A is listed a second time");
+  assert.ok(Object.values(await json(dir, "issued.json")).some(e => e.id === a.id && e.createdAt), "the receipt is still on the run's ledger");
 });

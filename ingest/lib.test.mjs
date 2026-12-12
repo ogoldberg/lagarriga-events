@@ -422,7 +422,7 @@ test("checkDraft refuses a town-hall draft whose stray form line the calendar in
   }
 });
 
-// Round 16: receipts of recorded creates stay on the shared ledger until the calendar shows them.
+// Round 16: receipts of recorded creates stay on the shared ledger (round 17: until their day or horizon passes).
 const receiptUrl = "https://www.ametlla.cat/actualitat/agenda/varietes-show.html";
 const receiptLedger = createdAt => ({
   "A|x|ff": { run: "A", id: "x", fingerprint: "ff", summary: "Show | Espectacle | Espectáculo", startTime: "2026-12-12T17:00:00",
@@ -434,43 +434,31 @@ const receiptLedger = createdAt => ({
     source: receiptUrl.replace("varietes-show", "talk"), issuedAt: createdAt },
 });
 
-test("a receipt is kept while the calendar snapshot lacks its event, and pruned once the snapshot has it", async (t) => {
+test("a receipt is kept whatever a calendar snapshot shows: pruning never depends on one read of the feed", async (t) => {
   const now = Date.parse("2026-12-11T12:00:00Z");
   const ledger = receiptLedger(new Date(now - 3600e3).toISOString());
-  const feed = events => new Response(["BEGIN:VCALENDAR", "VERSION:2.0", ...events, "END:VCALENDAR", ""].join("\r\n"));
-  // An empty snapshot (the feed has not caught up yet): every receipt stays.
-  t.mock.method(globalThis, "fetch", async () => feed([]));
-  const empty = await readCalendar("2026-12-11");
-  assert.equal(empty.occurrences.size, 0);
-  const kept = pruneReceipts(ledger, empty.occurrences, "2026-12-11", now);
-  assert.deepEqual(kept.ledger, ledger);
-  assert.deepEqual(kept.pruned, []);
-  // The feed now has x (17:00 Madrid is 16:00 UTC) and y (all day): both receipts go, the reservation stays.
-  t.mock.method(globalThis, "fetch", async () => feed([
+  // The feed has x (17:00 Madrid is 16:00 UTC) and y (all day); a later read in the same run may not.
+  t.mock.method(globalThis, "fetch", async () => new Response(["BEGIN:VCALENDAR", "VERSION:2.0",
     "BEGIN:VEVENT", "UID:x", "DTSTART:20261212T160000Z", "DTEND:20261212T170000Z", "SUMMARY:Show",
     `DESCRIPTION:[meta]\\nsource: ${receiptUrl}`, "END:VEVENT",
     "BEGIN:VEVENT", "UID:y", "DTSTART;VALUE=DATE:20261213", "DTEND;VALUE=DATE:20261214", "SUMMARY:Fair",
-    "DESCRIPTION:[meta]\\nsource: submission:sub-20261211-0000000a", "END:VEVENT",
-  ]));
-  const full = await readCalendar("2026-12-11");
-  assert.ok(full.occurrences.has(occurrenceOf(receiptUrl, "2026-12-12T17:00:00")), [...full.occurrences].join(", "));
-  const pruned = pruneReceipts(ledger, full.occurrences, "2026-12-11", now);
-  assert.deepEqual(Object.keys(pruned.ledger), ["A|z|dd"]);
-  assert.deepEqual(pruned.pruned.map(p => p.key).sort(), ["A|x|ff", "A|y|ee"]);
-  // The same source at another time is another occurrence: the receipt stays.
-  const moved = pruneReceipts({ "A|x|ff": { ...ledger["A|x|ff"], startTime: "2026-12-12T18:00:00" } }, full.occurrences, "2026-12-11", now);
-  assert.deepEqual(Object.keys(moved.ledger), ["A|x|ff"]);
+    "DESCRIPTION:[meta]\\nsource: submission:sub-20261211-0000000a", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")));
+  const calendar = await readCalendar("2026-12-11");
+  assert.equal(calendar.bySource.get(receiptUrl).length, 1);
+  const kept = pruneReceipts(ledger, "2026-12-11", now);
+  assert.deepEqual(kept.ledger, ledger);
+  assert.deepEqual(kept.pruned, []);
 });
 
 test("a receipt older than the horizon, or for a day already past, is pruned without the calendar showing it", () => {
   const now = Date.parse("2026-12-11T12:00:00Z");
   assert.ok(RECEIPT_DAYS >= 7);
   const young = receiptLedger(new Date(now - (RECEIPT_DAYS * 24 - 1) * 3600e3).toISOString());
-  assert.deepEqual(Object.keys(pruneReceipts(young, new Set(), "2026-12-11", now).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
+  assert.deepEqual(Object.keys(pruneReceipts(young, "2026-12-11", now).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
   const old = receiptLedger(new Date(now - (RECEIPT_DAYS * 24 + 1) * 3600e3).toISOString());
-  assert.deepEqual(Object.keys(pruneReceipts(old, new Set(), "2026-12-11", now).ledger), ["A|z|dd"]);
+  assert.deepEqual(Object.keys(pruneReceipts(old, "2026-12-11", now).ledger), ["A|z|dd"]);
   // On 2026-12-13 the x receipt (2026-12-12) is for a past day; y (that day) stays.
-  assert.deepEqual(Object.keys(pruneReceipts(young, new Set(), "2026-12-13", now).ledger).sort(), ["A|y|ee", "A|z|dd"]);
+  assert.deepEqual(Object.keys(pruneReceipts(young, "2026-12-13", now).ledger).sort(), ["A|y|ee", "A|z|dd"]);
 });
 
 test("receipts count as on the calendar for the collector, by source page, day and start time", () => {

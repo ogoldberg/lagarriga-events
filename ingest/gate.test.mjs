@@ -961,3 +961,56 @@ test("new-run allocates a fresh run directory atomically, with a random suffix, 
     await rm(root, { recursive: true, force: true });
   }
 });
+
+// Round 17.
+
+test("may-send refuses when only the saved-ledger fetch fails, after the lease check succeeded", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    // The lease check's fetch (the first) works; the saved ledger's fetch (the second) fails. This run's
+    // own copy holds the reservation, so only the remote read can refuse.
+    const count = path.join(root, "fetch-count");
+    const secondFails = { ...await fakeGit(root), FAKE_GIT_FAIL_FETCH_FROM: "2", FAKE_GIT_COUNT: count };
+    const refused = gate("may-send", a, "x", entry.fingerprint, secondFails);
+    assert.equal(refused.status, 1, refused.stderr);
+    // A second fetch ran: the lease check passed, and the refusal is the saved ledger's.
+    assert.equal(await readFile(count, "utf8").then(s => s.trim()), "2");
+    assert.match(refused.stderr, /cannot read the saved ledger/);
+    assert.match(refused.stderr, /do not send/);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("may-send refuses a listed entry with a live lease when the saved ledger holds its receipt", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    // The saved reservation became a receipt (the same issue time), while this run's listed.json and
+    // published.json know nothing of it: every local check passes, and only the saved receipt refuses.
+    const ledger = await ledgerIn(a);
+    const key = `A|x|${entry.fingerprint}`;
+    ledger[key] = { ...ledger[key], eventId: "calendar-x", createdAt: new Date().toISOString() };
+    await writeFile(path.join(a, "issued.json"), JSON.stringify(ledger));
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(await readFile(path.join(a, "published.json"), "utf8").catch(() => null), null);
+    const refused = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(refused.status, 1, refused.stderr);
+    assert.match(refused.stderr, /recorded as created on the saved ledger \(calendar event calendar-x\)/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

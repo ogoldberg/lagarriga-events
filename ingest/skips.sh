@@ -35,7 +35,9 @@
 # Works in any clone (shallow, single-branch): every read fetches the branch into a new ref of its own and
 # reads the commit that fetch brought, never a ref an earlier command left behind, and it never checks
 # anything out. A failed fetch is an error (exit non-zero, nothing read or written), not an empty ledger or
-# an old copy. Exit 0 on success.
+# an old copy, and so is a commit whose files cannot be read (never taken for one without a lease or a
+# ledger). A write whose commit cannot be made pushes nothing and exits non-zero: the branch is untouched.
+# Exit 0 on success.
 set -euo pipefail
 
 REMOTE=${SKIPS_REMOTE:-origin}
@@ -67,27 +69,63 @@ fetch_state() {
   echo "$commit"
 }
 
-# Writes file $2 of commit $1 to $3, or {} when there is no commit or it has no such file.
-state_file() {
-  if [ -n "$1" ] && git cat-file -e "$1:$2" 2>/dev/null; then git show "$1:$2" > "$3"; else echo '{}' > "$3"; fi
+# Exit 0 when commit $1 has file $2, 1 when it has not (or $1 is empty), 2 when its tree cannot be read.
+has_file() {
+  local names
+  [ -n "$1" ] || return 1
+  names=$(git ls-tree --name-only "$1") || { echo "skips.sh: cannot read the tree of commit $1" >&2; return 2; }
+  printf '%s\n' "$names" | grep -qxF -- "$2"
 }
 
-# Prints the path of a file holding commit $1's run lease, or nothing when it has none.
-lease_of() {
-  if [ -n "$1" ] && git cat-file -e "$1:$LOCK" 2>/dev/null; then local f; f=$(mktemp); git show "$1:$LOCK" > "$f"; echo "$f"; fi
+# Writes file $2 of commit $1 to $3, or {} when there is no commit or it has no such file. Returns 1 when
+# the commit or the file cannot be read: a read error is never taken for an absent file (which would
+# save an empty ledger over the real one).
+state_file() {
+  local code=0
+  has_file "$1" "$2" || code=$?
+  case $code in
+    0) git show "$1:$2" > "$3" || { echo "skips.sh: cannot read $2 of commit $1" >&2; return 1; } ;;
+    1) echo '{}' > "$3" || return 1 ;;
+    *) return 1 ;;
+  esac
 }
+
+# Prints the path of a file holding commit $1's run lease, or nothing when it has none; returns 1 when
+# it cannot be read. Call it as `var=$(lease_of ...)`, a plain assignment, so that errexit sees a failure.
+lease_of() {
+  local code=0 f
+  has_file "$1" "$LOCK" || code=$?
+  case $code in
+    0) { f=$(mktemp) && git show "$1:$LOCK" > "$f"; } || { echo "skips.sh: cannot read $LOCK of commit $1" >&2; return 1; }
+       echo "$f" ;;
+    1) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+push_fail() { echo "skips.sh: cannot make the commit ($1); nothing pushed, $BRANCH is unchanged" >&2; }
 
 # Pushes one commit on top of parent $1 (may be empty) holding skips.json from $2, issued.json from $3 and,
-# when $4 is not empty, run-lock.json from $4; message $5. Returns 1 when the push is refused.
+# when $4 is not empty, run-lock.json from $4; message $5. Sets pushed to the new commit. Returns 1 when
+# the push is refused and 2 when the commit could not be made (nothing pushed). Callers test its status
+# (`push_state ... || code=$?`), which turns errexit off inside it, so every step checks its own result:
+# an empty commit name would make the push a deletion of the branch.
 push_state() {
-  local parent=$1 skips_blob issued_blob lock_entry='' tree commit
-  skips_blob=$(git hash-object -w "$2")
-  issued_blob=$(git hash-object -w "$3")
-  [ -z "$4" ] || lock_entry=$(printf '100644 blob %s\t%s\n' "$(git hash-object -w "$4")" "$LOCK")
-  tree=$(printf '100644 blob %s\tissued.json\n%s%s100644 blob %s\tskips.json\n' "$issued_blob" "$lock_entry" "${lock_entry:+$'\n'}" "$skips_blob" | git mktree)
+  local parent=$1 skips_blob issued_blob lock_blob='' tree commit
+  pushed=''
+  skips_blob=$(git hash-object -w "$2") && [ -n "$skips_blob" ] || { push_fail "storing $2"; return 2; }
+  issued_blob=$(git hash-object -w "$3") && [ -n "$issued_blob" ] || { push_fail "storing $3"; return 2; }
+  if [ -n "$4" ]; then lock_blob=$(git hash-object -w "$4") && [ -n "$lock_blob" ] || { push_fail "storing $4"; return 2; }; fi
+  tree=$({
+    printf '100644 blob %s\tissued.json\n' "$issued_blob"
+    [ -z "$lock_blob" ] || printf '100644 blob %s\t%s\n' "$lock_blob" "$LOCK"
+    printf '100644 blob %s\tskips.json\n' "$skips_blob"
+  } | git mktree) && [ -n "$tree" ] || { push_fail "git mktree"; return 2; }
   export GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-Agenda La Garriga ingester}" GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-ingester@agendalagarriga.org}"
   export GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-$GIT_AUTHOR_NAME}" GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-$GIT_AUTHOR_EMAIL}"
-  commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$5")
+  commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$5") && [ -n "$commit" ] || { push_fail "git commit-tree"; return 2; }
+  # Push only a commit made here, never an empty or other name.
+  [ "$(git cat-file -t "$commit" 2>/dev/null)" = commit ] || { push_fail "git commit-tree gave no commit"; return 2; }
   git push --quiet "$REMOTE" "$commit:refs/heads/$BRANCH" || return 1
   pushed=$commit
 }
@@ -114,7 +152,9 @@ require_lease() {
   local run_dir
   run_dir=$(dirname "$2")
   [ -s "$run_dir/$LOCK" ] || { echo "skips.sh: $run_dir holds no lease (run lock-acquire first); nothing saved" >&2; exit 1; }
-  if ! lease_is_mine "$(lease_of "$1")" "$run_dir/$LOCK" 0; then
+  local lease
+  lease=$(lease_of "$1") || { echo "skips.sh: cannot read the saved lease; nothing saved" >&2; exit 1; }
+  if ! lease_is_mine "$lease" "$run_dir/$LOCK" 0; then
     echo "skips.sh: this run does not hold the lease; nothing saved. The run makes no more shared writes." >&2
     exit 1
   fi
@@ -147,8 +187,12 @@ case "$cmd" in
     if [ "$added" = 0 ] && [ -n "$parent" ]; then echo "skips.sh: no new skips"; exit 0; fi
     issued=$(mktemp)
     state_file "$parent" issued.json "$issued"
-    if ! push_state "$parent" "$merged" "$issued" "$(lease_of "$parent")" "Ingest skips $(date +%F): $added new"; then
-      echo "skips.sh: the push was refused ($BRANCH changed meanwhile); nothing saved" >&2
+    lease=$(lease_of "$parent")
+    code=0
+    push_state "$parent" "$merged" "$issued" "$lease" "Ingest skips $(date +%F): $added new" || code=$?
+    if [ "$code" != 0 ]; then
+      [ "$code" != 1 ] || echo "skips.sh: the push was refused ($BRANCH changed meanwhile)" >&2
+      echo "skips.sh: nothing saved" >&2
       exit 1
     fi
     echo "skips.sh: saved $added new skips"
@@ -175,8 +219,12 @@ case "$cmd" in
     if [ -n "$parent" ] && cmp -s "$old" "$file"; then echo "skips.sh: issued ledger unchanged"; exit 0; fi
     skips=$(mktemp)
     state_file "$parent" skips.json "$skips"
-    if ! push_state "$parent" "$skips" "$file" "$(lease_of "$parent")" "Ingest issued $(date +%F): $n entries"; then
-      echo "skips.sh: the push was refused ($BRANCH moved since issued-load); nothing saved. Create nothing from this list." >&2
+    lease=$(lease_of "$parent")
+    code=0
+    push_state "$parent" "$skips" "$file" "$lease" "Ingest issued $(date +%F): $n entries" || code=$?
+    if [ "$code" != 0 ]; then
+      [ "$code" != 1 ] || echo "skips.sh: the push was refused ($BRANCH moved since issued-load)" >&2
+      echo "skips.sh: nothing saved. Create nothing from this list." >&2
       exit 1
     fi
     echo "$pushed" > "$file.base"
@@ -208,8 +256,11 @@ case "$cmd" in
       fs.writeFileSync(out, JSON.stringify(lease, null, 1) + "\n");' "$current" "$run_dir" "$LEASE_HOURS" "$new"
     skips=$(mktemp); state_file "$parent" skips.json "$skips"
     issued=$(mktemp); state_file "$parent" issued.json "$issued"
-    if ! push_state "$parent" "$skips" "$issued" "$new" "Ingest run lease: $(basename "$run_dir")"; then
-      echo "skips.sh: the lease push was refused (another run changed $BRANCH meanwhile); this run stops and publishes nothing" >&2
+    code=0
+    push_state "$parent" "$skips" "$issued" "$new" "Ingest run lease: $(basename "$run_dir")" || code=$?
+    if [ "$code" != 0 ]; then
+      [ "$code" != 1 ] || echo "skips.sh: the lease push was refused (another run changed $BRANCH meanwhile)" >&2
+      echo "skips.sh: no lease taken; this run stops and publishes nothing" >&2
       exit 1
     fi
     cp "$new" "$run_dir/$LOCK"
@@ -219,16 +270,21 @@ case "$cmd" in
     [ -s "$file/$LOCK" ] || { echo "skips.sh: $file holds no lease (run lock-acquire first)" >&2; exit 1; }
     margin=${3:-0}
     parent=$(fetch_state)
-    lease_is_mine "$(lease_of "$parent")" "$file/$LOCK" "$margin"
+    lease=$(lease_of "$parent")
+    lease_is_mine "$lease" "$file/$LOCK" "$margin"
     ;;
   lock-release)
     [ -s "$file/$LOCK" ] || { echo "skips.sh: $file holds no lease; nothing released" >&2; exit 1; }
     parent=$(fetch_state)
-    if ! lease_is_mine "$(lease_of "$parent")" "$file/$LOCK" 0; then echo "skips.sh: nothing released" >&2; exit 1; fi
+    lease=$(lease_of "$parent")
+    if ! lease_is_mine "$lease" "$file/$LOCK" 0; then echo "skips.sh: nothing released" >&2; exit 1; fi
     skips=$(mktemp); state_file "$parent" skips.json "$skips"
     issued=$(mktemp); state_file "$parent" issued.json "$issued"
-    if ! push_state "$parent" "$skips" "$issued" "" "Ingest run lease released: $(basename "$file")"; then
-      echo "skips.sh: the release push was refused; the lease expires on its own" >&2
+    code=0
+    push_state "$parent" "$skips" "$issued" "" "Ingest run lease released: $(basename "$file")" || code=$?
+    if [ "$code" != 0 ]; then
+      [ "$code" != 1 ] || echo "skips.sh: the release push was refused" >&2
+      echo "skips.sh: nothing released; the lease expires on its own" >&2
       exit 1
     fi
     echo "skips.sh: lease released"

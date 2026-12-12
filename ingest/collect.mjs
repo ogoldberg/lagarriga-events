@@ -15,7 +15,8 @@
 //
 // Receipts on DIR/issued.json (this run's copy of the issued ledger, from `skips.sh issued-load`): a
 // create an earlier run recorded counts as on the calendar even when the feed does not show it yet.
-// Receipts the feed now shows (or past their day or RECEIPT_DAYS old) are pruned from DIR/issued.json;
+// Receipts past their day or RECEIPT_DAYS old are pruned from DIR/issued.json (never because this
+// calendar read shows them: the submission pull and the gate still need them if a later read lags);
 // the run's next issued-save stores that.
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -51,11 +52,11 @@ async function main() {
   const { sources } = JSON.parse(await readFile(path.join(HERE, "sources.json"), "utf8"));
   const skips = skipsFile ? JSON.parse(await readFile(skipsFile, "utf8")) : {};
 
-  const { existing, known, byDay, occurrences } = await readCalendar(today);
+  const { existing, known, byDay } = await readCalendar(today);
   const ledgerFile = path.join(outDir, "issued.json");
   const ledger = JSON.parse(await readFile(ledgerFile, "utf8").catch(err => { if (err.code === "ENOENT") return "{}"; throw err; }));
   if (ledger === null || typeof ledger !== "object" || Array.isArray(ledger)) throw new Error(`${ledgerFile}: is not a JSON object`);
-  const { ledger: kept, pruned } = pruneReceipts(ledger, occurrences, today);
+  const { ledger: kept, pruned } = pruneReceipts(ledger, today);
   if (pruned.length) await writeFile(ledgerFile, JSON.stringify(kept, null, 2));
   addReceiptsToKnown(known, kept);
 
