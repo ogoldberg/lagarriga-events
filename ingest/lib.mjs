@@ -623,7 +623,7 @@ export async function readUnbrowser(post, src, { from, to, today }) {
       if (!/^https?:$/.test(url.protocol) || hostOf(url) !== host) { dropped.offHost++; continue; }
 
       const dateStart = event.dateStart;
-      const dateEnd = event.dateEnd ?? dateStart;
+      const dateEnd = (typeof event.dateEnd === "string" && !event.dateEnd.trim() ? dateStart : event.dateEnd) ?? dateStart;
       if (!unbrowserDate(dateStart) || !unbrowserDate(dateEnd) || dateEnd < dateStart) { dropped.badDate++; continue; }
 
       const title = typeof event.title === "string" ? event.title.trim().replace(/\s+/g, " ") : "";

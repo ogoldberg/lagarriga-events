@@ -400,6 +400,26 @@ test("readUnbrowser normalises event fields and counts invalid links, dates and 
   assert.deepEqual(items.dropped, { noUrl: 1, offHost: 3, badDate: 4, noTitle: 1 });
 });
 
+test("readUnbrowser keeps single-day events with an absent or blank end date", async () => {
+  for (const dateEnd of [undefined, null, "", " \t\n "]) {
+    const items = await readUnbrowser(async () => extracted([listedEvent({ dateEnd })]),
+      { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+    assert.equal(items.length, 1, `dateEnd: ${JSON.stringify(dateEnd)}`);
+    assert.deepEqual(items[0].dates, [session("2026-12-25")]);
+    assert.equal(items.dropped.badDate, 0);
+  }
+});
+
+test("readUnbrowser keeps events with blank times as untimed events", async () => {
+  for (const time of ["", " \t\n "]) {
+    const items = await readUnbrowser(async () => extracted([listedEvent({ timeStart: time, timeEnd: time })]),
+      { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+    assert.equal(items.length, 1);
+    assert.deepEqual(items[0].dates, [session("2026-12-25")]);
+    assert.equal(items.dropped.badDate, 0);
+  }
+});
+
 test("readUnbrowser keeps ongoing events and stops on a page wholly beyond the window", async () => {
   const ongoing = listedEvent({ dateStart: "2026-12-01", dateEnd: unbrowserWindow.from });
   const future = listedEvent({ dateStart: "2027-01-27" });
