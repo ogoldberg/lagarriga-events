@@ -36,7 +36,8 @@ adds town-hall events and approved visitor submissions to that calendar.
   already on the calendar (by `sourceKey`: host + DIBA numeric page id) or in the skip ledger, fetches pages.
   `submissions.mjs pull` appends private suggestions to that run (expired ones are deleted). `submissions.mjs done`
   removes suggestions after the publish step that were published (for their current approved draft), skipped
-  or rejected. A suggestion is never deleted because of another one's state: held duplicates (`held.json`)
+  or rejected, once its last receipt is 10 min old (`RECEIPT_HOLD_MS` in lib.mjs: the API creates no record 10 s after
+  receiving a request, so a request received earlier can no longer write). A suggestion is never deleted because of another one's state: held duplicates (`held.json`)
   and copies sent from another IP stay pending (rule at the top of `ingest/submissions.mjs`).
   Drafter sub-agents (`DRAFTER.md`) write `drafts/<id>.json`; separate fresh reviewer sub-agents (`REVIEWER.md`)
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
@@ -45,7 +46,7 @@ adds town-hall events and approved visitor submissions to that calendar.
   and so do issued-but-unreconciled creates (`issued.json`, via `skips.sh issued-load|issued-save`, each run's copy
   in its run dir): `publish-list` lists nothing while any is unresolved (`gate.mjs unresolved`); `issued-save` is
   refused if the branch moved since `issued-load`; each create needs `gate.mjs may-send` first (this run's
-  reservation on the saved ledger, within 2 h of issue); `record-failed` only accepts a failure 12 h after issue.
+  lease and its reservation in one fetched commit of the saved branch, within 2 h of issue); `record-failed` only accepts a failure 12 h after issue.
   A candidate with the source and start time of a recorded or listed create is held, whatever its id or title.
   `record` turns a reservation into a receipt on `issued.json` (eventId, createdAt): later runs treat it as on
   the calendar (collect, the submission pull and publish-list) whatever the feed shows. `collect.mjs` prunes a

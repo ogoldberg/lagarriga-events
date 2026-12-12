@@ -4,7 +4,7 @@ import ICAL from "ical.js";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { parseIcs } from "../api/events.js";
+import { parseIcs, withFeedZones } from "../api/events.js";
 
 export const TZ = "Europe/Madrid";
 export const CALENDAR_ID =
@@ -48,6 +48,19 @@ export const IDEMPOTENCY_ID = /^[A-Za-z0-9-]{8,64}$/;
 export const SUBMISSION_EVENT_FIELDS = ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"];
 export const sameSubmittedEvent = (a, b) => SUBMISSION_EVENT_FIELDS.every(key => a?.[key] === b?.[key]);
 export const submissionPath = (ipHash, idempotencyId) => `${SUBMISSIONS_PREFIX}${ipHash}/${idempotencyId}.json`;
+// Receipt order survives cleanup. api/submit.js orders requests with the same id by the time each was
+// received, against the receipt time the stored record carries (updatedAt, or receivedAt). Once cleanup
+// deletes that record, there is nothing left to compare with, so cleanup keeps it until no request
+// received before its last receipt can still create it again: the API creates no record once
+// SUBMIT_DEADLINE_MS have passed since a request was received (Vercel also stops the function at 10 s;
+// a write over an existing record is compared with it and needs no deadline), and cleanup deletes a
+// record only RECEIPT_HOLD_MS after its last receipt, far beyond that deadline.
+export const SUBMIT_DEADLINE_MS = 10_000;
+export const RECEIPT_HOLD_MS = 10 * 60_000;
+export const lastReceiptOf = record => Date.parse(record?.updatedAt ?? record?.receivedAt);
+// Whether cleanup may delete this stored version: false while an earlier request may still be in flight,
+// and for a record without a valid receipt time.
+export const receiptSettled = (record, now = Date.now()) => lastReceiptOf(record) + RECEIPT_HOLD_MS <= now;
 
 const UA = "AgendaLaGarriga-ingester (+https://agendalagarriga.org)";
 
@@ -107,12 +120,15 @@ export async function readCalendar(today, options) {
   // byForm: the same, by submission form key (formKeyOf), so a copy of the form finds the published one.
   const bySource = new Map();
   const byForm = new Map();
-  for (const ve of new ICAL.Component(ICAL.parse(feed)).getAllSubcomponents("vevent")) {
+  // The feed's own zones (withFeedZones), so a day is never read through a zone another feed left behind.
+  const days = withFeedZones(feed, comp => comp.getAllSubcomponents("vevent").map(ve => {
     const ev = new ICAL.Event(ve);
-    if (ev.component.getFirstPropertyValue("status") === "CANCELLED" || !ev.startDate) continue;
+    if (ev.component.getFirstPropertyValue("status") === "CANCELLED" || !ev.startDate) return null;
+    return { ev, day: ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate()) };
+  }).filter(Boolean));
+  for (const { ev, day } of days) {
     const src = sourceOf(ev.description || "");
     if (!src) continue;
-    const day = ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate());
     const entry = { day, title: ev.summary || "", location: ev.location || "", source: src };
     if (!bySource.has(src)) bySource.set(src, []);
     bySource.get(src).push(entry);
@@ -358,39 +374,47 @@ const pad = (n) => String(n).padStart(2, "0");
 const ymdOf = (t) => `${t.year}-${pad(t.month)}-${pad(t.day)}`;
 const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
 
-// iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time.
+// iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time: a UTC
+// time, or one in a zone the feed itself defines (withFeedZones), is an instant, shown as the wall time
+// Europe/Madrid has then (Intl, not a VTIMEZONE, so it never depends on a zone another feed left in
+// ical.js's process-wide registry). A floating time, or one in a zone the feed does not define, keeps
+// the wall time it was written with.
+const madridParts = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
 export function parseIcalFeed(text, { from, to }) {
-  const comp = new ICAL.Component(ICAL.parse(text));
-  for (const vtz of comp.getAllSubcomponents("vtimezone")) {
-    const tz = new ICAL.Timezone(vtz);
-    if (!ICAL.TimezoneService.has(tz.tzid)) ICAL.TimezoneService.register(tz);
-  }
-  const madrid = ICAL.TimezoneService.has(TZ) ? ICAL.TimezoneService.get(TZ) : null;
-  const local = (t) => (t.isDate || !madrid ? t : t.convertToZone(madrid));
-  const items = [];
-  for (const ve of comp.getAllSubcomponents("vevent")) {
-    const ev = new ICAL.Event(ve);
-    if (ve.getFirstPropertyValue("status") === "CANCELLED") continue;
-    const s = local(ev.startDate);
-    const e = ev.endDate ? local(ev.endDate) : s;
-    const dateStart = ymdOf(s);
-    if (dateStart < from || dateStart > to) continue;
-    // DTEND of an all-day event is the day after the last day.
-    const dateEnd = e.isDate ? addDays(ymdOf(e), -1) : ymdOf(e);
-    items.push({
-      title: decodeEntities(ev.summary || ""),
-      url: fixScheme(ve.getFirstPropertyValue("url") || ""),
-      feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
-      location: decodeEntities(ev.location || ""),
-      dates: [{
-        dateStart,
-        timeStart: s.isDate ? null : hmOf(s),
-        dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
-        timeEnd: e.isDate ? null : hmOf(e),
-      }],
-    });
-  }
-  return items;
+  return withFeedZones(text, (comp, feedZones) => {
+    const local = (t) => {
+      const id = t.zone && t.zone.tzid;
+      if (t.isDate || !(id === "UTC" || feedZones.has(id))) return { ymd: ymdOf(t), hm: t.isDate ? null : hmOf(t), isDate: t.isDate };
+      const p = Object.fromEntries(madridParts.formatToParts(t.toJSDate()).map(x => [x.type, x.value]));
+      return { ymd: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`, isDate: false };
+    };
+    const items = [];
+    for (const ve of comp.getAllSubcomponents("vevent")) {
+      const ev = new ICAL.Event(ve);
+      if (ve.getFirstPropertyValue("status") === "CANCELLED") continue;
+      const s = local(ev.startDate);
+      const e = ev.endDate ? local(ev.endDate) : s;
+      const dateStart = s.ymd;
+      if (dateStart < from || dateStart > to) continue;
+      // DTEND of an all-day event is the day after the last day.
+      const dateEnd = e.isDate ? addDays(e.ymd, -1) : e.ymd;
+      items.push({
+        title: decodeEntities(ev.summary || ""),
+        url: fixScheme(ve.getFirstPropertyValue("url") || ""),
+        feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
+        location: decodeEntities(ev.location || ""),
+        dates: [{
+          dateStart,
+          timeStart: s.hm,
+          dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
+          timeEnd: e.hm,
+        }],
+      });
+    }
+    return items;
+  });
 }
 
 // ---- Draft format check (FORMAT.md) -------------------------------------------------

@@ -14,16 +14,41 @@ const DAYS_BACK = 1; // keep today's earlier events
 const DAYS_AHEAD = 200; // about six months
 const MAX_PER_SERIES = 60;
 
-export function parseIcs(text, now = new Date(), { daysAhead = DAYS_AHEAD, maxPerSeries = MAX_PER_SERIES } = {}) {
+// Runs fn(comp, zones) with the feed's own VTIMEZONE definitions registered in ical.js's
+// process-wide registry, then puts the registry back as it was. zones is the set of TZIDs the feed
+// defines. A warm serverless process parses many feeds; without this, a zone an earlier feed defined
+// would still convert (and qualify for export) the times of a later feed that only names it.
+// fn must be synchronous: nothing else may run while the registry holds this feed's zones.
+export function withFeedZones(text, fn) {
+  const comp = new ICAL.Component(ICAL.parse(text));
+  const before = new Map();
+  try {
+    for (const vtz of comp.getAllSubcomponents("vtimezone")) {
+      const tz = new ICAL.Timezone(vtz);
+      if (!tz.tzid) continue;
+      if (!before.has(tz.tzid)) before.set(tz.tzid, ICAL.TimezoneService.has(tz.tzid) ? ICAL.TimezoneService.get(tz.tzid) : null);
+      ICAL.TimezoneService.register(tz);
+    }
+    const out = fn(comp, new Set(before.keys()));
+    if (out && typeof out.then === "function") throw new Error("withFeedZones needs a synchronous function");
+    return out;
+  } finally {
+    for (const [tzid, earlier] of before) {
+      if (earlier) ICAL.TimezoneService.register(earlier, tzid);
+      else ICAL.TimezoneService.remove(tzid);
+    }
+  }
+}
+
+export function parseIcs(text, now = new Date(), options = {}) {
+  // Google puts the Europe/Madrid rules in the feed; with them "18:30 Madrid" is read as 17:30 UTC in
+  // winter, not as 18:30 UTC.
+  return withFeedZones(text, (comp, feedZones) => expand(comp, feedZones, now, options));
+}
+
+function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = MAX_PER_SERIES }) {
   const from = new Date(now.getTime() - DAYS_BACK * 864e5);
   const to = new Date(now.getTime() + daysAhead * 864e5);
-  const comp = new ICAL.Component(ICAL.parse(text));
-  // Google puts the Europe/Madrid rules in the feed; register them so
-  // "18:30 Madrid" is read as 17:30 UTC in winter, not as 18:30 UTC.
-  for (const vtz of comp.getAllSubcomponents("vtimezone")) {
-    const tz = new ICAL.Timezone(vtz);
-    if (!ICAL.TimezoneService.has(tz.tzid)) ICAL.TimezoneService.register(tz);
-  }
   const vevents = comp.getAllSubcomponents("vevent");
 
   // Changed or cancelled single dates of a repeating event
@@ -47,12 +72,13 @@ export function parseIcs(text, now = new Date(), { daysAhead = DAYS_AHEAD, maxPe
     return set;
   };
   // The zone a timed series repeats in, so an export keeps its wall time across summer time:
-  // "UTC", or "Europe/Madrid" when the feed defines it. Anything else (floating, an undefined name,
-  // or another zone the feed defines, which calendar apps may not know) is null.
+  // "UTC", or "Europe/Madrid" when THIS feed defines it (feedZones, never a zone an earlier parse
+  // knew). Anything else (floating, an undefined name, or another zone the feed defines, which calendar
+  // apps may not know) is null.
   const zoneOf = (t) => {
     const id = t.zone && t.zone.tzid;
     if (id === "UTC") return "UTC";
-    return id === "Europe/Madrid" && ICAL.TimezoneService.has(id) ? id : null;
+    return id === "Europe/Madrid" && feedZones.has(id) ? id : null;
   };
   // The whole series, so a visitor can add every repeat, not one date. A timed series whose
   // zone is unknown has none: its exports could shift by an hour, so they add one date.

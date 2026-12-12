@@ -159,3 +159,49 @@ END:VEVENT`;
   assert.equal(madrid.length, 3);
   for (const e of madrid) assert.equal(e.series.tzid, "Europe/Madrid");
 });
+
+// Round 19: each parse judges zones by the feed it reads, never by what an earlier parse left in the
+// process (a warm serverless instance parses many feeds).
+const madridSeries = `BEGIN:VEVENT
+UID:warm@test
+DTSTART;TZID=Europe/Madrid:20261214T190000
+DTEND;TZID=Europe/Madrid:20261214T200000
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Choir | Coral | Coral
+END:VEVENT`;
+const bare = (events) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", ...events, "END:VCALENDAR"].join("\r\n");
+
+test("a warm process: a feed that references Europe/Madrid without defining it gets no series, after a feed that defined it", async () => {
+  const ICAL = (await import("ical.js")).default;
+  const first = parseIcs(feed([weekly]), now);
+  assert.ok(first.some((e) => e.series?.tzid === "Europe/Madrid"));
+  assert.equal(ICAL.TimezoneService.has("Europe/Madrid"), false, "a parse leaves no zone in the process registry");
+  const second = parseIcs(bare([madridSeries]), now);
+  assert.equal(second.length, 3);
+  for (const e of second) assert.equal(e.series, null);
+  // The feed that defines it still exports its series.
+  const third = parseIcs(feed([madridSeries]), now);
+  for (const e of third) assert.equal(e.series?.tzid, "Europe/Madrid");
+});
+
+test("each feed's own Europe/Madrid definition converts its times, not one an earlier feed registered", () => {
+  const wrong = `BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:STANDARD
+TZOFFSETFROM:+0500
+TZOFFSETTO:+0500
+TZNAME:XX
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE`;
+  const single = `BEGIN:VEVENT
+UID:one@test
+DTSTART;TZID=Europe/Madrid:20261215T183000
+DTEND;TZID=Europe/Madrid:20261215T193000
+SUMMARY:Talk | Xerrada | Charla
+END:VEVENT`;
+  const off = parseIcs(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", wrong, single, "END:VCALENDAR"].join("\r\n"), now);
+  assert.equal(off[0].start, "2026-12-15T13:30:00.000Z");
+  const real = parseIcs(feed([single]), now);
+  assert.equal(real[0].start, "2026-12-15T17:30:00.000Z");
+});

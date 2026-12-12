@@ -141,7 +141,8 @@ pending), any older version of a submission the visitor edited during the run (o
 listed), and any draft or review file it could not read (that candidate is not published; the others are). For each entry, in turn:
 
 1. Immediately before the create, run `node ingest/gate.mjs may-send RUN <id> <the entry's fingerprint>`.
-   It re-reads the saved lease and ledger and exits 0 only if the lease is still this run's with more
+   It re-reads the saved lease and ledger from one fetched branch commit and exits 0 only if, in that
+   commit, the lease is still this run's with more
    than 2 hours left, the ledger still holds this run's reservation for exactly that entry, and the
    entry was issued less than 2 hours ago (its send window). If it exits non-zero,
    do not call `create_event` for this entry or any later one, and do not run `record-failed` for any

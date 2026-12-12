@@ -23,10 +23,10 @@
 //                                                  refuses (exit 1) and the create stays unresolved: one in flight
 //                                                  may still land, so a lookup miss proves nothing yet
 //   node ingest/gate.mjs may-send <runDir> <id> <fingerprint>   exit 0 only if this run may call create_event for
-//                                                  that listed entry now: the saved run lease (re-read from the
-//                                                  remote) is still this run's with more than SEND_WINDOW_HOURS
-//                                                  left, the saved ledger holds this run's reservation for exactly
-//                                                  it, and it was issued less than SEND_WINDOW_HOURS ago. Otherwise
+//                                                  that listed entry now: in one commit fetched from the remote,
+//                                                  the run lease is still this run's with more than SEND_WINDOW_HOURS
+//                                                  left and the ledger holds this run's reservation for exactly
+//                                                  it; and it was issued less than SEND_WINDOW_HOURS ago. Otherwise
 //                                                  exit 1 and say why; the entry stays unresolved (record nothing)
 //   node ingest/gate.mjs new-run [root]            create a new, unique run directory under root (default
 //                                                  ingest/work) and print its path
@@ -220,14 +220,21 @@ function validLedger(p, ledger) {
 }
 const readLedger = async dir => validLedger(ledgerPath(dir), await readJson(ledgerPath(dir), {}));
 
-// The issued ledger as saved on the remote now (skips.sh issued-load into a scratch dir, which leaves
-// this run's copy and loaded version alone). Throws when it cannot be read.
-async function savedLedger() {
+// The run lease and the issued ledger as saved on the remote now, read from ONE fetched commit
+// (skips.sh lock-check with an output file, into a scratch dir that leaves this run's copy and loaded
+// version alone). Returns the ledger only if that commit's lease is this run's with more than marginSecs
+// left; throws, saying why, when it is not or when anything cannot be read. Two fetches (one for the
+// lease, one for the ledger) could pair a lease with a reservation that no single commit holds together.
+async function leasedLedger(dir, marginSecs) {
   const scratch = await mkdtemp(path.join(tmpdir(), "issued-"));
   try {
     const file = path.join(scratch, "issued.json");
-    const r = spawnSync("bash", [SKIPS_SH, "issued-load", file], { encoding: "utf8" });
-    if (r.status !== 0) throw new Error(`cannot read the saved ledger: ${(r.stderr || r.error?.message || "").trim()}`);
+    const r = spawnSync("bash", [SKIPS_SH, "lock-check", dir, String(marginSecs), file], { encoding: "utf8" });
+    const why = (r.stderr || r.error?.message || "").trim();
+    if (r.status !== 0) {
+      if (/cannot read the saved ledger/.test(why)) throw new Error(`cannot read the saved ledger: ${why}`);
+      throw new Error(`this run does not hold the run lease with more than ${marginSecs / 3600} h left: ${why}`);
+    }
     return validLedger("saved issued.json", JSON.parse(await readFile(file, "utf8")));
   } finally {
     await rm(scratch, { recursive: true, force: true });
@@ -511,14 +518,12 @@ async function main() {
     if (!isObject(sent) || !isTime(sent.issuedAt)) refuse(`publish-list never listed it with fingerprint ${fingerprint} in this run`);
     if (sent.failed) refuse("its create is recorded as failed");
     if (published[id]?.fingerprint === fingerprint) refuse("it is already recorded as published");
-    // The run lease, re-read from the remote: still this run's, with more than the send window left, so
-    // no later run can have taken it over (and reconciled this create) before a create sent now lands.
-    const lease = spawnSync("bash", [SKIPS_SH, "lock-check", dir, String(SEND_WINDOW_HOURS * 3600)], { encoding: "utf8" });
-    if (lease.status !== 0)
-      refuse(`this run does not hold the run lease with more than ${SEND_WINDOW_HOURS} h left: ${(lease.stderr || lease.error?.message || "").trim()}`);
+    // The run lease and the saved ledger, re-read from the remote in one commit: the lease still this
+    // run's, with more than the send window left (so no later run can have taken it over, and reconciled
+    // this create, before a create sent now lands), and this run's reservation in that same commit.
     let saved;
     try {
-      saved = await savedLedger();
+      saved = await leasedLedger(dir, SEND_WINDOW_HOURS * 3600);
     } catch (err) {
       refuse(err.message);
     }

@@ -12,12 +12,15 @@
 // of another event stays pending and expires with its date, as does a same-run duplicate the drafter
 // or reviewer deferred with a hold: a hold is not a decision, and the next run skips the copy on its
 // own state once the preferred event is on the calendar. Every delete is conditional on the
-// version read, so an edit made after the read stays pending.
+// version read, so an edit made after the read stays pending, and is made only once that version's
+// last receipt is RECEIPT_HOLD_MS old (receiptSettled, lib.mjs): until then a request the API received
+// earlier may still be in flight, and the stored record is what the API orders it against.
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  addPageEvidence, addReceiptsToCalendar, draftFingerprint, formKeyOf, IDEMPOTENCY_ID, readCalendar, sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
+  addPageEvidence, addReceiptsToCalendar, draftFingerprint, formKeyOf, IDEMPOTENCY_ID, readCalendar, receiptSettled, RECEIPT_HOLD_MS,
+  sameSubmittedEvent, submissionPath, SUBMISSIONS_PREFIX, todayMadrid,
 } from "./lib.mjs";
 import { getPublicText } from "./public-link.mjs";
 import { judge, readPublished } from "./gate.mjs";
@@ -125,7 +128,10 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   const taken = run.candidates.filter(c => c.kind === "submission");
   const picked = [];
   for (const [pathname, { etag, submission }] of current) {
-    if (submission.date < today) remove.push({ pathname, etag });
+    if (submission.date < today) {
+      if (receiptSettled(submission)) remove.push({ pathname, etag });
+      else console.error(`kept ${pathname}: expired, but received less than ${RECEIPT_HOLD_MS / 60e3} min ago; a later pull deletes it`);
+    }
     else if (taken.length + picked.length < max && !seen.has(submission.id)) {
       seen.add(submission.id);
       picked.push({ submission, etag });
@@ -185,6 +191,8 @@ export async function pull(dir, max, token, today = todayMadrid()) {
 // deleted only if it is still the version pull read (its etag), or a re-stamp of it by a resend with
 // the same id and fields: a visitor who edits the form after pull overwrites the record with a new id
 // (api/submit.js), and that edit stays pending for the next run, which drafts and reviews it anew.
+class Held extends Error {}
+
 export async function done(dir, token) {
   const { del, get, BlobPreconditionFailedError } = await import("@vercel/blob");
   // A resend of the same form re-stamps the record (api/submit.js advances its receipt order) without
@@ -198,7 +206,10 @@ export async function done(dir, token) {
     } catch {
       return null;
     }
-    return stored?.id === c.id && sameSubmittedEvent(stored, c.submission) ? result.blob.etag : null;
+    if (stored?.id !== c.id || !sameSubmittedEvent(stored, c.submission)) return null;
+    // The re-stamp is the newest receipt: an earlier request may still be in flight.
+    if (!receiptSettled(stored)) throw new Held();
+    return result.blob.etag;
   };
   const { report, candidates } = await readJson(dir, "candidates.json");
   const published = await readPublished(dir);
@@ -219,6 +230,10 @@ export async function done(dir, token) {
       console.error(`kept ${c.id}: no stored version recorded by pull for ${pathname}`);
       continue;
     }
+    if (!receiptSettled(c.submission)) {
+      console.error(`kept ${c.id}: ${pathname} was received less than ${RECEIPT_HOLD_MS / 60e3} min ago; a later run deletes it`);
+      continue;
+    }
     try {
       try {
         await del(pathname, { ifMatch: c.etag, token });
@@ -229,7 +244,9 @@ export async function done(dir, token) {
       }
       deleted++;
     } catch (err) {
-      if (err instanceof BlobPreconditionFailedError)
+      if (err instanceof Held)
+        console.error(`kept ${c.id}: ${pathname} was sent again less than ${RECEIPT_HOLD_MS / 60e3} min ago; a later run deletes it`);
+      else if (err instanceof BlobPreconditionFailedError)
         console.error(`kept ${c.id}: ${pathname} changed since pull (edited by the visitor); it stays pending`);
       else failures.push(`${pathname}: ${err.message}`);
     }

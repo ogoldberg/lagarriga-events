@@ -12,8 +12,10 @@
 #                                                 and that commit holds the lease of RUN (the file's directory)
 #   bash ingest/skips.sh lock-acquire <RUN>       take the run lease (run-lock.json) for run directory RUN; exit 1 when
 #                                                 another run holds a live lease or the push is refused
-#   bash ingest/skips.sh lock-check <RUN> [secs]  exit 0 only if the saved lease is still RUN's and has more than secs
-#                                                 (default 0) seconds left
+#   bash ingest/skips.sh lock-check <RUN> [secs] [out.json]  exit 0 only if the saved lease is still RUN's and has more
+#                                                 than secs (default 0) seconds left; with out.json, also write the issued
+#                                                 ledger of that same commit to out.json (gate.mjs may-send), so the lease
+#                                                 and the ledger are judged on one fetched commit, never on two
 #   bash ingest/skips.sh lock-release <RUN>       remove the saved lease, only if it is still RUN's
 #
 # The run lease: one ingest run at a time. run-lock.json on the branch is { run, holder, token, acquiredAt,
@@ -276,9 +278,13 @@ case "$cmd" in
   lock-check)
     [ -s "$file/$LOCK" ] || { echo "skips.sh: $file holds no lease (run lock-acquire first)" >&2; exit 1; }
     margin=${3:-0}
+    out=${4:-}
     parent=$(fetch_state)
     lease=$(lease_of "$parent")
     lease_is_mine "$lease" "$file/$LOCK" "$margin"
+    if [ -n "$out" ]; then
+      state_file "$parent" issued.json "$out" || { echo "skips.sh: cannot read the saved ledger of commit $parent" >&2; exit 1; }
+    fi
     ;;
   lock-release)
     [ -s "$file/$LOCK" ] || { echo "skips.sh: $file holds no lease; nothing released" >&2; exit 1; }

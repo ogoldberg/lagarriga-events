@@ -489,3 +489,35 @@ test("a receipt recorded just before Madrid midnight survives a run just after i
   // A receipt older than RECEIPT_DAYS for a day still to come stays until that day has passed.
   assert.deepEqual(Object.keys(pruneReceipts(ledger, "2026-12-12", later).ledger).sort(), ["A|x|ff", "A|y|ee", "A|z|dd"]);
 });
+
+// Round 19: no parse depends on, or leaves behind, zones in ical.js's process-wide registry.
+test("readCalendar and parseIcalFeed read zones from their own feed and leave the process registry as it was", async (t) => {
+  const ICAL = (await import("ical.js")).default;
+  const { parseIcalFeed } = await import("./lib.mjs");
+  const madrid = ["BEGIN:VTIMEZONE", "TZID:Europe/Madrid", "BEGIN:STANDARD", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0100",
+    "TZNAME:CET", "DTSTART:19700101T000000", "END:STANDARD", "END:VTIMEZONE"];
+  const src = "submission:sub-20261211-00000009";
+  // 00:30 Madrid on 2026-12-13 is 23:30 UTC on 2026-12-12: the day is right only with the feed's zone.
+  t.mock.method(globalThis, "fetch", async () => new Response(["BEGIN:VCALENDAR", "VERSION:2.0", ...madrid,
+    "BEGIN:VEVENT", "UID:late", "DTSTART;TZID=Europe/Madrid:20261213T003000", "DTEND;TZID=Europe/Madrid:20261213T013000",
+    "SUMMARY:Late", `DESCRIPTION:[meta]\\nsource: ${src}`, "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")));
+  const { bySource } = await readCalendar("2026-12-11", { daysAhead: 366, maxPerSeries: 10000 });
+  assert.equal(bySource.get(src)?.[0].day, "2026-12-13");
+  assert.equal(ICAL.TimezoneService.has("Europe/Madrid"), false, "readCalendar leaves no zone registered");
+  // A feed without a Madrid definition: a UTC time is still shown in La Garriga time (18:30Z is 19:30
+  // in December), whatever an earlier parse registered; a time in an undefined zone keeps its wall time.
+  const tagamanent = ["BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:z", "DTSTART:20261215T183000Z", "DTEND:20261215T193000Z", "SUMMARY:Utc", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:m", "DTSTART;TZID=Europe/Madrid:20261216T183000", "SUMMARY:Named", "END:VEVENT",
+    "END:VCALENDAR", ""].join("\r\n");
+  const items = parseIcalFeed(tagamanent, { from: "2026-12-01", to: "2026-12-31" });
+  assert.deepEqual(items.map(i => i.dates[0]), [
+    { dateStart: "2026-12-15", timeStart: "19:30", dateEnd: "2026-12-15", timeEnd: "20:30" },
+    { dateStart: "2026-12-16", timeStart: "18:30", dateEnd: "2026-12-16", timeEnd: "18:30" },
+  ]);
+  const own = parseIcalFeed(["BEGIN:VCALENDAR", "VERSION:2.0", ...madrid,
+    "BEGIN:VEVENT", "UID:o", "DTSTART;TZID=Europe/Madrid:20261217T183000", "SUMMARY:Own", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"),
+  { from: "2026-12-01", to: "2026-12-31" });
+  assert.equal(own[0].dates[0].timeStart, "18:30");
+  assert.equal(ICAL.TimezoneService.has("Europe/Madrid"), false, "parseIcalFeed leaves no zone registered");
+});

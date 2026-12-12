@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { draftFingerprint } from "./lib.mjs";
-import { fakeGit } from "./fake-git.mjs";
+import { fakeGit, hookStatus, shq } from "./fake-git.mjs";
 
 const GATE = path.join(path.dirname(fileURLToPath(import.meta.url)), "gate.mjs");
 const TODAY = "2026-12-11";
@@ -964,31 +964,6 @@ test("new-run allocates a fresh run directory atomically, with a random suffix, 
 
 // Round 17.
 
-test("may-send refuses when only the saved-ledger fetch fails, after the lease check succeeded", async () => {
-  const ok = event();
-  const { root, work, sh, gate } = await sharedCheckout();
-  try {
-    const a = await runDir({ x: approvedCase(ok) }, work, "A");
-    assert.equal(sh("lock-acquire", a).status, 0);
-    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
-    const [entry] = JSON.parse(gate("publish-list", a).stdout);
-    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
-    // The lease check's fetch (the first) works; the saved ledger's fetch (the second) fails. This run's
-    // own copy holds the reservation, so only the remote read can refuse.
-    const count = path.join(root, "fetch-count");
-    const secondFails = { ...await fakeGit(root), FAKE_GIT_FAIL_FETCH_FROM: "2", FAKE_GIT_COUNT: count };
-    const refused = gate("may-send", a, "x", entry.fingerprint, secondFails);
-    assert.equal(refused.status, 1, refused.stderr);
-    // A second fetch ran: the lease check passed, and the refusal is the saved ledger's.
-    assert.equal(await readFile(count, "utf8").then(s => s.trim()), "2");
-    assert.match(refused.stderr, /cannot read the saved ledger/);
-    assert.match(refused.stderr, /do not send/);
-    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
-});
-
 test("may-send refuses a listed entry with a live lease when the saved ledger holds its receipt", async () => {
   const ok = event();
   const { root, work, sh, gate } = await sharedCheckout();
@@ -1010,6 +985,65 @@ test("may-send refuses a listed entry with a live lease when the saved ledger ho
     const refused = gate("may-send", a, "x", entry.fingerprint);
     assert.equal(refused.status, 1, refused.stderr);
     assert.match(refused.stderr, /recorded as created on the saved ledger \(calendar event calendar-x\)/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Round 19.
+
+test("may-send judges the lease and the reservation on one fetched commit, so a split across commits is refused", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    // A holds the lease and has listed x, but its reservation is not saved yet.
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    const b = await runDir({}, work, "B");
+    // Right after may-send's fetch: A saves the reservation, releases the lease, and B takes it. The
+    // reservation then sits only on commits whose lease is B's; the fetched commit has A's lease and no
+    // reservation. Neither commit holds both, so nothing may be sent.
+    const marker = path.join(root, "after-fetch");
+    const swap = [`bash ${shq(SKIPS)} issued-save ${shq(path.join(a, "issued.json"))}`,
+      `bash ${shq(SKIPS)} lock-release ${shq(a)}`, `bash ${shq(SKIPS)} lock-acquire ${shq(b)}`].join(" && ");
+    const refused = gate("may-send", a, "x", entry.fingerprint, { ...await fakeGit(root), FAKE_GIT_AFTER_FETCH: swap, FAKE_GIT_ONCE: marker });
+    assert.equal(await hookStatus(marker), 0, "the swap ran");
+    assert.equal(refused.status, 1, refused.stderr);
+    assert.match(refused.stderr, /do not send/);
+    assert.match(refused.stderr, /reservation for it is not on the saved ledger/);
+    // B holds the lease now: A may not send with its saved reservation either.
+    const after = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(after.status, 1, after.stderr);
+    assert.match(after.stderr, /lease/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("may-send reads the lease and the ledger with a single fetch, and refuses when that commit's ledger cannot be read", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    const fake = await fakeGit(root);
+    const count = path.join(root, "fetch-count");
+    // Counting only: a fetch number past any that happens never fails.
+    const counted = gate("may-send", a, "x", entry.fingerprint, { ...fake, FAKE_GIT_FAIL_FETCH_FROM: "99", FAKE_GIT_COUNT: count });
+    assert.equal(counted.status, 0, counted.stderr);
+    assert.equal(await readFile(count, "utf8").then(s => s.trim()), "1");
+    // The lease of the fetched commit reads fine; its issued.json does not. This run's own copy holds the
+    // reservation, so only the remote read can refuse.
+    const refused = gate("may-send", a, "x", entry.fingerprint, { ...fake, FAKE_GIT_FAIL_SHOW: "issued.json" });
+    assert.equal(refused.status, 1, refused.stderr);
+    assert.match(refused.stderr, /cannot read the saved ledger/);
+    assert.match(refused.stderr, /do not send/);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

@@ -9,6 +9,8 @@
 //                                 tree listings included, works
 //   FAKE_GIT_BEFORE_PUSH=<cmd>    the first `git push` (per FAKE_GIT_ONCE marker file) first runs <cmd> with sh;
 //   FAKE_GIT_ONCE=<file>          the marker, created before <cmd> runs and then holding its exit status
+//   FAKE_GIT_AFTER_FETCH=<cmd>    the first `git fetch` (per FAKE_GIT_ONCE marker file) runs <cmd> with sh right after
+//                                 the fetch, before the caller reads what it brought
 import { execFileSync } from "node:child_process";
 import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -37,6 +39,15 @@ case "$1" in
       n=$(( $(cat "$FAKE_GIT_COUNT" 2>/dev/null || echo 0) + 1 ))
       echo "$n" > "$FAKE_GIT_COUNT"
       if [ "$n" -ge "$FAKE_GIT_FAIL_FETCH_FROM" ]; then echo "fatal: fake git: the remote cannot be reached (fetch $n)" >&2; exit 128; fi
+    fi
+    if [ -n "$FAKE_GIT_AFTER_FETCH" ] && [ -n "$FAKE_GIT_ONCE" ] && [ ! -e "$FAKE_GIT_ONCE" ]; then
+      : > "$FAKE_GIT_ONCE"
+      fetched=0
+      ${shq(real)} "$@" || fetched=$?
+      code=0
+      sh -c "$FAKE_GIT_AFTER_FETCH" >&2 || code=$?
+      echo "$code" > "$FAKE_GIT_ONCE"
+      exit $fetched
     fi ;;
   push)
     if [ -n "$FAKE_GIT_BEFORE_PUSH" ] && [ -n "$FAKE_GIT_ONCE" ] && [ ! -e "$FAKE_GIT_ONCE" ]; then

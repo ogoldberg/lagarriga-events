@@ -7,7 +7,7 @@ import { checkBotId } from "botid/server";
 import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
 import {
   addDays, IDEMPOTENCY_ID, sameSubmittedEvent, sha256, SUBMISSION_EVENT_FIELDS as EVENT_FIELDS, submissionPath,
-  SUBMISSIONS_PREFIX, todayMadrid,
+  SUBMISSIONS_PREFIX, SUBMIT_DEADLINE_MS, todayMadrid,
 } from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
@@ -221,6 +221,11 @@ async function submit(req) {
     if (status) return fail(status);
 
     const submission = { id: newId(now), receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
+    // No record to compare with: either none was ever stored, or cleanup deleted it. Cleanup deletes a
+    // record only RECEIPT_HOLD_MS after its last receipt (lib.mjs), so a request received before that
+    // receipt is past SUBMIT_DEADLINE_MS by then and must not create: it would bring back a version
+    // that a later, acknowledged request superseded.
+    if (Date.now() - now.getTime() > SUBMIT_DEADLINE_MS) return fail("unavailable");
     try {
       await put(pathname, JSON.stringify(submission), {
         access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: false, token,

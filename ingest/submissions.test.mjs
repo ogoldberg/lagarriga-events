@@ -1222,3 +1222,134 @@ globalThis.fetch = async url => String(url).includes("calendar.google.com")
   assert.deepEqual(JSON.parse(result.stdout), [], "the moved edit is listed for a second create");
   assert.match(result.stderr, new RegExp(`${revision.id}: not publishable, its earlier version earlier-run/${a.id}`));
 });
+
+// Round 19. The API and cleanup together, over one shared Blob store, as in production.
+function sharedBlobStore(BlobPreconditionFailedError) {
+  const blobs = new Map();
+  let version = 0;
+  stubs.list = async ({ prefix = "" } = {}) => ({
+    blobs: [...blobs].filter(([pathname]) => pathname.startsWith(prefix))
+      .map(([pathname, { uploadedAt }]) => ({ pathname, uploadedAt })),
+    hasMore: false,
+  });
+  stubs.get = async pathname => {
+    const blob = blobs.get(pathname);
+    return blob ? { statusCode: 200, stream: new Response(blob.data).body, blob: { etag: blob.etag } } : null;
+  };
+  stubs.put = async (pathname, data, { allowOverwrite, ifMatch }) => {
+    const current = blobs.get(pathname);
+    if (current && !allowOverwrite) throw new Error("blob already exists");
+    if (ifMatch !== undefined && current?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.set(pathname, { data, etag: `v${++version}`, uploadedAt: new Date() });
+  };
+  stubs.del = async (pathname, { ifMatch } = {}) => {
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+  };
+  return { records: () => [...blobs.values()].map(b => JSON.parse(b.data)) };
+}
+
+// Sends one form to api/submit.js. With park, the request waits inside BotID until released.
+async function apiHarness(t) {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const { default: api } = await import("../api/submit.js");
+  const { addDays, todayMadrid } = await import("./lib.mjs");
+  const saved = { token: process.env.BLOB_READ_WRITE_TOKEN, salt: process.env.SUBMIT_SALT };
+  Object.assign(process.env, { BLOB_READ_WRITE_TOKEN: store, SUBMIT_SALT: "test-salt" });
+  t.after(() => {
+    for (const [name, value] of [["BLOB_READ_WRITE_TOKEN", saved.token], ["SUBMIT_SALT", saved.salt]])
+      if (value === undefined) delete process.env[name]; else process.env[name] = value;
+  });
+  const shared = sharedBlobStore(BlobPreconditionFailedError);
+  const parks = [];
+  stubs.checkBotId = async ({ advancedOptions: { headers } }) => {
+    if (headers["x-test-park"]) await new Promise(resolve => parks.push(resolve));
+    return { isBot: false };
+  };
+  const date = addDays(todayMadrid(), 1);
+  const sent = Date.now();
+  const send = (title, park = false) => api.fetch(new Request("https://example.test/api/submit", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.8", ...park ? { "x-test-park": "1" } : {} },
+    body: JSON.stringify({ title, date, town: "La Garriga", venue: "Auditori Municipal",
+      description: "A public event for all residents.", idempotencyId: "review-id-0001", t: sent - 4000 }),
+  }));
+  const parked = async () => { while (!parks.length) await new Promise(resolve => setTimeout(resolve, 2)); return parks.shift(); };
+  return { shared, send, parked, today: todayMadrid() };
+}
+
+const pause = () => new Promise(resolve => setTimeout(resolve, 10));
+
+test("cleanup keeps a record re-stamped moments ago, so an older parked edit cannot come back as a new pending submission", async t => {
+  const { shared, send, parked, today: day } = await apiHarness(t);
+  const dir = await runDir(t);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  t.mock.method(console, "error", () => {});
+  assert.equal((await send("Original title")).status, 200);
+  await pull(dir, 15, store, day);
+  const [original] = shared.records();
+  await pause();
+  // An edit B arrives and stalls in BotID; then the visitor sends the original A again, later.
+  const older = send("Superseded title", true);
+  const releaseOlder = await parked();
+  await pause();
+  assert.equal((await send("Original title")).status, 200);
+  // The run decided against A: cleanup runs while B is still in flight.
+  await writeFile(path.join(dir, "drafts", `${original.id}.json`), JSON.stringify({ id: original.id, decision: "skip", reason: "test" }));
+  assert.equal(await done(dir, store), 0, "a record whose last receipt is this recent stays until no earlier request can finish");
+  releaseOlder();
+  assert.equal((await older).status, 200);
+  const records = shared.records();
+  assert.equal(records.length, 1);
+  assert.equal(records[0].title, "Original title", "the older parked edit must not replace or recreate the later resend");
+  assert.equal(records[0].id, original.id);
+});
+
+test("once the hold has passed, cleanup deletes the record, and an earlier request still in flight is refused, creating nothing", async t => {
+  const { RECEIPT_HOLD_MS, SUBMIT_DEADLINE_MS } = await import("./lib.mjs");
+  assert.ok(RECEIPT_HOLD_MS > SUBMIT_DEADLINE_MS * 10, "the hold must leave a wide margin past the request deadline");
+  const { shared, send, parked, today: day } = await apiHarness(t);
+  const dir = await runDir(t);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  t.mock.method(console, "error", () => {});
+  assert.equal((await send("Original title")).status, 200);
+  await pull(dir, 15, store, day);
+  const [original] = shared.records();
+  await pause();
+  const older = send("Superseded title", true);
+  const releaseOlder = await parked();
+  await pause();
+  assert.equal((await send("Original title")).status, 200);
+  await writeFile(path.join(dir, "drafts", `${original.id}.json`), JSON.stringify({ id: original.id, decision: "skip", reason: "test" }));
+  // Time passes beyond the hold: no request received before the re-stamp can still write.
+  const realNow = Date.now;
+  t.mock.method(Date, "now", () => realNow() + RECEIPT_HOLD_MS + 1000);
+  assert.equal(await done(dir, store), 1);
+  assert.deepEqual(shared.records(), []);
+  releaseOlder();
+  assert.equal((await older).status, 503, "a request past its deadline writes nothing");
+  assert.deepEqual(shared.records(), [], "the older edit must not become a new pending submission");
+});
+
+test("pull keeps an expired record whose last receipt is within the hold, and deletes it once the hold has passed", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const { RECEIPT_HOLD_MS } = await import("./lib.mjs");
+  const dir = await runDir(t);
+  const fresh = { ...submission(1, "2026-12-10"), idempotencyId: "expired-fresh", updatedAt: new Date().toISOString() };
+  const blobs = versionedStore([fresh]);
+  const deleted = [];
+  stubs.del = async (pathname, { ifMatch }) => {
+    if (ifMatch !== undefined && blobs.get(pathname)?.etag !== ifMatch) throw new BlobPreconditionFailedError("etag mismatch");
+    blobs.delete(pathname);
+    deleted.push(pathname);
+  };
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  const errors = t.mock.method(console, "error", () => {});
+  await pull(dir, 15, store, today);
+  assert.deepEqual(deleted, []);
+  assert.ok(errors.mock.calls.some(call => /received less than/.test(call.arguments.join(" "))));
+  const realNow = Date.now;
+  t.mock.method(Date, "now", () => realNow() + RECEIPT_HOLD_MS + 1000);
+  await pull(dir, 15, store, today);
+  assert.deepEqual(deleted, [keyPath(fresh)]);
+});
