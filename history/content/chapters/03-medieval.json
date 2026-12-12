@@ -1,0 +1,605 @@
+{
+  "id": "medieval",
+  "order": 3,
+  "title": {
+    "en": "Medieval origins",
+    "ca": "Medieval origins",
+    "es": "Medieval origins"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-first-document-966",
+        "F-medieval-966-executors-miro"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "b": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-medieval-966-miro-son-of-sunyer"
+      ],
+      "locator": {
+        "en": "PDF p. 12",
+        "ca": "PDF p. 12",
+        "es": "PDF p. 12"
+      }
+    },
+    "c": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-966-is-la-doma"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "d": {
+      "source": "g1-cr-doma",
+      "facts": [
+        "F-medieval-1139-estany",
+        "F-medieval-estany-until-1592"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "e": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-1139-date"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "f": {
+      "source": "g1-cr-doma",
+      "facts": [
+        "F-medieval-romanesque-11th"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "g": {
+      "source": "g1-cr-doma",
+      "facts": [
+        "F-medieval-doma-three-domers"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "h": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-medieval-doma-name-three-domers"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "i": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-doma-name-two-priests"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "j": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-medieval-doma-necropolis"
+      ],
+      "locator": {
+        "en": "PDF p. 12",
+        "ca": "PDF p. 12",
+        "es": "PDF p. 12"
+      }
+    },
+    "k": {
+      "source": "g1-cr-doma",
+      "facts": [
+        "F-medieval-doma-fortified"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "l": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-doma-bell-tower-15th"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "m": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-medieval-doma-bell-tower-16th"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "n": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-doma-retable-vergos"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "o": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-medieval-cami-921-tentative"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "p": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-cami-921-gec"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "q": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-medieval-cami-945",
+        "F-medieval-cami-epitaph-date"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "r": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-medieval-cami-parassols-sunyer"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "s": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-medieval-cami-12th-building",
+        "F-medieval-cami-portal-late-12th"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "t": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-medieval-cami-hospital-13th",
+        "F-medieval-cami-1266-beatriu"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "u": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-medieval-cami-1307-closure"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "v": {
+      "source": "g1-llac-plana",
+      "facts": [
+        "F-medieval-cami-documented-1227",
+        "F-medieval-placa-de-la-garriga"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "w": {
+      "source": "g1-llac-llac",
+      "facts": [
+        "F-medieval-medieval-lake-1314",
+        "F-medieval-lake-became-field"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "x": {
+      "source": "g1-llac-plana",
+      "facts": [
+        "F-medieval-mills-dates",
+        "F-medieval-rec-monar-centelles"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "y": {
+      "source": "g1-llac-plana",
+      "facts": [
+        "F-medieval-ca-nilla-1298"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "z": {
+      "source": "g1-cr-rosanes",
+      "facts": [
+        "F-medieval-rosanes-10th",
+        "F-medieval-rosanes-12th",
+        "F-medieval-rosanes-walls-towers"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "aa": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-rosanes-urgell"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ab": {
+      "source": "g1-cr-rosanes",
+      "facts": [
+        "F-medieval-rosanes-extinct-16th"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ac": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-not-franqueses-1267"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ad": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-alienations",
+        "F-medieval-centelles-1380"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ae": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-batllia-1397",
+        "F-medieval-first-batlle-vilanova"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "af": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-baths-1326",
+        "F-medieval-baths-pia-almoina",
+        "F-medieval-baths-hospital-1347"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ag": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-sant-macari-chapel"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ah": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-medieval-nucleus-14th"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ai": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-nucleus-around-spring"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "aj": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-medieval-pilgrims-hospital",
+        "F-medieval-drove-road"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ak": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-hearths"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "A first mention",
+        "ca": "A first mention",
+        "es": "A first mention"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The first written document that names La Garriga dates from 966. In it the executors of Count Miró, carrying out his will, gave the see of Barcelona the church of Sant Esteve de la Garriga with its subject churches, parish, tithes and first fruits {a}. The 2008 archaeological report on la Doma identifies the document as the will of Count Miró I of Barcelona, son of Count Sunyer I {b}. The church named in 966 is the old parish church of Sant Esteve de la Doma {c}.",
+        "ca": "The first written document that names La Garriga dates from 966. In it the executors of Count Miró, carrying out his will, gave the see of Barcelona the church of Sant Esteve de la Garriga with its subject churches, parish, tithes and first fruits {a}. The 2008 archaeological report on la Doma identifies the document as the will of Count Miró I of Barcelona, son of Count Sunyer I {b}. The church named in 966 is the old parish church of Sant Esteve de la Doma {c}.",
+        "es": "The first written document that names La Garriga dates from 966. In it the executors of Count Miró, carrying out his will, gave the see of Barcelona the church of Sant Esteve de la Garriga with its subject churches, parish, tithes and first fruits {a}. The 2008 archaeological report on la Doma identifies the document as the will of Count Miró I of Barcelona, son of Count Sunyer I {b}. The church named in 966 is the old parish church of Sant Esteve de la Doma {c}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "La Doma",
+        "ca": "La Doma",
+        "es": "La Doma"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1139 the church was given, with its tithes and first fruits and its subject churches, to the monastery of l'Estany, which held its patronage until 1592 {d}. The Gran Enciclopèdia Catalana dates that document to 14 September 1139 {e}. According to Gallardo, quoted in *Catalunya Romànica*, the first Romanesque building seems to have been rebuilt in the 11th century {f}.",
+        "ca": "In 1139 the church was given, with its tithes and first fruits and its subject churches, to the monastery of l'Estany, which held its patronage until 1592 {d}. The Gran Enciclopèdia Catalana dates that document to 14 September 1139 {e}. According to Gallardo, quoted in *Catalunya Romànica*, the first Romanesque building seems to have been rebuilt in the 11th century {f}.",
+        "es": "In 1139 the church was given, with its tithes and first fruits and its subject churches, to the monastery of l'Estany, which held its patronage until 1592 {d}. The Gran Enciclopèdia Catalana dates that document to 14 September 1139 {e}. According to Gallardo, quoted in *Catalunya Romànica*, the first Romanesque building seems to have been rebuilt in the 11th century {f}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The origin of the name is told in two ways. Pastoral visits show that Sant Esteve was served at first by three domers {g}, and the 2008 report says the name la Doma derives from them {h}. The Gran Enciclopèdia Catalana instead derives it from two priests who took turns by the week (*hebdomada*, week) {i}.",
+        "ca": "The origin of the name is told in two ways. Pastoral visits show that Sant Esteve was served at first by three domers {g}, and the 2008 report says the name la Doma derives from them {h}. The Gran Enciclopèdia Catalana instead derives it from two priests who took turns by the week (*hebdomada*, week) {i}.",
+        "es": "The origin of the name is told in two ways. Pastoral visits show that Sant Esteve was served at first by three domers {g}, and the 2008 report says the name la Doma derives from them {h}. The Gran Enciclopèdia Catalana instead derives it from two priests who took turns by the week (*hebdomada*, week) {i}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Four graves excavated in 2008 next to la Doma belong to the church's medieval cemetery, broadly of the 11th to 13th centuries {j}. The fortified walls of la Doma, with arrow slits and merlons, belong to the Gothic period {k}. The sources disagree on the bell tower with its pyramid roof: the Gran Enciclopèdia Catalana says it seems to have been added in the 15th century {l}, while the 2008 report dates it to the 16th century {m}. La Doma keeps a Gothic altarpiece of the end of the 15th century dedicated to Saint Stephen, from the Vergós workshop {n}.",
+        "ca": "Four graves excavated in 2008 next to la Doma belong to the church's medieval cemetery, broadly of the 11th to 13th centuries {j}. The fortified walls of la Doma, with arrow slits and merlons, belong to the Gothic period {k}. The sources disagree on the bell tower with its pyramid roof: the Gran Enciclopèdia Catalana says it seems to have been added in the 15th century {l}, while the 2008 report dates it to the 16th century {m}. La Doma keeps a Gothic altarpiece of the end of the 15th century dedicated to Saint Stephen, from the Vergós workshop {n}.",
+        "es": "Four graves excavated in 2008 next to la Doma belong to the church's medieval cemetery, broadly of the 11th to 13th centuries {j}. The fortified walls of la Doma, with arrow slits and merlons, belong to the Gothic period {k}. The sources disagree on the bell tower with its pyramid roof: the Gran Enciclopèdia Catalana says it seems to have been added in the 15th century {l}, while the 2008 report dates it to the 16th century {m}. La Doma keeps a Gothic altarpiece of the end of the 15th century dedicated to Saint Stephen, from the Vergós workshop {n}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "doma-tower",
+      "label": true,
+      "caption": {
+        "en": "The bell tower and walls of la Doma",
+        "ca": "The bell tower and walls of la Doma",
+        "es": "The bell tower and walls of la Doma"
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Santa Maria del Camí",
+        "ca": "Santa Maria del Camí",
+        "es": "Santa Maria del Camí"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to some indications, in 921 a small monastic community dependent on Sant Joan de les Abadesses was founded at Santa Maria del Camí, led by Xixilona, sister of Abbess Emma {o}. The Gran Enciclopèdia Catalana states it as fact: the priory was set up in 921 by Emma, abbess of Sant Joan, for her sister Quíxol, daughter of Count Guifré el Pelós {p}. The small convent is securely documented in 945 by an inscription saying that she was a nun; the epitaph gives her death as 24 February 945 {q}. Mossèn Pau Parassols claimed that her goods then passed to her brother Sunyer, who ended monastic life there, but the documents he used are unknown {r}.",
+        "ca": "According to some indications, in 921 a small monastic community dependent on Sant Joan de les Abadesses was founded at Santa Maria del Camí, led by Xixilona, sister of Abbess Emma {o}. The Gran Enciclopèdia Catalana states it as fact: the priory was set up in 921 by Emma, abbess of Sant Joan, for her sister Quíxol, daughter of Count Guifré el Pelós {p}. The small convent is securely documented in 945 by an inscription saying that she was a nun; the epitaph gives her death as 24 February 945 {q}. Mossèn Pau Parassols claimed that her goods then passed to her brother Sunyer, who ended monastic life there, but the documents he used are unknown {r}.",
+        "es": "According to some indications, in 921 a small monastic community dependent on Sant Joan de les Abadesses was founded at Santa Maria del Camí, led by Xixilona, sister of Abbess Emma {o}. The Gran Enciclopèdia Catalana states it as fact: the priory was set up in 921 by Emma, abbess of Sant Joan, for her sister Quíxol, daughter of Count Guifré el Pelós {p}. The small convent is securely documented in 945 by an inscription saying that she was a nun; the epitaph gives her death as 24 February 945 {q}. Mossèn Pau Parassols claimed that her goods then passed to her brother Sunyer, who ended monastic life there, but the documents he used are unknown {r}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The present chapel was built in the 12th century. The sculpture of its portal belongs to the sphere of the Ripoll-Vic workshop and dates from the end of that century {s}. In the 13th century Santa Maria del Camí was a hospital on the main road, run by donades, probably to lodge travellers, and in 1266 there was a community of sisters and confraters led by a donada {t}. Monastic life ended in the 14th century: after a visit in 1307, Bishop Ponç de Gualba decided to close the convent, where only two nuns remained {u}.",
+        "ca": "The present chapel was built in the 12th century. The sculpture of its portal belongs to the sphere of the Ripoll-Vic workshop and dates from the end of that century {s}. In the 13th century Santa Maria del Camí was a hospital on the main road, run by donades, probably to lodge travellers, and in 1266 there was a community of sisters and confraters led by a donada {t}. Monastic life ended in the 14th century: after a visit in 1307, Bishop Ponç de Gualba decided to close the convent, where only two nuns remained {u}.",
+        "es": "The present chapel was built in the 12th century. The sculpture of its portal belongs to the sphere of the Ripoll-Vic workshop and dates from the end of that century {s}. In the 13th century Santa Maria del Camí was a hospital on the main road, run by donades, probably to lodge travellers, and in 1266 there was a community of sisters and confraters led by a donada {t}. Monastic life ended in the 14th century: after a visit in 1307, Bishop Ponç de Gualba decided to close the convent, where only two nuns remained {u}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "santa-maria-cami",
+      "label": true,
+      "caption": {
+        "en": "Santa Maria del Camí",
+        "ca": "Santa Maria del Camí",
+        "es": "Santa Maria del Camí"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Santa Maria del Camí is documented in 1227, the mas Terrers existed nearby by 1275 and the mas Illa is mentioned in 1298. In 1488 a square next to the chapel is described as the one formerly called “de la Garriga”, a sign of a settled neighbourhood there in the 13th and 14th centuries {v}. A medieval lake lay at the north-east end of the alluvial plain, north of Santa Maria del Camí, and is documented regularly from 1314; by the end of the 15th century (1492-1497) it had been colonised and was more a field than a lake {w}.",
+        "ca": "Santa Maria del Camí is documented in 1227, the mas Terrers existed nearby by 1275 and the mas Illa is mentioned in 1298. In 1488 a square next to the chapel is described as the one formerly called “de la Garriga”, a sign of a settled neighbourhood there in the 13th and 14th centuries {v}. A medieval lake lay at the north-east end of the alluvial plain, north of Santa Maria del Camí, and is documented regularly from 1314; by the end of the 15th century (1492-1497) it had been colonised and was more a field than a lake {w}.",
+        "es": "Santa Maria del Camí is documented in 1227, the mas Terrers existed nearby by 1275 and the mas Illa is mentioned in 1298. In 1488 a square next to the chapel is described as the one formerly called “de la Garriga”, a sign of a settled neighbourhood there in the 13th and 14th centuries {v}. A medieval lake lay at the north-east end of the alluvial plain, north of Santa Maria del Camí, and is documented regularly from 1314; by the end of the 15th century (1492-1497) it had been colonised and was more a field than a lake {w}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Mills and lords",
+        "ca": "Mills and lords",
+        "es": "Mills and lords"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Mills on the Congost appear in the documents one after another: Palau (late 12th century), Hortes (1239), Noguera (1279), Blancafort (1297) and Sant Miquel del Fai (1364). All the mills on the Rec Monar belonged to the eminent domain of the feudal Centelles family {x}. The house of Ca n'Illa, documented from 1298 under the Centelles, stood on a small island between two arms of the Congost {y}.",
+        "ca": "Mills on the Congost appear in the documents one after another: Palau (late 12th century), Hortes (1239), Noguera (1279), Blancafort (1297) and Sant Miquel del Fai (1364). All the mills on the Rec Monar belonged to the eminent domain of the feudal Centelles family {x}. The house of Ca n'Illa, documented from 1298 under the Centelles, stood on a small island between two arms of the Congost {y}.",
+        "es": "Mills on the Congost appear in the documents one after another: Palau (late 12th century), Hortes (1239), Noguera (1279), Blancafort (1297) and Sant Miquel del Fai (1364). All the mills on the Rec Monar belonged to the eminent domain of the feudal Centelles family {x}. The house of Ca n'Illa, documented from 1298 under the Centelles, stood on a small island between two arms of the Congost {y}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Rosanes family is documented as early as the 10th century. Their Romanesque fortified house dates from the 12th century: a square central block inside a walled enclosure that probably had a round tower at each corner {z}. During the Interregnum (1410-12), Galceran (III) de Rosanes led the Urgell party in the Catalan Parliament and stayed loyal to Jaume d'Urgell to the end {aa}. In the 16th century the Rosanes line died out and the house passed to the Masdovelles family {ab}.",
+        "ca": "The Rosanes family is documented as early as the 10th century. Their Romanesque fortified house dates from the 12th century: a square central block inside a walled enclosure that probably had a round tower at each corner {z}. During the Interregnum (1410-12), Galceran (III) de Rosanes led the Urgell party in the Catalan Parliament and stayed loyal to Jaume d'Urgell to the end {aa}. In the 16th century the Rosanes line died out and the house passed to the Masdovelles family {ab}.",
+        "es": "The Rosanes family is documented as early as the 10th century. Their Romanesque fortified house dates from the 12th century: a square central block inside a walled enclosure that probably had a round tower at each corner {z}. During the Interregnum (1410-12), Galceran (III) de Rosanes led the Urgell party in the Catalan Parliament and stayed loyal to Jaume d'Urgell to the end {aa}. In the 16th century the Rosanes line died out and the house passed to the Masdovelles family {ab}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "A royal town",
+        "ca": "A royal town",
+        "es": "A royal town"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A document of 1267 signed by King Jaume I suggests that La Garriga, though a franchise, was not included in the Franqueses del Vallès {ac}. Short of money, the kings more than once sold or pledged La Garriga's jurisdiction, but each time the town returned to royal jurisdiction of its own will by paying its ransom. This happened in 1358 under Pere III, and in 1380, when the jurisdiction was sold to Eimeric de Centelles and recovered in 1397 {ad}. On 22 December 1397 King Martí I made La Garriga a batllia. The first batlle was Marc de Vilanova, who had taken part in negotiating the return to royal lordship {ae}.",
+        "ca": "A document of 1267 signed by King Jaume I suggests that La Garriga, though a franchise, was not included in the Franqueses del Vallès {ac}. Short of money, the kings more than once sold or pledged La Garriga's jurisdiction, but each time the town returned to royal jurisdiction of its own will by paying its ransom. This happened in 1358 under Pere III, and in 1380, when the jurisdiction was sold to Eimeric de Centelles and recovered in 1397 {ad}. On 22 December 1397 King Martí I made La Garriga a batllia. The first batlle was Marc de Vilanova, who had taken part in negotiating the return to royal lordship {ae}.",
+        "es": "A document of 1267 signed by King Jaume I suggests that La Garriga, though a franchise, was not included in the Franqueses del Vallès {ac}. Short of money, the kings more than once sold or pledged La Garriga's jurisdiction, but each time the town returned to royal jurisdiction of its own will by paying its ransom. This happened in 1358 under Pere III, and in 1380, when the jurisdiction was sold to Eimeric de Centelles and recovered in 1397 {ad}. On 22 December 1397 King Martí I made La Garriga a batllia. The first batlle was Marc de Vilanova, who had taken part in negotiating the return to royal lordship {ae}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The baths and the village",
+        "ca": "The baths and the village",
+        "es": "The baths and the village"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The first written reference to the baths is a land grant made in 1326. The site belonged to the Pia Almoina, which in May 1329 granted land with irrigation water at the place called Banys, and in January 1347 approved the sale of the land holding the hot water of the baths, on condition that a hospital and some houses were built there {af}. The old bath building, with its 14th-century chapel of Sant Macari, was painted by Santiago Rusiñol {ag}.",
+        "ca": "The first written reference to the baths is a land grant made in 1326. The site belonged to the Pia Almoina, which in May 1329 granted land with irrigation water at the place called Banys, and in January 1347 approved the sale of the land holding the hot water of the baths, on condition that a hospital and some houses were built there {af}. The old bath building, with its 14th-century chapel of Sant Macari, was painted by Santiago Rusiñol {ag}.",
+        "es": "The first written reference to the baths is a land grant made in 1326. The site belonged to the Pia Almoina, which in May 1329 granted land with irrigation water at the place called Banys, and in January 1347 approved the sale of the land holding the hot water of the baths, on condition that a hospital and some houses were built there {af}. The old bath building, with its 14th-century chapel of Sant Macari, was painted by Santiago Rusiñol {ag}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to the town's heritage leaflet, the early town centre formed in the 14th century beside the thermal spring, around the plaça de Santa Isabel {ah}; the Gran Enciclopèdia Catalana also says the original centre clearly formed around the spring {ai}. The leaflet adds that more than 800 years ago La Garriga already had a so-called hospital for the poor and pilgrims, and that a medieval drove road, which took flocks from the winter pastures of the Vallès plain to the summer pastures of the Pyrenees, ran through the old core {aj}. Hearth censuses recorded 30 households in La Garriga in the 14th century, 34 in 1470 and 43 in 1497 {ak}.",
+        "ca": "According to the town's heritage leaflet, the early town centre formed in the 14th century beside the thermal spring, around the plaça de Santa Isabel {ah}; the Gran Enciclopèdia Catalana also says the original centre clearly formed around the spring {ai}. The leaflet adds that more than 800 years ago La Garriga already had a so-called hospital for the poor and pilgrims, and that a medieval drove road, which took flocks from the winter pastures of the Vallès plain to the summer pastures of the Pyrenees, ran through the old core {aj}. Hearth censuses recorded 30 households in La Garriga in the 14th century, 34 in 1470 and 43 in 1497 {ak}.",
+        "es": "According to the town's heritage leaflet, the early town centre formed in the 14th century beside the thermal spring, around the plaça de Santa Isabel {ah}; the Gran Enciclopèdia Catalana also says the original centre clearly formed around the spring {ai}. The leaflet adds that more than 800 years ago La Garriga already had a so-called hospital for the poor and pilgrims, and that a medieval drove road, which took flocks from the winter pastures of the Vallès plain to the summer pastures of the Pyrenees, ran through the old core {aj}. Hearth censuses recorded 30 households in La Garriga in the 14th century, 34 in 1470 and 43 in 1497 {ak}."
+      }
+    }
+  ]
+}

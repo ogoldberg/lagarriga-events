@@ -1,0 +1,958 @@
+{
+  "title": {
+    "en": "History of La Garriga",
+    "ca": "History of La Garriga",
+    "es": "History of La Garriga"
+  },
+  "intro": {
+    "en": "La Garriga’s original centre formed around a thermal spring {a}, and the town council says its spa tradition made it one of Catalonia’s main summer resorts between 1850 and 1950 {b}. In the last quarter of the 20th century it became an edge residential area of the metropolitan region {c}.",
+    "ca": "La Garriga’s original centre formed around a thermal spring {a}, and the town council says its spa tradition made it one of Catalonia’s main summer resorts between 1850 and 1950 {b}. In the last quarter of the 20th century it became an edge residential area of the metropolitan region {c}.",
+    "es": "La Garriga’s original centre formed around a thermal spring {a}, and the town council says its spa tradition made it one of Catalonia’s main summer resorts between 1850 and 1950 {b}. In the last quarter of the 20th century it became an edge residential area of the metropolitan region {c}."
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-nucleus-around-spring"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "b": {
+      "source": "g2-aj-jornades2023",
+      "facts": [
+        "F-spa-spa-tradition-1850-1950"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "c": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-growth-commuters"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "d": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-municipality-congost-terrace",
+        "F-valley-congost-natural-passage"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entry 'la Garriga', geography section",
+        "es": "entry 'la Garriga', geography section"
+      }
+    },
+    "e": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-single-spring",
+        "F-valley-spring-over-60"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entry 'la Garriga', geography section",
+        "es": "entry 'la Garriga', geography section"
+      }
+    },
+    "f": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-water-shaped-history"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "g": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-neolithic-doma"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "h": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-1st-bc"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "i": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-bcin-2001"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "j": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-first-document-966",
+        "F-medieval-966-executors-miro",
+        "F-medieval-966-is-la-doma"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "k": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-baths-1326"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "l": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-alienations",
+        "F-medieval-batllia-1397"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "m": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-stay-1400-dates",
+        "F-royal-stay-1400-purpose"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "n": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-spa-blancafort-1840-gec"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', economy section",
+        "ca": "entry 'la Garriga', economy section",
+        "es": "entry 'la Garriga', economy section"
+      }
+    },
+    "o": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-1875-molina",
+        "F-spa-blancafort-100-rooms-molina"
+      ],
+      "locator": {
+        "en": "PDF pp. 4, 14",
+        "ca": "PDF pp. 4, 14",
+        "es": "PDF pp. 4, 14"
+      }
+    },
+    "p": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-railway-train-1875-gec"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', section 'El poble de la Garriga'",
+        "ca": "entry 'la Garriga', section 'El poble de la Garriga'",
+        "es": "entry 'la Garriga', section 'El poble de la Garriga'"
+      }
+    },
+    "q": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-railway-brought-barcelonins"
+      ],
+      "locator": {
+        "en": "vol. III part 3, PDF p. 33",
+        "ca": "vol. III part 3, PDF p. 33",
+        "es": "vol. III part 3, PDF p. 33"
+      }
+    },
+    "r": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-bourgeoisie-towers-along-line",
+        "F-railway-passeig-1878-1000m"
+      ],
+      "locator": {
+        "en": "PDF pp. 8, 15",
+        "ca": "PDF pp. 8, 15",
+        "es": "PDF pp. 8, 15"
+      }
+    },
+    "s": {
+      "source": "g2-aj-raspall2022",
+      "facts": [
+        "F-modernisme-raspall-born-24-may-1877",
+        "F-modernisme-raspall-200-buildings"
+      ],
+      "locator": {
+        "en": "leaflet, inside panel",
+        "ca": "leaflet, inside panel",
+        "es": "leaflet, inside panel"
+      }
+    },
+    "t": {
+      "source": "g2-lv1937",
+      "facts": [
+        "F-modernisme-raspall-death-1937-notice"
+      ],
+      "locator": {
+        "en": "p. 2",
+        "ca": "p. 2",
+        "es": "p. 2"
+      }
+    },
+    "u": {
+      "source": "g2-ipac-384",
+      "facts": [
+        "F-modernisme-mansana-1910-1913-ipac"
+      ],
+      "locator": {
+        "en": "card 384, historical notes",
+        "ca": "card 384, historical notes",
+        "es": "card 384, historical notes"
+      }
+    },
+    "v": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-teatre-1911-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "w": {
+      "source": "g3-triptic2024",
+      "facts": [
+        "F-war-summer-1936-break"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "x": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-war-population-3400-to-8000"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', demography section",
+        "ca": "entry 'la Garriga', demography section",
+        "es": "entry 'la Garriga', demography section"
+      }
+    },
+    "y": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-war-airfield-private-1930s",
+        "F-war-airfield-seized-enlarged"
+      ],
+      "locator": {
+        "en": "record 08005-385, description",
+        "ca": "record 08005-385, description",
+        "es": "record 08005-385, description"
+      }
+    },
+    "z": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-war-bombing-120-bombs"
+      ],
+      "locator": {
+        "en": "PDF p. 45 (printed p. 44)",
+        "ca": "PDF p. 45 (printed p. 44)",
+        "es": "PDF p. 45 (printed p. 44)"
+      }
+    },
+    "aa": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-war-bombing-15-costhuma",
+        "F-war-war-dead-135"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ab": {
+      "source": "g3-prog2008",
+      "facts": [
+        "F-war-bombing-13-dead-2008"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ac": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-memory-repression-prolonged"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "ad": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-courts-martial-72"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ae": {
+      "source": "g3-refugi-hernandez",
+      "facts": [
+        "F-memory-project-2004",
+        "F-memory-shelter-museum-2006"
+      ],
+      "locator": {
+        "en": "PDF pp. 1-2",
+        "ca": "PDF pp. 1-2",
+        "es": "PDF pp. 1-2"
+      }
+    },
+    "af": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-industry-solfa-1912-building",
+        "F-industry-solfa-name",
+        "F-industry-solfa-cellar-workshop"
+      ],
+      "locator": {
+        "en": "PDF pp. 10-11",
+        "ca": "PDF pp. 10-11",
+        "es": "PDF pp. 10-11"
+      }
+    },
+    "ag": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-industry-wood-1960s-boom"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "ah": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-fira-1967-first"
+      ],
+      "locator": {
+        "en": "PDF p. 91 (printed p. 89)",
+        "ca": "PDF p. 91 (printed p. 89)",
+        "es": "PDF p. 91 (printed p. 89)"
+      }
+    },
+    "ai": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-corpus-biggest"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', culture section",
+        "ca": "entry 'la Garriga', culture section",
+        "es": "entry 'la Garriga', culture section"
+      }
+    },
+    "aj": {
+      "source": "g4-corpus2022",
+      "facts": [
+        "F-culture-carpets-2015-national"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "ak": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-pop-1900-1950",
+        "F-growth-pop-2025"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', demography section",
+        "ca": "entry 'la Garriga', demography section",
+        "es": "entry 'la Garriga', demography section"
+      }
+    },
+    "al": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-first-document-966"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "am": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-baths-1326"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "an": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-batllia-1397"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "ao": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-stay-1400-dates",
+        "F-royal-stay-1400-purpose"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entry 'la Garriga', history section",
+        "es": "entry 'la Garriga', history section"
+      }
+    },
+    "ap": {
+      "source": "g1-mauri-v3r1",
+      "facts": [
+        "F-royal-church-blessed-1737"
+      ],
+      "locator": {
+        "en": "vol. III part 1, PDF p. 11 (contents)",
+        "ca": "vol. III part 1, PDF p. 11 (contents)",
+        "es": "vol. III part 1, PDF p. 11 (contents)"
+      }
+    },
+    "aq": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-spa-blancafort-1840-gec"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', economy section",
+        "ca": "entry 'la Garriga', economy section",
+        "es": "entry 'la Garriga', economy section"
+      }
+    },
+    "ar": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-railway-train-1875-gec"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', section 'El poble de la Garriga'",
+        "ca": "entry 'la Garriga', section 'El poble de la Garriga'",
+        "es": "entry 'la Garriga', section 'El poble de la Garriga'"
+      }
+    },
+    "as": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-passeig-1878-1000m"
+      ],
+      "locator": {
+        "en": "PDF p. 15",
+        "ca": "PDF p. 15",
+        "es": "PDF p. 15"
+      }
+    },
+    "at": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-ruling-1891"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "au": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-flors-de-cingle-1911"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "av": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-industry-solfa-1912-building"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "aw": {
+      "source": "g3-triptic2024",
+      "facts": [
+        "F-war-summer-1936-break"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ax": {
+      "source": "g2-lv1937",
+      "facts": [
+        "F-modernisme-raspall-death-1937-notice"
+      ],
+      "locator": {
+        "en": "p. 2",
+        "ca": "p. 2",
+        "es": "p. 2"
+      }
+    },
+    "ay": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-war-bombing-120-bombs"
+      ],
+      "locator": {
+        "en": "PDF p. 45 (printed p. 44)",
+        "ca": "PDF p. 45 (printed p. 44)",
+        "es": "PDF p. 45 (printed p. 44)"
+      }
+    },
+    "az": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-dig-1961",
+        "F-before-can-terrers-1st-bc"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "ba": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-fira-1967-first"
+      ],
+      "locator": {
+        "en": "PDF p. 91 (printed p. 89)",
+        "ca": "PDF p. 91 (printed p. 89)",
+        "es": "PDF p. 91 (printed p. 89)"
+      }
+    },
+    "bb": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-mauri-museum-1968"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', culture section",
+        "ca": "entry 'la Garriga', culture section",
+        "es": "entry 'la Garriga', culture section"
+      }
+    },
+    "bc": {
+      "source": "g4-gec-albo",
+      "facts": [
+        "F-people-albo-mayor"
+      ],
+      "locator": {
+        "en": "entry 'Núria Albó i Corrons'",
+        "ca": "entry 'Núria Albó i Corrons'",
+        "es": "entry 'Núria Albó i Corrons'"
+      }
+    },
+    "bd": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-bcin-2001"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "be": {
+      "source": "g3-refugi-hernandez",
+      "facts": [
+        "F-memory-shelter-museum-2006"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "bf": {
+      "source": "g4-corpus2022",
+      "facts": [
+        "F-culture-carpets-2015-national"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "bg": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-pop-2025"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', demography section",
+        "ca": "entry 'la Garriga', demography section",
+        "es": "entry 'la Garriga', demography section"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": {
+        "en": "La Garriga lies in the Congost valley, a natural passage between the Vallès and the Plana de Vic {d}. Its one natural thermal spring comes out, according to the Gran Enciclopèdia Catalana, at more than 60 °C {e}, and the town’s heritage leaflet says water has determined its history {f}.",
+        "ca": "La Garriga lies in the Congost valley, a natural passage between the Vallès and the Plana de Vic {d}. Its one natural thermal spring comes out, according to the Gran Enciclopèdia Catalana, at more than 60 °C {e}, and the town’s heritage leaflet says water has determined its history {f}.",
+        "es": "La Garriga lies in the Congost valley, a natural passage between the Vallès and the Plana de Vic {d}. Its one natural thermal spring comes out, according to the Gran Enciclopèdia Catalana, at more than 60 °C {e}, and the town’s heritage leaflet says water has determined its history {f}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "People settled here from the Neolithic {g}. The Roman villa of Can Terrers dates from the 1st century BC {h}; in 2001 it was declared a Bé Cultural d’Interès Nacional {i}.",
+        "ca": "People settled here from the Neolithic {g}. The Roman villa of Can Terrers dates from the 1st century BC {h}; in 2001 it was declared a Bé Cultural d’Interès Nacional {i}.",
+        "es": "People settled here from the Neolithic {g}. The Roman villa of Can Terrers dates from the 1st century BC {h}; in 2001 it was declared a Bé Cultural d’Interès Nacional {i}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A document of 966 granting the church of Sant Esteve de la Doma to the see of Barcelona is the first to name La Garriga {j}. The baths are first mentioned in 1326 {k}. Kings more than once sold or pledged the town’s jurisdiction, and each time it paid to return to the Crown; in 1397 King Martí I made it a batllia {l}. In 1400 he and Queen Maria de Luna stayed there to take the baths {m}.",
+        "ca": "A document of 966 granting the church of Sant Esteve de la Doma to the see of Barcelona is the first to name La Garriga {j}. The baths are first mentioned in 1326 {k}. Kings more than once sold or pledged the town’s jurisdiction, and each time it paid to return to the Crown; in 1397 King Martí I made it a batllia {l}. In 1400 he and Queen Maria de Luna stayed there to take the baths {m}.",
+        "es": "A document of 966 granting the church of Sant Esteve de la Doma to the see of Barcelona is the first to name La Garriga {j}. The baths are first mentioned in 1326 {k}. Kings more than once sold or pledged the town’s jurisdiction, and each time it paid to return to the Crown; in 1397 King Martí I made it a batllia {l}. In 1400 he and Queen Maria de Luna stayed there to take the baths {m}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Sources date the Balneari Blancafort, later the town’s largest spa, to 1840 {n} or 1875 {o}. The train arrived in 1875 {p} and, Maurí says, brought Barcelona people in large numbers for the summer {q}. Summer towers of the Catalan bourgeoisie lined the railway, and the Passeig opened in 1878 {r}.",
+        "ca": "Sources date the Balneari Blancafort, later the town’s largest spa, to 1840 {n} or 1875 {o}. The train arrived in 1875 {p} and, Maurí says, brought Barcelona people in large numbers for the summer {q}. Summer towers of the Catalan bourgeoisie lined the railway, and the Passeig opened in 1878 {r}.",
+        "es": "Sources date the Balneari Blancafort, later the town’s largest spa, to 1840 {n} or 1875 {o}. The train arrived in 1875 {p} and, Maurí says, brought Barcelona people in large numbers for the summer {q}. Summer towers of the Catalan bourgeoisie lined the railway, and the Passeig opened in 1878 {r}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The architect Manuel Joaquim Raspall (1877-1937), credited by the town council with more than 200 buildings that form the resort’s setting {s}{t}, built the four detached buildings of the Mansana Raspall between 1910 and 1913 {u}. The Teatre de la Natura held its two great performances in 1911 and 1914 {v}.",
+        "ca": "The architect Manuel Joaquim Raspall (1877-1937), credited by the town council with more than 200 buildings that form the resort’s setting {s}{t}, built the four detached buildings of the Mansana Raspall between 1910 and 1913 {u}. The Teatre de la Natura held its two great performances in 1911 and 1914 {v}.",
+        "es": "The architect Manuel Joaquim Raspall (1877-1937), credited by the town council with more than 200 buildings that form the resort’s setting {s}{t}, built the four detached buildings of the Mansana Raspall between 1910 and 1913 {u}. The Teatre de la Natura held its two great performances in 1911 and 1914 {v}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Resort life broke off in summer 1936 {w}. During the war the population rose for a few months from just over 3,400 to more than 8,000 {x}, and Esteve Fernández’s private airfield became a Republican war aerodrome {y}. On 29 January 1939 Italian aircraft serving Franco bombed the town, killing at least 15 people {z}{aa}; the town’s 2008 programme said at least 13 {ab}. Research gives information on 135 people who died as a result of the war in La Garriga {aa}.",
+        "ca": "Resort life broke off in summer 1936 {w}. During the war the population rose for a few months from just over 3,400 to more than 8,000 {x}, and Esteve Fernández’s private airfield became a Republican war aerodrome {y}. On 29 January 1939 Italian aircraft serving Franco bombed the town, killing at least 15 people {z}{aa}; the town’s 2008 programme said at least 13 {ab}. Research gives information on 135 people who died as a result of the war in La Garriga {aa}.",
+        "es": "Resort life broke off in summer 1936 {w}. During the war the population rose for a few months from just over 3,400 to more than 8,000 {x}, and Esteve Fernández’s private airfield became a Republican war aerodrome {y}. On 29 January 1939 Italian aircraft serving Franco bombed the town, killing at least 15 people {z}{aa}; the town’s 2008 programme said at least 13 {ab}. Research gives information on 135 people who died as a result of the war in La Garriga {aa}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The victors’ repression prolonged the deaths {ac}, and up to 72 people were punished by Francoist courts martial, 6 of them sentenced to death {ad}. After a memory project begun in 2004, the station air-raid shelter opened in 2006 as Catalonia’s first museum of its kind {ae}.",
+        "ca": "The victors’ repression prolonged the deaths {ac}, and up to 72 people were punished by Francoist courts martial, 6 of them sentenced to death {ad}. After a memory project begun in 2004, the station air-raid shelter opened in 2006 as Catalonia’s first museum of its kind {ae}.",
+        "es": "The victors’ repression prolonged the deaths {ac}, and up to 72 people were punished by Francoist courts martial, 6 of them sentenced to death {ad}. After a memory project begun in 2004, the station air-raid shelter opened in 2006 as Catalonia’s first museum of its kind {ae}."
+      }
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "en": "Industry: Raspall’s building for the La Solfa pianola-roll factory was finished in 1912 {af}; the 1960s boom was tied to wood and furniture {ag}, and the first Fira del Moble opened in 1967 {ah}.",
+          "ca": "Industry: Raspall’s building for the La Solfa pianola-roll factory was finished in 1912 {af}; the 1960s boom was tied to wood and furniture {ag}, and the first Fira del Moble opened in 1967 {ah}.",
+          "es": "Industry: Raspall’s building for the La Solfa pianola-roll factory was finished in 1912 {af}; the 1960s boom was tied to wood and furniture {ag}, and the first Fira del Moble opened in 1967 {ah}."
+        },
+        {
+          "en": "Culture: Corpus, with its flower carpets, draws the biggest crowds {ai}; the carpets gained national festive status in 2015 {aj}.",
+          "ca": "Culture: Corpus, with its flower carpets, draws the biggest crowds {ai}; the carpets gained national festive status in 2015 {aj}.",
+          "es": "Culture: Corpus, with its flower carpets, draws the biggest crowds {ai}; the carpets gained national festive status in 2015 {aj}."
+        },
+        {
+          "en": "Growth: the population went from 1,767 in 1900 to 17,386 in 2025 {ak}.",
+          "ca": "Growth: the population went from 1,767 in 1900 to 17,386 in 2025 {ak}.",
+          "es": "Growth: the population went from 1,767 in 1900 to 17,386 in 2025 {ak}."
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "year": "966",
+      "chapter": "medieval",
+      "text": {
+        "en": "First written document that names La Garriga {al}",
+        "ca": "First written document that names La Garriga {al}",
+        "es": "First written document that names La Garriga {al}"
+      }
+    },
+    {
+      "year": "1326",
+      "chapter": "medieval",
+      "text": {
+        "en": "First written reference to the baths {am}",
+        "ca": "First written reference to the baths {am}",
+        "es": "First written reference to the baths {am}"
+      }
+    },
+    {
+      "year": "1397",
+      "chapter": "medieval",
+      "text": {
+        "en": "King Martí I makes La Garriga a batllia {an}",
+        "ca": "King Martí I makes La Garriga a batllia {an}",
+        "es": "King Martí I makes La Garriga a batllia {an}"
+      }
+    },
+    {
+      "year": "1400",
+      "chapter": "royal",
+      "text": {
+        "en": "King Martí and Queen Maria de Luna stay to take the baths {ao}",
+        "ca": "King Martí and Queen Maria de Luna stay to take the baths {ao}",
+        "es": "King Martí and Queen Maria de Luna stay to take the baths {ao}"
+      }
+    },
+    {
+      "year": "1737",
+      "chapter": "royal",
+      "text": {
+        "en": "The new church is blessed {ap}",
+        "ca": "The new church is blessed {ap}",
+        "es": "The new church is blessed {ap}"
+      }
+    },
+    {
+      "year": "1860",
+      "chapter": "spa",
+      "text": {
+        "en": "The Blancafort waters are declared of public utility {aq}",
+        "ca": "The Blancafort waters are declared of public utility {aq}",
+        "es": "The Blancafort waters are declared of public utility {aq}"
+      }
+    },
+    {
+      "year": "1875",
+      "chapter": "railway",
+      "text": {
+        "en": "The train reaches La Garriga {ar}",
+        "ca": "The train reaches La Garriga {ar}",
+        "es": "The train reaches La Garriga {ar}"
+      }
+    },
+    {
+      "year": "1878",
+      "chapter": "railway",
+      "text": {
+        "en": "The Passeig opens {as}",
+        "ca": "The Passeig opens {as}",
+        "es": "The Passeig opens {as}"
+      }
+    },
+    {
+      "year": "1891",
+      "chapter": "valley",
+      "text": {
+        "en": "The courts rule communal use of the thermal water lawful {at}",
+        "ca": "The courts rule communal use of the thermal water lawful {at}",
+        "es": "The courts rule communal use of the thermal water lawful {at}"
+      }
+    },
+    {
+      "year": "1911",
+      "chapter": "modernisme",
+      "text": {
+        "en": "*Flors de cingle* opens the Teatre de la Natura {au}",
+        "ca": "*Flors de cingle* opens the Teatre de la Natura {au}",
+        "es": "*Flors de cingle* opens the Teatre de la Natura {au}"
+      }
+    },
+    {
+      "year": "1912",
+      "chapter": "industry",
+      "text": {
+        "en": "Raspall’s building for the La Solfa pianola-roll factory is finished {av}",
+        "ca": "Raspall’s building for the La Solfa pianola-roll factory is finished {av}",
+        "es": "Raspall’s building for the La Solfa pianola-roll factory is finished {av}"
+      }
+    },
+    {
+      "year": "1936",
+      "chapter": "war",
+      "text": {
+        "en": "Summer-resort life breaks off abruptly {aw}",
+        "ca": "Summer-resort life breaks off abruptly {aw}",
+        "es": "Summer-resort life breaks off abruptly {aw}"
+      }
+    },
+    {
+      "year": "1937",
+      "chapter": "modernisme",
+      "text": {
+        "en": "Architect Manuel Joaquim Raspall dies in La Garriga {ax}",
+        "ca": "Architect Manuel Joaquim Raspall dies in La Garriga {ax}",
+        "es": "Architect Manuel Joaquim Raspall dies in La Garriga {ax}"
+      }
+    },
+    {
+      "year": "1939",
+      "chapter": "war",
+      "text": {
+        "en": "Italian aircraft bomb the town on 29 January {ay}",
+        "ca": "Italian aircraft bomb the town on 29 January {ay}",
+        "es": "Italian aircraft bomb the town on 29 January {ay}"
+      }
+    },
+    {
+      "year": "1961",
+      "chapter": "before",
+      "text": {
+        "en": "First excavation of the Roman baths at Can Terrers {az}",
+        "ca": "First excavation of the Roman baths at Can Terrers {az}",
+        "es": "First excavation of the Roman baths at Can Terrers {az}"
+      }
+    },
+    {
+      "year": "1967",
+      "chapter": "industry",
+      "text": {
+        "en": "First Fira del Moble {ba}",
+        "ca": "First Fira del Moble {ba}",
+        "es": "First Fira del Moble {ba}"
+      }
+    },
+    {
+      "year": "1968",
+      "chapter": "culture",
+      "text": {
+        "en": "The Fundació Maurí opens as a museum {bb}",
+        "ca": "The Fundació Maurí opens as a museum {bb}",
+        "es": "The Fundació Maurí opens as a museum {bb}"
+      }
+    },
+    {
+      "year": "1979",
+      "chapter": "people",
+      "text": {
+        "en": "Núria Albó becomes mayor {bc}",
+        "ca": "Núria Albó becomes mayor {bc}",
+        "es": "Núria Albó becomes mayor {bc}"
+      }
+    },
+    {
+      "year": "2001",
+      "chapter": "before",
+      "text": {
+        "en": "Can Terrers is declared a Bé Cultural d’Interès Nacional {bd}",
+        "ca": "Can Terrers is declared a Bé Cultural d’Interès Nacional {bd}",
+        "es": "Can Terrers is declared a Bé Cultural d’Interès Nacional {bd}"
+      }
+    },
+    {
+      "year": "2006",
+      "chapter": "memory",
+      "text": {
+        "en": "The station air-raid shelter opens as a museum {be}",
+        "ca": "The station air-raid shelter opens as a museum {be}",
+        "es": "The station air-raid shelter opens as a museum {be}"
+      }
+    },
+    {
+      "year": "2015",
+      "chapter": "culture",
+      "text": {
+        "en": "The Corpus flower carpets gain national festive status {bf}",
+        "ca": "The Corpus flower carpets gain national festive status {bf}",
+        "es": "The Corpus flower carpets gain national festive status {bf}"
+      }
+    },
+    {
+      "year": "2025",
+      "chapter": "growth",
+      "text": {
+        "en": "The population is 17,386 {bg}",
+        "ca": "The population is 17,386 {bg}",
+        "es": "The population is 17,386 {bg}"
+      }
+    }
+  ]
+}

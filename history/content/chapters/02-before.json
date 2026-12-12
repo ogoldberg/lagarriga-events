@@ -1,0 +1,566 @@
+{
+  "id": "before",
+  "order": 2,
+  "title": {
+    "en": "Before La Garriga",
+    "ca": "Before La Garriga",
+    "es": "Before La Garriga"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-congost-terraces-palaeolithic"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "b": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-aurignacian-scraper"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "c": {
+      "source": "g1-turon",
+      "facts": [
+        "F-before-turon-five-periods"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "d": {
+      "source": "g1-turon",
+      "facts": [
+        "F-before-turon-surface"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "e": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-neolithic-doma"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "f": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-neolithic-can-poi",
+        "F-before-neolithic-dasquens"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "g": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-bronze-spring-1975"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "h": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-bronze-spring-offerings"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "i": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-hallstatt-ovens"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "j": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-olivero-finds"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "k": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-iberian-pottery"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "l": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-laietani"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "m": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-roman-road-barcino-ausa"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "n": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-romanisation-intense"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "o": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-no-proof-roman-use"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "p": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-roman-tile-spring",
+        "F-before-placeta-roman-baths"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "q": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-villas-became-farms"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "r": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-doma-ipac-roman"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "s": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-location",
+        "F-before-can-terrers-roman-road"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "t": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-1st-bc",
+        "F-before-can-terrers-until-5th"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "u": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-1983-chronology"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "v": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-can-terrers-doma-dating"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "w": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-can-terrers-gec-phases"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "x": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-baths-built-1st-ad"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "y": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-19th-ruins",
+        "F-before-can-terrers-demolished-1940s"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "z": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-dig-1961"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "aa": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-1971-1977",
+        "F-before-can-terrers-rooms"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "ab": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-area-13300",
+        "F-before-can-terrers-excavated-part"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "ac": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-can-terrers-area-3500"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ad": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-buttress-building-2nd-ad"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "ae": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-neglect-1989",
+        "F-before-can-terrers-restoration-1993"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "af": {
+      "source": "g1-crat2022",
+      "facts": [
+        "F-before-can-terrers-bcin-2001"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "ag": {
+      "source": "g1-mev17149",
+      "facts": [
+        "F-before-can-terrers-mosaic-vic",
+        "F-before-can-terrers-mosaic-severan",
+        "F-before-can-terrers-mosaic-winter"
+      ],
+      "locator": {
+        "en": "catalogue record",
+        "ca": "catalogue record",
+        "es": "catalogue record"
+      }
+    },
+    "ah": {
+      "source": "g1-cr-cami",
+      "facts": [
+        "F-before-visigothic-chancel",
+        "F-before-remains-5th-8th"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The first traces",
+        "ca": "The first traces",
+        "es": "The first traces"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Worked pebbles found on the terraces of the Congost point to open-air camps in the Lower to Middle Palaeolithic {a}. A scraper of the Aurignacian period (30000 BC) was found at the bòbila d'en Font, at Malhivern {b}. A study published by the Centre de Documentació Històrica de la Garriga argues that the site of Can Terrers was visited by nomadic hunter-gatherers in five different prehistoric periods {c}. The stone tools it studied were collected on the surface over 30 years, without excavation {d}.",
+        "ca": "Worked pebbles found on the terraces of the Congost point to open-air camps in the Lower to Middle Palaeolithic {a}. A scraper of the Aurignacian period (30000 BC) was found at the bòbila d'en Font, at Malhivern {b}. A study published by the Centre de Documentació Històrica de la Garriga argues that the site of Can Terrers was visited by nomadic hunter-gatherers in five different prehistoric periods {c}. The stone tools it studied were collected on the surface over 30 years, without excavation {d}.",
+        "es": "Worked pebbles found on the terraces of the Congost point to open-air camps in the Lower to Middle Palaeolithic {a}. A scraper of the Aurignacian period (30000 BC) was found at the bòbila d'en Font, at Malhivern {b}. A study published by the Centre de Documentació Històrica de la Garriga argues that the site of Can Terrers was visited by nomadic hunter-gatherers in five different prehistoric periods {c}. The stone tools it studied were collected on the surface over 30 years, without excavation {d}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The 2008 archaeological report on la Doma says that, because the place was an almost obligatory passage between Osona and the Vallès, people settled there from the Neolithic, citing the sites of Can Poi and the bòbila Dasquens {e}. Neolithic hut floors of the pit-grave culture, with abundant pottery and stone tools, were found when the Can Poi vineyards were built over, and a necropolis of the same culture, with fragments of a bell beaker, was found in the 1940s at the bòbila Dasquens {f}.",
+        "ca": "The 2008 archaeological report on la Doma says that, because the place was an almost obligatory passage between Osona and the Vallès, people settled there from the Neolithic, citing the sites of Can Poi and the bòbila Dasquens {e}. Neolithic hut floors of the pit-grave culture, with abundant pottery and stone tools, were found when the Can Poi vineyards were built over, and a necropolis of the same culture, with fragments of a bell beaker, was found in the 1940s at the bòbila Dasquens {f}.",
+        "es": "The 2008 archaeological report on la Doma says that, because the place was an almost obligatory passage between Osona and the Vallès, people settled there from the Neolithic, citing the sites of Can Poi and the bòbila Dasquens {e}. Neolithic hut floors of the pit-grave culture, with abundant pottery and stone tools, were found when the Can Poi vineyards were built over, and a necropolis of the same culture, with fragments of a bell beaker, was found in the 1940s at the bòbila Dasquens {f}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Later prehistory",
+        "ca": "Later prehistory",
+        "es": "Later prehistory"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In July 1975, works at the thermal spring itself turned up a large quantity of pottery fragments, some dated to the Late Bronze Age (1100 BC) {g}. The Gran Enciclopèdia Catalana reads the quantity of sherds as a sign that the spring was credited with magical or religious power and received ritual offerings {h}.",
+        "ca": "In July 1975, works at the thermal spring itself turned up a large quantity of pottery fragments, some dated to the Late Bronze Age (1100 BC) {g}. The Gran Enciclopèdia Catalana reads the quantity of sherds as a sign that the spring was credited with magical or religious power and received ritual offerings {h}.",
+        "es": "In July 1975, works at the thermal spring itself turned up a large quantity of pottery fragments, some dated to the Late Bronze Age (1100 BC) {g}. The Gran Enciclopèdia Catalana reads the quantity of sherds as a sign that the spring was credited with magical or religious power and received ritual offerings {h}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Remains of two square ovens of the Hallstatt period, with abundant pottery and a bronze awl, are documented in the area of la Tallada {i}. At Ca l'Oliveró, Late Bronze Age, Roman and medieval pottery has been found in fields and woodland {j}. Abundant Iberian pottery has been found in the vineyards of Can Poi and Can Morull {k}. In antiquity the Vallès became part of the territory of the Laietani, as the remains of Iberian villages and silo fields show {l}.",
+        "ca": "Remains of two square ovens of the Hallstatt period, with abundant pottery and a bronze awl, are documented in the area of la Tallada {i}. At Ca l'Oliveró, Late Bronze Age, Roman and medieval pottery has been found in fields and woodland {j}. Abundant Iberian pottery has been found in the vineyards of Can Poi and Can Morull {k}. In antiquity the Vallès became part of the territory of the Laietani, as the remains of Iberian villages and silo fields show {l}.",
+        "es": "Remains of two square ovens of the Hallstatt period, with abundant pottery and a bronze awl, are documented in the area of la Tallada {i}. At Ca l'Oliveró, Late Bronze Age, Roman and medieval pottery has been found in fields and woodland {j}. Abundant Iberian pottery has been found in the vineyards of Can Poi and Can Morull {k}. In antiquity the Vallès became part of the territory of the Laietani, as the remains of Iberian villages and silo fields show {l}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Roman times",
+        "ca": "Roman times",
+        "es": "Roman times"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A Roman road linked Barcino (Barcelona) with Ausa (Vic) {m}. Whether or not the thermal waters were used in Roman times, Romanisation of the area was very intense {n}. Roman use of the hot water itself is not proven: the 2008 report says archaeology does not yet show it, and that written evidence of the waters' use only appears in the Middle Ages {o}. Josep Maurí i Serra found two fragments of Roman roof tile inside the enclosure of the thermal spring, and the Gran Enciclopèdia Catalana suggests that the rectangular shape of the placeta de Santa Isabel may follow older buildings, possibly ancient Roman baths {p}.",
+        "ca": "A Roman road linked Barcino (Barcelona) with Ausa (Vic) {m}. Whether or not the thermal waters were used in Roman times, Romanisation of the area was very intense {n}. Roman use of the hot water itself is not proven: the 2008 report says archaeology does not yet show it, and that written evidence of the waters' use only appears in the Middle Ages {o}. Josep Maurí i Serra found two fragments of Roman roof tile inside the enclosure of the thermal spring, and the Gran Enciclopèdia Catalana suggests that the rectangular shape of the placeta de Santa Isabel may follow older buildings, possibly ancient Roman baths {p}.",
+        "es": "A Roman road linked Barcino (Barcelona) with Ausa (Vic) {m}. Whether or not the thermal waters were used in Roman times, Romanisation of the area was very intense {n}. Roman use of the hot water itself is not proven: the 2008 report says archaeology does not yet show it, and that written evidence of the waters' use only appears in the Middle Ages {o}. Josep Maurí i Serra found two fragments of Roman roof tile inside the enclosure of the thermal spring, and the Gran Enciclopèdia Catalana suggests that the rectangular shape of the placeta de Santa Isabel may follow older buildings, possibly ancient Roman baths {p}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Several Roman villas continued as farmhouses, including Can Poi, Can Queló, Can Busquets de Pagès and Ca l'Illa {q}. The Generalitat's archaeological inventory lists la Doma as a burial site and a Roman villa site, with a chronology from 218 BC to 715 AD {r}.",
+        "ca": "Several Roman villas continued as farmhouses, including Can Poi, Can Queló, Can Busquets de Pagès and Ca l'Illa {q}. The Generalitat's archaeological inventory lists la Doma as a burial site and a Roman villa site, with a chronology from 218 BC to 715 AD {r}.",
+        "es": "Several Roman villas continued as farmhouses, including Can Poi, Can Queló, Can Busquets de Pagès and Ca l'Illa {q}. The Generalitat's archaeological inventory lists la Doma as a burial site and a Roman villa site, with a chronology from 218 BC to 715 AD {r}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The villa of Can Terrers",
+        "ca": "The villa of Can Terrers",
+        "es": "The villa of Can Terrers"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The villa of Can Terrers stands on the highest part of a river terrace on the left bank of the Congost, south of the town. Like other Roman settlements in the area, it lay along the Roman road that ran parallel to the river {s}.",
+        "ca": "The villa of Can Terrers stands on the highest part of a river terrace on the left bank of the Congost, south of the town. Like other Roman settlements in the area, it lay along the Roman road that ran parallel to the river {s}.",
+        "es": "The villa of Can Terrers stands on the highest part of a river terrace on the left bank of the Congost, south of the town. Like other Roman settlements in the area, it lay along the Roman road that ran parallel to the river {s}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The sources date it differently. A 2022 conservation report says that the villa, like most Roman settlements in the Vallès, dates from the 1st century BC, and that this large farming estate stayed active until the 5th century AD {t}. The same report notes that surveys in 1983 dated the settlement from the 1st century BC to the 4th century AD, and that later studies extended it to the mid-6th century AD {u}. The 2008 report on la Doma dates the villa to the 1st century BC and says it was probably abandoned around the 5th century AD {v}. The Gran Enciclopèdia Catalana gives two phases: construction, with the baths, in the mid-1st century BC, and an enlargement at the end of the 3rd century AD that lasted beyond the 5th century AD {w}. For the baths, the 2022 report gives a different date: built in the 1st century AD and in use until at least the 4th century AD {x}.",
+        "ca": "The sources date it differently. A 2022 conservation report says that the villa, like most Roman settlements in the Vallès, dates from the 1st century BC, and that this large farming estate stayed active until the 5th century AD {t}. The same report notes that surveys in 1983 dated the settlement from the 1st century BC to the 4th century AD, and that later studies extended it to the mid-6th century AD {u}. The 2008 report on la Doma dates the villa to the 1st century BC and says it was probably abandoned around the 5th century AD {v}. The Gran Enciclopèdia Catalana gives two phases: construction, with the baths, in the mid-1st century BC, and an enlargement at the end of the 3rd century AD that lasted beyond the 5th century AD {w}. For the baths, the 2022 report gives a different date: built in the 1st century AD and in use until at least the 4th century AD {x}.",
+        "es": "The sources date it differently. A 2022 conservation report says that the villa, like most Roman settlements in the Vallès, dates from the 1st century BC, and that this large farming estate stayed active until the 5th century AD {t}. The same report notes that surveys in 1983 dated the settlement from the 1st century BC to the 4th century AD, and that later studies extended it to the mid-6th century AD {u}. The 2008 report on la Doma dates the villa to the 1st century BC and says it was probably abandoned around the 5th century AD {v}. The Gran Enciclopèdia Catalana gives two phases: construction, with the baths, in the mid-1st century BC, and an enlargement at the end of the 3rd century AD that lasted beyond the 5th century AD {w}. For the baths, the 2022 report gives a different date: built in the 1st century AD and in use until at least the 4th century AD {x}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "can-terrers-villa",
+      "label": true,
+      "caption": {
+        "en": "Remains of the Roman villa of Can Terrers",
+        "ca": "Remains of the Roman villa of Can Terrers",
+        "es": "Remains of the Roman villa of Can Terrers"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the 19th century, reports of excursion societies described substantial remains of a monumental building half-hidden in the woods at the site {y}. These structures were demolished in the 1940s, when the holm-oak wood was cut down to extend the farmland {y}. The first archaeological excavation, in 1961, identified the remains in the bath area as the private baths of a Roman villa {z}. Between 1971 and 1977, campaigns by the Diputació Provincial de Barcelona uncovered the whole bath complex: a changing room, a warm room, a hot room, a sauna, a cold pool and the furnace of the underfloor heating {aa}.",
+        "ca": "In the 19th century, reports of excursion societies described substantial remains of a monumental building half-hidden in the woods at the site {y}. These structures were demolished in the 1940s, when the holm-oak wood was cut down to extend the farmland {y}. The first archaeological excavation, in 1961, identified the remains in the bath area as the private baths of a Roman villa {z}. Between 1971 and 1977, campaigns by the Diputació Provincial de Barcelona uncovered the whole bath complex: a changing room, a warm room, a hot room, a sauna, a cold pool and the furnace of the underfloor heating {aa}.",
+        "es": "In the 19th century, reports of excursion societies described substantial remains of a monumental building half-hidden in the woods at the site {y}. These structures were demolished in the 1940s, when the holm-oak wood was cut down to extend the farmland {y}. The first archaeological excavation, in 1961, identified the remains in the bath area as the private baths of a Roman villa {z}. Between 1971 and 1977, campaigns by the Diputació Provincial de Barcelona uncovered the whole bath complex: a changing room, a warm room, a hot room, a sauna, a cold pool and the furnace of the underfloor heating {aa}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The 2022 report gives the site a total area of 13,300 m², of which 5,600 m² was built. Only a small part has been excavated: the baths and annexes (200 m²) and the buttressed building (at least 529 m²) {ab}. The Gran Enciclopèdia Catalana gives the villa an extent of more than 3,500 m² {ac}. The buttressed building could date from the end of the 2nd century AD {ad}.",
+        "ca": "The 2022 report gives the site a total area of 13,300 m², of which 5,600 m² was built. Only a small part has been excavated: the baths and annexes (200 m²) and the buttressed building (at least 529 m²) {ab}. The Gran Enciclopèdia Catalana gives the villa an extent of more than 3,500 m² {ac}. The buttressed building could date from the end of the 2nd century AD {ad}.",
+        "es": "The 2022 report gives the site a total area of 13,300 m², of which 5,600 m² was built. Only a small part has been excavated: the baths and annexes (200 m²) and the buttressed building (at least 529 m²) {ab}. The Gran Enciclopèdia Catalana gives the villa an extent of more than 3,500 m² {ac}. The buttressed building could date from the end of the 2nd century AD {ad}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "After the 1971-1977 excavation the remains were left without any protection for almost twenty years, and restoration campaigns were carried out between 1993 and 1996 {ae}. On 3 April 2001 the Generalitat de Catalunya declared the villa a Bé Cultural d'Interès Nacional in the archaeological zone category {af}.",
+        "ca": "After the 1971-1977 excavation the remains were left without any protection for almost twenty years, and restoration campaigns were carried out between 1993 and 1996 {ae}. On 3 April 2001 the Generalitat de Catalunya declared the villa a Bé Cultural d'Interès Nacional in the archaeological zone category {af}.",
+        "es": "After the 1971-1977 excavation the remains were left without any protection for almost twenty years, and restoration campaigns were carried out between 1993 and 1996 {ae}. On 3 April 2001 the Generalitat de Catalunya declared the villa a Bé Cultural d'Interès Nacional in the archaeological zone category {af}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Museu d'Art Medieval (Museu Episcopal de Vic) holds a mosaic fragment from the villa, catalogued as MEV 17149, which it records as coming from the Roman villa of Can Tarrés (Can Terrers). The museum dates it to the Severan period, at the beginning of the 3rd century AD. The fragment shows a veiled female figure that probably belonged to a composition of the four seasons; the veiled head suggests winter {ag}.",
+        "ca": "The Museu d'Art Medieval (Museu Episcopal de Vic) holds a mosaic fragment from the villa, catalogued as MEV 17149, which it records as coming from the Roman villa of Can Tarrés (Can Terrers). The museum dates it to the Severan period, at the beginning of the 3rd century AD. The fragment shows a veiled female figure that probably belonged to a composition of the four seasons; the veiled head suggests winter {ag}.",
+        "es": "The Museu d'Art Medieval (Museu Episcopal de Vic) holds a mosaic fragment from the villa, catalogued as MEV 17149, which it records as coming from the Roman villa of Can Tarrés (Can Terrers). The museum dates it to the Severan period, at the beginning of the 3rd century AD. The fragment shows a veiled female figure that probably belonged to a composition of the four seasons; the veiled head suggests winter {ag}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "can-terrers-mosaic",
+      "caption": {
+        "en": "Mosaic fragment from Can Terrers with a veiled female figure, in the museum in Vic {ag}",
+        "ca": "Mosaic fragment from Can Terrers with a veiled female figure, in the museum in Vic {ag}",
+        "es": "Mosaic fragment from Can Terrers with a veiled female figure, in the museum in Vic {ag}"
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "After Rome",
+        "ca": "After Rome",
+        "es": "After Rome"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A Visigothic relief at Santa Maria del Camí, later reused for a 10th-century epitaph, dates from the second half of the 7th century. Other remains of the 5th to 8th centuries exist near the church {ah}.",
+        "ca": "A Visigothic relief at Santa Maria del Camí, later reused for a 10th-century epitaph, dates from the second half of the 7th century. Other remains of the 5th to 8th centuries exist near the church {ah}.",
+        "es": "A Visigothic relief at Santa Maria del Camí, later reused for a 10th-century epitaph, dates from the second half of the 7th century. Other remains of the 5th to 8th centuries exist near the church {ah}."
+      }
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "id": "royal",
+  "order": 4,
+  "title": {
+    "en": "The royal visit and the early modern village",
+    "ca": "The royal visit and the early modern village",
+    "es": "The royal visit and the early modern village"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-stay-1400-dates",
+        "F-royal-stay-1400-purpose"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "b": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-stay-1400-letters"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "c": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-pagina-dor"
+      ],
+      "locator": {
+        "en": "PDF p. 53",
+        "ca": "PDF p. 53",
+        "es": "PDF p. 53"
+      }
+    },
+    "d": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-king-convalescent",
+        "F-royal-king-illness"
+      ],
+      "locator": {
+        "en": "PDF p. 53",
+        "ca": "PDF p. 53",
+        "es": "PDF p. 53"
+      }
+    },
+    "e": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-king-letter-bath"
+      ],
+      "locator": {
+        "en": "PDF p. 54",
+        "ca": "PDF p. 54",
+        "es": "PDF p. 54"
+      }
+    },
+    "f": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-king-barcelona-26-april",
+        "F-royal-king-left-27-april"
+      ],
+      "locator": {
+        "en": "PDF p. 55",
+        "ca": "PDF p. 55",
+        "es": "PDF p. 55"
+      }
+    },
+    "g": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-can-surell-claim",
+        "F-royal-royal-lodging"
+      ],
+      "locator": {
+        "en": "PDF p. 58",
+        "ca": "PDF p. 58",
+        "es": "PDF p. 58"
+      }
+    },
+    "h": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-mayol-licence",
+        "F-royal-mayol-licence-reason"
+      ],
+      "locator": {
+        "en": "PDF p. 118",
+        "ca": "PDF p. 118",
+        "es": "PDF p. 118"
+      }
+    },
+    "i": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-mayol-licence-date"
+      ],
+      "locator": {
+        "en": "PDF p. 120",
+        "ca": "PDF p. 120",
+        "es": "PDF p. 120"
+      }
+    },
+    "j": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-queen-left-26-may"
+      ],
+      "locator": {
+        "en": "PDF p. 120",
+        "ca": "PDF p. 120",
+        "es": "PDF p. 120"
+      }
+    },
+    "k": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-stay-ended-28-29"
+      ],
+      "locator": {
+        "en": "PDF p. 123",
+        "ca": "PDF p. 123",
+        "es": "PDF p. 123"
+      }
+    },
+    "l": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-royal-blancafort-tradition",
+        "F-royal-blancafort-tradition-spring"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "n": {
+      "source": "g1-cr-doma",
+      "facts": [
+        "F-royal-doma-1551-licence"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "o": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-royal-doma-gothic-naves-1559"
+      ],
+      "locator": {
+        "en": "PDF p. 12",
+        "ca": "PDF p. 12",
+        "es": "PDF p. 12"
+      }
+    },
+    "p": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-royal-doma-portal-felip"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "q": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-doma-additions-1563"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "r": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-doma-french-chapel"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "s": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-royal-town-gates-16th"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "t": {
+      "source": "g1-llac-horta",
+      "facts": [
+        "F-royal-rec-monar-community",
+        "F-royal-concordia-1616"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "u": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-royal-vines-olives"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "v": {
+      "source": "g1-mauri-v2r1",
+      "facts": [
+        "F-royal-succession-sided-archduke"
+      ],
+      "locator": {
+        "en": "PDF p. 20",
+        "ca": "PDF p. 20",
+        "es": "PDF p. 20"
+      }
+    },
+    "x": {
+      "source": "g1-mauri-v2r3",
+      "facts": [
+        "F-royal-succession-planell"
+      ],
+      "locator": {
+        "en": "PDF p. 108",
+        "ca": "PDF p. 108",
+        "es": "PDF p. 108"
+      }
+    },
+    "y": {
+      "source": "g1-gec-moragues",
+      "facts": [
+        "F-royal-congost-1705-29-july",
+        "F-royal-congost-1705-3-august"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "z": {
+      "source": "g1-wiki-combat",
+      "facts": [
+        "F-royal-congost-1705-first-clash"
+      ],
+      "locator": {
+        "en": "lead section",
+        "ca": "lead section",
+        "es": "lead section"
+      }
+    },
+    "aa": {
+      "source": "g1-costa2015",
+      "facts": [
+        "F-royal-congost-1705-4-august"
+      ],
+      "locator": {
+        "en": "PDF p. 51",
+        "ca": "PDF p. 51",
+        "es": "PDF p. 51"
+      }
+    },
+    "ab": {
+      "source": "g1-costa2015",
+      "facts": [
+        "F-royal-congost-1705-15-august"
+      ],
+      "locator": {
+        "en": "PDF p. 52",
+        "ca": "PDF p. 52",
+        "es": "PDF p. 52"
+      }
+    },
+    "ac": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-church-reason"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ad": {
+      "source": "g1-mauri-v2r2",
+      "facts": [
+        "F-royal-church-decision-1685",
+        "F-royal-church-1686-in-book"
+      ],
+      "locator": {
+        "en": "PDF p. 22",
+        "ca": "PDF p. 22",
+        "es": "PDF p. 22"
+      }
+    },
+    "ae": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-church-1686-1737"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "af": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-royal-church-begun-1685"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ag": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-church-collective-work",
+        "F-royal-church-giralt-cerda",
+        "F-royal-church-plan-changed"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ai": {
+      "source": "g1-mauri-v3r1",
+      "facts": [
+        "F-royal-church-blessed-1737"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "aj": {
+      "source": "g1-cr-doma",
+      "facts": [
+        "F-royal-church-aguado-1737",
+        "F-royal-parishes-1740-1860"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ak": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-church-zamora-1787"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "al": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-royal-church-ruin-soon"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "am": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-doma-unchanged-1685"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "an": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-population-1718-1857",
+        "F-royal-placeta-southern-edge"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ao": {
+      "source": "g1-llac-horta",
+      "facts": [
+        "F-royal-great-flood-18th",
+        "F-royal-royal-grant-1756",
+        "F-royal-new-irrigation-1757-1784"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The royal visit",
+        "ca": "The royal visit",
+        "es": "The royal visit"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1400 King Martí and Queen Maria de Luna, with their whole court, stayed in La Garriga from 28 April to 28 May, according to the Gran Enciclopèdia Catalana. They came to take the thermal baths to cure some ailments {a}. Many letters were sent from La Garriga during the stay, and the king expressed his satisfaction with it in more than one of them {b}. The local historian Josep Maurí called the visit the golden page of La Garriga's history {c}.",
+        "ca": "In 1400 King Martí and Queen Maria de Luna, with their whole court, stayed in La Garriga from 28 April to 28 May, according to the Gran Enciclopèdia Catalana. They came to take the thermal baths to cure some ailments {a}. Many letters were sent from La Garriga during the stay, and the king expressed his satisfaction with it in more than one of them {b}. The local historian Josep Maurí called the visit the golden page of La Garriga's history {c}.",
+        "es": "In 1400 King Martí and Queen Maria de Luna, with their whole court, stayed in La Garriga from 28 April to 28 May, according to the Gran Enciclopèdia Catalana. They came to take the thermal baths to cure some ailments {a}. Many letters were sent from La Garriga during the stay, and the king expressed his satisfaction with it in more than one of them {b}. The local historian Josep Maurí called the visit the golden page of La Garriga's history {c}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In Maurí's *Història de la Garriga*, once convalescent after falling ill in Zaragoza, the king at once wanted to come to La Garriga; Maurí cites a physician who held that the king suffered from arthritism, especially in its rheumatic forms {d}. In a letter Maurí quotes, the king wrote that he would go straight to the bath of La Garriga {e}. The Barcelona council's *Manual dels Novells Ardits* records that on Monday 26 April the king entered the city from Zaragoza on his way to the baths, and that he left for them on Tuesday 27 April {f}. Some had claimed that the royal couple stayed at Can Surell; Maurí thought it more likely that they lodged in the houses around the placeta de Santa Isabel, in the hostelry and hospital that had belonged to Centelles {g}.",
+        "ca": "In Maurí's *Història de la Garriga*, once convalescent after falling ill in Zaragoza, the king at once wanted to come to La Garriga; Maurí cites a physician who held that the king suffered from arthritism, especially in its rheumatic forms {d}. In a letter Maurí quotes, the king wrote that he would go straight to the bath of La Garriga {e}. The Barcelona council's *Manual dels Novells Ardits* records that on Monday 26 April the king entered the city from Zaragoza on his way to the baths, and that he left for them on Tuesday 27 April {f}. Some had claimed that the royal couple stayed at Can Surell; Maurí thought it more likely that they lodged in the houses around the placeta de Santa Isabel, in the hostelry and hospital that had belonged to Centelles {g}.",
+        "es": "In Maurí's *Història de la Garriga*, once convalescent after falling ill in Zaragoza, the king at once wanted to come to La Garriga; Maurí cites a physician who held that the king suffered from arthritism, especially in its rheumatic forms {d}. In a letter Maurí quotes, the king wrote that he would go straight to the bath of La Garriga {e}. The Barcelona council's *Manual dels Novells Ardits* records that on Monday 26 April the king entered the city from Zaragoza on his way to the baths, and that he left for them on Tuesday 27 April {f}. Some had claimed that the royal couple stayed at Can Surell; Maurí thought it more likely that they lodged in the houses around the placeta de Santa Isabel, in the hostelry and hospital that had belonged to Centelles {g}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A royal document from the stay is a licence to build baths. It explains that many sick and weak people came to the baths of La Garriga to recover their health, but the existing baths were too small {h}. The licence was given at La Garriga on 14 May 1400 {i}. Maurí gives more detail on the end of the stay: the queen left La Garriga after lunch on Wednesday 26 May and spent the night in Granollers {j}, and the king's stay ended on 28 or 29 May 1400 {k}.",
+        "ca": "A royal document from the stay is a licence to build baths. It explains that many sick and weak people came to the baths of La Garriga to recover their health, but the existing baths were too small {h}. The licence was given at La Garriga on 14 May 1400 {i}. Maurí gives more detail on the end of the stay: the queen left La Garriga after lunch on Wednesday 26 May and spent the night in Granollers {j}, and the king's stay ended on 28 or 29 May 1400 {k}.",
+        "es": "A royal document from the stay is a licence to build baths. It explains that many sick and weak people came to the baths of La Garriga to recover their health, but the existing baths were too small {h}. The licence was given at La Garriga on 14 May 1400 {i}. Maurí gives more detail on the end of the stay: the queen left La Garriga after lunch on Wednesday 26 May and spent the night in Granollers {j}, and the king's stay ended on 28 or 29 May 1400 {k}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A 1977 heritage report treats the visit as a tradition: King Martí and Queen Maria de Luna went to La Garriga in 1400, drawn by the fame of its waters, and there are signs that they used the spring now owned by the Balneari Blancafort {l}.",
+        "ca": "A 1977 heritage report treats the visit as a tradition: King Martí and Queen Maria de Luna went to La Garriga in 1400, drawn by the fame of its waters, and there are signs that they used the spring now owned by the Balneari Blancafort {l}.",
+        "es": "A 1977 heritage report treats the visit as a tradition: King Martí and Queen Maria de Luna went to La Garriga in 1400, drawn by the fame of its waters, and there are signs that they used the spring now owned by the Balneari Blancafort {l}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "La Doma",
+        "ca": "La Doma",
+        "es": "La Doma"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "At the pastoral visit of 1551 permission was given to enlarge la Doma {n}. An inscription on the sacristy door dates the Gothic side naves to between 1559 and 1561 {o}, and the Gothic entrance portal, the work of Bertran Felip, was finished in 1563 {p}. The Gran Enciclopèdia Catalana also gives 1563 for the end of the whole work {q}. A side chapel added in the first quarter of the 16th century was built by French immigrants and first dedicated to Saint James {r}.",
+        "ca": "At the pastoral visit of 1551 permission was given to enlarge la Doma {n}. An inscription on the sacristy door dates the Gothic side naves to between 1559 and 1561 {o}, and the Gothic entrance portal, the work of Bertran Felip, was finished in 1563 {p}. The Gran Enciclopèdia Catalana also gives 1563 for the end of the whole work {q}. A side chapel added in the first quarter of the 16th century was built by French immigrants and first dedicated to Saint James {r}.",
+        "es": "At the pastoral visit of 1551 permission was given to enlarge la Doma {n}. An inscription on the sacristy door dates the Gothic side naves to between 1559 and 1561 {o}, and the Gothic entrance portal, the work of Bertran Felip, was finished in 1563 {p}. The Gran Enciclopèdia Catalana also gives 1563 for the end of the whole work {q}. A side chapel added in the first quarter of the 16th century was built by French immigrants and first dedicated to Saint James {r}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the 16th century the crossing of carrer dels Banys and carrer de la Doma was the end of the street, where gates could close the town on the north and turn it into a fortification {s}.",
+        "ca": "In the 16th century the crossing of carrer dels Banys and carrer de la Doma was the end of the street, where gates could close the town on the north and turn it into a fortification {s}.",
+        "es": "In the 16th century the crossing of carrer dels Banys and carrer de la Doma was the end of the street, where gates could close the town on the north and turn it into a fortification {s}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Water and land",
+        "ca": "Water and land",
+        "es": "Water and land"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The community of irrigators of the Rec Monar had been formed by the mid-16th century. In 1616 the Batllia General de Catalunya granted the town and its inhabitants the right to use the waters of the Congost, the channels and the springs {t}. For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at once {u}.",
+        "ca": "The community of irrigators of the Rec Monar had been formed by the mid-16th century. In 1616 the Batllia General de Catalunya granted the town and its inhabitants the right to use the waters of the Congost, the channels and the springs {t}. For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at once {u}.",
+        "es": "The community of irrigators of the Rec Monar had been formed by the mid-16th century. In 1616 the Batllia General de Catalunya granted the town and its inhabitants the right to use the waters of the Congost, the channels and the springs {t}. For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at once {u}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The War of the Spanish Succession",
+        "ca": "The War of the Spanish Succession",
+        "es": "The War of the Spanish Succession"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In his account of the War of the Spanish Succession, Maurí states that La Garriga lined up with the Archduke's party {v}. The royal batlle of La Garriga, Antic Planell, disappears from the record after July 1705, and Maurí thinks he may have stayed loyal to Philip V and left with his army {x}.",
+        "ca": "In his account of the War of the Spanish Succession, Maurí states that La Garriga lined up with the Archduke's party {v}. The royal batlle of La Garriga, Antic Planell, disappears from the record after July 1705, and Maurí thinks he may have stayed loyal to Philip V and left with his army {x}.",
+        "es": "In his account of the War of the Spanish Succession, Maurí states that La Garriga lined up with the Archduke's party {v}. The royal batlle of La Garriga, Antic Planell, disappears from the record after July 1705, and Maurí thinks he may have stayed loyal to Philip V and left with his army {x}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The sources date the fighting differently. According to the Gran Enciclopèdia Catalana, on 29 July 1705 the Vigatans drove back the men sent by Viceroy Velasco to subdue them, between La Garriga and Granollers, and on 3 August Moragues repelled a new attempt by Philip V's side to enter the Congost {y}. Viquipèdia describes the Combat del Congost of 1705 as considered the first formal armed clash of the pro-Austrian rising of 1705 {z}. A contemporary chronicle quoted by Francesc Costa dates to 4 August a clash in which Josep Moragues took a prisoner to the Congost {aa}, and says a further force sent by Velasco against the Congost was driven back to Granollers on the 15th of that month {ab}.",
+        "ca": "The sources date the fighting differently. According to the Gran Enciclopèdia Catalana, on 29 July 1705 the Vigatans drove back the men sent by Viceroy Velasco to subdue them, between La Garriga and Granollers, and on 3 August Moragues repelled a new attempt by Philip V's side to enter the Congost {y}. Viquipèdia describes the Combat del Congost of 1705 as considered the first formal armed clash of the pro-Austrian rising of 1705 {z}. A contemporary chronicle quoted by Francesc Costa dates to 4 August a clash in which Josep Moragues took a prisoner to the Congost {aa}, and says a further force sent by Velasco against the Congost was driven back to Granollers on the 15th of that month {ab}.",
+        "es": "The sources date the fighting differently. According to the Gran Enciclopèdia Catalana, on 29 July 1705 the Vigatans drove back the men sent by Viceroy Velasco to subdue them, between La Garriga and Granollers, and on 3 August Moragues repelled a new attempt by Philip V's side to enter the Congost {y}. Viquipèdia describes the Combat del Congost of 1705 as considered the first formal armed clash of the pro-Austrian rising of 1705 {z}. A contemporary chronicle quoted by Francesc Costa dates to 4 August a clash in which Josep Moragues took a prisoner to the Congost {aa}, and says a further force sent by Velasco against the Congost was driven back to Granollers on the 15th of that month {ab}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "A new parish church",
+        "ca": "A new parish church",
+        "es": "A new parish church"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Settlement shifted north, and in the 17th century a new parish church was needed on that side, because floods of the river often prevented people from attending services at la Doma {ac}. Maurí records that on 30 December 1685 a general meeting of the inhabitants agreed to build it, and notes that the town's *Llibre medià* gives 1686 instead of 1685 for that meeting {ad}. The Gran Enciclopèdia Catalana says the church was begun in 1686 and opened for worship in 1737, although it was not completely finished {ae}; the town's heritage leaflet says construction began in 1685 and took more than 50 years {af}.",
+        "ca": "Settlement shifted north, and in the 17th century a new parish church was needed on that side, because floods of the river often prevented people from attending services at la Doma {ac}. Maurí records that on 30 December 1685 a general meeting of the inhabitants agreed to build it, and notes that the town's *Llibre medià* gives 1686 instead of 1685 for that meeting {ad}. The Gran Enciclopèdia Catalana says the church was begun in 1686 and opened for worship in 1737, although it was not completely finished {ae}; the town's heritage leaflet says construction began in 1685 and took more than 50 years {af}.",
+        "es": "Settlement shifted north, and in the 17th century a new parish church was needed on that side, because floods of the river often prevented people from attending services at la Doma {ac}. Maurí records that on 30 December 1685 a general meeting of the inhabitants agreed to build it, and notes that the town's *Llibre medià* gives 1686 instead of 1685 for that meeting {ad}. The Gran Enciclopèdia Catalana says the church was begun in 1686 and opened for worship in 1737, although it was not completely finished {ae}; the town's heritage leaflet says construction began in 1685 and took more than 50 years {af}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "sant-esteve-church",
+      "label": true,
+      "caption": {
+        "en": "The parish church of Sant Esteve",
+        "ca": "The parish church of Sant Esteve",
+        "es": "The parish church of Sant Esteve"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to Josep Maurí i Serra, building the new church was the greatest collective work ever carried out by the people of La Garriga. The design seems to have been by Giralt Cerdà, a master builder from Gascony long settled in the town. A plan for a Latin-cross church with a dome over the crossing was abandoned late in the works in favour of a single nave with a round apse {ag}.",
+        "ca": "According to Josep Maurí i Serra, building the new church was the greatest collective work ever carried out by the people of La Garriga. The design seems to have been by Giralt Cerdà, a master builder from Gascony long settled in the town. A plan for a Latin-cross church with a dome over the crossing was abandoned late in the works in favour of a single nave with a round apse {ag}.",
+        "es": "According to Josep Maurí i Serra, building the new church was the greatest collective work ever carried out by the people of La Garriga. The design seems to have been by Giralt Cerdà, a master builder from Gascony long settled in the town. A plan for a Latin-cross church with a dome over the crossing was abandoned late in the works in favour of a single nave with a round apse {ag}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On 13 May 1737 the new church was blessed {ai}. Bishop Felip Aguado i Reguero allowed the blessing because many families had moved to the east bank and la Doma was far away and hard to reach in winter. In 1740 Bishop Castillo ordered the two parishes separated, which led to many disputes between the rectors that ended in 1860, when Bishop Palau declared la Doma an auxiliary church of the new parish {aj}. In 1787 Francisco de Zamora remarked in his travel diary on the unattractive look that the slow, fitful building had given the church {ak}, and the leaflet says that soon after it was finished it already threatened ruin {al}. La Doma itself has not been altered since 1685, when all efforts went into the new church, apart from a 1958 restoration that removed later additions {am}.",
+        "ca": "On 13 May 1737 the new church was blessed {ai}. Bishop Felip Aguado i Reguero allowed the blessing because many families had moved to the east bank and la Doma was far away and hard to reach in winter. In 1740 Bishop Castillo ordered the two parishes separated, which led to many disputes between the rectors that ended in 1860, when Bishop Palau declared la Doma an auxiliary church of the new parish {aj}. In 1787 Francisco de Zamora remarked in his travel diary on the unattractive look that the slow, fitful building had given the church {ak}, and the leaflet says that soon after it was finished it already threatened ruin {al}. La Doma itself has not been altered since 1685, when all efforts went into the new church, apart from a 1958 restoration that removed later additions {am}.",
+        "es": "On 13 May 1737 the new church was blessed {ai}. Bishop Felip Aguado i Reguero allowed the blessing because many families had moved to the east bank and la Doma was far away and hard to reach in winter. In 1740 Bishop Castillo ordered the two parishes separated, which led to many disputes between the rectors that ended in 1860, when Bishop Palau declared la Doma an auxiliary church of the new parish {aj}. In 1787 Francisco de Zamora remarked in his travel diary on the unattractive look that the slow, fitful building had given the church {ak}, and the leaflet says that soon after it was finished it already threatened ruin {al}. La Doma itself has not been altered since 1685, when all efforts went into the new church, apart from a 1958 restoration that removed later additions {am}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The eighteenth-century village",
+        "ca": "The eighteenth-century village",
+        "es": "The eighteenth-century village"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Gran Enciclopèdia Catalana attributes growth to agricultural prosperity: the 773 inhabitants recorded in 1718 rose to 1,188 in 1787 and 1,518 in 1857. In the 18th century the placeta de Santa Isabel was almost at the southern end of the village {an}. A great flood in the mid-18th century swept away landscapes inherited from the medieval and early modern periods and made way for a reorganisation of property and irrigation. In 1756 the Crown granted the town council the underground, rain, spring and mill waters and those of the Congost within its territory, and between 1757 and 1784 the council granted them out, creating new irrigated areas such as the Roques d'en Nualart and Can Terrers {ao}.",
+        "ca": "The Gran Enciclopèdia Catalana attributes growth to agricultural prosperity: the 773 inhabitants recorded in 1718 rose to 1,188 in 1787 and 1,518 in 1857. In the 18th century the placeta de Santa Isabel was almost at the southern end of the village {an}. A great flood in the mid-18th century swept away landscapes inherited from the medieval and early modern periods and made way for a reorganisation of property and irrigation. In 1756 the Crown granted the town council the underground, rain, spring and mill waters and those of the Congost within its territory, and between 1757 and 1784 the council granted them out, creating new irrigated areas such as the Roques d'en Nualart and Can Terrers {ao}.",
+        "es": "The Gran Enciclopèdia Catalana attributes growth to agricultural prosperity: the 773 inhabitants recorded in 1718 rose to 1,188 in 1787 and 1,518 in 1857. In the 18th century the placeta de Santa Isabel was almost at the southern end of the village {an}. A great flood in the mid-18th century swept away landscapes inherited from the medieval and early modern periods and made way for a reorganisation of property and irrigation. In 1756 the Crown granted the town council the underground, rain, spring and mill waters and those of the Congost within its territory, and between 1757 and 1784 the council granted them out, creating new irrigated areas such as the Roques d'en Nualart and Can Terrers {ao}."
+      }
+    }
+  ]
+}

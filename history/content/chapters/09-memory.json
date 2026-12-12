@@ -1,0 +1,614 @@
+{
+  "id": "memory",
+  "order": 9,
+  "title": {
+    "en": "Dictatorship and memory",
+    "ca": "Dictatorship and memory",
+    "es": "Dictatorship and memory"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-memory-repression-prolonged",
+        "F-memory-revival-after-1950s"
+      ],
+      "locator": {
+        "en": "history section",
+        "ca": "history section",
+        "es": "history section"
+      }
+    },
+    "b": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-memory-postwar-food-mass",
+        "F-memory-postwar-book-burning",
+        "F-memory-postwar-catalan-banned"
+      ],
+      "locator": {
+        "en": "PDF p. 35",
+        "ca": "PDF p. 35",
+        "es": "PDF p. 35"
+      }
+    },
+    "c": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-francoist-repression-7"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "d": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-camp-de-la-bota",
+        "F-memory-camp-de-la-bota-march"
+      ],
+      "locator": {
+        "en": "list",
+        "ca": "list",
+        "es": "list"
+      }
+    },
+    "e": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-courts-martial-72",
+        "F-memory-nullity-declaration-2023"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "f": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-memory-airfield-land-returned"
+      ],
+      "locator": {
+        "en": "PDF p. 23",
+        "ca": "PDF p. 23",
+        "es": "PDF p. 23"
+      }
+    },
+    "h": {
+      "source": "g3-cuspinera1996",
+      "facts": [
+        "F-memory-fernandez-house-1940s"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "i": {
+      "source": "g3-prog2022",
+      "facts": [
+        "F-memory-nazi-camps-four",
+        "F-memory-nazi-camps-homage-2022"
+      ],
+      "locator": {
+        "en": "PDF pp. 1-2",
+        "ca": "PDF pp. 1-2",
+        "es": "PDF pp. 1-2"
+      }
+    },
+    "j": {
+      "source": "g3-nacio-mauthausen2022",
+      "facts": [
+        "F-memory-azuaga-identified",
+        "F-memory-azuaga-residence",
+        "F-memory-azuaga-fate"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "k": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-garcia-navarro-list"
+      ],
+      "locator": {
+        "en": "list p. 2",
+        "ca": "list p. 2",
+        "es": "list p. 2"
+      }
+    },
+    "l": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-silence-common-graves"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "m": {
+      "source": "g3-costhuma2022",
+      "facts": [
+        "F-memory-list-presented-1986"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "n": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-list-team-2024"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "o": {
+      "source": "g3-aig-bombardeig",
+      "facts": [
+        "F-memory-fossa-bombing-victims",
+        "F-memory-bombed-sites-tiles-2009"
+      ],
+      "locator": {
+        "en": "archived page text",
+        "ca": "archived page text",
+        "es": "archived page text"
+      }
+    },
+    "p": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-memory-guernica-tree-2009"
+      ],
+      "locator": {
+        "en": "PDF p. 55",
+        "ca": "PDF p. 55",
+        "es": "PDF p. 55"
+      }
+    },
+    "q": {
+      "source": "g3-prog2010",
+      "facts": [
+        "F-memory-fossa-offering-2010"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "programme text",
+        "es": "programme text"
+      }
+    },
+    "r": {
+      "source": "g3-triptic2024",
+      "facts": [
+        "F-memory-trees-for-victims",
+        "F-memory-commemoration-since-2005"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "s": {
+      "source": "g3-prog2014",
+      "facts": [
+        "F-memory-act-1445"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "programme text",
+        "es": "programme text"
+      }
+    },
+    "t": {
+      "source": "g3-prog2019",
+      "facts": [
+        "F-memory-plaque-2019",
+        "F-memory-fossa-signage-2019"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "programme text",
+        "es": "programme text"
+      }
+    },
+    "u": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-fossa-act-2023",
+        "F-memory-families-2023-act"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "v": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-memory-first-commemoration-2006",
+        "F-memory-memory-work-2002-2004"
+      ],
+      "locator": {
+        "en": "PDF p. 47",
+        "ca": "PDF p. 47",
+        "es": "PDF p. 47"
+      }
+    },
+    "w": {
+      "source": "g3-refugi-hernandez",
+      "facts": [
+        "F-memory-project-2004"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "x": {
+      "source": "g3-prog2008",
+      "facts": [
+        "F-memory-oral-history-70",
+        "F-memory-cdh-2006",
+        "F-memory-rosanes-study-2006-2007"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "y": {
+      "source": "g3-comacosta2008",
+      "facts": [
+        "F-memory-shelter-mushrooms",
+        "F-memory-shelter-sealed-1980s",
+        "F-memory-shelter-found-2005"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "z": {
+      "source": "g3-comacosta2008",
+      "facts": [
+        "F-memory-monument-14-april-2007"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "aa": {
+      "source": "g3-refugi-hernandez",
+      "facts": [
+        "F-memory-shelter-museum-2006",
+        "F-memory-shelter-corpus-2006"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ab": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-memory-shelter-new-museum-2018"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ac": {
+      "source": "g3-prog2019",
+      "facts": [
+        "F-memory-shelter-schools"
+      ],
+      "locator": {
+        "en": "section 'La commemoració del bombardeig als centres educatius'",
+        "ca": "section 'La commemoració del bombardeig als centres educatius'",
+        "es": "section 'La commemoració del bombardeig als centres educatius'"
+      }
+    },
+    "ad": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-memory-rosanes-route"
+      ],
+      "locator": {
+        "en": "section 'Descripció'",
+        "ca": "section 'Descripció'",
+        "es": "section 'Descripció'"
+      }
+    },
+    "ae": {
+      "source": "g3-prog2015",
+      "facts": [
+        "F-memory-mayors-for-peace"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "af": {
+      "source": "g3-nacio-adn2016",
+      "facts": [
+        "F-memory-dna-2016"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ag": {
+      "source": "g3-prog2022",
+      "facts": [
+        "F-memory-act-2022-dead-1936-1941"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "programme text",
+        "es": "programme text"
+      }
+    },
+    "ah": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-brigades-mural-2023"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ai": {
+      "source": "g3-aig-bombardeig",
+      "facts": [
+        "F-war-bombing-aerial-photos"
+      ],
+      "locator": {
+        "en": "archived page text",
+        "ca": "archived page text",
+        "es": "archived page text"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": {
+        "en": "When the conflict ended, the victors' repression prolonged the deaths of the previous period, and cultural and political activity was practically directed by the Falange and the town council until the end of the 1950s. From then on, outside official channels, there was a significant revival of collective life {a}.",
+        "ca": "When the conflict ended, the victors' repression prolonged the deaths of the previous period, and cultural and political activity was practically directed by the Falange and the town council until the end of the 1950s. From then on, outside official channels, there was a significant revival of collective life {a}.",
+        "es": "When the conflict ended, the victors' repression prolonged the deaths of the previous period, and cultural and political activity was practically directed by the Falange and the town council until the end of the 1950s. From then on, outside official channels, there was a significant revival of collective life {a}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The first years of the regime",
+        "ca": "The first years of the regime",
+        "es": "The first years of the regime"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the days after the occupation free bread, lentils, chickpeas and rice were handed out, and Catholic worship was restored, with the Cèntric Club serving as a church while the parish church was repaired. In the first days of February 1939 the Marxist pamphlets and posters of the Cèntric Club library, now renamed Hogar del Soldado, were burned; Bulbena rescued more than a dozen documents from the pile. The new regime brought a total ban on the use of the Catalan language, on Catalan identity symbols and on any attempt at self-government {b}.",
+        "ca": "In the days after the occupation free bread, lentils, chickpeas and rice were handed out, and Catholic worship was restored, with the Cèntric Club serving as a church while the parish church was repaired. In the first days of February 1939 the Marxist pamphlets and posters of the Cèntric Club library, now renamed Hogar del Soldado, were burned; Bulbena rescued more than a dozen documents from the pile. The new regime brought a total ban on the use of the Catalan language, on Catalan identity symbols and on any attempt at self-government {b}.",
+        "es": "In the days after the occupation free bread, lentils, chickpeas and rice were handed out, and Catholic worship was restored, with the Cèntric Club serving as a church while the parish church was repaired. In the first days of February 1939 the Marxist pamphlets and posters of the Cèntric Club library, now renamed Hogar del Soldado, were burned; Bulbena rescued more than a dozen documents from the pile. The new regime brought a total ban on the use of the Catalan language, on Catalan identity symbols and on any attempt at self-government {b}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "After the war the mayors of the towns affected by the airfields sought the return of the land; La Garriga's was returned during 1940 {f}. In the 1940s the Fernández house was enlarged in a way that seriously altered its original appearance {h}.",
+        "ca": "After the war the mayors of the towns affected by the airfields sought the return of the land; La Garriga's was returned during 1940 {f}. In the 1940s the Fernández house was enlarged in a way that seriously altered its original appearance {h}.",
+        "es": "After the war the mayors of the towns affected by the airfields sought the return of the land; La Garriga's was returned during 1940 {f}. In the 1940s the Fernández house was enlarged in a way that seriously altered its original appearance {h}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Repression",
+        "ca": "Repression",
+        "es": "Repression"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Seven garriguencs died as a result of Francoist repression, according to the 2024 list of the war dead {c}. The list records a death from Francoist repression at the Camp de la Bota dated 2 February 1939 and another dated 12 March 1939 {d}. A town programme of 2023 counted up to 72 people in La Garriga punished by Francoist courts martial, all held in preventive detention awaiting trial {e}:",
+        "ca": "Seven garriguencs died as a result of Francoist repression, according to the 2024 list of the war dead {c}. The list records a death from Francoist repression at the Camp de la Bota dated 2 February 1939 and another dated 12 March 1939 {d}. A town programme of 2023 counted up to 72 people in La Garriga punished by Francoist courts martial, all held in preventive detention awaiting trial {e}:",
+        "es": "Seven garriguencs died as a result of Francoist repression, according to the 2024 list of the war dead {c}. The list records a death from Francoist repression at the Camp de la Bota dated 2 February 1939 and another dated 12 March 1939 {d}. A town programme of 2023 counted up to 72 people in La Garriga punished by Francoist courts martial, all held in preventive detention awaiting trial {e}:"
+      }
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "en": "6 sentenced to death {e};",
+          "ca": "6 sentenced to death {e};",
+          "es": "6 sentenced to death {e};"
+        },
+        {
+          "en": "38 imprisoned for terms from 6 years to life {e};",
+          "ca": "38 imprisoned for terms from 6 years to life {e};",
+          "es": "38 imprisoned for terms from 6 years to life {e};"
+        },
+        {
+          "en": "5 given disqualification, lesser penalties or fines {e};",
+          "ca": "5 given disqualification, lesser penalties or fines {e};",
+          "es": "5 given disqualification, lesser penalties or fines {e};"
+        },
+        {
+          "en": "23 acquitted {e}.",
+          "ca": "23 acquitted {e}.",
+          "es": "23 acquitted {e}."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2023 the town announced that, following the Democratic Memory law, its full council would condemn the courts martial and make itself available to inform victims' families about requests to annul the sentences {e}.",
+        "ca": "In 2023 the town announced that, following the Democratic Memory law, its full council would condemn the courts martial and make itself available to inform victims' families about requests to annul the sentences {e}.",
+        "es": "In 2023 the town announced that, following the Democratic Memory law, its full council would condemn the courts martial and make itself available to inform victims' families about requests to annul the sentences {e}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Four garriguencs were deported to Nazi camps, and only one of them survived; the town's 2022 programme announced an act to remember and honour them {i}. Two of them, brothers, were identified by the research of a history teacher, helped by the municipal heritage officer and the municipal archivist. The municipal register showed they had lived in La Garriga between 1933 and 1940. They volunteered for the Republican army in 1936, went into exile in France, were arrested by the Gestapo at the end of 1940 and deported to Mauthausen, where one died of illness on 22 October 1942 and the other was gassed on 31 January 1943 {j}. The 2024 list records a third deportee as dying in the Gusen camp on 10 September 1941 {i}{k}.",
+        "ca": "Four garriguencs were deported to Nazi camps, and only one of them survived; the town's 2022 programme announced an act to remember and honour them {i}. Two of them, brothers, were identified by the research of a history teacher, helped by the municipal heritage officer and the municipal archivist. The municipal register showed they had lived in La Garriga between 1933 and 1940. They volunteered for the Republican army in 1936, went into exile in France, were arrested by the Gestapo at the end of 1940 and deported to Mauthausen, where one died of illness on 22 October 1942 and the other was gassed on 31 January 1943 {j}. The 2024 list records a third deportee as dying in the Gusen camp on 10 September 1941 {i}{k}.",
+        "es": "Four garriguencs were deported to Nazi camps, and only one of them survived; the town's 2022 programme announced an act to remember and honour them {i}. Two of them, brothers, were identified by the research of a history teacher, helped by the municipal heritage officer and the municipal archivist. The municipal register showed they had lived in La Garriga between 1933 and 1940. They volunteered for the Republican army in 1936, went into exile in France, were arrested by the Gestapo at the end of 1940 and deported to Mauthausen, where one died of illness on 22 October 1942 and the other was gassed on 31 January 1943 {j}. The 2024 list records a third deportee as dying in the Gusen camp on 10 September 1941 {i}{k}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Recovering memory",
+        "ca": "Recovering memory",
+        "es": "Recovering memory"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The list of the town's war dead was first presented publicly in 1986 and has been revised as new reliable data appear {m}. It aims to break the silence imposed by Francoism about people who died, disappeared or were buried in common graves such as the one at la Doma {l}. Its 2024 revision was made by a team of the La Garriga Secreta association led by a doctor in history {n}.",
+        "ca": "The list of the town's war dead was first presented publicly in 1986 and has been revised as new reliable data appear {m}. It aims to break the silence imposed by Francoism about people who died, disappeared or were buried in common graves such as the one at la Doma {l}. Its 2024 revision was made by a team of the La Garriga Secreta association led by a doctor in history {n}.",
+        "es": "The list of the town's war dead was first presented publicly in 1986 and has been revised as new reliable data appear {m}. It aims to break the silence imposed by Francoism about people who died, disappeared or were buried in common graves such as the one at la Doma {l}. Its 2024 revision was made by a team of the La Garriga Secreta association led by a doctor in history {n}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2002 the full town council approved starting “historical memory tasks”, and the Heritage Department created in 2004 began recovering the local history and heritage of the Civil War {v}, in a project focused on studying, documenting and spreading knowledge of that heritage {w}. Between 2004 and 2006 the department recorded and transcribed some seventy in-depth interviews with local people about the period 1931-1980; work to create the Centre de Documentació Històrica de la Garriga began in 2006; and in 2006 and 2007 the historian David Gesalí studied the Rosanes aerodrome for the council {x}. Research by Gesalí and David Íñiguez located aerial photographs of the bombing of La Garriga in the Ufficio Storico in Rome {ai}.",
+        "ca": "In 2002 the full town council approved starting “historical memory tasks”, and the Heritage Department created in 2004 began recovering the local history and heritage of the Civil War {v}, in a project focused on studying, documenting and spreading knowledge of that heritage {w}. Between 2004 and 2006 the department recorded and transcribed some seventy in-depth interviews with local people about the period 1931-1980; work to create the Centre de Documentació Històrica de la Garriga began in 2006; and in 2006 and 2007 the historian David Gesalí studied the Rosanes aerodrome for the council {x}. Research by Gesalí and David Íñiguez located aerial photographs of the bombing of La Garriga in the Ufficio Storico in Rome {ai}.",
+        "es": "In 2002 the full town council approved starting “historical memory tasks”, and the Heritage Department created in 2004 began recovering the local history and heritage of the Civil War {v}, in a project focused on studying, documenting and spreading knowledge of that heritage {w}. Between 2004 and 2006 the department recorded and transcribed some seventy in-depth interviews with local people about the period 1931-1980; work to create the Centre de Documentació Històrica de la Garriga began in 2006; and in 2006 and 2007 the historian David Gesalí studied the Rosanes aerodrome for the council {x}. Research by Gesalí and David Íñiguez located aerial photographs of the bombing of La Garriga in the Ufficio Storico in Rome {ai}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2016 five La Garriga families took part in free DNA sampling to find relatives who disappeared in the Civil War, the council being the first in Catalonia to pay for the analysis {af}. La Garriga has belonged to Mayors for Peace since 2005 {ae}.",
+        "ca": "In 2016 five La Garriga families took part in free DNA sampling to find relatives who disappeared in the Civil War, the council being the first in Catalonia to pay for the analysis {af}. La Garriga has belonged to Mayors for Peace since 2005 {ae}.",
+        "es": "In 2016 five La Garriga families took part in free DNA sampling to find relatives who disappeared in the Civil War, the council being the first in Catalonia to pay for the analysis {af}. La Garriga has belonged to Mayors for Peace since 2005 {ae}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The station shelter",
+        "ca": "The station shelter",
+        "es": "The station shelter"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Like many others, the station shelter was used to grow mushrooms in the 1960s and 1970s and was then left abandoned and open. At the end of the 1980s the council landscaped the area, and the only remaining open entrance was sealed. In June 2005 the Heritage Department dug test pits, found the entrance and confirmed the shelter was in very good condition {y}. It opened as a museum on 22 July 2006, the first element of its kind turned into a museum in Catalonia, and during Corpus 2006 more than 1,000 people visited it on an open day {aa}. With Memorial Democràtic grants in 2005 and 2006 the council adapted the area in front of the shelter, where on 14 April 2007 a monument was installed to those who fought to recover democratic freedoms {z}. A new museum installation opened in 2018 {ab}. According to the 2019 programme, since the memory project began in 2004 every school in the town works on the 1939 bombing, and all its pupils visit the shelter on guided tours {ac}.",
+        "ca": "Like many others, the station shelter was used to grow mushrooms in the 1960s and 1970s and was then left abandoned and open. At the end of the 1980s the council landscaped the area, and the only remaining open entrance was sealed. In June 2005 the Heritage Department dug test pits, found the entrance and confirmed the shelter was in very good condition {y}. It opened as a museum on 22 July 2006, the first element of its kind turned into a museum in Catalonia, and during Corpus 2006 more than 1,000 people visited it on an open day {aa}. With Memorial Democràtic grants in 2005 and 2006 the council adapted the area in front of the shelter, where on 14 April 2007 a monument was installed to those who fought to recover democratic freedoms {z}. A new museum installation opened in 2018 {ab}. According to the 2019 programme, since the memory project began in 2004 every school in the town works on the 1939 bombing, and all its pupils visit the shelter on guided tours {ac}.",
+        "es": "Like many others, the station shelter was used to grow mushrooms in the 1960s and 1970s and was then left abandoned and open. At the end of the 1980s the council landscaped the area, and the only remaining open entrance was sealed. In June 2005 the Heritage Department dug test pits, found the entrance and confirmed the shelter was in very good condition {y}. It opened as a museum on 22 July 2006, the first element of its kind turned into a museum in Catalonia, and during Corpus 2006 more than 1,000 people visited it on an open day {aa}. With Memorial Democràtic grants in 2005 and 2006 the council adapted the area in front of the shelter, where on 14 April 2007 a monument was installed to those who fought to recover democratic freedoms {z}. A new museum installation opened in 2018 {ab}. According to the 2019 programme, since the memory project began in 2004 every school in the town works on the 1939 bombing, and all its pupils visit the shelter on guided tours {ac}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Rosanes airfield can be visited on a signposted route promoted by the councils of La Garriga, les Franqueses and l'Ametlla del Vallès with the Memorial Democràtic {ad}.",
+        "ca": "The Rosanes airfield can be visited on a signposted route promoted by the councils of La Garriga, les Franqueses and l'Ametlla del Vallès with the Memorial Democràtic {ad}.",
+        "es": "The Rosanes airfield can be visited on a signposted route promoted by the councils of La Garriga, les Franqueses and l'Ametlla del Vallès with the Memorial Democràtic {ad}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Commemorations",
+        "ca": "Commemorations",
+        "es": "Commemorations"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to the town, it has commemorated the anniversary of the bombing of 29 January 1939 every year since 2005 {r}. A 2010 study instead calls the 67th anniversary the first commemorative act and homage to the victims held by the council {v}.",
+        "ca": "According to the town, it has commemorated the anniversary of the bombing of 29 January 1939 every year since 2005 {r}. A 2010 study instead calls the 67th anniversary the first commemorative act and homage to the victims held by the council {v}.",
+        "es": "According to the town, it has commemorated the anniversary of the bombing of 29 January 1939 every year since 2005 {r}. A 2010 study instead calls the 67th anniversary the first commemorative act and homage to the victims held by the council {v}."
+      }
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "en": "For the 70th anniversary, in January 2009, the bombed sites in the town centre were marked with tiles made by an artist, and the common grave in the la Doma cemetery, where the bodies of some victims of the bombing ended up, was marked and dignified {o}. A sapling of the Gernika tree was planted {p}.",
+          "ca": "For the 70th anniversary, in January 2009, the bombed sites in the town centre were marked with tiles made by an artist, and the common grave in the la Doma cemetery, where the bodies of some victims of the bombing ended up, was marked and dignified {o}. A sapling of the Gernika tree was planted {p}.",
+          "es": "For the 70th anniversary, in January 2009, the bombed sites in the town centre were marked with tiles made by an artist, and the common grave in the la Doma cemetery, where the bodies of some victims of the bombing ended up, was marked and dignified {o}. A sapling of the Gernika tree was planted {p}."
+        },
+        {
+          "en": "The 2010 commemoration included a floral offering at the war's common grave in the old cemetery of la Doma {q}.",
+          "ca": "The 2010 commemoration included a floral offering at the war's common grave in the old cemetery of la Doma {q}.",
+          "es": "The 2010 commemoration included a floral offering at the war's common grave in the old cemetery of la Doma {q}."
+        },
+        {
+          "en": "The 2014 programme set the act for the 75th anniversary for 29 January at 14:45 in front of the station shelter, the same day and hour as the bombing, with a floral offering at the monument {s}.",
+          "ca": "The 2014 programme set the act for the 75th anniversary for 29 January at 14:45 in front of the station shelter, the same day and hour as the bombing, with a floral offering at the monument {s}.",
+          "es": "The 2014 programme set the act for the 75th anniversary for 29 January at 14:45 in front of the station shelter, the same day and hour as the bombing, with a floral offering at the monument {s}."
+        },
+        {
+          "en": "The 2019 programme announced a plaque in memory of the people killed in the bombing, which left fifteen dead, and new memorial signage at the la Doma common grave {t}.",
+          "ca": "The 2019 programme announced a plaque in memory of the people killed in the bombing, which left fifteen dead, and new memorial signage at the la Doma common grave {t}.",
+          "es": "The 2019 programme announced a plaque in memory of the people killed in the bombing, which left fifteen dead, and new memorial signage at the la Doma common grave {t}."
+        },
+        {
+          "en": "The 2022 programme included an act in memory of the people of La Garriga who died between 1936 and 1941 in the war and the Francoist repression, and of the boys of the Lleva del Biberó {ag}.",
+          "ca": "The 2022 programme included an act in memory of the people of La Garriga who died between 1936 and 1941 in the war and the Francoist repression, and of the boys of the Lleva del Biberó {ag}.",
+          "es": "The 2022 programme included an act in memory of the people of La Garriga who died between 1936 and 1941 in the war and the Francoist repression, and of the boys of the Lleva del Biberó {ag}."
+        },
+        {
+          "en": "The 2023 programme placed the institutional act in memory of the bombing victims at the la Doma common grave, with a floral offering and the participation of La Garriga families who were victims of Francoism {u}. The programme also announced a mural to remember the International Brigades' episode in La Garriga {ah}.",
+          "ca": "The 2023 programme placed the institutional act in memory of the bombing victims at the la Doma common grave, with a floral offering and the participation of La Garriga families who were victims of Francoism {u}. The programme also announced a mural to remember the International Brigades' episode in La Garriga {ah}.",
+          "es": "The 2023 programme placed the institutional act in memory of the bombing victims at the la Doma common grave, with a floral offering and the participation of La Garriga families who were victims of Francoism {u}. The programme also announced a mural to remember the International Brigades' episode in La Garriga {ah}."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Among the traces of the war that the town lists are trees that remember the victims of the bombing, and a common grave {r}.",
+        "ca": "Among the traces of the war that the town lists are trees that remember the victims of the bombing, and a common grave {r}.",
+        "es": "Among the traces of the war that the town lists are trees that remember the victims of the bombing, and a common grave {r}."
+      }
+    }
+  ]
+}

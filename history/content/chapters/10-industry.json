@@ -1,0 +1,717 @@
+{
+  "id": "industry",
+  "order": 10,
+  "title": {
+    "en": "Work and industry",
+    "ca": "Work and industry",
+    "es": "Work and industry"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-industry-wine-olive-past"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "b": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-industry-vineyards-1858"
+      ],
+      "locator": {
+        "en": "PDF p. 7, Table 1",
+        "ca": "PDF p. 7, Table 1",
+        "es": "PDF p. 7, Table 1"
+      }
+    },
+    "d": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-industry-taxpayers-1852"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "e": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-industry-phylloxera-1880s"
+      ],
+      "locator": {
+        "en": "PDF p. 14",
+        "ca": "PDF p. 14",
+        "es": "PDF p. 14"
+      }
+    },
+    "f": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-industry-phylloxera-near-1900"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "g": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-phylloxera-1895-neighbours",
+        "F-industry-phylloxera-garriga-mauri"
+      ],
+      "locator": {
+        "en": "PDF pp. 75-76",
+        "ca": "PDF pp. 75-76",
+        "es": "PDF pp. 75-76"
+      }
+    },
+    "h": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-industry-vines-1956-2pct"
+      ],
+      "locator": {
+        "en": "PDF p. 14",
+        "ca": "PDF p. 14",
+        "es": "PDF p. 14"
+      }
+    },
+    "i": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-industry-frost-1956-olives"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "j": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-industry-trull-tresserras-1972",
+        "F-industry-trull-motor-1920s"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "k": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-industry-agri-decline-gec"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "l": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-industry-bagulaire",
+        "F-industry-bagulaire-trunks"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "m": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-tejidos-1885"
+      ],
+      "locator": {
+        "en": "PDF p. 114",
+        "ca": "PDF p. 114",
+        "es": "PDF p. 114"
+      }
+    },
+    "o": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-1905"
+      ],
+      "locator": {
+        "en": "PDF p. 115",
+        "ca": "PDF p. 115",
+        "es": "PDF p. 115"
+      }
+    },
+    "s": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-first-spain"
+      ],
+      "locator": {
+        "en": "PDF p. 115",
+        "ca": "PDF p. 115",
+        "es": "PDF p. 115"
+      }
+    },
+    "u": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-35-workers"
+      ],
+      "locator": {
+        "en": "PDF p. 115",
+        "ca": "PDF p. 115",
+        "es": "PDF p. 115"
+      }
+    },
+    "v": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-catalogue-4000"
+      ],
+      "locator": {
+        "en": "PDF p. 114",
+        "ca": "PDF p. 114",
+        "es": "PDF p. 114"
+      }
+    },
+    "w": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-industry-solfa-catalogue-8000"
+      ],
+      "locator": {
+        "en": "PDF p. 31",
+        "ca": "PDF p. 31",
+        "es": "PDF p. 31"
+      }
+    },
+    "aa": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-textile-300-1954"
+      ],
+      "locator": {
+        "en": "PDF p. 165",
+        "ca": "PDF p. 165",
+        "es": "PDF p. 165"
+      }
+    },
+    "ab": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-oris-most-important"
+      ],
+      "locator": {
+        "en": "PDF p. 114",
+        "ca": "PDF p. 114",
+        "es": "PDF p. 114"
+      }
+    },
+    "ac": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-oris-88"
+      ],
+      "locator": {
+        "en": "PDF p. 164",
+        "ca": "PDF p. 164",
+        "es": "PDF p. 164"
+      }
+    },
+    "ad": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-luna-1930",
+        "F-industry-luna-terry"
+      ],
+      "locator": {
+        "en": "PDF p. 165",
+        "ca": "PDF p. 165",
+        "es": "PDF p. 165"
+      }
+    },
+    "ae": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-luna-1936-move"
+      ],
+      "locator": {
+        "en": "PDF p. 165",
+        "ca": "PDF p. 165",
+        "es": "PDF p. 165"
+      }
+    },
+    "af": {
+      "source": "g4-nd-sati-oct2013a",
+      "facts": [
+        "F-industry-sati-1961"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ag": {
+      "source": "g4-nd-sati-oct2013a",
+      "facts": [
+        "F-industry-sati-2013-layoffs"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ah": {
+      "source": "g4-nd-sati-oct2013b",
+      "facts": [
+        "F-industry-sati-2013-march"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ai": {
+      "source": "g4-nd-sati2022",
+      "facts": [
+        "F-industry-sati-site-2022"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "aj": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-industry-textile-declined"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ak": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-industry-canluna-towels"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "al": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-ebenisteria-60"
+      ],
+      "locator": {
+        "en": "PDF p. 165",
+        "ca": "PDF p. 165",
+        "es": "PDF p. 165"
+      }
+    },
+    "am": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-industry-cluster-1956"
+      ],
+      "locator": {
+        "en": "PDF p. 19",
+        "ca": "PDF p. 19",
+        "es": "PDF p. 19"
+      }
+    },
+    "an": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-furniture-boom-1960-1980"
+      ],
+      "locator": {
+        "en": "printed p. 84 (PDF p. 86)",
+        "ca": "printed p. 84 (PDF p. 86)",
+        "es": "printed p. 84 (PDF p. 86)"
+      }
+    },
+    "ao": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-industry-wood-1960s-boom"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "ap": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-industry-lorries-planks"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "aq": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-deg-1962-park-mobel"
+      ],
+      "locator": {
+        "en": "printed p. 86 (PDF p. 88)",
+        "ca": "printed p. 86 (PDF p. 88)",
+        "es": "printed p. 86 (PDF p. 88)"
+      }
+    },
+    "ar": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-deg-60-workers-1967"
+      ],
+      "locator": {
+        "en": "printed p. 87 (PDF p. 89)",
+        "ca": "printed p. 87 (PDF p. 89)",
+        "es": "printed p. 87 (PDF p. 89)"
+      }
+    },
+    "as": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-grup-mob-1998"
+      ],
+      "locator": {
+        "en": "printed p. 85 (PDF p. 87)",
+        "ca": "printed p. 85 (PDF p. 87)",
+        "es": "printed p. 85 (PDF p. 87)"
+      }
+    },
+    "at": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-33-workshops-1967"
+      ],
+      "locator": {
+        "en": "printed p. 89 (PDF p. 91)",
+        "ca": "printed p. 89 (PDF p. 91)",
+        "es": "printed p. 89 (PDF p. 91)"
+      }
+    },
+    "au": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-fira-1967-first"
+      ],
+      "locator": {
+        "en": "printed p. 89 (PDF p. 91)",
+        "ca": "printed p. 89 (PDF p. 91)",
+        "es": "printed p. 89 (PDF p. 91)"
+      }
+    },
+    "av": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-fira-1967-1970"
+      ],
+      "locator": {
+        "en": "printed p. 89 (PDF p. 91)",
+        "ca": "printed p. 89 (PDF p. 91)",
+        "es": "printed p. 89 (PDF p. 91)"
+      }
+    },
+    "aw": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-fira-second-series-7"
+      ],
+      "locator": {
+        "en": "printed pp. 89-90 (PDF pp. 91-92)",
+        "ca": "printed pp. 89-90 (PDF pp. 91-92)",
+        "es": "printed pp. 89-90 (PDF pp. 91-92)"
+      }
+    },
+    "ax": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-industry-fira-moble"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "az": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-polygon-1970s-crisis"
+      ],
+      "locator": {
+        "en": "printed p. 85 (PDF p. 87)",
+        "ca": "printed p. 85 (PDF p. 87)",
+        "es": "printed p. 85 (PDF p. 87)"
+      }
+    },
+    "ba": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-furniture-newcomers-thousands"
+      ],
+      "locator": {
+        "en": "printed p. 90 (PDF p. 92), 'Consideracions finals'",
+        "ca": "printed p. 90 (PDF p. 92), 'Consideracions finals'",
+        "es": "printed p. 90 (PDF p. 92), 'Consideracions finals'"
+      }
+    },
+    "bb": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-industry-newcomers-furniture-jobs"
+      ],
+      "locator": {
+        "en": "PDF p. 45, section 'La vida al barri'",
+        "ca": "PDF p. 45, section 'La vida al barri'",
+        "es": "PDF p. 45, section 'La vida al barri'"
+      }
+    },
+    "bc": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-industry-ebenisteria-1980s"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "be": {
+      "source": "g4-nd-moble2011",
+      "facts": [
+        "F-industry-union-20-to-4",
+        "F-industry-union-crisis-quote"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "bf": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-industry-wood-crisis-2015"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    },
+    "bh": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-industry-service-shift"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "bi": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-industry-embotits"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "bj": {
+      "source": "g4-botifarra2025",
+      "facts": [
+        "F-industry-fira-botifarra"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Vines, olives and oil mills",
+        "ca": "Vines, olives and oil mills",
+        "es": "Vines, olives and oil mills"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at the same time {a}. In 1858 its vineyards covered 504.8 hectares {b}. In 1852 La Garriga had one taxpayer in industry or commerce for every five farm ratepayers, against one in nine in Figaró-Montmany {d}.",
+        "ca": "For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at the same time {a}. In 1858 its vineyards covered 504.8 hectares {b}. In 1852 La Garriga had one taxpayer in industry or commerce for every five farm ratepayers, against one in nine in Figaró-Montmany {d}.",
+        "es": "For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at the same time {a}. In 1858 its vineyards covered 504.8 hectares {b}. In 1852 La Garriga had one taxpayer in industry or commerce for every five farm ratepayers, against one in nine in Figaró-Montmany {d}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The sources date the loss of the old vineyards differently. Tello and colleagues write that phylloxera killed all the vines in the 1880s and that only a small part of the old vineyards was replanted with American rootstock {e}. The *La Garriga Secreta* leaflet places the phylloxera around 1900 {f}. Maurí, after citing an 1895 council reply on the harvests lost to phylloxera in neighbouring towns, adds that it also hit the vineyards of La Garriga catastrophically {g}. By 1956 the new vines occupied only 2 per cent of the municipal area {h}.",
+        "ca": "The sources date the loss of the old vineyards differently. Tello and colleagues write that phylloxera killed all the vines in the 1880s and that only a small part of the old vineyards was replanted with American rootstock {e}. The *La Garriga Secreta* leaflet places the phylloxera around 1900 {f}. Maurí, after citing an 1895 council reply on the harvests lost to phylloxera in neighbouring towns, adds that it also hit the vineyards of La Garriga catastrophically {g}. By 1956 the new vines occupied only 2 per cent of the municipal area {h}.",
+        "es": "The sources date the loss of the old vineyards differently. Tello and colleagues write that phylloxera killed all the vines in the 1880s and that only a small part of the old vineyards was replanted with American rootstock {e}. The *La Garriga Secreta* leaflet places the phylloxera around 1900 {f}. Maurí, after citing an 1895 council reply on the harvests lost to phylloxera in neighbouring towns, adds that it also hit the vineyards of La Garriga catastrophically {g}. By 1956 the new vines occupied only 2 per cent of the municipal area {h}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The great frosts of 1956 killed the olive trees {i}. The Tresserras oil mill, already working in the second half of the 19th century, did not close until 1972; it kept the first three-phase motor installed in La Garriga, from the 1920s {j}. Agriculture declined markedly from the end of the 1950s, and vines, olives and irrigated crops have practically disappeared {k}.",
+        "ca": "The great frosts of 1956 killed the olive trees {i}. The Tresserras oil mill, already working in the second half of the 19th century, did not close until 1972; it kept the first three-phase motor installed in La Garriga, from the 1920s {j}. Agriculture declined markedly from the end of the 1950s, and vines, olives and irrigated crops have practically disappeared {k}.",
+        "es": "The great frosts of 1956 killed the olive trees {i}. The Tresserras oil mill, already working in the second half of the 19th century, did not close until 1972; it kept the first three-phase motor installed in La Garriga, from the 1920s {j}. Agriculture declined markedly from the end of the 1950s, and vines, olives and irrigated crops have practically disappeared {k}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Workshops and La Solfa",
+        "ca": "Workshops and La Solfa",
+        "es": "Workshops and La Solfa"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Cal Bagulaire, one of the oldest carpenter's workshops in La Garriga, already existed in the mid-19th century. It took its name from the trunks it made for people who died in La Garriga, including people who could not afford a coffin {l}. By February 1885 there was a textile factory near the Crous dance hall {m}.",
+        "ca": "Cal Bagulaire, one of the oldest carpenter's workshops in La Garriga, already existed in the mid-19th century. It took its name from the trunks it made for people who died in La Garriga, including people who could not afford a coffin {l}. By February 1885 there was a textile factory near the Crous dance hall {m}.",
+        "es": "Cal Bagulaire, one of the oldest carpenter's workshops in La Garriga, already existed in the mid-19th century. It took its name from the trunks it made for people who died in La Garriga, including people who could not afford a coffin {l}. By February 1885 there was a textile factory near the Crous dance hall {m}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The pianola roll factory known as La Solfa is described in the chapter on the spa. Maurí dates its setting up to around 1905 {o} and calls it the first and the most important in Spain {s}. La Solfa employed up to about 35 workers, with its peak from 1920 to 1925 {u}. Maurí writes that the 1929 general catalogue of Rollos musicales Victoria held about four thousand items {v}, while Roquer counts more than 8,000 reference numbers in the same catalogue {w}.",
+        "ca": "The pianola roll factory known as La Solfa is described in the chapter on the spa. Maurí dates its setting up to around 1905 {o} and calls it the first and the most important in Spain {s}. La Solfa employed up to about 35 workers, with its peak from 1920 to 1925 {u}. Maurí writes that the 1929 general catalogue of Rollos musicales Victoria held about four thousand items {v}, while Roquer counts more than 8,000 reference numbers in the same catalogue {w}.",
+        "es": "The pianola roll factory known as La Solfa is described in the chapter on the spa. Maurí dates its setting up to around 1905 {o} and calls it the first and the most important in Spain {s}. La Solfa employed up to about 35 workers, with its peak from 1920 to 1925 {u}. Maurí writes that the 1929 general catalogue of Rollos musicales Victoria held about four thousand items {v}, while Roquer counts more than 8,000 reference numbers in the same catalogue {w}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Textile mills",
+        "ca": "Textile mills",
+        "es": "Textile mills"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Maurí, writing in 1954, gives the textile industry about 300 workers {aa}. He describes a cotton spinning and twisting mill as the most important of La Garriga's factories, with 84 workers {ab}; in his survey of current industries in the same volume, Hilatures Oris S.A. has 88 {ac}. He also records a terry-cloth business that leased the buildings known as the Panificadora from 1 August 1930 {ad} and in July 1936 moved to new premises, where it kept working during the war; when he wrote, it had 50 workers and 30 looms {ae}.",
+        "ca": "Maurí, writing in 1954, gives the textile industry about 300 workers {aa}. He describes a cotton spinning and twisting mill as the most important of La Garriga's factories, with 84 workers {ab}; in his survey of current industries in the same volume, Hilatures Oris S.A. has 88 {ac}. He also records a terry-cloth business that leased the buildings known as the Panificadora from 1 August 1930 {ad} and in July 1936 moved to new premises, where it kept working during the war; when he wrote, it had 50 workers and 30 looms {ae}.",
+        "es": "Maurí, writing in 1954, gives the textile industry about 300 workers {aa}. He describes a cotton spinning and twisting mill as the most important of La Garriga's factories, with 84 workers {ab}; in his survey of current industries in the same volume, Hilatures Oris S.A. has 88 {ac}. He also records a terry-cloth business that leased the buildings known as the Panificadora from 1 August 1930 {ad} and in July 1936 moved to new premises, where it kept working during the war; when he wrote, it had 50 workers and 30 looms {ae}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The textile firm Sati began work in 1961 in technical fabrics at its La Garriga plant and later moved into decorative fabrics {af}. In October 2013 a Barcelona commercial court awarded Sati to the two bidders, which meant keeping 87 of its 256 workers {ag}. More than 200 people, most of them Sati workers, marched from the factory to the town hall against the layoffs {ah}. A 2022 planning study for the former Sati land kept it for large-scale industry {ai}. The Gran Enciclopèdia Catalana notes that the textile industry, which once employed many workers, has lost importance {aj}. A 2015 study describes Can Luna as a former towel factory that the town is converting into a cultural centre {ak}.",
+        "ca": "The textile firm Sati began work in 1961 in technical fabrics at its La Garriga plant and later moved into decorative fabrics {af}. In October 2013 a Barcelona commercial court awarded Sati to the two bidders, which meant keeping 87 of its 256 workers {ag}. More than 200 people, most of them Sati workers, marched from the factory to the town hall against the layoffs {ah}. A 2022 planning study for the former Sati land kept it for large-scale industry {ai}. The Gran Enciclopèdia Catalana notes that the textile industry, which once employed many workers, has lost importance {aj}. A 2015 study describes Can Luna as a former towel factory that the town is converting into a cultural centre {ak}.",
+        "es": "The textile firm Sati began work in 1961 in technical fabrics at its La Garriga plant and later moved into decorative fabrics {af}. In October 2013 a Barcelona commercial court awarded Sati to the two bidders, which meant keeping 87 of its 256 workers {ag}. More than 200 people, most of them Sati workers, marched from the factory to the town hall against the layoffs {ah}. A 2022 planning study for the former Sati land kept it for large-scale industry {ai}. The Gran Enciclopèdia Catalana notes that the textile industry, which once employed many workers, has lost importance {aj}. A 2015 study describes Can Luna as a former towel factory that the town is converting into a cultural centre {ak}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Furniture making",
+        "ca": "Furniture making",
+        "es": "Furniture making"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Maurí, writing in 1954, says cabinetmaking had taken root in a good number of workshops that had employed about sixty workers {al}. In 1956, according to Tello and colleagues, La Garriga combined farmland with a growing residential town, a resort area and a small industrial cluster of textiles and furniture {am}. Margarida Genera i Monells, in a 2023 study, describes the two decades from 1960 to 1980 as the real industrial boom of furniture making in La Garriga {an}, and the 2015 study ties the strong economic growth of the 1960s to the wood and furniture sector {ao}. With the cheap oil of the 1960s, lorry transport cut the furniture makers of La Garriga and L'Ametlla off from their old supply of planks from Figaró-Montmany {ap}.",
+        "ca": "Maurí, writing in 1954, says cabinetmaking had taken root in a good number of workshops that had employed about sixty workers {al}. In 1956, according to Tello and colleagues, La Garriga combined farmland with a growing residential town, a resort area and a small industrial cluster of textiles and furniture {am}. Margarida Genera i Monells, in a 2023 study, describes the two decades from 1960 to 1980 as the real industrial boom of furniture making in La Garriga {an}, and the 2015 study ties the strong economic growth of the 1960s to the wood and furniture sector {ao}. With the cheap oil of the 1960s, lorry transport cut the furniture makers of La Garriga and L'Ametlla off from their old supply of planks from Figaró-Montmany {ap}.",
+        "es": "Maurí, writing in 1954, says cabinetmaking had taken root in a good number of workshops that had employed about sixty workers {al}. In 1956, according to Tello and colleagues, La Garriga combined farmland with a growing residential town, a resort area and a small industrial cluster of textiles and furniture {am}. Margarida Genera i Monells, in a 2023 study, describes the two decades from 1960 to 1980 as the real industrial boom of furniture making in La Garriga {an}, and the 2015 study ties the strong economic growth of the 1960s to the wood and furniture sector {ao}. With the cheap oil of the 1960s, lorry transport cut the furniture makers of La Garriga and L'Ametlla off from their old supply of planks from Figaró-Montmany {ap}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Mobles DEG, S.L. was set up in 1962; in 1970 one of its partners left to found a new firm, Park Mobel, but the factory kept the DEG name for more than another decade {aq}. Mobles DEG was the first cabinetmaking factory with 60 workers, and by 1967 it was highly mechanised {ar}. Grup MOB, which Genera i Monells calls the successor of Mobles DEG with some business continuity, kept manufacturing until 1998 {as}.",
+        "ca": "Mobles DEG, S.L. was set up in 1962; in 1970 one of its partners left to found a new firm, Park Mobel, but the factory kept the DEG name for more than another decade {aq}. Mobles DEG was the first cabinetmaking factory with 60 workers, and by 1967 it was highly mechanised {ar}. Grup MOB, which Genera i Monells calls the successor of Mobles DEG with some business continuity, kept manufacturing until 1998 {as}.",
+        "es": "Mobles DEG, S.L. was set up in 1962; in 1970 one of its partners left to found a new firm, Park Mobel, but the factory kept the DEG name for more than another decade {aq}. Mobles DEG was the first cabinetmaking factory with 60 workers, and by 1967 it was highly mechanised {ar}. Grup MOB, which Genera i Monells calls the successor of Mobles DEG with some business continuity, kept manufacturing until 1998 {as}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to an interview with one of the businessmen, there were 33 workshops devoted to the furniture industry at the time of the first Fira del Moble in 1967 {at}. That fair ran from 24 to 29 May 1967 in rooms of the Casino de la Garriga lent free of charge; 21 of the 33 exhibitors took part, and there were 5,000 visitors {au}. The first series of fairs ran from 1967 to 1970, and its last fair, in 1970, was no longer held in the municipality but was incorporated into the Feria de Muestras de Barcelona {av}. A second series, at the end of the 20th century and in the first years of the 21st, with the Unió de Fabricants de Mobles de La Garriga, came to 7 fairs in all, held in the Barri de Ca N'Illa, and has had no continuation since {aw}. The Gran Enciclopèdia Catalana's entry on the town mentions a Fira del Moble held in March {ax}.",
+        "ca": "According to an interview with one of the businessmen, there were 33 workshops devoted to the furniture industry at the time of the first Fira del Moble in 1967 {at}. That fair ran from 24 to 29 May 1967 in rooms of the Casino de la Garriga lent free of charge; 21 of the 33 exhibitors took part, and there were 5,000 visitors {au}. The first series of fairs ran from 1967 to 1970, and its last fair, in 1970, was no longer held in the municipality but was incorporated into the Feria de Muestras de Barcelona {av}. A second series, at the end of the 20th century and in the first years of the 21st, with the Unió de Fabricants de Mobles de La Garriga, came to 7 fairs in all, held in the Barri de Ca N'Illa, and has had no continuation since {aw}. The Gran Enciclopèdia Catalana's entry on the town mentions a Fira del Moble held in March {ax}.",
+        "es": "According to an interview with one of the businessmen, there were 33 workshops devoted to the furniture industry at the time of the first Fira del Moble in 1967 {at}. That fair ran from 24 to 29 May 1967 in rooms of the Casino de la Garriga lent free of charge; 21 of the 33 exhibitors took part, and there were 5,000 visitors {au}. The first series of fairs ran from 1967 to 1970, and its last fair, in 1970, was no longer held in the municipality but was incorporated into the Feria de Muestras de Barcelona {av}. A second series, at the end of the 20th century and in the first years of the 21st, with the Unió de Fabricants de Mobles de La Garriga, came to 7 fairs in all, held in the Barri de Ca N'Illa, and has had no continuation since {aw}. The Gran Enciclopèdia Catalana's entry on the town mentions a Fira del Moble held in March {ax}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "At the start of the 1970s an industrial estate was created to let the growing firms expand, but the economic crisis of the late 1970s cut short that brief spark of industrial prosperity {az}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {ba}. A study of the carrer Nord neighbourhood records that many newcomers worked in the furniture factories, at a time when the slaughterhouse and tanneries were still operating {bb}.",
+        "ca": "At the start of the 1970s an industrial estate was created to let the growing firms expand, but the economic crisis of the late 1970s cut short that brief spark of industrial prosperity {az}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {ba}. A study of the carrer Nord neighbourhood records that many newcomers worked in the furniture factories, at a time when the slaughterhouse and tanneries were still operating {bb}.",
+        "es": "At the start of the 1970s an industrial estate was created to let the growing firms expand, but the economic crisis of the late 1970s cut short that brief spark of industrial prosperity {az}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {ba}. A study of the carrer Nord neighbourhood records that many newcomers worked in the furniture factories, at a time when the slaughterhouse and tanneries were still operating {bb}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Later decades",
+        "ca": "Later decades",
+        "es": "Later decades"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Gran Enciclopèdia Catalana describes cabinetmaking as the town's leading industry by number of establishments, with many factories and workshops founded mainly from the 1980s {bc}. In 2011 the Unió de Fabricants de Mobles de la Garriga had only four member firms, down from more than twenty before the recession, and its president said that most furniture firms had closed because of the economic crisis {be}. In 2015 the town's traditional wood-based industry was described as in crisis {bf}.",
+        "ca": "The Gran Enciclopèdia Catalana describes cabinetmaking as the town's leading industry by number of establishments, with many factories and workshops founded mainly from the 1980s {bc}. In 2011 the Unió de Fabricants de Mobles de la Garriga had only four member firms, down from more than twenty before the recession, and its president said that most furniture firms had closed because of the economic crisis {be}. In 2015 the town's traditional wood-based industry was described as in crisis {bf}.",
+        "es": "The Gran Enciclopèdia Catalana describes cabinetmaking as the town's leading industry by number of establishments, with many factories and workshops founded mainly from the 1980s {bc}. In 2011 the Unió de Fabricants de Mobles de la Garriga had only four member firms, down from more than twenty before the recession, and its president said that most furniture firms had closed because of the economic crisis {be}. In 2015 the town's traditional wood-based industry was described as in crisis {bf}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "By the end of the 20th century industry had been overtaken by services and commerce, driven largely by residential growth and tourism {bh}. Artisan sausage-making is a local tradition, and products from some houses are known even internationally {bi}. The town holds an annual Fira de la Botifarra between February and March to promote La Garriga's sausages {bj}.",
+        "ca": "By the end of the 20th century industry had been overtaken by services and commerce, driven largely by residential growth and tourism {bh}. Artisan sausage-making is a local tradition, and products from some houses are known even internationally {bi}. The town holds an annual Fira de la Botifarra between February and March to promote La Garriga's sausages {bj}.",
+        "es": "By the end of the 20th century industry had been overtaken by services and commerce, driven largely by residential growth and tourism {bh}. Artisan sausage-making is a local tradition, and products from some houses are known even internationally {bi}. The town holds an annual Fira de la Botifarra between February and March to promote La Garriga's sausages {bj}."
+      }
+    }
+  ]
+}

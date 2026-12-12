@@ -1,0 +1,476 @@
+{
+  "id": "growth",
+  "order": 13,
+  "title": {
+    "en": "Population and growth",
+    "ca": "Population and growth",
+    "es": "Population and growth"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-fogs-14c"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "b": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-pop-1718-1857"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "c": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-growth-village-1000"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "d": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-growth-literacy-1877"
+      ],
+      "locator": {
+        "en": "PDF p. 161",
+        "ca": "PDF p. 161",
+        "es": "PDF p. 161"
+      }
+    },
+    "e": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-pop-1900-1950"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "f": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-growth-pop-doubled-1900-1930"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "g": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-war-8000"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "h": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-growth-literacy-1940"
+      ],
+      "locator": {
+        "en": "PDF p. 160",
+        "ca": "PDF p. 160",
+        "es": "PDF p. 160"
+      }
+    },
+    "i": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-growth-accelerated-1950s"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "j": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-series-canluna"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "k": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-pop-1981-8178"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "l": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-valles-from-1960"
+      ],
+      "locator": {
+        "en": "PDF p. 18",
+        "ca": "PDF p. 18",
+        "es": "PDF p. 18"
+      }
+    },
+    "m": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-andalusia-1960s"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "n": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-1975-339pct"
+      ],
+      "locator": {
+        "en": "PDF p. 19",
+        "ca": "PDF p. 19",
+        "es": "PDF p. 19"
+      }
+    },
+    "o": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-reasons-construction-textile"
+      ],
+      "locator": {
+        "en": "PDF p. 19",
+        "ca": "PDF p. 19",
+        "es": "PDF p. 19"
+      }
+    },
+    "p": {
+      "source": "g4-genera2023",
+      "facts": [
+        "F-industry-furniture-newcomers-thousands"
+      ],
+      "locator": {
+        "en": "printed p. 90 (PDF p. 92), 'Consideracions finals'",
+        "ca": "printed p. 90 (PDF p. 92), 'Consideracions finals'",
+        "es": "printed p. 90 (PDF p. 92), 'Consideracions finals'"
+      }
+    },
+    "q": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-carrer-nord-fields"
+      ],
+      "locator": {
+        "en": "PDF p. 24",
+        "ca": "PDF p. 24",
+        "es": "PDF p. 24"
+      }
+    },
+    "r": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-carrer-nord-40pct"
+      ],
+      "locator": {
+        "en": "PDF p. 19",
+        "ca": "PDF p. 19",
+        "es": "PDF p. 19"
+      }
+    },
+    "s": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-secretari-name"
+      ],
+      "locator": {
+        "en": "PDF p. 30",
+        "ca": "PDF p. 30",
+        "es": "PDF p. 30"
+      }
+    },
+    "t": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-carrer-nord-unpaved"
+      ],
+      "locator": {
+        "en": "PDF p. 23",
+        "ca": "PDF p. 23",
+        "es": "PDF p. 23"
+      }
+    },
+    "u": {
+      "source": "g1-cawiki",
+      "facts": [
+        "F-growth-secretari-deficiencies"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "v": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-growth-segregated"
+      ],
+      "locator": {
+        "en": "PDF p. 21",
+        "ca": "PDF p. 21",
+        "es": "PDF p. 21"
+      }
+    },
+    "w": {
+      "source": "g1-cawiki",
+      "facts": [
+        "F-growth-bypass-1966"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "x": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-growth-highway-1970s"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "y": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-growth-commuters"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "z": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-2000-2013-30pct"
+      ],
+      "locator": {
+        "en": "PDF p. 12",
+        "ca": "PDF p. 12",
+        "es": "PDF p. 12"
+      }
+    },
+    "aa": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-pop-2013"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "ab": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-second-homes-main"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    },
+    "ac": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-high-commuting"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    },
+    "ad": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-growth-foreign-7pct"
+      ],
+      "locator": {
+        "en": "PDF p. 13",
+        "ca": "PDF p. 13",
+        "es": "PDF p. 13"
+      }
+    },
+    "ae": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-growth-tenfold"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "af": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-pop-2025"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ag": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-urbanitzacions"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Early population",
+        "ca": "Early population",
+        "es": "Early population"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497 {a}. The Gran Enciclopèdia Catalana credits agricultural prosperity for the later rise: the population went from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857 {b}. The *La Garriga Secreta* leaflet describes the La Garriga of about 150 years ago as a small, compact centre where barely a thousand people lived {c}. In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578 {d}.",
+        "ca": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497 {a}. The Gran Enciclopèdia Catalana credits agricultural prosperity for the later rise: the population went from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857 {b}. The *La Garriga Secreta* leaflet describes the La Garriga of about 150 years ago as a small, compact centre where barely a thousand people lived {c}. In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578 {d}.",
+        "es": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497 {a}. The Gran Enciclopèdia Catalana credits agricultural prosperity for the later rise: the population went from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857 {b}. The *La Garriga Secreta* leaflet describes the La Garriga of about 150 years ago as a small, compact centre where barely a thousand people lived {c}. In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578 {d}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970 {e}. Roquer notes that it doubled between 1900 and 1930 {f}. During the 1936-39 war it rose for a few months from just over 3,400 to more than 8,000 {g}. In 1940, out of a population of 3,380, 158 men and 226 women were illiterate {h}.",
+        "ca": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970 {e}. Roquer notes that it doubled between 1900 and 1930 {f}. During the 1936-39 war it rose for a few months from just over 3,400 to more than 8,000 {g}. In 1940, out of a population of 3,380, 158 men and 226 women were illiterate {h}.",
+        "es": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970 {e}. Roquer notes that it doubled between 1900 and 1930 {f}. During the 1936-39 war it rose for a few months from just over 3,400 to more than 8,000 {g}. In 1940, out of a population of 3,380, 158 men and 226 women were illiterate {h}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Newcomers",
+        "ca": "Newcomers",
+        "es": "Newcomers"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside {i}. A Diputació table based on Idescat data gives 4,121 inhabitants in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990 {j}. For 1981 the Gran Enciclopèdia Catalana gives a slightly different figure, 8,178, followed by 9,447 in 1991 and 11,953 in 2001 {k}.",
+        "ca": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside {i}. A Diputació table based on Idescat data gives 4,121 inhabitants in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990 {j}. For 1981 the Gran Enciclopèdia Catalana gives a slightly different figure, 8,178, followed by 9,447 in 1991 and 11,953 in 2001 {k}.",
+        "es": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside {i}. A Diputació table based on Idescat data gives 4,121 inhabitants in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990 {j}. For 1981 the Gran Enciclopèdia Catalana gives a slightly different figure, 8,178, followed by 9,447 in 1991 and 11,953 in 2001 {k}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry {l}. In La Garriga the boom of the 1960s brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods; the 2015 study for the council names Secretariat and Can Noguera {m}. In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura {n}. A 2021 study of the carrer Nord neighbourhood for the council sums up the reasons they came as word of mouth and plentiful work in construction and textiles {o}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {p}.",
+        "ca": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry {l}. In La Garriga the boom of the 1960s brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods; the 2015 study for the council names Secretariat and Can Noguera {m}. In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura {n}. A 2021 study of the carrer Nord neighbourhood for the council sums up the reasons they came as word of mouth and plentiful work in construction and textiles {o}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {p}.",
+        "es": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry {l}. In La Garriga the boom of the 1960s brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods; the 2015 study for the council names Secretariat and Can Noguera {m}. In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura {n}. A 2021 study of the carrer Nord neighbourhood for the council sums up the reasons they came as word of mouth and plentiful work in construction and textiles {o}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {p}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Carrer Nord",
+        "ca": "Carrer Nord",
+        "es": "Carrer Nord"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings {q}. More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood {r}. Its flats are known as the Pisos del Secretari because of the active role of the municipal secretary in building them {s}. Unlike the south of the town, the neighbourhood was not paved until years later {t}. The Catalan Wikipedia notes that some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years {u}. The carrer Nord study concludes that migrants and La Garriga-born residents were segregated, at least territorially {v}.",
+        "ca": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings {q}. More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood {r}. Its flats are known as the Pisos del Secretari because of the active role of the municipal secretary in building them {s}. Unlike the south of the town, the neighbourhood was not paved until years later {t}. The Catalan Wikipedia notes that some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years {u}. The carrer Nord study concludes that migrants and La Garriga-born residents were segregated, at least territorially {v}.",
+        "es": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings {q}. More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood {r}. Its flats are known as the Pisos del Secretari because of the active role of the municipal secretary in building them {s}. Unlike the south of the town, the neighbourhood was not paved until years later {t}. The Catalan Wikipedia notes that some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years {u}. The carrer Nord study concludes that migrants and La Garriga-born residents were segregated, at least territorially {v}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Roads, second homes and commuters",
+        "ca": "Roads, second homes and commuters",
+        "es": "Roads, second homes and commuters"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}.",
+        "ca": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}.",
+        "es": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad {z}. The Diputació table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013 {aa}. The 2015 study notes that many children of former second-home owners have made those homes their main residence {ab}, that local job supply is small and many residents travel elsewhere to work {ac}, and that the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia {ad}.",
+        "ca": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad {z}. The Diputació table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013 {aa}. The 2015 study notes that many children of former second-home owners have made those homes their main residence {ab}, that local job supply is small and many residents travel elsewhere to work {ac}, and that the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia {ad}.",
+        "es": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad {z}. The Diputació table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013 {aa}. The 2015 study notes that many children of former second-home owners have made those homes their main residence {ab}, that local job supply is small and many residents travel elsewhere to work {ac}, and that the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia {ad}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Tello and colleagues write that between 1860 and 2010 La Garriga's population grew tenfold {ae}. The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2 {af}. Besides the town itself, the municipality includes Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments {ag}.",
+        "ca": "Tello and colleagues write that between 1860 and 2010 La Garriga's population grew tenfold {ae}. The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2 {af}. Besides the town itself, the municipality includes Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments {ag}.",
+        "es": "Tello and colleagues write that between 1860 and 2010 La Garriga's population grew tenfold {ae}. The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2 {af}. Besides the town itself, the municipality includes Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments {ag}."
+      }
+    }
+  ]
+}

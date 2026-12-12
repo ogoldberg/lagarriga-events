@@ -72,3 +72,14 @@ Review established that Manuel Joaquim Raspall died on 15 September 1937 in La G
 ## Addition: the furniture industry, Genera i Monells (2026-12-12)
 
 Source `g4-genera2023` (Margarida Genera i Monells, AMCTAIC 2023, printed pp. 84-90, PDF pp. 86-92). Ten facts added, each passage read in the downloaded PDF by the coordinating session: `F-industry-furniture-boom-1960-1980`, `F-industry-polygon-1970s-crisis`, `F-industry-grup-mob-1998`, `F-industry-deg-1962-park-mobel`, `F-industry-deg-60-workers-1967`, `F-industry-fira-1967-first`, `F-industry-33-workshops-1967`, `F-industry-fira-1967-1970`, `F-industry-fira-second-series-7`, `F-industry-furniture-newcomers-thousands`. Firms are named; the private individuals the study names are not, in any claim.
+
+## Text check (en) (2026-12-12)
+
+Fresh claim-checker sub-agents (none of them a writer) read every claim-bearing English field against the claim and verbatim passage of the facts cited in that same field, and confirmed that every chapter title, the overview title and every `label: true` heading or caption asserts nothing. Round 1 (nine checkers) listed 37 problems; the writers fixed each (cut or reworded); round 2 (five fresh checkers) listed 5 more, fixed; round 3 (a fresh checker on the five changed fields) reported CLEAN. Last report: CLEAN.
+
+Fields checked, by kind: paragraphs 173 (overview 7, chapters 166); list items 13 (overview 3, memory 10); overview intro 1; timeline entries 22 (year and text together); cited h3 headings 0; cited figure captions 3; label headings and captions 78; titles 14.
+
+Changes made on the checkers' advice that are worth recording:
+- Removed as unsupported or overstated: "friendship spurred his first works" (Blancafort and Mompou; the passage says only that the meeting made him reconsider his style); "used the spa's profits to diversify" (Blancafort family); "help victims' families" (2023 council, now "make itself available to inform"); "its nine planes" (contradicted the 12-plane squadron); the identification of the 84-worker cotton mill as Oris; the Roquer sentence linking Victoria rolls to La Solfa without a cited link.
+- Removed by the coordinating session: the "Recent mayors" section (2007-2023; current politics is a non-goal of the design) and the name of a municipal secretary (private person).
+- Titles and labels reworded to name topics only (for example "The royal visit and the early modern village", "Population and growth", "Furniture making").

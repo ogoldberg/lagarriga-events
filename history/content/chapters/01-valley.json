@@ -1,0 +1,522 @@
+{
+  "id": "valley",
+  "order": 1,
+  "title": {
+    "en": "The valley and its waters",
+    "ca": "The valley and its waters",
+    "es": "The valley and its waters"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-municipality-congost-terrace"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "b": {
+      "source": "g1-llac-intro",
+      "facts": [
+        "F-valley-area-19-72"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "c": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-montseny-meets-valles"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "d": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-congost-natural-passage"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "e": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-congost-torrential",
+        "F-valley-congost-peak-flow"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "f": {
+      "source": "g1-llac-intro",
+      "facts": [
+        "F-valley-la-riera"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "g": {
+      "source": "g1-llac-intro",
+      "facts": [
+        "F-valley-rainfall-600"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "h": {
+      "source": "g1-llac-intro",
+      "facts": [
+        "F-valley-flood-1994"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "i": {
+      "source": "g1-llac-intro",
+      "facts": [
+        "F-valley-flood-1962"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "j": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-single-spring"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "k": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-spring-over-60"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "l": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-valley-spring-60-doma"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "m": {
+      "source": "g1-geot1988",
+      "facts": [
+        "F-valley-geothermal-little-mixing"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "n": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-water-classification"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "o": {
+      "source": "g1-geot1988",
+      "facts": [
+        "F-valley-geothermal-forced-convection"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "p": {
+      "source": "g1-geot1988",
+      "facts": [
+        "F-valley-geothermal-not-magma"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "q": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-common-origin-caldes"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "r": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-thermal-water-determining"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "s": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-water-shaped-history"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "t": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-hot-water-houses"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "u": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-hot-water-privilege-lost"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "v": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-access-disputes",
+        "F-valley-ruling-1891"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "w": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-pou-calent-coat-of-arms"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "x": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-maria-baths",
+        "F-valley-thermal-water-laundry"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "y": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-blancafort-mill-13th"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "z": {
+      "source": "g1-llac-horta",
+      "facts": [
+        "F-valley-rec-monar-13th"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "aa": {
+      "source": "g1-llac-plana",
+      "facts": [
+        "F-valley-rec-monar-mills"
+      ],
+      "locator": {
+        "en": "web page text",
+        "ca": "web page text",
+        "es": "web page text"
+      }
+    },
+    "ab": {
+      "source": "g1-cawiki",
+      "facts": [
+        "F-valley-rec-monar-weir-figaro"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "ac": {
+      "source": "g1-riu2006",
+      "facts": [
+        "F-valley-besos-polluted"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ad": {
+      "source": "g1-riu2006",
+      "facts": [
+        "F-valley-otter-absent"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "ae": {
+      "source": "g1-riu2006",
+      "facts": [
+        "F-valley-consorci-1988"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "af": {
+      "source": "g1-riu2006",
+      "facts": [
+        "F-valley-quality-1998"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "ag": {
+      "source": "g1-riu2006",
+      "facts": [
+        "F-valley-natura-2000"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Place and river",
+        "ca": "Place and river",
+        "es": "Place and river"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "La Garriga is a municipality of the Vallès Oriental. It lies in the Congost valley, at the start of the Vallès plain, on the highest terrace above the river {a}. Its territory covers 19.72 km² and runs from the mouth of the Congost gorge in the north to the gentle slopes of the Vallès plain in the south {b}. In the north of the municipality, the Palaeozoic formations of the Montseny meet the Tertiary and Quaternary terrain of the Vallès {c}.",
+        "ca": "La Garriga is a municipality of the Vallès Oriental. It lies in the Congost valley, at the start of the Vallès plain, on the highest terrace above the river {a}. Its territory covers 19.72 km² and runs from the mouth of the Congost gorge in the north to the gentle slopes of the Vallès plain in the south {b}. In the north of the municipality, the Palaeozoic formations of the Montseny meet the Tertiary and Quaternary terrain of the Vallès {c}.",
+        "es": "La Garriga is a municipality of the Vallès Oriental. It lies in the Congost valley, at the start of the Vallès plain, on the highest terrace above the river {a}. Its territory covers 19.72 km² and runs from the mouth of the Congost gorge in the north to the gentle slopes of the Vallès plain in the south {b}. In the north of the municipality, the Palaeozoic formations of the Montseny meet the Tertiary and Quaternary terrain of the Vallès {c}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Congost crosses the municipality from north to south and is a natural passage between the Vallès and the Plana de Vic {d}. It is a torrential, rain-fed river with a modest flow, which carries most water in spring and autumn {e}. Locally it is better known as “la riera”, a name that refers to the irregular flow of a torrential river {f}.",
+        "ca": "The Congost crosses the municipality from north to south and is a natural passage between the Vallès and the Plana de Vic {d}. It is a torrential, rain-fed river with a modest flow, which carries most water in spring and autumn {e}. Locally it is better known as “la riera”, a name that refers to the irregular flow of a torrential river {f}.",
+        "es": "The Congost crosses the municipality from north to south and is a natural passage between the Vallès and the Plana de Vic {d}. It is a torrential, rain-fed river with a modest flow, which carries most water in spring and autumn {e}. Locally it is better known as “la riera”, a name that refers to the irregular flow of a torrential river {f}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "town-view-2007",
+      "label": true,
+      "caption": {
+        "en": "A view over La Garriga",
+        "ca": "A view over La Garriga",
+        "es": "A view over La Garriga"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Annual rainfall in La Garriga is around 600 mm {g}. Heavy downpours in autumn and spring bring floods, and the worst flood in La Garriga in recent years came in autumn 1994 {h}. The 1962 floods in the river basins of the Vallès caused about 700 deaths {i}.",
+        "ca": "Annual rainfall in La Garriga is around 600 mm {g}. Heavy downpours in autumn and spring bring floods, and the worst flood in La Garriga in recent years came in autumn 1994 {h}. The 1962 floods in the river basins of the Vallès caused about 700 deaths {i}.",
+        "es": "Annual rainfall in La Garriga is around 600 mm {g}. Heavy downpours in autumn and spring bring floods, and the worst flood in La Garriga in recent years came in autumn 1994 {h}. The 1962 floods in the river basins of the Vallès caused about 700 deaths {i}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The hot spring",
+        "ca": "The hot spring",
+        "es": "The hot spring"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Only one thermal spring flows naturally to the surface, at the placeta de Santa Isabel; the waters are drawn through a well in a limited area {j}. The sources give its temperature in slightly different terms. The Gran Enciclopèdia Catalana says the water comes out at more than 60 °C {k}, the 2008 archaeological report on la Doma gives 60 °C {l}, and a 1988 geological study speaks of outlet temperatures of about 60 °C {m}. The encyclopedia classes the water as oligometallic, hyperthermal and radioactive {n}.",
+        "ca": "Only one thermal spring flows naturally to the surface, at the placeta de Santa Isabel; the waters are drawn through a well in a limited area {j}. The sources give its temperature in slightly different terms. The Gran Enciclopèdia Catalana says the water comes out at more than 60 °C {k}, the 2008 archaeological report on la Doma gives 60 °C {l}, and a 1988 geological study speaks of outlet temperatures of about 60 °C {m}. The encyclopedia classes the water as oligometallic, hyperthermal and radioactive {n}.",
+        "es": "Only one thermal spring flows naturally to the surface, at the placeta de Santa Isabel; the waters are drawn through a well in a limited area {j}. The sources give its temperature in slightly different terms. The Gran Enciclopèdia Catalana says the water comes out at more than 60 °C {k}, the 2008 archaeological report on la Doma gives 60 °C {l}, and a 1988 geological study speaks of outlet temperatures of about 60 °C {m}. The encyclopedia classes the water as oligometallic, hyperthermal and radioactive {n}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The 1988 study concluded that the water most probably recharges in the Montseny massif, circulates through Palaeozoic rock and rises along the plane of the Vallès fault {o}. To reach the surface that hot, it found, the water can mix only slightly with cold water on its way up {m}. The study judged friction on the fault and magmatic intrusion unlikely causes of the geothermal anomaly {p}. Because the springs rise in granite with the same temperature and composition, it has also been suggested that these waters share a common origin with those of Caldes de Montbui and Caldes d'Estrac {q}.",
+        "ca": "The 1988 study concluded that the water most probably recharges in the Montseny massif, circulates through Palaeozoic rock and rises along the plane of the Vallès fault {o}. To reach the surface that hot, it found, the water can mix only slightly with cold water on its way up {m}. The study judged friction on the fault and magmatic intrusion unlikely causes of the geothermal anomaly {p}. Because the springs rise in granite with the same temperature and composition, it has also been suggested that these waters share a common origin with those of Caldes de Montbui and Caldes d'Estrac {q}.",
+        "es": "The 1988 study concluded that the water most probably recharges in the Montseny massif, circulates through Palaeozoic rock and rises along the plane of the Vallès fault {o}. To reach the surface that hot, it found, the water can mix only slightly with cold water on its way up {m}. The study judged friction on the fault and magmatic intrusion unlikely causes of the geothermal anomaly {p}. Because the springs rise in granite with the same temperature and composition, it has also been suggested that these waters share a common origin with those of Caldes de Montbui and Caldes d'Estrac {q}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Water in the life of the town",
+        "ca": "Water in the life of the town",
+        "es": "Water in the life of the town"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Gran Enciclopèdia Catalana calls the thermal waters one of the determining factors of La Garriga, and possibly the one that has contributed most to its development {r}. The town's own heritage leaflet says that water in all its forms has determined and conditioned the history and development of La Garriga {s}.",
+        "ca": "The Gran Enciclopèdia Catalana calls the thermal waters one of the determining factors of La Garriga, and possibly the one that has contributed most to its development {r}. The town's own heritage leaflet says that water in all its forms has determined and conditioned the history and development of La Garriga {s}.",
+        "es": "The Gran Enciclopèdia Catalana calls the thermal waters one of the determining factors of La Garriga, and possibly the one that has contributed most to its development {r}. The town's own heritage leaflet says that water in all its forms has determined and conditioned the history and development of La Garriga {s}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On hot water in homes the two sources differ. The encyclopedia says that all the houses in the spring's area have natural hot water, and that some even use it to heat their homes in winter {t}. The leaflet says that most houses in the town centre that once had free hot water have lost that privilege as exploitation of the thermal water increased {u}.",
+        "ca": "On hot water in homes the two sources differ. The encyclopedia says that all the houses in the spring's area have natural hot water, and that some even use it to heat their homes in winter {t}. The leaflet says that most houses in the town centre that once had free hot water have lost that privilege as exploitation of the thermal water increased {u}.",
+        "es": "On hot water in homes the two sources differ. The encyclopedia says that all the houses in the spring's area have natural hot water, and that some even use it to heat their homes in winter {t}. The leaflet says that most houses in the town centre that once had free hot water have lost that privilege as exploitation of the thermal water increased {u}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Public access to the thermal water was often contested by private economic interests that wanted it for themselves, and in 1891 the courts ruled that communal use of the water was lawful {v}. The Pou Calent public fountain bears the oldest representation of La Garriga's coat of arms {w}. According to the leaflet, there were public baths next to the Pou Calent until not many years ago, and thermal water was even delivered to houses for doing the laundry {x}.",
+        "ca": "Public access to the thermal water was often contested by private economic interests that wanted it for themselves, and in 1891 the courts ruled that communal use of the water was lawful {v}. The Pou Calent public fountain bears the oldest representation of La Garriga's coat of arms {w}. According to the leaflet, there were public baths next to the Pou Calent until not many years ago, and thermal water was even delivered to houses for doing the laundry {x}.",
+        "es": "Public access to the thermal water was often contested by private economic interests that wanted it for themselves, and in 1891 the courts ruled that communal use of the water was lawful {v}. The Pou Calent public fountain bears the oldest representation of La Garriga's coat of arms {w}. According to the leaflet, there were public baths next to the Pou Calent until not many years ago, and thermal water was even delivered to houses for doing the laundry {x}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Rec Monar and the mills",
+        "ca": "The Rec Monar and the mills",
+        "es": "The Rec Monar and the mills"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The river once turned several flour mills, one of which, the Blancafort mill, is documented in the 13th century {y}. The Rec Monar is documented from the 13th century as well {z}. “Rec monar” was the generic name for a channel along which successive mills stood; La Garriga's was created from the Palau mill and then from the Blancafort mill that replaced it {aa}. According to Viquipèdia, the Rec Monar starts at a weir on the river near the Figaró bridges {ab}.",
+        "ca": "The river once turned several flour mills, one of which, the Blancafort mill, is documented in the 13th century {y}. The Rec Monar is documented from the 13th century as well {z}. “Rec monar” was the generic name for a channel along which successive mills stood; La Garriga's was created from the Palau mill and then from the Blancafort mill that replaced it {aa}. According to Viquipèdia, the Rec Monar starts at a weir on the river near the Figaró bridges {ab}.",
+        "es": "The river once turned several flour mills, one of which, the Blancafort mill, is documented in the 13th century {y}. The Rec Monar is documented from the 13th century as well {z}. “Rec monar” was the generic name for a channel along which successive mills stood; La Garriga's was created from the Palau mill and then from the Blancafort mill that replaced it {aa}. According to Viquipèdia, the Rec Monar starts at a weir on the river near the Figaró bridges {ab}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The river in recent times",
+        "ca": "The river in recent times",
+        "es": "The river in recent times"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the second half of the 20th century the Besòs basin, which includes the Congost, became known as one of the most polluted in the world {ac}. Aquatic predators such as the otter were completely absent from the Congost from the 1960s {ad}.",
+        "ca": "In the second half of the 20th century the Besòs basin, which includes the Congost, became known as one of the most polluted in the world {ac}. Aquatic predators such as the otter were completely absent from the Congost from the 1960s {ad}.",
+        "es": "In the second half of the 20th century the Besòs basin, which includes the Congost, became known as one of the most polluted in the world {ac}. Aquatic predators such as the otter were completely absent from the Congost from the 1960s {ad}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Consorci per a la Defensa del Besòs was created in 1988 {ae}. By 1998 the water quality of the Congost was considerably better {af}. In September 2006 part of the basin, including the Congost, was proposed as a Site of Community Importance, which would bring it into the European Natura 2000 network {ag}.",
+        "ca": "The Consorci per a la Defensa del Besòs was created in 1988 {ae}. By 1998 the water quality of the Congost was considerably better {af}. In September 2006 part of the basin, including the Congost, was proposed as a Site of Community Importance, which would bring it into the European Natura 2000 network {ag}.",
+        "es": "The Consorci per a la Defensa del Besòs was created in 1988 {ae}. By 1998 the water quality of the Congost was considerably better {af}. In September 2006 part of the basin, including the Congost, was proposed as a Site of Community Importance, which would bring it into the European Natura 2000 network {ag}."
+      }
+    }
+  ]
+}

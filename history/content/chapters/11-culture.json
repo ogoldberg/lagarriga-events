@@ -1,0 +1,618 @@
+{
+  "id": "culture",
+  "order": 11,
+  "title": {
+    "en": "Festivals and culture",
+    "ca": "Festivals and culture",
+    "es": "Festivals and culture"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-festa-major-3-agost"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "b": {
+      "source": "g1-mauri-v3r1",
+      "facts": [
+        "F-culture-festa-major-1740"
+      ],
+      "locator": {
+        "en": "PDF p. 59",
+        "ca": "PDF p. 59",
+        "es": "PDF p. 59"
+      }
+    },
+    "c": {
+      "source": "g1-mauri-v3r1",
+      "facts": [
+        "F-culture-festa-major-1737"
+      ],
+      "locator": {
+        "en": "PDF p. 45",
+        "ca": "PDF p. 45",
+        "es": "PDF p. 45"
+      }
+    },
+    "d": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-envelat"
+      ],
+      "locator": {
+        "en": "PDF p. 143",
+        "ca": "PDF p. 143",
+        "es": "PDF p. 143"
+      }
+    },
+    "e": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-santa-rita-1892"
+      ],
+      "locator": {
+        "en": "PDF p. 143",
+        "ca": "PDF p. 143",
+        "es": "PDF p. 143"
+      }
+    },
+    "f": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-barri-festes-declined"
+      ],
+      "locator": {
+        "en": "PDF p. 143",
+        "ca": "PDF p. 143",
+        "es": "PDF p. 143"
+      }
+    },
+    "g": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-corpus-biggest"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "h": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-corpus-14c"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "i": {
+      "source": "g4-corpus2019",
+      "facts": [
+        "F-culture-corpus-200-years"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "j": {
+      "source": "g4-pci-montseny-corpus",
+      "facts": [
+        "F-culture-carpets-mid20c"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "k": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-corpus-organisers"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "l": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-corpus-carnation",
+        "F-culture-carpets-materials"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "m": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-carnations-2008"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "n": {
+      "source": "g4-garric136",
+      "facts": [
+        "F-culture-corpus-2015-29carpets"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "o": {
+      "source": "g4-garric136",
+      "facts": [
+        "F-culture-enramada"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "p": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-guerra-clavells"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "q": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-corpus-2008-candidate"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "r": {
+      "source": "g4-corpus2022",
+      "facts": [
+        "F-culture-carpets-2015-national"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "s": {
+      "source": "g4-corpus2019",
+      "facts": [
+        "F-culture-gegants-1959",
+        "F-culture-geganters-1989"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "t": {
+      "source": "g4-nd-corpus2008",
+      "facts": [
+        "F-culture-trobada-2008"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "u": {
+      "source": "g4-manyosa2018",
+      "facts": [
+        "F-culture-corpus-dances-2015"
+      ],
+      "locator": {
+        "en": "PDF p. 9, La Garriga entry",
+        "ca": "PDF p. 9, La Garriga entry",
+        "es": "PDF p. 9, La Garriga entry"
+      }
+    },
+    "v": {
+      "source": "g4-manyosa2018",
+      "facts": [
+        "F-culture-ball-cintes-amades"
+      ],
+      "locator": {
+        "en": "PDF p. 9, La Garriga entry",
+        "ca": "PDF p. 9, La Garriga entry",
+        "es": "PDF p. 9, La Garriga entry"
+      }
+    },
+    "w": {
+      "source": "g4-garric136",
+      "facts": [
+        "F-culture-corpus-imaginari-cd"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "x": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-gitanes-carnival"
+      ],
+      "locator": {
+        "en": "PDF p. 143",
+        "ca": "PDF p. 143",
+        "es": "PDF p. 143"
+      }
+    },
+    "y": {
+      "source": "g4-commons-gitanes1907",
+      "facts": [
+        "F-culture-gitanes-1907"
+      ],
+      "locator": {
+        "en": "file description",
+        "ca": "file description",
+        "es": "file description"
+      }
+    },
+    "z": {
+      "source": "g4-corpus2022",
+      "facts": [
+        "F-culture-gitanes-2022"
+      ],
+      "locator": {
+        "en": "PDF p. 3, signatories of 'La vessant popular i patrimonial del Corpus'",
+        "ca": "PDF p. 3, signatories of 'La vessant popular i patrimonial del Corpus'",
+        "es": "PDF p. 3, signatories of 'La vessant popular i patrimonial del Corpus'"
+      }
+    },
+    "aa": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-orfeo-1920"
+      ],
+      "locator": {
+        "en": "PDF p. 141",
+        "ca": "PDF p. 141",
+        "es": "PDF p. 141"
+      }
+    },
+    "ab": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-pastorets"
+      ],
+      "locator": {
+        "en": "PDF p. 144",
+        "ca": "PDF p. 144",
+        "es": "PDF p. 144"
+      }
+    },
+    "ac": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-sardana-1949"
+      ],
+      "locator": {
+        "en": "PDF p. 143",
+        "ca": "PDF p. 143",
+        "es": "PDF p. 143"
+      }
+    },
+    "ad": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-puiggracios"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ae": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-growth-falange-1950s"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "af": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-mauri-bequest"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ag": {
+      "source": "g4-garric205",
+      "facts": [
+        "F-culture-mauri-founded-1968"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ah": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-mauri-museum-1968"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ai": {
+      "source": "g4-corpus2019",
+      "facts": [
+        "F-culture-mauri-founded-1969"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "aj": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-mauri-collections"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "ak": {
+      "source": "g4-corpus2019",
+      "facts": [
+        "F-culture-mauri-holdings"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "al": {
+      "source": "g4-gec-fornells",
+      "facts": [
+        "F-culture-fornells-pla-1993"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "am": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-refugi-2006"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "an": {
+      "source": "g4-canluna2015",
+      "facts": [
+        "F-culture-41-entitats"
+      ],
+      "locator": {
+        "en": "PDF p. 18",
+        "ca": "PDF p. 18",
+        "es": "PDF p. 18"
+      }
+    },
+    "ao": {
+      "source": "g4-lginvisible2021",
+      "facts": [
+        "F-culture-immigrants-no-festivals"
+      ],
+      "locator": {
+        "en": "PDF p. 47",
+        "ca": "PDF p. 47",
+        "es": "PDF p. 47"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Festa Major",
+        "ca": "The Festa Major",
+        "es": "The Festa Major"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Festa Major is held on 3 August {a}. Maurí found that the parish customary of 1740 already listed 3 August as the festa major of the Invention of Saint Stephen {b}, and that solemn festivities were held on 4 and 5 August 1737 {c}. The Festa Major dance tent was almost always put up in the square in front of the church for 3, 4 and 5 August {d}.",
+        "ca": "The Festa Major is held on 3 August {a}. Maurí found that the parish customary of 1740 already listed 3 August as the festa major of the Invention of Saint Stephen {b}, and that solemn festivities were held on 4 and 5 August 1737 {c}. The Festa Major dance tent was almost always put up in the square in front of the church for 3, 4 and 5 August {d}.",
+        "es": "The Festa Major is held on 3 August {a}. Maurí found that the parish customary of 1740 already listed 3 August as the festa major of the Invention of Saint Stephen {b}, and that solemn festivities were held on 4 and 5 August 1737 {c}. The Festa Major dance tent was almost always put up in the square in front of the church for 3, 4 and 5 August {d}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Maurí also recorded smaller devotions and festivals. During a smallpox epidemic around 1892 a small image of Santa Rita was placed in a niche on carrer dels Banys {e}. Writing in 1954, he noted that neighbourhood festivals had declined greatly over the previous twenty-five years {f}.",
+        "ca": "Maurí also recorded smaller devotions and festivals. During a smallpox epidemic around 1892 a small image of Santa Rita was placed in a niche on carrer dels Banys {e}. Writing in 1954, he noted that neighbourhood festivals had declined greatly over the previous twenty-five years {f}.",
+        "es": "Maurí also recorded smaller devotions and festivals. During a smallpox epidemic around 1892 a small image of Santa Rita was placed in a niche on carrer dels Banys {e}. Writing in 1954, he noted that neighbourhood festivals had declined greatly over the previous twenty-five years {f}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Corpus and the flower carpets",
+        "ca": "Corpus and the flower carpets",
+        "es": "Corpus and the flower carpets"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Corpus, in June, is the festival that draws the most people, attracted by the flower carpets on the streets {g}. The sources give its age differently. A 2008 report says the La Garriga Corpus has been celebrated since the 14th century and that carpets have been made without interruption since the 1930s or 1940s {h}. The 2019 Corpus programme says the town has celebrated Corpus for more than 200 years {i}. The Diputació de Barcelona's intangible-heritage inventory says the carpets were introduced in the mid-20th century by a local man who had seen them on a trip {j}.",
+        "ca": "Corpus, in June, is the festival that draws the most people, attracted by the flower carpets on the streets {g}. The sources give its age differently. A 2008 report says the La Garriga Corpus has been celebrated since the 14th century and that carpets have been made without interruption since the 1930s or 1940s {h}. The 2019 Corpus programme says the town has celebrated Corpus for more than 200 years {i}. The Diputació de Barcelona's intangible-heritage inventory says the carpets were introduced in the mid-20th century by a local man who had seen them on a trip {j}.",
+        "es": "Corpus, in June, is the festival that draws the most people, attracted by the flower carpets on the streets {g}. The sources give its age differently. A 2008 report says the La Garriga Corpus has been celebrated since the 14th century and that carpets have been made without interruption since the 1930s or 1940s {h}. The 2019 Corpus programme says the town has celebrated Corpus for more than 200 years {i}. The Diputació de Barcelona's intangible-heritage inventory says the carpets were introduced in the mid-20th century by a local man who had seen them on a trip {j}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "corpus-carpets",
+      "label": true,
+      "caption": {
+        "en": "Laying out a flower carpet for Corpus",
+        "ca": "Laying out a flower carpet for Corpus",
+        "es": "Laying out a flower carpet for Corpus"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Corpus is organised by the Associació Cultural Corpus la Garriga, a member of the Federació Catalana de Catifaires, with the town council and the parish of Sant Esteve {k}. The carnation is the main flower and is laid whole in the carpets, which are always made from plant material such as flowers, grass, cypress, heather, rice husk or earth {l}. In 2008, 300,000 carnations were bought in Murcia for the carpets {m}, and for Corpus 2015, 29 flower carpets with 300,000 carnations were planned {n}. On the Saturday before Corpus the streets are decked with riverside greenery in the traditional enramada {o}. At the end of the procession comes a carnation battle, one of the festival's most distinctive features {p}.",
+        "ca": "The Corpus is organised by the Associació Cultural Corpus la Garriga, a member of the Federació Catalana de Catifaires, with the town council and the parish of Sant Esteve {k}. The carnation is the main flower and is laid whole in the carpets, which are always made from plant material such as flowers, grass, cypress, heather, rice husk or earth {l}. In 2008, 300,000 carnations were bought in Murcia for the carpets {m}, and for Corpus 2015, 29 flower carpets with 300,000 carnations were planned {n}. On the Saturday before Corpus the streets are decked with riverside greenery in the traditional enramada {o}. At the end of the procession comes a carnation battle, one of the festival's most distinctive features {p}.",
+        "es": "The Corpus is organised by the Associació Cultural Corpus la Garriga, a member of the Federació Catalana de Catifaires, with the town council and the parish of Sant Esteve {k}. The carnation is the main flower and is laid whole in the carpets, which are always made from plant material such as flowers, grass, cypress, heather, rice husk or earth {l}. In 2008, 300,000 carnations were bought in Murcia for the carpets {m}, and for Corpus 2015, 29 flower carpets with 300,000 carnations were planned {n}. On the Saturday before Corpus the streets are decked with riverside greenery in the traditional enramada {o}. At the end of the procession comes a carnation battle, one of the festival's most distinctive features {p}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2008 the La Garriga Corpus was being assessed for the Catalog of Festive Heritage of Catalonia, valued among other things for its survival over time {q}. In 2015 the flower carpets were declared an Element Festiu Tradicional d'Interès Nacional as an example of ephemeral floral art {r}.",
+        "ca": "In 2008 the La Garriga Corpus was being assessed for the Catalog of Festive Heritage of Catalonia, valued among other things for its survival over time {q}. In 2015 the flower carpets were declared an Element Festiu Tradicional d'Interès Nacional as an example of ephemeral floral art {r}.",
+        "es": "In 2008 the La Garriga Corpus was being assessed for the Catalog of Festive Heritage of Catalonia, valued among other things for its survival over time {q}. In 2015 the flower carpets were declared an Element Festiu Tradicional d'Interès Nacional as an example of ephemeral floral art {r}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Giants and dances",
+        "ca": "Giants and dances",
+        "es": "Giants and dances"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The 2019 Corpus programme says the town's giants had arrived 60 years earlier from the parish of Santa Maria de la Geltrú, through the parish of Sant Esteve de la Garriga, and that the Colla de Geganters de la Garriga was formed in 1989 {s}. The 19th Trobada de Gegants de la Garriga was held during Corpus week in 2008 {t}. Since 2015 the association La Garriga Balla has performed a set of dances in Plaça Dachs on the Sunday after Corpus, before the procession {u}. The Ball de Cintes danced at Corpus follows the choreography and music recorded in Joan Amades's *Costumari Català* {v}. In 2015 the council and the Corpus association released the CD *Corpus Imaginari*, 11 pieces meant as the music of the day {w}.",
+        "ca": "The 2019 Corpus programme says the town's giants had arrived 60 years earlier from the parish of Santa Maria de la Geltrú, through the parish of Sant Esteve de la Garriga, and that the Colla de Geganters de la Garriga was formed in 1989 {s}. The 19th Trobada de Gegants de la Garriga was held during Corpus week in 2008 {t}. Since 2015 the association La Garriga Balla has performed a set of dances in Plaça Dachs on the Sunday after Corpus, before the procession {u}. The Ball de Cintes danced at Corpus follows the choreography and music recorded in Joan Amades's *Costumari Català* {v}. In 2015 the council and the Corpus association released the CD *Corpus Imaginari*, 11 pieces meant as the music of the day {w}.",
+        "es": "The 2019 Corpus programme says the town's giants had arrived 60 years earlier from the parish of Santa Maria de la Geltrú, through the parish of Sant Esteve de la Garriga, and that the Colla de Geganters de la Garriga was formed in 1989 {s}. The 19th Trobada de Gegants de la Garriga was held during Corpus week in 2008 {t}. Since 2015 the association La Garriga Balla has performed a set of dances in Plaça Dachs on the Sunday after Corpus, before the procession {u}. The Ball de Cintes danced at Corpus follows the choreography and music recorded in Joan Amades's *Costumari Català* {v}. In 2015 the council and the Corpus association released the CD *Corpus Imaginari*, 11 pieces meant as the music of the day {w}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Maurí records that the Vallès Ball de Gitanes was danced in La Garriga at carnival, with many interruptions {x}. In February 1907 *La Ilustració Catalana* published a picture of La Garriga's Ball de Gitanes {y}. In 2022 the Ball de Gitanes de la Garriga was among the popular-culture groups that signed the Corpus programme's text on the festival's popular heritage {z}.",
+        "ca": "Maurí records that the Vallès Ball de Gitanes was danced in La Garriga at carnival, with many interruptions {x}. In February 1907 *La Ilustració Catalana* published a picture of La Garriga's Ball de Gitanes {y}. In 2022 the Ball de Gitanes de la Garriga was among the popular-culture groups that signed the Corpus programme's text on the festival's popular heritage {z}.",
+        "es": "Maurí records that the Vallès Ball de Gitanes was danced in La Garriga at carnival, with many interruptions {x}. In February 1907 *La Ilustració Catalana* published a picture of La Garriga's Ball de Gitanes {y}. In 2022 the Ball de Gitanes de la Garriga was among the popular-culture groups that signed the Corpus programme's text on the festival's popular heritage {z}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "ball-gitanes-1907",
+      "caption": {
+        "en": "La Garriga's Ball de Gitanes, as published in *La Ilustració Catalana* in February 1907 {y}",
+        "ca": "La Garriga's Ball de Gitanes, as published in *La Ilustració Catalana* in February 1907 {y}",
+        "es": "La Garriga's Ball de Gitanes, as published in *La Ilustració Catalana* in February 1907 {y}"
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Music, theatre and sardanes",
+        "ca": "Music, theatre and sardanes",
+        "es": "Music, theatre and sardanes"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Josep Aymerich founded the Orfeó Garriguenc in 1919, and it gave its first public concert on 30 May 1920 {aa}. Parish amateur theatre groups kept up the Christmas tradition of Els Pastorets {ab}. After the war Acció Catòlica gave new impetus to the sardana, leading to sardana contests and aplecs held in La Garriga from 1949 {ac}. The Puiggraciós aplec is held on the fourth Sunday of April with sardanes, a mass and a communal lunch {ad}.",
+        "ca": "Josep Aymerich founded the Orfeó Garriguenc in 1919, and it gave its first public concert on 30 May 1920 {aa}. Parish amateur theatre groups kept up the Christmas tradition of Els Pastorets {ab}. After the war Acció Catòlica gave new impetus to the sardana, leading to sardana contests and aplecs held in La Garriga from 1949 {ac}. The Puiggraciós aplec is held on the fourth Sunday of April with sardanes, a mass and a communal lunch {ad}.",
+        "es": "Josep Aymerich founded the Orfeó Garriguenc in 1919, and it gave its first public concert on 30 May 1920 {aa}. Parish amateur theatre groups kept up the Christmas tradition of Els Pastorets {ab}. After the war Acció Catòlica gave new impetus to the sardana, leading to sardana contests and aplecs held in La Garriga from 1949 {ac}. The Puiggraciós aplec is held on the fourth Sunday of April with sardanes, a mass and a communal lunch {ad}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to the Gran Enciclopèdia Catalana, cultural and political activity was practically run by the Falange and the town council until the end of the 1950s; after that, outside official channels, community life revived {ae}. In 2015 the town had 41 cultural associations {an}. The carrer Nord study notes that the well-known Andalusian celebrations never took root in that neighbourhood or in La Garriga {ao}.",
+        "ca": "According to the Gran Enciclopèdia Catalana, cultural and political activity was practically run by the Falange and the town council until the end of the 1950s; after that, outside official channels, community life revived {ae}. In 2015 the town had 41 cultural associations {an}. The carrer Nord study notes that the well-known Andalusian celebrations never took root in that neighbourhood or in La Garriga {ao}.",
+        "es": "According to the Gran Enciclopèdia Catalana, cultural and political activity was practically run by the Falange and the town council until the end of the 1950s; after that, outside official channels, community life revived {ae}. In 2015 the town had 41 cultural associations {an}. The carrer Nord study notes that the well-known Andalusian celebrations never took root in that neighbourhood or in La Garriga {ao}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Museums and foundations",
+        "ca": "Museums and foundations",
+        "es": "Museums and foundations"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Museu-Biblioteca Fundació Maurí is the testamentary bequest of the notary and historian Josep Maurí i Serra (1912-1967) {af}. Its founding date differs by source: a 2022 profile in *El Garric* says it was created in 1968 {ag}, the Gran Enciclopèdia Catalana says its building opened as a museum in 1968 {ah}, and the 2019 Corpus programme says it was created in 1969 by Maurí's will {ai}. It holds Iberian and Roman archaeology, 15th to 18th century sculpture and drawings by artists linked to La Garriga; its main piece is the 14th-century choir stalls of Girona Cathedral {aj}. Its library has more than 5,000 volumes, and its archive more than 800 parchments and more than 100,000 historical photographs {ak}.",
+        "ca": "The Museu-Biblioteca Fundació Maurí is the testamentary bequest of the notary and historian Josep Maurí i Serra (1912-1967) {af}. Its founding date differs by source: a 2022 profile in *El Garric* says it was created in 1968 {ag}, the Gran Enciclopèdia Catalana says its building opened as a museum in 1968 {ah}, and the 2019 Corpus programme says it was created in 1969 by Maurí's will {ai}. It holds Iberian and Roman archaeology, 15th to 18th century sculpture and drawings by artists linked to La Garriga; its main piece is the 14th-century choir stalls of Girona Cathedral {aj}. Its library has more than 5,000 volumes, and its archive more than 800 parchments and more than 100,000 historical photographs {ak}.",
+        "es": "The Museu-Biblioteca Fundació Maurí is the testamentary bequest of the notary and historian Josep Maurí i Serra (1912-1967) {af}. Its founding date differs by source: a 2022 profile in *El Garric* says it was created in 1968 {ag}, the Gran Enciclopèdia Catalana says its building opened as a museum in 1968 {ah}, and the 2019 Corpus programme says it was created in 1969 by Maurí's will {ai}. It holds Iberian and Roman archaeology, 15th to 18th century sculpture and drawings by artists linked to La Garriga; its main piece is the 14th-century choir stalls of Girona Cathedral {aj}. Its library has more than 5,000 volumes, and its archive more than 800 parchments and more than 100,000 historical photographs {ak}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1993 the painter Francesc Fornells-Pla and his wife Conxa Sisquella created a foundation in La Garriga devoted to contemporary art {al}. Visits to the air-raid shelter at the station began in 2006; it was the first museum-ised shelter in Catalonia {am}.",
+        "ca": "In 1993 the painter Francesc Fornells-Pla and his wife Conxa Sisquella created a foundation in La Garriga devoted to contemporary art {al}. Visits to the air-raid shelter at the station began in 2006; it was the first museum-ised shelter in Catalonia {am}.",
+        "es": "In 1993 the painter Francesc Fornells-Pla and his wife Conxa Sisquella created a foundation in La Garriga devoted to contemporary art {al}. Visits to the air-raid shelter at the station began in 2006; it was the first museum-ised shelter in Catalonia {am}."
+      }
+    }
+  ]
+}

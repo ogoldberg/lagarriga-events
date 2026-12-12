@@ -1,0 +1,684 @@
+{
+  "id": "modernisme",
+  "order": 7,
+  "title": {
+    "en": "Modernisme and the Teatre de la Natura",
+    "ca": "Modernisme and the Teatre de la Natura",
+    "es": "Modernisme and the Teatre de la Natura"
+  },
+  "notes": {
+    "a": {
+      "source": "g2-aj-raspall2022",
+      "facts": [
+        "F-modernisme-raspall-born-24-may-1877"
+      ],
+      "locator": {
+        "en": "inside panel",
+        "ca": "inside panel",
+        "es": "inside panel"
+      }
+    },
+    "b": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-modernisme-raspall-1877-1937-cuadernos"
+      ],
+      "locator": {
+        "en": "PDF p. 1, introduction",
+        "ca": "PDF p. 1, introduction",
+        "es": "PDF p. 1, introduction"
+      }
+    },
+    "c": {
+      "source": "g2-salvador1994",
+      "facts": [
+        "F-modernisme-raspall-1877-1937-salvador"
+      ],
+      "locator": {
+        "en": "PDF p. 1 (printed p. 57), 'Fitxa tècnica'",
+        "ca": "PDF p. 1 (printed p. 57), 'Fitxa tècnica'",
+        "es": "PDF p. 1 (printed p. 57), 'Fitxa tècnica'"
+      }
+    },
+    "d": {
+      "source": "g2-gec-raspall",
+      "facts": [
+        "F-modernisme-raspall-degree-1904",
+        "F-modernisme-raspall-municipal-architect"
+      ],
+      "locator": {
+        "en": "entry text, main paragraph",
+        "ca": "entry text, main paragraph",
+        "es": "entry text, main paragraph"
+      }
+    },
+    "e": {
+      "source": "g2-ipac-28873",
+      "facts": [
+        "F-modernisme-can-raspall-1903-ipac"
+      ],
+      "locator": {
+        "en": "card 28873, field 'noticieshist'",
+        "ca": "card 28873, field 'noticieshist'",
+        "es": "card 28873, field 'noticieshist'"
+      }
+    },
+    "f": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-modernisme-can-raspall-1921-cuadernos"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "g": {
+      "source": "g2-gec-raspall",
+      "facts": [
+        "F-modernisme-raspall-second-generation"
+      ],
+      "locator": {
+        "en": "entry text, last sentence",
+        "ca": "entry text, last sentence",
+        "es": "entry text, last sentence"
+      }
+    },
+    "h": {
+      "source": "g2-aj-raspall2022",
+      "facts": [
+        "F-modernisme-raspall-200-buildings",
+        "F-modernisme-raspall-urban-planning"
+      ],
+      "locator": {
+        "en": "inside panel",
+        "ca": "inside panel",
+        "es": "inside panel"
+      }
+    },
+    "i": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-modernisme-raspall-24-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 11 (journal pp. 109-110)",
+        "ca": "PDF p. 11 (journal pp. 109-110)",
+        "es": "PDF p. 11 (journal pp. 109-110)"
+      }
+    },
+    "j": {
+      "source": "g2-salvador1994",
+      "facts": [
+        "F-modernisme-raspall-stained-glass"
+      ],
+      "locator": {
+        "en": "section 'Vitralls'",
+        "ca": "section 'Vitralls'",
+        "es": "section 'Vitralls'"
+      }
+    },
+    "l": {
+      "source": "g2-lv1937",
+      "facts": [
+        "F-modernisme-raspall-death-1937-notice"
+      ],
+      "locator": {
+        "en": "p. 2, death notice",
+        "ca": "p. 2, death notice",
+        "es": "p. 2, death notice"
+      }
+    },
+    "m": {
+      "source": "g2-almudaina1937",
+      "facts": [
+        "F-modernisme-raspall-death-1937-almudaina"
+      ],
+      "locator": {
+        "en": "p. 2, funeral notice",
+        "ca": "p. 2, funeral notice",
+        "es": "p. 2, funeral notice"
+      }
+    },
+    "n": {
+      "source": "g2-ipac-384",
+      "facts": [
+        "F-modernisme-mansana-1910-1913-ipac",
+        "F-modernisme-mansana-gateway-passeig"
+      ],
+      "locator": {
+        "en": "card 384, field 'noticieshist'",
+        "ca": "card 384, field 'noticieshist'",
+        "es": "card 384, field 'noticieshist'"
+      }
+    },
+    "o": {
+      "source": "g2-ipac-384",
+      "facts": [
+        "F-modernisme-mansana-promoters"
+      ],
+      "locator": {
+        "en": "card 384, field 'noticieshist'",
+        "ca": "card 384, field 'noticieshist'",
+        "es": "card 384, field 'noticieshist'"
+      }
+    },
+    "p": {
+      "source": "g2-salvador1994",
+      "facts": [
+        "F-modernisme-mansana-dates-salvador"
+      ],
+      "locator": {
+        "en": "PDF p. 1 (printed p. 57), beside 'Localització'",
+        "ca": "PDF p. 1 (printed p. 57), beside 'Localització'",
+        "es": "PDF p. 1 (printed p. 57), beside 'Localització'"
+      }
+    },
+    "q": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-modernisme-barraquer-1912-gec"
+      ],
+      "locator": {
+        "en": "section 'El poble de la Garriga'",
+        "ca": "section 'El poble de la Garriga'",
+        "es": "section 'El poble de la Garriga'"
+      }
+    },
+    "r": {
+      "source": "g2-gec-raspall",
+      "facts": [
+        "F-modernisme-barraquer-1913-gec-raspall"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "s": {
+      "source": "g2-ipac-17676-autors",
+      "facts": [
+        "F-modernisme-barraquer-1912-1913-ipac"
+      ],
+      "locator": {
+        "en": "card 17676, authorship data",
+        "ca": "card 17676, authorship data",
+        "es": "card 17676, authorship data"
+      }
+    },
+    "t": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-modernisme-mansana-unique-same-architect"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "u": {
+      "source": "g2-ipac-384",
+      "facts": [
+        "F-modernisme-mansana-1910-1913-ipac",
+        "F-modernisme-mansana-promoters"
+      ],
+      "locator": {
+        "en": "card 384, field 'noticieshist'",
+        "ca": "card 384, field 'noticieshist'",
+        "es": "card 384, field 'noticieshist'"
+      }
+    },
+    "v": {
+      "source": "g2-salvador1994",
+      "facts": [
+        "F-modernisme-barbey-for-juli-barbey"
+      ],
+      "locator": {
+        "en": "PDF p. 1 (printed p. 57), 'Fitxa tècnica'",
+        "ca": "PDF p. 1 (printed p. 57), 'Fitxa tècnica'",
+        "es": "PDF p. 1 (printed p. 57), 'Fitxa tècnica'"
+      }
+    },
+    "w": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-modernisme-barbey-decoration"
+      ],
+      "locator": {
+        "en": "PDF p. 2, Casa Barbey",
+        "ca": "PDF p. 2, Casa Barbey",
+        "es": "PDF p. 2, Casa Barbey"
+      }
+    },
+    "y": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-modernisme-protection-began-1974",
+        "F-modernisme-mansana-threat-1975"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "z": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-modernisme-mansana-incoacio-1975"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "aa": {
+      "source": "g2-ipac-384-proteccions",
+      "facts": [
+        "F-modernisme-barbey-bcin-1997"
+      ],
+      "locator": {
+        "en": "card 384, protection data",
+        "ca": "card 384, protection data",
+        "es": "card 384, protection data"
+      }
+    },
+    "ab": {
+      "source": "g2-ipac-17675-proteccions",
+      "facts": [
+        "F-modernisme-iris-bcin-1997"
+      ],
+      "locator": {
+        "en": "card 17675, protection data",
+        "ca": "card 17675, protection data",
+        "es": "card 17675, protection data"
+      }
+    },
+    "ac": {
+      "source": "g2-ipac-17674-proteccions",
+      "facts": [
+        "F-modernisme-bombonera-bcin-1997"
+      ],
+      "locator": {
+        "en": "card 17674, protection data",
+        "ca": "card 17674, protection data",
+        "es": "card 17674, protection data"
+      }
+    },
+    "ad": {
+      "source": "g2-ipac-17676-proteccions",
+      "facts": [
+        "F-modernisme-barraquer-bcin-1997"
+      ],
+      "locator": {
+        "en": "card 17676, protection data",
+        "ca": "card 17676, protection data",
+        "es": "card 17676, protection data"
+      }
+    },
+    "ae": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-modernisme-modernista-architects-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "af": {
+      "source": "g2-ipac-28874",
+      "facts": [
+        "F-modernisme-furriols-puig-cadafalch"
+      ],
+      "locator": {
+        "en": "card 28874, field 'noticieshist'",
+        "ca": "card 28874, field 'noticieshist'",
+        "es": "card 28874, field 'noticieshist'"
+      }
+    },
+    "ag": {
+      "source": "g2-ipac-28874-autors",
+      "facts": [
+        "F-modernisme-furriols-1902-1903"
+      ],
+      "locator": {
+        "en": "card 28874, authorship data",
+        "ca": "card 28874, authorship data",
+        "es": "card 28874, authorship data"
+      }
+    },
+    "ah": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-aplec-8-september",
+        "F-modernisme-gelabert-film-1909",
+        "F-modernisme-narcisa-freixas-tertulies"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ai": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-teatre-first-in-catalonia-1911"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "aj": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-teatre-organisers",
+        "F-modernisme-teatre-lliga-sponsors",
+        "F-modernisme-teatre-alarma-raspall",
+        "F-modernisme-teatre-1911-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "ak": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-flors-de-cingle-1911"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "al": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-flors-de-cingle-audience"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "am": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-gaspar-film-1911"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "an": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-special-train-1911-disaster"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "ao": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-viola-dor-30-aug-1914",
+        "F-modernisme-gual-typhus-zalamea-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "ap": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-prat-de-la-riba-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "aq": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-electric-light-wood-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "as": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-modernisme-teatre-naturalesa-1905-molina",
+        "F-modernisme-special-train-1913-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 18",
+        "ca": "PDF p. 18",
+        "es": "PDF p. 18"
+      }
+    },
+    "at": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-modernisme-teatre-ended-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "au": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-modernisme-aplec-to-casino-1924"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Manuel Joaquim Raspall",
+        "ca": "Manuel Joaquim Raspall",
+        "es": "Manuel Joaquim Raspall"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The town council gives 24 May 1877 as the birth date of the architect Manuel Joaquim Raspall i Mayol {a}. A 1975 study published by the architects’ college (COAC) gives his dates as 1877 to 1937 and calls him the architect who did most to define La Garriga {b}; a 1994 record of the Casa Barbey gives the same dates {c}.",
+        "ca": "The town council gives 24 May 1877 as the birth date of the architect Manuel Joaquim Raspall i Mayol {a}. A 1975 study published by the architects’ college (COAC) gives his dates as 1877 to 1937 and calls him the architect who did most to define La Garriga {b}; a 1994 record of the Casa Barbey gives the same dates {c}.",
+        "es": "The town council gives 24 May 1877 as the birth date of the architect Manuel Joaquim Raspall i Mayol {a}. A 1975 study published by the architects’ college (COAC) gives his dates as 1877 to 1937 and calls him the architect who did most to define La Garriga {b}; a 1994 record of the Casa Barbey gives the same dates {c}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Raspall finished his architecture degree in 1904. Before that he reformed his mother’s house, Can Mayol (now Can Raspall), his only neo-Gothic work. He was appointed municipal architect of Cardedeu, l’Ametlla, La Garriga, Granollers, Llinars, Caldes de Montbui and La Roca {d}. The heritage inventory records Can Raspall as his first work, a 1903 reform done before he finished his studies, with an extension in 1920 {e}; the 1975 study describes it as a 14th-century farmhouse reformed in 1903 with an extension of 1921, both by Raspall {f}. The *Gran Enciclopèdia Catalana* considers him a late or second-generation modernista {g}.",
+        "ca": "Raspall finished his architecture degree in 1904. Before that he reformed his mother’s house, Can Mayol (now Can Raspall), his only neo-Gothic work. He was appointed municipal architect of Cardedeu, l’Ametlla, La Garriga, Granollers, Llinars, Caldes de Montbui and La Roca {d}. The heritage inventory records Can Raspall as his first work, a 1903 reform done before he finished his studies, with an extension in 1920 {e}; the 1975 study describes it as a 14th-century farmhouse reformed in 1903 with an extension of 1921, both by Raspall {f}. The *Gran Enciclopèdia Catalana* considers him a late or second-generation modernista {g}.",
+        "es": "Raspall finished his architecture degree in 1904. Before that he reformed his mother’s house, Can Mayol (now Can Raspall), his only neo-Gothic work. He was appointed municipal architect of Cardedeu, l’Ametlla, La Garriga, Granollers, Llinars, Caldes de Montbui and La Roca {d}. The heritage inventory records Can Raspall as his first work, a 1903 reform done before he finished his studies, with an extension in 1920 {e}; the 1975 study describes it as a 14th-century farmhouse reformed in 1903 with an extension of 1921, both by Raspall {f}. The *Gran Enciclopèdia Catalana* considers him a late or second-generation modernista {g}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Counts of his work in La Garriga differ. The town council credits him with more than 200 buildings that form the setting of the summer resort, and says he was in charge of the town’s urban planning {h}. Molina Villar counts more than twenty-four modernista buildings and towers by Raspall in La Garriga, plus five noucentista towers {i}. He used stained glass with a great wealth of technical resources, generally made by the Oriach workshop in Barcelona, and was one of the few architects who personally designed much of the glass in his buildings {j}.",
+        "ca": "Counts of his work in La Garriga differ. The town council credits him with more than 200 buildings that form the setting of the summer resort, and says he was in charge of the town’s urban planning {h}. Molina Villar counts more than twenty-four modernista buildings and towers by Raspall in La Garriga, plus five noucentista towers {i}. He used stained glass with a great wealth of technical resources, generally made by the Oriach workshop in Barcelona, and was one of the few architects who personally designed much of the glass in his buildings {j}.",
+        "es": "Counts of his work in La Garriga differ. The town council credits him with more than 200 buildings that form the setting of the summer resort, and says he was in charge of the town’s urban planning {h}. Molina Villar counts more than twenty-four modernista buildings and towers by Raspall in La Garriga, plus five noucentista towers {i}. He used stained glass with a great wealth of technical resources, generally made by the Oriach workshop in Barcelona, and was one of the few architects who personally designed much of the glass in his buildings {j}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Raspall died on 15 September 1937 at his house in La Garriga, according to a death notice in *La Vanguardia* dated 17 September 1937 {l}. A funeral notice in *La Almudaina* of 9 November 1937 also records his death in La Garriga on 15 September 1937 {m}.",
+        "ca": "Raspall died on 15 September 1937 at his house in La Garriga, according to a death notice in *La Vanguardia* dated 17 September 1937 {l}. A funeral notice in *La Almudaina* of 9 November 1937 also records his death in La Garriga on 15 September 1937 {m}.",
+        "es": "Raspall died on 15 September 1937 at his house in La Garriga, according to a death notice in *La Vanguardia* dated 17 September 1937 {l}. A funeral notice in *La Almudaina* of 9 November 1937 also records his death in La Garriga on 15 September 1937 {m}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Mansana Raspall",
+        "ca": "The Mansana Raspall",
+        "es": "The Mansana Raspall"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The heritage inventory describes the Mansana Raspall as four detached buildings on one block, built by Raspall between 1910 and 1913 at the entrance to the long plane-tree Passeig, and calls the group unique in the history of modernista architecture in Catalonia {n}. The Casa Barbey and the Casa Barraquer were built as second homes for prominent members of the Barcelona bourgeoisie, while La Bombonera and Torre Iris were built by Cecília Reig Argelagós of La Garriga, who let them as second homes {o}.",
+        "ca": "The heritage inventory describes the Mansana Raspall as four detached buildings on one block, built by Raspall between 1910 and 1913 at the entrance to the long plane-tree Passeig, and calls the group unique in the history of modernista architecture in Catalonia {n}. The Casa Barbey and the Casa Barraquer were built as second homes for prominent members of the Barcelona bourgeoisie, while La Bombonera and Torre Iris were built by Cecília Reig Argelagós of La Garriga, who let them as second homes {o}.",
+        "es": "The heritage inventory describes the Mansana Raspall as four detached buildings on one block, built by Raspall between 1910 and 1913 at the entrance to the long plane-tree Passeig, and calls the group unique in the history of modernista architecture in Catalonia {n}. The Casa Barbey and the Casa Barraquer were built as second homes for prominent members of the Barcelona bourgeoisie, while La Bombonera and Torre Iris were built by Cecília Reig Argelagós of La Garriga, who let them as second homes {o}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Montserrat Salvador dates the four houses as Casa Barbey (1910-1911), Torre Iris (1911), La Bombonera (1911) and Casa Barraquer (1913) {p}. The date of the Casa Barraquer varies between sources: the *Gran Enciclopèdia Catalana* gives 1912 in its entry on La Garriga {q} and 1913 in its entry on Raspall {r}, and the heritage inventory gives 1912 to 1913 {s}. The 1975 study calls the Mansana Raspall the only block in which every building is the work of the same architect {t}.",
+        "ca": "Montserrat Salvador dates the four houses as Casa Barbey (1910-1911), Torre Iris (1911), La Bombonera (1911) and Casa Barraquer (1913) {p}. The date of the Casa Barraquer varies between sources: the *Gran Enciclopèdia Catalana* gives 1912 in its entry on La Garriga {q} and 1913 in its entry on Raspall {r}, and the heritage inventory gives 1912 to 1913 {s}. The 1975 study calls the Mansana Raspall the only block in which every building is the work of the same architect {t}.",
+        "es": "Montserrat Salvador dates the four houses as Casa Barbey (1910-1911), Torre Iris (1911), La Bombonera (1911) and Casa Barraquer (1913) {p}. The date of the Casa Barraquer varies between sources: the *Gran Enciclopèdia Catalana* gives 1912 in its entry on La Garriga {q} and 1913 in its entry on Raspall {r}, and the heritage inventory gives 1912 to 1913 {s}. The 1975 study calls the Mansana Raspall the only block in which every building is the work of the same architect {t}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "bombonera",
+      "caption": {
+        "en": "La Bombonera, one of the four Raspall houses on the block {u}",
+        "ca": "La Bombonera, one of the four Raspall houses on the block {u}",
+        "es": "La Bombonera, one of the four Raspall houses on the block {u}"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Casa Barbey was built for Juli Barbey {v}. Triadó painted a Sitges beach in its dining room and drew the Sant Jordi on the west front, made in mosaic by Lluís Bru, and Raspall designed most of the furniture and lamps {w}.",
+        "ca": "The Casa Barbey was built for Juli Barbey {v}. Triadó painted a Sitges beach in its dining room and drew the Sant Jordi on the west front, made in mosaic by Lluís Bru, and Raspall designed most of the furniture and lamps {w}.",
+        "es": "The Casa Barbey was built for Juli Barbey {v}. Triadó painted a Sitges beach in its dining room and drew the Sant Jordi on the west front, made in mosaic by Lluís Bru, and Raspall designed most of the furniture and lamps {w}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Efforts to protect La Garriga’s architectural heritage began at the end of 1974, and the architects’ college sought protection for the Mansana Raspall because one of the towers was in danger of demolition or of having another building put up beside it {y}. As the 1975 article went to press, the Dirección General del Patrimonio Arquitectónico notified the opening of the file to declare the block a monument {z}. The Casa Barbey, Torre Iris, La Bombonera and Casa Barraquer were each declared a Bé Cultural d’Interès Nacional (historic monument) by agreement of the Generalitat government of 31 October 1997, published on 26 January 1998 {aa} {ab} {ac} {ad}.",
+        "ca": "Efforts to protect La Garriga’s architectural heritage began at the end of 1974, and the architects’ college sought protection for the Mansana Raspall because one of the towers was in danger of demolition or of having another building put up beside it {y}. As the 1975 article went to press, the Dirección General del Patrimonio Arquitectónico notified the opening of the file to declare the block a monument {z}. The Casa Barbey, Torre Iris, La Bombonera and Casa Barraquer were each declared a Bé Cultural d’Interès Nacional (historic monument) by agreement of the Generalitat government of 31 October 1997, published on 26 January 1998 {aa} {ab} {ac} {ad}.",
+        "es": "Efforts to protect La Garriga’s architectural heritage began at the end of 1974, and the architects’ college sought protection for the Mansana Raspall because one of the towers was in danger of demolition or of having another building put up beside it {y}. As the 1975 article went to press, the Dirección General del Patrimonio Arquitectónico notified the opening of the file to declare the block a monument {z}. The Casa Barbey, Torre Iris, La Bombonera and Casa Barraquer were each declared a Bé Cultural d’Interès Nacional (historic monument) by agreement of the Generalitat government of 31 October 1997, published on 26 January 1998 {aa} {ab} {ac} {ad}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Other architects",
+        "ca": "Other architects",
+        "es": "Other architects"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Besides Raspall, modernisme in La Garriga is represented by buildings by Josep Puig i Cadafalch, Emili Sala i Cortès and Lluís Planas i Calvet, and a tower by Vicenç Artigues Albertí {ae}. The Casa Agustí Furriols was Puig i Cadafalch’s first and last work in La Garriga and broke with the historicist architecture of its street {af}; the heritage inventory dates his work on it to 1902-1903 {ag}.",
+        "ca": "Besides Raspall, modernisme in La Garriga is represented by buildings by Josep Puig i Cadafalch, Emili Sala i Cortès and Lluís Planas i Calvet, and a tower by Vicenç Artigues Albertí {ae}. The Casa Agustí Furriols was Puig i Cadafalch’s first and last work in La Garriga and broke with the historicist architecture of its street {af}; the heritage inventory dates his work on it to 1902-1903 {ag}.",
+        "es": "Besides Raspall, modernisme in La Garriga is represented by buildings by Josep Puig i Cadafalch, Emili Sala i Cortès and Lluís Planas i Calvet, and a tower by Vicenç Artigues Albertí {ae}. The Casa Agustí Furriols was Puig i Cadafalch’s first and last work in La Garriga and broke with the historicist architecture of its street {af}; the heritage inventory dates his work on it to 1902-1903 {ag}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Teatre de la Natura",
+        "ca": "The Teatre de la Natura",
+        "es": "The Teatre de la Natura"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "For years a well-known gathering (aplec) was held every 8 September in the great Can Terrés wood, with the permission of its owner, and in 1909 the film pioneer Fructuós Gelabert made a newsreel of the wood festival. Modernistes were drawn to La Garriga by the gatherings around Narcisa Freixas, the Sabadell composer of children’s songs, who had settled in a house beside the wood {ah}.",
+        "ca": "For years a well-known gathering (aplec) was held every 8 September in the great Can Terrés wood, with the permission of its owner, and in 1909 the film pioneer Fructuós Gelabert made a newsreel of the wood festival. Modernistes were drawn to La Garriga by the gatherings around Narcisa Freixas, the Sabadell composer of children’s songs, who had settled in a house beside the wood {ah}.",
+        "es": "For years a well-known gathering (aplec) was held every 8 September in the great Can Terrés wood, with the permission of its owner, and in 1909 the film pioneer Fructuós Gelabert made a newsreel of the wood festival. Modernistes were drawn to La Garriga by the gatherings around Narcisa Freixas, the Sabadell composer of children’s songs, who had settled in a house beside the wood {ah}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "After earlier open-air shows at the Laberint d’Horta, Park Güell and Vallvidrera, it was only in 1911, at La Garriga, that people spoke of the ‘first’ Teatre de la Natura in Catalonia {ai}. According to Viñas, it was organised by an association made up mainly of summer residents, chaired by the provincial deputy Fèlix Fages i Vila and driven above all by Joan Nualart, a Barcelona city councillor. Financial backers included Ildefons Suñol and Juli Barbey, figures of the Lliga party with summer houses in La Garriga. The stage designer Salvador Alarma was artistic director, and Raspall, a member of the association, helped with some technical aspects of the infrastructure. Its two great performances took place in 1911 and 1914 {aj}.",
+        "ca": "After earlier open-air shows at the Laberint d’Horta, Park Güell and Vallvidrera, it was only in 1911, at La Garriga, that people spoke of the ‘first’ Teatre de la Natura in Catalonia {ai}. According to Viñas, it was organised by an association made up mainly of summer residents, chaired by the provincial deputy Fèlix Fages i Vila and driven above all by Joan Nualart, a Barcelona city councillor. Financial backers included Ildefons Suñol and Juli Barbey, figures of the Lliga party with summer houses in La Garriga. The stage designer Salvador Alarma was artistic director, and Raspall, a member of the association, helped with some technical aspects of the infrastructure. Its two great performances took place in 1911 and 1914 {aj}.",
+        "es": "After earlier open-air shows at the Laberint d’Horta, Park Güell and Vallvidrera, it was only in 1911, at La Garriga, that people spoke of the ‘first’ Teatre de la Natura in Catalonia {ai}. According to Viñas, it was organised by an association made up mainly of summer residents, chaired by the provincial deputy Fèlix Fages i Vila and driven above all by Joan Nualart, a Barcelona city councillor. Financial backers included Ildefons Suñol and Juli Barbey, figures of the Lliga party with summer houses in La Garriga. The stage designer Salvador Alarma was artistic director, and Raspall, a member of the association, helped with some technical aspects of the infrastructure. Its two great performances took place in 1911 and 1914 {aj}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The first play staged, in 1911, was *Flors de cingle* by Ignasi Iglésias {ak}. There were more than 3,500 chairs and some thirty boxes, and chronicles put the crowd at nearly 6,000 {al}. Josep Gaspar of Manresa filmed the performance, and the film was shown that same night at the Palacio de la Ilusión in Barcelona {am}. The special train that was meant to stop at a special platform in the Xambonera wood near the theatre was a disaster; in 1914 the platform was dropped and the train ran direct from Barcelona to La Garriga {an}.",
+        "ca": "The first play staged, in 1911, was *Flors de cingle* by Ignasi Iglésias {ak}. There were more than 3,500 chairs and some thirty boxes, and chronicles put the crowd at nearly 6,000 {al}. Josep Gaspar of Manresa filmed the performance, and the film was shown that same night at the Palacio de la Ilusión in Barcelona {am}. The special train that was meant to stop at a special platform in the Xambonera wood near the theatre was a disaster; in 1914 the platform was dropped and the train ran direct from Barcelona to La Garriga {an}.",
+        "es": "The first play staged, in 1911, was *Flors de cingle* by Ignasi Iglésias {ak}. There were more than 3,500 chairs and some thirty boxes, and chronicles put the crowd at nearly 6,000 {al}. Josep Gaspar of Manresa filmed the performance, and the film was shown that same night at the Palacio de la Ilusión in Barcelona {am}. The special train that was meant to stop at a special platform in the Xambonera wood near the theatre was a disaster; in 1914 the platform was dropped and the train ran direct from Barcelona to La Garriga {an}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "teatre-natura-stage",
+      "label": true,
+      "caption": {
+        "en": "The audience among the trees at the Teatre de la Natura",
+        "ca": "The audience among the trees at the Teatre de la Natura",
+        "es": "The audience among the trees at the Teatre de la Natura"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On 30 August 1914 Apel·les Mestres’s *La viola d’or*, with music by Enric Morera, premiered at the Teatre de la Natura, directed by Adrià Gual, who was in La Garriga that year recovering from typhus and also filmed *El alcalde de Zalamea* at the Can Terrés farmhouse {ao}. The governor of Barcelona and Enric Prat de la Riba, president of the Mancomunitat de Catalunya, attended {ap}. That year there was electric light in the wood for the first time {aq}.",
+        "ca": "On 30 August 1914 Apel·les Mestres’s *La viola d’or*, with music by Enric Morera, premiered at the Teatre de la Natura, directed by Adrià Gual, who was in La Garriga that year recovering from typhus and also filmed *El alcalde de Zalamea* at the Can Terrés farmhouse {ao}. The governor of Barcelona and Enric Prat de la Riba, president of the Mancomunitat de Catalunya, attended {ap}. That year there was electric light in the wood for the first time {aq}.",
+        "es": "On 30 August 1914 Apel·les Mestres’s *La viola d’or*, with music by Enric Morera, premiered at the Teatre de la Natura, directed by Adrià Gual, who was in La Garriga that year recovering from typhus and also filmed *El alcalde de Zalamea* at the Can Terrés farmhouse {ao}. The governor of Barcelona and Enric Prat de la Riba, president of the Mancomunitat de Catalunya, attended {ap}. That year there was electric light in the wood for the first time {aq}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Molina Villar describes a Teatre de la Naturalesa festival held in honour of the Mare de Déu del Camí and says it is referenced in 1905; citing Pere Blancafort (1975), he dates to 3 September 1913 a special train run by the Ferrocarrils del Nord company for the festival, with a halt in the Xambonera wood a hundred metres from the stage {as}.",
+        "ca": "Molina Villar describes a Teatre de la Naturalesa festival held in honour of the Mare de Déu del Camí and says it is referenced in 1905; citing Pere Blancafort (1975), he dates to 3 September 1913 a special train run by the Ferrocarrils del Nord company for the festival, with a halt in the Xambonera wood a hundred metres from the stage {as}.",
+        "es": "Molina Villar describes a Teatre de la Naturalesa festival held in honour of the Mare de Déu del Camí and says it is referenced in 1905; citing Pere Blancafort (1975), he dates to 3 September 1913 a special train run by the Ferrocarrils del Nord company for the festival, with a halt in the Xambonera wood a hundred metres from the stage {as}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Although the wood festivals continued until the end of the 1920s, the Teatre de la Natura ended in 1914 {at}. On 2 August 1924 the organiser of the annual gathering in the wood handed the event over to the Casino {au}.",
+        "ca": "Although the wood festivals continued until the end of the 1920s, the Teatre de la Natura ended in 1914 {at}. On 2 August 1924 the organiser of the annual gathering in the wood handed the event over to the Casino {au}.",
+        "es": "Although the wood festivals continued until the end of the 1920s, the Teatre de la Natura ended in 1914 {at}. On 2 August 1924 the organiser of the annual gathering in the wood handed the event over to the Casino {au}."
+      }
+    }
+  ]
+}

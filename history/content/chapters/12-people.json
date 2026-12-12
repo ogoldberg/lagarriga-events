@@ -1,0 +1,434 @@
+{
+  "id": "people",
+  "order": 12,
+  "title": {
+    "en": "People of La Garriga",
+    "ca": "People of La Garriga",
+    "es": "People of La Garriga"
+  },
+  "notes": {
+    "a": {
+      "source": "g4-gec-benet",
+      "facts": [
+        "F-people-benet-1711"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "b": {
+      "source": "g4-gec-benet",
+      "facts": [
+        "F-people-benet-prefect",
+        "F-people-benet-upata"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "c": {
+      "source": "g4-gec-sancho",
+      "facts": [
+        "F-people-sancho-1879",
+        "F-people-sancho-cathedral"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "d": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-people-aymerich-school"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "e": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-culture-orfeo-1920"
+      ],
+      "locator": {
+        "en": "PDF p. 141",
+        "ca": "PDF p. 141",
+        "es": "PDF p. 141"
+      }
+    },
+    "f": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-people-aymerich-half-century"
+      ],
+      "locator": {
+        "en": "PDF p. 140",
+        "ca": "PDF p. 140",
+        "es": "PDF p. 140"
+      }
+    },
+    "g": {
+      "source": "g2-gec-mblancafort",
+      "facts": [
+        "F-people-blancafort-1897"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "h": {
+      "source": "g2-gec-mblancafort",
+      "facts": [
+        "F-people-blancafort-rolls"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "i": {
+      "source": "g2-gec-mblancafort",
+      "facts": [
+        "F-people-blancafort-mompou-1914"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "j": {
+      "source": "g2-gec-mblancafort",
+      "facts": [
+        "F-people-blancafort-puiggracios"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "k": {
+      "source": "g4-gec-ablancafort",
+      "facts": [
+        "F-people-ablancafort",
+        "F-people-ablancafort-rtve"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "l": {
+      "source": "g4-gec-gblancafort",
+      "facts": [
+        "F-people-gblancafort",
+        "F-people-gblancafort-134"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "m": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-born"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "n": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-nyc-1932"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "o": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-fill-predilecte"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "p": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-exile"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "q": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-death-gec"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "r": {
+      "source": "g1-cawiki",
+      "facts": [
+        "F-people-dameson-death-wiki"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "article text",
+        "es": "article text"
+      }
+    },
+    "s": {
+      "source": "g4-gec-mauri",
+      "facts": [
+        "F-people-mauri-bio"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "t": {
+      "source": "g4-gec-mauri",
+      "facts": [
+        "F-people-mauri-notary",
+        "F-people-mauri-history"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "u": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-culture-mauri-bequest"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "v": {
+      "source": "g4-gec-albo",
+      "facts": [
+        "F-people-albo-born"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "w": {
+      "source": "g4-gec-albo",
+      "facts": [
+        "F-people-albo-books",
+        "F-people-albo-mayor"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "x": {
+      "source": "g4-gec-sindreu",
+      "facts": [
+        "F-people-sindreu"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "y": {
+      "source": "g4-gec-cuspinera",
+      "facts": [
+        "F-people-cuspinera",
+        "F-people-cuspinera-museu"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "entry text",
+        "es": "entry text"
+      }
+    },
+    "aa": {
+      "source": "g4-garric205",
+      "facts": [
+        "F-people-benzekry",
+        "F-people-benzekry-archive",
+        "F-people-benzekry-illustre"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "A missionary and musicians",
+        "ca": "A missionary and musicians",
+        "es": "A missionary and musicians"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Benet de la Garriga, born Josep Busquets in La Garriga in 1711, was a Capuchin missionary in Guayana {a}. He was prefect of the missions from 1756 to 1779 and founded the mission of San Antonio de Upata in 1762 {b}.",
+        "ca": "Benet de la Garriga, born Josep Busquets in La Garriga in 1711, was a Capuchin missionary in Guayana {a}. He was prefect of the missions from 1756 to 1779 and founded the mission of San Antonio de Upata in 1762 {b}.",
+        "es": "Benet de la Garriga, born Josep Busquets in La Garriga in 1711, was a Capuchin missionary in Guayana {a}. He was prefect of the missions from 1756 to 1779 and founded the mission of San Antonio de Upata in 1762 {b}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The composer and organist Josep Sancho i Marraco was born in La Garriga on 27 February 1879 and directed the music chapel of Barcelona Cathedral from 1923 to 1957 {c}.",
+        "ca": "The composer and organist Josep Sancho i Marraco was born in La Garriga on 27 February 1879 and directed the music chapel of Barcelona Cathedral from 1923 to 1957 {c}.",
+        "es": "The composer and organist Josep Sancho i Marraco was born in La Garriga on 27 February 1879 and directed the music chapel of Barcelona Cathedral from 1923 to 1957 {c}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The municipal music school is named after Josep Aymerich i Subirachs (1889-1971), a La Garriga musician {d}. He founded the Orfeó Garriguenc in 1919 {e}, and Maurí described him as the key reference of La Garriga's music for almost half a century {f}.",
+        "ca": "The municipal music school is named after Josep Aymerich i Subirachs (1889-1971), a La Garriga musician {d}. He founded the Orfeó Garriguenc in 1919 {e}, and Maurí described him as the key reference of La Garriga's music for almost half a century {f}.",
+        "es": "The municipal music school is named after Josep Aymerich i Subirachs (1889-1971), a La Garriga musician {d}. He founded the Orfeó Garriguenc in 1919 {e}, and Maurí described him as the key reference of La Garriga's music for almost half a century {f}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Blancaforts",
+        "ca": "The Blancaforts",
+        "es": "The Blancaforts"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The composer Manuel Blancafort i de Rosselló was born in La Garriga on 12 August 1897 and died in Barcelona on 8 January 1987 {g}. He worked at his father's pianola roll factory, Rollos Victoria {h}. In 1914 he met Frederic Mompou at the La Garriga spa, and the meeting made him reconsider his style as a composer {i}. His *Matí de festa a Puiggraciós* premiered at the Liceu in 1929 {j}.",
+        "ca": "The composer Manuel Blancafort i de Rosselló was born in La Garriga on 12 August 1897 and died in Barcelona on 8 January 1987 {g}. He worked at his father's pianola roll factory, Rollos Victoria {h}. In 1914 he met Frederic Mompou at the La Garriga spa, and the meeting made him reconsider his style as a composer {i}. His *Matí de festa a Puiggraciós* premiered at the Liceu in 1929 {j}.",
+        "es": "The composer Manuel Blancafort i de Rosselló was born in La Garriga on 12 August 1897 and died in Barcelona on 8 January 1987 {g}. He worked at his father's pianola roll factory, Rollos Victoria {h}. In 1914 he met Frederic Mompou at the La Garriga spa, and the meeting made him reconsider his style as a composer {i}. His *Matí de festa a Puiggraciós* premiered at the Liceu in 1929 {j}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "His son Albert Blancafort i París was born in La Garriga on 28 April 1928 and died in Madrid in 2004; he directed the Radiotelevisión Española choir for more than twenty-five years {k}. Gabriel Blancafort i París was born in La Garriga on 10 May 1929 and died in Collbató in 2001; his workshop built, rebuilt or restored 134 organs between 1963 and 1998 {l}.",
+        "ca": "His son Albert Blancafort i París was born in La Garriga on 28 April 1928 and died in Madrid in 2004; he directed the Radiotelevisión Española choir for more than twenty-five years {k}. Gabriel Blancafort i París was born in La Garriga on 10 May 1929 and died in Collbató in 2001; his workshop built, rebuilt or restored 134 organs between 1963 and 1998 {l}.",
+        "es": "His son Albert Blancafort i París was born in La Garriga on 28 April 1928 and died in Madrid in 2004; he directed the Radiotelevisión Española choir for more than twenty-five years {k}. Gabriel Blancafort i París was born in La Garriga on 10 May 1929 and died in Collbató in 2001; his workshop built, rebuilt or restored 134 organs between 1963 and 1998 {l}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "A cartoonist",
+        "ca": "A cartoonist",
+        "es": "A cartoonist"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The cartoonist Andreu Dameson i Aspa was born in La Garriga on 17 September 1897 {m}. In 1932 he won first prize in an international caricature contest in New York with a caricature of Francesc Macià {n}. He had returned to Catalonia in 1931, and the following year he was declared favourite son of his home town {o}. He went into exile, first in France and then in Argentina, where he settled {p}. The Gran Enciclopèdia Catalana gives his death as Buenos Aires, 11 April 1967 {q}, while the Catalan Wikipedia gives his dates as 1897-1968 {r}.",
+        "ca": "The cartoonist Andreu Dameson i Aspa was born in La Garriga on 17 September 1897 {m}. In 1932 he won first prize in an international caricature contest in New York with a caricature of Francesc Macià {n}. He had returned to Catalonia in 1931, and the following year he was declared favourite son of his home town {o}. He went into exile, first in France and then in Argentina, where he settled {p}. The Gran Enciclopèdia Catalana gives his death as Buenos Aires, 11 April 1967 {q}, while the Catalan Wikipedia gives his dates as 1897-1968 {r}.",
+        "es": "The cartoonist Andreu Dameson i Aspa was born in La Garriga on 17 September 1897 {m}. In 1932 he won first prize in an international caricature contest in New York with a caricature of Francesc Macià {n}. He had returned to Catalonia in 1931, and the following year he was declared favourite son of his home town {o}. He went into exile, first in France and then in Argentina, where he settled {p}. The Gran Enciclopèdia Catalana gives his death as Buenos Aires, 11 April 1967 {q}, while the Catalan Wikipedia gives his dates as 1897-1968 {r}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "A historian and writers",
+        "ca": "A historian and writers",
+        "es": "A historian and writers"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The historian Josep Maurí i Serra was born in La Garriga in 1912 and died there in 1967 {s}. He was a notary in Blanes and specialised in local and religious history, and he wrote the *Història de la Garriga* in three volumes, published in 1949, 1953 and 1954 {t}. The Museu-Biblioteca Fundació Maurí is his testamentary bequest {u}.",
+        "ca": "The historian Josep Maurí i Serra was born in La Garriga in 1912 and died there in 1967 {s}. He was a notary in Blanes and specialised in local and religious history, and he wrote the *Història de la Garriga* in three volumes, published in 1949, 1953 and 1954 {t}. The Museu-Biblioteca Fundació Maurí is his testamentary bequest {u}.",
+        "es": "The historian Josep Maurí i Serra was born in La Garriga in 1912 and died there in 1967 {s}. He was a notary in Blanes and specialised in local and religious history, and he wrote the *Història de la Garriga* in three volumes, published in 1949, 1953 and 1954 {t}. The Museu-Biblioteca Fundació Maurí is his testamentary bequest {u}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "fundacio-mauri",
+      "label": true,
+      "caption": {
+        "en": "The Fundació Maurí building",
+        "ca": "The Fundació Maurí building",
+        "es": "The Fundació Maurí building"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The writer Núria Albó i Corrons was born in La Garriga on 2 July 1930 {v}. Her first book was the poetry collection *La mà pel front* (1962), and she was mayor of La Garriga from 1979 to 1987 {w}.",
+        "ca": "The writer Núria Albó i Corrons was born in La Garriga on 2 July 1930 {v}. Her first book was the poetry collection *La mà pel front* (1962), and she was mayor of La Garriga from 1979 to 1987 {w}.",
+        "es": "The writer Núria Albó i Corrons was born in La Garriga on 2 July 1930 {v}. Her first book was the poetry collection *La mà pel front* (1962), and she was mayor of La Garriga from 1979 to 1987 {w}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The writer and journalist Carles Sindreu i Pons died in La Garriga on 6 July 1974 {x}. Lluís Cuspinera i Font, born in La Garriga in 1942, is an architect whose joint work includes the Museu de Granollers building {y}.",
+        "ca": "The writer and journalist Carles Sindreu i Pons died in La Garriga on 6 July 1974 {x}. Lluís Cuspinera i Font, born in La Garriga in 1942, is an architect whose joint work includes the Museu de Granollers building {y}.",
+        "es": "The writer and journalist Carles Sindreu i Pons died in La Garriga on 6 July 1974 {x}. Lluís Cuspinera i Font, born in La Garriga in 1942, is an architect whose joint work includes the Museu de Granollers building {y}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Albert Benzekry i Fortuny, born in 1938, has created a large archive of about 120,000 photographs of La Garriga and has been a Persona Il·lustre de la Garriga since 2010 {aa}.",
+        "ca": "Albert Benzekry i Fortuny, born in 1938, has created a large archive of about 120,000 photographs of La Garriga and has been a Persona Il·lustre de la Garriga since 2010 {aa}.",
+        "es": "Albert Benzekry i Fortuny, born in 1938, has created a large archive of about 120,000 photographs of La Garriga and has been a Persona Il·lustre de la Garriga since 2010 {aa}."
+      }
+    }
+  ]
+}
