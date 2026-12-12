@@ -77,7 +77,7 @@ There was one sensible way, A. On page count, the owner chose five parts over th
 ### Content
 
 - The thirteen chapter files in `history/content/chapters/` stay the unit of facts and notes; their ids and anchors stay. The corrections feature (PR #13, in review) puts a "Report a mistake" link on every chapter and fills in the chapter id, so chapters must stay addressable by id.
-- A new `history/content/parts.json` lists the five parts in order: id, title (a label in three languages: no note, no digit), the chapter ids it holds (each chapter in exactly one part, in chapter order), a teaser for the welcome page, an opening passage and a closing bridge.
+- A new `history/content/parts.json` lists the five parts in order: id, title (a label in three languages: no note, no digit), the chapter ids it holds (each chapter in exactly one part, in chapter order), a teaser for the welcome page, an opening passage and a closing bridge, and the part's own notes. A cited paragraph in an opening or bridge resolves its markers against those part notes, under the same rules as chapter notes; the validator, the renderer (anchors `<part>-n<k>` on the part page) and the coverage report all read them.
 - `overview.json` becomes the welcome page: title, the opening that states the thesis (cited), and the timeline. Timeline entries keep their chapter links, now pointing at the chapter in its part page.
 
 ### Narration
@@ -101,8 +101,9 @@ A new block type, `narration`, carries the connective voice: framing, transition
 
 - Built files: `public/history.html` (welcome), `public/history/<part>.html` for each part, `public/history/sources.html`. `vercel.json` rewrites `/history/:part` to the matching file, with the existing `/history` rewrite kept; images stay under `public/history/img/`.
 - Same look as v1 (header, colours, type, the EN/CA/ES switch, the shared `lge.lang` key). Each page has its own `<title>` and description per language.
-- Language before first paint: a small inline script in `<head>` sets the chosen language from `lge.lang` (or the browser's language) before the body renders. The no-JavaScript view still shows all three languages with labels.
-- Old links: the welcome page's script maps a chapter fragment (`#war`, and a v1 note anchor such as `#war-n3`) to `/history/<part>#<same fragment>` and replaces the location. Without JavaScript, the welcome page's guide lists every chapter with a direct link, so a reader still gets there in one click.
+- Language before first paint: a small inline script in `<head>` sets the chosen language from `lge.lang` (or the browser's language) before the body renders. The no-JavaScript view still shows all three languages with labels. The new pages get their own page script; the v1 page keeps its script unchanged until the release replaces it.
+- Draft languages: a draft preview renders only the languages it is limited to, with only those language buttons, and the head script chooses among those languages only. A stored language the draft lacks (Catalan, while only English is written) shows the first available language and leaves the stored choice as it was.
+- Old links: the welcome page's script maps a chapter fragment (`#war`) to `/history/<part>#war` and replaces the location. A v1 note anchor (`#war-n3`, `#overview-n2`) goes through a frozen table of every v1 note fragment and the citation it named (source and facts): it lands on the note citing the same thing in the new pages, or on its section when the rewrite dropped that citation, never on whatever note now has the same number. The welcome page's own notes use new anchors (`welcome-n<k>`) so the old ones stay unambiguous. A v1 source anchor (`#src-<id>`) goes to that source on the sources page, or to the sources section when no new page cites it any more. Without JavaScript, the welcome page's guide lists every chapter with a direct link, so a reader still gets there in one click.
 - Navigation: the welcome page links to each part; each part page links to the previous and next parts, the welcome page and the sources page; the events page header keeps linking to `/history`.
 - Notes: a part page shows each chapter's notes at the end of that chapter, linking to entries on the sources page.
 
@@ -111,7 +112,7 @@ A new block type, `narration`, carries the connective voice: framing, transition
 - The validator covers `parts.json` (every chapter in exactly one part, ids known, labels have no digits or notes) and the `narration` rules above.
 - The generated-page freshness test covers every built page, not only `history.html`.
 - The link checker covers the new pages.
-- Tests for the old-link mapping (each chapter id and a note anchor go to the right part) and for language-before-paint.
+- Tests for the old-link mapping (each chapter id goes to the right part, a v1 note anchor whose number now names a different citation still lands on the original citation or its section, and a retired source lands on the sources section) and for language-before-paint, including an English-only draft viewed with Catalan stored.
 - Before release: screenshots of the welcome page and each part in all three languages, on desktop and phone width.
 
 ## Owner decisions after the builder check (2026-12-12)
