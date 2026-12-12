@@ -41,7 +41,9 @@ adds town-hall events and approved visitor submissions to that calendar.
   Drafter sub-agents (`DRAFTER.md`) write `drafts/<id>.json`; separate fresh reviewer sub-agents (`REVIEWER.md`)
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar
-  connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`).
+  connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`),
+  and so do issued-but-unreconciled creates (`issued.json`, via `skips.sh issued-load|issued-save`): `publish-list`
+  lists nothing while any is unresolved (`gate.mjs unresolved`).
 
 ## Keep as is
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.

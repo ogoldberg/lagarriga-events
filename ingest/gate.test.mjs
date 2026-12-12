@@ -22,9 +22,11 @@ const event = (en = "A variety show.") => ({
   startTime: "2026-12-12T17:00:00", endTime: "2026-12-12T17:00:00", allDay: false,
 });
 
-async function runDir(cases) {
-  const dir = await mkdtemp(path.join(tmpdir(), "gate-test-"));
-  await mkdir(path.join(dir, "drafts"));
+// A run dir named name in root (by default a new parent of its own: the issued-create ledger,
+// issued.json, lives beside the run dirs, so runs in one parent share it).
+async function runDir(cases, root, name = "run") {
+  const dir = path.join(root ?? await mkdtemp(path.join(tmpdir(), "gate-test-")), name);
+  await mkdir(path.join(dir, "drafts"), { recursive: true });
   await mkdir(path.join(dir, "reviews"));
   const candidates = Object.keys(cases).map(cand);
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today: TODAY }, candidates }));
@@ -60,7 +62,7 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     assert.match(summary, /DUPLICATE: 1/);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "new-skips.json"), "utf8")), {});
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -84,7 +86,7 @@ test("publish-list emits only approved drafts whose approval matches the current
     assert.equal(out[0].args.description, ok.description);
     assert.equal(out[0].args.endTime, "2026-12-12T17:01:00");
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -96,7 +98,7 @@ test("summary records a permanent skip under the candidate's occurrence key", as
     const skips = JSON.parse(execFileSync("cat", [path.join(dir, "new-skips.json")], { encoding: "utf8" }));
     assert.deepEqual(Object.keys(skips), ["ametlla.cat|2026-12-12|17:00"]);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -123,7 +125,7 @@ test("the gate requires an independent review for a linkless submission and list
     assert.match(summary, /Varietés/);
     assert.doesNotMatch(summary, /\(null\)|undefined/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -154,7 +156,7 @@ test("publish-list reports an unreadable draft or review and still emits the oth
     assert.equal(broken.stdout, "");
     assert.match(broken.stderr, /candidates\.json/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -182,7 +184,7 @@ test("a review without a valid verdict is an error naming the file, not a reject
     assert.match(summary.stdout, /unreadable: .*b-no-verdict\.json/);
     assert.doesNotMatch(summary.stdout, /rejected by reviewer/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -202,7 +204,7 @@ test("a hold applies only to the draft it was recorded for", async () => {
     assert.doesNotMatch(summary, /Held as duplicates|DUPLICATE/);
     assert.match(summary, /NOT PUBLISHED: 1/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -226,7 +228,7 @@ test("a draft or review file holding JSON null or an add without an event is an 
     assert.match(summary.stdout, /unreadable: .*d-no-event\.json/);
     assert.doesNotMatch(summary.stdout, /no draft|not reviewed/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -247,7 +249,7 @@ test("publish-list emits two sessions of one event at distinct start times, and 
     assert.deepEqual(publishList(dir).map(o => o.id), ["b-evening"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), {});
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -264,7 +266,7 @@ test("a published.json entry without a calendar event id fails the command, nami
       assert.match(result.stderr, /a-good/);
     }
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -291,7 +293,7 @@ test("a review with a missing, empty or non-string fingerprint is an error namin
     for (const [id] of bad) assert.match(summary.stdout, new RegExp(`unreadable: .*${id}\\.json: has no fingerprint`));
     assert.doesNotMatch(summary.stdout, /different version|rejected by reviewer/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -303,11 +305,11 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
   try {
     const [entry] = publishList(dir);
     assert.equal(entry.fingerprint, draftFingerprint(sent));
-    // The draft is revised and approved again after the list was taken; a newer list does not issue it
+    // The draft is revised and approved again after the list was taken; a newer list issues nothing
     // while the first create is unresolved.
     await writeFile(path.join(dir, "drafts", "a-first.json"), JSON.stringify({ id: "a-first", decision: "add", event: revised }));
     await writeFile(path.join(dir, "reviews", "a-first.json"), JSON.stringify({ id: "a-first", verdict: "APPROVE", fingerprint: draftFingerprint(revised) }));
-    assert.deepEqual(publishList(dir), []);
+    assert.equal(spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" }).status, 1);
     for (const args of [[], ["0".repeat(64)]]) {
       const refused = spawnSync("node", [GATE, "record", dir, "a-first", "created", ...args], { encoding: "utf8" });
       assert.notEqual(refused.status, 0, args.join(" "));
@@ -319,7 +321,7 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
     assert.equal(recorded.fingerprint, draftFingerprint(sent));
     assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime });
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -348,7 +350,7 @@ test("a same-run duplicate is deferred with a hold, by the drafter or the review
     assert.match(summary, /c-reviewer duplicates a-first/);
     assert.doesNotMatch(summary, /SKIP/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -367,7 +369,7 @@ test("an invalid draft behind a legacy receipt is reported by path and does not 
     assert.ok(result.stderr.includes(legacyDraft), result.stderr);
     assert.match(result.stderr, /a-legacy: not compared for duplicates/);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
@@ -388,31 +390,105 @@ test("a complete legacy receipt still holds a real duplicate of its event", asyn
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")),
       { "b-copy": { duplicates: "a-legacy", fingerprint: draftFingerprint(copy) } });
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 
-test("a second publish-list does not reissue an unresolved create; unresolved lists it, and a recorded failure allows a retry", async () => {
+test("a second publish-list issues nothing while a create is unresolved; unresolved lists it, and a recorded failure allows a retry", async () => {
   const ok = event();
   const dir = await runDir({ a: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } } });
   try {
     const [first] = publishList(dir);
     assert.equal(first.id, "a");
     const again = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
-    assert.equal(again.status, 0, again.stderr);
-    assert.deepEqual(JSON.parse(again.stdout), []);
-    assert.match(again.stderr, /a: .*unresolved/);
+    assert.equal(again.status, 1, again.stderr);
+    assert.equal(again.stdout, "");
+    assert.match(again.stderr, /unresolved.*\n.*run\/a /);
+    assert.match(again.stderr, /gate\.mjs unresolved/);
     const open = JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" }));
-    assert.deepEqual(open, [{ id: "a", fingerprint: first.fingerprint, summary: ok.summary, startTime: ok.startTime }]);
+    assert.deepEqual(open, [{ run: "run", id: "a", fingerprint: first.fingerprint, summary: ok.summary, startTime: ok.startTime }]);
     execFileSync("node", [GATE, "record-failed", dir, "a", first.fingerprint], { encoding: "utf8" });
     assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" })), []);
     const retry = publishList(dir);
     assert.deepEqual(retry.map(o => [o.id, o.fingerprint]), [["a", first.fingerprint]]);
-    assert.deepEqual(publishList(dir), []);
+    assert.equal(spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" }).status, 1);
     execFileSync("node", [GATE, "record", dir, "a", "created", first.fingerprint], { encoding: "utf8" });
     assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" })), []);
     assert.deepEqual(publishList(dir), []);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(path.dirname(dir), { recursive: true, force: true });
+  }
+});
+
+// Round 11.
+const listOf = dir => spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
+const approvedCase = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+
+test("publish-list issues nothing while any issued create is unresolved, and a held same-day duplicate stays held once it is recorded", async () => {
+  const first = event();
+  const copy = { ...first, summary: "Variety Night | ESPECTACLE DE VARIETÁTS! | Noche de variedades" };
+  const dir = await runDir({ a: approvedCase(first), b: approvedCase(copy) });
+  try {
+    // Two submissions of one event with different form keys: only sameEvent ties them.
+    const { report, candidates } = JSON.parse(await readFile(path.join(dir, "candidates.json"), "utf8"));
+    await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report,
+      candidates: candidates.map(c => ({ ...c, formKey: `form-${c.id}` })) }));
+    const held = { b: { duplicates: "a", fingerprint: draftFingerprint(copy) } };
+    const one = listOf(dir);
+    assert.equal(one.status, 0, one.stderr);
+    assert.deepEqual(JSON.parse(one.stdout).map(o => o.id), ["a"]);
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
+    // Before A is reconciled a second list issues nothing at all, B included.
+    const two = listOf(dir);
+    assert.equal(two.status, 1, two.stderr);
+    assert.equal(two.stdout, "");
+    assert.match(two.stderr, /unresolved/);
+    assert.match(two.stderr, /reconcile/);
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
+    // A's create succeeded: B is held as a duplicate of the recorded create.
+    execFileSync("node", [GATE, "record", dir, "a", "created-a", draftFingerprint(first)], { encoding: "utf8" });
+    const three = listOf(dir);
+    assert.equal(three.status, 0, three.stderr);
+    assert.deepEqual(JSON.parse(three.stdout), []);
+    assert.match(three.stderr, /b: duplicates a/);
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
+  } finally {
+    await rm(path.dirname(dir), { recursive: true, force: true });
+  }
+});
+
+test("an unresolved create from an earlier run blocks a fresh run's list until it is reconciled", async () => {
+  const ok = event();
+  for (const outcome of ["created", "failed"]) {
+    const root = await mkdtemp(path.join(tmpdir(), "gate-test-"));
+    try {
+      const earlier = await runDir({ a: approvedCase(ok) }, root, "one");
+      const [sent] = publishList(earlier);
+      assert.equal(sent.id, "a");
+      // The earlier run was interrupted; a fresh run drafts the same candidate again.
+      const fresh = await runDir({ a: approvedCase(ok) }, root, "two");
+      const blocked = listOf(fresh);
+      assert.equal(blocked.status, 1, blocked.stderr);
+      assert.equal(blocked.stdout, "");
+      assert.match(blocked.stderr, /one\/a /);
+      const open = JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" }));
+      assert.deepEqual(open, [{ run: "one", id: "a", fingerprint: sent.fingerprint, summary: ok.summary, startTime: ok.startTime }]);
+      if (outcome === "created") {
+        // The create is on the calendar: record it in the fresh run, which then does not issue it again.
+        execFileSync("node", [GATE, "record", fresh, "a", "created-a", sent.fingerprint], { encoding: "utf8" });
+        assert.equal(JSON.parse(await readFile(path.join(fresh, "published.json"), "utf8")).a.fingerprint, sent.fingerprint);
+        assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" })), []);
+        assert.deepEqual(publishList(fresh), []);
+      } else {
+        // The create is not on the calendar: once recorded as failed, the fresh run issues it.
+        execFileSync("node", [GATE, "record-failed", fresh, "a", sent.fingerprint], { encoding: "utf8" });
+        assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" })), []);
+        assert.deepEqual(publishList(fresh).map(o => o.id), ["a"]);
+      }
+      // A fingerprint no run issued is still refused.
+      assert.notEqual(spawnSync("node", [GATE, "record", fresh, "a", "x", "0".repeat(64)], { encoding: "utf8" }).status, 0);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   }
 });

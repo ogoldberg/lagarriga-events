@@ -30,9 +30,11 @@ const json = (dir, filename) => readFile(path.join(dir, filename), "utf8").then(
 async function runDir(t) {
   const parent = fileURLToPath(new URL("./work/", import.meta.url));
   await mkdir(parent, { recursive: true });
-  const dir = await mkdtemp(path.join(parent, "submissions-test-"));
-  t.after(() => rm(dir, { recursive: true, force: true }));
-  await mkdir(path.join(dir, "drafts"));
+  // Each run dir in a parent of its own: the issued-create ledger lives beside the run dirs.
+  const root = await mkdtemp(path.join(parent, "submissions-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const dir = path.join(root, "run");
+  await mkdir(path.join(dir, "drafts"), { recursive: true });
   await mkdir(path.join(dir, "candidates"));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({
     report: { today, candidates: 1 }, candidates: [townCandidate],
@@ -706,6 +708,13 @@ const gate = (verb, dir, ...args) => {
   return result;
 };
 const publishIds = dir => JSON.parse(gate("publish-list", dir).stdout).map(o => o.id);
+// publish-list issues nothing (exit 1) while an issued create is unresolved.
+const refusedList = dir => {
+  const result = spawnSync(process.execPath, [GATE, "publish-list", dir], { encoding: "utf8" });
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.equal(result.stdout, "");
+  return result;
+};
 const exists = p => readFile(p).then(() => true, () => false);
 
 test("pull never deletes a cross-IP copy because of another record, even one edited mid-pull", async t => {
@@ -833,11 +842,11 @@ test("a publication is recorded for the draft that was sent, so cleanup keeps a 
   const sent = first.find(o => o.id === a.id);
   assert.equal(sent.args.summary, "Film | Cinema | Cine");
   assert.equal(sent.fingerprint, draftFingerprint(film));
-  // B, a copy of the same form, is held against A's issued create. A's draft changes to Concert; a newer
-  // list does not reissue A while its create is unresolved; a pass records A with what was sent (Film).
+  // B, a duplicate of A, is held. A's draft changes to Concert; a newer list issues nothing while A's
+  // create is unresolved; a pass records A with what was sent (Film).
   assert.ok(!first.some(o => o.id === b.id));
   await approveIn(dir, a);
-  assert.deepEqual(publishIds(dir), []);
+  refusedList(dir);
   assert.ok(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8"))[b.id]);
   gate("record", dir, a.id, "published-film", sent.fingerprint);
   const recorded = (await json(dir, "published.json"))[a.id];
@@ -956,17 +965,21 @@ test("a revision stays pending while its earlier version's Calendar create is un
   t.mock.method(console, "error", () => {});
   await pull(dir, 15, store, today);
   await approveIn(dir, b);
-  const pending = gate("publish-list", dir);
-  assert.deepEqual(JSON.parse(pending.stdout), []);
-  assert.match(pending.stderr, new RegExp(`${b.id}.*${a.id}.*unresolved`));
+  assert.match(refusedList(dir).stderr, new RegExp(`unresolved[\\s\\S]*${a.id}`));
   // A failure can be recorded only for a version publish-list listed, and not for one recorded as published.
   const refused = spawnSync(process.execPath, [GATE, "record-failed", dir, a.id, "0".repeat(64)], { encoding: "utf8" });
   assert.notEqual(refused.status, 0);
   gate("record-failed", dir, a.id, sent.fingerprint);
-  assert.deepEqual(publishIds(dir), [b.id]);
-  // A late receipt for A still lands (the create did happen after all), and B is then refused.
+  const [sentB] = JSON.parse(gate("publish-list", dir).stdout);
+  assert.equal(sentB.id, b.id);
+  // A late receipt for A still lands (the create did happen after all). B's create failed, and B is
+  // then refused because its earlier version is published.
   gate("record", dir, a.id, "calendar-a", sent.fingerprint);
-  assert.deepEqual(publishIds(dir), []);
+  refusedList(dir);
+  gate("record-failed", dir, b.id, sentB.fingerprint);
+  const after = gate("publish-list", dir);
+  assert.deepEqual(JSON.parse(after.stdout), []);
+  assert.match(after.stderr, new RegExp(`${b.id}.*${a.id}.*published`));
   const again = spawnSync(process.execPath, [GATE, "record-failed", dir, a.id, sent.fingerprint], { encoding: "utf8" });
   assert.notEqual(again.status, 0, "a recorded publication cannot be marked failed");
 });
@@ -1040,9 +1053,7 @@ test("an edited copy of the same form from another IP is not issued while the fi
   const moved = { ...b, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [b.id] };
   await write(await Promise.all([a, moved].map(pulled)));
   await approveIn(dir, moved);
-  const outstanding = gate("publish-list", dir);
-  assert.deepEqual(JSON.parse(outstanding.stdout), []);
-  assert.match(outstanding.stderr, new RegExp(`${moved.id}.*same form.*${a.id}`));
+  assert.match(refusedList(dir).stderr, new RegExp(`unresolved[\\s\\S]*${a.id}`));
   // A's receipt is recorded; the Calendar feed the pull read is still the earlier snapshot (no A on it).
   gate("record", dir, a.id, "calendar-a", sent.fingerprint);
   assert.equal((await json(dir, "published.json"))[a.id].formKey, formKeyOf("shared-key"));

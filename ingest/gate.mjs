@@ -5,35 +5,45 @@
 //   node ingest/gate.mjs check <runDir> <id>       format problems of one draft (exit 1 if any)
 //   node ingest/gate.mjs fingerprint <runDir> <id> fingerprint of a draft, for the reviewer
 //   node ingest/gate.mjs publish-list <runDir>     { id, args, fingerprint } for every publishable draft;
-//                                                  keeps each listed draft in listed.json, by fingerprint;
+//                                                  refuses (exit 1, lists nothing) while any issued create,
+//                                                  of this run or an earlier one, is unresolved;
+//                                                  keeps each listed draft in listed.json, by fingerprint,
+//                                                  and adds each to the issued ledger;
 //                                                  writes held.json (approved drafts held back as duplicates,
 //                                                  each { duplicates: <id>, fingerprint: <held draft's> }), for
 //                                                  the summary only: a held submission stays pending
 //   node ingest/gate.mjs record <runDir> <id> <calendarEventId> <fingerprint>   note that the draft listed
 //                                                  with that fingerprint (the one sent to Calendar) was published
-//                                                  (accepted even after a later pull superseded the candidate)
+//                                                  (accepted even after a later pull superseded the candidate);
+//                                                  for a create an earlier run issued, it is recorded in this run
 //   node ingest/gate.mjs record-failed <runDir> <id> <fingerprint>   note that the Calendar create of the draft
 //                                                  listed with that fingerprint definitely failed (after its retry)
-//   node ingest/gate.mjs unresolved <runDir>       { id, fingerprint, summary, startTime } for every create
-//                                                  publish-list issued that has neither receipt; the publisher
-//                                                  checks the calendar for each and records it or its failure
+//   node ingest/gate.mjs unresolved <runDir>       { run, id, fingerprint, summary, startTime } for every create
+//                                                  publish-list issued, in this run or an earlier one, that has
+//                                                  neither receipt; the publisher checks the calendar for each
+//                                                  and records it or its failure (in this run dir)
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
 // reviews/<id>.json, listed.json, published.json, held.json.
+//
+// The issued ledger, issued.json beside the run dirs (ingest/work/issued.json; INGEST_ISSUED_LEDGER
+// overrides the path), holds every create publish-list issued that has neither receipt, from any run:
+// { "<run>|<id>|<fingerprint>": { run, id, fingerprint, summary, startTime, formKey? } }. record and
+// record-failed remove an entry. RUN.md loads it from and saves it to branch claude/ingest-state
+// (skips.sh), so an interrupted run's creates are reconciled before any later run issues anything.
+// While it has an entry publish-list issues nothing: a create in flight may yet land, and anything
+// listed beside it (a same-day duplicate, an edit, a copy of the same form) could put the event on the
+// calendar twice.
 //
 // A same-run duplicate is deferred, never decided: the drafter writes { decision: "hold", duplicateOf,
 // reason } or the reviewer a HOLD verdict with duplicateOf. It is not published and its submission stays
 // pending; the next run finds the preferred event on the calendar (or drafts the copy again if it was not
 // published).
 //
-// A submission edited during the run is not listed while a Calendar create of an earlier version it
-// revises is unresolved: listed (listed.json) but neither recorded nor recorded as failed. Otherwise
-// both creates could succeed and the event would be on the calendar twice. For the same reason a
-// candidate already issued is not listed again until its create is recorded as failed, and a copy of
-// the same form (formKey, the idempotency id shared by records sent from several IPs) is not listed
-// while another copy's create is unresolved or recorded: an edited copy on another day revises only
-// its own earlier id, and the calendar feed may not show the other copy yet.
+// A copy of the same form (formKey, the idempotency id shared by records sent from several IPs) is not
+// listed beside another copy the same list issues, or once another copy's create is recorded: an edited
+// copy on another day revises only its own earlier id, and the calendar feed may not show the other copy yet.
 //
 // A missing draft or review file means that step has not happened yet. A present file that is
 // unreadable or invalid (JSON null, a draft without a valid decision, an add draft without an event,
@@ -142,6 +152,35 @@ export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 const unresolvedOf = (listed, id) =>
   isObject(listed[id]) ? Object.entries(listed[id]).filter(([, v]) => !isObject(v) || !v.failed) : [];
 
+const ledgerPath = dir => process.env.INGEST_ISSUED_LEDGER || path.join(path.dirname(dir), "issued.json");
+const ledgerKey = (run, id, fingerprint) => `${run}|${id}|${fingerprint}`;
+
+async function readLedger(dir) {
+  const p = ledgerPath(dir);
+  const ledger = await readJson(p, {});
+  if (!isObject(ledger)) throw new Error(`${p}: is not a JSON object`);
+  for (const [key, e] of Object.entries(ledger))
+    if (!isObject(e) || !nonEmpty(e.run) || !nonEmpty(e.id) || !nonEmpty(e.fingerprint) || key !== ledgerKey(e.run, e.id, e.fingerprint) ||
+        typeof e.summary !== "string" || typeof e.startTime !== "string")
+      throw new Error(`${p}: entry ${JSON.stringify(key)} is not { run, id, fingerprint, summary, startTime }`);
+  return ledger;
+}
+const writeLedger = (dir, ledger) => writeFile(ledgerPath(dir), JSON.stringify(ledger, null, 2));
+
+// Every issued create with neither receipt: the ledger's entries, and (should the ledger have lost one)
+// this run's listed versions that are neither recorded nor recorded as failed.
+function unresolvedAll(dir, ledger, listed, published) {
+  const run = path.basename(dir);
+  const all = new Map(Object.entries(ledger));
+  for (const cid of Object.keys(listed)) {
+    if (published[cid]) continue;
+    for (const [fingerprint, v] of unresolvedOf(listed, cid))
+      if (!all.has(ledgerKey(run, cid, fingerprint)))
+        all.set(ledgerKey(run, cid, fingerprint), { run, id: cid, fingerprint, summary: v?.summary, startTime: v?.startTime });
+  }
+  return [...all.values()].sort((a, b) => a.run.localeCompare(b.run) || a.id.localeCompare(b.id) || a.fingerprint.localeCompare(b.fingerprint));
+}
+
 // published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint?, formKey? } },
 // written by `record`; fingerprint and event are those of the draft publish-list listed and the run
 // sent to Calendar (listed.json), whatever the draft on disk says by then. Cleanup deletes a
@@ -163,6 +202,16 @@ export async function readPublished(dir) {
     if (problem) throw new Error(`${p}: entry ${JSON.stringify(id)} ${problem}`);
   }
   return published;
+}
+
+// The issued create a receipt is for: this run's listed version (here), or else an earlier run's ledger
+// entry with that id and fingerprint. key is its ledger key; sent is undefined when nothing issued it.
+function issuedCreate(dir, ledger, listed, id, fingerprint) {
+  const run = path.basename(dir);
+  const sent = isObject(listed) && isObject(listed[id]) ? listed[id][fingerprint] : undefined;
+  if (isObject(sent)) return { key: ledgerKey(run, id, fingerprint), sent, here: true };
+  const key = Object.keys(ledger).sort().find(k => ledger[k].id === id && ledger[k].fingerprint === fingerprint);
+  return { key, sent: key ? ledger[key] : undefined, here: false };
 }
 
 async function main() {
@@ -202,9 +251,19 @@ async function main() {
     const listedPath = path.join(dir, "listed.json");
     const listed = await readJson(listedPath, {});
     if (!isObject(listed)) throw new Error(`${listedPath}: is not a JSON object`);
+    const ledger = await readLedger(dir);
+    const open = unresolvedAll(dir, ledger, listed, published);
+    if (open.length) {
+      console.error(`publish-list: nothing listed, ${open.length} issued Calendar create(s) unresolved:\n` +
+        open.map(e => `  ${e.run}/${e.id} ${e.fingerprint} ${e.summary} ${e.startTime}`).join("\n") +
+        `\nRun \`node ingest/gate.mjs unresolved ${dirArg}\` and reconcile each first: record it if it is on the calendar, ` +
+        "record-failed if it is not.");
+      process.exit(1);
+    }
     const out = [];
     const held = {};
     const accepted = new Map();
+    const issuedForms = new Map(); // form key -> the candidate this list issued with it
     for (const cid of Object.keys(published).sort()) {
       let event = published[cid].event;
       if (!event) {
@@ -238,20 +297,9 @@ async function main() {
         console.error(`${cid}: not publishable, its earlier version ${earlier} was published in this run`);
         continue;
       }
-      const inFlight = revises.find(e => isObject(listed[e]) && Object.values(listed[e]).some(v => !isObject(v) || !v.failed));
-      if (inFlight) {
-        console.error(`${cid}: not publishable, the Calendar create of its earlier version ${inFlight} is unresolved ` +
-          `(record it, or record its failure with record-failed)`);
-        continue;
-      }
-      if (unresolvedOf(listed, cid).length) {
-        console.error(`${cid}: not listed again, its issued Calendar create is unresolved ` +
-          `(check the calendar, then record it, or record its failure with record-failed)`);
-        continue;
-      }
       const formKey = cands.get(cid).formKey;
-      const sameForm = nonEmpty(formKey) && Object.keys({ ...listed, ...published }).sort().find(other => other !== cid &&
-        (published[other]?.formKey === formKey || unresolvedOf(listed, other).some(([, v]) => v?.formKey === formKey)));
+      const sameForm = nonEmpty(formKey) && (issuedForms.get(formKey) ??
+        Object.keys(published).sort().find(other => other !== cid && published[other].formKey === formKey));
       let judged;
       try {
         judged = await judge(dir, today, cands.get(cid), cid);
@@ -262,7 +310,7 @@ async function main() {
       const { why, draft } = judged;
       if (why) continue;
       if (sameForm) {
-        console.error(`${cid}: not publishable, a copy of the same form, ${sameForm}, was ${published[sameForm] ? "published" : "issued and is unresolved"} in this run`);
+        console.error(`${cid}: not publishable, a copy of the same form, ${sameForm}, was ${published[sameForm] ? "published in this run" : "issued in this list"}`);
         held[cid] = { duplicates: sameForm, fingerprint: draftFingerprint(draft.event) };
         continue;
       }
@@ -273,13 +321,18 @@ async function main() {
         continue;
       }
       accepted.set(cid, draft.event);
+      if (nonEmpty(formKey)) issuedForms.set(formKey, cid);
       const fingerprint = draftFingerprint(draft.event);
       // Every version ever listed stays, so `record` can name the one that was actually sent.
       // Listing a version again (even one whose create failed) makes its create outstanding again.
       listed[cid] = { ...(isObject(listed[cid]) ? listed[cid] : {}),
         [fingerprint]: { summary: draft.event.summary, startTime: draft.event.startTime, ...nonEmpty(formKey) ? { formKey } : {} } };
       out.push({ id: cid, args: createArgs(draft.event), fingerprint });
+      ledger[ledgerKey(path.basename(dir), cid, fingerprint)] = { run: path.basename(dir), id: cid, fingerprint,
+        summary: draft.event.summary, startTime: draft.event.startTime, ...nonEmpty(formKey) ? { formKey } : {} };
     }
+    // The ledger first: once anything is listed, a later list must see it unresolved.
+    await writeLedger(dir, ledger);
     await writeFile(listedPath, JSON.stringify(listed, null, 2));
     await writeFile(path.join(dir, "held.json"), JSON.stringify(held, null, 2));
     console.log(JSON.stringify(out, null, 2));
@@ -289,13 +342,17 @@ async function main() {
   if (cmd === "record") {
     const fingerprint = listedFingerprint;
     if (!extra || !fingerprint) throw new Error("record needs the calendar event id and the listed fingerprint");
-    // Record what was sent: the draft publish-list listed with this fingerprint, not the draft on disk now.
-    const sent = (await readRunState(dir, "listed.json"))[id]?.[fingerprint];
+    // Record what was sent: the draft publish-list listed with this fingerprint, not the draft on disk now,
+    // in this run (listed.json) or, for a create an earlier run issued, in the ledger.
+    const ledger = await readLedger(dir);
+    const { key, sent } = issuedCreate(dir, ledger, await readRunState(dir, "listed.json"), id, fingerprint);
     if (!isObject(sent) || typeof sent.summary !== "string" || typeof sent.startTime !== "string")
       throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
     published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint,
       ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {} };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
+    delete ledger[key];
+    await writeLedger(dir, ledger);
     console.log(`recorded ${id}`);
     return;
   }
@@ -305,12 +362,17 @@ async function main() {
     if (!fingerprint) throw new Error("record-failed needs the listed fingerprint");
     const listedPath = path.join(dir, "listed.json");
     const listed = await readJson(listedPath, {});
-    const sent = isObject(listed) && isObject(listed[id]) ? listed[id][fingerprint] : undefined;
+    const ledger = await readLedger(dir);
+    const { key, sent, here } = issuedCreate(dir, ledger, listed, id, fingerprint);
     if (!isObject(sent)) throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
-    if (published[id]?.fingerprint === fingerprint)
+    if (here && published[id]?.fingerprint === fingerprint)
       throw new Error(`${id}: the draft with fingerprint ${fingerprint} is recorded as published; nothing recorded`);
-    listed[id][fingerprint] = { ...sent, failed: new Date().toISOString() };
-    await writeFile(listedPath, JSON.stringify(listed, null, 2));
+    if (here) {
+      listed[id][fingerprint] = { ...sent, failed: new Date().toISOString() };
+      await writeFile(listedPath, JSON.stringify(listed, null, 2));
+    }
+    delete ledger[key];
+    await writeLedger(dir, ledger);
     console.log(`recorded the failed create of ${id}`);
     return;
   }
@@ -318,12 +380,8 @@ async function main() {
   if (cmd === "unresolved") {
     const listed = await readJson(path.join(dir, "listed.json"), {});
     if (!isObject(listed)) throw new Error(`${path.join(dir, "listed.json")}: is not a JSON object`);
-    const out = [];
-    for (const cid of Object.keys(listed).sort()) {
-      if (published[cid]) continue;
-      for (const [fingerprint, v] of unresolvedOf(listed, cid))
-        out.push({ id: cid, fingerprint, summary: v?.summary, startTime: v?.startTime });
-    }
+    const out = unresolvedAll(dir, await readLedger(dir), listed, published)
+      .map(({ run, id: cid, fingerprint, summary, startTime }) => ({ run, id: cid, fingerprint, summary, startTime }));
     console.log(JSON.stringify(out, null, 2));
     return;
   }

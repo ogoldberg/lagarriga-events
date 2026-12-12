@@ -49,6 +49,9 @@ test("title containment boundaries: at least 3 words, at least 60% of the longer
   // 3 of 5 words: exactly 60%.
   assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
     draft("Market | Fira de Nadal la Garriga | Mercado")), true);
+  // 3 of 6 words: 50%, below the threshold.
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadal la Garriga 2026 | Mercado")), false);
   // "Nadal" is not the word "Nadalenc".
   assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
     draft("Market | Fira de Nadalenc 2026 | Mercado")), false);
@@ -337,6 +340,8 @@ test("checkDraft refuses [meta] with more than one source, so approval and the c
     ["source: https://example.org/other", `source: submission:${id}`],
     [`source: submission:${id}`, `source: submission:${id}`],
     ["source:https://example.org/other", `source: submission:${id}`],
+    // The right source first, then a second one the [meta] parser's lowercase keys would not see.
+    [`source: submission:${id}`, "SOURCE: https://example.org/other"],
   ]) assert.match(checkDraft(meta(lines), c, today).join("\n"), /source/, lines.join(" / "));
   assert.match(checkDraft(meta([`source: submission:${id}`, `added: ${today}`]), c, today).join("\n"), /added.*twice/);
 });
@@ -361,6 +366,12 @@ test("checkDraft requires a submission's form key, the link between copies of on
   const legacy = { ...c, submission: { id } };
   assert.deepEqual(checkDraft(draft(""), legacy, today), []);
   assert.match(checkDraft(draft(`form: ${form}\n`), legacy, today).join("\n"), /form must be omitted/);
+  // An indented [meta] header makes the calendar index read the whole description, so it would take an
+  // earlier form line in another block; the draft is refused even though its source and [meta] form match.
+  const indented = earlier => ({ ...draft(`form: ${form}\n`),
+    description: draft(`form: ${form}\n`).description.replace("[en]\nA concert.\n", `[en]\nA concert.\n${earlier}`).replace("\n[meta]\n", "\n  [meta]\n") });
+  assert.deepEqual(checkDraft(indented(""), c, today), []);
+  assert.match(checkDraft(indented(`form: ${formKeyOf("form-key-2")}\n`), c, today).join("\n"), /form must be/);
 });
 
 test("readCalendar indexes calendar events by their submission form key", async (t) => {
