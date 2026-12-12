@@ -9,6 +9,8 @@ Read `FORMAT.md` at the repository root first. It is the format every event must
 
 ## What a candidate holds
 - `town`: the town whose agenda listed it. `url`: the event's page on the town-hall site.
+- `origin: "gencat"` means the candidate comes from the Generalitat's Agenda Cultural. Its `url`
+  is the page on that agenda and its `town` is the municipality of the venue.
 - `feedTitle`, `feedLocation`, `feedText`: what the agenda feed says.
 - `date`: `{dateStart, timeStart, dateEnd, timeEnd}` from the feed, in La Garriga time. `otherDates`:
   other dates (with the start time, when the feed gives one) the same page is listed on. Each is its
@@ -18,19 +20,23 @@ Read `FORMAT.md` at the repository root first. It is the format every event must
 - `sameDayOnCalendar`: events already on the calendar that day (title, location, source).
 - Submissions only: `revisedOnCalendar`, see "Visitor submissions".
 
-For town-hall candidates, the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
+For town-hall and Generalitat candidates, the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
 
 ## Decide: add or skip
 Skip (`"decision": "skip"`) when any of these hold, with a short `reason`:
 - Not a public event someone can go to: council or committee meetings, office hours, closures,
   deadlines, registration or grant periods, job offers, notices, election admin. `"permanent": true`.
-- It is already on the calendar: an entry in `sameDayOnCalendar` is the same event (same thing, same
+- It is already on the calendar from any source: an entry in `sameDayOnCalendar` is the same event (same thing, same
   place, possibly under another title or language). Name it in the reason. `"permanent": true`.
   An entry from the same page at another start time is another session, not this one.
 - `pageError` is set and the feed alone does not give a clear title and date. `"permanent": false`.
 - The date or time is unclear or contradicts itself between feed and page. `"permanent": false`.
 
 Skip file: `{"id": "<id>", "decision": "skip", "reason": "...", "permanent": true|false}`
+
+When a Generalitat candidate and a town-hall candidate in `RUN/candidates.json` cover the same event
+and session, prefer the town-hall candidate. Hold the Generalitat candidate with
+`{"id": "<id>", "decision": "hold", "duplicateOf": "<town-hall candidate id>", "reason": "<why they are the same event>"}`.
 
 ## Add
 Add file:
@@ -72,6 +78,8 @@ price; leave out ages and booking when unknown. Plain text, no HTML, no emoji, n
 
 Links: `web: <the candidate url>` always; `tickets: <url>` only for a booking or ticket link on the page;
 `info: <email or phone>` only if the page gives one. Decode any obfuscated email. Nothing else.
+For a Generalitat candidate, use the Agenda Cultural page as `web` in `[links]` and add a `tickets`
+link when that page gives one.
 
 Meta: `source: <the candidate url, exactly>` and `added: <today, the run's date from RUN/candidates.json report.today>`.
 

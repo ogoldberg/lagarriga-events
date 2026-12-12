@@ -1,5 +1,5 @@
 {
-  "_comment": "Town-hall agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. town is the name the event's location must end with, and must be in TOWNS in public/index.html.",
+  "_comment": "Agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. type gencat = Generalitat Agenda Cultural dataset, filtered by comarca. For gencat, town is a source label and each item's town comes from towns. An event's location must end with its town, which must be in TOWNS in public/index.html.",
   "sources": [
     { "town": "La Garriga", "type": "rss", "url": "https://lagarriga.webmunicipal.diba.cat/rss/12/0/" },
     { "town": "L'Ametlla del Vallès", "type": "rss", "url": "https://www.ametlla.cat/rss/12" },
@@ -12,6 +12,26 @@
     { "town": "Montseny", "type": "rss", "url": "https://www.montseny.cat/rss/12" },
     { "town": "Sant Antoni de Vilamajor", "type": "rss", "url": "https://www.santantonidevilamajor.cat/rss/12" },
     { "town": "Santa Eulàlia de Ronçana", "type": "rss", "url": "https://santaeulaliaderoncana.webmunicipal.diba.cat/rss/12" },
-    { "town": "Tagamanent", "type": "ical", "url": "https://tagamanent.cat/esdeveniments/?ical=1" }
+    { "town": "Tagamanent", "type": "ical", "url": "https://tagamanent.cat/esdeveniments/?ical=1" },
+    {
+      "town": "Generalitat agenda",
+      "type": "gencat",
+      "url": "https://analisi.transparenciacatalunya.cat/resource/rhpv-yr4f.json",
+      "comarca": "agenda:ubicacions/barcelona/valles-oriental",
+      "towns": {
+        "la-garriga": "La Garriga",
+        "granollers": "Granollers",
+        "cardedeu": "Cardedeu",
+        "les-franqueses-del-valles": "Les Franqueses del Vallès",
+        "l-ametlla-del-valles": "L'Ametlla del Vallès",
+        "figaro-montmany": "Figaró-Montmany",
+        "canovelles": "Canovelles",
+        "llica-d-amunt": "Lliçà d'Amunt",
+        "sant-feliu-de-codines": "Sant Feliu de Codines",
+        "sant-antoni-de-vilamajor": "Sant Antoni de Vilamajor",
+        "santa-eulalia-de-roncana": "Santa Eulàlia de Ronçana",
+        "montseny": "Montseny"
+      }
+    }
   ]
 }

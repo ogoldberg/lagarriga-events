@@ -260,13 +260,18 @@ export function htmlToText(html, baseUrl) {
     .replace(/\n{2,}/g, "\n");
 }
 
-// Key for "same event page": host without www, and the page's numeric id when the
-// last path segment starts with one (the DIBA platform serves one event under
-// several paths, e.g. /21560-mercat... and /actualitat/agenda/21560-mercat...).
+const GENCAT_AGENDA_HOST = "agenda.cultura.gencat.cat";
+
+// Key for "same event page": host without www, and the activity code on the Generalitat
+// agenda or the numeric id at the start of the final path segment on the DIBA platform.
 export function sourceKey(u) {
   const n = normUrl(u);
   try {
     const x = new URL(n);
+    if (x.hostname === GENCAT_AGENDA_HOST) {
+      const activity = x.pathname.match(/^\/[^/]+\/activitat\.html\/([^/]+)(?:\/[^/]+)?\/?$/);
+      if (activity) return `${x.hostname}#${activity[1]}`;
+    }
     const last = x.pathname.split("/").filter(Boolean).pop() || "";
     const id = last.match(/^(\d{3,})-/);
     return id ? `${x.hostname}#${id[1]}` : n;
@@ -377,6 +382,147 @@ export function isOnCalendar(known, url, occ) {
 const pad = (n) => String(n).padStart(2, "0");
 const ymdOf = (t) => `${t.year}-${pad(t.month)}-${pad(t.day)}`;
 const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
+
+const GENCAT_WEEKDAYS = ["diumenge", "dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte"];
+const GENCAT_MONTHS = ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"];
+const GENCAT_LIST_SEPARATOR = /\s*,\s*|\s+i\s+/i;
+const GENCAT_TIME = /\d{1,2}(?:[.:]\d{2})?/;
+const GENCAT_TIME_LIST = new RegExp(`^(${GENCAT_TIME.source}(?:(?:${GENCAT_LIST_SEPARATOR.source})${GENCAT_TIME.source})*)\\s+h\\b`, "i");
+const GENCAT_DAY_GROUP = new RegExp(
+  `^(?:(${GENCAT_WEEKDAYS.join("|")})\\s+)?(\\d{1,2}(?:(?:${GENCAT_LIST_SEPARATOR.source})\\d{1,2})*)(?!\\d)` +
+  `(?:\\s+(?:de\\s+|d['’])(${GENCAT_MONTHS.join("|")})\\b)?(\\s*:)?`, "i",
+);
+
+function gencatTimes(list) {
+  const times = [];
+  for (const time of list.split(GENCAT_LIST_SEPARATOR)) {
+    const [hour, minute = "00"] = time.split(/[.:]/);
+    if (Number(hour) > 23 || Number(minute) > 59) return null;
+    times.push(`${pad(hour)}:${minute}`);
+  }
+  return times;
+}
+
+// A group omits the year, and sometimes the month too. Its day must resolve uniquely in the span.
+function gencatDay(day, month, start, end) {
+  let date = null;
+  for (let first = `${start.slice(0, 7)}-01`; first <= end; first = `${addDays(first, 32).slice(0, 7)}-01`) {
+    if (month && first.slice(5, 7) !== month) continue;
+    const candidate = `${first.slice(0, 7)}-${pad(day)}`;
+    if (candidate < start || candidate > end || !real(candidate)) continue;
+    if (date) return null;
+    date = candidate;
+  }
+  return date;
+}
+
+const gencatSession = (dateStart, timeStart, dateEnd = dateStart) => ({ dateStart, timeStart, dateEnd, timeEnd: null });
+
+function gencatSessions(horari, start, end) {
+  const sessions = [];
+  let rest = horari;
+  while (rest) {
+    const group = rest.match(GENCAT_DAY_GROUP);
+    if (!group) break;
+    const [, weekday, days, month, colon] = group;
+    const afterGroup = rest.slice(group[0].length).trimStart();
+    const timeList = afterGroup.match(GENCAT_TIME_LIST);
+    if (!month && !colon) {
+      // A time-like note can start with the same numbers as a day group.
+      if (/^h\b/i.test(afterGroup)) break;
+      // Bare day numbers can end the schedule or be followed by another group or a time.
+      if (!weekday && afterGroup && !timeList && !GENCAT_DAY_GROUP.test(afterGroup)) break;
+    }
+    const times = timeList ? gencatTimes(timeList[1]) : [null];
+    if (!times) return [];
+    rest = timeList ? afterGroup.slice(timeList[0].length).trimStart() : afterGroup;
+
+    const dayNumbers = days.split(GENCAT_LIST_SEPARATOR);
+    const monthNumber = month ? pad(GENCAT_MONTHS.indexOf(month.toLowerCase()) + 1) : null;
+    for (const day of dayNumbers) {
+      const date = gencatDay(day, monthNumber, start, end);
+      if (!date) return [];
+      if (weekday && dayNumbers.length === 1 && GENCAT_WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()] !== weekday.toLowerCase()) return [];
+      for (const time of times) sessions.push(gencatSession(date, time));
+    }
+  }
+  return sessions;
+}
+
+export function gencatDates({ data_inici, data_fi, horari }) {
+  const start = data_inici?.slice(0, 10);
+  const end = data_fi?.slice(0, 10);
+  if (!start || !end || !real(start) || !real(end) || start > end) return [];
+  const schedule = (horari || "").trim();
+  const sessions = gencatSessions(schedule, start, end);
+  if (sessions.length >= 2 && sessions.some(d => d.dateStart === start) && sessions.some(d => d.dateStart === end))
+    return sessions.sort((a, b) => (a.dateStart + (a.timeStart || "")).localeCompare(b.dateStart + (b.timeStart || "")));
+
+  if (start === end) {
+    const leading = schedule.match(GENCAT_TIME_LIST);
+    const times = leading && gencatTimes(leading[1]);
+    if (times) return times.sort().map(time => gencatSession(start, time));
+  }
+  return [gencatSession(start, null, end)];
+}
+
+// The open Agenda Cultural dataset lists a row for each venue. Group across all pages before
+// dropping umbrella activities so a code that straddles a page boundary is still detected.
+export async function readGencat(get, src, { from, to }) {
+  const url = new URL(src.url);
+  const limit = 1000;
+  url.searchParams.set("$where", `comarca='${src.comarca}' AND data_fi >= '${from}T00:00:00' AND data_inici <= '${to}T23:59:59'`);
+  url.searchParams.set("$order", "codi");
+  url.searchParams.set("$limit", limit);
+  const rowsByCode = new Map();
+  const items = [];
+  for (let page = 0; page < 5; page++) {
+    url.searchParams.set("$offset", page * limit);
+    let text;
+    try {
+      text = await get(url.href);
+    } catch (err) {
+      if (page === 0) throw err;
+      items.pageError = String(err.message || err);
+      break;
+    }
+    const rows = JSON.parse(text);
+    if (!Array.isArray(rows)) throw new Error("Generalitat agenda response is not a JSON array");
+    for (const row of rows) {
+      if (!rowsByCode.has(row.codi)) rowsByCode.set(row.codi, []);
+      rowsByCode.get(row.codi).push(row);
+    }
+    if (rows.length < limit) break;
+  }
+
+  const dropped = { multiVenue: 0, permanent: 0, nonPresencial: 0, unmappedTown: 0 };
+  for (const [codi, rows] of rowsByCode) {
+    const row = rows[0];
+    const slug = row.municipi?.split("/").at(-1);
+    const town = Object.hasOwn(src.towns, slug) ? src.towns[slug] : null;
+    const reasons = {
+      multiVenue: new Set(rows.map(r => r.espai).filter(Boolean)).size > 1,
+      permanent: row.permanent === "Sí",
+      nonPresencial: !row.modalitat?.includes("Presencial"),
+      unmappedTown: !town,
+    };
+    const matched = Object.keys(reasons).filter(reason => reasons[reason]);
+    if (matched.length) {
+      for (const reason of matched) dropped[reason]++;
+      continue;
+    }
+    items.push({
+      title: row.denominaci,
+      url: `https://${GENCAT_AGENDA_HOST}/ca/activitat.html/${codi}`,
+      town,
+      location: [row.espai, row.adre_a, town].filter(Boolean).join(", "),
+      feedText: [row.subt_tol, row.descripcio, row.horari && `Horari: ${row.horari}`, row.entrades && `Entrades: ${row.entrades}`, row.gratuita && `Gratuïta: ${row.gratuita}`].filter(Boolean).join("\n"),
+      dates: gencatDates(row),
+    });
+  }
+  items.dropped = dropped;
+  return items;
+}
 
 // iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time: a UTC
 // time, or one in a zone the feed itself defines (withFeedZones), is an instant, shown as the wall time

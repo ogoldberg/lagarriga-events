@@ -136,6 +136,191 @@ test("sourceKey matches one DIBA event under different paths and hosts", () => {
   assert.equal(normUrl("http://WWW.x.cat/a/#top"), "https://x.cat/a");
 });
 
+test("sourceKey identifies a Generalitat activity by its code across languages and slugs", () => {
+  const agenda = "https://agenda.cultura.gencat.cat";
+  assert.equal(sourceKey(`${agenda}/ca/activitat.html/20261201001`), "agenda.cultura.gencat.cat#20261201001");
+  assert.equal(sourceKey(`${agenda}/es/activitat.html/20261201001/els-pastorets`), "agenda.cultura.gencat.cat#20261201001");
+  assert.equal(sourceKey("https://www.lagarriga.cat/actualitat/agenda/21560-mercat-de-nadal"), "lagarriga.cat#21560");
+});
+
+const session = (dateStart, timeStart = null, dateEnd = dateStart) => ({ dateStart, timeStart, dateEnd, timeEnd: null });
+const schedule = (start, end, horari) => ({ data_inici: `${start}T00:00:00.000`, data_fi: `${end}T00:00:00.000`, horari });
+
+test("gencatDates reads leading times and lists for a single day", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const day = "2026-12-19";
+  for (const [horari, times] of [
+    ["20 h Durada aproximada: 90 minuts.", ["20:00"]],
+    ["17.30 h", ["17:30"]],
+    ["11 i 17 h", ["11:00", "17:00"]],
+    ["23:59, 0 i 11.30 h", ["00:00", "11:30", "23:59"]],
+    ["17.60 h", [null]],
+    ["24 h", [null]],
+    ["Matí: 11 h", [null]],
+  ]) assert.deepEqual(gencatDates(schedule(day, day, horari)), times.map(time => session(day, time)), horari);
+});
+
+test("gencatDates resolves named months across the year end", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "Divendres 25 de desembre: 19 h Dissabte 26 de desembre: 19 h Diumenge 27 de desembre: 18 h Dissabte 9 de gener: 19 h";
+  assert.deepEqual(gencatDates(schedule("2026-12-25", "2027-01-09", horari)), [
+    session("2026-12-25", "19:00"), session("2026-12-26", "19:00"),
+    session("2026-12-27", "18:00"), session("2027-01-09", "19:00"),
+  ]);
+});
+
+test("gencatDates resolves days without a month and keeps multiple times on one day", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "Dissabte 19: 17 h Diumenge 20: 11 i 17 h";
+  assert.deepEqual(gencatDates(schedule("2026-12-19", "2026-12-20", horari)), [
+    session("2026-12-19", "17:00"), session("2026-12-20", "11:00"), session("2026-12-20", "17:00"),
+  ]);
+});
+
+test("gencatDates keeps sessions across the year end before a duration note", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "Divendres 25 de desembre: 19 h Dissabte 26 de desembre: 19 h Diumenge 27 de desembre: 18 h Dissabte 9 de gener: 19 h Durada: 120 minuts + mitja part";
+  assert.deepEqual(gencatDates(schedule("2026-12-25", "2027-01-09", horari)), [
+    session("2026-12-25", "19:00"), session("2026-12-26", "19:00"),
+    session("2026-12-27", "18:00"), session("2027-01-09", "19:00"),
+  ]);
+});
+
+test("gencatDates keeps all times on the last day before a duration note", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "Dissabte 19: 17 h Diumenge 20: 11 i 17 h Durada aproximada: 2 h i 15 minuts";
+  assert.deepEqual(gencatDates(schedule("2026-12-19", "2026-12-20", horari)), [
+    session("2026-12-19", "17:00"), session("2026-12-20", "11:00"), session("2026-12-20", "17:00"),
+  ]);
+});
+
+test("gencatDates treats a trailing duration starting with a number as a note", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  for (const note of ["2 h i 15 minuts", "2 i 3 h", "19 minuts"]) {
+    const horari = `Dissabte 19: 17 h Diumenge 20: 11 i 17 h ${note}`;
+    assert.deepEqual(gencatDates(schedule("2026-12-19", "2026-12-20", horari)), [
+      session("2026-12-19", "17:00"), session("2026-12-20", "11:00"), session("2026-12-20", "17:00"),
+    ], horari);
+  }
+});
+
+test("gencatDates reads grouped dates without times and accepts Catalan apostrophes", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "13, 19, 20, 25, 26 i 27 de desembre 1, 3, 6 i 10 de gener";
+  assert.deepEqual(gencatDates(schedule("2026-12-13", "2027-01-10", horari)), [
+    ...[13, 19, 20, 25, 26, 27].map(day => session(`2026-12-${day}`)),
+    ...["01", "03", "06", "10"].map(day => session(`2027-01-${day}`)),
+  ]);
+  for (const apostrophe of ["'", "’"]) {
+    assert.deepEqual(gencatDates(schedule("2027-04-04", "2027-04-05", `DILLUNS 5 d${apostrophe}abril: 19 h 4 d${apostrophe}abril`)), [
+      session("2027-04-04"), session("2027-04-05", "19:00"),
+    ]);
+  }
+});
+
+test("gencatDates keeps a span when the schedule does not establish sessions for both endpoints", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const start = "2026-12-19";
+  const end = "2026-12-21";
+  for (const horari of [
+    "Divendres 19: 17 h Dilluns 21: 19 h",
+    "De dimarts a divendres: de 10 a 14 h",
+    "Dissabte 19: 17 h Diumenge 20: 11 h",
+    "Dissabte 19: 17 h Dilluns 21: 19 h 22: 17 h",
+    "Dissabte 19: 17 h Dilluns 21: 24 h",
+  ]) assert.deepEqual(gencatDates(schedule(start, end, horari)), [session(start, null, end)], horari);
+  assert.deepEqual(gencatDates(schedule(start, "2027-01-21", "19: 17 h 21 de gener: 19 h")), [session(start, null, "2027-01-21")]);
+});
+
+test("gencatDates keeps a span for invalid day groups and schedules that start with prose", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  for (const [start, end, horari] of [
+    ["2026-12-26", "2026-12-27", "Dissabte 27: 19 h Diumenge 28: 19 h Durada aproximada: 90 min."],
+    ["2026-12-26", "2026-12-27", "Dissabte: 19 h Dumenge: 19 h"],
+    ["2026-12-11", "2026-12-13", "Passis continuats cada 45 minuts, des de les 17 h fins a les 20 h."],
+    ["2026-12-19", "2026-12-20", "Horari: Dissabte 19: 17 h Diumenge 20: 11 i 17 h"],
+  ]) assert.deepEqual(gencatDates(schedule(start, end, horari)), [session(start, null, end)], horari);
+});
+
+const gencatSource = {
+  url: "https://analisi.transparenciacatalunya.cat/resource/rhpv-yr4f.json",
+  comarca: "agenda:ubicacions/barcelona/valles-oriental",
+  towns: { granollers: "Granollers" },
+};
+const gencatWindow = { from: "2026-12-12", to: "2027-01-26" };
+const gencatRow = (codi, fields) => ({
+  codi, denominaci: "Els Pastorets", subt_tol: "Teatre familiar", descripcio: "Una funció de Nadal.",
+  ...schedule("2026-12-25", "2026-12-25", "19 h"), espai: "Teatre Auditori", adre_a: "Carrer de Torras i Bages, 50",
+  municipi: `${gencatSource.comarca}/granollers`, entrades: "10 €", gratuita: "No", permanent: "No", modalitat: "Presencial",
+  ...fields,
+});
+
+test("readGencat pages the SODA query and maps the activity fields", async () => {
+  const { readGencat } = await import("./lib.mjs");
+  const row = gencatRow("20261201001");
+  const asked = [];
+  const items = await readGencat(async url => {
+    asked.push(new URL(url));
+    return JSON.stringify(asked.length === 1 ? Array(1000).fill(row) : [gencatRow("20261201002", {
+      denominaci: "Concert", subt_tol: "", descripcio: "", horari: "", adre_a: "", entrades: "", gratuita: "", modalitat: "Presencial i virtual",
+    })]);
+  }, gencatSource, gencatWindow);
+  assert.deepEqual(asked.map(url => url.searchParams.get("$offset")), ["0", "1000"]);
+  for (const url of asked) {
+    assert.equal(url.origin + url.pathname, gencatSource.url);
+    assert.equal(url.searchParams.get("$where"), `comarca='${gencatSource.comarca}' AND data_fi >= '2026-12-12T00:00:00' AND data_inici <= '2027-01-26T23:59:59'`);
+    assert.equal(url.searchParams.get("$order"), "codi");
+    assert.equal(url.searchParams.get("$limit"), "1000");
+  }
+  assert.equal(items.pageError, undefined);
+  assert.deepEqual([...items], [{
+    title: "Els Pastorets", url: "https://agenda.cultura.gencat.cat/ca/activitat.html/20261201001",
+    town: "Granollers", location: "Teatre Auditori, Carrer de Torras i Bages, 50, Granollers",
+    feedText: "Teatre familiar\nUna funció de Nadal.\nHorari: 19 h\nEntrades: 10 €\nGratuïta: No",
+    dates: [session("2026-12-25", "19:00")],
+  }, {
+    title: "Concert", url: "https://agenda.cultura.gencat.cat/ca/activitat.html/20261201002",
+    town: "Granollers", location: "Teatre Auditori, Granollers", feedText: "", dates: [session("2026-12-25")],
+  }]);
+});
+
+test("readGencat drops activities by venue, permanence, mode and town", async () => {
+  const { readGencat } = await import("./lib.mjs");
+  const rows = [gencatRow("1"), gencatRow("2"), gencatRow("2", { espai: "Other venue" }),
+    gencatRow("3", { permanent: "Sí" }), gencatRow("3", { permanent: "Sí" }),
+    gencatRow("4", { modalitat: "Virtual" }), gencatRow("5", { municipi: `${gencatSource.comarca}/mollet-del-valles` })];
+  const items = await readGencat(async () => JSON.stringify(rows), gencatSource, gencatWindow);
+  assert.deepEqual(items.map(item => item.url.split("/").at(-1)), ["1"]);
+  assert.deepEqual(items.dropped, { multiVenue: 1, permanent: 1, nonPresencial: 1, unmappedTown: 1 });
+});
+
+test("readGencat caps paging and keeps earlier rows after a later fetch fails", async () => {
+  const { readGencat } = await import("./lib.mjs");
+  const full = JSON.stringify(Array(1000).fill(gencatRow("1")));
+  const offsets = [];
+  const capped = await readGencat(async url => {
+    offsets.push(new URL(url).searchParams.get("$offset"));
+    return full;
+  }, gencatSource, gencatWindow);
+  assert.deepEqual(offsets, ["0", "1000", "2000", "3000", "4000"]);
+  assert.equal(capped.length, 1);
+  const partial = await readGencat(async url => {
+    if (new URL(url).searchParams.get("$offset") !== "0") throw new Error("unavailable");
+    return full;
+  }, gencatSource, gencatWindow);
+  assert.equal(partial.length, 1);
+  assert.equal(partial.pageError, "unavailable");
+  await assert.rejects(readGencat(async () => { throw new Error("unavailable"); }, gencatSource, gencatWindow), /unavailable/);
+});
+
+test("readGencat throws on malformed JSON and non-array responses", async () => {
+  const { readGencat } = await import("./lib.mjs");
+  await assert.rejects(readGencat(async () => "<html></html>", gencatSource, gencatWindow), SyntaxError);
+  await assert.rejects(readGencat(async () => '{"error":true}', gencatSource, gencatWindow), /array/);
+  const full = JSON.stringify(Array(1000).fill(gencatRow("1")));
+  await assert.rejects(readGencat(async url => new URL(url).searchParams.get("$offset") === "0" ? full : "{}", gencatSource, gencatWindow), /array/);
+});
+
 test("decodeEntities handles numeric and accented named entities", () => {
   assert.equal(decodeEntities("Variet&eacute;s &#101;&#64;x &amp; Pla&ccedil;a"), "Varietés e@x & Plaça");
   // Out of Unicode's range: left as written instead of throwing.
