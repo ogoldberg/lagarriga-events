@@ -1,8 +1,14 @@
 // POST /api/submit. Accepted suggestions wait in a private store for the daily ingester.
+// A resend with the same idempotency id from the same IP replaces the stored record when the
+// event fields changed (the visitor edited the form after a timeout), so the latest request wins;
+// a resend with the same fields records its receipt time, so an earlier request cannot win later.
 import { randomBytes } from "node:crypto";
 import { checkBotId } from "botid/server";
-import { list, put } from "@vercel/blob";
-import { addDays, IDEMPOTENCY_ID, sha256, submissionPath, SUBMISSIONS_PREFIX, todayMadrid } from "../ingest/lib.mjs";
+import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
+import {
+  addDays, IDEMPOTENCY_ID, sameSubmittedEvent, sha256, SUBMISSION_EVENT_FIELDS as EVENT_FIELDS, submissionPath,
+  SUBMISSIONS_PREFIX, todayMadrid,
+} from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
 export const submissionTowns = [
@@ -38,6 +44,7 @@ const errors = {
   ipCap: [429, "Daily submission limit reached. Try tomorrow.", "Has arribat al límit diari de propostes. Torna-ho a provar demà.", "Has alcanzado el límite diario de propuestas. Vuelve a intentarlo mañana."],
   pending: [503, "too many pending submissions, try later", "Hi ha massa propostes pendents. Torna-ho a provar més tard.", "Hay demasiadas propuestas pendientes. Vuelve a intentarlo más tarde."],
   config: [500, "submissions are not configured", "submissions are not configured", "submissions are not configured"],
+  conflict: [409, "This form was sent twice at the same moment with different details. Reload the page and check your event before sending again.", "Aquest formulari s’ha enviat dues vegades al mateix moment amb dades diferents. Torna a carregar la pàgina i revisa l’activitat abans de tornar-la a enviar.", "Este formulario se ha enviado dos veces en el mismo momento con datos distintos. Vuelve a cargar la página y revisa la actividad antes de enviarla de nuevo."],
   unavailable: [503, "Submissions are temporarily unavailable. Try again later.", "Ara mateix no es poden enviar propostes. Torna-ho a provar més tard.", "Ahora mismo no se pueden enviar propuestas. Vuelve a intentarlo más tarde."],
 };
 
@@ -59,7 +66,7 @@ async function readJson(req) {
 
 function eventFields(body, today) {
   const values = {};
-  for (const key of ["title", "date", "timeStart", "timeEnd", "town", "venue", "description", "link"]) {
+  for (const key of EVENT_FIELDS) {
     if (body[key] != null && typeof body[key] !== "string") return { error: "body" };
     const text = body[key] || "";
     values[key] = (key === "description" ? text.replace(/[\r\n\t]+/g, " ") : text)
@@ -105,6 +112,60 @@ async function queueStatus(pathname, ipHash, today, token) {
   return null;
 }
 
+const newId = now => `sub-${todayMadrid(now).replaceAll("-", "")}-${randomBytes(4).toString("hex")}`;
+
+// The record already stored under this IP and idempotency id. Same event fields: keep the record
+// (id, revises, fields) and only advance its receipt order (updatedAt) to this request's. Different:
+// overwrite it with the new fields under a new id, keeping receivedAt and listing the earlier ids in
+// `revises`. The ingester may already have read (or even published) the earlier version, whose
+// calendar source is submission:<old id>; the new id makes the edit a submission of its own that is
+// drafted and reviewed again, and lets the ingester's cleanup tell the edit from the version it read.
+// This replaces one pending record, so it does not count against the per-IP or pending caps.
+//
+// Requests are ordered by the time the server received them (`now`, taken when the handler starts,
+// before the body is read or BotID is awaited), which every stored version
+// records (updatedAt, or receivedAt for the first one). A request received before the stored version
+// (an original create that stalled while a later edit was stored and acknowledged) changes nothing.
+// A request received in the same millisecond as the stored version, with different fields, has an
+// ambiguous order: it changes nothing and gets a 409 (ReceiptConflict), so a version already stored
+// and acknowledged is never silently replaced.
+// The write is conditional on the version read (its etag); if another request wrote in between,
+// read again and compare with that one.
+class ReceiptConflict extends Error {}
+
+async function replaceIfEdited(pathname, values, lang, now, token) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const result = await get(pathname, { access: "private", useCache: false, token });
+    if (!result || result.statusCode !== 200 || !result.stream || !result.blob?.etag)
+      throw new Error(`could not read ${pathname}`);
+    const stored = JSON.parse(await new Response(result.stream).text());
+    const storedAt = Date.parse(stored.updatedAt ?? stored.receivedAt);
+    if (!(storedAt <= now.getTime())) return;
+    const same = sameSubmittedEvent(stored, values);
+    if (storedAt === now.getTime()) {
+      if (same) return;
+      throw new ReceiptConflict(`${pathname} holds other fields received at the same millisecond`);
+    }
+    const { id, receivedAt, ipHash, idempotencyId } = stored;
+    const revises = [...(Array.isArray(stored.revises) ? stored.revises : []), id];
+    // Same fields: the same submission (id, history, language) re-stamped with this receipt time, so
+    // a request received before this one and still in flight cannot replace it afterwards.
+    const submission = same
+      ? { ...stored, updatedAt: now.toISOString() }
+      : { id: newId(now), revises, receivedAt, ipHash, lang, idempotencyId, ...values, updatedAt: now.toISOString() };
+    try {
+      await put(pathname, JSON.stringify(submission), {
+        access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true,
+        ifMatch: result.blob.etag, token,
+      });
+      return;
+    } catch (err) {
+      if (!(err instanceof BlobPreconditionFailedError)) throw err;
+    }
+  }
+  throw new Error(`${pathname} kept changing while it was being replaced`);
+}
+
 function json(body, status = 200) {
   const headers = { "Cache-Control": "no-store" };
   if (status === 405) headers.Allow = "POST";
@@ -112,6 +173,10 @@ function json(body, status = 200) {
 }
 
 async function submit(req) {
+  // The receipt time orders this request against others with the same id (see replaceIfEdited).
+  // Take it before any await, so a request that stalls in BotID or while its body is read is not
+  // treated as newer than an edit stored in the meantime.
+  const now = new Date();
   const language = (req.headers.get("accept-language") || "").slice(0, 2).toLowerCase();
   const fail = key => {
     const [status, ...messages] = errors[key];
@@ -135,7 +200,6 @@ async function submit(req) {
     if (bot.isBot) return fail("bot");
     if (body.website != null && body.website !== "") return json({ ok: true });
 
-    const now = new Date();
     const t = typeof body.t === "string" && /^\d+$/.test(body.t) ? Number(body.t) : body.t;
     const age = now.getTime() - t;
     if (!Number.isSafeInteger(t) || age < 3000 || age > 864e5) return fail("timing");
@@ -148,14 +212,15 @@ async function submit(req) {
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
     const ipHash = sha256(salt + ip).slice(0, 12);
     const pathname = submissionPath(ipHash, idempotencyId);
+    const lang = LANGS.includes(body.lang) ? body.lang : LANGS.includes(language) ? language : "en";
     const status = await queueStatus(pathname, ipHash, today, token);
-    if (status === "saved") return json({ ok: true });
+    if (status === "saved") {
+      await replaceIfEdited(pathname, fields.values, lang, now, token);
+      return json({ ok: true });
+    }
     if (status) return fail(status);
 
-    const random = randomBytes(4).toString("hex");
-    const id = `sub-${today.replaceAll("-", "")}-${random}`;
-    const lang = LANGS.includes(body.lang) ? body.lang : LANGS.includes(language) ? language : "en";
-    const submission = { id, receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
+    const submission = { id: newId(now), receivedAt: now.toISOString(), ipHash, lang, idempotencyId, ...fields.values };
     try {
       await put(pathname, JSON.stringify(submission), {
         access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: false, token,
@@ -164,10 +229,11 @@ async function submit(req) {
       // Another request may have stored the same id since the queue was listed.
       const { blobs } = await list({ prefix: pathname, limit: 1, token });
       if (!blobs.some(blob => blob.pathname === pathname)) throw err;
+      await replaceIfEdited(pathname, fields.values, lang, now, token);
     }
     return json({ ok: true });
-  } catch {
-    return fail("unavailable");
+  } catch (err) {
+    return fail(err instanceof ReceiptConflict ? "conflict" : "unavailable");
   }
 }
 

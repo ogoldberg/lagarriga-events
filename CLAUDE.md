@@ -11,9 +11,9 @@ adds town-hall events and approved visitor submissions to that calendar.
 - `npm install` once.
 - Tests: `npm test` (runs the suites in `test/` and `ingest/`). One test: `node --test --test-name-pattern "<name>" <file>`.
 - Local site: `portless lagarriga-events sh -c 'npm run build && npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
-- Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
+- Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>-<random>/`, git-ignored; `node ingest/gate.mjs new-run` allocates one).
 - Submissions: `node ingest/submissions.mjs pull <runDir> [--max N]` and `node ingest/submissions.mjs done <runDir>`.
-- Gate: `node ingest/gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]`.
+- Gate: `node ingest/gate.mjs check|fingerprint|publish-list|may-send|record|record-failed|unresolved|summary <runDir> [id]`.
 - Deploy (no Git integration; pushing does not deploy): `vercel deploy --prod --scope oren-goldbergs-projects-c0a37bd5`,
   then `vercel cache purge --type cdn --yes --scope oren-goldbergs-projects-c0a37bd5` (the cached API answer survives a redeploy).
   Never use the `workitlabs` team.
@@ -34,12 +34,19 @@ adds town-hall events and approved visitor submissions to that calendar.
 - `ingest/`: daily ingester, run as a cloud scheduled Claude task that follows `ingest/RUN.md`.
   `collect.mjs` reads `sources.json` (Diputació de Barcelona agenda RSS `/rss/12`, one iCal), drops events
   already on the calendar (by `sourceKey`: host + DIBA numeric page id) or in the skip ledger, fetches pages.
-  `submissions.mjs pull` appends private suggestions to that run. `submissions.mjs done` removes suggestions
-  with an add or skip draft after the publish step.
+  `submissions.mjs pull` appends private suggestions to that run (expired ones are deleted). `submissions.mjs done`
+  removes suggestions after the publish step that were published (for their current approved draft), skipped
+  or rejected. A suggestion is never deleted because of another one's state: held duplicates (`held.json`)
+  and copies sent from another IP stay pending (rule at the top of `ingest/submissions.mjs`).
   Drafter sub-agents (`DRAFTER.md`) write `drafts/<id>.json`; separate fresh reviewer sub-agents (`REVIEWER.md`)
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar
-  connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`).
+  connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`),
+  and so do issued-but-unreconciled creates (`issued.json`, via `skips.sh issued-load|issued-save`, each run's copy
+  in its run dir): `publish-list` lists nothing while any is unresolved (`gate.mjs unresolved`); `issued-save` is
+  refused if the branch moved since `issued-load`; each create needs `gate.mjs may-send` first (this run's
+  reservation on the saved ledger, within 2 h of issue); `record-failed` only accepts a failure 12 h after issue.
+  A candidate with the source and start time of a recorded or listed create is held, whatever its id or title.
 
 ## Keep as is
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.

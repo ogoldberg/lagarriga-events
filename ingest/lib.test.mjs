@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readRssPages, sameEvent } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, sameEvent, formKeyOf } from "./lib.mjs";
 
 test("duplicate drafts compare normalized titles on the same start date", () => {
   const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
   const show = draft("Winter Show | Espectacle d’hivern | Espectáculo de invierno");
   assert.equal(sameEvent(show, show), true);
   assert.equal(sameEvent(show, draft("Another Name | ESPECTACLE D'HÍVERN! | Otro nombre", "2026-12-12T17:00:00")), true);
-  assert.equal(sameEvent(show, draft("Winter Show at the Theatre | Altres paraules | Otro nombre")), true);
+  // Two words are too few for containment alone ("Winter Show" vs "Winter Show at the Theatre").
+  assert.equal(sameEvent(show, draft("Winter Show at the Theatre | Altres paraules | Otro nombre")), false);
+  assert.equal(sameEvent(show, draft("Another | Espectacle d’hivern 2026 | Otro nombre")), true);
   assert.equal(sameEvent(
     draft("Orchestra presents winter songs | Una cosa | Otra cosa"),
     draft("Songs orchestra presents traditional winter | Un títol | Un título"),
@@ -18,6 +20,41 @@ test("duplicate drafts compare normalized titles on the same start date", () => 
   ), false);
   assert.equal(sameEvent(show, draft("Spring Concert | Concert de primavera | Concierto de primavera")), false);
   assert.equal(sameEvent(show, draft(show.summary, "2026-12-13")), false);
+});
+
+test("a title contained in another is the same event only when it is long enough", () => {
+  const draft = (summary, startTime = "2026-12-20T18:00:00") => ({ summary, startTime });
+  assert.equal(sameEvent(draft("Concert | Concert | Concierto"),
+    draft("Christmas Concert | Concert de Nadal | Concierto de Navidad")), false);
+  assert.equal(sameEvent(draft("Christmas Concert | Concert de Nadal | Concierto de Navidad"),
+    draft("Concert | Concert | Concierto")), false);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadal 2026 | Mercado")), true);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal 2026 | Feria"),
+    draft("Market | Fira de Nadal | Mercado")), true);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | FIRA DE NADAL de la Garriga, 2026 | Mercado")), false);
+  assert.equal(sameEvent(draft("Fair | Fira de Nàdal! | Feria"),
+    draft("Market | fira-de-nadal 2026 | Mercado")), true);
+  assert.equal(sameEvent(draft("Concert | Concert | Concierto"), draft("Concert | Concert | Concierto")), true);
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Firal de Nadal 2026 | Mercado")), false);
+});
+
+test("title containment boundaries: at least 3 words, at least 60% of the longer title, whole words", () => {
+  const draft = (summary, startTime = "2026-12-20T18:00:00") => ({ summary, startTime });
+  // 2 of 3 words: enough share, too few words.
+  assert.equal(sameEvent(draft("Nativity | Pessebre vivent | Belén"),
+    draft("Living scene | Pessebre vivent 2026 | Escena")), false);
+  // 3 of 5 words: exactly 60%.
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadal la Garriga | Mercado")), true);
+  // 3 of 6 words: 50%, below the threshold.
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadal la Garriga 2026 | Mercado")), false);
+  // "Nadal" is not the word "Nadalenc".
+  assert.equal(sameEvent(draft("Fair | Fira de Nadal | Feria"),
+    draft("Market | Fira de Nadalenc 2026 | Mercado")), false);
 });
 
 const RSS = `<rss><channel>
@@ -235,4 +272,152 @@ test("checkDraft enforces the submission id, optional link, town, date and midni
   const withWeb = { ...d, description: d.description.replace("[links]\n", `[links]\nweb: ${link}\n`) };
   assert.match(problems(withWeb), /web must be omitted/);
   assert.equal(problems(withWeb, { ...c, url: link }), "");
+});
+
+test("sessions with distinct explicit start times on one day are different events, whatever their titles", () => {
+  const a = {
+    summary: "Winter Concert | Concert d’hivern | Concierto de invierno", location: "Auditori Municipal, La Garriga",
+    allDay: false, startTime: "2026-12-12T10:00:00", endTime: "2026-12-12T11:00:00",
+  };
+  assert.equal(sameEvent(a, { ...a, startTime: "2026-12-12T18:00:00", endTime: "2026-12-12T19:00:00" }), false);
+  // A recorded publication keeps only the summary and start time.
+  assert.equal(sameEvent({ summary: a.summary, startTime: "2026-12-12T18:00:00" }, a), false);
+  assert.equal(sameEvent(a, { ...a, endTime: "2026-12-12T12:00:00" }), true);
+  // An all-day entry has no explicit time: the title decides.
+  assert.equal(sameEvent(a, { ...a, allDay: true, startTime: "2026-12-12", endTime: "2026-12-13" }), true);
+});
+
+test("checkDraft refuses a submission whose revised earlier version is already on the calendar on any day", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const earlier = "sub-20261211-00000001";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { revises: [earlier] },
+    date: { dateStart: "2026-12-13", timeStart: "18:00", dateEnd: "2026-12-13", timeEnd: null },
+    sameDayOnCalendar: [], revisedOnCalendar: [{ day: "2026-12-12", title: "Concert", location: "Auditori", source: `submission:${earlier}` }],
+  };
+  const d = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:${id}\nadded: ${today}`,
+    startTime: "2026-12-13T18:00:00", endTime: "2026-12-13T18:00:00", allDay: false,
+  };
+  assert.match(checkDraft(d, c, today).join("\n"), new RegExp(`earlier version.*submission:${earlier}.*2026-12-12`));
+  assert.deepEqual(checkDraft(d, { ...c, revisedOnCalendar: [] }, today), []);
+});
+
+test("readCalendar indexes submission sources outside the listing's date window", async (t) => {
+  const src = "submission:sub-20261211-00000001";
+  t.mock.method(globalThis, "fetch", async () => new Response([
+    "BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:past", "DTSTART:20261211T170000Z", "DTEND:20261211T180000Z", "SUMMARY:Concert",
+    "LOCATION:Hall\\, La Garriga", `DESCRIPTION:[en]\\nA concert.\\n[meta]\\nsource: ${src}`, "END:VEVENT",
+    "BEGIN:VEVENT", "UID:far", "DTSTART;VALUE=DATE:20280101", "DTEND;VALUE=DATE:20280102", "SUMMARY:Far",
+    "DESCRIPTION:[meta]\\nsource: submission:sub-20261211-00000002", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:gone", "DTSTART;VALUE=DATE:20261201", "STATUS:CANCELLED", "SUMMARY:Gone",
+    "DESCRIPTION:[meta]\\nsource: submission:sub-20261211-00000003", "END:VEVENT",
+    "END:VCALENDAR", "",
+  ].join("\r\n")));
+  // Three days later the listing window no longer holds the event, but the feed still does.
+  const { existing, byDay, bySource } = await readCalendar("2026-12-14", { daysAhead: 366, maxPerSeries: 10000 });
+  assert.equal(existing.length, 0);
+  assert.equal(byDay.size, 0);
+  assert.deepEqual(bySource.get(src), [{ day: "2026-12-11", title: "Concert", location: "Hall, La Garriga", source: src }]);
+  assert.equal(bySource.get("submission:sub-20261211-00000002")?.[0].day, "2028-01-01");
+  assert.equal(bySource.has("submission:sub-20261211-00000003"), false);
+});
+
+test("checkDraft refuses [meta] with more than one source, so approval and the calendar index read the same one", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { id },
+    date: { dateStart: today, timeStart: "18:00", dateEnd: today, timeEnd: null } };
+  const meta = lines => ({
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\n${lines.join("\n")}\nadded: ${today}`,
+    startTime: today + "T18:00:00", endTime: today + "T18:00:00", allDay: false,
+  });
+  assert.deepEqual(checkDraft(meta([`source: submission:${id}`]), c, today), []);
+  for (const lines of [
+    ["source: https://example.org/other", `source: submission:${id}`],
+    [`source: submission:${id}`, `source: submission:${id}`],
+    ["source:https://example.org/other", `source: submission:${id}`],
+    // The right source first, then a second one the [meta] parser's lowercase keys would not see.
+    [`source: submission:${id}`, "SOURCE: https://example.org/other"],
+  ]) assert.match(checkDraft(meta(lines), c, today).join("\n"), /source/, lines.join(" / "));
+  assert.match(checkDraft(meta([`source: submission:${id}`, `added: ${today}`]), c, today).join("\n"), /added.*twice/);
+});
+
+test("checkDraft requires a submission's form key, the link between copies of one form sent from several IPs", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { id, idempotencyId: "form-key-1" },
+    date: { dateStart: today, timeStart: "18:00", dateEnd: today, timeEnd: null } };
+  const form = formKeyOf("form-key-1");
+  assert.match(form, /^[a-f0-9]{16}$/);
+  assert.notEqual(form, formKeyOf("form-key-2"));
+  const draft = extra => ({
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n[meta]\nsource: submission:${id}\n${extra}added: ${today}`,
+    startTime: today + "T18:00:00", endTime: today + "T18:00:00", allDay: false,
+  });
+  assert.deepEqual(checkDraft(draft(`form: ${form}\n`), c, today), []);
+  assert.match(checkDraft(draft(""), c, today).join("\n"), new RegExp(`form must be ${form}`));
+  assert.match(checkDraft(draft(`form: ${formKeyOf("form-key-2")}\n`), c, today).join("\n"), /form must be/);
+  // A submission without an idempotency id, and a town-hall event, carry no form key.
+  const legacy = { ...c, submission: { id } };
+  assert.deepEqual(checkDraft(draft(""), legacy, today), []);
+  assert.match(checkDraft(draft(`form: ${form}\n`), legacy, today).join("\n"), /form must be omitted/);
+  // An indented [meta] header makes the calendar index read the whole description, so it would take an
+  // earlier form line in another block; the draft is refused even though its source and [meta] form match.
+  const indented = earlier => ({ ...draft(`form: ${form}\n`),
+    description: draft(`form: ${form}\n`).description.replace("[en]\nA concert.\n", `[en]\nA concert.\n${earlier}`).replace("\n[meta]\n", "\n  [meta]\n") });
+  assert.deepEqual(checkDraft(indented(""), c, today), []);
+  assert.match(checkDraft(indented(`form: ${formKeyOf("form-key-2")}\n`), c, today).join("\n"), /form must be/);
+});
+
+test("readCalendar indexes calendar events by their submission form key", async (t) => {
+  const form = formKeyOf("shared-key");
+  t.mock.method(globalThis, "fetch", async () => new Response([
+    "BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:a", "DTSTART;VALUE=DATE:20261212", "DTEND;VALUE=DATE:20261213", "SUMMARY:Concert",
+    `DESCRIPTION:[en]\\nA concert.\\n[meta]\\nsource: submission:sub-20261211-00000001\\nform: ${form}`, "END:VEVENT",
+    "END:VCALENDAR", "",
+  ].join("\r\n")));
+  const { byForm } = await readCalendar("2026-12-11", { daysAhead: 366, maxPerSeries: 10000 });
+  assert.deepEqual(byForm.get(form), [{ day: "2026-12-12", title: "Concert", location: "", source: "submission:sub-20261211-00000001" }]);
+});
+
+test("checkDraft refuses a [meta] source the calendar index would read differently (indented header, other source line earlier)", () => {
+  const today = "2026-12-11";
+  const id = "sub-20261211-abcd1234";
+  const c = { id, kind: "submission", town: "La Garriga", url: null, submission: { id },
+    date: { dateStart: today, timeStart: "18:00", dateEnd: today, timeEnd: null } };
+  const draft = {
+    summary: "Concert | Concert | Concierto", location: "Auditori Municipal, La Garriga",
+    description: `[en]\nA concert.\nsource: https://example.org/other\n[ca]\nUn concert.\n[es]\nUn concierto.\n[links]\n  [meta]\nsource: submission:${id}\nadded: ${today}`,
+    startTime: today + "T18:00:00", endTime: today + "T18:00:00", allDay: false,
+  };
+  assert.match(checkDraft(draft, c, today).join("\n"), /source must be one value/);
+});
+
+// Round 12: what the calendar index reads must agree with the draft even when the draft should carry no form key.
+test("checkDraft refuses a town-hall draft whose stray form line the calendar index would read (index to draft)", async (t) => {
+  const stray = formKeyOf("someone-elses-form");
+  // An indented [meta] header: the index reads the whole description and takes the form line in [en].
+  const draft = { ...good(), description: good().description
+    .replace("Price not published.", `Price not published.\nform: ${stray}`).replace("\n[meta]\n", "\n  [meta]\n") };
+  // A form line in [en] under a proper [meta] header is not read by the index, and is accepted as text.
+  const plain = { ...good(), description: good().description.replace("Price not published.", `Price not published.\nform: ${stray}`) };
+  const ics = ev => ev.description.replace(/\\/g, "\\\\").replace(/[;,]/g, m => `\\${m}`).replace(/\n/g, "\\n");
+  const feed = ev => ["BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:a", "DTSTART;TZID=Europe/Madrid:20261212T170000", "DTEND;TZID=Europe/Madrid:20261212T180000",
+    "SUMMARY:Variety Show", `DESCRIPTION:${ics(ev)}`, "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  for (const [ev, indexed] of [[draft, true], [plain, false], [good(), false]]) {
+    t.mock.method(globalThis, "fetch", async () => new Response(feed(ev)));
+    const { byForm } = await readCalendar(TODAY, { daysAhead: 366, maxPerSeries: 10000 });
+    t.mock.restoreAll();
+    assert.equal(byForm.has(stray), indexed, ev.description);
+    const problems = checkDraft(ev, cand, TODAY).join("\n");
+    if (indexed) assert.match(problems, /form must be omitted/);
+    else assert.doesNotMatch(problems, /form/);
+  }
 });

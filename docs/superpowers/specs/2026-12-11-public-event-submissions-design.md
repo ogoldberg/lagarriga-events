@@ -76,14 +76,25 @@ Validation, in this order; each failure returns 4xx JSON `{error: "<message>"}`:
    today (Europe/Madrid) to +365 days; times `HH:MM`; end after start when both given; town is one of
    the canonical towns; link is one http(s) URL; description has at most 3 URLs in total).
 6. List pending blobs. At `submissions/<iphash12>/<idempotencyId>.json`, an existing record returns
-   200. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
+   200. If its event fields (title, date, timeStart, timeEnd, town, venue, description, link) differ
+   from the request's (the visitor edited the form after a timeout), the record is overwritten with
+   the new fields under a new `id`, keeping `receivedAt`, listing the earlier ids in `revises` and
+   setting `updatedAt`. The new id makes the edit a submission of its own that the ingester drafts
+   and reviews again. Requests are ordered by the time the server received them, taken when the
+   handler starts, before it reads the body or awaits BotID: a request received
+   before the stored version (its `updatedAt`, else `receivedAt`) changes nothing and returns 200, as
+   does an identical resend. A request with different fields received in the same millisecond as the
+   stored version has an ambiguous order: it changes nothing and returns 409. The overwrite is conditional on the ETag read (`ifMatch`); if another
+   request wrote in between, the record is read and compared again. This replace does not count
+   against the caps below. The hash is the first 12 hex characters of SHA-256 over `SUBMIT_SALT` and the client IP
    (the first `x-forwarded-for` entry). At five pending blobs for the same IP hash uploaded on the
    current Madrid day, return 429. At 200 pending blobs across all IPs, return 503. Legacy dated
    pathnames count toward both limits.
 7. Store with `@vercel/blob` `put(..., {access: "private", contentType: "application/json",
    addRandomSuffix: false})`: `{id, receivedAt, ipHash, lang, title, date, timeStart, timeEnd, town,
    venue, description, link, idempotencyId}`. `id` = `sub-<YYYYMMDD>-<8 hex random>`. Store without
-   overwriting so concurrent retries of the same request keep one record.
+   overwriting so concurrent retries of the same request keep one record (`allowOverwrite: true` is
+   used only for the replace in step 6).
 8. Respond 200 `{ok: true}`.
 - Missing `BLOB_READ_WRITE_TOKEN` or `SUBMIT_SALT` -> 500 `{error: "submissions are not configured"}`.
   No fallback storage.
@@ -106,13 +117,32 @@ become visible. BotID and the three-second minimum form age curb incoming traffi
     fetch it like collect.mjs does (`pageText`/`pageError`). `sameDayOnCalendar` built the same way as
     collect.mjs (factor the shared calendar-reading code into lib.mjs rather than duplicating it).
     `sameDayInRun` contains the titles, locations and URLs of the other candidates starting that day.
-    The pull deletes past submissions and later records with a duplicate idempotency ID. It reports
-    malformed records by pathname and continues with valid records.
+    The pull deletes past submissions only; a copy with the same idempotency ID at another pathname
+    (sent from another IP) is staged like any submission, never deleted because of another record.
+    When a later pull finds a new version at a pathname already staged in the run, the superseded
+    candidate and its draft and review leave the run; a Calendar receipt for a version `publish-list`
+    already listed is still recorded (`gate.mjs record` checks `listed.json`, not the candidates), and
+    publish-list then refuses the revision. Each delete is conditional on the ETag it read;
+    a record the visitor changed since that read stays pending. It reports malformed records by pathname and continues with valid records.
     Missing `BLOB_READ_WRITE_TOKEN` -> exit 1 with a clear message; RUN.md treats that like a failed
     source (report it, carry on with town-hall candidates).
-  - `done <RUN>`: deletes the Blob file of every submission candidate that has a draft (add or skip,
-    permanent or not). Submissions are processed once.
-- Draft format for a submission: `[meta] source: submission:<id>`; `[links] web: <link>` only when a
+  - `done <RUN>`: deletes the Blob file of every submission candidate that was published (its
+    `published.json` entry carries the fingerprint of the draft sent to Calendar, passed from the
+    `publish-list` entry to `gate.mjs record`, and that equals its currently approved draft), has a skip
+    draft, or has an add draft the reviewer rejected (a `REJECT` review whose fingerprint matches the
+    current draft). No deletion is authorized by another Blob's state: an approved draft that
+    `gate.mjs publish-list` held back as a duplicate (`RUN/held.json`, used by the summary) stays
+    pending and expires with its date, and so does a same-run duplicate the drafter deferred (a `hold`
+    draft) or the reviewer deferred (a `HOLD` review): the next run finds the preferred event on the
+    calendar and skips it, or drafts it again if the preferred one was not published. Everything else stays pending for the next run: an approved
+    submission that was not published, one with no draft or review yet, a draft that fails the format check or
+    whose review is for another version, and one whose draft or review file is present but unreadable
+    or invalid (JSON `null`, a draft without a valid decision, an add draft without an event object, a
+    review without an `APPROVE`, `REJECT` or `HOLD` verdict). A missing file is not an error; an invalid one is
+    an error that names the file, and cleanup continues with the other candidates.
+- Draft format for a submission: `[meta] source: submission:<id>` (exactly one source line), then
+  `form: <formKey>` when the record has an idempotency id (a hash of it, shared by copies of one form
+  sent from several IPs, so an edited copy finds a published twin on the calendar); `[links] web: <link>` only when a
   link was given (no `web` line otherwise; the `[links]` block may then be empty). `checkDraft` must
   accept this for `kind: "submission"` candidates: source must equal `submission:<id>`, start date must
   equal `date.dateStart`, start time must equal `date.timeStart` when given, location must end with the

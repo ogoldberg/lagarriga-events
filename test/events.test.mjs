@@ -131,3 +131,31 @@ END:VEVENT`;
   assert.ok(out.length > 0);
   for (const e of out) assert.equal(e.series, null);
 });
+
+test("a series keeps only UTC or Europe/Madrid as its zone, even when the feed defines another", () => {
+  const custom = `BEGIN:VTIMEZONE
+TZID:Custom/Zone
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+TZNAME:CZ
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE`;
+  const series = (uid, tzid) => `BEGIN:VEVENT
+UID:${uid}
+DTSTART;TZID=${tzid}:20261214T190000
+DTEND;TZID=${tzid}:20261214T200000
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Talks | Xerrades | Charlas
+END:VEVENT`;
+  const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", TZ, custom,
+    series("custom@test", "Custom/Zone"), series("madrid@test", "Europe/Madrid"), "END:VCALENDAR"].join("\r\n");
+  const out = parseIcs(text, now);
+  const customOut = out.filter((e) => e.seriesId === "custom@test");
+  assert.equal(customOut.length, 3);
+  for (const e of customOut) assert.equal(e.series, null);
+  const madrid = out.filter((e) => e.seriesId === "madrid@test");
+  assert.equal(madrid.length, 3);
+  for (const e of madrid) assert.equal(e.series.tzid, "Europe/Madrid");
+});

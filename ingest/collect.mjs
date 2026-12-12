@@ -8,13 +8,14 @@
 // --skips names a JSON file of occurrence keys ("<sourceKey>|<date>[|<HH:MM>]") the
 // drafter already judged not to belong on the calendar (gate.mjs summary writes new
 // ones; a day key also covers every session that day). Writes DIR/candidates.json
-// (default DIR: ingest/work/<today>-<HHMMSS>, new for every run; an existing run
-// directory is refused). Exits 1 if the calendar itself cannot be read, since
-// without it duplicates cannot be ruled out.
+// (DIR: the run directory `gate.mjs new-run` allocated; by default a new one under
+// ingest/work; a directory that already holds candidates.json is refused, atomically).
+// Exits 1 if the calendar itself cannot be read, since without it duplicates cannot
+// be ruled out.
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { TZ, todayMadrid, addDays, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar } from "./lib.mjs";
+import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
@@ -28,8 +29,8 @@ const opt = (name, def) => {
 };
 const today = todayMadrid();
 const maxCandidates = Number(opt("--max", 30));
-const clock = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date()).replaceAll(":", "");
-const outDir = path.resolve(opt("--out", path.join(HERE, "work", `${today}-${clock}`)));
+const outArg = opt("--out", null);
+let outDir = outArg && path.resolve(outArg);
 const to = addDays(today, WINDOW_DAYS);
 const skipsFile = opt("--skips", null);
 
@@ -39,6 +40,7 @@ async function readSource(src) {
 }
 
 async function main() {
+  if (!outDir) outDir = await newRunDir(path.join(HERE, "work"));
   if (await access(path.join(outDir, "candidates.json")).then(() => true, () => false))
     throw new Error(`${outDir} already holds a run; give another --out`);
   const { sources } = JSON.parse(await readFile(path.join(HERE, "sources.json"), "utf8"));
@@ -104,7 +106,8 @@ async function main() {
 
   report.candidates = picked.length;
   await mkdir(outDir, { recursive: true });
-  await writeFile(path.join(outDir, "candidates.json"), JSON.stringify({ report, candidates: picked }, null, 2));
+  // "wx": fails if another collect wrote this run directory meanwhile.
+  await writeFile(path.join(outDir, "candidates.json"), JSON.stringify({ report, candidates: picked }, null, 2), { flag: "wx" });
   // One file per candidate, for the drafter and reviewer sub-agents.
   await mkdir(path.join(outDir, "candidates"), { recursive: true });
   await mkdir(path.join(outDir, "drafts"), { recursive: true });
