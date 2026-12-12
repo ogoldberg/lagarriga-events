@@ -34,7 +34,7 @@ const opt = (name, def) => {
   return i >= 0 ? args[i + 1] : def;
 };
 const today = todayMadrid();
-const maxCandidates = Number(opt("--max", 30));
+const maxCandidates = Number(opt("--max", 100));
 const outArg = opt("--out", null);
 let outDir = outArg && path.resolve(outArg);
 const to = addDays(today, WINDOW_DAYS);
