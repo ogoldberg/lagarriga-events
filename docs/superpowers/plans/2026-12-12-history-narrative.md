@@ -167,12 +167,12 @@
 
 **Interfaces:**
 - `node scripts/build-history.mjs` (no flags): unchanged v1 build until Task 10.
-- `node scripts/build-history.mjs --narrative [--draft] [--out DIR]` builds from `history/narrative/` (shared sources and images from `history/content/`). `--draft` validates and renders only `progress.parts` in `progress.langs`, writes to `--out` (default `/tmp/history-draft`), and never writes to `public/`. Without `--draft`, `--narrative` writes `renderSite` output under `public/` (used in Task 10).
+- `node scripts/build-history.mjs --narrative [--draft] [--progress FILE] [--out DIR]` builds from `history/narrative/` (shared sources and images from `history/content/`). `--draft` validates and renders only `progress.parts` in `progress.langs`, writes to `--out` (default `/tmp/history-draft`), and never writes to `public/`. `--progress FILE` reads the parts and languages from FILE instead of `history/narrative/progress.json` (for checking a translation before it is committed). Without `--draft`, `--narrative` writes `renderSite` output under `public/` (used in Task 10).
 - `npm run history:draft` runs `--narrative --draft` and prints the output directory.
 - `vercel.json` rewrites, after the BotID rewrites and the existing `/history`: one explicit entry per part slug plus `sources`, each `/history/<slug>` to `/history/<slug>.html`. There is no wildcard, so `/history/img/*` is never rewritten.
 - `check-history-links.mjs` collects external links from every `.html` file under `public/history/` plus `public/history.html`.
 
-- [ ] **Step 1: Write the failing tests:** `vercel.json rewrites each part and sources, after BotID`, `no rewrite matches /history/img/x.jpg` (Review Focus 4: evaluate each rewrite's `source` against the path), `link checker reads every history page`, and `draft build writes only to --out` (run with a temp `--out` on the fixture and assert `public/` mtimes are unchanged).
+- [ ] **Step 1: Write the failing tests:** `vercel.json rewrites each part and sources, after BotID`, `no rewrite matches /history/img/x.jpg` (Review Focus 4: evaluate each rewrite's `source` against the path), `link checker reads every history page`, and `--progress FILE overrides progress.json`, and `draft build writes only to --out` (run with a temp `--out` on the fixture and assert `public/` mtimes are unchanged).
 - [ ] **Step 2: Run** `npm test`. Expected: FAIL.
 - [ ] **Step 3: Implement.** The vercel.json part entries may land before the pages exist: a rewrite to a missing file returns 404 on `main` only if `main` is deployed, and this branch is not merged until Task 10.
 - [ ] **Step 4: Run** `npm test`. Expected: PASS.
@@ -215,7 +215,7 @@ One sub-task (and PR) per part, in this order: `owners`, `resort`, `taken-back`,
 One sub-task per part plus the welcome page, each translating into both languages.
 
 - [ ] **Step 1:** Translate every block, title, teaser, opening, bridge and description. Each block keeps exactly the English notes, and narration keeps none. Catalan names stay Catalan.
-- [ ] **Step 2:** Add `"ca", "es"` to `progress.langs` only once every part is translated. Before that, check translated parts with a scratch progress file (`--progress` flag, or a temporary local edit that is not committed).
+- [ ] **Step 2:** Add `"ca", "es"` to `progress.langs` only once every part is translated. Before that, check translated parts with a scratch progress file passed as `--progress FILE` (Task 5).
 - [ ] **Step 3:** A fresh checker per language re-runs the claim check on the translation against the facts, and compares it with the English for added or dropped facts or tone. Reports go to `docs/history/verification/narrative-<page>-<lang>.md`.
 - [ ] **Step 4:** Run `npm run history:draft`. Expected: exit 0 with all parts and languages. Commit and open the PR.
 
