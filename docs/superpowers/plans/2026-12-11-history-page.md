@@ -18,7 +18,7 @@
 - Chapter anchors are the chapter ids, e.g. `/history#war`, identical in all languages.
 - Place and institution names stay in Catalan in every language (Balneari Blancafort, Teatre de la Natura).
 - No statement without a note; no note without a verified fact; no fact without an opened source and its verbatim passage.
-- Where sources disagree, the text says so and cites both (bombing deaths 13 vs 15, Blancafort founded 1840 vs 1875, Can Terrers end date). Raspall died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2); the Gran Enciclopedia Catalana's 1954 is an error and is not presented as a competing date.
+- Where sources disagree, the text says so and cites both (Blancafort founded 1840 vs 1875, Can Terrers end date). The bombing of 29 January 1939 killed 15 people (2024 municipal list, "Cost humà", PDF p. 1: 8 local, 7 from outside); the 2008 municipal programme's "un mínim de 13 morts" (PDF p. 2) and English Wikipedia's 13 are an earlier lower bound, not a competing count. Raspall died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2); the Gran Enciclopedia Catalana's 1954 is an error and is not presented as a competing date.
 - Lore the survey could not source stays out (Republican government in La Garriga, "Barri Rosa", la Doma retable "dated 1492").
 - War chapters name only people the town publicly commemorates; everyone else only in counts cited to the 2024 "Cost humà" list.
 - Online sources only. Wikipedia only when nothing better exists.
