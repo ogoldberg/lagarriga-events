@@ -22,10 +22,13 @@
 //                                                  refuses (exit 1) and the create stays unresolved: one in flight
 //                                                  may still land, so a lookup miss proves nothing yet
 //   node ingest/gate.mjs may-send <runDir> <id> <fingerprint>   exit 0 only if this run may call create_event for
-//                                                  that listed entry now: the saved ledger (re-read from the
-//                                                  remote) holds this run's reservation for exactly it, and it was
-//                                                  issued less than SEND_WINDOW_HOURS ago. Otherwise exit 1 and
-//                                                  say why; the entry stays unresolved (record nothing for it)
+//                                                  that listed entry now: the saved run lease (re-read from the
+//                                                  remote) is still this run's with more than SEND_WINDOW_HOURS
+//                                                  left, the saved ledger holds this run's reservation for exactly
+//                                                  it, and it was issued less than SEND_WINDOW_HOURS ago. Otherwise
+//                                                  exit 1 and say why; the entry stays unresolved (record nothing)
+//   node ingest/gate.mjs new-run [root]            create a new, unique run directory under root (default
+//                                                  ingest/work) and print its path
 //   node ingest/gate.mjs unresolved <runDir>       { run, id, fingerprint, summary, startTime, source, issuedAt,
 //                                                  failureFrom } for every create
 //                                                  publish-list issued, in this run or an earlier one, that has
@@ -45,6 +48,10 @@
 // an entry; record-failed only from SETTLE_HOURS after issuedAt, so a late success and a retry never
 // both reach the calendar. RUN.md loads it from and saves it to branch claude/ingest-state
 // (skips.sh), so an interrupted run's creates are reconciled before any later run issues anything.
+// One run at a time is the supported model: a run first takes the run lease on claude/ingest-state
+// (skips.sh lock-acquire) and stops if another run holds it. may-send also requires the lease to be this
+// run's still, with more than the send window left, so a run paused past its lease (taken over by a
+// later run) sends nothing; a takeover also moves the branch, which refuses the paused run's issued-save.
 // A saved reservation authorizes a create only through may-send, immediately before create_event: the
 // remote ledger must still hold this run's entry for that id and fingerprint, with the issue time this
 // list gave it, and the send window (SEND_WINDOW_HOURS from issuedAt) must be open. record-failed waits
@@ -79,7 +86,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { checkDraft, createArgs, draftFingerprint, sameEvent, sourceKey, sourceOf } from "./lib.mjs";
+import { checkDraft, createArgs, draftFingerprint, newRunDir, sameEvent, sourceKey, sourceOf } from "./lib.mjs";
 
 // A Calendar create issued this long ago has landed or failed for good; before that, an event missing
 // from the calendar may be a create still in flight. Shorter than the daily run interval, so the next
@@ -189,6 +196,7 @@ export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 const unresolvedOf = (listed, id) =>
   isObject(listed[id]) ? Object.entries(listed[id]).filter(([, v]) => !isObject(v) || !v.failed) : [];
 
+const SKIPS_SH = path.join(path.dirname(fileURLToPath(import.meta.url)), "skips.sh");
 const ledgerPath = dir => process.env.INGEST_ISSUED_LEDGER || path.join(dir, "issued.json");
 const ledgerKey = (run, id, fingerprint) => `${run}|${id}|${fingerprint}`;
 
@@ -208,7 +216,7 @@ async function savedLedger() {
   const scratch = await mkdtemp(path.join(tmpdir(), "issued-"));
   try {
     const file = path.join(scratch, "issued.json");
-    const r = spawnSync("bash", [path.join(path.dirname(fileURLToPath(import.meta.url)), "skips.sh"), "issued-load", file], { encoding: "utf8" });
+    const r = spawnSync("bash", [SKIPS_SH, "issued-load", file], { encoding: "utf8" });
     if (r.status !== 0) throw new Error(`cannot read the saved ledger: ${(r.stderr || r.error?.message || "").trim()}`);
     return validLedger("saved issued.json", JSON.parse(await readFile(file, "utf8")));
   } finally {
@@ -272,8 +280,12 @@ function issuedCreate(dir, ledger, listed, id, fingerprint) {
 
 async function main() {
   const [cmd, dirArg, id, extra, listedFingerprint] = process.argv.slice(2);
+  if (cmd === "new-run") {
+    console.log(await newRunDir(dirArg ? path.resolve(dirArg) : path.join(path.dirname(SKIPS_SH), "work")));
+    return;
+  }
   const dir = dirArg && path.resolve(dirArg);
-  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|record-failed|unresolved|summary <runDir> [id]");
+  if (!cmd || !dir) throw new Error("usage: gate.mjs check|fingerprint|publish-list|record|record-failed|may-send|unresolved|summary <runDir> [id] | new-run [root]");
   const { today, submissions, cands } = await load(dir);
   const cand = id ? cands.get(id) : null;
   // record and record-failed are authorized by listed.json alone: a later pull may have removed the candidate it issued
@@ -467,6 +479,11 @@ async function main() {
     if (!isObject(sent) || !isTime(sent.issuedAt)) refuse(`publish-list never listed it with fingerprint ${fingerprint} in this run`);
     if (sent.failed) refuse("its create is recorded as failed");
     if (published[id]?.fingerprint === fingerprint) refuse("it is already recorded as published");
+    // The run lease, re-read from the remote: still this run's, with more than the send window left, so
+    // no later run can have taken it over (and reconciled this create) before a create sent now lands.
+    const lease = spawnSync("bash", [SKIPS_SH, "lock-check", dir, String(SEND_WINDOW_HOURS * 3600)], { encoding: "utf8" });
+    if (lease.status !== 0)
+      refuse(`this run does not hold the run lease with more than ${SEND_WINDOW_HOURS} h left: ${(lease.stderr || lease.error?.message || "").trim()}`);
     let saved;
     try {
       saved = await savedLedger();

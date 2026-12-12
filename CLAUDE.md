@@ -11,7 +11,7 @@ adds town-hall events and approved visitor submissions to that calendar.
 - `npm install` once.
 - Tests: `npm test` (runs the suites in `test/` and `ingest/`). One test: `node --test --test-name-pattern "<name>" <file>`.
 - Local site: `portless lagarriga-events sh -c 'npm run build && npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
-- Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
+- Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>-<random>/`, git-ignored; `node ingest/gate.mjs new-run` allocates one).
 - Submissions: `node ingest/submissions.mjs pull <runDir> [--max N]` and `node ingest/submissions.mjs done <runDir>`.
 - Gate: `node ingest/gate.mjs check|fingerprint|publish-list|may-send|record|record-failed|unresolved|summary <runDir> [id]`.
 - Deploy (no Git integration; pushing does not deploy): `vercel deploy --prod --scope oren-goldbergs-projects-c0a37bd5`,

@@ -9,28 +9,55 @@ that pass the format check and were approved in exactly that form. Never add an 
 You orchestrate. Do not draft or review events yourself; sub-agents do that, each started fresh with
 the Agent tool. Work from the repository root.
 
+## One run at a time
+Only one ingest run may work at a time; two concurrent runs are not supported. A run lease on branch
+`claude/ingest-state` (`run-lock.json`: run name, run directory, a random token, acquiredAt,
+expiresAt) enforces this. `skips.sh lock-acquire RUN` takes it with a compare-and-swap git push: if
+another run holds a live lease, or another run changed the branch at the same moment (the push is
+refused), it exits 1 and this run stops at once, publishing nothing and releasing nothing. A lease is
+taken for 6 hours, far longer than a run takes; once it has expired, a later run may take it over
+(again by compare-and-swap). Every create is authorized by `gate.mjs may-send`, which re-reads the
+lease and refuses unless it is still this run's with more than the 2-hour send window left, so a run
+that paused past its lease sends nothing. A takeover also moves the branch, so the paused run's next
+`issued-save` is refused. Release the lease at the very end (step 6), and also whenever you stop the
+run early after acquiring it.
+
+What remains: a run paused between its last lease check (`may-send`) and the `create_event` call for
+longer than the send window could still create an event after another run took the lease over. That
+window is bounded by the send window and accepted.
+
 ## 1. Set up
+In this order: allocate the run directory, take the lease, load the ledgers, then read the calendar
+and collect.
 ```
 date
 npm ci
-bash ingest/skips.sh load /tmp/skips.json
-node ingest/collect.mjs --max 30 --skips /tmp/skips.json
+node ingest/gate.mjs new-run
 ```
-`skips.sh load` reads the saved skip ledger (branch `claude/ingest-state`); it starts empty only when
-that branch does not exist yet. `collect.mjs` prints a report and the run directory
-(`ingest/work/<today>-<HHMMSS>`, new for every run; call it RUN). If either fails, stop and report the
-error: nothing can be added safely. A source with an `error` in the report is skipped for this run.
-Mention it at the end. Then load the issued ledger into the run directory:
+`new-run` creates a new, empty run directory (`ingest/work/<today>-<HHMMSS>-<random>`; it never reuses
+one) and prints its path: call it RUN. Then take the lease:
 ```
+bash ingest/skips.sh lock-acquire RUN
+```
+If it exits non-zero, stop and report it (another run holds the lease, or the branch changed under
+it): do nothing else, and do not release. From here on, release the lease whenever you stop (step 6).
+Then load both ledgers, once each, here and never again during the run:
+```
+bash ingest/skips.sh load RUN/skips.json
 bash ingest/skips.sh issued-load RUN/issued.json
 ```
-It reads the issued ledger from the same branch: Calendar creates an earlier run issued and never
-reconciled (for example because it was interrupted). `gate.mjs` keeps this run's copy at
-`RUN/issued.json`; `issued-load` also writes `RUN/issued.json.base`, the branch commit it read, and
-every later `issued-save` is refused if the branch has moved since (another run saved in between).
-Both files are this run's own, so another run in the same checkout never touches them. Load it once,
-here, and never again during the run. If it fails, stop and report the error. Then pull the oldest
-pending submissions:
+`load` reads the saved skip ledger (branch `claude/ingest-state`); it starts empty only when
+that branch does not exist yet. `issued-load` reads the issued ledger from the same branch: Calendar
+creates an earlier run issued and never reconciled (for example because it was interrupted).
+`gate.mjs` keeps this run's copy at `RUN/issued.json`; `issued-load` also writes `RUN/issued.json.base`,
+the branch commit it read, and every later `issued-save` is refused if the branch has moved since.
+If either fails, stop, release the lease and report the error. Then read the calendar and collect:
+```
+node ingest/collect.mjs --max 30 --skips RUN/skips.json --out RUN
+```
+`collect.mjs` reads the calendar, prints a report and writes `RUN/candidates.json`. If it fails, stop,
+release the lease and report the error: nothing can be added safely. A source with an `error` in the
+report is skipped for this run. Mention it at the end. Then pull the oldest pending submissions:
 
 ```
 node ingest/submissions.mjs pull RUN
@@ -101,8 +128,9 @@ pending), any older version of a submission the visitor edited during the run (o
 listed), and any draft or review file it could not read (that candidate is not published; the others are). For each entry, in turn:
 
 1. Immediately before the create, run `node ingest/gate.mjs may-send RUN <id> <the entry's fingerprint>`.
-   It re-reads the saved ledger and exits 0 only if it still holds this run's reservation for exactly
-   that entry and the entry was issued less than 2 hours ago (its send window). If it exits non-zero,
+   It re-reads the saved lease and ledger and exits 0 only if the lease is still this run's with more
+   than 2 hours left, the ledger still holds this run's reservation for exactly that entry, and the
+   entry was issued less than 2 hours ago (its send window). If it exits non-zero,
    do not call `create_event` for this entry or any later one, and do not run `record-failed` for any
    of them: they stay unresolved and a run 12 hours after they were issued checks the calendar for
    them. Go on to record the creates that succeeded and save (below).
@@ -154,5 +182,11 @@ bash ingest/skips.sh save RUN/new-skips.json
 It merges the new skips into the saved ledger and pushes one commit to `claude/ingest-state` without
 checking anything out. If it fails (for example the push is refused), say so in the report; the run's
 events are added either way.
+
+Finally release the lease:
+```
+bash ingest/skips.sh lock-release RUN
+```
+If it fails, say so in the report; the lease expires on its own 6 hours after it was taken.
 
 End with the content of `RUN/summary.md`, the sources that failed, and any create errors.

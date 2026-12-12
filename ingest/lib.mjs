@@ -1,7 +1,9 @@
 // Shared helpers for the daily ingester: feed parsing, page-to-text,
 // URL normalising, dates in La Garriga time, and the draft format check.
 import ICAL from "ical.js";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
 import { parseIcs } from "../api/events.js";
 
 export const TZ = "Europe/Madrid";
@@ -12,6 +14,23 @@ export const CALENDAR_ID =
 export function todayMadrid(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
+
+// A run directory's name: today and the time in La Garriga, and a random suffix, so two runs started in
+// the same second still get different directories (and different run names in the issued ledger).
+export function newRunName(now = new Date()) {
+  const clock = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .format(now).replaceAll(":", "");
+  return `${todayMadrid(now)}-${clock}-${randomBytes(4).toString("hex")}`;
+}
+// Creates root/name and returns its path. The final mkdir is not recursive, so it fails (EEXIST) when
+// the directory exists: no two runs ever share a run directory.
+export async function allocateRunDir(root, name) {
+  await mkdir(root, { recursive: true });
+  const dir = path.join(root, name);
+  await mkdir(dir);
+  return dir;
+}
+export const newRunDir = root => allocateRunDir(root, newRunName());
 
 export function addDays(ymd, n) {
   const d = new Date(ymd + "T12:00:00Z");

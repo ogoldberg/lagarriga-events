@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readdir, readFile, writeFile, rm } from "node:fs/promises";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
@@ -85,15 +85,20 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
 
 test("publish-list emits only approved drafts whose approval matches the current draft", async () => {
   const ok = event();
-  // A different title, so the stale draft is not also held back as a duplicate of "approved".
-  const edited = { ...event("A puppet show. Edited after approval."),
-    summary: "Puppet Show | Espectacle de titelles | Espectáculo de títeres" };
-  const rejectedDraft = { ...ok, summary: "Magic Show | Espectacle de màgia | Espectáculo de magia" };
+  // The stale and rejected drafts each have their own title and source page, so neither is held back
+  // as a duplicate or as the same occurrence as "approved": only the fingerprint comparison stops the
+  // stale one and only the verdict stops the rejected one.
+  const staleUrl = "https://www.ametlla.cat/actualitat/agenda/puppet-show.html";
+  const rejectedUrl = "https://www.ametlla.cat/actualitat/agenda/magic-show.html";
+  const onPage = (ev, url) => ({ ...ev, description: ev.description.replaceAll(URL_, url) });
+  const puppet = onPage({ ...event("A puppet show."), summary: "Puppet Show | Espectacle de titelles | Espectáculo de títeres" }, staleUrl);
+  const edited = { ...puppet, description: puppet.description.replace("A puppet show.", "A puppet show. Edited after approval.") };
+  const rejectedDraft = onPage({ ...ok, summary: "Magic Show | Espectacle de màgia | Espectáculo de magia" }, rejectedUrl);
   const dir = await runDir({
     approved: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
-    stale: { draft: edited, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
-    // A distinct event too, so a rejected draft that slipped through would not be held as a duplicate.
-    rejected: { draft: rejectedDraft, review: { verdict: "REJECT", fingerprint: draftFingerprint(rejectedDraft), issues: ["wrong"] } },
+    // Approved before its edit: the approval is for the puppet draft, not the edited one on disk.
+    stale: { draft: edited, review: { verdict: "APPROVE", fingerprint: draftFingerprint(puppet) }, url: staleUrl },
+    rejected: { draft: rejectedDraft, review: { verdict: "REJECT", fingerprint: draftFingerprint(rejectedDraft), issues: ["wrong"] }, url: rejectedUrl },
     unreviewed: { draft: ok },
     badFormat: { draft: { ...ok, summary: "Only one part" }, review: { verdict: "APPROVE", fingerprint: draftFingerprint({ ...ok, summary: "Only one part" }) } },
   });
@@ -587,7 +592,23 @@ async function sharedCheckout() {
   const env = { ...process.env, SKIPS_REMOTE: remote, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
   const sh = (...args) => spawnSync("bash", [SKIPS, ...args], { cwd: checkout, env, encoding: "utf8" });
   const gate = (...args) => spawnSync("node", [GATE, ...args], { cwd: checkout, env, encoding: "utf8" });
-  return { root, work: path.join(checkout, "ingest", "work"), sh, gate };
+  // Rewrites the run lease saved on the remote (as time passing would), keeping every other file.
+  const git = (args, input) => execFileSync("git", args, { cwd: checkout, encoding: "utf8", input,
+    env: { ...env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } }).trim();
+  const editLease = edit => {
+    git(["fetch", "-q", remote, "+refs/heads/claude/ingest-state:refs/test/state"]);
+    const lines = git(["ls-tree", "refs/test/state"]).split("\n").map(line => {
+      const [meta, name] = line.split("\t");
+      if (name !== "run-lock.json") return `${meta}\t${name}`;
+      const lease = JSON.parse(git(["show", `refs/test/state:${name}`]));
+      edit(lease);
+      return `100644 blob ${git(["hash-object", "-w", "--stdin"], JSON.stringify(lease))}\t${name}`;
+    });
+    const tree = git(["mktree"], lines.join("\n") + "\n");
+    git(["push", "-q", remote, `${git(["commit-tree", tree, "-p", "refs/test/state", "-m", "edit lease"])}:refs/heads/claude/ingest-state`]);
+  };
+  const hoursFromNow = h => new Date(Date.now() + h * 3600e3).toISOString();
+  return { root, work: path.join(checkout, "ingest", "work"), sh, gate, editLease, hoursFromNow };
 }
 
 // Moves a run's issue times back by hours, in its ledger copy and its listed.json alike.
@@ -606,6 +627,7 @@ test("two runs sharing a checkout keep their own ledger copies, and only the run
   const { root, work, sh, gate } = await sharedCheckout();
   try {
     const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
     assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
     const listA = gate("publish-list", a);
     assert.equal(listA.status, 0, listA.stderr);
@@ -627,7 +649,7 @@ test("two runs sharing a checkout keep their own ledger copies, and only the run
     assert.equal(mayA.status, 0, mayA.stderr);
     const mayB = gate("may-send", b, "x", entryB.fingerprint);
     assert.equal(mayB.status, 1, mayB.stderr);
-    assert.match(mayB.stderr, /not on the saved ledger/);
+    assert.match(mayB.stderr, /lease/);
     // A fingerprint A never listed is not authorized either.
     assert.notEqual(gate("may-send", a, "x", "0".repeat(64)).status, 0);
   } finally {
@@ -639,9 +661,10 @@ test("may-send refuses once the send window has closed or the reservation was cl
   const { SETTLE_HOURS, SEND_WINDOW_HOURS } = await import("./gate.mjs");
   assert.ok(SETTLE_HOURS > SEND_WINDOW_HOURS);
   const ok = event();
-  const { root, work, sh, gate } = await sharedCheckout();
+  const { root, work, sh, gate, editLease } = await sharedCheckout();
   try {
     const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
     assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
     const [entry] = JSON.parse(gate("publish-list", a).stdout);
     assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
@@ -657,11 +680,15 @@ test("may-send refuses once the send window has closed or the reservation was cl
     assert.equal(late.status, 1, late.stderr);
     assert.match(late.stderr, /send window/);
     assert.equal(gate("record-failed", a, "x", entry.fingerprint).status, 1);
-    // A pauses 13 hours after its save. B finds no event, records the failure and issues the event again.
+    // A pauses 13 hours after its save. B may start only once A's lease has expired; it takes the lease
+    // over, finds no event, records the failure and issues the event again.
     await ageRun(a, 10);
     assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
     assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 1);
     const b = await runDir({ x: approvedCase(ok) }, work, "B");
+    assert.equal(sh("lock-acquire", b).status, 1);
+    editLease(lease => { lease.expiresAt = new Date(Date.now() - 60e3).toISOString(); });
+    assert.equal(sh("lock-acquire", b).status, 0);
     assert.equal(sh("issued-load", path.join(b, "issued.json")).status, 0);
     const failed = gate("record-failed", b, "x", entry.fingerprint);
     assert.equal(failed.status, 0, failed.stderr);
@@ -672,7 +699,9 @@ test("may-send refuses once the send window has closed or the reservation was cl
     // A resumes: its reservation is gone (B's holds the event), so A sends nothing.
     const resumed = gate("may-send", a, "x", entry.fingerprint);
     assert.equal(resumed.status, 1, resumed.stderr);
-    assert.match(resumed.stderr, /not on the saved ledger/);
+    assert.match(resumed.stderr, /lease/);
+    // Nor can it save: the takeover moved the branch since A loaded it.
+    assert.notEqual(sh("issued-save", path.join(a, "issued.json")).status, 0);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -701,6 +730,146 @@ test("a candidate with the source and start time of a reconciled create is not l
     } finally {
       await rm(path.dirname(one), { recursive: true, force: true });
     }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Round 15: one run at a time, enforced by a run lease on claude/ingest-state.
+
+test("the run lease: a second run is refused while it is live, also after ledger saves; it may be taken over once expired; only its holder releases it", async () => {
+  const { root, work, sh, editLease } = await sharedCheckout();
+  try {
+    const a = await runDir({}, work, "A");
+    const got = sh("lock-acquire", a);
+    assert.equal(got.status, 0, got.stderr);
+    const mine = JSON.parse(await readFile(path.join(a, "run-lock.json"), "utf8"));
+    assert.equal(mine.run, "A");
+    assert.equal(mine.holder, a);
+    assert.match(mine.token, /^[0-9a-f]{32}$/);
+    const hours = (Date.parse(mine.expiresAt) - Date.parse(mine.acquiredAt)) / 3600e3;
+    assert.equal(hours, 6);
+    // A run acquires once.
+    assert.equal(sh("lock-acquire", a).status, 1);
+    const b = await runDir({}, work, "B");
+    const refused = sh("lock-acquire", b);
+    assert.equal(refused.status, 1, refused.stderr);
+    assert.match(refused.stderr, /held by A/);
+    assert.equal(await readFile(path.join(b, "run-lock.json"), "utf8").catch(() => null), null);
+    // Ledger saves keep the lease: B is still refused after A saves skips and the issued ledger.
+    await writeFile(path.join(a, "new-skips.json"), JSON.stringify({ "k|2026-12-12": { reason: "not an event", title: "x", at: TODAY } }));
+    assert.equal(sh("save", path.join(a, "new-skips.json")).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    await writeFile(path.join(a, "issued.json"), JSON.stringify({}));
+    assert.equal(sh("lock-acquire", b).status, 1);
+    assert.equal(sh("lock-check", a).status, 0);
+    assert.equal(sh("lock-check", b).status, 1);
+    // Only the holder releases it.
+    assert.equal(sh("lock-release", b).status, 1);
+    assert.equal(sh("lock-check", a).status, 0);
+    // Expired: A no longer holds it, and B takes it over.
+    editLease(lease => { lease.expiresAt = new Date(Date.now() - 60e3).toISOString(); });
+    const expired = sh("lock-check", a);
+    assert.equal(expired.status, 1);
+    assert.match(expired.stderr, /expired/);
+    const takeover = sh("lock-acquire", b);
+    assert.equal(takeover.status, 0, takeover.stderr);
+    assert.match(takeover.stderr, /expired lease of A/);
+    assert.equal(sh("lock-check", b).status, 0);
+    assert.equal(sh("lock-check", a).status, 1);
+    assert.equal(sh("lock-release", a).status, 1);
+    const released = sh("lock-release", b);
+    assert.equal(released.status, 0, released.stderr);
+    assert.equal(sh("lock-check", b).status, 1);
+    // Released: the next run acquires it at once; the skip ledger survived every lease commit.
+    const c = await runDir({}, work, "C");
+    assert.equal(sh("lock-acquire", c).status, 0);
+    assert.equal(sh("load", path.join(c, "skips.json")).status, 0);
+    assert.deepEqual(Object.keys(JSON.parse(await readFile(path.join(c, "skips.json"), "utf8"))), ["k|2026-12-12"]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("may-send refuses once the run's lease was taken over, has expired or has less than the send window left", async () => {
+  const ok = event();
+  const { root, work, sh, gate, editLease, hoursFromNow } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    // One hour of lease left, less than the two-hour send window: a create could land after a takeover.
+    editLease(lease => { lease.expiresAt = hoursFromNow(1); });
+    const short = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(short.status, 1, short.stderr);
+    assert.match(short.stderr, /lease/);
+    editLease(lease => { lease.expiresAt = hoursFromNow(3); });
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    editLease(lease => { lease.expiresAt = hoursFromNow(-1); });
+    const expired = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(expired.status, 1, expired.stderr);
+    assert.match(expired.stderr, /lease/);
+    // Taken over by another run: A may not send even though its reservation is still on the saved ledger.
+    const b = await runDir({}, work, "B");
+    assert.equal(sh("lock-acquire", b).status, 0);
+    const lost = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(lost.status, 1, lost.stderr);
+    assert.match(lost.stderr, /lease/);
+    // A run that never acquired a lease may not send either.
+    assert.equal(sh("lock-release", b).status, 0);
+    const none = await runDir({ x: approvedCase(ok) }, work, "N");
+    assert.equal(sh("issued-load", path.join(none, "issued.json")).status, 0);
+    assert.equal(gate("may-send", none, "x", entry.fingerprint).status, 1);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("may-send refuses a reservation that never reached the saved ledger, or whose saved issue time is not the one this list gave it", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    const unsaved = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(unsaved.status, 1, unsaved.stderr);
+    assert.match(unsaved.stderr, /not on the saved ledger/);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    // Same run, id and fingerprint; only the saved reservation's issue time differs, 30 minutes earlier,
+    // so both times are inside the send window.
+    const ledger = await ledgerIn(a);
+    const [key] = Object.keys(ledger);
+    assert.equal(key, `A|x|${entry.fingerprint}`);
+    ledger[key].issuedAt = new Date(Date.parse(ledger[key].issuedAt) - 30 * 60e3).toISOString();
+    await writeFile(path.join(a, "issued.json"), JSON.stringify(ledger));
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    const moved = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(moved.status, 1, moved.stderr);
+    assert.match(moved.stderr, /not the one this list issued/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("new-run allocates a fresh run directory atomically, with a random suffix, and never reuses one", async () => {
+  const { allocateRunDir } = await import("./lib.mjs");
+  const root = await mkdtemp(path.join(tmpdir(), "gate-newrun-"));
+  try {
+    const work = path.join(root, "work");
+    const made = [0, 1].map(() => execFileSync("node", [GATE, "new-run", work], { encoding: "utf8" }).trim());
+    assert.notEqual(made[0], made[1]);
+    for (const dir of made) {
+      assert.equal(path.dirname(dir), work);
+      assert.match(path.basename(dir), /^\d{4}-\d\d-\d\d-\d{6}-[0-9a-f]{8}$/);
+      assert.deepEqual(await readdir(dir), []);
+    }
+    await assert.rejects(allocateRunDir(work, path.basename(made[0])), { code: "EEXIST" });
   } finally {
     await rm(root, { recursive: true, force: true });
   }
