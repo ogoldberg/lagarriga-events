@@ -951,7 +951,7 @@ test("done keeps a record the visitor edited back to the pulled fields under a n
 // Moves every issued create's issue time back by hours: record-failed accepts a failure only SETTLE_HOURS
 // after the create was issued (a create in flight may still land).
 async function age(dir, hours) {
-  const p = path.join(path.dirname(dir), "issued.json");
+  const p = path.join(dir, "issued.json");
   const ledger = JSON.parse(await readFile(p, "utf8"));
   for (const e of Object.values(ledger)) e.issuedAt = new Date(Date.parse(e.issuedAt) - hours * 3600e3).toISOString();
   await writeFile(p, JSON.stringify(ledger));

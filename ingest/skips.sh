@@ -9,6 +9,8 @@
 #   bash ingest/skips.sh issued-save <issued.json>  replace the saved issued ledger with this file and push one commit,
 #                                                 only if the branch is still at the commit in issued.json.base
 #
+# Each run loads the issued ledger into its own run directory (RUN/issued.json, with RUN/issued.json.base),
+# so two runs sharing a checkout never overwrite each other's copy or loaded version.
 # issued-save is a compare-and-swap: two workers that loaded the same ledger must not both reserve the
 # same event, so a save is refused (exit 1) when the branch moved since this file was loaded (another
 # worker saved, skips included). The pushed commit's parent is the loaded commit and the push is never

@@ -22,13 +22,14 @@ const event = (en = "A variety show.") => ({
   startTime: "2026-12-12T17:00:00", endTime: "2026-12-12T17:00:00", allDay: false,
 });
 
-// A run dir named name in root (by default a new parent of its own: the issued-create ledger,
-// issued.json, lives beside the run dirs, so runs in one parent share it).
+// A run dir named name in root (by default a new parent of its own). Each run keeps its own copy of
+// the issued-create ledger, <run>/issued.json; carry() hands one run's saved ledger to a later run.
 async function runDir(cases, root, name = "run") {
   const dir = path.join(root ?? await mkdtemp(path.join(tmpdir(), "gate-test-")), name);
   await mkdir(path.join(dir, "drafts"), { recursive: true });
   await mkdir(path.join(dir, "reviews"));
-  const candidates = Object.keys(cases).map(cand);
+  // A case's url, when given, is its candidate's source page (default URL_).
+  const candidates = Object.entries(cases).map(([id, c]) => ({ ...cand(id), ...c.url ? { url: c.url } : {} }));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today: TODAY }, candidates }));
   for (const [id, { draft, review }] of Object.entries(cases)) {
     if (draft) await writeFile(path.join(dir, "drafts", `${id}.json`), JSON.stringify({ id, decision: "add", event: draft }));
@@ -39,21 +40,26 @@ async function runDir(cases, root, name = "run") {
 
 // Moves every issued create's issue time back by hours, as if that much time had passed since
 // publish-list: record-failed accepts a failure only SETTLE_HOURS after the create was issued.
-const ledgerOf = async root => JSON.parse(await readFile(path.join(root, "issued.json"), "utf8"));
-async function age(root, hours) {
-  const ledger = await ledgerOf(root);
+const ledgerOf = async dir => JSON.parse(await readFile(path.join(dir, "issued.json"), "utf8"));
+async function age(dir, hours) {
+  const ledger = await ledgerOf(dir);
   for (const e of Object.values(ledger)) e.issuedAt = new Date(Date.parse(e.issuedAt) - hours * 3600e3).toISOString();
-  await writeFile(path.join(root, "issued.json"), JSON.stringify(ledger));
+  await writeFile(path.join(dir, "issued.json"), JSON.stringify(ledger));
 }
+// What issued-save by one run and issued-load by a later one do: the later run starts from that ledger.
+const carry = async (from, to) => writeFile(path.join(to, "issued.json"), await readFile(path.join(from, "issued.json")));
 
 const publishList = (dir) => JSON.parse(execFileSync("node", [GATE, "publish-list", dir], { encoding: "utf8" }));
 
 test("publish-list emits sorted ids and holds a duplicate of an emitted or recorded event", async () => {
   const first = event();
   const duplicate = { ...first, summary: "Variety Night | ESPECTACLE DE VARIETÁTS! | Noche de variedades" };
-  const different = { ...first, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+  // Another event at the same time, on its own source page (one page at one time is one occurrence).
+  const otherUrl = "https://www.ametlla.cat/actualitat/agenda/piano-concert.html";
+  const different = { ...first, summary: "Piano Concert | Concert de piano | Concierto de piano",
+    description: first.description.replaceAll(URL_, otherUrl) };
   const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
-  const dir = await runDir({ "z-other": approved(different), "b-copy": approved(duplicate), "a-first": approved(first) });
+  const dir = await runDir({ "z-other": { ...approved(different), url: otherUrl }, "b-copy": approved(duplicate), "a-first": approved(first) });
   try {
     const result = spawnSync("node", [GATE, "publish-list", dir], { encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
@@ -64,7 +70,7 @@ test("publish-list emits sorted ids and holds a duplicate of an emitted or recor
     execFileSync("node", [GATE, "record", dir, "a-first", "created", draftFingerprint(first)], { encoding: "utf8" });
     // z-other is not reissued while its create is unresolved; once it is recorded as failed (after the
     // settle time) it is listed again.
-    await age(path.dirname(dir), 13);
+    await age(dir, 13);
     execFileSync("node", [GATE, "record-failed", dir, "z-other", draftFingerprint(different)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["z-other"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), held);
@@ -256,7 +262,7 @@ test("publish-list emits two sessions of one event at distinct start times, and 
     }
     assert.deepEqual(publishList(dir).map(o => o.id), ["a-morning", "b-evening"]);
     execFileSync("node", [GATE, "record", dir, "a-morning", "created", draftFingerprint(morning)], { encoding: "utf8" });
-    await age(path.dirname(dir), 13);
+    await age(dir, 13);
     execFileSync("node", [GATE, "record-failed", dir, "b-evening", draftFingerprint(evening)], { encoding: "utf8" });
     assert.deepEqual(publishList(dir).map(o => o.id), ["b-evening"]);
     assert.deepEqual(JSON.parse(await readFile(path.join(dir, "held.json"), "utf8")), {});
@@ -420,7 +426,7 @@ test("a second publish-list issues nothing while a create is unresolved; unresol
     const open = JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" }));
     assert.deepEqual(open.map(({ issuedAt, failureFrom, ...rest }) => rest),
       [{ run: "run", id: "a", fingerprint: first.fingerprint, summary: ok.summary, startTime: ok.startTime, source: URL_ }]);
-    await age(path.dirname(dir), 13);
+    await age(dir, 13);
     execFileSync("node", [GATE, "record-failed", dir, "a", first.fingerprint], { encoding: "utf8" });
     assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", dir], { encoding: "utf8" })), []);
     const retry = publishList(dir);
@@ -481,6 +487,7 @@ test("an unresolved create from an earlier run blocks a fresh run's list until i
       assert.equal(sent.id, "a");
       // The earlier run was interrupted; a fresh run drafts the same candidate again.
       const fresh = await runDir({ a: approvedCase(ok) }, root, "two");
+      await carry(earlier, fresh);
       const blocked = listOf(fresh);
       assert.equal(blocked.status, 1, blocked.stderr);
       assert.equal(blocked.stdout, "");
@@ -496,7 +503,7 @@ test("an unresolved create from an earlier run blocks a fresh run's list until i
         assert.deepEqual(publishList(fresh), []);
       } else {
         // The create is not on the calendar a day later: once recorded as failed, the fresh run issues it.
-        await age(root, 24);
+        await age(fresh, 24);
         execFileSync("node", [GATE, "record-failed", fresh, "a", sent.fingerprint], { encoding: "utf8" });
         assert.deepEqual(JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" })), []);
         assert.deepEqual(publishList(fresh).map(o => o.id), ["a"]);
@@ -518,11 +525,12 @@ test("the issued ledger keeps the exact source the gate sent, and unresolved sho
     const earlier = await runDir({ a: approvedCase(ok) }, root, "one");
     const [sent] = publishList(earlier);
     assert.match(sent.args.description, new RegExp(`\\nsource: ${URL_.replace(/[.]/g, "\\.")}\\n`));
-    const entry = Object.values(await ledgerOf(root))[0];
+    const entry = Object.values(await ledgerOf(earlier))[0];
     assert.equal(entry.source, URL_);
     assert.match(entry.issuedAt, /^\d{4}-\d\d-\d\dT/);
     // A fresh run whose collector skipped the occurrence: no candidate file for the issued id at all.
     const fresh = await runDir({}, root, "two");
+    await carry(earlier, fresh);
     const [open] = JSON.parse(execFileSync("node", [GATE, "unresolved", fresh], { encoding: "utf8" }));
     assert.deepEqual({ ...open, issuedAt: undefined, failureFrom: undefined },
       { run: "one", id: "a", fingerprint: sent.fingerprint, summary: ok.summary, startTime: ok.startTime, source: URL_, issuedAt: undefined, failureFrom: undefined });
@@ -542,21 +550,157 @@ test("a lookup miss soon after the create was issued leaves it unresolved; only 
     const earlier = await runDir({ a: approvedCase(ok) }, root, "one");
     const [sent] = publishList(earlier);
     // The create may still be in flight: a miss in this run or the next, within the settle time, is refused.
-    for (const dir of [earlier, await runDir({ a: approvedCase(ok) }, root, "two")]) {
+    const two = await runDir({ a: approvedCase(ok) }, root, "two");
+    await carry(earlier, two);
+    for (const dir of [earlier, two]) {
       const early = spawnSync("node", [GATE, "record-failed", dir, "a", sent.fingerprint], { encoding: "utf8" });
       assert.equal(early.status, 1, early.stderr);
       assert.match(early.stderr, /still unresolved/);
-      assert.equal(Object.keys(await ledgerOf(root)).length, 1);
+      assert.equal(Object.keys(await ledgerOf(dir)).length, 1);
       assert.equal(listOf(dir).status, 1);
     }
     // After 11 hours it is still too early; after 13 the miss is a confirmed failure and the event may be issued again.
     const later = await runDir({ a: approvedCase(ok) }, root, "three");
-    await age(root, 11);
+    await carry(earlier, later);
+    await age(later, 11);
     assert.equal(spawnSync("node", [GATE, "record-failed", later, "a", sent.fingerprint], { encoding: "utf8" }).status, 1);
-    await age(root, 2);
+    await age(later, 2);
     execFileSync("node", [GATE, "record-failed", later, "a", sent.fingerprint], { encoding: "utf8" });
-    assert.deepEqual(await ledgerOf(root), {});
+    assert.deepEqual(await ledgerOf(later), {});
     assert.deepEqual(publishList(later).map(o => o.id), ["a"]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Round 14.
+const SKIPS = path.join(path.dirname(GATE), "skips.sh");
+const ledgerIn = async dir => JSON.parse(await readFile(path.join(dir, "issued.json"), "utf8"));
+
+// A bare remote standing for origin's claude/ingest-state and one checkout that several runs share.
+async function sharedCheckout() {
+  const root = await mkdtemp(path.join(tmpdir(), "gate-remote-"));
+  const remote = path.join(root, "remote.git");
+  const checkout = path.join(root, "checkout");
+  execFileSync("git", ["init", "-q", "--bare", remote]);
+  execFileSync("git", ["init", "-q", checkout]);
+  const env = { ...process.env, SKIPS_REMOTE: remote, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
+  const sh = (...args) => spawnSync("bash", [SKIPS, ...args], { cwd: checkout, env, encoding: "utf8" });
+  const gate = (...args) => spawnSync("node", [GATE, ...args], { cwd: checkout, env, encoding: "utf8" });
+  return { root, work: path.join(checkout, "ingest", "work"), sh, gate };
+}
+
+// Moves a run's issue times back by hours, in its ledger copy and its listed.json alike.
+async function ageRun(dir, hours) {
+  const back = t => new Date(Date.parse(t) - hours * 3600e3).toISOString();
+  const ledger = await ledgerIn(dir);
+  for (const e of Object.values(ledger)) e.issuedAt = back(e.issuedAt);
+  await writeFile(path.join(dir, "issued.json"), JSON.stringify(ledger));
+  const listed = JSON.parse(await readFile(path.join(dir, "listed.json"), "utf8"));
+  for (const versions of Object.values(listed)) for (const v of Object.values(versions)) v.issuedAt = back(v.issuedAt);
+  await writeFile(path.join(dir, "listed.json"), JSON.stringify(listed));
+}
+
+test("two runs sharing a checkout keep their own ledger copies, and only the run whose reservation reached the saved ledger may send", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const listA = gate("publish-list", a);
+    assert.equal(listA.status, 0, listA.stderr);
+    const [entryA] = JSON.parse(listA.stdout);
+    assert.equal(entryA.id, "x");
+    // B loads the still-empty saved ledger between A's list and A's save.
+    const b = await runDir({ x: approvedCase(ok) }, work, "B");
+    assert.equal(sh("issued-load", path.join(b, "issued.json")).status, 0);
+    assert.deepEqual(Object.keys(await ledgerIn(a)), [`A|x|${entryA.fingerprint}`]);
+    const saveA = sh("issued-save", path.join(a, "issued.json"));
+    assert.equal(saveA.status, 0, saveA.stderr);
+    // B lists the same event from its stale copy; its save is refused.
+    const listB = gate("publish-list", b);
+    assert.equal(listB.status, 0, listB.stderr);
+    const [entryB] = JSON.parse(listB.stdout);
+    assert.notEqual(sh("issued-save", path.join(b, "issued.json")).status, 0);
+    // Exactly one create is authorized: A's, whose reservation is on the saved ledger.
+    const mayA = gate("may-send", a, "x", entryA.fingerprint);
+    assert.equal(mayA.status, 0, mayA.stderr);
+    const mayB = gate("may-send", b, "x", entryB.fingerprint);
+    assert.equal(mayB.status, 1, mayB.stderr);
+    assert.match(mayB.stderr, /not on the saved ledger/);
+    // A fingerprint A never listed is not authorized either.
+    assert.notEqual(gate("may-send", a, "x", "0".repeat(64)).status, 0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("may-send refuses once the send window has closed or the reservation was cleared or taken by another run", async () => {
+  const { SETTLE_HOURS, SEND_WINDOW_HOURS } = await import("./gate.mjs");
+  assert.ok(SETTLE_HOURS > SEND_WINDOW_HOURS);
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    // Saved one hour ago: still within the window.
+    await ageRun(a, 1);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    // Three hours: the window is closed, and a failure cannot be recorded yet either.
+    await ageRun(a, 2);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    const late = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(late.status, 1, late.stderr);
+    assert.match(late.stderr, /send window/);
+    assert.equal(gate("record-failed", a, "x", entry.fingerprint).status, 1);
+    // A pauses 13 hours after its save. B finds no event, records the failure and issues the event again.
+    await ageRun(a, 10);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 1);
+    const b = await runDir({ x: approvedCase(ok) }, work, "B");
+    assert.equal(sh("issued-load", path.join(b, "issued.json")).status, 0);
+    const failed = gate("record-failed", b, "x", entry.fingerprint);
+    assert.equal(failed.status, 0, failed.stderr);
+    assert.equal(sh("issued-save", path.join(b, "issued.json")).status, 0);
+    const [again] = JSON.parse(gate("publish-list", b).stdout);
+    assert.equal(sh("issued-save", path.join(b, "issued.json")).status, 0);
+    assert.equal(gate("may-send", b, "x", again.fingerprint).status, 0);
+    // A resumes: its reservation is gone (B's holds the event), so A sends nothing.
+    const resumed = gate("may-send", a, "x", entry.fingerprint);
+    assert.equal(resumed.status, 1, resumed.stderr);
+    assert.match(resumed.stderr, /not on the saved ledger/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a candidate with the source and start time of a reconciled create is not listed, whatever its id or title", async () => {
+  const sent = event();
+  const retitled = { ...sent, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+  const root = await mkdtemp(path.join(tmpdir(), "gate-test-"));
+  try {
+    const earlier = await runDir({ old: approvedCase(sent) }, root, "one");
+    const [issued] = publishList(earlier);
+    // The feed added the start time: a new candidate id for the same occurrence, drafted with another title.
+    const fresh = await runDir({ new: approvedCase(retitled) }, root, "two");
+    await writeFile(path.join(fresh, "issued.json"), await readFile(path.join(earlier, "issued.json")));
+    execFileSync("node", [GATE, "record", fresh, "old", "created-old", issued.fingerprint], { encoding: "utf8" });
+    assert.equal(JSON.parse(await readFile(path.join(fresh, "published.json"), "utf8")).old.source, URL_);
+    const result = listOf(fresh);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), []);
+    assert.match(result.stderr, /new: .*old/);
+    // In one list too: two candidates for one source and start time issue one create.
+    const one = await runDir({ a: approvedCase(sent), b: approvedCase(retitled) });
+    try {
+      assert.deepEqual(publishList(one).map(o => o.id), ["a"]);
+    } finally {
+      await rm(path.dirname(one), { recursive: true, force: true });
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }

@@ -21,6 +21,11 @@
 //                                                  calendar SETTLE_HOURS or more after it was issued. Earlier it
 //                                                  refuses (exit 1) and the create stays unresolved: one in flight
 //                                                  may still land, so a lookup miss proves nothing yet
+//   node ingest/gate.mjs may-send <runDir> <id> <fingerprint>   exit 0 only if this run may call create_event for
+//                                                  that listed entry now: the saved ledger (re-read from the
+//                                                  remote) holds this run's reservation for exactly it, and it was
+//                                                  issued less than SEND_WINDOW_HOURS ago. Otherwise exit 1 and
+//                                                  say why; the entry stays unresolved (record nothing for it)
 //   node ingest/gate.mjs unresolved <runDir>       { run, id, fingerprint, summary, startTime, source, issuedAt,
 //                                                  failureFrom } for every create
 //                                                  publish-list issued, in this run or an earlier one, that has
@@ -29,16 +34,22 @@
 //   node ingest/gate.mjs summary <runDir>          what happened to every candidate, and new skips
 //
 // Run dir layout: candidates.json (from collect.mjs), drafts/<id>.json,
-// reviews/<id>.json, listed.json, published.json, held.json.
+// reviews/<id>.json, listed.json, published.json, held.json, issued.json (+ issued.json.base).
 //
-// The issued ledger, issued.json beside the run dirs (ingest/work/issued.json; INGEST_ISSUED_LEDGER
-// overrides the path), holds every create publish-list issued that has neither receipt, from any run:
+// The issued ledger, this run's copy at <runDir>/issued.json (INGEST_ISSUED_LEDGER overrides the path),
+// loaded from the remote by `skips.sh issued-load` into the run dir, so two runs sharing a checkout never
+// overwrite each other's copy or loaded version (issued.json.base). It holds every create publish-list issued that has neither receipt, from any run:
 // { "<run>|<id>|<fingerprint>": { run, id, fingerprint, summary, startTime, source, issuedAt, formKey? } }:
 // source is the [meta] source: the gate sent (what the calendar row carries, so a run without the
 // candidate can still find it), issuedAt when publish-list listed it. record and record-failed remove
 // an entry; record-failed only from SETTLE_HOURS after issuedAt, so a late success and a retry never
 // both reach the calendar. RUN.md loads it from and saves it to branch claude/ingest-state
 // (skips.sh), so an interrupted run's creates are reconciled before any later run issues anything.
+// A saved reservation authorizes a create only through may-send, immediately before create_event: the
+// remote ledger must still hold this run's entry for that id and fingerprint, with the issue time this
+// list gave it, and the send window (SEND_WINDOW_HOURS from issuedAt) must be open. record-failed waits
+// SETTLE_HOURS, far beyond that window, so a run that paused after saving its list can no longer send by
+// the time another run may record the create as failed and issue it again.
 // While it has an entry publish-list issues nothing: a create in flight may yet land, and anything
 // listed beside it (a same-day duplicate, an edit, a copy of the same form) could put the event on the
 // calendar twice.
@@ -47,6 +58,11 @@
 // reason } or the reviewer a HOLD verdict with duplicateOf. It is not published and its submission stays
 // pending; the next run finds the preferred event on the calendar (or drafts the copy again if it was not
 // published).
+//
+// One occurrence is one source (sourceKey of the [meta] source) at one start time: a candidate whose draft
+// has the source and start time of a create recorded in this run (published.json keeps the source sent,
+// also for a create an earlier run issued and this run reconciled) or issued earlier in this list is held,
+// whatever its candidate id or title. A feed that later adds a start time gives the occurrence a new id.
 //
 // A copy of the same form (formKey, the idempotency id shared by records sent from several IPs) is not
 // listed beside another copy the same list issues, or once another copy's create is recorded: an edited
@@ -58,15 +74,22 @@
 // unpublishable and is reported on stderr with its path. A bad candidates.json or published.json
 // (including an entry without a calendar event id) still fails the command.
 import { realpathSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkDraft, createArgs, draftFingerprint, sameEvent, sourceKey, sourceOf } from "./lib.mjs";
 
 // A Calendar create issued this long ago has landed or failed for good; before that, an event missing
 // from the calendar may be a create still in flight. Shorter than the daily run interval, so the next
 // run can confirm a failure.
 export const SETTLE_HOURS = 12;
+// A saved reservation may be sent (may-send) only this long after it was issued. A create sent inside
+// the window has SETTLE_HOURS - SEND_WINDOW_HOURS to land before anyone may record it as failed.
+export const SEND_WINDOW_HOURS = 2;
+if (!(SETTLE_HOURS > SEND_WINDOW_HOURS)) throw new Error("SETTLE_HOURS must be far beyond SEND_WINDOW_HOURS");
+const sendUntil = issuedAt => new Date(Date.parse(issuedAt) + SEND_WINDOW_HOURS * 3600e3).toISOString();
 const failureFrom = issuedAt => new Date(Date.parse(issuedAt) + SETTLE_HOURS * 3600e3).toISOString();
 const isTime = v => typeof v === "string" && !Number.isNaN(Date.parse(v));
 
@@ -166,12 +189,10 @@ export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 const unresolvedOf = (listed, id) =>
   isObject(listed[id]) ? Object.entries(listed[id]).filter(([, v]) => !isObject(v) || !v.failed) : [];
 
-const ledgerPath = dir => process.env.INGEST_ISSUED_LEDGER || path.join(path.dirname(dir), "issued.json");
+const ledgerPath = dir => process.env.INGEST_ISSUED_LEDGER || path.join(dir, "issued.json");
 const ledgerKey = (run, id, fingerprint) => `${run}|${id}|${fingerprint}`;
 
-async function readLedger(dir) {
-  const p = ledgerPath(dir);
-  const ledger = await readJson(p, {});
+function validLedger(p, ledger) {
   if (!isObject(ledger)) throw new Error(`${p}: is not a JSON object`);
   for (const [key, e] of Object.entries(ledger))
     if (!isObject(e) || !nonEmpty(e.run) || !nonEmpty(e.id) || !nonEmpty(e.fingerprint) || key !== ledgerKey(e.run, e.id, e.fingerprint) ||
@@ -179,6 +200,25 @@ async function readLedger(dir) {
       throw new Error(`${p}: entry ${JSON.stringify(key)} is not { run, id, fingerprint, summary, startTime, source, issuedAt }`);
   return ledger;
 }
+const readLedger = async dir => validLedger(ledgerPath(dir), await readJson(ledgerPath(dir), {}));
+
+// The issued ledger as saved on the remote now (skips.sh issued-load into a scratch dir, which leaves
+// this run's copy and loaded version alone). Throws when it cannot be read.
+async function savedLedger() {
+  const scratch = await mkdtemp(path.join(tmpdir(), "issued-"));
+  try {
+    const file = path.join(scratch, "issued.json");
+    const r = spawnSync("bash", [path.join(path.dirname(fileURLToPath(import.meta.url)), "skips.sh"), "issued-load", file], { encoding: "utf8" });
+    if (r.status !== 0) throw new Error(`cannot read the saved ledger: ${(r.stderr || r.error?.message || "").trim()}`);
+    return validLedger("saved issued.json", JSON.parse(await readFile(file, "utf8")));
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
+  }
+}
+
+// One occurrence: a source key and a start time (to the minute; an all-day start is its date).
+const occurrenceOf = (source, startTime) =>
+  nonEmpty(source) && typeof startTime === "string" ? `${sourceKey(source)}|${startTime.slice(0, 16)}` : null;
 const writeLedger = (dir, ledger) => writeFile(ledgerPath(dir), JSON.stringify(ledger, null, 2));
 
 // Every issued create with neither receipt: the ledger's entries, and (should the ledger have lost one)
@@ -196,7 +236,7 @@ function unresolvedAll(dir, ledger, listed, published) {
   return [...all.values()].sort((a, b) => a.run.localeCompare(b.run) || a.id.localeCompare(b.id) || a.fingerprint.localeCompare(b.fingerprint));
 }
 
-// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint?, formKey? } },
+// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime }, fingerprint?, formKey?, source? } },
 // written by `record`; fingerprint and event are those of the draft publish-list listed and the run
 // sent to Calendar (listed.json), whatever the draft on disk says by then. Cleanup deletes a
 // submission only when that fingerprint matches its current approved draft, and publish-list holds
@@ -213,6 +253,7 @@ export async function readPublished(dir) {
           typeof entry.event.startTime !== "string") ? "has an event without a summary and start time"
       : entry.fingerprint !== undefined && (typeof entry.fingerprint !== "string" || !entry.fingerprint) ? "has an invalid fingerprint"
       : entry.formKey !== undefined && !nonEmpty(entry.formKey) ? "has an invalid form key"
+      : entry.source !== undefined && !nonEmpty(entry.source) ? "has an invalid source"
       : null;
     if (problem) throw new Error(`${p}: entry ${JSON.stringify(id)} ${problem}`);
   }
@@ -237,7 +278,7 @@ async function main() {
   const cand = id ? cands.get(id) : null;
   // record and record-failed are authorized by listed.json alone: a later pull may have removed the candidate it issued
   // (superseded by an edit) while its Calendar create was in flight, and that receipt must still land.
-  if (id && !cand && cmd !== "summary" && cmd !== "record" && cmd !== "record-failed") throw new Error(`no candidate ${id}`);
+  if (id && !cand && !["summary", "record", "record-failed", "may-send"].includes(cmd)) throw new Error(`no candidate ${id}`);
   const published = await readPublished(dir);
 
   if (cmd === "check") {
@@ -279,7 +320,10 @@ async function main() {
     const held = {};
     const accepted = new Map();
     const issuedForms = new Map(); // form key -> the candidate this list issued with it
+    const occurrences = new Map(); // occurrence (source key and start) -> the candidate recorded or issued with it
     for (const cid of Object.keys(published).sort()) {
+      const occ = occurrenceOf(published[cid].source, published[cid].event?.startTime);
+      if (occ && !occurrences.has(occ)) occurrences.set(occ, cid);
       let event = published[cid].event;
       if (!event) {
         // A legacy receipt (calendar id only): compare against the current draft, if it has the
@@ -335,8 +379,16 @@ async function main() {
         held[cid] = { duplicates: duplicate[0], fingerprint: draftFingerprint(draft.event) };
         continue;
       }
+      const occ = occurrenceOf(sourceOf(draft.event.description), draft.event.startTime);
+      if (occ && occurrences.has(occ)) {
+        const other = occurrences.get(occ);
+        console.error(`${cid}: not publishable, the same source and start time as ${other}, ${published[other] ? "recorded in this run" : "issued in this list"}`);
+        held[cid] = { duplicates: other, fingerprint: draftFingerprint(draft.event) };
+        continue;
+      }
       accepted.set(cid, draft.event);
       if (nonEmpty(formKey)) issuedForms.set(formKey, cid);
+      if (occ) occurrences.set(occ, cid);
       const fingerprint = draftFingerprint(draft.event);
       // What the calendar row will carry, as the index reads it (checkDraft made it the draft's own).
       const sent = { summary: draft.event.summary, startTime: draft.event.startTime, source: sourceOf(draft.event.description),
@@ -364,8 +416,9 @@ async function main() {
     const { key, sent } = issuedCreate(dir, ledger, await readRunState(dir, "listed.json"), id, fingerprint);
     if (!isObject(sent) || typeof sent.summary !== "string" || typeof sent.startTime !== "string")
       throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
+    // The source sent too: a later candidate for the same occurrence under another id is held by it.
     published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint,
-      ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {} };
+      ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, ...nonEmpty(sent.source) ? { source: sent.source } : {} };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     delete ledger[key];
     await writeLedger(dir, ledger);
@@ -397,6 +450,36 @@ async function main() {
     delete ledger[key];
     await writeLedger(dir, ledger);
     console.log(`recorded the failed create of ${id}`);
+    return;
+  }
+
+  if (cmd === "may-send") {
+    const fingerprint = extra;
+    if (!fingerprint) throw new Error("may-send needs the listed fingerprint");
+    const run = path.basename(dir);
+    const refuse = why => {
+      console.error(`${id}: do not send: ${why}. Create nothing for it and record nothing: it stays unresolved, and a run ` +
+        `from ${SETTLE_HOURS} h after it was issued checks the calendar for it.`);
+      process.exit(1);
+    };
+    const listed = await readRunState(dir, "listed.json");
+    const sent = isObject(listed) && isObject(listed[id]) ? listed[id][fingerprint] : undefined;
+    if (!isObject(sent) || !isTime(sent.issuedAt)) refuse(`publish-list never listed it with fingerprint ${fingerprint} in this run`);
+    if (sent.failed) refuse("its create is recorded as failed");
+    if (published[id]?.fingerprint === fingerprint) refuse("it is already recorded as published");
+    let saved;
+    try {
+      saved = await savedLedger();
+    } catch (err) {
+      refuse(err.message);
+    }
+    const reservation = saved[ledgerKey(run, id, fingerprint)];
+    if (!reservation) refuse(`this run's reservation for it is not on the saved ledger (never saved, reconciled since, or the event is reserved by another run)`);
+    if (reservation.issuedAt !== sent.issuedAt)
+      refuse(`the reservation on the saved ledger (issued ${reservation.issuedAt}) is not the one this list issued (${sent.issuedAt})`);
+    if (Date.now() >= Date.parse(sendUntil(sent.issuedAt)))
+      refuse(`its send window closed at ${sendUntil(sent.issuedAt)} (${SEND_WINDOW_HOURS} h after it was issued at ${sent.issuedAt})`);
+    console.log(`may send ${id}: reserved on the saved ledger, send window open until ${sendUntil(sent.issuedAt)}`);
     return;
   }
 

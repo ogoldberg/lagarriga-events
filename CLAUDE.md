@@ -13,7 +13,7 @@ adds town-hall events and approved visitor submissions to that calendar.
 - Local site: `portless lagarriga-events sh -c 'npm run build && npx vercel dev --listen $PORT --yes'` -> https://lagarriga-events.localhost:1355
 - Collect ingest candidates: `node ingest/collect.mjs [--max N] [--skips FILE] [--out DIR]` (writes `ingest/work/<today>-<HHMMSS>/`, git-ignored).
 - Submissions: `node ingest/submissions.mjs pull <runDir> [--max N]` and `node ingest/submissions.mjs done <runDir>`.
-- Gate: `node ingest/gate.mjs check|fingerprint|publish-list|record|summary <runDir> [id]`.
+- Gate: `node ingest/gate.mjs check|fingerprint|publish-list|may-send|record|record-failed|unresolved|summary <runDir> [id]`.
 - Deploy (no Git integration; pushing does not deploy): `vercel deploy --prod --scope oren-goldbergs-projects-c0a37bd5`,
   then `vercel cache purge --type cdn --yes --scope oren-goldbergs-projects-c0a37bd5` (the cached API answer survives a redeploy).
   Never use the `workitlabs` team.
@@ -42,9 +42,11 @@ adds town-hall events and approved visitor submissions to that calendar.
   write `reviews/<id>.json` with the draft's fingerprint. `gate.mjs publish-list` only emits drafts that pass
   `checkDraft` (lib.mjs) and whose approved fingerprint still matches; those are created via the Google Calendar
   connector. Permanent skips persist on branch `claude/ingest-state` (`skips.json`, via `ingest/skips.sh load|save`),
-  and so do issued-but-unreconciled creates (`issued.json`, via `skips.sh issued-load|issued-save`): `publish-list`
-  lists nothing while any is unresolved (`gate.mjs unresolved`); `issued-save` is refused if the branch moved since
-  `issued-load`, and `record-failed` only accepts a failure 12 h after the create was issued.
+  and so do issued-but-unreconciled creates (`issued.json`, via `skips.sh issued-load|issued-save`, each run's copy
+  in its run dir): `publish-list` lists nothing while any is unresolved (`gate.mjs unresolved`); `issued-save` is
+  refused if the branch moved since `issued-load`; each create needs `gate.mjs may-send` first (this run's
+  reservation on the saved ledger, within 2 h of issue); `record-failed` only accepts a failure 12 h after issue.
+  A candidate with the source and start time of a recorded or listed create is held, whatever its id or title.
 
 ## Keep as is
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.

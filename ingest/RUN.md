@@ -14,20 +14,23 @@ the Agent tool. Work from the repository root.
 date
 npm ci
 bash ingest/skips.sh load /tmp/skips.json
-mkdir -p ingest/work
-bash ingest/skips.sh issued-load ingest/work/issued.json
 node ingest/collect.mjs --max 30 --skips /tmp/skips.json
 ```
 `skips.sh load` reads the saved skip ledger (branch `claude/ingest-state`); it starts empty only when
-that branch does not exist yet. `skips.sh issued-load` reads the issued ledger from the same branch:
-Calendar creates an earlier run issued and never reconciled (for example because it was interrupted).
-`gate.mjs` keeps it at `ingest/work/issued.json`, beside the run directories; `issued-load` also
-writes `ingest/work/issued.json.base`, the branch commit it read, and every later `issued-save` is
-refused if the branch has moved since (another run saved in between). Load it once, here, and never
-again during the run. If either fails, stop and report the error. `collect.mjs` prints a report
-and the run directory (`ingest/work/<today>-<HHMMSS>`, new for every run; call it RUN). If it exits
-with an error, stop and report the error: nothing can be added safely. A source with an `error` in the
-report is skipped for this run. Mention it at the end. Then pull the oldest pending submissions:
+that branch does not exist yet. `collect.mjs` prints a report and the run directory
+(`ingest/work/<today>-<HHMMSS>`, new for every run; call it RUN). If either fails, stop and report the
+error: nothing can be added safely. A source with an `error` in the report is skipped for this run.
+Mention it at the end. Then load the issued ledger into the run directory:
+```
+bash ingest/skips.sh issued-load RUN/issued.json
+```
+It reads the issued ledger from the same branch: Calendar creates an earlier run issued and never
+reconciled (for example because it was interrupted). `gate.mjs` keeps this run's copy at
+`RUN/issued.json`; `issued-load` also writes `RUN/issued.json.base`, the branch commit it read, and
+every later `issued-save` is refused if the branch has moved since (another run saved in between).
+Both files are this run's own, so another run in the same checkout never touches them. Load it once,
+here, and never again during the run. If it fails, stop and report the error. Then pull the oldest
+pending submissions:
 
 ```
 node ingest/submissions.mjs pull RUN
@@ -76,12 +79,12 @@ land late). Before that it refuses (exit 1) and the entry stays unresolved: leav
 let a later run look again. Always use this run's RUN, even for an entry an earlier run issued. Never
 create an event for an unresolved entry directly: once it is recorded as failed, a later
 `publish-list` issues it again if its draft is still approved.
-If you recorded any, save the ledger: `bash ingest/skips.sh issued-save ingest/work/issued.json`.
+If you recorded any, save the ledger: `bash ingest/skips.sh issued-save RUN/issued.json`.
 If that save is refused, stop the publish step (create nothing) and go to step 6.
 Then:
 ```
 node ingest/gate.mjs publish-list RUN
-bash ingest/skips.sh issued-save ingest/work/issued.json
+bash ingest/skips.sh issued-save RUN/issued.json
 ```
 `publish-list` refuses (exit 1, nothing listed) while any issued create is unresolved, naming them on
 stderr; if any entry is still unresolved after reconciling, publish nothing this run and go to step 6.
@@ -95,8 +98,18 @@ ledger), and the next run loads the newer ledger and lists again.
 `publish-list` prints a JSON list of `{id, args, fingerprint}`. It reports on stderr any approved draft it holds back as a
 duplicate of another event in this run (also written to `RUN/held.json`; a held submission stays
 pending), any older version of a submission the visitor edited during the run (only the newest is
-listed), and any draft or review file it could not read (that candidate is not published; the others are). For each entry call the Google Calendar connector's
-`create_event` with exactly `args`, changing nothing. When it succeeds, run
+listed), and any draft or review file it could not read (that candidate is not published; the others are). For each entry, in turn:
+
+1. Immediately before the create, run `node ingest/gate.mjs may-send RUN <id> <the entry's fingerprint>`.
+   It re-reads the saved ledger and exits 0 only if it still holds this run's reservation for exactly
+   that entry and the entry was issued less than 2 hours ago (its send window). If it exits non-zero,
+   do not call `create_event` for this entry or any later one, and do not run `record-failed` for any
+   of them: they stay unresolved and a run 12 hours after they were issued checks the calendar for
+   them. Go on to record the creates that succeeded and save (below).
+2. Right after `may-send` exits 0, call the Google Calendar connector's `create_event` with exactly
+   `args`, changing nothing. Never call it later than that, and never without a fresh `may-send`.
+
+When a create succeeds, run
 `node ingest/gate.mjs record RUN <id> <the created event's id> <the entry's fingerprint>`, with the
 fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created. If a create fails, note the error and
 go on with the next one; do not retry it (the failed call may have created the event after all, and a
@@ -106,7 +119,7 @@ no event was created, so the entry stays unresolved and a run at least
 create is recorded either way, `publish-list` lists nothing at all. When you have recorded every
 create that succeeded, save the ledger again:
 ```
-bash ingest/skips.sh issued-save ingest/work/issued.json
+bash ingest/skips.sh issued-save RUN/issued.json
 ```
 If that fails, say so in the report: the next run will find these creates unresolved and reconcile
 them against the calendar. If the publish step was interrupted (or you are not sure every create was
