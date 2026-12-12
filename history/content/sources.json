@@ -1148,5 +1148,25 @@
   "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/carles-sindreu-i-pons",
   "lang": "ca",
   "kind": "encyclopedia"
+ },
+ {
+  "id": "g2-almudaina1937",
+  "title": "La Almudaina, 9 November 1937, p. 2 (funeral notice of Manuel J. Raspall)",
+  "author": null,
+  "publisher": "La Almudaina (Biblioteca Digital de les Illes Balears, Universitat de les Illes Balears)",
+  "year": "1937",
+  "url": "https://ibdigital.uib.es/greenstone/sites/mallorca/collect/almudaina/index/assoc/Almudain/a_193711/09_n1928.dir/Almudaina_19371109_n19286.pdf#page=2",
+  "lang": "es",
+  "kind": "primary"
+ },
+ {
+  "id": "g4-genera2023",
+  "title": "La fabricació del moble a la Garriga. Una aproximació a uns dels episodis de la història recent de gran impacte socio-econòmic i urbà, in Patrimoni Industrial: Les tecnologies i el seu impacte a la societat",
+  "author": "Margarida Genera i Monells",
+  "publisher": "Associació del Museu de la Ciència i de la Tècnica i d'Arqueologia Industrial de Catalunya (AMCTAIC)",
+  "year": "2023",
+  "url": "https://www.amctaic.org/wp-content/uploads/2024/03/Patrimoni_Industrial_Les-tecnologies-i-el-seu-impacte-a-la-societat.pdf#page=85",
+  "lang": "ca",
+  "kind": "scholarly"
  }
 ]

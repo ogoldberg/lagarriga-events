@@ -3006,16 +3006,6 @@
     "verifierNote": "Found in the council's 'Jornades Modernistes / modernisme del Vallès, 27-29 de maig de 2022' leaflet (lagarriga.cat), inside panel: 'En commemoració del naixement de l'arquitecte Manuel Joaquim Raspall i Mayol (24 de maig de 1877)'."
   },
   {
-    "id": "F-modernisme-raspall-dates-gec",
-    "chapter": "modernisme",
-    "claim": "The Gran Enciclopèdia Catalana gives Raspall's dates as Barcelona, 1877 to Barcelona, 1954.",
-    "source": "g2-gec-raspall",
-    "passage": "Manuel Joaquim Raspall i Mayol (Barcelona, 1877 — Barcelona, 1954)",
-    "passageLang": "ca",
-    "verified": true,
-    "verifierNote": "Found verbatim at the head of the enciclopedia.cat entry 'Manuel Joaquim Raspall i Mayol'. Note: this conflicts with the La Vanguardia 17 Sept 1937 death notice (fact F-modernisme-raspall-death-1937-notice); the claim only reports what the GEC says, which is accurate."
-  },
-  {
     "id": "F-modernisme-raspall-death-1937-notice",
     "chapter": "modernisme",
     "claim": "A death notice dated La Garriga, 17 September 1937, in La Vanguardia announced that the architect Manuel J. Raspall Mayol had died on the 15th of that month at his house in La Garriga.",
@@ -6906,5 +6896,115 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Found verbatim on PDF page 4 (https://lagarriga-prd.diba.cat/media/repository/elgarric/2023/El_Garric_210_juliol_agost23_laGarriga.pdf); supports the claim as written."
+  },
+  {
+    "id": "F-modernisme-raspall-death-1937-almudaina",
+    "chapter": "modernisme",
+    "claim": "A funeral notice in La Almudaina of 9 November 1937 states that Manuel J. Raspall, architect of the Templo de la Virgen del Carmen, died in La Garriga on 15 September 1937.",
+    "source": "g2-almudaina1937",
+    "passage": "Don Manuel J. Raspall Arquitecto del Templo de la Virgen del Carmen FALLECIDO EN LA GARRIGA (BARCELONA) EL DIA 15 DE SEPTIEMBRE DEL PRESENTE AÑO 1937",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 2, read from the rendered page image (the text layer is noisy OCR): notice headed 'Rogad a Dios por el alma del señor'."
+  },
+  {
+    "id": "F-industry-furniture-boom-1960-1980",
+    "chapter": "industry",
+    "claim": "Genera i Monells describes the two decades from 1960 to 1980 as the real industrial boom of furniture making in La Garriga.",
+    "source": "g4-genera2023",
+    "passage": "De l’artesà a la mecanització. La “fabricació en cadena”. 1960-1980 En el decurs d’aquestes dues dècades es produeix l’autèntica eclosió industrial en l’afaiçonament d’un mobiliari versàtil i de gran qualitat",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 86, printed p. 84."
+  },
+  {
+    "id": "F-industry-polygon-1970s-crisis",
+    "chapter": "industry",
+    "claim": "At the start of the 1970s an industrial estate was created to let the growing firms expand, but the economic crisis of the late 1970s cut short that brief spark of industrial prosperity.",
+    "source": "g4-genera2023",
+    "passage": "És justament, a començaments del decenni dels anys setanta quan es va crear el polígon industrial que havia de facilitar l’expansió de les empreses que anaven prosperant. Però la crisi econòmica que es va viure a les darreries dels anys setanta va truncar aquella breu “espurna” de prosperitat industrial",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 87, printed p. 85."
+  },
+  {
+    "id": "F-industry-grup-mob-1998",
+    "chapter": "industry",
+    "claim": "A minority of firms kept manufacturing, such as Grup MOB, which the author calls the successor of Mobles DEG with some business continuity, and which lasted until 1998.",
+    "source": "g4-genera2023",
+    "passage": "Una part més minoritària va continuar fabricant, com és el cas de Grup MOB que podem dir que fou la successora amb certa continuïtat empresarial de Mobles DEG, perdurant fins al 1998.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 87, printed p. 85."
+  },
+  {
+    "id": "F-industry-deg-1962-park-mobel",
+    "chapter": "industry",
+    "claim": "Mobles DEG, S.L. was set up in 1962; in 1970 one of its partners left to found a new firm, Park Mobel, but the factory kept the DEG name for more than another decade.",
+    "source": "g4-genera2023",
+    "passage": "Fou constituïda l’any 1962 fins al 1970, que Josep Enrich es retirà de la societat per a fundar juntament amb el seu cosí Camil, una de nova: Park Mobel. Malgrat això, la fàbrica va continuar amb el mateix nom fins més d’un decenni.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 88, printed p. 86."
+  },
+  {
+    "id": "F-industry-deg-60-workers-1967",
+    "chapter": "industry",
+    "claim": "Mobles DEG was the first cabinetmaking factory with 60 workers, and by 1967 it was highly mechanised.",
+    "source": "g4-genera2023",
+    "passage": "Fou la primera fàbrica d’ebenisteria amb 60 treballadors, que a l’any 1967 es trobava altament mecanitzada.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 89, printed p. 87."
+  },
+  {
+    "id": "F-industry-fira-1967-first",
+    "chapter": "industry",
+    "claim": "The first Fira del Moble, from 24 to 29 May 1967, used rooms of the Casino de la Garriga lent free of charge; 21 of the 33 exhibitors took part and there were 5,000 visitors.",
+    "source": "g4-genera2023",
+    "passage": "La primera entre el 24 i 29 de maig de 1967, ocupà uns espais del Casino de la Garriga, cedits gratuïtament. Van participar-hi 21 dels 33 expositors que hi havia, amb un total de 5000 visitants.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 91, printed p. 89."
+  },
+  {
+    "id": "F-industry-33-workshops-1967",
+    "chapter": "industry",
+    "claim": "According to an interview with one of the businessmen, at the time of the first furniture fair in 1967 there were 33 workshops devoted to the furniture industry.",
+    "source": "g4-genera2023",
+    "passage": "A través d’una entrevista a un dels empresaris sabem que, aleshores, existien 33 tallers dedicats a la indústria del moble.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 91, printed p. 89; 'aleshores' refers to the first fair of May 1967 in the previous sentence."
+  },
+  {
+    "id": "F-industry-fira-1967-1970",
+    "chapter": "industry",
+    "claim": "The first series of the Fira del Moble ran from 1967 to 1970; its last fair, in 1970, was no longer held in the municipality but was incorporated into the Feria de Muestras de Barcelona.",
+    "source": "g4-genera2023",
+    "passage": "La primera es va desenvolupar entre els anys 1967 i 1970. [...] Finalment la darrera d’aquesta primera edició va tenir lloc a l’any 1970, però ja no dins del terme municipal, sinó que fou incorporada a la Feria de Muestras de Barcelona.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 91, printed p. 89."
+  },
+  {
+    "id": "F-industry-fira-second-series-7",
+    "chapter": "industry",
+    "claim": "A second series of the furniture fair, at the end of the 20th century and the first years of the 21st, with the Unió de Fabricants de Mobles de La Garriga, came to 7 fairs in all, held in the Barri de Ca N'Illa, and has had no continuation since.",
+    "source": "g4-genera2023",
+    "passage": "La nova represa en una segona edició va tenir lloc entre finals del segle XX i els primers anys del segon mil·lenni amb la col·laboració de la Unió de Fabricants de Mobles de La Garriga, [...] 7 fires en total. Aquests nous esdeveniments es varen dur a terme en el Barri de Ca N’Illa, des d’aleshores sense cap més continuïtat.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF pp. 91-92, printed pp. 89-90 (the sentence runs over a figure caption)."
+  },
+  {
+    "id": "F-industry-furniture-newcomers-thousands",
+    "chapter": "industry",
+    "claim": "Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good.",
+    "source": "g4-genera2023",
+    "passage": "en la població de la Garriga la indústria del moble ho va ser de manera determinant, fins al punt que aquest fet va suposar un increment del nombre d’habitants en milers de nouvinguts, atrets per una millora en les condicions de vida juntament amb les seves famílies, que gairebé sempre van arrelar per romandre-hi definitivament, almenys, una part.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 92, printed p. 90, 'Consideracions finals'."
   }
 ]

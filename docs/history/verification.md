@@ -57,5 +57,18 @@ Each fact in `facts.json` was checked by a verifier who did not research it: the
 ## Notes for writers
 
 - War and memory chapters: the only private person named in a claim is Esteve Fernández (airfield builder); two of his sources are public records (Diputació heritage inventory; the diary edition the town promoted). The bombing victims are not named in any claim.
-- Conflicting sources (each claim attributes its own source): Raspall death year (1937 La Vanguardia and Salvador; 1954 Enciclopèdia Catalana); Can Barraquer 1912/1913; SAF-25 start October/November 1938; runway 1,200 m / 1.5 km; Molina dates the landing strip to the 1910s, others to 1933.
+- Conflicting sources (each claim attributes its own source): Can Barraquer 1912/1913; SAF-25 start October/November 1938; runway 1,200 m / 1.5 km; Molina dates the landing strip to the 1910s, others to 1933.
 - `F-people-benzekry`: its source (id `g4-garric205`) is issue 206 of El Garric (November-December 2022), as its URL shows; the title was corrected, the id kept.
+
+## Correction: Raspall's death year (2026-12-12)
+
+Review established that Manuel Joaquim Raspall died on 15 September 1937 in La Garriga. The year 1954 given by the Gran Enciclopèdia Catalana (`g2-gec-raspall`) is an error there, not a competing date, so the page does not present the death year as disputed.
+
+- Dropped: `F-modernisme-raspall-dates-gec` ("The Gran Enciclopèdia Catalana gives Raspall's dates as Barcelona, 1877 to Barcelona, 1954"). The source `g2-gec-raspall` stays for its other facts (degree, municipal architect, second generation, Can Barraquer), which do not concern the death year.
+- Kept: `F-modernisme-raspall-death-1937-notice` (La Vanguardia, 17 September 1937), `F-modernisme-raspall-1877-1937-cuadernos`, `F-modernisme-raspall-1877-1937-salvador`.
+- Added and verified from the PDF page image: `F-modernisme-raspall-death-1937-almudaina` (La Almudaina, 9 November 1937, p. 2: "fallecido en La Garriga (Barcelona) el día 15 de septiembre del presente año 1937"), source `g2-almudaina1937`.
+- Not added: the Universitat de Barcelona biography (https://www.ub.edu/modernisme/autors/manuel-joaquim-raspall-i-mayol) answered HTTP 500 on two attempts on 2026-12-12, so it could not be opened and is not cited.
+
+## Addition: the furniture industry, Genera i Monells (2026-12-12)
+
+Source `g4-genera2023` (Margarida Genera i Monells, AMCTAIC 2023, printed pp. 84-90, PDF pp. 86-92). Ten facts added, each passage read in the downloaded PDF by the coordinating session: `F-industry-furniture-boom-1960-1980`, `F-industry-polygon-1970s-crisis`, `F-industry-grup-mob-1998`, `F-industry-deg-1962-park-mobel`, `F-industry-deg-60-workers-1967`, `F-industry-fira-1967-first`, `F-industry-33-workshops-1967`, `F-industry-fira-1967-1970`, `F-industry-fira-second-series-7`, `F-industry-furniture-newcomers-thousands`. Firms are named; the private individuals the study names are not, in any claim.
