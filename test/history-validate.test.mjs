@@ -30,6 +30,23 @@ test("JSON parse errors name the input file", () => {
   assert.throws(() => loadHistory(dir, badJson), { message: /doma-tower\.jpg/ });
 });
 
+test("chapter title errors name the actual input file", (t) => {
+  const scratch = mkdtempSync(join(tmpdir(), "history-validate-"));
+  t.after(() => rmSync(scratch, { recursive: true, force: true }));
+  cpSync(dir, scratch, { recursive: true });
+
+  const filename = "00-renamed.json";
+  const path = join(scratch, "chapters", filename);
+  const chapter = JSON.parse(readFileSync(join(dir, "chapters", "08-war.json"), "utf8"));
+  chapter.id = "another-chapter";
+  chapter.title.es += " 1939";
+  writeFileSync(path, JSON.stringify(chapter));
+
+  assert.deepEqual(validate(loadHistory(scratch, join(scratch, "facts.json"))), [
+    `${filename} title es: contains a digit`,
+  ]);
+});
+
 for (const [collection, id] of [
   ["sources", "crat2022"],
   ["images", "doma-tower"],
@@ -167,6 +184,14 @@ test("a timeline year found in any cited fact passes", () => {
   const { text } = overview.timeline[0];
   for (const lang of LANGS) text[lang] = text[lang].replace("{a}", "{b} {a}");
   assert.deepEqual(validate(content), []);
+});
+
+test("a timeline year cannot match part of a longer number in a cited fact", () => {
+  const content = fixture();
+  for (const year of ["196", "61"]) {
+    content.overview.timeline[0].year = year;
+    assert.deepEqual(validate(content), [`overview.json timeline 0: year ${year} appears in no cited fact`]);
+  }
 });
 
 test("a matching fact cited elsewhere does not support a timeline year", () => {

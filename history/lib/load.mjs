@@ -30,15 +30,16 @@ function indexJson(file, errors) {
 
 export function loadHistory(dir, factsPath) {
   const chaptersDir = join(dir, "chapters");
-  const chapters = readdirSync(chaptersDir, { withFileTypes: true })
+  const chapterEntries = readdirSync(chaptersDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && CHAPTER_FILE.test(entry.name))
-    .map((entry) => readJson(join(chaptersDir, entry.name)))
-    .sort((a, b) => a?.order - b?.order);
+    .map(({ name }) => ({ name, chapter: readJson(join(chaptersDir, name)) }))
+    .sort((a, b) => a.chapter?.order - b.chapter?.order);
 
   const loadErrors = [];
   const content = {
     overview: readJson(join(dir, "overview.json")),
-    chapters,
+    chapters: chapterEntries.map(({ chapter }) => chapter),
+    chapterFiles: chapterEntries.map(({ name }) => name),
     sources: indexJson(join(dir, "sources.json"), loadErrors),
     images: indexJson(join(dir, "images.json"), loadErrors),
     facts: indexJson(factsPath, loadErrors),

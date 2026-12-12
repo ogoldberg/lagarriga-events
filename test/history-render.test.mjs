@@ -8,9 +8,11 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { loadHistory } from "../history/lib/load.mjs";
 import { renderHistory } from "../history/lib/render.mjs";
+import { validateHistory } from "../history/lib/validate.mjs";
 
 const dir = fileURLToPath(new URL("./fixtures/history/", import.meta.url));
 const build = fileURLToPath(new URL("../scripts/build-history.mjs", import.meta.url));
+const pageStyle = new URL("../history/page.css", import.meta.url);
 const pageScript = new URL("../history/page.js", import.meta.url);
 const fixture = () => loadHistory(dir, join(dir, "facts.json"));
 
@@ -29,6 +31,20 @@ test("every internal link resolves", () => {
   for (const target of targets) assert.ok(ids.includes(target), `missing anchor #${target}`);
 });
 
+test("the SVG gradient does not collide with a chapter named sky", () => {
+  const content = fixture();
+  content.chapters[1].id = "sky";
+  assert.deepEqual(validateHistory(content, { imageExists: (file) => existsSync(join(dir, "img", file)) }), []);
+
+  const html = render(content);
+  assert.match(html, /<section class="chapter" id="sky">/);
+  const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  const gradient = html.match(/<linearGradient id="([^"]+)"/)?.[1];
+  assert.ok(gradient);
+  assert.ok(html.includes(`fill="url(#${gradient})"`));
+});
+
 test("each chapter is a section with its anchor and three titles", () => {
   const war = section(render(), "war");
   assert.match(war, /<h2 data-lang="en" lang="en">The Civil War<\/h2>/);
@@ -39,7 +55,6 @@ test("each chapter is a section with its anchor and three titles", () => {
 test("overview timeline and chapter table of contents precede chapters", () => {
   const html = render();
   const overview = section(html, "overview");
-  assert.match(html, /<html lang="en" data-show="en">/);
   assert.match(overview, /<ol class="timeline">\s*<li data-lang="en" lang="en"><a href="#before">1961<\/a> First excavations at Can Terrers <sup class="nref"><a href="#overview-n1">1<\/a>/);
   assert.match(html, /<\/section>\s*<nav[\s\S]*?<a href="#before">Before the town<\/a>[\s\S]*?<a href="#war">The Civil War<\/a>[\s\S]*?<\/nav>\s*<section class="chapter" id="before">/);
 });
@@ -154,6 +169,34 @@ test("deterministic", () => {
   assert.equal(render(), render());
 });
 
+test("without JavaScript all three languages show, labelled", () => {
+  const html = render();
+  assert.match(html, /<html\b[^>]*\blang="en"/);
+  assert.doesNotMatch(html.match(/<html\b[^>]*>/)[0], /\bdata-show\b/);
+
+  const css = readFileSync(pageStyle, "utf8");
+  const rules = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g), ([, selectors, declarations]) => ({
+    selectors: selectors.split(",").map((selector) => selector.trim()),
+    declarations,
+  }));
+  const hidden = rules
+    .filter(({ declarations }) => /\bdisplay\s*:\s*none\b/.test(declarations))
+    .flatMap(({ selectors }) => selectors);
+  const hiddenTranslations = hidden.filter((selector) => selector.includes("[data-lang"));
+  assert.ok(hiddenTranslations.length > 0);
+  for (const selector of hiddenTranslations) assert.match(selector, /^html\[data-show=/);
+  assert.deepEqual(hidden.filter((selector) => /\.langs\b/.test(selector)), ["html:not([data-show]) .langs"]);
+
+  for (const lang of ["en", "ca", "es"]) {
+    assert.ok(html.includes(`<h1 data-lang="${lang}" lang="${lang}">`));
+    const label = `html:not([data-show]) [data-lang=${lang}]::before`;
+    const labelRules = rules.filter(({ selectors }) => selectors.includes(label));
+    assert.ok(labelRules.some(({ declarations }) =>
+      new RegExp(`\\bcontent\\s*:\\s*["']${lang.toUpperCase()}["']`).test(declarations)
+    ), `missing ${lang.toUpperCase()} label`);
+  }
+});
+
 function runPage(stored, browserLanguage, writeFails = false) {
   const root = { dataset: {}, lang: "en" };
   const buttons = ["en", "ca", "es"].map((lang) => ({
@@ -200,6 +243,11 @@ function runPage(stored, browserLanguage, writeFails = false) {
 
   return { root, buttons, img, saved, captured, document };
 }
+
+test("page.js sets data-show on load", () => {
+  assert.equal(runPage("ca", "es-ES").root.dataset.show, "ca");
+  assert.equal(runPage(null, "es-ES").root.dataset.show, "es");
+});
 
 test("language script survives bad storage", () => {
   for (const [stored, browser, expected] of [
