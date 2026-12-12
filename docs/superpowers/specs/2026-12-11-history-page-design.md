@@ -26,7 +26,7 @@ The owner's rule, in their words: "Make sure everything has a citation and we ca
 - Any statement that no opened source supports, or that a source contradicts.
 - Smoothing over disagreement between sources: where sources differ (Blancafort founded 1840 vs 1875, Can Terrers end date), the page says so and cites both. Raspall's death is not one of these: he died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2, plus Viquipèdia and *Lauro*); the Gran Enciclopedia Catalana's 1954 is an error.
 - Any image whose licence was not read on its source page.
-- Local lore presented as fact. Claims the survey could not source (the Republican government in La Garriga, a "Barri Rosa", the la Doma retable "dated 1492") stay out of the chapters unless a real source turns up; they may appear only in the follow-up chapter "Legends, myths and unconfirmed stories" (see Owner decisions), as stories a source records.
+- Local lore presented as fact. Claims the survey could not source (the Republican government in La Garriga, a "Barri Rosa") stay out of the chapters unless a real source turns up; they may appear only in the follow-up chapter "Legends, myths and unconfirmed stories" (see Owner decisions), as stories a source records.
 
 ## Chapters (from the scoping survey)
 
@@ -34,7 +34,7 @@ The survey (`2026-12-11-history-research-survey.md`, 99 sourced facts, 38 licens
 
 1. The valley and the hot water (Congost, springs over 60 °C, Rec Monar)
 2. Before La Garriga (Can Terrers Roman villa and baths)
-3. Medieval origins (966 first mention, la Doma, Santa Maria del Camí, Rosanes, the 1397 royal bailiwick)
+3. Medieval origins (966 first mention, la Doma and its Gothic retable, documented by a payment in 1492, Santa Maria del Camí, Rosanes, the 1397 royal bailiwick)
 4. Royal cure and early modern village (Martí I and Maria de Luna in 1400, Combat del Congost 1705, the new church)
 5. The spa town (Blancafort, Termes Victoria / La Garriga, famous visitors)
 6. Railway and summer colony (railway, the Passeig, lighting)
@@ -80,12 +80,12 @@ The owner left the choice to me; A was chosen for those reasons.
 - A link to the history page goes in the events page header; the history page links back.
 - PostHog page view, like the events page (cookieless).
 
-### Checks (tests in `test/history.test.mjs`)
+### Checks (tests in `test/history-validate.test.mjs`, `test/history-render.test.mjs` and `test/history-links.test.mjs`; plan Task B6 adds `test/history-page.test.mjs`)
 
 - Every paragraph, list item, overview intro and timeline entry in every language has at least one note, and the three languages carry the same note numbers in the same chapters.
 - Every heading and image caption either cites a note in every language or is marked as a label without digits.
 - Every timeline year appears in a fact cited by that entry.
-- Without JavaScript all three languages are visible and labelled (no default CSS rule hides a language block).
+- Without JavaScript all three languages are visible and labelled (no default CSS rule hides a language block). The merged test reads the HTML and CSS only; the rendered check in a browser is open in [issue #12](https://github.com/ogoldberg/lagarriga-events/issues/12) (plan, Task A6 follow-up).
 - Every note points to an entry in the source list, and every source has a URL.
 - Every image has a credit with author, licence and source link, and alt text in all three languages.
 - Every chapter anchor exists in all three languages.
@@ -97,7 +97,7 @@ The owner left the choice to me; A was chosen for those reasons.
 - **Sources:** online sources only for this version. Print-only works (Joan Garriga on the war, Gesalí and Íñiguez on the Rosanes airfield, Cuspinera on Raspall) are left for a later step, which would need someone to check the actual pages; contacting the town's documentation centre (cdh.lagarriga.cat) is also left for later and would be done in the owner's name, only with their go-ahead. Chapters that depend on those works stay shorter for now.
 - **Length:** no length limit; a chapter is as long or as short as the verified facts support, never padded.
 - **Images:** as many licensed images as help the reader, curated for style and reader experience; no fixed cap per chapter.
-- **Legends follow-up:** a chapter "Legends, myths and unconfirmed stories" is built right after v1 ships and does not block v1. Each entry's verified fact is that a source records the story (e.g. the CDH bridge study says the Can Palau bridge is "popularly associated" with Eiffel), never the story itself; the text says plainly what is unconfirmed and what the evidence shows, and each entry carries a visible label and styling. Candidates: the Eiffel bridge, the Republican government in La Garriga, the "Barri Rosa", the la Doma retable "dated 1492". Plan Part L.
+- **Legends follow-up:** a chapter "Legends, myths and unconfirmed stories" is built right after v1 ships and does not block v1. Each entry's verified fact is that a source records the story (e.g. the CDH bridge study says the Can Palau bridge is "popularly associated" with Eiffel), never the story itself; the text says plainly what is unconfirmed and what the evidence shows, and each entry carries a visible label and styling. Candidates: the Eiffel bridge, the Republican government in La Garriga, the "Barri Rosa". The la Doma retable is not a candidate: a payment for it on 29 July 1492 is documented (survey ch. 3, item 10), so it belongs in the medieval chapter, with its completion date and attribution given as uncertain. Plan Part L.
 - **Corrections:** each chapter has a "report a mistake" link into the corrections feature (see `2026-12-11-corrections-design.md`, in PR #13). A history correction needs a source link and the owner approves it before it goes live.
 
 ## My calls (the owner can override)

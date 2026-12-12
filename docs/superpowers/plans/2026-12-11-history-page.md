@@ -18,8 +18,8 @@
 - Chapter anchors are the chapter ids, e.g. `/history#war`, identical in all languages.
 - Place and institution names stay in Catalan in every language (Balneari Blancafort, Teatre de la Natura).
 - No statement without a note; no note without a verified fact; no fact without an opened source and its verbatim passage.
-- Where sources disagree, the text says so and cites both (Blancafort founded 1840 vs 1875, Can Terrers end date). The bombing of 29 January 1939 killed 15 people (2024 municipal list, "Cost humà", PDF p. 1: 8 local, 7 from outside); the 2008 municipal programme's "un mínim de 13 morts" (PDF p. 2) and English Wikipedia's 13 are an earlier lower bound, not a competing count. Raspall died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2); the Gran Enciclopedia Catalana's 1954 is an error and is not presented as a competing date.
-- Lore the survey could not source stays out of the v1 chapters (Republican government in La Garriga, "Barri Rosa", la Doma retable "dated 1492", Eiffel as the Can Palau bridge's designer). It may appear only in the "Legends, myths and unconfirmed stories" follow-up chapter (Part L), and there only as a story a source records, never as fact.
+- Where sources disagree, the text says so and cites both (Blancafort founded 1840 vs 1875, Can Terrers end date). The bombing of 29 January 1939 killed 15 people (2024 municipal list, "Cost humà", PDF p. 1: 8 local, 7 from outside); the 2008 municipal programme's "un mínim de 13 morts" (PDF p. 2) and English Wikipedia's 13, and the 14 in the 1989 *Plaça Gran* account and Joan Garriga's 2013 interview (survey ch. 8), are earlier, lower counts, not competing counts. Raspall died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2); the Gran Enciclopedia Catalana's 1954 is an error and is not presented as a competing date.
+- Lore the survey could not source stays out of the v1 chapters (Republican government in La Garriga, "Barri Rosa", Eiffel as the Can Palau bridge's designer). It may appear only in the "Legends, myths and unconfirmed stories" follow-up chapter (Part L), and there only as a story a source records, never as fact.
 - War chapters name only people the town publicly commemorates; everyone else only in counts cited to the 2024 "Cost humà" list.
 - Online sources only. Wikipedia only when nothing better exists.
 - No length limit: a chapter is as long or as short as the verified facts support; never padded.
@@ -39,8 +39,8 @@
 4. A stored `lge.lang` of `fr`, or a localStorage that throws (Safari private mode), must fall back to the browser language or English without breaking the page. Test: Task A2 `language script survives bad storage`.
 5. Source URLs containing `'`, `%` and `&` (the cdh.lagarriga.cat PDFs) must survive into `href` unchanged except for `&` -> `&amp;`. Test: Task A2 `escapes text and attributes`.
 6. A timeline year changed while its text keeps a valid note, a heading or caption that states a date with only an image credit, or a chapter or overview title that carries a date or a note marker in any language, must fail validation. Tests: Task A5 (merged in PR #10) `timeline year not in a cited fact`, `a title may not carry a claim`; Task A4 (merged in PR #9) `heading with a claim needs a note`, `caption without note or label`.
-7. With JavaScript disabled, all three languages are readable, each block labelled with its language. Test: Task A6 (merged in PR #11) `without JavaScript all three languages show, labelled`.
-8. A caption that states a fact is cited where it appears: the caption lives on the figure block, its notes are numbered in block order, and `images.json` carries no caption. Tests: Task A4 (merged in PR #9) `image caption outside the chapter is refused`, `heading and caption notes`.
+7. With JavaScript disabled, all three languages are readable, each block labelled with its language. Test: Task A6 (merged in PR #11) `without JavaScript all three languages show, labelled`, which reads the HTML and CSS only: a no-JS rule giving the Catalan text `visibility: hidden` left it green (see Task A6), so the rendered no-JS check is still an open browser acceptance check, done by the Task A6 follow-up ([issue #12](https://github.com/ogoldberg/lagarriga-events/issues/12)).
+8. A caption that states a fact is cited where it appears: the caption lives on the figure block, its notes are numbered in block order, and `images.json` carries no caption. Tests: Task A4 (merged in PR #9) `image caption outside the chapter is refused`, `heading and caption notes`; the second does not exercise block order (see Task A4), so numbering in block order is checked by the open Task A4 follow-up `notes are numbered in block order across headings, figures and prose`.
 
 ---
 
@@ -197,7 +197,7 @@ Each task is one PR against main with its tests; Part B starts only after all th
 
 ### Task A4: Cited per-figure captions and heading claims (merged in PR #9, `1ac9b43`)
 
-Done; kept as the record of what PR #9 implemented. The title rule first planned here was not part of PR #9 and is in Task A5.
+Done; kept as the record of what PR #9 implemented. The title rule first planned here was not part of PR #9 and is in Task A5. The renderer test `heading and caption notes` below does not exercise block order: Codex's round-15 review of PR #6 found that a mutation numbering every paragraph and list note before any heading or figure-caption note still passed it, because the fixture's h3 reuses the prose note `{a}` and the figure comes after the prose. The open Task A4 follow-up (after the Task A6 follow-up) adds the fixture that catches it.
 
 **Files:**
 - Modify: `history/lib/validate.mjs`, `history/lib/render.mjs`
@@ -267,11 +267,24 @@ One item for both, since both concern what the page shows before or without `pag
 - [ ] **Step 4: Run** `npm test` and `npm run test:browser`. Expected: all pass. Take screenshots of the fixture page at 1280 and 390 px with JavaScript off (three labelled languages) and on (one language), and publish them as visual evidence in the PR description; this also completes Task A6 Step 4b.
 - [ ] **Step 5: Commit** `Check rendered language visibility in a browser and set the language before first paint`. The PR closes issue #12.
 
+### Task A4 follow-up: note numbering follows real block order (open)
+
+The Task A4 renderer test passes when every paragraph and list note is numbered before every heading and figure-caption note (see Task A4). This task adds a fixture whose blocks interleave headings, figures and prose, each with its own first-use note, so that numbering by any order other than the blocks' own fails.
+
+**Files:**
+- Modify: `test/fixtures/history/chapters/08-war.json` and `test/fixtures/history/facts.json` (a new note `c` with its own verified fact; the war chapter's blocks become, in order: an h3 citing only `{c}`, the `doma-tower` figure whose caption cites only `{b}`, then the first paragraph citing only `{a}`, then the existing `label: true` h3 and any later blocks; no block may cite a note first used by a later block), `history/lib/render.mjs` only if the new test fails against main
+- Test: `test/history-render.test.mjs`
+
+- [ ] **Step 1: Write the test** `notes are numbered in block order across headings, figures and prose`: in each of `en`, `ca` and `es`, the first h3's `nref` links to `#war-n1`, the figure caption's to `#war-n2` and the first paragraph's to `#war-n3`, and the chapter's notes list has its entries `war-n1`, `war-n2`, `war-n3` in that order with the sources of `c`, `b` and `a`. Update the expected numbers in `heading and caption notes` if the new fixture changes them; `the fixture set is valid`, `image credit and alts` and `every internal link resolves` still pass.
+- [ ] **Step 2: Check the test catches the mutation:** change `noteNumbers` to number all paragraph and list notes before any heading or figure-caption note; the new test fails (the first heading links to `#war-n2` or later). Restore. If the test fails against unmodified main, fix the renderer so it numbers notes by first use in block order.
+- [ ] **Step 3: Run** `npm test`. Expected: all pass.
+- [ ] **Step 4: Commit** `Test note numbering across interleaved headings, figures and prose`.
+
 ---
 
 ## Part B: content and release (Claude, sequential after Part A2 merges)
 
-**Starts after:** Part A2 is merged (done: Task A4 in PR #9, Task A5 in PR #10, Task A6 in PR #11, its browser check open in the Task A6 follow-up, which B6 Step 4 needs merged first); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
+**Starts after:** Part A2 is merged (done: Task A4 in PR #9, Task A5 in PR #10, Task A6 in PR #11, its browser check open in the Task A6 follow-up and its block-order note test open in the Task A4 follow-up, both of which B6 Step 4 needs merged first); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
 
 ### Task B1: Research
 
@@ -330,7 +343,7 @@ Chapters whose facts are too thin to pass B2/B4 stay out of `history/content/cha
 
 **Rule:** each entry's verified fact is that a source records the story, never the story itself. Example: the CDH bridge study says the Can Palau bridge "ha estat associat popularment" with Eiffel and records a remembered plaque with his name (citing Pere Blancafort, 1976); the fact is that the study says so, not that Eiffel designed the bridge. Each entry says plainly what is unconfirmed and what the evidence shows (for the bridge: the study names Nicolau Tous and Josep M. Cornet as the designers of the first bridge and the MTM as its builder, and the bridge standing today dates from 1931). A story no opened source records stays out.
 
-**Candidates** (from the survey's section 2 and the excluded lore): Eiffel and the Can Palau bridge; the Republican government in La Garriga; the "Barri Rosa"; the la Doma retable "dated 1492". Each needs a source that records the story before it can be an entry; the survey found one only for the Eiffel story so far.
+**Candidates** (from the survey's section 2 and the excluded lore): Eiffel and the Can Palau bridge; the Republican government in La Garriga; the "Barri Rosa". (The la Doma retable is not a candidate: its 29 July 1492 payment is documented, survey ch. 3 item 10, so it goes in the `medieval` chapter as a work under way by then, with completion date and attribution kept uncertain.) Each needs a source that records the story before it can be an entry; the survey found one only for the Eiffel story so far.
 
 ### Task L1: Labelled entries in the renderer
 
