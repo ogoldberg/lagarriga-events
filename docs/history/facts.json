@@ -5079,7 +5079,7 @@
     "passage": "com en el cas de la diada de Corpus de 2006, en què hi van passar més de 1.000 persones",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Found verbatim in Hernandez, PDF p. 2, as an example of the council's open days. Oddity in the source: it places the Corpus 2006 open day 'mes endavant' (later) than the 22 July 2006 opening, although Corpus falls in June."
+    "verifierNote": "Found verbatim in Hernandez, PDF p. 2, as an example of the council's open days. Oddity in the source: it places the Corpus 2006 open day 'mes endavant' (later) than the 22 July 2006 opening, although Corpus fell in June that year (Corpus Christi 2006 was 15 June)."
   },
   {
     "id": "F-memory-shelter-new-museum-2018",
@@ -5816,7 +5816,7 @@
   {
     "id": "F-culture-corpus-biggest",
     "chapter": "culture",
-    "claim": "Corpus, in June, is the festival that draws the most people, attracted by the flower carpets on the streets.",
+    "claim": "Corpus is the festival that draws the most people, attracted by the flower carpets on the streets.",
     "source": "g1-gec-garriga",
     "passage": "De les festivitats que se celebren al poble de la Garriga, la del Corpus, al juny, és la que mobilitza més gent i més visitants, atrets per la bellesa de les catifes de flors que guarneixen els carrers.",
     "passageLang": "ca",
