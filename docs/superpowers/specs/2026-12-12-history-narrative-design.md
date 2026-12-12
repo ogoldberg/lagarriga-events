@@ -95,7 +95,7 @@ A new block type, `narration`, carries the connective voice: framing, transition
 2. Write the part openings, bridges, teasers and the welcome page.
 3. A fresh claim checker reads every cited sentence against its facts and every narration block for hidden facts, in English, using the v1 claim-check process. Failures are fixed and checked again.
 4. Translate into Catalan and Spanish (place and institution names stay in Catalan, as in v1); each block keeps the same notes. A fresh checker repeats step 3 on each translation.
-5. Coverage report: a script lists every fact cited in v1 that the new text no longer cites. Each entry is either restored or kept out with a reason, and the list goes into the PR for the owner to see.
+5. Coverage report: a script lists every fact cited in v1 that the new text no longer cites, and fails on any cited fact listed in `excluded-facts.json`. Each dropped fact is either restored or kept out with a reason; the owner signs off on the list with the sample part and again in the final PR.
 
 ### Pages
 
@@ -129,3 +129,6 @@ A new block type, `narration`, carries the connective voice: framing, transition
 - Old links are redirected by script on the welcome page, with a no-JavaScript chapter list as fallback.
 - The issue #12 language-flash fix is done here, since every page is new.
 - The coverage report as the guard against losing facts in the rewrite.
+- Owner checkpoint on voice: one sample part is written in English, claim-checked and shown to the owner before the other parts are written or anything is translated. The coverage report for that part goes with it.
+- The coverage report is shown to the owner for sign-off twice: with the sample part and in the final PR. A fact kept out needs the owner's yes, not only a line in the PR.
+- The rewrite may cite any verified fact in any chapter's notes, including facts v1 did not cite and facts recorded under another chapter, except facts v1 left out on purpose: Wikipedia-only facts where a better source exists, and facts naming private persons who are not publicly commemorated (owner rule). Those go in an exclusion file, `history/content/excluded-facts.json` (fact id and reason), carried over from v1 and read by the coverage script, which fails if the new text cites an excluded fact.
