@@ -37,19 +37,21 @@
   // A deep link (/history#war) lands where the browser jumped before the web fonts settled the
   // layout, and the smooth scrolling the page uses for its own links animates that jump towards a
   // stale position. Jump there instantly, and again once the fonts are ready, unless the visitor has
-  // already scrolled or acted; then give the page its smooth scrolling back.
+  // already scrolled or acted, or the fragment has changed since (an in-page link followed by a click
+  // with no pointer or key event before it); then give the page its smooth scrolling back.
   let target = null;
+  const hash = location.hash;
   try {
-    target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
   } catch {}
   if (target && document.fonts) {
     let acted = false;
-    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "hashchange"]) {
       addEventListener(type, () => { acted = true; }, { once: true, passive: true });
     }
     root.style.scrollBehavior = "auto";
     document.fonts.ready.then(() => {
-      if (!acted) target.scrollIntoView({ block: "start", behavior: "instant" });
+      if (!acted && location.hash === hash) target.scrollIntoView({ block: "start", behavior: "instant" });
       root.style.scrollBehavior = "";
     });
   }

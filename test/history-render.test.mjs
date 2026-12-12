@@ -226,6 +226,7 @@ function runPage(stored, browserLanguage, writeFails = false, { hash = "", ids =
   const saved = [];
   const captured = [];
   const posthog = { capture: (...args) => captured.push(args) };
+  const location = { hash };
 
   runInNewContext(readFileSync(pageScript, "utf8"), {
     document,
@@ -241,7 +242,7 @@ function runPage(stored, browserLanguage, writeFails = false, { hash = "", ids =
         saved.push([key, value]);
       },
     },
-    location: { hash },
+    location,
     window: { posthog },
     addEventListener(type, callback, options) {
       (userEvents[type] ||= []).push(callback);
@@ -250,7 +251,7 @@ function runPage(stored, browserLanguage, writeFails = false, { hash = "", ids =
   });
 
   const userDoes = (type) => (userEvents[type] || []).forEach((callback) => callback({ type }));
-  return { root, buttons, img, saved, captured, document, userEvents, userDoes };
+  return { root, buttons, img, saved, captured, document, location, userEvents, userDoes };
 }
 
 test("page.js sets data-show on load", () => {
@@ -329,6 +330,30 @@ test("a deep link is left alone once the visitor scrolls or acts", async () => {
     await new Promise((r) => setImmediate(r));
     assert.deepEqual(war.calls, [], `no jump back after ${type}`);
     assert.equal(page.root.style.scrollBehavior, "");
+  }
+});
+
+test("a fragment change before the fonts are ready cancels the re-scroll", async () => {
+  // A click that comes without a pointer or key event (a programmatic or assistive click on the
+  // in-page link to #memory) changes the fragment while the fonts are still loading.
+  for (const fireHashchange of [true, false]) {
+    const war = anchorTarget();
+    const memory = anchorTarget();
+    const ready = deferred();
+    const page = runPage("en", "en-US", false, { hash: "#war", ids: { war, memory }, fonts: { ready: ready.promise } });
+    page.userDoes("click");
+    page.location.hash = "#memory";
+    if (fireHashchange) {
+      assert.ok(page.userEvents.hashchange?.length, "listens for hashchange");
+      page.userDoes("hashchange");
+    }
+    ready.resolve();
+    await ready.promise;
+    await new Promise((r) => setImmediate(r));
+    const how = fireHashchange ? "with hashchange" : "hash change alone";
+    assert.deepEqual(war.calls, [], `no jump back to #war (${how})`);
+    assert.deepEqual(memory.calls, [], `the browser already took the visitor to #memory (${how})`);
+    assert.equal(page.root.style.scrollBehavior, "", `smooth scrolling comes back (${how})`);
   }
 });
 
