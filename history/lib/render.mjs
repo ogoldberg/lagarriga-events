@@ -135,7 +135,7 @@ ${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="n
   ).join("");
 
   return `<!DOCTYPE html>
-<html lang="en" data-show="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -214,9 +214,9 @@ const scene = (() => {
   let houses = "";
   for (let x = -20; x < 1460; x += 34 + rnd()*30) { const w = 30 + rnd()*36, h = 18 + rnd()*34; houses += `<rect x="${x.toFixed(0)}" y="${(300-h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h+40).toFixed(0)}"/><path d="M${(x-3).toFixed(0)} ${(300-h).toFixed(0)} l${(w/2+3).toFixed(0)} -12 l${(w/2+3).toFixed(0)} 12Z"/>`; if (rnd() > .45) houses += `<rect x="${(x+w*.35).toFixed(0)}" y="${(300-h+10).toFixed(0)}" width="5" height="7" fill="#f2b632" opacity=".85"/>`; }
   return `<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 330">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
-  <rect width="1440" height="330" fill="url(#sky)"/>
-  <g id="sunG"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
+  <defs><linearGradient id="history-svg_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
+  <rect width="1440" height="330" fill="url(#history-svg_sky)"/>
+  <g id="history-svg_sun"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
   <path d="${ridge(190,60,40)}" fill="#5f9a7c" opacity=".55"/>
   <path d="${ridge(225,45,30)}" fill="#2f6b55"/>
   <path d="${ridge(262,26,24)}" fill="#1f5242"/>

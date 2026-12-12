@@ -17,11 +17,16 @@ html{scroll-behavior:smooth}
 .langs{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
 .langs button{font:600 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-width:44px;min-height:36px;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--sun);color:#13392f}
-@media(prefers-reduced-motion:no-preference){#sunG{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+@media(prefers-reduced-motion:no-preference){#history-svg_sun{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
 
 html[data-show=en] [data-lang]:not([data-lang=en]),
 html[data-show=ca] [data-lang]:not([data-lang=ca]),
 html[data-show=es] [data-lang]:not([data-lang=es]){display:none}
+html:not([data-show]) .langs{display:none}
+html:not([data-show]) [data-lang]::before{display:inline-block;vertical-align:middle;margin-inline-end:.5em;padding:.2em .45em;border-radius:4px;background:var(--tag);color:var(--tagink);font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em}
+html:not([data-show]) [data-lang=en]::before{content:"EN"}
+html:not([data-show]) [data-lang=ca]::before{content:"CA"}
+html:not([data-show]) [data-lang=es]::before{content:"ES"}
 
 .history{max-width:820px;overflow-wrap:anywhere}
 .history section,.history nav{margin-block:0 40px}

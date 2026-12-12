@@ -9,7 +9,7 @@ export function markers(text) {
   return Array.from(text.matchAll(/\{([a-z0-9]+)\}/g), (match) => match[1]);
 }
 
-export function validateHistory({ overview, chapters, sources, images, facts, loadErrors = [] }, { imageExists }) {
+export function validateHistory({ overview, chapters, chapterFiles = [], sources, images, facts, loadErrors = [] }, { imageExists }) {
   const errors = [...loadErrors];
   const chapterIds = new Set();
 
@@ -58,7 +58,7 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     checkTranslations(alt, `${location} alt`);
   }
 
-  function checkSection(section, location, isOverview = false) {
+  function checkSection(section, location, { isOverview = false, titleFile = location } = {}) {
     let notes = section?.notes;
     if (!notes || typeof notes !== "object" || Array.isArray(notes)) {
       errors.push(`${location}: expected a notes object`);
@@ -105,12 +105,10 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
       });
     }
 
-    const titleFile = !isOverview && Number.isInteger(section?.order) && hasText(section?.id)
-      ? `${String(section.order).padStart(2, "0")}-${section.id}.json`
-      : location;
-    checkTranslations(section?.title, `${titleFile} title`, (translation, lang) => {
-      if (markers(translation).length) errors.push(`${titleFile} title ${lang}: a title may not cite a note`);
-      if (/\p{N}/u.test(translation)) errors.push(`${titleFile} title ${lang}: contains a digit`);
+    const titleAt = `${titleFile} title`;
+    checkTranslations(section?.title, titleAt, (translation, lang) => {
+      if (markers(translation).length) errors.push(`${titleAt} ${lang}: a title may not cite a note`);
+      if (/\p{N}/u.test(translation)) errors.push(`${titleAt} ${lang}: contains a digit`);
     });
     if (isOverview) {
       checkCitations(section?.intro, `${location} intro`);
@@ -156,13 +154,15 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
         const keys = checkCitations(entry?.text, at);
         if (!hasYear || !keys) return;
 
+        const literalYear = year.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const yearToken = new RegExp(`(?<!\\p{Nd})${literalYear}(?!\\p{Nd})`, "u");
         const factIds = [...keys].flatMap((key) => {
           const ids = notes[key]?.facts;
           return Array.isArray(ids) ? ids : [];
         });
         const yearIsCited = factIds.some((id) => {
           const claim = facts.get(id)?.claim;
-          return typeof claim === "string" && claim.includes(year);
+          return typeof claim === "string" && yearToken.test(claim);
         });
         if (!yearIsCited) errors.push(`${at}: year ${year} appears in no cited fact`);
       });
@@ -197,9 +197,9 @@ export function validateHistory({ overview, chapters, sources, images, facts, lo
     if (chapterIds.has(id)) errors.push(`${location}: duplicate chapter id`);
     chapterIds.add(id);
     if (!Number.isInteger(chapter?.order)) errors.push(`${location}: order must be an integer`);
-    checkSection(chapter, location);
+    checkSection(chapter, location, { titleFile: chapterFiles[index] });
   });
-  checkSection(overview, "overview.json", true);
+  checkSection(overview, "overview.json", { isOverview: true });
 
   return errors;
 }
