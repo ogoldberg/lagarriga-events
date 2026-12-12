@@ -19,10 +19,11 @@
 - Place and institution names stay in Catalan in every language (Balneari Blancafort, Teatre de la Natura).
 - No statement without a note; no note without a verified fact; no fact without an opened source and its verbatim passage.
 - Where sources disagree, the text says so and cites both (Blancafort founded 1840 vs 1875, Can Terrers end date). The bombing of 29 January 1939 killed 15 people (2024 municipal list, "Cost humà", PDF p. 1: 8 local, 7 from outside); the 2008 municipal programme's "un mínim de 13 morts" (PDF p. 2) and English Wikipedia's 13 are an earlier lower bound, not a competing count. Raspall died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2); the Gran Enciclopedia Catalana's 1954 is an error and is not presented as a competing date.
-- Lore the survey could not source stays out (Republican government in La Garriga, "Barri Rosa", la Doma retable "dated 1492").
+- Lore the survey could not source stays out of the v1 chapters (Republican government in La Garriga, "Barri Rosa", la Doma retable "dated 1492", Eiffel as the Can Palau bridge's designer). It may appear only in the "Legends, myths and unconfirmed stories" follow-up chapter (Part L), and there only as a story a source records, never as fact.
 - War chapters name only people the town publicly commemorates; everyone else only in counts cited to the 2024 "Cost humà" list.
 - Online sources only. Wikipedia only when nothing better exists.
-- Chapters 600 to 1,200 words in English; thin sourcing means a shorter chapter, not padding.
+- No length limit: a chapter is as long or as short as the verified facts support; never padded.
+- Images: as many licensed images as help the reader, curated for style and reader experience; no fixed cap per chapter.
 - Plain HTML/CSS, no framework, no chart library, no new npm dependency.
 - PostHog cookieless, same init as `public/index.html`.
 - No emojis in any JSON.
@@ -286,13 +287,13 @@ One item for both, since both concern what the page shows before or without `pag
 
 ### Task B3: Images
 
-- [ ] **Step 1:** From the survey's 38 candidates pick at most two per chapter. For each, open the Commons (or other) file page and record author, licence and licence URL exactly as the page states; skip any whose licence is unclear.
+- [ ] **Step 1:** From the survey's 38 candidates pick as many licensed images as help the reader, curated for style and reader experience (no fixed number per chapter). For each, open the Commons (or other) file page and record author, licence and licence URL exactly as the page states; skip any whose licence is unclear.
 - [ ] **Step 2:** Download into a new empty scratch directory, then `sips -Z 1600 -s format jpeg -s formatOptions 80 <in> --out public/history/img/<id>.jpg`; record width and height from `sips -g pixelWidth -g pixelHeight`.
 - [ ] **Step 3:** Write `history/content/images.json` with alt text in English (ca/es come in B5) and no `caption` key (the validator refuses one since Task A4, PR #9); captions are written on the figure blocks with the chapters in B4, citing notes or marked `label: true`. Commit `Add licensed history images`.
 
 ### Task B4: Write the English text
 
-- [ ] **Step 1:** For each chapter with enough verified facts, a writer sub-agent writes `history/content/chapters/<NN>-<id>.json` in English only (put the English text in `en`; `ca` and `es` copy the English for now) and the overview with its timeline, using only verified facts, each paragraph, list item, intro and timeline entry citing the notes whose facts it uses. Each timeline year comes from a cited fact. Headings and figure captions either cite notes for what they state or are `label: true` and state nothing. Chapter titles name the period or topic and state nothing: no dates or numbers ("The Civil War", not "War, 1936-1939"); a period's dates go in the cited text. Disagreements are stated, with both sources. 600 to 1,200 words, fewer if the facts are thin.
+- [ ] **Step 1:** For each chapter with enough verified facts, a writer sub-agent writes `history/content/chapters/<NN>-<id>.json` in English only (put the English text in `en`; `ca` and `es` copy the English for now) and the overview with its timeline, using only verified facts, each paragraph, list item, intro and timeline entry citing the notes whose facts it uses. Each timeline year comes from a cited fact. Headings and figure captions either cite notes for what they state or are `label: true` and state nothing. Chapter titles name the period or topic and state nothing: no dates or numbers ("The Civil War", not "War, 1936-1939"); a period's dates go in the cited text. Disagreements are stated, with both sources. No length limit: as long or as short as the verified facts support, never padded.
 - [ ] **Step 2:** A fresh claim-checker sub-agent reads every claim-bearing field in English against the facts its notes cite: paragraphs, list items, the overview intro, each timeline entry as a whole (year and text together), every heading and caption that cites notes; and it confirms that every `label: true` heading or caption, every chapter title and the overview title asserts nothing. It lists every phrase, date or number the cited facts do not support. Fix each one (cut or rewrite) and rerun until the list is empty. Keep its last report in `docs/history/verification.md` under "Text check (en)", with the count of fields checked per kind.
 - [ ] **Step 3:** Commit `Write the history chapters in English`.
 
@@ -322,3 +323,19 @@ One item for both, since both concern what the page shows before or without `pag
 - [ ] **Step 6:** Ask the owner before deploying. After the deploy, purge the CDN cache and open `https://agendalagarriga.org/history` to confirm.
 
 Chapters whose facts are too thin to pass B2/B4 stay out of `history/content/chapters/` for this release; they ship later by repeating B1 to B6 for those chapters only.
+
+## Part L: follow-up chapter "Legends, myths and unconfirmed stories" (Claude, after v1 ships)
+
+**Starts after:** v1 is deployed (Task B6 Step 6). It does not block v1. It runs B1 to B6 for one more chapter, id `legends`, with the rules below.
+
+**Rule:** each entry's verified fact is that a source records the story, never the story itself. Example: the CDH bridge study says the Can Palau bridge "ha estat associat popularment" with Eiffel and records a remembered plaque with his name (citing Pere Blancafort, 1976); the fact is that the study says so, not that Eiffel designed the bridge. Each entry says plainly what is unconfirmed and what the evidence shows (for the bridge: the study names Nicolau Tous and Josep M. Cornet as the designers of the first bridge and the MTM as its builder, and the bridge standing today dates from 1931). A story no opened source records stays out.
+
+**Candidates** (from the survey's section 2 and the excluded lore): Eiffel and the Can Palau bridge; the Republican government in La Garriga; the "Barri Rosa"; the la Doma retable "dated 1492". Each needs a source that records the story before it can be an entry; the survey found one only for the Eiffel story so far.
+
+### Task L1: Labelled entries in the renderer
+
+- [ ] **Step 1:** Check whether the current content model and renderer can mark an entry as an unconfirmed story with a visible label and distinct styling in all three languages (for example an existing h3 `label: true` plus a class). If not, specify the small change (schema field, validator rule, renderer output, CSS, and its tests) and dispatch it as its own task before L2.
+
+### Task L2: Research, verify, write and ship the chapter
+
+- [ ] **Step 1:** Run B1 to B6 for `legends` only, with the rule above in every research, verifier, writer and claim-checker brief. Each entry carries the label from L1 in all three languages.

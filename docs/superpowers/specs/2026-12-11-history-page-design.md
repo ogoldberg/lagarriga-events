@@ -26,7 +26,7 @@ The owner's rule, in their words: "Make sure everything has a citation and we ca
 - Any statement that no opened source supports, or that a source contradicts.
 - Smoothing over disagreement between sources: where sources differ (Blancafort founded 1840 vs 1875, Can Terrers end date), the page says so and cites both. Raspall's death is not one of these: he died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2, plus Viquipèdia and *Lauro*); the Gran Enciclopedia Catalana's 1954 is an error.
 - Any image whose licence was not read on its source page.
-- Local lore presented as fact. Claims the survey could not source (the Republican government in La Garriga, a "Barri Rosa", the la Doma retable "dated 1492") stay out unless a real source turns up.
+- Local lore presented as fact. Claims the survey could not source (the Republican government in La Garriga, a "Barri Rosa", the la Doma retable "dated 1492") stay out of the chapters unless a real source turns up; they may appear only in the follow-up chapter "Legends, myths and unconfirmed stories" (see Owner decisions), as stories a source records.
 
 ## Chapters (from the scoping survey)
 
@@ -95,11 +95,13 @@ The owner left the choice to me; A was chosen for those reasons.
 
 - **People in the war chapters:** name only people the town itself publicly commemorates (its memorials, commemorations and published lists presented as remembrance). Everyone else appears only in counts, cited to the town's 2024 list. `facts.json` follows the same rule.
 - **Sources:** online sources only for this version. Print-only works (Joan Garriga on the war, Gesalí and Íñiguez on the Rosanes airfield, Cuspinera on Raspall) are left for a later step, which would need someone to check the actual pages; contacting the town's documentation centre (cdh.lagarriga.cat) is also left for later and would be done in the owner's name, only with their go-ahead. Chapters that depend on those works stay shorter for now.
+- **Length:** no length limit; a chapter is as long or as short as the verified facts support, never padded.
+- **Images:** as many licensed images as help the reader, curated for style and reader experience; no fixed cap per chapter.
+- **Legends follow-up:** a chapter "Legends, myths and unconfirmed stories" is built right after v1 ships and does not block v1. Each entry's verified fact is that a source records the story (e.g. the CDH bridge study says the Can Palau bridge is "popularly associated" with Eiffel), never the story itself; the text says plainly what is unconfirmed and what the evidence shows, and each entry carries a visible label and styling. Candidates: the Eiffel bridge, the Republican government in La Garriga, the "Barri Rosa", the la Doma retable "dated 1492". Plan Part L.
 - **Corrections:** each chapter has a "report a mistake" link into the corrections feature (see `2026-12-11-corrections-design.md`, in PR #13). A history correction needs a source link and the owner approves it before it goes live.
 
 ## My calls (the owner can override)
 
-- Length: about 600 to 1,200 words per chapter; a thinly sourced chapter stays short rather than padded.
 - Release order: the page goes live with the chapters that have passed verification and adds the rest as each passes. Every production deploy still needs the owner's OK.
 
 ## Left to the builder
