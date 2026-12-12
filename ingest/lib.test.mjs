@@ -82,6 +82,35 @@ test("parseRss reads title, link, dates, location and the next page", () => {
   assert.equal(nextUrl, "https://www.x.cat/rss/12?page=2");
 });
 
+test("inCollectWindow keeps occurrences that overlap the inclusive window", async () => {
+  const { inCollectWindow } = await import("./lib.mjs");
+  const today = "2026-12-12";
+  const to = "2027-01-26";
+  const cases = [
+    [{ dateStart: "2026-12-01", dateEnd: today }, true],
+    [{ dateStart: "2026-12-01", dateEnd: "2026-12-14" }, true],
+    [{ dateStart: "2026-12-01", dateEnd: "2026-12-11" }, false],
+    [{ dateStart: "2026-12-11" }, false],
+    [{ dateStart: "2027-01-27" }, false],
+    [{ dateStart: to }, true],
+  ];
+  for (const [occ, expected] of cases)
+    assert.equal(inCollectWindow(occ, today, to), expected, JSON.stringify(occ));
+});
+
+test("parseIcalFeed keeps running all-day events with their published start", async () => {
+  const { parseIcalFeed } = await import("./lib.mjs");
+  const feed = ["BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:running", "DTSTART;VALUE=DATE:20261201", "DTEND;VALUE=DATE:20261214",
+    "SUMMARY:Running", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:ended", "DTSTART;VALUE=DATE:20261201", "DTEND;VALUE=DATE:20261212",
+    "SUMMARY:Ended", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const items = parseIcalFeed(feed, { from: "2026-12-12", to: "2027-01-26" });
+  assert.deepEqual(items.map(i => i.dates[0]), [
+    { dateStart: "2026-12-01", timeStart: null, dateEnd: "2026-12-13", timeEnd: null },
+  ]);
+});
+
 test("parseRss has no next page when next equals self", () => {
   const xml = RSS.replace("page=2", "page=1");
   assert.equal(parseRss(xml).nextUrl, null);
@@ -170,6 +199,45 @@ test("checkDraft catches the format mistakes", () => {
 test("checkDraft accepts a correct all-day multi-day event", () => {
   const c = { ...cand, date: { dateStart: "2026-12-12", timeStart: null, dateEnd: "2026-12-14", timeEnd: null } };
   assert.deepEqual(checkDraft({ ...good(), allDay: true, startTime: "2026-12-12", endTime: "2026-12-15" }, c, TODAY), []);
+});
+
+const running = { ...cand, date: { dateStart: "2026-12-09", timeStart: null, dateEnd: "2026-12-14", timeEnd: null } };
+const runningDraft = () => ({ ...good(), allDay: true, startTime: "2026-12-09", endTime: "2026-12-15" });
+
+test("checkDraft accepts the published start of a running feed event", () => {
+  assert.deepEqual(checkDraft(runningDraft(), running, TODAY), []);
+  const endsToday = { ...running, date: { ...running.date, dateEnd: TODAY } };
+  assert.deepEqual(checkDraft({ ...runningDraft(), endTime: addDays(TODAY, 1) }, endsToday, TODAY), []);
+});
+
+test("checkDraft rejects the past start of a submission", () => {
+  const id = "sub-20261211-abcd1234";
+  const draft = runningDraft();
+  draft.description = draft.description.replace(`source: ${running.url}`, `source: submission:${id}`);
+  assert.deepEqual(checkDraft(draft, { ...running, id, kind: "submission" }, TODAY), ["event starts in the past"]);
+});
+
+test("checkDraft rejects an expired feed event even when its draft extends into today", () => {
+  const expired = { ...running, date: { ...running.date, dateEnd: "2026-12-10" } };
+  assert.deepEqual(checkDraft({ ...runningDraft(), endTime: addDays(TODAY, 1) }, expired, TODAY), [
+    "event runs past 2026-12-10, the last date the source publishes", "event starts in the past",
+  ]);
+});
+
+test("checkDraft rejects a running feed draft whose all-day last day or timed end date is past", () => {
+  assert.deepEqual(checkDraft({ ...runningDraft(), endTime: TODAY }, running, TODAY), ["event has already ended"]);
+  const timed = { ...good(), startTime: "2026-12-09T17:00:00", endTime: "2026-12-10T23:59:00" };
+  assert.deepEqual(checkDraft(timed, running, TODAY), ["event has already ended"]);
+  assert.deepEqual(checkDraft({ ...timed, endTime: `${TODAY}T00:00:00` }, running, TODAY), []);
+});
+
+test("checkDraft requires the published start date even for a running feed event", () => {
+  assert.deepEqual(checkDraft({ ...runningDraft(), startTime: TODAY }, running, TODAY), [
+    "start date must be 2026-12-09, the date the source publishes",
+  ]);
+  assert.deepEqual(checkDraft({ ...runningDraft(), startTime: "2026-12-10" }, running, TODAY), [
+    "start date must be 2026-12-09, the date the source publishes", "event starts in the past",
+  ]);
 });
 
 test("draftFingerprint changes when any published field changes", () => {

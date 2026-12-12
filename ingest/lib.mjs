@@ -38,6 +38,10 @@ export function addDays(ymd, n) {
   return d.toISOString().slice(0, 10);
 }
 
+export function inCollectWindow(occ, today, to) {
+  return occ.dateStart <= to && (occ.dateEnd || occ.dateStart) >= today;
+}
+
 export function sha256(s) {
   return createHash("sha256").update(s).digest("hex");
 }
@@ -397,20 +401,16 @@ export function parseIcalFeed(text, { from, to }) {
       const s = local(ev.startDate);
       const e = ev.endDate ? local(ev.endDate) : s;
       const dateStart = s.ymd;
-      if (dateStart < from || dateStart > to) continue;
       // DTEND of an all-day event is the day after the last day.
       const dateEnd = e.isDate ? addDays(e.ymd, -1) : e.ymd;
+      const date = { dateStart, timeStart: s.hm, dateEnd: dateEnd < dateStart ? dateStart : dateEnd, timeEnd: e.hm };
+      if (!inCollectWindow(date, from, to)) continue;
       items.push({
         title: decodeEntities(ev.summary || ""),
         url: fixScheme(ve.getFirstPropertyValue("url") || ""),
         feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
         location: decodeEntities(ev.location || ""),
-        dates: [{
-          dateStart,
-          timeStart: s.hm,
-          dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
-          timeEnd: e.hm,
-        }],
+        dates: [date],
       });
     }
     return items;
@@ -518,17 +518,21 @@ export function checkDraft(ev, cand, today) {
     for (const k of ["startTime", "endTime"]) if (!real(ev[k])) p.push(`${k} ${ev[k]} is not a real date and time`);
   if (!p.some((x) => x.includes("startTime") || x.includes("endTime"))) {
     if (ev.allDay ? ev.endTime <= ev.startTime : ev.endTime < ev.startTime) p.push("endTime is before startTime (all-day endTime is the day after the last day)");
+    const d = cand?.date;
+    const sd = ev.startTime.slice(0, 10);
+    const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
     if (cand) {
-      const d = cand.date;
-      const sd = ev.startTime.slice(0, 10);
       if (sd !== d.dateStart) p.push(`start date must be ${d.dateStart}, the date the source publishes`);
       const hasStart = d.timeStart && (submission || (!ev.allDay && d.timeStart !== "00:00"));
       if (hasStart && ev.startTime.slice(11, 16) !== d.timeStart)
         p.push(`start time must be ${d.timeStart}, the time the source provides`);
-      const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
       if (lastDay > d.dateEnd) p.push(`event runs past ${d.dateEnd}, the last date the source publishes`);
     }
-    if (ev.startTime.slice(0, 10) < today) p.push("event starts in the past");
+    if (sd < today) {
+      const ongoing = !submission && sd === d?.dateStart && d.dateEnd >= today;
+      if (!ongoing) p.push("event starts in the past");
+      else if (lastDay < today) p.push("event has already ended");
+    }
   }
   return p;
 }

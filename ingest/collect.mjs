@@ -1,5 +1,5 @@
 // Step 1 of the daily ingester: read every town-hall agenda in sources.json,
-// keep event occurrences that start in the next WINDOW_DAYS days and are not on
+// keep event occurrences that overlap the window from today through WINDOW_DAYS days ahead and are not on
 // the calendar yet (same source page, day and start time), fetch each one's page,
 // and write the candidates for the drafter.
 //
@@ -21,7 +21,7 @@
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown } from "./lib.mjs";
+import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown, inCollectWindow } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
@@ -79,7 +79,7 @@ async function main() {
     for (const it of items) {
       if (!it.url || !it.title) continue;
       for (const d of it.dates) {
-        if (d.dateStart < today || d.dateStart > to) continue;
+        if (!inCollectWindow(d, today, to)) continue;
         const key = occurrenceKey(it.url, d);
         if (seen.has(key)) continue;
         seen.add(key);
@@ -98,6 +98,7 @@ async function main() {
           feedLocation: it.location,
           feedText: it.feedText,
           date: d,
+          ...(d.dateStart < today ? { ongoing: true } : {}),
           otherDates: it.dates.filter((x) => x !== d).map((x) => (x.timeStart ? `${x.dateStart} ${x.timeStart}` : x.dateStart)),
           sameDayOnCalendar: byDay.get(d.dateStart) || [],
         });
