@@ -3,8 +3,8 @@
   "order": 8,
   "title": {
     "en": "The Civil War",
-    "ca": "The Civil War",
-    "es": "The Civil War"
+    "ca": "La Guerra Civil",
+    "es": "La Guerra Civil"
   },
   "notes": {
     "a": {
@@ -25,8 +25,8 @@
       ],
       "locator": {
         "en": "history section",
-        "ca": "history section",
-        "es": "history section"
+        "ca": "secció d’història",
+        "es": "sección de historia"
       }
     },
     "c": {
@@ -142,8 +142,8 @@
       ],
       "locator": {
         "en": "demography section",
-        "ca": "demography section",
-        "es": "demography section"
+        "ca": "secció de demografia",
+        "es": "sección de demografía"
       }
     },
     "m": {
@@ -243,8 +243,8 @@
       ],
       "locator": {
         "en": "section 'Descripció'",
-        "ca": "section 'Descripció'",
-        "es": "section 'Descripció'"
+        "ca": "secció ’Descripció’",
+        "es": "sección 'Descripció'"
       }
     },
     "x": {
@@ -265,8 +265,8 @@
       ],
       "locator": {
         "en": "PDF p. 10 (printed p. 108)",
-        "ca": "PDF p. 10 (printed p. 108)",
-        "es": "PDF p. 10 (printed p. 108)"
+        "ca": "PDF p. 10 (p. impresa 108)",
+        "es": "PDF p. 10 (p. impresa 108)"
       }
     },
     "aa": {
@@ -288,8 +288,8 @@
       ],
       "locator": {
         "en": "section 'Descripció'",
-        "ca": "section 'Descripció'",
-        "es": "section 'Descripció'"
+        "ca": "secció ’Descripció’",
+        "es": "sección 'Descripció'"
       }
     },
     "ad": {
@@ -321,8 +321,8 @@
       ],
       "locator": {
         "en": "section 'Història'",
-        "ca": "section 'Història'",
-        "es": "section 'Història'"
+        "ca": "secció ’Història’",
+        "es": "sección 'Història'"
       }
     },
     "aj": {
@@ -354,8 +354,8 @@
       ],
       "locator": {
         "en": "section 'Història'",
-        "ca": "section 'Història'",
-        "es": "section 'Història'"
+        "ca": "secció ’Història’",
+        "es": "sección 'Història'"
       }
     },
     "an": {
@@ -365,8 +365,8 @@
       ],
       "locator": {
         "en": "article text",
-        "ca": "article text",
-        "es": "article text"
+        "ca": "text de l’article",
+        "es": "texto del artículo"
       }
     },
     "ao": {
@@ -399,8 +399,8 @@
       ],
       "locator": {
         "en": "archived page text",
-        "ca": "archived page text",
-        "es": "archived page text"
+        "ca": "text de la pàgina arxivada",
+        "es": "texto de la página archivada"
       }
     },
     "as": {
@@ -454,8 +454,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "az": {
@@ -476,8 +476,8 @@
       ],
       "locator": {
         "en": "article text",
-        "ca": "article text",
-        "es": "article text"
+        "ca": "text de l’article",
+        "es": "texto del artículo"
       }
     },
     "bb": {
@@ -487,8 +487,8 @@
       ],
       "locator": {
         "en": "opening paragraph",
-        "ca": "opening paragraph",
-        "es": "opening paragraph"
+        "ca": "paràgraf inicial",
+        "es": "párrafo inicial"
       }
     },
     "bc": {
@@ -499,8 +499,8 @@
       ],
       "locator": {
         "en": "article text",
-        "ca": "article text",
-        "es": "article text"
+        "ca": "text de l’article",
+        "es": "texto del artículo"
       }
     },
     "bd": {
@@ -546,17 +546,6 @@
         "en": "PDF p. 2",
         "ca": "PDF p. 2",
         "es": "PDF p. 2"
-      }
-    },
-    "bh": {
-      "source": "g3-enwiki-bombing",
-      "facts": [
-        "F-war-bombing-13-dead-wiki"
-      ],
-      "locator": {
-        "en": "section 'The bombing'",
-        "ca": "section 'The bombing'",
-        "es": "section 'The bombing'"
       }
     },
     "bi": {
@@ -605,6 +594,336 @@
         "ca": "PDF p. 34",
         "es": "PDF p. 34"
       }
+    },
+    "bn": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-conflict-200-men"
+      ],
+      "locator": {
+        "en": "PDF p. 31",
+        "ca": "PDF p. 31",
+        "es": "PDF p. 31"
+      }
+    },
+    "bo": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-commissioner-june-1938"
+      ],
+      "locator": {
+        "en": "PDF p. 32",
+        "ca": "PDF p. 32",
+        "es": "PDF p. 32"
+      }
+    },
+    "bp": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-industries-small"
+      ],
+      "locator": {
+        "en": "PDF p. 28",
+        "ca": "PDF p. 28",
+        "es": "PDF p. 28"
+      }
+    },
+    "bq": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-saf25-seven-workshops"
+      ],
+      "locator": {
+        "en": "PDF p. 13",
+        "ca": "PDF p. 13",
+        "es": "PDF p. 13"
+      }
+    },
+    "br": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-signals-unit"
+      ],
+      "locator": {
+        "en": "PDF p. 32",
+        "ca": "PDF p. 32",
+        "es": "PDF p. 32"
+      }
+    },
+    "bs": {
+      "source": "g3-aig-camp",
+      "facts": [
+        "F-war-airfield-model-1934"
+      ],
+      "locator": {
+        "en": "archived page text",
+        "ca": "text de la pàgina arxivada",
+        "es": "texto de la página archivada"
+      }
+    },
+    "bt": {
+      "source": "g3-ebre38-dominguez",
+      "facts": [
+        "F-war-airfield-model-ebre38"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "bu": {
+      "source": "g3-aig-camp",
+      "facts": [
+        "F-war-airfield-network-never-built"
+      ],
+      "locator": {
+        "en": "archived page text",
+        "ca": "text de la pàgina arxivada",
+        "es": "texto de la página archivada"
+      }
+    },
+    "bv": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-airfield-requisition-13-aug-1937"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "bw": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-war-airfield-325-1937"
+      ],
+      "locator": {
+        "en": "PDF p. 47",
+        "ca": "PDF p. 47",
+        "es": "PDF p. 47"
+      }
+    },
+    "bx": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-airfield-labour"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "by": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-airfield-barracks-shelter-150"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "bz": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-airfield-shelter-120"
+      ],
+      "locator": {
+        "en": "PDF p. 32",
+        "ca": "PDF p. 32",
+        "es": "PDF p. 32"
+      }
+    },
+    "ca": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-war-airfield-150-soldiers"
+      ],
+      "locator": {
+        "en": "section 'Història'",
+        "ca": "secció ’Història’",
+        "es": "sección 'Història'"
+      }
+    },
+    "cb": {
+      "source": "g3-aerodroms2005",
+      "facts": [
+        "F-war-airfield-features-2005"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "cc": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-airfield-features-gesali"
+      ],
+      "locator": {
+        "en": "PDF pp. 6-7",
+        "ca": "PDF pp. 6-7",
+        "es": "PDF pp. 6-7"
+      }
+    },
+    "cd": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-war-airfield-natacha-period"
+      ],
+      "locator": {
+        "en": "section 'Història'",
+        "ca": "secció ’Història’",
+        "es": "sección 'Història'"
+      }
+    },
+    "ce": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-airfield-natacha-segre"
+      ],
+      "locator": {
+        "en": "PDF p. 18",
+        "ca": "PDF p. 18",
+        "es": "PDF p. 18"
+      }
+    },
+    "cf": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-war-airfield-segre-ebro-barcelona"
+      ],
+      "locator": {
+        "en": "section 'Descripció'",
+        "ca": "secció ’Descripció’",
+        "es": "sección 'Descripció'"
+      }
+    },
+    "cg": {
+      "source": "g3-granollers-monument-diba",
+      "facts": [
+        "F-war-granollers-raid-target"
+      ],
+      "locator": {
+        "en": "PDF p. 2, section 'Història'",
+        "ca": "PDF p. 2, secció ’Història’",
+        "es": "PDF p. 2, sección 'Història'"
+      }
+    },
+    "ch": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-war-airfield-second-stage"
+      ],
+      "locator": {
+        "en": "section 'Història'",
+        "ca": "secció ’Història’",
+        "es": "sección 'Història'"
+      }
+    },
+    "ci": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-war-airfield-fighters-15-jan-1939"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "cj": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-war-shelter-plaque-march-1938"
+      ],
+      "locator": {
+        "en": "PDF p. 45",
+        "ca": "PDF p. 45",
+        "es": "PDF p. 45"
+      }
+    },
+    "ck": {
+      "source": "g3-comacosta2008",
+      "facts": [
+        "F-war-shelter-zigzag"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "cl": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-bombs-24-june-1938"
+      ],
+      "locator": {
+        "en": "PDF p. 33",
+        "ca": "PDF p. 33",
+        "es": "PDF p. 33"
+      }
+    },
+    "cm": {
+      "source": "g3-murs-gesali-iniguez",
+      "facts": [
+        "F-war-brigades-trains-station"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "text de l’article",
+        "es": "texto del artículo"
+      }
+    },
+    "cn": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-brigades-four-companies"
+      ],
+      "locator": {
+        "en": "PDF p. 34",
+        "ca": "PDF p. 34",
+        "es": "PDF p. 34"
+      }
+    },
+    "co": {
+      "source": "g3-murs-gesali-iniguez",
+      "facts": [
+        "F-war-brigades-44th-division"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "text de l’article",
+        "es": "texto del artículo"
+      }
+    },
+    "cp": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-war-occupation-1-feb-xirau"
+      ],
+      "locator": {
+        "en": "PDF p. 45",
+        "ca": "PDF p. 45",
+        "es": "PDF p. 45"
+      }
+    },
+    "cq": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-war-war-dead-unidentified"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
     }
   },
   "blocks": [
@@ -612,16 +931,16 @@
       "type": "p",
       "text": {
         "en": "The summer-resort life of La Garriga broke off abruptly in summer 1936, and its grand summering spaces were taken over by soldiers, refugees, hospitals, unions, political parties and war industries {a}. During the conflict the town was transformed economically, socially and ideologically, above all by deaths, agricultural and urban occupations and the arrival of large numbers of evacuees and refugees {b}.",
-        "ca": "The summer-resort life of La Garriga broke off abruptly in summer 1936, and its grand summering spaces were taken over by soldiers, refugees, hospitals, unions, political parties and war industries {a}. During the conflict the town was transformed economically, socially and ideologically, above all by deaths, agricultural and urban occupations and the arrival of large numbers of evacuees and refugees {b}.",
-        "es": "The summer-resort life of La Garriga broke off abruptly in summer 1936, and its grand summering spaces were taken over by soldiers, refugees, hospitals, unions, political parties and war industries {a}. During the conflict the town was transformed economically, socially and ideologically, above all by deaths, agricultural and urban occupations and the arrival of large numbers of evacuees and refugees {b}."
+        "ca": "La vida d’estiueig de la Garriga es va interrompre bruscament l’estiu de 1936, i els seus grans espais d’estiueig van ser ocupats per soldats, refugiats, hospitals, sindicats, partits polítics i indústries de guerra {a}. Durant el conflicte la vila es va transformar econòmicament, socialment i ideològicament, sobretot per les morts, les ocupacions agràries i urbanes i l’arribada de gran nombre d’evacuats i refugiats {b}.",
+        "es": "La vida de veraneo de La Garriga se interrumpió bruscamente en el verano de 1936, y sus grandes espacios de veraneo fueron ocupados por soldados, refugiados, hospitales, sindicatos, partidos políticos e industrias de guerra {a}. Durante el conflicto la población se transformó económica, social e ideológicamente, sobre todo por las muertes, las ocupaciones agrícolas y urbanas y la llegada de gran número de evacuados y refugiados {b}."
       }
     },
     {
       "type": "p",
       "text": {
         "en": "Antoni Bulbena, an intellectual of the Catalan Renaixença, took refuge in his La Garriga house during the war and kept a diary of his experiences and of news of the conflict, especially in the town. The Ajuntament promoted a digital edition of it {p}.",
-        "ca": "Antoni Bulbena, an intellectual of the Catalan Renaixença, took refuge in his La Garriga house during the war and kept a diary of his experiences and of news of the conflict, especially in the town. The Ajuntament promoted a digital edition of it {p}.",
-        "es": "Antoni Bulbena, an intellectual of the Catalan Renaixença, took refuge in his La Garriga house during the war and kept a diary of his experiences and of news of the conflict, especially in the town. The Ajuntament promoted a digital edition of it {p}."
+        "ca": "Antoni Bulbena, un intel·lectual de la Renaixença catalana, es va refugiar a la seva casa de la Garriga durant la guerra i va escriure un dietari de les seves vivències i de les notícies del conflicte, especialment a la vila. L’Ajuntament en va impulsar una edició digital {p}.",
+        "es": "Antoni Bulbena, intelectual de la Renaixença catalana, se refugió en su casa de La Garriga durante la guerra y llevó un diario de sus vivencias y de las noticias del conflicto, especialmente en la población. El Ajuntament impulsó una edición digital del mismo {p}."
       }
     },
     {
@@ -629,74 +948,91 @@
       "label": true,
       "text": {
         "en": "Revolution and the town council",
-        "ca": "Revolution and the town council",
-        "es": "Revolution and the town council"
+        "ca": "La revolució i l’Ajuntament",
+        "es": "La revolución y el Ayuntamiento"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "On the morning of Tuesday 21 July, at the start of the war, militiamen from Granollers burned the parish church: the roof collapsed, the parish archive and library burned and the bells were thrown down from the bell tower {c}. The chapel and convent of the Franciscan nuns on carrer Cardedeu were also set on fire, but la Doma was spared, and its Gothic retable survived because it was handed to the Museu Arxiu de Granollers for safekeeping {d}.",
-        "ca": "On the morning of Tuesday 21 July, at the start of the war, militiamen from Granollers burned the parish church: the roof collapsed, the parish archive and library burned and the bells were thrown down from the bell tower {c}. The chapel and convent of the Franciscan nuns on carrer Cardedeu were also set on fire, but la Doma was spared, and its Gothic retable survived because it was handed to the Museu Arxiu de Granollers for safekeeping {d}.",
-        "es": "On the morning of Tuesday 21 July, at the start of the war, militiamen from Granollers burned the parish church: the roof collapsed, the parish archive and library burned and the bells were thrown down from the bell tower {c}. The chapel and convent of the Franciscan nuns on carrer Cardedeu were also set on fire, but la Doma was spared, and its Gothic retable survived because it was handed to the Museu Arxiu de Granollers for safekeeping {d}."
+        "ca": "El matí del dimarts 21 de juliol, a l’inici de la guerra, milicians de Granollers van cremar l’església parroquial: la teulada es va enfonsar, l’arxiu i la biblioteca parroquials es van cremar i les campanes van ser llançades des del campanar {c}. També es va calar foc a la capella i el convent de les monges franciscanes del carrer Cardedeu, però la Doma es va salvar, i el seu retaule gòtic va sobreviure perquè es va lliurar al Museu Arxiu de Granollers per a la seva custòdia {d}.",
+        "es": "La mañana del martes 21 de julio, al empezar la guerra, milicianos de Granollers quemaron la iglesia parroquial: el tejado se hundió, el archivo y la biblioteca parroquiales ardieron y las campanas fueron arrojadas desde el campanario {c}. También se prendió fuego a la capilla y el convento de las monjas franciscanas del carrer Cardedeu, pero la Doma se salvó, y su retablo gótico sobrevivió porque se entregó al Museu Arxiu de Granollers para su custodia {d}."
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "A Local Committee of Antifascist Militias, in which CNT-FAI men played a dominant role, overrode the town council, which stopped meeting from 18 August; after its last meeting the mayor and the town secretary were murdered {e}. After a confrontation on 1 January 1937, the CNT men gradually lost municipal power to the PSUC {f}. On 22 July 1937 a PSUC man was appointed mayor {g}.",
-        "ca": "A Local Committee of Antifascist Militias, in which CNT-FAI men played a dominant role, overrode the town council, which stopped meeting from 18 August; after its last meeting the mayor and the town secretary were murdered {e}. After a confrontation on 1 January 1937, the CNT men gradually lost municipal power to the PSUC {f}. On 22 July 1937 a PSUC man was appointed mayor {g}.",
-        "es": "A Local Committee of Antifascist Militias, in which CNT-FAI men played a dominant role, overrode the town council, which stopped meeting from 18 August; after its last meeting the mayor and the town secretary were murdered {e}. After a confrontation on 1 January 1937, the CNT men gradually lost municipal power to the PSUC {f}. On 22 July 1937 a PSUC man was appointed mayor {g}."
+        "en": "A Local Committee of Antifascist Militias, in which CNT-FAI men played a dominant role, overrode the town council, which stopped meeting from 18 August; after its last meeting the mayor and the town secretary were murdered {e}. After a confrontation on 1 January 1937, the CNT men gradually lost municipal power to the PSUC {f}. In that confrontation about 200 men, armed with clubs, farm tools and the odd shotgun, escorted three summoned men to the Committee's premises {bn}. On 22 July 1937 a PSUC man was appointed mayor {g}. In June 1938 an inspection by the Generalitat's Direcció General d'Administració Local judged the council's administrative and accounting management very deficient and full of irregularities; all the councillors and the mayor were dismissed and a municipal commissioner was appointed to run the town {bo}.",
+        "ca": "Un Comitè Local de Milícies Antifeixistes, en què els homes de la CNT-FAI tenien un paper dominant, es va imposar a l’Ajuntament, que va deixar de reunir-se a partir del 18 d’agost; després de la seva darrera reunió l’alcalde i el secretari municipal van ser assassinats {e}. Després d’un enfrontament l’1 de gener de 1937, els homes de la CNT van anar perdent el poder municipal en favor del PSUC {f}. En aquell enfrontament uns 200 homes, armats amb garrots, eines del camp i alguna escopeta, van escortar tres homes citats fins al local del Comitè {bn}. El 22 de juliol de 1937 un home del PSUC va ser nomenat alcalde {g}. El juny de 1938 una inspecció de la Direcció General d’Administració Local de la Generalitat va considerar molt deficient i plena d’irregularitats la gestió administrativa i comptable de l’Ajuntament; tots els consellers i l’alcalde van ser destituïts i es va nomenar un comissari municipal per fer-se càrrec de la gestió del municipi {bo}.",
+        "es": "Un Comité Local de Milicias Antifascistas, en el que los hombres de la CNT-FAI tuvieron un papel dominante, se impuso al Ayuntamiento, que dejó de reunirse a partir del 18 de agosto; tras su última reunión, el alcalde y el secretario municipal fueron asesinados {e}. Después de un enfrentamiento el 1 de enero de 1937, los hombres de la CNT fueron perdiendo poco a poco el poder municipal en favor del PSUC {f}. En aquel enfrentamiento unos 200 hombres, armados con garrotes, aperos de labranza y alguna escopeta, escoltaron a tres hombres citados hasta el local del Comité {bn}. El 22 de julio de 1937 un hombre del PSUC fue nombrado alcalde {g}. En junio de 1938 una inspección de la Direcció General d'Administració Local de la Generalitat consideró muy deficiente y llena de irregularidades la gestión administrativa y contable del Ayuntamiento; todos los concejales y el alcalde fueron destituidos y se nombró a un comisario municipal para hacerse cargo de la gestión del municipio {bo}."
       }
     },
     {
       "type": "h3",
       "label": true,
       "text": {
-        "en": "Shortages and refugees",
-        "ca": "Shortages and refugees",
-        "es": "Shortages and refugees"
+        "en": "Shortages and collectivisation",
+        "ca": "Escassetat i col·lectivitzacions",
+        "es": "Escasez y colectivizaciones"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The estates of Can Nualart, Can Terrers and Ca n'Illa were collectivised {h}. Ration books for some basic goods came in from November 1936, and on 22 April 1937 the council agreed to issue its own paper money {i}. On 21 February 1938 women demonstrated in front of the town hall shouting “We want bread!” {j}.",
-        "ca": "The estates of Can Nualart, Can Terrers and Ca n'Illa were collectivised {h}. Ration books for some basic goods came in from November 1936, and on 22 April 1937 the council agreed to issue its own paper money {i}. On 21 February 1938 women demonstrated in front of the town hall shouting “We want bread!” {j}.",
-        "es": "The estates of Can Nualart, Can Terrers and Ca n'Illa were collectivised {h}. Ration books for some basic goods came in from November 1936, and on 22 April 1937 the council agreed to issue its own paper money {i}. On 21 February 1938 women demonstrated in front of the town hall shouting “We want bread!” {j}."
-      }
-    },
-    {
-      "type": "p",
-      "text": {
-        "en": "The town took in a very large number of refugees, housed in municipalised buildings, especially summer villas {k}, and school groups from parts of Spain occupied by Franco's troops or under systematic bombing; hundreds of children continued their schooling there {o}. Population figures differ. The Gran Enciclopèdia Catalana says the population rose from about 3,400 to more than 8,000 for a few months {l}; a 2020 town programme gives just over 3,000 at the start of the war and 10,000 shortly before the end {m}; and the editor of Bulbena's diary cites sources giving 10,000 inhabitants between March and June 1938, of whom 700 to 900 were refugees {k}.",
-        "ca": "The town took in a very large number of refugees, housed in municipalised buildings, especially summer villas {k}, and school groups from parts of Spain occupied by Franco's troops or under systematic bombing; hundreds of children continued their schooling there {o}. Population figures differ. The Gran Enciclopèdia Catalana says the population rose from about 3,400 to more than 8,000 for a few months {l}; a 2020 town programme gives just over 3,000 at the start of the war and 10,000 shortly before the end {m}; and the editor of Bulbena's diary cites sources giving 10,000 inhabitants between March and June 1938, of whom 700 to 900 were refugees {k}.",
-        "es": "The town took in a very large number of refugees, housed in municipalised buildings, especially summer villas {k}, and school groups from parts of Spain occupied by Franco's troops or under systematic bombing; hundreds of children continued their schooling there {o}. Population figures differ. The Gran Enciclopèdia Catalana says the population rose from about 3,400 to more than 8,000 for a few months {l}; a 2020 town programme gives just over 3,000 at the start of the war and 10,000 shortly before the end {m}; and the editor of Bulbena's diary cites sources giving 10,000 inhabitants between March and June 1938, of whom 700 to 900 were refugees {k}."
+        "en": "The estates of Can Nualart, Can Terrers and Ca n'Illa were collectivised {h}. In La Garriga most industries employed fewer than fifty workers, and many of their owners went on taking part in the businesses, though under the control of a workers' council {bp}. Ration books for some basic goods came in from November 1936, and on 22 April 1937 the council agreed to issue its own paper money {i}. Bulbena records that on 21 February 1938 women demonstrated in front of the town hall shouting “We want bread!” {j}.",
+        "ca": "Les finques de Can Nualart, Can Terrers i Ca n’Illa van ser col·lectivitzades {h}. A la Garriga, la majoria d’indústries ocupaven menys de cinquanta treballadors, i molts dels seus propietaris van continuar participant en els negocis, tot i que sota el control d’un consell obrer {bp}. Les cartilles de racionament d’alguns productes bàsics es van introduir a partir del novembre de 1936, i el 22 d’abril de 1937 l’Ajuntament va acordar emetre paper moneda propi {i}. Bulbena explica que el 21 de febrer de 1938 es van manifestar dones davant de l’ajuntament cridant “Volem pa!” {j}.",
+        "es": "Las fincas de Can Nualart, Can Terrers y Ca n'Illa fueron colectivizadas {h}. En La Garriga, la mayoría de las industrias empleaban a menos de cincuenta trabajadores, y muchos de sus propietarios siguieron participando en los negocios, aunque bajo el control de un consejo obrero {bp}. Las cartillas de racionamiento para algunos productos básicos se introdujeron a partir de noviembre de 1936, y el 22 de abril de 1937 el Ayuntamiento acordó emitir su propio papel moneda {i}. Bulbena cuenta que el 21 de febrero de 1938 unas mujeres se manifestaron delante del ayuntamiento gritando “¡Queremos pan!” {j}."
       }
     },
     {
       "type": "h3",
       "label": true,
       "text": {
-        "en": "Hospitals and war industry",
-        "ca": "Hospitals and war industry",
-        "es": "Hospitals and war industry"
+        "en": "Refugees",
+        "ca": "Refugiats",
+        "es": "Refugiados"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The town took in a very large number of refugees, housed in municipalised buildings, especially summer villas {k}, and school groups from parts of Spain occupied by Franco's troops or under systematic bombing; hundreds of children continued their schooling there {o}. Population figures differ. The Gran Enciclopèdia Catalana says the population rose from about 3,400 to more than 8,000 for a few months {l}; a 2020 town programme gives just over 3,000 at the start of the war and 10,000 shortly before the end {m}; and the editor of Bulbena's diary says several sources give 10,000 inhabitants between March and June 1938, of whom 700 to 900 were refugees {k}.",
+        "ca": "La vila va acollir un nombre molt gran de refugiats, allotjats en edificis municipalitzats, especialment torres d’estiueig {k}, i grups escolars de zones d’Espanya ocupades per les tropes de Franco o sotmeses a bombardejos sistemàtics; centenars d’infants hi van continuar l’escolarització {o}. Les xifres de població difereixen. La Gran Enciclopèdia Catalana diu que la població va passar d’uns 3.400 a més de 8.000 habitants durant uns quants mesos {l}; un programa municipal de 2020 dona poc més de 3.000 a l’inici de la guerra i 10.000 poc abans del final {m}; i l’editor del dietari de Bulbena diu que diverses fonts donen 10.000 habitants entre el març i el juny de 1938, dels quals entre 700 i 900 eren refugiats {k}.",
+        "es": "La población acogió a un número muy elevado de refugiados, alojados en edificios municipalizados, sobre todo villas de veraneo {k}, y a grupos escolares de zonas de España ocupadas por las tropas de Franco o sometidas a bombardeos sistemáticos; cientos de niños continuaron allí su escolarización {o}. Las cifras de población difieren. La Gran Enciclopèdia Catalana dice que la población pasó de unos 3.400 a más de 8.000 habitantes durante unos meses {l}; un programa municipal de 2020 da poco más de 3.000 al empezar la guerra y 10.000 poco antes del final {m}; y el editor del diario de Bulbena dice que varias fuentes dan 10.000 habitantes entre marzo y junio de 1938, de los cuales entre 700 y 900 eran refugiados {k}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Hospitals, war industry and military units",
+        "ca": "Hospitals, indústria de guerra i unitats militars",
+        "es": "Hospitales, industria de guerra y unidades militares"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "The Asil Hospital became a war hospital and the Balneari Blancafort a hospital for rheumatic patients and convalescents {q}. About 600 men wounded in the Battle of the Ebro were installed in the Blancafort, converted into a military hospital {r}, where 45 soldiers from outside the town died {s}.",
-        "ca": "The Asil Hospital became a war hospital and the Balneari Blancafort a hospital for rheumatic patients and convalescents {q}. About 600 men wounded in the Battle of the Ebro were installed in the Blancafort, converted into a military hospital {r}, where 45 soldiers from outside the town died {s}.",
-        "es": "The Asil Hospital became a war hospital and the Balneari Blancafort a hospital for rheumatic patients and convalescents {q}. About 600 men wounded in the Battle of the Ebro were installed in the Blancafort, converted into a military hospital {r}, where 45 soldiers from outside the town died {s}."
+        "ca": "L’Asil Hospital es va convertir en hospital de guerra i el Balneari Blancafort en hospital per a malalts reumàtics i convalescents {q}. Uns 600 ferits de la batalla de l’Ebre van ser instal·lats al Blancafort, convertit en hospital militar {r}, on van morir 45 soldats de fora de la vila {s}.",
+        "es": "El Asil Hospital se convirtió en hospital de guerra y el Balneari Blancafort en hospital para enfermos reumáticos y convalecientes {q}. Unos 600 heridos de la batalla del Ebro fueron instalados en el Blancafort, convertido en hospital militar {r}, donde murieron 45 soldados de fuera de la población {s}."
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The aviation factory SAF-25, set up to build on the town's many carpentry workshops, repaired and built Polikarpov I-15 “Chato” fighters. Gesalí dates its start to November 1938 {u}; the editor of Bulbena's diary gives October 1938 and says it worked until the third week of January 1939 {v}.",
-        "ca": "The aviation factory SAF-25, set up to build on the town's many carpentry workshops, repaired and built Polikarpov I-15 “Chato” fighters. Gesalí dates its start to November 1938 {u}; the editor of Bulbena's diary gives October 1938 and says it worked until the third week of January 1939 {v}.",
-        "es": "The aviation factory SAF-25, set up to build on the town's many carpentry workshops, repaired and built Polikarpov I-15 “Chato” fighters. Gesalí dates its start to November 1938 {u}; the editor of Bulbena's diary gives October 1938 and says it worked until the third week of January 1939 {v}."
+        "en": "The aviation factory SAF-25, set up to build on the town's many carpentry workshops, repaired and built Polikarpov I-15 “Chato” fighters. Gesalí dates its start to November 1938 {u}; the editor of Bulbena's diary gives October 1938 and says it worked until the third week of January 1939 {v}. Gesalí writes that all the SAF-25 premises in La Garriga have been located: so far, seven workshops in total {bq}.",
+        "ca": "La fàbrica d’aviació SAF-25, creada per aprofitar els nombrosos tallers de fusteria de la vila, reparava i construïa caces Polikarpov I-15 “Chato”. Gesalí en situa l’inici el novembre de 1938 {u}; l’editor del dietari de Bulbena dona l’octubre de 1938 i diu que va funcionar fins a la tercera setmana de gener de 1939 {v}. Gesalí escriu que s’han localitzat tots els locals de la SAF-25 a la Garriga: de moment, un total de set tallers {bq}.",
+        "es": "La fábrica de aviación SAF-25, creada para aprovechar los numerosos talleres de carpintería de la población, reparó y construyó cazas Polikarpov I-15 “Chato”. Gesalí fecha su inicio en noviembre de 1938 {u}; el editor del diario de Bulbena da octubre de 1938 y dice que funcionó hasta la tercera semana de enero de 1939 {v}. Gesalí escribe que se han localizado todos los locales de la SAF-25 en La Garriga: por ahora, un total de siete talleres {bq}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "From spring 1938 a signals unit of the Republican People's Army was based in La Garriga and Samalús, and set up a barracks at the Banys Martí {br}.",
+        "ca": "Des de la primavera de 1938 una unitat de transmissions de l’Exèrcit Popular de la República es va instal·lar a la Garriga i a Samalús, i va establir una caserna als Banys Martí {br}.",
+        "es": "Desde la primavera de 1938 una unidad de transmisiones del Ejército Popular de la República se instaló en La Garriga y en Samalús, y estableció un cuartel en los Banys Martí {br}."
       }
     },
     {
@@ -704,32 +1040,64 @@
       "label": true,
       "text": {
         "en": "The Rosanes airfield",
-        "ca": "The Rosanes airfield",
-        "es": "The Rosanes airfield"
+        "ca": "El camp d’aviació de Rosanes",
+        "es": "El aeródromo de Rosanes"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "The Rosanes airfield began as a private aerodrome built by Esteve Fernández, an Argentine businessman living in Barcelona, the Mercedes agent there and an aviation enthusiast {w}. Sources differ on its date: the start of the 1930s in the Diputació heritage record {w}, the second decade of the 20th century for Molina Villar {y}, while Gesalí says that in 1933 Fernández looked for a site for a house with room for a runway and a hangar {x}.",
-        "ca": "The Rosanes airfield began as a private aerodrome built by Esteve Fernández, an Argentine businessman living in Barcelona, the Mercedes agent there and an aviation enthusiast {w}. Sources differ on its date: the start of the 1930s in the Diputació heritage record {w}, the second decade of the 20th century for Molina Villar {y}, while Gesalí says that in 1933 Fernández looked for a site for a house with room for a runway and a hangar {x}.",
-        "es": "The Rosanes airfield began as a private aerodrome built by Esteve Fernández, an Argentine businessman living in Barcelona, the Mercedes agent there and an aviation enthusiast {w}. Sources differ on its date: the start of the 1930s in the Diputació heritage record {w}, the second decade of the 20th century for Molina Villar {y}, while Gesalí says that in 1933 Fernández looked for a site for a house with room for a runway and a hangar {x}."
+        "ca": "El camp d’aviació de Rosanes va començar com un aeròdrom privat construït per Esteve Fernández, un empresari argentí que vivia a Barcelona, agent de Mercedes a la ciutat i aficionat a l’aviació {w}. Les fonts no coincideixen en la data: principis de la dècada de 1930 segons la fitxa de patrimoni de la Diputació {w}, la segona dècada del segle XX segons Molina Villar {y}, mentre que Gesalí diu que el 1933 Fernández va buscar un terreny per a una casa amb espai per a una pista i un hangar {x}.",
+        "es": "El aeródromo de Rosanes empezó como un aeródromo privado construido por Esteve Fernández, un empresario argentino que vivía en Barcelona, agente de Mercedes allí y aficionado a la aviación {w}. Las fuentes difieren sobre su fecha: principios de la década de 1930 en la ficha patrimonial de la Diputació {w}, la segunda década del siglo XX para Molina Villar {y}, mientras que Gesalí dice que en 1933 Fernández buscó un terreno para una casa con espacio para una pista y un hangar {x}."
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The town government confiscated the estate, and on 13 August 1937 it was taken over as an airfield under Republican military jurisdiction {aa}, then enlarged over farmland on the boundary of La Garriga, les Franqueses and l'Ametlla {ac}. Gesalí says that because the old strip was only 400 metres long, a new runway of about 1,100 metres was built further south, mostly on the Pla de Llerona, from the month after the requisition {ad}; the editor of Bulbena's diary dates the start of the works to spring 1937 {ae}. The heritage record gives the length as 1,200 metres {ac} and also as 1.5 kilometres {af}.",
-        "ca": "The town government confiscated the estate, and on 13 August 1937 it was taken over as an airfield under Republican military jurisdiction {aa}, then enlarged over farmland on the boundary of La Garriga, les Franqueses and l'Ametlla {ac}. Gesalí says that because the old strip was only 400 metres long, a new runway of about 1,100 metres was built further south, mostly on the Pla de Llerona, from the month after the requisition {ad}; the editor of Bulbena's diary dates the start of the works to spring 1937 {ae}. The heritage record gives the length as 1,200 metres {ac} and also as 1.5 kilometres {af}.",
-        "es": "The town government confiscated the estate, and on 13 August 1937 it was taken over as an airfield under Republican military jurisdiction {aa}, then enlarged over farmland on the boundary of La Garriga, les Franqueses and l'Ametlla {ac}. Gesalí says that because the old strip was only 400 metres long, a new runway of about 1,100 metres was built further south, mostly on the Pla de Llerona, from the month after the requisition {ad}; the editor of Bulbena's diary dates the start of the works to spring 1937 {ae}. The heritage record gives the length as 1,200 metres {ac} and also as 1.5 kilometres {af}."
+        "en": "According to the council's website on aviation and the war, in 1934 the airfield's rationalist chalet became the model the Generalitat wanted to copy for its network of civil aerodromes {bs}; Cristian Domínguez, writing in 2010, says the Rosanes aerodrome became that model during the years of the Republic {bt}. In the end none of those aerodromes could be built, and Rosanes is the only one that has survived {bu}.",
+        "ca": "Segons el web de l’Ajuntament sobre aviació i guerra, el 1934 el xalet racionalista del camp es va convertir en el model que la Generalitat volia imitar per a la seva xarxa d’aeròdroms civils {bs}; Cristian Domínguez, que escrivia el 2010, diu que l’aeròdrom de Rosanes va ser aquest model durant els anys de la República {bt}. Finalment no es va poder construir cap d’aquests aeròdroms, i el de Rosanes és l’únic que ha perviscut {bu}.",
+        "es": "Según la web del Ayuntamiento sobre aviación y guerra, en 1934 el chalé racionalista del aeródromo se convirtió en el modelo que la Generalitat quería imitar para su red de aeródromos civiles {bs}; Cristian Domínguez, que escribía en 2010, dice que el aeródromo de Rosanes fue ese modelo durante los años de la República {bt}. Finalmente no se pudo construir ninguno de esos aeródromos, y el de Rosanes es el único que ha sobrevivido {bu}."
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "On 14 May 1938 a squadron of 12 outdated Polikarpov RZ “Natacha” biplane bombers flew in {aj}. On Christmas Eve 1938 only three of the nine planes on the mission returned {ak}, and the unit was dissolved {al}. On 25 January 1939 the last great air battle of the Spanish war took place over Rosanes {an}, and on 26 January, the day Barcelona fell, the last Republican fighter left La Garriga {ao}.",
-        "ca": "On 14 May 1938 a squadron of 12 outdated Polikarpov RZ “Natacha” biplane bombers flew in {aj}. On Christmas Eve 1938 only three of the nine planes on the mission returned {ak}, and the unit was dissolved {al}. On 25 January 1939 the last great air battle of the Spanish war took place over Rosanes {an}, and on 26 January, the day Barcelona fell, the last Republican fighter left La Garriga {ao}.",
-        "es": "On 14 May 1938 a squadron of 12 outdated Polikarpov RZ “Natacha” biplane bombers flew in {aj}. On Christmas Eve 1938 only three of the nine planes on the mission returned {ak}, and the unit was dissolved {al}. On 25 January 1939 the last great air battle of the Spanish war took place over Rosanes {an}, and on 26 January, the day Barcelona fell, the last Republican fighter left La Garriga {ao}."
+        "en": "The town government confiscated the estate, and on 13 August 1937 it was taken over as an airfield under Republican military jurisdiction {aa}, then enlarged over farmland on the boundary of La Garriga, les Franqueses and l'Ametlla {ac}. According to Gesalí, the first documented evidence of Republican air force units in the district is a document in the municipal archive that mentions the requisition of the land of the old Can Fernández aerodrome on 13 August 1937 {bv}. A 2010 study says the private airfield was transformed and enlarged in 1937 to become the La Garriga aerodrome, or aerodrome 325, a military airfield for the Republican air force {bw}. Gesalí says that because the old strip was only 400 metres long, a new runway of about 1,100 metres was built further south, mostly on the Pla de Llerona, from the month after the requisition {ad}; the editor of Bulbena's diary dates the start of the works to spring 1937 {ae}. The heritage record describes the airfield as 1,200 metres long {ac} and its compacted-earth runway as 1.5 kilometres {af}.",
+        "ca": "El govern municipal va confiscar la finca, i el 13 d’agost de 1937 va passar a ser un camp d’aviació sota jurisdicció militar republicana {aa}, que després es va ampliar sobre terres de conreu al límit entre la Garriga, les Franqueses i l’Ametlla {ac}. Segons Gesalí, la primera prova documentada de la presència d’unitats de les forces aèries republicanes a la comarca és un ofici de l’arxiu municipal que esmenta la requisa dels terrenys de l’antic aeròdrom de Can Fernández el 13 d’agost de 1937 {bv}. Un estudi de 2010 diu que l’aeròdrom privat es va transformar i ampliar el 1937 per convertir-se en l’aeròdrom de la Garriga, o aeròdrom 325, un aeròdrom militar per a l’aviació republicana {bw}. Gesalí diu que, com que l’antiga pista només feia 400 metres, a partir del mes següent a la requisa es va construir més al sud una nova pista d’uns 1.100 metres, majoritàriament al Pla de Llerona {ad}; l’editor del dietari de Bulbena situa l’inici de les obres a la primavera de 1937 {ae}. Segons la fitxa de patrimoni, el camp feia 1.200 metres de llargada {ac} i la seva pista de terra compactada, 1,5 quilòmetres {af}.",
+        "es": "El gobierno municipal confiscó la finca, y el 13 de agosto de 1937 pasó a ser un aeródromo bajo jurisdicción militar republicana {aa}, que después se amplió sobre tierras de cultivo en el límite entre La Garriga, les Franqueses y l'Ametlla {ac}. Según Gesalí, la primera prueba documentada de la presencia de unidades de las fuerzas aéreas republicanas en la comarca es un documento del archivo municipal que menciona la requisa de los terrenos del antiguo aeródromo de Can Fernández el 13 de agosto de 1937 {bv}. Un estudio de 2010 dice que el aeródromo privado se transformó y amplió en 1937 para convertirse en el aeródromo de La Garriga, o aeródromo 325, un aeródromo militar para la aviación republicana {bw}. Gesalí dice que, como la antigua pista solo medía 400 metros, se construyó una nueva pista de unos 1.100 metros más al sur, en su mayor parte en el Pla de Llerona, a partir del mes siguiente a la requisa {ad}; el editor del diario de Bulbena fecha el inicio de las obras en la primavera de 1937 {ae}. La ficha patrimonial describe un campo de 1.200 metros de longitud {ac} y una pista de tierra compactada de 1,5 kilómetros {af}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Gesalí writes that building such a runway always meant mobilising hundreds of men from the neighbouring towns for levelling work: moving earth, filling in ditches and removing trees and stones {bx}. They worked from sunrise to sunset, generally for no more than ten days, and the work fell to men over 14 and under 60 who were not of military age; often close to a thousand people took part {bx}.",
+        "ca": "Gesalí escriu que la construcció d’una pista com aquesta sempre suposava mobilitzar centenars d’homes de les poblacions veïnes per fer tasques d’esplanació: moure terres, tapar sèquies i treure arbres i pedres {bx}. Es treballava de sol a sol, generalment no més de deu jornades, i la feina requeia en els homes de més de 14 anys i menys de 60 que no estaven en edat militar; sovint hi participava prop d’un miler de persones {bx}.",
+        "es": "Gesalí escribe que la construcción de una pista así siempre suponía movilizar a centenares de hombres de las poblaciones vecinas para las tareas de explanación: mover tierras, tapar acequias y retirar árboles y piedras {bx}. Se trabajaba de sol a sol, generalmente no más de diez jornadas, y el trabajo recaía en los hombres de más de 14 años y menos de 60 que no estaban en edad militar; a menudo participaban cerca de un millar de personas {bx}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In La Garriga, according to Gesalí, the air force chose as barracks the Can Riembau house, which stood empty, and Ca l'Antoja, whose usufructuaries were given less than 24 hours to vacate it {by}. Opposite Can Riembau, the owners of Can Sorgues kept the farm going, supplying food to the air force and ceding land for the large air-raid shelter that every aerodrome had beside its barracks; it was an underground structure designed to hold 150 people and to withstand a direct hit by a 200-kilo bomb without collapsing {by}. The editor of Bulbena's diary also places the barracks at Can Riembau and the main bomb shelter at Can Sorgues, on the Pla de Llerona, but gives the shelter a capacity of 120 people; Esteve Fernández's house, within the municipal boundary of La Garriga, became part of the military complex and served as the infirmary {bz}. The Diputació heritage record describes a farmhouse serving as barracks that could house about 150 soldiers a day, with dining rooms and dormitories {ca}.",
+        "ca": "A la Garriga, segons Gesalí, les forces aèries van triar com a caserna la casa de Can Riembau, que era buida, i la de Ca l’Antoja, als usufructuaris de la qual van donar menys de 24 hores per deixar-la lliure {by}. Davant de Can Riembau, els amos de Can Sorgues van mantenir el mas en marxa, proporcionant aliments a les forces aèries i cedint terrenys per al gran refugi antiaeri que tots els aeròdroms tenien al costat de la caserna; era una construcció subterrània pensada per allotjar 150 persones i resistir l’impacte directe d’una bomba de 200 quilos sense esfondrar-se {by}. L’editor del dietari de Bulbena també situa la caserna a Can Riembau i el refugi antibombes principal a Can Sorgues, al Pla de Llerona, però li atribueix una capacitat de 120 persones; la casa d’Esteve Fernández, dins del terme municipal de la Garriga, es va integrar al complex militar i feia d’infermeria {bz}. La fitxa de patrimoni de la Diputació descriu un mas amb funcions de caserna que permetia allotjar diàriament uns 150 soldats, amb menjadors i dormitoris {ca}.",
+        "es": "En La Garriga, según Gesalí, las fuerzas aéreas eligieron como cuartel la casa de Can Riembau, que estaba vacía, y la de Ca l'Antoja, a cuyos usufructuarios dieron menos de 24 horas para dejarla libre {by}. Frente a Can Riembau, los propietarios de Can Sorgues mantuvieron la masía en marcha, proporcionando alimentos a las fuerzas aéreas y cediendo terrenos para el gran refugio antiaéreo que todos los aeródromos tenían junto al cuartel; era una construcción subterránea prevista para alojar a 150 personas y resistir el impacto directo de una bomba de 200 kilos sin derrumbarse {by}. El editor del diario de Bulbena también sitúa el cuartel en Can Riembau y el refugio antibombas principal en Can Sorgues, en el Pla de Llerona, pero le atribuye una capacidad de 120 personas; la casa de Esteve Fernández, dentro del término municipal de La Garriga, se integró en el complejo militar y hacía de enfermería {bz}. La ficha patrimonial de la Diputació describe una masía con funciones de cuartel que permitía alojar a diario a unos 150 soldados, con comedores y dormitorios {ca}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On 14 May 1938 a squadron of 12 outdated Polikarpov RZ “Natacha” biplane bombers flew in {aj}. The Diputació heritage record describes the aerodrome's first stage, from May to December 1938, as the period when it belonged to the second squadron of the Republican “Natatxes” group, relatively large biplane bombers {cd}. Gesalí writes that the Natacha squadron barely took part in the Ebro operations and always flew its bombing missions in support of operations on the Segre front {ce}; the heritage record, for its part, says that between 1937 and 1938 the airfield played a very important role on the Segre and Ebro fronts and then in the air defence of Barcelona {cf}. The objectives of the bombing of Granollers on 31 May 1938 included the Llerona-la Garriga airfield {cg}. On Christmas Eve 1938 only three of the nine planes on the mission returned {ak}, and the unit was dissolved {al}. According to the heritage record, the aerodrome's second stage ran from 15 January 1939 to the end of the war {ch}; Gesalí writes that from 15 January 1939 the Vallès Oriental aerodromes became the centre of Republican fighter aviation as it fought the final battle for Barcelona {ci}. On 25 January 1939 the last great air battle of the Spanish war took place over Rosanes {an}, and on 26 January, the day Barcelona fell, the last Republican fighter left La Garriga {ao}.",
+        "ca": "El 14 de maig de 1938 hi va arribar una esquadrilla de 12 bombarders biplans Polikarpov RZ “Natacha”, ja antiquats {aj}. La fitxa de patrimoni de la Diputació descriu la primera etapa de l’aeròdrom, del maig al desembre de 1938, com el període en què pertanyia a la segona esquadreta del grup de “Natatxes” republicà, avions de bombardeig biplans relativament grans {cd}. Gesalí escriu que l’esquadrilla dels Natacha amb prou feines va intervenir en les operacions de l’Ebre i sempre va fer les seves missions de bombardeig en suport de les operacions al front del Segre {ce}; la fitxa de patrimoni, per la seva banda, diu que entre 1937 i 1938 el camp va tenir un paper molt important als fronts del Segre i de l’Ebre i, després, en la defensa aèria de Barcelona {cf}. Entre els objectius del bombardeig de Granollers del 31 de maig de 1938 hi havia el camp d’aviació de Llerona-la Garriga {cg}. La vigília de Nadal de 1938 només tres dels nou avions de la missió van tornar {ak}, i la unitat es va dissoldre {al}. Segons la fitxa de patrimoni, la segona etapa de l’aeròdrom va del 15 de gener de 1939 a la fi de la guerra {ch}; Gesalí escriu que a partir del 15 de gener de 1939 els aeròdroms del Vallès Oriental van passar a ser el centre de l’aviació de caça republicana, mentre lluitava en la batalla final per Barcelona {ci}. El 25 de gener de 1939 va tenir lloc sobre Rosanes l’última gran batalla aèria de la guerra d’Espanya {an}, i el 26 de gener, el dia que va caure Barcelona, l’últim caça republicà va deixar la Garriga {ao}.",
+        "es": "El 14 de mayo de 1938 llegó una escuadrilla de 12 bombarderos biplanos Polikarpov RZ “Natacha”, ya anticuados {aj}. La ficha patrimonial de la Diputació describe la primera etapa del aeródromo, de mayo a diciembre de 1938, como el periodo en que pertenecía a la segunda escuadrilla del grupo republicano de “Natatxes”, bombarderos biplanos relativamente grandes {cd}. Gesalí escribe que la escuadrilla de los Natacha apenas intervino en las operaciones del Ebro y siempre hizo sus misiones de bombardeo en apoyo de las operaciones en el frente del Segre {ce}; la ficha patrimonial, por su parte, dice que entre 1937 y 1938 el aeródromo tuvo un papel muy importante en los frentes del Segre y del Ebro y, después, en la defensa aérea de Barcelona {cf}. Entre los objetivos del bombardeo de Granollers del 31 de mayo de 1938 estaba el aeródromo de Llerona-la Garriga {cg}. En la Nochebuena de 1938 solo tres de los nueve aviones de la misión regresaron {ak}, y la unidad fue disuelta {al}. Según la ficha patrimonial, la segunda etapa del aeródromo va del 15 de enero de 1939 al final de la guerra {ch}; Gesalí escribe que a partir del 15 de enero de 1939 los aeródromos del Vallès Oriental pasaron a ser el centro de la aviación de caza republicana, mientras esta luchaba en la batalla final por Barcelona {ci}. El 25 de enero de 1939 tuvo lugar sobre Rosanes la última gran batalla aérea de la guerra de España {an}, y el 26 de enero, el día en que cayó Barcelona, el último caza republicano dejó La Garriga {ao}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "A 2005 study by Gesalí and Albert Reche lists the surviving features of the La Garriga aerodrome: the command farmhouse-barracks, the entrance guard post, a General Staff shelter with a capacity of 200 people, two basic shelters, a powder store, the troops' canteen and the information sergeant's hut, the aviators' guardroom {cb}. Gesalí's 2008 article gives a different count of basic shelters: four in perfect condition and the remains of two more, along with the whole barracks, the sentry box at the entrance and the trenches of the powder store; together with the civil aerodrome's Can Fernández house, hangar and runway, which also survive, he writes that this gives the aerodrome a high heritage value {cc}.",
+        "ca": "Un estudi de 2005 de Gesalí i Albert Reche enumera els vestigis de l’aeròdrom de la Garriga: la masia-caserna de comandament, la garita d’entrada, un refugi d’Estat Major amb capacitat per a 200 persones, dos refugis elementals, un polvorí, el menjador de tropa i la caseta del sergent informador, el cos de guàrdia dels aviadors {cb}. L’article de Gesalí de 2008 dona un recompte diferent de refugis elementals: quatre en perfecte estat i les restes de dos més, a més de tot el conjunt de la caserna, la garita del sentinella a l’entrada i les rases del polvorí; segons escriu, tot plegat, juntament amb la casa de Can Fernández, l’hangar i la pista de l’aeròdrom civil, que també perviuen, dona a l’aeròdrom un alt valor patrimonial {cc}.",
+        "es": "Un estudio de 2005 de Gesalí y Albert Reche enumera los vestigios del aeródromo de La Garriga: la masía-cuartel de mando, la garita de entrada, un refugio de Estado Mayor con capacidad para 200 personas, dos refugios elementales, un polvorín, el comedor de tropa y la caseta del sargento informador, el cuerpo de guardia de los aviadores {cb}. El artículo de Gesalí de 2008 da un recuento distinto de refugios elementales: cuatro en perfecto estado y los restos de otros dos, además de todo el conjunto del cuartel, la garita del centinela en la entrada y las zanjas del polvorín; junto con la casa de Can Fernández, el hangar y la pista del aeródromo civil, que también se conservan, escribe que esto da al aeródromo un alto valor patrimonial {cc}."
       }
     },
     {
@@ -738,8 +1106,8 @@
       "label": true,
       "caption": {
         "en": "The Rosanes airfield",
-        "ca": "The Rosanes airfield",
-        "es": "The Rosanes airfield"
+        "ca": "El camp d’aviació de Rosanes",
+        "es": "El aeródromo de Rosanes"
       }
     },
     {
@@ -747,24 +1115,24 @@
       "label": true,
       "text": {
         "en": "Shelters",
-        "ca": "Shelters",
-        "es": "Shelters"
+        "ca": "Refugis",
+        "es": "Los refugios"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The Passive Defence Board, constituted on 11 February 1938, put two sirens on the old church bell tower and organised the building of three air-raid shelters {aq}. Residents built the station shelter under its orders {ar}, with women playing a fundamental role {as}; Bulbena recalls that all boys and men aged 14 to 60 were obliged to work on Shelter No. 3, at the football field {at}.",
-        "ca": "The Passive Defence Board, constituted on 11 February 1938, put two sirens on the old church bell tower and organised the building of three air-raid shelters {aq}. Residents built the station shelter under its orders {ar}, with women playing a fundamental role {as}; Bulbena recalls that all boys and men aged 14 to 60 were obliged to work on Shelter No. 3, at the football field {at}.",
-        "es": "The Passive Defence Board, constituted on 11 February 1938, put two sirens on the old church bell tower and organised the building of three air-raid shelters {aq}. Residents built the station shelter under its orders {ar}, with women playing a fundamental role {as}; Bulbena recalls that all boys and men aged 14 to 60 were obliged to work on Shelter No. 3, at the football field {at}."
+        "en": "The Passive Defence Board, constituted on 11 February 1938, put two sirens on the old church bell tower and organised the building of three air-raid shelters {aq}. The plaque outside the entrance of the station shelter says that in early March 1938 the authorities of La Garriga decided to build three shelters for the population because of the bombing and the many refugees settled in the town {cj}. Residents built the station shelter under its orders {ar}, with women playing a fundamental role {as}; Bulbena recalls that all boys and men aged 14 to 60 were obliged to work on Shelter No. 3, at the football field {at}. According to the editor of Bulbena's diary, it seems that on 24 June 1938 four or five aircraft flew over La Garriga and dropped four or five bombs near the Can Palau bridge {cl}.",
+        "ca": "La Junta de Defensa Passiva, constituïda l’11 de febrer de 1938, va col·locar dues sirenes dalt de l’antic campanar de l’església i va organitzar la construcció de tres refugis antiaeris {aq}. La placa de l’exterior de l’entrada del refugi de l’estació diu que a inicis de març de 1938 les autoritats de la Garriga van decidir construir tres refugis per a la població a causa del bombardeig i dels nombrosos refugiats establerts a la vila {cj}. Els veïns van construir el refugi de l’estació sota les ordres de la Junta {ar}, amb un paper fonamental de les dones {as}; Bulbena recorda que tots els nois i homes de 14 a 60 anys estaven obligats a treballar al Refugi núm. 3, al camp de futbol {at}. Segons l’editor del dietari de Bulbena, sembla que el 24 de juny de 1938 quatre o cinc avions van sobrevolar la Garriga i van deixar caure quatre o cinc bombes a la zona del pont de Can Palau {cl}.",
+        "es": "La Junta de Defensa Passiva, constituida el 11 de febrero de 1938, puso dos sirenas en el campanario de la antigua iglesia y organizó la construcción de tres refugios antiaéreos {aq}. La placa del exterior de la entrada del refugio de la estación dice que a principios de marzo de 1938 las autoridades de La Garriga decidieron construir tres refugios para la población a causa del bombardeo y de los numerosos refugiados establecidos en la población {cj}. Los vecinos construyeron el refugio de la estación bajo sus órdenes {ar}, con un papel fundamental de las mujeres {as}; Bulbena recuerda que todos los chicos y hombres de 14 a 60 años estaban obligados a trabajar en el Refugio n.º 3, en el campo de fútbol {at}. Según el editor del diario de Bulbena, parece que el 24 de junio de 1938 cuatro o cinco aviones sobrevolaron La Garriga y lanzaron cuatro o cinco bombas en la zona del puente de Can Palau {cl}."
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "Accounts of the station shelter differ: a gallery thirty metres long, finished on 10 August 1938, according to the editor of Bulbena's diary {au}; 100 metres of galleries in a 2010 study, which calls it the only shelter preserved in the town centre {av}; 110 metres of galleries dug into granite, according to the Gran Enciclopèdia Catalana {aw}.",
-        "ca": "Accounts of the station shelter differ: a gallery thirty metres long, finished on 10 August 1938, according to the editor of Bulbena's diary {au}; 100 metres of galleries in a 2010 study, which calls it the only shelter preserved in the town centre {av}; 110 metres of galleries dug into granite, according to the Gran Enciclopèdia Catalana {aw}.",
-        "es": "Accounts of the station shelter differ: a gallery thirty metres long, finished on 10 August 1938, according to the editor of Bulbena's diary {au}; 100 metres of galleries in a 2010 study, which calls it the only shelter preserved in the town centre {av}; 110 metres of galleries dug into granite, according to the Gran Enciclopèdia Catalana {aw}."
+        "en": "Accounts of the station shelter differ: a gallery thirty metres long, finished on 10 August 1938, according to the editor of Bulbena's diary {au}; 100 metres of galleries in a 2010 study, which calls it the only shelter preserved in the town centre {av}; 110 metres of galleries dug into granite, according to the Gran Enciclopèdia Catalana {aw}. Laia Coma and Enric Costa, in their 2008 paper on its museum project, note that the shelter follows almost exactly the models proposed by the Passive Defence Board of Catalonia, with zigzag galleries turning at 90° angles to keep out shrapnel and the blast wave of bombs falling nearby {ck}.",
+        "ca": "Els relats sobre el refugi de l’estació difereixen: una galeria de trenta metres de llargada, acabada el 10 d’agost de 1938, segons l’editor del dietari de Bulbena {au}; 100 metres de galeries segons un estudi de 2010, que el considera l’únic refugi conservat al centre de la vila {av}; 110 metres de galeries excavades al granit, segons la Gran Enciclopèdia Catalana {aw}. Laia Coma i Enric Costa, en el seu article de 2008 sobre el projecte museogràfic, assenyalen que el refugi respon de manera pràcticament idèntica als models proposats per la Junta de Defensa Passiva de Catalunya, amb galeries en ziga-zaga i angles de 90° per evitar l’entrada de la metralla i de l’ona expansiva de les bombes que caiguessin a la zona {ck}.",
+        "es": "Las descripciones del refugio de la estación difieren: una galería de treinta metros de largo, terminada el 10 de agosto de 1938, según el editor del diario de Bulbena {au}; 100 metros de galerías según un estudio de 2010, que lo califica como el único refugio conservado en el centro de la población {av}; 110 metros de galerías excavadas en el granito, según la Gran Enciclopèdia Catalana {aw}. Laia Coma y Enric Costa, en su artículo de 2008 sobre el proyecto museográfico, señalan que el refugio responde de forma prácticamente idéntica a los modelos propuestos por la Junta de Defensa Passiva de Catalunya, con galerías en zigzag y ángulos de 90° para evitar la entrada de la metralla y de la onda expansiva de las bombas que cayeran en la zona {ck}."
       }
     },
     {
@@ -773,57 +1141,92 @@
       "label": true,
       "caption": {
         "en": "A gallery of the station air-raid shelter",
-        "ca": "A gallery of the station air-raid shelter",
-        "es": "A gallery of the station air-raid shelter"
+        "ca": "Una galeria del refugi antiaeri de l’estació",
+        "es": "Una galería del refugio antiaéreo de la estación"
       }
     },
     {
       "type": "h3",
       "label": true,
       "text": {
-        "en": "The bombing and the end of the war",
-        "ca": "The bombing and the end of the war",
-        "es": "The bombing and the end of the war"
+        "en": "The retreat and the International Brigades",
+        "ca": "La retirada i les Brigades Internacionals",
+        "es": "La retirada y las Brigadas Internacionales"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "In January 1939 refugees heading chaotically for the French border filled the town, and its two cinemas became improvised lodgings {az}. By 25 January the aviation workshops, the two military hospitals and military offices including the army signals school had been evacuated {bb}. That day the International Brigades regrouped at La Garriga, an episode the historians Gesalí and Íñiguez describe as erased from history {ba}.",
-        "ca": "In January 1939 refugees heading chaotically for the French border filled the town, and its two cinemas became improvised lodgings {az}. By 25 January the aviation workshops, the two military hospitals and military offices including the army signals school had been evacuated {bb}. That day the International Brigades regrouped at La Garriga, an episode the historians Gesalí and Íñiguez describe as erased from history {ba}.",
-        "es": "In January 1939 refugees heading chaotically for the French border filled the town, and its two cinemas became improvised lodgings {az}. By 25 January the aviation workshops, the two military hospitals and military offices including the army signals school had been evacuated {bb}. That day the International Brigades regrouped at La Garriga, an episode the historians Gesalí and Íñiguez describe as erased from history {ba}."
+        "en": "Bulbena recalls that in January 1939 refugees heading chaotically for the French border filled the town, and its two cinemas became improvised lodgings {az}. By 25 January the aviation workshops, the two military hospitals and military offices including the army signals school had been evacuated {bb}. That day the International Brigades regrouped at La Garriga, an episode Gesalí and Íñiguez describe as erased from history {ba}.",
+        "ca": "Bulbena recorda que el gener de 1939 els refugiats que es dirigien caòticament cap a la frontera francesa van omplir la vila, i els seus dos cinemes es van convertir en allotjaments improvisats {az}. El 25 de gener ja s’havien evacuat els tallers d’aviació, els dos hospitals militars i oficines militars, entre elles l’escola de transmissions de l’exèrcit {bb}. Aquell dia les Brigades Internacionals es van reagrupar a la Garriga, un episodi que Gesalí i Íñiguez descriuen com a esborrat de la història {ba}.",
+        "es": "Bulbena recuerda que en enero de 1939 los refugiados que se dirigían caóticamente hacia la frontera francesa llenaron la población, y sus dos cines se convirtieron en alojamientos improvisados {az}. Para el 25 de enero ya se habían evacuado los talleres de aviación, los dos hospitales militares y oficinas militares, entre ellas la escuela de transmisiones del ejército {bb}. Ese día las Brigadas Internacionales se reagruparon en La Garriga, un episodio que Gesalí e Íñiguez describen como borrado de la historia {ba}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In those days, Gesalí and Íñiguez write, trains from the cantonment centres of the Ripollès and Osona unloaded the international troops at the town's station, while uniforms and food arrived from the supply centre in Vic {cm}. According to the editor of Bulbena's diary, the international brigaders who had not returned to their countries reorganised in La Garriga to take up arms again, and told the Republican authorities so in a document signed in the town on 25 January; Bulbena recalls four companies of internationals marching in step along the carrer Gran that same day {cn}. Gesalí and Íñiguez add that the remaining international soldiers in the La Garriga area formed the 44th Division, which, under pressure from the front, went into combat in the les Franqueses-Caldes de Montbui area {co}.",
+        "ca": "Aquells dies, escriuen Gesalí i Íñiguez, els trens procedents dels centres d’acantonament del Ripollès i d’Osona descarregaven les tropes internacionals a l’estació de la vila, mentre que del centre d’intendència de Vic arribaven els uniformes i els queviures {cm}. Segons l’editor del dietari de Bulbena, els brigadistes internacionals que no havien tornat als seus països es van reorganitzar a la Garriga per tornar a les armes i ho van comunicar a les autoritats republicanes en un document signat a la vila el 25 de gener; Bulbena recorda quatre companyies d’internacionals desfilant a pas marcat pel carrer Gran aquell mateix dia {cn}. Gesalí i Íñiguez afegeixen que la resta de soldats internacionals de la zona de la Garriga es van constituir en la 44a Divisió, que, per la pressió del front, va entrar en combat a la zona de les Franqueses-Caldes de Montbui {co}.",
+        "es": "En aquellos días, escriben Gesalí e Íñiguez, los trenes procedentes de los centros de acantonamiento del Ripollès y de Osona descargaban las tropas internacionales en la estación de la población, mientras que desde el centro de intendencia de Vic llegaban los uniformes y los víveres {cm}. Según el editor del diario de Bulbena, los brigadistas internacionales que no habían regresado a sus países se reorganizaron en La Garriga para volver a las armas y así lo comunicaron a las autoridades republicanas en un documento firmado en la población el 25 de enero; Bulbena recuerda cuatro compañías de internacionales desfilando marcando el paso por el carrer Gran ese mismo día {cn}. Gesalí e Íñiguez añaden que el resto de los soldados internacionales de la zona de La Garriga se constituyeron en la 44.ª División, que, por la presión del frente, entró en combate en la zona de les Franqueses-Caldes de Montbui {co}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The bombing",
+        "ca": "El bombardeig",
+        "es": "El bombardeo"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "Knowing that La Garriga was a concentration centre for international troops, the Italian CTV asked its air force to bomb the town {bc}. On 29 January 1939 two squadrons of Savoia S-79s carrying 120 bombs struck at 14:44 and again at 14:45 {bd}. The railway station was completely destroyed and the town lost electricity; with the military hospitals evacuated and no doctors or nurses, residents helped the wounded as best they could {be}.",
-        "ca": "Knowing that La Garriga was a concentration centre for international troops, the Italian CTV asked its air force to bomb the town {bc}. On 29 January 1939 two squadrons of Savoia S-79s carrying 120 bombs struck at 14:44 and again at 14:45 {bd}. The railway station was completely destroyed and the town lost electricity; with the military hospitals evacuated and no doctors or nurses, residents helped the wounded as best they could {be}.",
-        "es": "Knowing that La Garriga was a concentration centre for international troops, the Italian CTV asked its air force to bomb the town {bc}. On 29 January 1939 two squadrons of Savoia S-79s carrying 120 bombs struck at 14:44 and again at 14:45 {bd}. The railway station was completely destroyed and the town lost electricity; with the military hospitals evacuated and no doctors or nurses, residents helped the wounded as best they could {be}."
+        "ca": "Sabent que la Garriga era un centre de concentració de tropes internacionals, el CTV italià va demanar a la seva aviació que bombardegés la vila {bc}. El 29 de gener de 1939 dues esquadrilles de Savoia S-79 amb 120 bombes la van atacar a les 14:44 i de nou a les 14:45 {bd}. L’estació del ferrocarril va quedar completament destruïda i la vila es va quedar sense electricitat; amb els hospitals militars evacuats i sense metges ni infermeres, els veïns van atendre els ferits com van poder {be}.",
+        "es": "Sabiendo que La Garriga era un centro de concentración de tropas internacionales, el CTV italiano pidió a su aviación que bombardeara la población {bc}. El 29 de enero de 1939 dos escuadrillas de Savoia S-79 cargadas con 120 bombas atacaron a las 14:44 y de nuevo a las 14:45 {bd}. La estación de ferrocarril quedó completamente destruida y la población se quedó sin electricidad; con los hospitales militares evacuados y sin médicos ni enfermeras, los vecinos ayudaron a los heridos como pudieron {be}."
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "Gesalí and Íñiguez give 15 civilian dead {bc}, a 2010 study at least 15 {bd} and the editor of Bulbena's diary fifteen {bm}. The 2024 list of the war dead counts 8 garriguencs among the 15, and 7 refugees and people passing through among the victims {bf}. The town's 2008 programme said at least 13 {bg}, and English Wikipedia gives 13 {bh}.",
-        "ca": "Gesalí and Íñiguez give 15 civilian dead {bc}, a 2010 study at least 15 {bd} and the editor of Bulbena's diary fifteen {bm}. The 2024 list of the war dead counts 8 garriguencs among the 15, and 7 refugees and people passing through among the victims {bf}. The town's 2008 programme said at least 13 {bg}, and English Wikipedia gives 13 {bh}.",
-        "es": "Gesalí and Íñiguez give 15 civilian dead {bc}, a 2010 study at least 15 {bd} and the editor of Bulbena's diary fifteen {bm}. The 2024 list of the war dead counts 8 garriguencs among the 15, and 7 refugees and people passing through among the victims {bf}. The town's 2008 programme said at least 13 {bg}, and English Wikipedia gives 13 {bh}."
+        "en": "The 2024 list of the war dead identifies 15 people killed in the bombing: 8 garriguencs and 7 refugees and people passing through {bf}. Gesalí and Íñiguez also give 15 civilian dead {bc}, a 2010 study at least 15 {bd} and the editor of Bulbena's diary fifteen {bm}. An earlier town programme, from 2008, gave a minimum of 13 deaths {bg}.",
+        "ca": "La llista del 2024 de morts de la guerra identifica 15 persones mortes en el bombardeig: 8 garriguencs i 7 refugiats i persones de pas {bf}. Gesalí i Íñiguez també donen 15 morts civils {bc}, un estudi de 2010 almenys 15 {bd} i l’editor del dietari de Bulbena quinze {bm}. Un programa municipal anterior, de 2008, donava un mínim de 13 morts {bg}.",
+        "es": "La lista de 2024 de los muertos de la guerra identifica a 15 personas muertas en el bombardeo: 8 garriguenses y 7 refugiados y personas de paso {bf}. Gesalí e Íñiguez también dan 15 muertos civiles {bc}, un estudio de 2010 al menos 15 {bd} y el editor del diario de Bulbena quince {bm}. Un programa municipal anterior, de 2008, daba un mínimo de 13 muertos {bg}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The end of the war in La Garriga",
+        "ca": "La fi de la guerra a la Garriga",
+        "es": "El fin de la guerra en La Garriga"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "On 1 February 1939 the 12th Division of the Navarre Army Corps occupied the town, ending the war in La Garriga. Bulbena wrote that the troops were received with delirious joy {bi}.",
-        "ca": "On 1 February 1939 the 12th Division of the Navarre Army Corps occupied the town, ending the war in La Garriga. Bulbena wrote that the troops were received with delirious joy {bi}.",
-        "es": "On 1 February 1939 the 12th Division of the Navarre Army Corps occupied the town, ending the war in La Garriga. Bulbena wrote that the troops were received with delirious joy {bi}."
+        "en": "On 1 February 1939 the 12th Division of the Navarre Army Corps occupied the town, ending the war in La Garriga. Bulbena wrote that the troops were received with delirious joy {bi}. A 2010 study also gives 1 February as the day Franco's soldiers entered La Garriga {cp}.",
+        "ca": "L’1 de febrer de 1939 la 12a Divisió del Cos d’Exèrcit de Navarra va ocupar la vila, cosa que va posar fi a la guerra a la Garriga. Bulbena va escriure que les tropes van ser rebudes amb una alegria delirant {bi}. Un estudi de 2010 també situa l’1 de febrer l’entrada dels soldats de Franco a la Garriga {cp}.",
+        "es": "El 1 de febrero de 1939 la 12.ª División del Cuerpo de Ejército de Navarra ocupó la población, lo que puso fin a la guerra en La Garriga. Bulbena escribió que las tropas fueron recibidas con una alegría delirante {bi}. Un estudio de 2010 también sitúa el 1 de febrero la entrada de los soldados de Franco en La Garriga {cp}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The human cost",
+        "ca": "El cost humà",
+        "es": "El coste humano"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The 2024 list gives information on 135 people who died as a result of the war in La Garriga: 67 garriguencs, which it says means 2% of the 3,408 inhabitants of 1936 {bj}, and 68 outsiders {bk}.",
-        "ca": "The 2024 list gives information on 135 people who died as a result of the war in La Garriga: 67 garriguencs, which it says means 2% of the 3,408 inhabitants of 1936 {bj}, and 68 outsiders {bk}.",
-        "es": "The 2024 list gives information on 135 people who died as a result of the war in La Garriga: 67 garriguencs, which it says means 2% of the 3,408 inhabitants of 1936 {bj}, and 68 outsiders {bk}."
+        "en": "The 2024 list gives information on 135 people who died as a result of the war: 67 garriguencs, which it says means 2% of the 3,408 inhabitants of 1936 {bj}, and 68 outsiders {bk}. The 67 garriguencs, 64 men and 3 women, were very young; the list records deaths at the front (probably 27), in bombings (8 of them in the bombing of La Garriga on 29 January 1939), from Francoist repression (7) and from repression in the rearguard (14) {bj}. In addition, it records three unidentified people who died in La Garriga at the beginning of February 1939 {cq}.",
+        "ca": "La llista de 2024 dona informació sobre 135 persones que van morir a conseqüència de la guerra: 67 garriguencs, que segons la llista representen el 2% dels 3.408 habitants de 1936 {bj}, i 68 forasters {bk}. Els 67 garriguencs, 64 homes i 3 dones, eren molt joves; la llista en recull morts al front (probablement 27), en bombardeigs (8 d’ells en el bombardeig de la Garriga del 29 de gener de 1939), per la repressió franquista (7) i per la repressió a la rereguarda (14) {bj}. A més, hi consten tres persones no identificades mortes a la Garriga a inicis de febrer de 1939 {cq}.",
+        "es": "La lista de 2024 da información sobre 135 personas que murieron a consecuencia de la guerra: 67 garriguenses, lo que según la lista supone el 2% de los 3.408 habitantes de 1936 {bj}, y 68 forasteros {bk}. Los 67 garriguenses, 64 hombres y 3 mujeres, eran muy jóvenes; la lista recoge muertes en el frente (probablemente 27), en bombardeos (8 de ellas en el bombardeo de La Garriga del 29 de enero de 1939), por la represión franquista (7) y por la represión en la retaguardia (14) {bj}. Además, recoge a tres personas no identificadas que murieron en La Garriga a principios de febrero de 1939 {cq}."
       }
     }
   ]

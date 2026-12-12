@@ -3,8 +3,8 @@
   "order": 13,
   "title": {
     "en": "Population and growth",
-    "ca": "Population and growth",
-    "es": "Population and growth"
+    "ca": "Població i creixement",
+    "es": "Población y crecimiento"
   },
   "notes": {
     "a": {
@@ -14,8 +14,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "b": {
@@ -25,8 +25,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "c": {
@@ -58,8 +58,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "f": {
@@ -80,8 +80,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "h": {
@@ -102,8 +102,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "j": {
@@ -124,8 +124,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "l": {
@@ -179,8 +179,8 @@
       ],
       "locator": {
         "en": "printed p. 90 (PDF p. 92), 'Consideracions finals'",
-        "ca": "printed p. 90 (PDF p. 92), 'Consideracions finals'",
-        "es": "printed p. 90 (PDF p. 92), 'Consideracions finals'"
+        "ca": "p. impresa 90 (PDF p. 92), 'Consideracions finals'",
+        "es": "p. impresa 90 (PDF p. 92), 'Consideracions finals'"
       }
     },
     "q": {
@@ -234,8 +234,8 @@
       ],
       "locator": {
         "en": "article text",
-        "ca": "article text",
-        "es": "article text"
+        "ca": "text de l’article",
+        "es": "texto del artículo"
       }
     },
     "v": {
@@ -256,8 +256,8 @@
       ],
       "locator": {
         "en": "article text",
-        "ca": "article text",
-        "es": "article text"
+        "ca": "text de l’article",
+        "es": "texto del artículo"
       }
     },
     "x": {
@@ -355,8 +355,8 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
       }
     },
     "ag": {
@@ -366,8 +366,19 @@
       ],
       "locator": {
         "en": "entry text",
-        "ca": "entry text",
-        "es": "entry text"
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
+      }
+    },
+    "ah": {
+      "source": "g4-tello-congost",
+      "facts": [
+        "F-growth-wildfire-1994"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
       }
     }
   },
@@ -377,24 +388,24 @@
       "label": true,
       "text": {
         "en": "Early population",
-        "ca": "Early population",
-        "es": "Early population"
+        "ca": "La població antiga",
+        "es": "La población antigua"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497 {a}. The Gran Enciclopèdia Catalana credits agricultural prosperity for the later rise: the population went from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857 {b}. The *La Garriga Secreta* leaflet describes the La Garriga of about 150 years ago as a small, compact centre where barely a thousand people lived {c}. In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578 {d}.",
-        "ca": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497 {a}. The Gran Enciclopèdia Catalana credits agricultural prosperity for the later rise: the population went from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857 {b}. The *La Garriga Secreta* leaflet describes the La Garriga of about 150 years ago as a small, compact centre where barely a thousand people lived {c}. In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578 {d}.",
-        "es": "In the 14th century hearth counts recorded 30 households in La Garriga, rising to 34 in 1470 and 43 in 1497 {a}. The Gran Enciclopèdia Catalana credits agricultural prosperity for the later rise: the population went from 773 in 1718 to 1,188 in 1787 and 1,518 in 1857 {b}. The *La Garriga Secreta* leaflet describes the La Garriga of about 150 years ago as a small, compact centre where barely a thousand people lived {c}. In the 1877 census, 451 men and 580 women were illiterate out of a population of 1,578 {d}."
+        "ca": "Al segle XIV els fogatjaments registraven 30 focs a la Garriga, que van passar a 34 el 1470 i a 43 el 1497 {a}. La Gran Enciclopèdia Catalana atribueix el creixement posterior a la prosperitat agrícola: la població va passar de 773 habitants el 1718 a 1.188 el 1787 i 1.518 el 1857 {b}. El fullet *La Garriga Secreta* descriu la Garriga de fa uns 150 anys com un nucli petit i compacte on vivien amb prou feines un miler de persones {c}. Al cens del 1877, 451 homes i 580 dones eren analfabets d’una població de 1.578 habitants {d}.",
+        "es": "En el siglo XIV los fogajes registraban 30 hogares en La Garriga, que pasaron a 34 en 1470 y a 43 en 1497 {a}. La Gran Enciclopèdia Catalana atribuye el aumento posterior a la prosperidad agrícola: la población pasó de 773 habitantes en 1718 a 1.188 en 1787 y 1.518 en 1857 {b}. El folleto *La Garriga Secreta* describe La Garriga de hace unos 150 años como un núcleo pequeño y compacto donde vivían apenas mil personas {c}. En el censo de 1877, de una población de 1.578 habitantes, 451 hombres y 580 mujeres eran analfabetos {d}."
       }
     },
     {
       "type": "p",
       "text": {
         "en": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970 {e}. Roquer notes that it doubled between 1900 and 1930 {f}. During the 1936-39 war it rose for a few months from just over 3,400 to more than 8,000 {g}. In 1940, out of a population of 3,380, 158 men and 226 women were illiterate {h}.",
-        "ca": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970 {e}. Roquer notes that it doubled between 1900 and 1930 {f}. During the 1936-39 war it rose for a few months from just over 3,400 to more than 8,000 {g}. In 1940, out of a population of 3,380, 158 men and 226 women were illiterate {h}.",
-        "es": "The population was 1,767 in 1900, 3,115 in 1930, 3,517 in 1950 and 6,558 in 1970 {e}. Roquer notes that it doubled between 1900 and 1930 {f}. During the 1936-39 war it rose for a few months from just over 3,400 to more than 8,000 {g}. In 1940, out of a population of 3,380, 158 men and 226 women were illiterate {h}."
+        "ca": "La població era de 1.767 habitants el 1900, 3.115 el 1930, 3.517 el 1950 i 6.558 el 1970 {e}. Roquer assenyala que es va doblar entre el 1900 i el 1930 {f}. Durant la guerra del 1936-39, en uns quants mesos va passar de poc més de 3.400 a més de 8.000 {g}. El 1940, d’una població de 3.380 habitants, 158 homes i 226 dones eren analfabets {h}.",
+        "es": "La población era de 1.767 habitantes en 1900, 3.115 en 1930, 3.517 en 1950 y 6.558 en 1970 {e}. Roquer señala que se duplicó entre 1900 y 1930 {f}. Durante la guerra de 1936-39 pasó durante unos meses de poco más de 3.400 a más de 8.000 {g}. En 1940, de una población de 3.380, 158 hombres y 226 mujeres eran analfabetos {h}."
       }
     },
     {
@@ -402,24 +413,24 @@
       "label": true,
       "text": {
         "en": "Newcomers",
-        "ca": "Newcomers",
-        "es": "Newcomers"
+        "ca": "Nouvinguts",
+        "es": "Los recién llegados"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside {i}. A Diputació table based on Idescat data gives 4,121 inhabitants in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990 {j}. For 1981 the Gran Enciclopèdia Catalana gives a slightly different figure, 8,178, followed by 9,447 in 1991 and 11,953 in 2001 {k}.",
-        "ca": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside {i}. A Diputació table based on Idescat data gives 4,121 inhabitants in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990 {j}. For 1981 the Gran Enciclopèdia Catalana gives a slightly different figure, 8,178, followed by 9,447 in 1991 and 11,953 in 2001 {k}.",
-        "es": "Growth accelerated from the 1950s and 1960s thanks to industrial change, second homes and the registration of people from outside {i}. A Diputació table based on Idescat data gives 4,121 inhabitants in 1960, 6,558 in 1970, 8,164 in 1981 and 9,273 in 1990 {j}. For 1981 the Gran Enciclopèdia Catalana gives a slightly different figure, 8,178, followed by 9,447 in 1991 and 11,953 in 2001 {k}."
+        "ca": "El creixement es va accelerar a partir de les dècades de 1950 i 1960 gràcies al canvi industrial, les segones residències i l’empadronament de gent de fora {i}. Una taula de la Diputació basada en dades d’Idescat dona 4.121 habitants el 1960, 6.558 el 1970, 8.164 el 1981 i 9.273 el 1990 {j}. Per al 1981 la Gran Enciclopèdia Catalana dona una xifra lleugerament diferent, 8.178, seguida de 9.447 el 1991 i 11.953 el 2001 {k}.",
+        "es": "El crecimiento se aceleró a partir de las décadas de 1950 y 1960 gracias a los cambios industriales, las segundas residencias y el empadronamiento de personas de fuera {i}. Una tabla de la Diputació basada en datos del Idescat da 4.121 habitantes en 1960, 6.558 en 1970, 8.164 en 1981 y 9.273 en 1990 {j}. Para 1981 la Gran Enciclopèdia Catalana da una cifra ligeramente distinta, 8.178, seguida de 9.447 en 1991 y 11.953 en 2001 {k}."
       }
     },
     {
       "type": "p",
       "text": {
         "en": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry {l}. In La Garriga the boom of the 1960s brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods; the 2015 study for the council names Secretariat and Can Noguera {m}. In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura {n}. A 2021 study of the carrer Nord neighbourhood for the council sums up the reasons they came as word of mouth and plentiful work in construction and textiles {o}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {p}.",
-        "ca": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry {l}. In La Garriga the boom of the 1960s brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods; the 2015 study for the council names Secretariat and Can Noguera {m}. In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura {n}. A 2021 study of the carrer Nord neighbourhood for the council sums up the reasons they came as word of mouth and plentiful work in construction and textiles {o}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {p}.",
-        "es": "In the Vallès Oriental, immigration-driven growth began from 1960, with the decentralisation of industry {l}. In La Garriga the boom of the 1960s brought large numbers of people from elsewhere in Spain, especially Andalusia, who settled mainly in new neighbourhoods; the 2015 study for the council names Secretariat and Can Noguera {m}. In 1975, 33.9 per cent of La Garriga's population were newcomers, 22.3 per cent of them from Andalusia, followed by Extremadura {n}. A 2021 study of the carrer Nord neighbourhood for the council sums up the reasons they came as word of mouth and plentiful work in construction and textiles {o}. Genera i Monells concludes that the furniture industry brought an increase of thousands of newcomers to La Garriga, many of whom settled there for good {p}."
+        "ca": "Al Vallès Oriental, el creixement impulsat per la immigració va començar a partir del 1960, amb la descentralització de la indústria {l}. A la Garriga, el boom de la dècada de 1960 va portar molta gent d’altres llocs d’Espanya, sobretot d’Andalusia, que es va establir principalment en barris nous; l’estudi del 2015 per a l’ajuntament esmenta el Secretariat i Can Noguera {m}. El 1975, el 33,9 per cent de la població de la Garriga eren nouvinguts, el 22,3 per cent d’ells d’Andalusia, seguida d’Extremadura {n}. Un estudi del 2021 sobre el barri del carrer Nord per a l’ajuntament resumeix els motius de la seva arribada en el boca-orella i l’abundància de feina a la construcció i el tèxtil {o}. Genera i Monells conclou que la indústria del moble va comportar un augment de milers de nouvinguts a la Garriga, molts dels quals s’hi van establir definitivament {p}.",
+        "es": "En el Vallès Oriental, el crecimiento impulsado por la inmigración empezó a partir de 1960, con la descentralización de la industria {l}. En La Garriga el auge de la década de 1960 trajo a gran número de personas de otras partes de España, especialmente de Andalucía, que se establecieron sobre todo en barrios nuevos; el estudio de 2015 para el ayuntamiento cita Secretariat y Can Noguera {m}. En 1975, el 33,9 por ciento de la población de La Garriga eran recién llegados, el 22,3 por ciento de ellos de Andalucía, seguida de Extremadura {n}. Un estudio de 2021 sobre el barrio del carrer Nord para el ayuntamiento resume los motivos de su llegada en el boca a boca y el abundante trabajo en la construcción y el textil {o}. Genera i Monells concluye que la industria del mueble trajo a La Garriga un aumento de miles de recién llegados, muchos de los cuales se establecieron allí definitivamente {p}."
       }
     },
     {
@@ -427,16 +438,16 @@
       "label": true,
       "text": {
         "en": "Carrer Nord",
-        "ca": "Carrer Nord",
-        "es": "Carrer Nord"
+        "ca": "El carrer Nord",
+        "es": "El carrer Nord"
       }
     },
     {
       "type": "p",
       "text": {
         "en": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings {q}. More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood {r}. Its flats are known as the Pisos del Secretari because of the active role of the municipal secretary in building them {s}. Unlike the south of the town, the neighbourhood was not paved until years later {t}. The Catalan Wikipedia notes that some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years {u}. The carrer Nord study concludes that migrants and La Garriga-born residents were segregated, at least territorially {v}.",
-        "ca": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings {q}. More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood {r}. Its flats are known as the Pisos del Secretari because of the active role of the municipal secretary in building them {s}. Unlike the south of the town, the neighbourhood was not paved until years later {t}. The Catalan Wikipedia notes that some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years {u}. The carrer Nord study concludes that migrants and La Garriga-born residents were segregated, at least territorially {v}.",
-        "es": "Before the 1960s the carrer Nord area was fields of alfalfa and fodder with no buildings {q}. More than 40 per cent of the newcomers went to live in the new carrer Nord neighbourhood {r}. Its flats are known as the Pisos del Secretari because of the active role of the municipal secretary in building them {s}. Unlike the south of the town, the neighbourhood was not paved until years later {t}. The Catalan Wikipedia notes that some 1960s neighbourhoods, such as Secretari and Can Noguera, suffered infrastructure shortcomings for years {u}. The carrer Nord study concludes that migrants and La Garriga-born residents were segregated, at least territorially {v}."
+        "ca": "Abans de la dècada de 1960 la zona del carrer Nord era tot camps d’alfals i farratge, sense edificis {q}. Més del 40 per cent dels nouvinguts van anar a viure al nou barri del carrer Nord {r}. Els seus pisos es coneixen com els Pisos del Secretari pel paper actiu del secretari municipal en la seva construcció {s}. A diferència del sud del poble, el barri no es va asfaltar fins anys més tard {t}. La Viquipèdia en català assenyala que alguns barris de la dècada de 1960, com el Secretari i Can Noguera, van patir mancances d’infraestructures durant anys {u}. L’estudi del carrer Nord conclou que els migrants i els residents nascuts a la Garriga estaven segregats, si més no territorialment {v}.",
+        "es": "Antes de la década de 1960 la zona del carrer Nord eran campos de alfalfa y forraje sin edificios {q}. Más del 40 por ciento de los recién llegados fueron a vivir al nuevo barrio del carrer Nord {r}. Sus pisos se conocen como los Pisos del Secretari por el papel activo del secretario municipal en su construcción {s}. A diferencia del sur del municipio, el barrio no se pavimentó hasta años después {t}. La Wikipedia en catalán señala que algunos barrios de la década de 1960, como Secretari y Can Noguera, sufrieron carencias de infraestructuras durante años {u}. El estudio del carrer Nord concluye que los migrantes y los vecinos nacidos en La Garriga estaban segregados, al menos territorialmente {v}."
       }
     },
     {
@@ -444,32 +455,32 @@
       "label": true,
       "text": {
         "en": "Roads, second homes and commuters",
-        "ca": "Roads, second homes and commuters",
-        "es": "Roads, second homes and commuters"
+        "ca": "Carreteres, segones residències i desplaçaments diaris",
+        "es": "Carreteras, segundas residencias y desplazamientos diarios"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}.",
-        "ca": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}.",
-        "es": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}."
+        "en": "According to the Catalan Wikipedia, the bypass on the road now called the C-17 was opened on 2 July 1966 {w}. During the 1970s the old cart road to Vic was turned into a highway {x}. In the last quarter of the 20th century many former second homes became permanent homes of commuters, and La Garriga became an edge residential area of the metropolitan region {y}. In the same passage Tello and colleagues record a dangerous wildfire between La Garriga and Figaró-Montmany in 1994 {ah}.",
+        "ca": "Segons la Viquipèdia en català, la variant de la carretera que avui s’anomena C-17 es va inaugurar el 2 de juliol de 1966 {w}. Durant la dècada de 1970 l’antic camí carreter de Vic es va convertir en una autovia {x}. En l’últim quart del segle XX moltes antigues segones residències es van convertir en habitatges permanents de persones que es desplaçaven cada dia a treballar fora, i la Garriga va passar a ser una zona residencial perifèrica de la regió metropolitana {y}. En el mateix passatge, Tello i els seus col·laboradors registren un incendi forestal perillós entre la Garriga i Figaró-Montmany el 1994 {ah}.",
+        "es": "Según la Wikipedia en catalán, la variante de la carretera que hoy se llama C-17 se abrió el 2 de julio de 1966 {w}. Durante la década de 1970 el antiguo camino carretero de Vic se convirtió en carretera {x}. En el último cuarto del siglo XX muchas antiguas segundas residencias pasaron a ser viviendas permanentes de personas que se desplazaban a diario para trabajar, y La Garriga se convirtió en una zona residencial periférica de la región metropolitana {y}. En el mismo pasaje, Tello y sus colaboradores registran un incendio forestal peligroso entre La Garriga y Figaró-Montmany en 1994 {ah}."
       }
     },
     {
       "type": "p",
       "text": {
         "en": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad {z}. The Diputació table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013 {aa}. The 2015 study notes that many children of former second-home owners have made those homes their main residence {ab}, that local job supply is small and many residents travel elsewhere to work {ac}, and that the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia {ad}.",
-        "ca": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad {z}. The Diputació table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013 {aa}. The 2015 study notes that many children of former second-home owners have made those homes their main residence {ab}, that local job supply is small and many residents travel elsewhere to work {ac}, and that the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia {ad}.",
-        "es": "Population grew by more than 30 per cent between 2000 and 2013, mostly with people from the Barcelona area and the county, and to a lesser extent from abroad {z}. The Diputació table gives 11,547 inhabitants in 2000, 14,876 in 2010 and 15,586 in 2013 {aa}. The 2015 study notes that many children of former second-home owners have made those homes their main residence {ab}, that local job supply is small and many residents travel elsewhere to work {ac}, and that the share of foreign residents was 7.38 per cent, against 15.34 per cent for Catalonia {ad}."
+        "ca": "La població va créixer més d’un 30 per cent entre el 2000 i el 2013, sobretot amb gent de l’àrea de Barcelona i de la comarca, i en menor mesura de l’estranger {z}. La taula de la Diputació dona 11.547 habitants el 2000, 14.876 el 2010 i 15.586 el 2013 {aa}. L’estudi del 2015 assenyala que molts fills d’antics propietaris de segones residències han convertit aquestes cases en la seva residència principal {ab}, que l’oferta local de feina és reduïda i molts residents es desplacen a altres llocs per treballar {ac}, i que el percentatge de residents estrangers era del 7,38 per cent, enfront del 15,34 per cent de Catalunya {ad}.",
+        "es": "La población creció más de un 30 por ciento entre 2000 y 2013, sobre todo con personas del área de Barcelona y de la comarca, y en menor medida del extranjero {z}. La tabla de la Diputació da 11.547 habitantes en 2000, 14.876 en 2010 y 15.586 en 2013 {aa}. El estudio de 2015 señala que muchos hijos de antiguos propietarios de segundas residencias han convertido esas casas en su residencia principal {ab}, que la oferta local de empleo es escasa y muchos vecinos se desplazan a otros lugares para trabajar {ac}, y que la proporción de residentes extranjeros era del 7,38 por ciento, frente al 15,34 por ciento de Cataluña {ad}."
       }
     },
     {
       "type": "p",
       "text": {
         "en": "Tello and colleagues write that between 1860 and 2010 La Garriga's population grew tenfold {ae}. The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2 {af}. Besides the town itself, the municipality includes Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments {ag}.",
-        "ca": "Tello and colleagues write that between 1860 and 2010 La Garriga's population grew tenfold {ae}. The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2 {af}. Besides the town itself, the municipality includes Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments {ag}.",
-        "es": "Tello and colleagues write that between 1860 and 2010 La Garriga's population grew tenfold {ae}. The Gran Enciclopèdia Catalana gives La Garriga 17,386 inhabitants in 2025 and an area of 19 km2 {af}. Besides the town itself, the municipality includes Les Casetes de Can Figueres, the Gallicant and Querol districts and the Tremolencs, Can Poi del Bosc and Can Vilanova developments {ag}."
+        "ca": "Tello i els seus col·laboradors escriuen que entre el 1860 i el 2010 la població de la Garriga es va multiplicar per deu {ae}. La Gran Enciclopèdia Catalana atribueix a la Garriga 17.386 habitants el 2025 i una superfície de 19 km2 {af}. A més del nucli urbà, el municipi inclou les Casetes de Can Figueres, els barris de Gallicant i Querol i les urbanitzacions de Tremolencs, Can Poi del Bosc i Can Vilanova {ag}.",
+        "es": "Tello y sus colaboradores escriben que entre 1860 y 2010 la población de La Garriga se multiplicó por diez {ae}. La Gran Enciclopèdia Catalana da a La Garriga 17.386 habitantes en 2025 y una superficie de 19 km2 {af}. Además del núcleo urbano, el municipio incluye Les Casetes de Can Figueres, los barrios de Gallicant y Querol y las urbanizaciones de Tremolencs, Can Poi del Bosc y Can Vilanova {ag}."
       }
     }
   ]

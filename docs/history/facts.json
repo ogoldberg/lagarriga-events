@@ -7006,5 +7006,15 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 92, printed p. 90, 'Consideracions finals'."
+  },
+  {
+    "id": "F-railway-can-palau-chronology-1871-1931",
+    "chapter": "railway",
+    "claim": "The study's record card dates the Can Palau bridge to 1931, as the replacement of a first bridge built in 1871.",
+    "source": "g2-cantarell2000",
+    "passage": "Cronologia: 1931 (substitució d’un primer pont construït el 1871).",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 1, record card, read from the rendered page."
   }
 ]
