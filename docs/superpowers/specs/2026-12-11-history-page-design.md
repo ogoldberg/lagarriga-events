@@ -24,7 +24,7 @@ The owner's rule, in their words: "Make sure everything has a citation and we ca
 ## Anti-goals (a failure even if the page works)
 
 - Any statement that no opened source supports, or that a source contradicts.
-- Smoothing over disagreement between sources: where sources differ (bombing death toll 13 vs 15, Raspall's death year 1937 vs 1954, Blancafort founded 1840 vs 1875, Can Terrers end date), the page says so and cites both.
+- Smoothing over disagreement between sources: where sources differ (bombing death toll 13 vs 15, Blancafort founded 1840 vs 1875, Can Terrers end date), the page says so and cites both. Raspall's death is not one of these: he died on 15 September 1937 in la Garriga (La Almudaina death notice, 9 Nov 1937, PDF p. 2, plus Viquipèdia and *Lauro*); the Gran Enciclopedia Catalana's 1954 is an error.
 - Any image whose licence was not read on its source page.
 - Local lore presented as fact. Claims the survey could not source (the Republican government in La Garriga, a "Barri Rosa", the la Doma retable "dated 1492") stay out unless a real source turns up.
 
