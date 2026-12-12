@@ -89,7 +89,7 @@ The owner left the choice to me; A was chosen for those reasons.
 - Every note points to an entry in the source list, and every source has a URL.
 - Every image has a credit with author, licence and source link, and alt text in all three languages.
 - Every chapter anchor exists in all three languages.
-- A link check script (`scripts/check-history-links.mjs`, run by hand and before each deploy, not in `npm test` because it needs the network) reports any source URL that no longer answers.
+- A link check script (`scripts/check-history-links.mjs`, run by hand and before each deploy, not in `npm test` because it needs the network) reports any source URL that no longer answers. When a source is dropped or replaced, every field that cited it is cut or rewritten to what its remaining verified facts support and rechecked in all three languages before the page is rebuilt (plan Task B6 Step 3), because the validator cannot see a sentence that has lost its supporting fact.
 
 ## Owner decisions (2026-12-11)
 
