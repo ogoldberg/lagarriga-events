@@ -117,6 +117,9 @@ export async function pull(dir, max, token, today = todayMadrid()) {
     const now = current.get(pathnameOf(c.submission));
     return now && now.submission.id !== c.id;
   });
+  // Known gap (issue #15): these files are removed before the Calendar read and the candidates.json
+  // rename below, so a failed Calendar read leaves the old id listed with its files gone. Re-run the
+  // whole collect for that run until #15 moves the removal after the rename.
   for (const c of superseded) {
     console.error(`replaced ${c.id}: ${pathnameOf(c.submission)} now holds ${current.get(pathnameOf(c.submission)).submission.id}`);
     for (const file of [`candidates/${c.id}.json`, `drafts/${c.id}.json`, `reviews/${c.id}.json`])
