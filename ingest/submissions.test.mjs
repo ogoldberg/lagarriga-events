@@ -778,6 +778,31 @@ test("a later pull replaces a staged candidate the visitor edited, so only the n
   assert.deepEqual(publishIds(dir), [b.id]);
 });
 
+test("a failed Calendar read leaves a staged submission intact until a successful pull replaces it", async t => {
+  const dir = await runDir(t);
+  const original = { ...submission(1), idempotencyId: "edit-key" };
+  const blobs = versionedStore([original]);
+  let calendarUnavailable = false;
+  t.mock.method(globalThis, "fetch", async () => calendarUnavailable ? new Response(null, { status: 503 }) : emptyFeed());
+  await pull(dir, 15, store, today);
+  await approveIn(dir, original);
+
+  const edited = { ...original, id: "sub-20261211-0000000e", date: "2026-12-13", revises: [original.id] };
+  blobs.set(keyPath(original), { item: edited, etag: "v2" });
+  const oldFiles = ["candidates", "drafts", "reviews"].map(folder => path.join(dir, folder, `${original.id}.json`));
+  calendarUnavailable = true;
+  await assert.rejects(pull(dir, 15, store, today), /answered 503/);
+  assert.deepEqual((await json(dir, "candidates.json")).candidates.map(c => c.id), [townCandidate.id, original.id]);
+  for (const file of oldFiles) assert.equal(await exists(file), true, file);
+
+  calendarUnavailable = false;
+  await pull(dir, 15, store, today);
+  const { candidates } = await json(dir, "candidates.json");
+  assert.deepEqual(candidates.map(c => c.id), [townCandidate.id, edited.id]);
+  assert.deepEqual(await json(dir, `candidates/${edited.id}.json`), candidates[1]);
+  for (const file of oldFiles) assert.equal(await exists(file), false, file);
+});
+
 test("record accepts the receipt of a listed version a later pull superseded, and its revision is then not offered", async t => {
   const dir = await runDir(t);
   const a = { ...submission(1), idempotencyId: "edit-key" };
