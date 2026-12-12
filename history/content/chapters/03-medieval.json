@@ -428,6 +428,29 @@
         "ca": "text de l’article",
         "es": "texto del artículo"
       }
+    },
+    "al": {
+      "source": "g1-yeguas-retaule-granollers",
+      "facts": [
+        "F-medieval-doma-retable-1492-payment"
+      ],
+      "locator": {
+        "en": "PDF p. 14 and n. 26",
+        "ca": "PDF p. 14 i n. 26",
+        "es": "PDF p. 14 y n. 26"
+      }
+    },
+    "am": {
+      "source": "g1-yeguas-retaule-granollers",
+      "facts": [
+        "F-medieval-doma-retable-yeguas-hand",
+        "F-medieval-doma-retable-yeguas-outside-vergos"
+      ],
+      "locator": {
+        "en": "PDF p. 14",
+        "ca": "PDF p. 14",
+        "es": "PDF p. 14"
+      }
     }
   },
   "blocks": [
@@ -476,9 +499,9 @@
     {
       "type": "p",
       "text": {
-        "en": "Four graves excavated in 2008 next to la Doma belong to the church's medieval cemetery, broadly of the 11th to 13th centuries {j}. The fortified walls of la Doma, with arrow slits and merlons, belong to the Gothic period {k}. The sources disagree on the bell tower with its pyramid roof: the Gran Enciclopèdia Catalana says it seems to have been added in the 15th century {l}, while the 2008 report dates it to the 16th century {m}. La Doma keeps a Gothic altarpiece of the end of the 15th century dedicated to Saint Stephen, from the Vergós workshop {n}.",
-        "ca": "Quatre tombes excavades el 2008 al costat de la Doma pertanyen al cementiri medieval de l’església, aproximadament dels segles XI al XIII {j}. Els murs fortificats de la Doma, amb espitlleres i merlets, són d’època gòtica {k}. Les fonts no coincideixen sobre el campanar amb coberta piramidal: la Gran Enciclopèdia Catalana diu que sembla que es va afegir al segle XV {l}, mentre que l’informe del 2008 el data del segle XVI {m}. La Doma conserva un retaule gòtic de la fi del segle XV dedicat a sant Esteve, del taller dels Vergós {n}.",
-        "es": "Cuatro tumbas excavadas en 2008 junto a la Doma pertenecen al cementerio medieval de la iglesia, de los siglos XI a XIII en líneas generales {j}. Los muros fortificados de la Doma, con saeteras y merlones, son de época gótica {k}. Las fuentes discrepan sobre el campanario con tejado piramidal: la Gran Enciclopèdia Catalana dice que parece haberse añadido en el siglo XV {l}, mientras que el informe de 2008 lo data en el siglo XVI {m}. La Doma conserva un retablo gótico de finales del siglo XV dedicado a san Esteban, del taller de los Vergós {n}."
+        "en": "Four graves excavated in 2008 next to la Doma belong to the church's medieval cemetery, broadly of the 11th to 13th centuries {j}. The fortified walls of la Doma, with arrow slits and merlons, belong to the Gothic period {k}. The sources disagree on the bell tower with its pyramid roof: the Gran Enciclopèdia Catalana says it seems to have been added in the 15th century {l}, while the 2008 report dates it to the 16th century {m}. La Doma keeps a Gothic altarpiece dedicated to Saint Stephen. The Gran Enciclopèdia Catalana dates it to the end of the 15th century and gives it to the Vergós workshop {n}. In a Museu de Granollers catalogue article, Joan Yeguas records a payment of five lliures for the work on 29 July 1492, which shows it was under way by then {al}. He gives most of its panels to a painter outside the Vergós family and its immediate circle, who also worked with the painter he calls the “Mestre d’Ithaca” on the old main altarpiece of Granollers {am}. When the altarpiece was finished, and who painted it, are not settled.",
+        "ca": "Quatre tombes excavades el 2008 al costat de la Doma pertanyen al cementiri medieval de l’església, aproximadament dels segles XI al XIII {j}. Els murs fortificats de la Doma, amb espitlleres i merlets, són d’època gòtica {k}. Les fonts no coincideixen sobre el campanar amb coberta piramidal: la Gran Enciclopèdia Catalana diu que sembla que es va afegir al segle XV {l}, mentre que l’informe del 2008 el data del segle XVI {m}. La Doma conserva un retaule gòtic dedicat a sant Esteve. La Gran Enciclopèdia Catalana el data de la fi del segle XV i l’atribueix al taller dels Vergós {n}. En un article d’un catàleg del Museu de Granollers, Joan Yeguas recull un pagament de cinc lliures per l’obra el 29 de juliol del 1492, que mostra que aleshores ja s’hi treballava {al}. Atribueix la majoria de les taules a un pintor aliè a la família Vergós i al seu entorn immediat, que també va treballar amb el pintor que ell anomena «Mestre d’Ithaca» a l’antic retaule major de Granollers {am}. Ni la data en què es va acabar el retaule ni l’autoria no estan resoltes.",
+        "es": "Cuatro tumbas excavadas en 2008 junto a la Doma pertenecen al cementerio medieval de la iglesia, de los siglos XI a XIII en líneas generales {j}. Los muros fortificados de la Doma, con saeteras y merlones, son de época gótica {k}. Las fuentes discrepan sobre el campanario con tejado piramidal: la Gran Enciclopèdia Catalana dice que parece haberse añadido en el siglo XV {l}, mientras que el informe de 2008 lo data en el siglo XVI {m}. La Doma conserva un retablo gótico dedicado a san Esteban. La Gran Enciclopèdia Catalana lo fecha a finales del siglo XV y lo atribuye al taller de los Vergós {n}. En un artículo de un catálogo del Museu de Granollers, Joan Yeguas recoge un pago de cinco lliures por la obra el 29 de julio de 1492, que muestra que entonces ya se trabajaba en él {al}. Atribuye la mayoría de las tablas a un pintor ajeno a la familia Vergós y a su entorno inmediato, que también trabajó con el pintor al que llama «Mestre d’Ithaca» en el antiguo retablo mayor de Granollers {am}. Ni la fecha en que se terminó el retablo ni su autoría están resueltas."
       }
     },
     {

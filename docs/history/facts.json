@@ -970,6 +970,36 @@
     "verifierNote": "Passage found verbatim in g1-gec-garriga (enciclopedia.cat article text, original URL); context supports the claim as worded."
   },
   {
+    "id": "F-medieval-doma-retable-1492-payment",
+    "chapter": "medieval",
+    "claim": "Joan Yeguas writes that La Doma's main altarpiece of Saint Stephen is documented by a payment of five lliures for the work on 29 July 1492, which shows the work was under way by then; it does not give a completion date.",
+    "source": "g1-yeguas-retaule-granollers",
+    "passage": "retaule major de sant Esteve a l’església de la Doma (la Garriga), que es documenta quan el 29 de juliol del 1492 es paguen cinc lliures per l’obra",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-yeguas-retaule-granollers (PDF page 14, https://museugranollers.cat/fitxer/6466/Cata%CC%80leg%20Retorn_Article%20Joan%20Yeguas.pdf#page=14); Yeguas's note 26 cites Maurí, Història de la Garriga, p. 264. A payment for the work, not a completion date."
+  },
+  {
+    "id": "F-medieval-doma-retable-yeguas-hand",
+    "chapter": "medieval",
+    "claim": "Yeguas gives most of the panels of La Doma's main altarpiece to a painter who also worked with the painter he calls the 'Mestre d'Ithaca' on the old main altarpiece of Granollers.",
+    "source": "g1-yeguas-retaule-granollers",
+    "passage": "s’observa una darrera mà, que col·labora amb el Mestre d’Ithaca a la taula de la invenció del cos de sant Esteve. Aquest pintor també realitza la majoria de les taules del retaule major de sant Esteve a l’església de la Doma (la Garriga)",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Passage found verbatim in g1-yeguas-retaule-granollers (PDF page 14, https://museugranollers.cat/fitxer/6466/Cata%CC%80leg%20Retorn_Article%20Joan%20Yeguas.pdf#page=14); the figure captions call this painter 'Mestre de la Doma'."
+  },
+  {
+    "id": "F-medieval-doma-retable-yeguas-outside-vergos",
+    "chapter": "medieval",
+    "claim": "Yeguas counts that painter among two hands he adds, beyond the Vergós family and its immediate circle, to the outside painters already identified on the Granollers altarpiece.",
+    "source": "g1-yeguas-retaule-granollers",
+    "passage": "al marge de les mans de la família Vergós i de l’entorn immediat, fins ara només s’ha fet referència a la participació de dos pintors externs [...] Però crec que cal parlar de dues personalitats més.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Passage found in g1-yeguas-retaule-granollers (PDF page 14, https://museugranollers.cat/fitxer/6466/Cata%CC%80leg%20Retorn_Article%20Joan%20Yeguas.pdf#page=14), with the names of the two known outside painters and a note marker cut at [...]. The next paragraphs describe the two further painters: the 'Mestre d'Ithaca' and the last hand that painted most of the Doma panels."
+  },
+  {
     "id": "F-medieval-cami-921-tentative",
     "chapter": "medieval",
     "claim": "According to some indications, in 921 a small monastic community dependent on Sant Joan de les Abadesses was founded at Santa Maria del Camí, led by Xixilona, sister of Abbess Emma.",
