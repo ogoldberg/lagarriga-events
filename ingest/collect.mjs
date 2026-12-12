@@ -21,7 +21,7 @@
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { todayMadrid, addDays, newRunDir, readRssPages, readGencat, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown, inCollectWindow } from "./lib.mjs";
+import { todayMadrid, addDays, newRunDir, readRssPages, readGencat, readUnbrowser, unbrowserPost, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown, inCollectWindow } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
@@ -43,6 +43,7 @@ const skipsFile = opt("--skips", null);
 async function readSource(src) {
   if (src.type === "ical") return parseIcalFeed(await getText(src.url), { from: today, to });
   if (src.type === "gencat") return readGencat(getText, src, { from: today, to });
+  if (src.type === "unbrowser") return readUnbrowser(unbrowserPost, src, { from: today, to, today });
   return readRssPages(getText, src.url, MAX_PAGES);
 }
 

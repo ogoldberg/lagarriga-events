@@ -1,5 +1,5 @@
 {
-  "_comment": "Agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. type gencat = Generalitat Agenda Cultural dataset, filtered by comarca. For gencat, town is a source label and each item's town comes from towns. An event's location must end with its town, which must be in TOWNS in public/index.html.",
+  "_comment": "Agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. type gencat = Generalitat Agenda Cultural dataset, filtered by comarca. For gencat, town is a source label and each item's town comes from towns. type unbrowser = hosted extraction from an agenda listing at url. Optional fields are pageUrl (a template with {page}), firstPage, maxPages and maxChars. Requires UNBROWSER_API_KEY. An event's location must end with its town, which must be in TOWNS in public/index.html.",
   "sources": [
     { "town": "La Garriga", "type": "rss", "url": "https://lagarriga.webmunicipal.diba.cat/rss/12/0/" },
     { "town": "L'Ametlla del Vallès", "type": "rss", "url": "https://www.ametlla.cat/rss/12" },
@@ -13,6 +13,9 @@
     { "town": "Sant Antoni de Vilamajor", "type": "rss", "url": "https://www.santantonidevilamajor.cat/rss/12" },
     { "town": "Santa Eulàlia de Ronçana", "type": "rss", "url": "https://santaeulaliaderoncana.webmunicipal.diba.cat/rss/12" },
     { "town": "Tagamanent", "type": "ical", "url": "https://tagamanent.cat/esdeveniments/?ical=1" },
+    { "town": "Granollers", "type": "unbrowser", "url": "https://www.granollers.cat/agenda", "pageUrl": "https://www.granollers.cat/agenda?page={page}", "firstPage": 1, "maxPages": 4 },
+    { "town": "Cànoves i Samalús", "type": "unbrowser", "url": "https://www.canovesisamalus.cat/actualitat/agenda-municipal" },
+    { "town": "Bigues i Riells del Fai", "type": "unbrowser", "url": "https://www.biguesiriells.cat/ca/actualitat-2/agenda-1.htm" },
     {
       "town": "Generalitat agenda",
       "type": "gencat",
