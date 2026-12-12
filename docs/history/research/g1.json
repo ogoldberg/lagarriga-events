@@ -1,0 +1,2038 @@
+{
+  "facts": [
+    {
+      "id": "F-valley-municipality-congost-terrace",
+      "chapter": "valley",
+      "claim": "La Garriga is a municipality of the Vallès Oriental in the Congost valley, at the start of the Vallès plain, on the highest terrace above the river.",
+      "source": "g1-gec-garriga",
+      "passage": "Municipi del Vallès Oriental, a la vall del Congost, a l’inici de la plana vallesana, damunt la terrassa més alta sobre el riu.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-area-19-72",
+      "chapter": "valley",
+      "claim": "The municipality covers 19.72 km2 and stretches from the mouth of the Congost gorge in the north to the gentle slopes of the Vallès plain in the south.",
+      "source": "g1-llac-intro",
+      "passage": "El terme municipal (19,72 km2) es desplega des d’un vèrtex a la sortida de l’engorjat del Congost al nord fins a les suaus ondulacions de la plana vallesana al sud.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-congost-natural-passage",
+      "chapter": "valley",
+      "claim": "The Congost, which crosses the municipality from north to south, is a natural passage between the Vallès and the Plana de Vic.",
+      "source": "g1-gec-garriga",
+      "passage": "creuades de N a S pel Congost, pas natural entre el Vallès i la Plana de Vic",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-montseny-meets-valles",
+      "chapter": "valley",
+      "claim": "In the north of the municipality the Palaeozoic formations of the Montseny meet the Tertiary and Quaternary terrain of the Vallès.",
+      "source": "g1-gec-garriga",
+      "passage": "fonamentalment les formacions paleozoiques del Montseny entren en contacte amb els terrenys terciaris i quaternaris del Vallès",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-congost-torrential",
+      "chapter": "valley",
+      "claim": "The Congost is a torrential, rain-fed river with a modest flow.",
+      "source": "g1-gec-garriga",
+      "passage": "El Congost, riu de règim torrencial, no gaire cabalós i de tipus netament pluvial",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-congost-peak-flow",
+      "chapter": "valley",
+      "claim": "The Congost carries its greatest flow in spring and autumn.",
+      "source": "g1-gec-garriga",
+      "passage": "Registra el seu cabal major a la primavera i a la tardor.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-la-riera",
+      "chapter": "valley",
+      "claim": "Locally the Congost is better known as \"la riera\", a name that refers to the irregular flow of a torrential river.",
+      "source": "g1-llac-intro",
+      "passage": "El riu Congost és més conegut localment com “la riera”, nom que fa referència a la irregularitat anual del cabal característica dels rius de règim torrencial.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-flood-1994",
+      "chapter": "valley",
+      "claim": "Heavy autumn and spring downpours cause floods, and the worst flood in La Garriga in recent years was in autumn 1994.",
+      "source": "g1-llac-intro",
+      "passage": "xàfecs abundants que donen lloc a crescudes i, eventualment, inundacions. La més greu dels últims anys a la Garriga va tenir lloc a la tardor de 1994",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-flood-1962",
+      "chapter": "valley",
+      "claim": "The 1962 floods in the Vallès river basins caused about 700 deaths.",
+      "source": "g1-llac-intro",
+      "passage": "Les inundacions de l'any 1962 a les conques vallesanes van provocar uns 700 morts",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-rainfall-600",
+      "chapter": "valley",
+      "claim": "Annual rainfall in La Garriga is around 600 mm.",
+      "source": "g1-llac-intro",
+      "passage": "La pluviositat anual se situa entorn dels 600 mm",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-single-spring",
+      "chapter": "valley",
+      "claim": "Only one thermal spring flows naturally to the surface, at the placeta de Santa Isabel, and the waters are drawn through a well in a limited area.",
+      "source": "g1-gec-garriga",
+      "passage": "amb una única deu que brolli espontània a l’exterior, a la placeta de Santa Isabel –rovell de l’ou de la Garriga–, son captades mitjançant un pou en una zona ben limitada",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-spring-over-60",
+      "chapter": "valley",
+      "claim": "The thermal water comes out of the spring at more than 60 °C.",
+      "source": "g1-gec-garriga",
+      "passage": "Amb una temperatura superior als 60°C en el brollador",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-spring-60-doma",
+      "chapter": "valley",
+      "claim": "The 2008 Doma report gives the temperature of the thermal spring at the placeta de Santa Isabel as 60 °C.",
+      "source": "g1-doma2008",
+      "passage": "L’única deu que brolla aigües termals de caràcter oligometàl·liques, hipertermals i radioactives, a una temperatura de 60 ºC, es localitza a la placeta de Santa Isabel de la localitat de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-water-classification",
+      "chapter": "valley",
+      "claim": "The water is classed as oligometallic, hyperthermal and radioactive.",
+      "source": "g1-gec-garriga",
+      "passage": "fa classificar aquestes aigües com a oligometàl·liques, hipertermals i radioactives",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-hot-water-houses",
+      "chapter": "valley",
+      "claim": "All the houses in the spring's area have natural hot water, and some even use it to heat their homes in winter.",
+      "source": "g1-gec-garriga",
+      "passage": "Això fa que totes les cases d’aquest sector disposin d’aigua calenta natural. Fins i tot algunes l’usen per a calefacció als mesos d’hivern.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-hot-water-privilege-lost",
+      "chapter": "valley",
+      "claim": "The town's leaflet says that most houses in the town centre that once had free hot water have lost that privilege as exploitation of the thermal water increased.",
+      "source": "g1-secreta",
+      "passage": "Amb el pas dels anys i l’augment de l’explotació de l’aigua termal, la major part de cases del centre del poble que tenien aigua calenta sense haver de pagar ja han perdut aquest privilegi",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-common-origin-caldes",
+      "chapter": "valley",
+      "claim": "Because the springs rise in granite with the same temperature and composition, some author has suggested that these waters share a common origin with those of Caldes de Montbui and Caldes d'Estrac.",
+      "source": "g1-gec-garriga",
+      "passage": "ha fet considerar, a algun autor, la procedència comuna d’aquestes aigües i les de Caldes de Montbui i Caldes d’Estrac",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-thermal-water-determining",
+      "chapter": "valley",
+      "claim": "The thermal waters are one of the determining factors of La Garriga and possibly the one that has contributed most to its development.",
+      "source": "g1-gec-garriga",
+      "passage": "Les aigües termals són un dels factors determinants de la Garriga i possiblement el que ha contribuït més a la seva evolució i manera de ser actual.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-geothermal-forced-convection",
+      "chapter": "valley",
+      "claim": "A 1988 geological study concluded that the water most probably recharges in the Montseny massif, circulates through Palaeozoic rock and rises along the plane of the Vallès fault.",
+      "source": "g1-geot1988",
+      "passage": "con la zona de recarga situada en el Macizo del Montseny y un trayecto de circulación a través del material paleozoico, ascendiendo por el plano de la falla del Valles.",
+      "passageLang": "es",
+      "verified": false
+    },
+    {
+      "id": "F-valley-geothermal-little-mixing",
+      "chapter": "valley",
+      "claim": "The 1988 study found that, to reach outlet temperatures of about 60 °C, the hot water can mix only slightly with cold water on its way up.",
+      "source": "g1-geot1988",
+      "passage": "la proporción de mezcla con aguas frias en el trayecto ascensional, debe ser relativamente pequeña para obtener temperaturas de surgencia del orden de 60°C",
+      "passageLang": "es",
+      "verified": false
+    },
+    {
+      "id": "F-valley-geothermal-not-magma",
+      "chapter": "valley",
+      "claim": "The 1988 study judged friction on the fault and magmatic intrusion unlikely causes of the geothermal anomaly.",
+      "source": "g1-geot1988",
+      "passage": "Both friction and magmatic intrusion are, for different reasons, unlikely to be the origin of the geothermal anomaly.",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-valley-water-shaped-history",
+      "chapter": "valley",
+      "claim": "The town's own heritage leaflet says that water in all its forms has determined and conditioned the history and development of La Garriga.",
+      "source": "g1-secreta",
+      "passage": "L’aigua, en totes les seves formes, ha determinat i condicionat la història i l’evolució de la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-access-disputes",
+      "chapter": "valley",
+      "claim": "Public access to the thermal water was often contested by private economic interests that wanted it for themselves.",
+      "source": "g1-secreta",
+      "passage": "L’accés públic a l’aigua termal sovint ha estat en entredit pels interessos econòmics particulars, que n’han volgut l’exclusivitat.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-ruling-1891",
+      "chapter": "valley",
+      "claim": "In 1891 the courts ruled that communal use of the thermal water was lawful.",
+      "source": "g1-secreta",
+      "passage": "l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-pou-calent-coat-of-arms",
+      "chapter": "valley",
+      "claim": "The Pou Calent public fountain bears the oldest representation of La Garriga's coat of arms.",
+      "source": "g1-secreta",
+      "passage": "la font pública que conté la representació més antiga de l’escut de la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-maria-baths",
+      "chapter": "valley",
+      "claim": "Until not many years ago there were public baths \"de la Maria\" next to the Pou Calent.",
+      "source": "g1-secreta",
+      "passage": "fins fa no massa anys encara hi havia, aquí al costat, els banys públics “de la Maria”",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-thermal-water-laundry",
+      "chapter": "valley",
+      "claim": "Thermal water was even delivered to houses for doing the laundry.",
+      "source": "g1-secreta",
+      "passage": "i fins i tot es feia repartiment d’aigua termal a les cases, per fer la bugada",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-rec-monar-mills",
+      "chapter": "valley",
+      "claim": "The Rec Monar was created from the Palau mill and then the Blancafort mill that replaced it; \"rec monar\" was the generic name for a channel along which successive mills stood.",
+      "source": "g1-llac-plana",
+      "passage": "A partir del molí de Palau i, després, del de Blancafort que el va substituir, es va crear un rec monar, nom genèric que s’aplicava als recs sobre els quals hom situava successius molins",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-rec-monar-13th",
+      "chapter": "valley",
+      "claim": "The Rec Monar is documented from the 13th century.",
+      "source": "g1-llac-horta",
+      "passage": "El Rec es documenta des del segle XIII.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-rec-monar-weir-figaro",
+      "chapter": "valley",
+      "claim": "According to Viquipèdia, the Rec Monar starts at a weir on the river near the Figaró bridges.",
+      "source": "g1-cawiki",
+      "passage": "A l'alçada dels ponts del Figaró, el riu té una resclosa de la qual neix el rec Monar",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-blancafort-mill-13th",
+      "chapter": "valley",
+      "claim": "The river once turned several flour mills, one of which, the Blancafort mill, is documented in the 13th century.",
+      "source": "g1-gec-garriga",
+      "passage": "La seva aigua movia antigament les rodes de diversos molins fariners, un dels quals, el molí de Blancafort, és documentat ja en el segle XIII.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-besos-polluted",
+      "chapter": "valley",
+      "claim": "In the second half of the 20th century the Besòs basin, which includes the Congost, became known as one of the most polluted in the world.",
+      "source": "g1-riu2006",
+      "passage": "La conca del riu Besòs es va guanyar la fama d’ésser una de les més contaminades del món durant la segona meitat del segle XX.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-otter-absent",
+      "chapter": "valley",
+      "claim": "Aquatic predators such as the otter were completely absent from the Congost from the 1960s.",
+      "source": "g1-riu2006",
+      "passage": "amb una absència total d’espècies de depredadors aquàtics com ara la llúdria des dels anys 60",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-consorci-1988",
+      "chapter": "valley",
+      "claim": "The Consorci per a la Defensa del Besòs was created in 1988.",
+      "source": "g1-riu2006",
+      "passage": "La creació el 1988 del Consorci per a la Defensa del Besòs",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-quality-1998",
+      "chapter": "valley",
+      "claim": "By 1998 the water quality of the Congost was considerably better.",
+      "source": "g1-riu2006",
+      "passage": "El 1998, la qualitat del Congost era força millor (85 – 75)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-valley-natura-2000",
+      "chapter": "valley",
+      "claim": "In September 2006 part of the basin, including the Congost, was proposed as a Site of Community Importance and so would join the European Natura 2000 network.",
+      "source": "g1-riu2006",
+      "passage": "El setembre del 2006 una part de la conca (rius Congost, Tenes, ...) ha estat proposada com a Lloc d’Interès Comunitari (LIC) i, per tant, passarà a integrar-se a la xarxa europea d’espais naturals protegits Natura 2000.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-congost-terraces-palaeolithic",
+      "chapter": "before",
+      "claim": "Worked pebbles found on the terraces of the Congost point to open-air camps in the Lower to Middle Palaeolithic.",
+      "source": "g1-doma2008",
+      "passage": "a les terrasses del riu Congost, on les troballes de diversos còdols tallats ens permet parlar de campaments a l’aire lliure en època del paleolític inferior-mig",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-aurignacian-scraper",
+      "chapter": "before",
+      "claim": "A scraper of the Aurignacian period (30000 BC) was found at the bòbila d'en Font, at Malhivern.",
+      "source": "g1-gec-garriga",
+      "passage": "S’ha trobat algun vestigi d’època paleolítica, com ara un gratador pertanyent al període Aurinyacià (30000 aC), a la bòbila d’en Font, a Malhivern.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-turon-five-periods",
+      "chapter": "before",
+      "claim": "Local researcher Ramon Turon argues that Can Terrers was visited by nomadic hunter-gatherers in five different prehistoric periods.",
+      "source": "g1-turon",
+      "passage": "Primerament Can Terrers va ser visitat per nòmades caçador-recol·lectors de cinc períodes diferents.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-turon-surface",
+      "chapter": "before",
+      "claim": "The stone tools Turon studied were collected on the surface over 30 years, without excavation.",
+      "source": "g1-turon",
+      "passage": "El material ha estat recollit en superfície al llarg d’un període de 30 anys, sense excavar",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-neolithic-can-poi",
+      "chapter": "before",
+      "claim": "Neolithic hut floors of the pit-grave culture, with abundant pottery and stone tools, were found when the Can Poi vineyards were built over.",
+      "source": "g1-gec-garriga",
+      "passage": "Són neolítics –de la cultura dels sepulcres de fossa– els fons de cabana, amb abundant ceràmica i útils lítics, que foren trobats en urbanitzar les vinyes de Can Poi",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-neolithic-dasquens",
+      "chapter": "before",
+      "claim": "A necropolis of the same Neolithic culture was found in the 1940s at the bòbila Dasquens, with fragments of a bell beaker.",
+      "source": "g1-gec-garriga",
+      "passage": "la necròpoli d’aquesta cultura localitzada durant la dècada del 1940 a la bòbila Dasquens, on s’han trobat també fragments d’un vas acampanat",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-neolithic-doma",
+      "chapter": "before",
+      "claim": "Because the place was an almost obligatory passage between Osona and the Vallès, people settled there from the Neolithic (sites of Can Poi and Bòbila Dasquens).",
+      "source": "g1-doma2008",
+      "passage": "El fet d’esdevenir un lloc de pas gairebé obligat entre l’Osona i el Vallès, va fer que l’home s’assentés ja des del neolític (jaciments de Can Poi i Bòbila Dasquens).",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-bronze-spring-1975",
+      "chapter": "before",
+      "claim": "In July 1975, works at the thermal spring itself turned up a large quantity of pottery fragments, some dated to the Late Bronze Age (1100 BC).",
+      "source": "g1-gec-garriga",
+      "passage": "amb motiu d’unes obres al mateix clos de la deu termal, es féu –juliol del 1975– d’una gran quantitat de fragments ceràmics, alguns dels quals datats del bronze final (1100 aC)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-bronze-spring-offerings",
+      "chapter": "before",
+      "claim": "The Gran Enciclopèdia Catalana interprets the quantity of sherds as a sign that the spring was credited with magical or religious power and received ritual offerings.",
+      "source": "g1-gec-garriga",
+      "passage": "fa creure més aviat en el poder màgic o religiós atribuït a aquesta deu, que feia necessari l’acte ritual de llençar ofrenes",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-hallstatt-ovens",
+      "chapter": "before",
+      "claim": "Remains of two square ovens of the Hallstatt period, with abundant pottery and a bronze awl, are documented in the area of la Tallada.",
+      "source": "g1-gec-garriga",
+      "passage": "D’època hallsttàtica, hi ha documentades les restes de dos forns de planta quadrada amb abundant material de ceràmica i un punxó de bronze dins la zona de la Tallada",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-olivero-finds",
+      "chapter": "before",
+      "claim": "At Ca l'Oliveró, Late Bronze Age, Roman and medieval pottery has been found in fields and woodland.",
+      "source": "g1-doma2008",
+      "passage": "En aquesta finca, concretament en uns camp de conreu i en el bosc s’han trobat fragments de ceràmica del bronze final, ceràmica romana (Terra Sigil.lata) i ceràmica medieval.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-iberian-pottery",
+      "chapter": "before",
+      "claim": "Abundant Iberian pottery has been found in the vineyards of Can Poi and Can Morull.",
+      "source": "g1-gec-garriga",
+      "passage": "A les vinyes de Can Poi i Can Morull s’han trobat abundants fragments de ceràmica ibèrica",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-laietani",
+      "chapter": "before",
+      "claim": "In antiquity the Vallès became part of the territory of the Laietani, as the remains of Iberian villages and silo fields show.",
+      "source": "g1-doma2008",
+      "passage": "En època antiga, el Vallès entra a formar part del territori dels laietans tal i com ho demostren les abundants restes de poblats i camps de sitges de l’època ibèrica",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-roman-road-barcino-ausa",
+      "chapter": "before",
+      "claim": "A Roman road linked Barcino (Barcelona) with Ausa (Vic).",
+      "source": "g1-doma2008",
+      "passage": "la que conectava Barcino (Barcelona) amb Ausa (Vic)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-romanisation-intense",
+      "chapter": "before",
+      "claim": "Whether or not the thermal waters were used in Roman times, Romanisation of the area was very intense.",
+      "source": "g1-gec-garriga",
+      "passage": "Al marge de si foren usades o no les aigües termals en època romana, la romanització fou molt intensa.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-no-proof-roman-use",
+      "chapter": "before",
+      "claim": "Archaeology does not yet prove that the thermal waters were used in Roman times; written evidence of their use only appears in the Middle Ages.",
+      "source": "g1-doma2008",
+      "passage": "les restes arqueològiques no permeten pel moment acreditar una utilització d’aquestes durant l’època romana. Haurem d’esperar fins l’època medieval, en la qual ja diversos documents ens parlen de la utilització de les aigües.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-roman-tile-spring",
+      "chapter": "before",
+      "claim": "Josep Maurí i Serra found two fragments of Roman roof tile inside the enclosure of the thermal spring.",
+      "source": "g1-gec-garriga",
+      "passage": "Finalment, Josep Maurí i Serra trobà, dintre mateix del clos de la deu, dos fragments de teula romana.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-placeta-roman-baths",
+      "chapter": "before",
+      "claim": "The Gran Enciclopèdia Catalana suggests that the rectangular shape of the placeta de Santa Isabel may follow older buildings, possibly ancient Roman baths.",
+      "source": "g1-gec-garriga",
+      "passage": "fa pensar si les edificacions no quedaren, de bell antuvi, alineades seguint el traçat d’altres antigues construccions, amb aquesta forma rectangular (potser unes antigues termes romanes)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-villas-became-farms",
+      "chapter": "before",
+      "claim": "Several Roman villas continued as farmhouses, including Can Poi, Can Queló, Can Busquets de Pagès and Ca l'Illa.",
+      "source": "g1-gec-garriga",
+      "passage": "Hi ha diverses vil·les romanes d’època romanorepublicana i romanoimperial que han tingut una continuïtat com a cases de pagès (Can Poi, Can Queló, Can Busquets de Pagès, Ca l’Illa, etc.)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-1st-bc",
+      "chapter": "before",
+      "claim": "The villa of Can Terrers, like most Roman settlements in the Vallès, dates from the 1st century BC.",
+      "source": "g1-crat2022",
+      "passage": "la majoria corresponen al segle I aC com és el cas de la vil·la de Can Terrers",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-until-5th",
+      "chapter": "before",
+      "claim": "The 2022 conservation report says this large farming estate stayed active until the 5th century AD.",
+      "source": "g1-crat2022",
+      "passage": "Aquesta gran explotació agrària es va mantenir activa fins al segle V dC",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-1983-chronology",
+      "chapter": "before",
+      "claim": "Surveys in 1983 dated the settlement from the 1st century BC to the 4th century AD, and later studies extended it to the mid-6th century AD.",
+      "source": "g1-crat2022",
+      "passage": "des del segle I aC fins al segle IV dC (en estudis posteriors aquesta cronologia es va ampliar fins a mitjans del segle VI dC)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-doma-dating",
+      "chapter": "before",
+      "claim": "The 2008 Doma report dates the villa to the 1st century BC and says it was probably abandoned around the 5th century AD.",
+      "source": "g1-doma2008",
+      "passage": "s’ha localitzat la vil·la romana de Can Terrès que s’ha datat del segle I a.C. i que s’hauria abandonat entorn del segle V d.C.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-gec-phases",
+      "chapter": "before",
+      "claim": "The Gran Enciclopèdia Catalana gives the villa two phases: construction with the baths in the mid-1st century BC, and enlargement at the end of the 3rd century AD that lasted beyond the 5th century AD.",
+      "source": "g1-gec-garriga",
+      "passage": "una fase de construcció contemporània a la construcció dels banys (mitjan segle I aC), i una segona etapa d’ampliació i reconversió (al final del segle III dC) que perdurà més enllà del segle V dC",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-baths-built-1st-ad",
+      "chapter": "before",
+      "claim": "The 2022 report says the bath building was built in the 1st century AD and was in use until at least the 4th century AD.",
+      "source": "g1-crat2022",
+      "passage": "Construït en el s. I dC aquest edifici va estar en ús com a mínim fins al segle IV dC.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-location",
+      "chapter": "before",
+      "claim": "The villa stands on the highest part of a river terrace on the left bank of the Congost, south of the town.",
+      "source": "g1-crat2022",
+      "passage": "La vil·la està situada al sud del nucli urbà de La Garriga, comarca del Vallès Oriental, a la part més elevada d’una terrassa fluvial a la riba esquerra del riu Congost.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-roman-road",
+      "chapter": "before",
+      "claim": "Like other Roman settlements in the area, the villa lay along the Roman road that ran parallel to the Congost.",
+      "source": "g1-crat2022",
+      "passage": "Se situa com altres assentaments romans de la zona, al voltant de la via romana que passa paral·lelament al riu Congost.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-19th-ruins",
+      "chapter": "before",
+      "claim": "19th-century reports of excursion societies described substantial remains of a monumental building half-hidden in the woods at the site.",
+      "source": "g1-crat2022",
+      "passage": "En elles es parla que en el jaciment es conservaven importants restes d’una edificació monumental mig amagades sota el bosc",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-demolished-1940s",
+      "chapter": "before",
+      "claim": "These structures were demolished in the 1940s, when the holm-oak wood was cut down to extend the farmland.",
+      "source": "g1-crat2022",
+      "passage": "Aquestes estructures van ser enderrocades als anys quaranta del segle XX en el mateix moment en què es va talar el bosc d’alzines per ampliar les zones de cultiu.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-dig-1961",
+      "chapter": "before",
+      "claim": "The first archaeological excavation, in 1961, identified the remains in the bath area as the private baths of a Roman villa.",
+      "source": "g1-crat2022",
+      "passage": "no va ser fins a l’any 1961 que es realitzà la primera intervenció arqueològica a la zona dels banys, identificant les restes com a part de les termes privades d’una vil·la romana (balnae)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-1971-1977",
+      "chapter": "before",
+      "claim": "Between 1971 and 1977 campaigns by the Diputació Provincial de Barcelona uncovered the whole bath complex.",
+      "source": "g1-crat2022",
+      "passage": "entre els anys 1971 i 1977, amb les campanyes de la Diputació Provincial de Barcelona, es van exhumar la totalitat de les estructures de les termes",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-rooms",
+      "chapter": "before",
+      "claim": "The excavated baths include a changing room, a warm room, a hot room, a sauna, a cold pool and the furnace of the underfloor heating.",
+      "source": "g1-crat2022",
+      "passage": "el vestidor o apodyterium, la sala tèbia o tepidarium, la sala calenta o caldarium, la sauna o sudatorium, la piscina d'aigua freda o frigidarium i el forn on hi havia les instal·lacions de la calefacció subterrània dels banys, coneguda amb el nom d'hypocaustum",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-area-13300",
+      "chapter": "before",
+      "claim": "The 2022 report gives the site a total area of 13,300 m2, of which 5,600 m2 was built.",
+      "source": "g1-crat2022",
+      "passage": "El jaciment tindria una superfície total de 13.300 m², dels quals 5.600 m² correspondrien a la superfície construïda.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-area-3500",
+      "chapter": "before",
+      "claim": "The Gran Enciclopèdia Catalana gives the villa an extent of more than 3,500 m2.",
+      "source": "g1-gec-garriga",
+      "passage": "Un bon exemple d’una d’aquestes vil·les és la de Can Terrers amb una extensió de més de 3 500 m2",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-excavated-part",
+      "chapter": "before",
+      "claim": "Only a small part has been excavated: the baths and annexes (200 m2) and the buttressed building (at least 529 m2).",
+      "source": "g1-crat2022",
+      "passage": "només s’ha excavat una mínima part que correspondria a la zona de banys i annexos (200 m²) i a l'edifici de contraforts (superfície mínima de 529 m²)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-buttress-building-2nd-ad",
+      "chapter": "before",
+      "claim": "The buttressed building could date from the end of the 2nd century AD.",
+      "source": "g1-crat2022",
+      "passage": "relacionada a la construcció de l’edifici dels contraforts que es podria datar a partir de la darreria del segle II dC",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-neglect-1989",
+      "chapter": "before",
+      "claim": "After the 1971-1977 excavation the remains were left without any protection for almost twenty years.",
+      "source": "g1-crat2022",
+      "passage": "Després de l’exhumació de la vil·la entre els anys 1971 i 1977, les restes van quedar abandonades sense cap mena de protecció durant quasi vint anys.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-restoration-1993",
+      "chapter": "before",
+      "claim": "Restoration campaigns were carried out between 1993 and 1996.",
+      "source": "g1-crat2022",
+      "passage": "Entre els anys 1993 al 1996 es van realitzar diverses campanyes de restauració",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-bcin-2001",
+      "chapter": "before",
+      "claim": "On 3 April 2001 the Generalitat de Catalunya declared the villa a Bé Cultural d'Interès Nacional in the archaeological zone category.",
+      "source": "g1-crat2022",
+      "passage": "El 3 d’abril de 2001, la Generalitat de Catalunya va declarar la vil·la Bé Cultural d’Interès Nacional (BCIN), en la categoria de zona Arqueològica.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-mosaic-vic",
+      "chapter": "before",
+      "claim": "The Museu d'Art Medieval (Museu Episcopal de Vic) holds a mosaic fragment from the Roman villa of Can Tarrés (Can Terrers), La Garriga, catalogued as MEV 17149.",
+      "source": "g1-mev17149",
+      "passage": "From the Roman villa of Can Tarrés, La Garriga (Vallès Oriental)",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-mosaic-severan",
+      "chapter": "before",
+      "claim": "The museum dates the mosaic fragment to the Severan period, at the beginning of the 3rd century AD.",
+      "source": "g1-mev17149",
+      "passage": "Roman, Severan period, beginning of the 3rd century AD",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-before-can-terrers-mosaic-winter",
+      "chapter": "before",
+      "claim": "The fragment shows a veiled female figure that probably belonged to a composition of the four seasons; the veiled head suggests winter.",
+      "source": "g1-mev17149",
+      "passage": "which would have been part of a larger composition developing the theme of the four seasons with figures in the corners. The veiled head suggests the iconography of winter",
+      "passageLang": "en",
+      "verified": false
+    },
+    {
+      "id": "F-before-visigothic-chancel",
+      "chapter": "before",
+      "claim": "A Visigothic relief at Santa Maria del Camí, later reused for a 10th-century epitaph, dates from the second half of the 7th century.",
+      "source": "g1-cr-cami",
+      "passage": "s’ha de datar a la segona meitat del segle VII per paral·lelisme amb els exemples esmentats",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-remains-5th-8th",
+      "chapter": "before",
+      "claim": "Other remains of the 5th to 8th centuries exist near Santa Maria del Camí.",
+      "source": "g1-cr-cami",
+      "passage": "cosa que es justifica per l’existència d’altres restes dels segles V al VIII prop de Santa Maria del Camí",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-before-doma-ipac-roman",
+      "chapter": "before",
+      "claim": "The Generalitat's archaeological inventory lists la Doma as a burial site and a Roman villa site, with a chronology from 218 BC to 715 AD.",
+      "source": "g1-doma2008",
+      "passage": "amb una cronologia des d’època romana (218 aC) fins a època visigòtica (715 dC)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-first-document-966",
+      "chapter": "medieval",
+      "claim": "The first written document that names La Garriga dates from 966.",
+      "source": "g1-gec-garriga",
+      "passage": "El primer document escrit que anomena específicament la Garriga és del 966.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-966-executors-miro",
+      "chapter": "medieval",
+      "claim": "In that document the executors of Count Miró, carrying out his will, gave the see of Barcelona the church of Sant Esteve de la Garriga with its subject churches, parish, tithes and first fruits.",
+      "source": "g1-gec-garriga",
+      "passage": "els marmessors del comte Miró atorgaren, complint la seva voluntat testamentària, a la seu de Barcelona “l’església de Sant Esteve de la Garriga, amb totes les esglésies que li són subjectes, amb la parròquia, delmes i primícies”",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-966-miro-son-of-sunyer",
+      "chapter": "medieval",
+      "claim": "The 966 document is the will of Count Miró I of Barcelona, son of Count Sunyer I.",
+      "source": "g1-doma2008",
+      "passage": "es tracta del testament del 966 del comte Miró I de Barcelona, fill del comte Sunyer I",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-966-is-la-doma",
+      "chapter": "medieval",
+      "claim": "The church named in 966 is the old parish church of Sant Esteve de la Doma.",
+      "source": "g1-gec-garriga",
+      "passage": "Es refereix el document a l’antiga parroquial de Sant Esteve de la Doma",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-1139-estany",
+      "chapter": "medieval",
+      "claim": "In 1139 the church was given, with its tithes and first fruits, to the monastery of l'Estany, together with its subject churches.",
+      "source": "g1-cr-doma",
+      "passage": "L’any 1139 fou donada també amb delmes i primícies al monestir de l’Estany, amb les sufragànies Sant Pere de Vallcàrquera, Sant Cristòfol de Monteugues, Sant Pau de Montmany i Sant Gervasi.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-1139-date",
+      "chapter": "medieval",
+      "claim": "The Gran Enciclopèdia Catalana dates the document placing the church under the monastery of Santa Maria de l'Estany to 14 September 1139.",
+      "source": "g1-gec-garriga",
+      "passage": "per un altre document del 14 de setembre de 1139, pel qual passà a dependre del patronat del monestir de Santa Maria de l’Estany",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-estany-until-1592",
+      "chapter": "medieval",
+      "claim": "The monastery of l'Estany held the patronage of the church until 1592.",
+      "source": "g1-cr-doma",
+      "passage": "Fins l’any 1592 fou de dret del patronat del monestir de l’Estany.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-romanesque-11th",
+      "chapter": "medieval",
+      "claim": "According to Gallardo, the first Romanesque building seems to have been rebuilt in the 11th century.",
+      "source": "g1-cr-doma",
+      "passage": "El primer edifici romànic, segons Gallardo, sembla que ja fou reconstruït al segle XI.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-three-domers",
+      "chapter": "medieval",
+      "claim": "Pastoral visits show that Sant Esteve was served at first by three domers.",
+      "source": "g1-cr-doma",
+      "passage": "Per les visites pastorals ens consta que Sant Esteve era servida al principi per tres domers",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-name-three-domers",
+      "chapter": "medieval",
+      "claim": "The 2008 report says the church was served by three domers, from whom its name derives.",
+      "source": "g1-doma2008",
+      "passage": "L'església era servida per tres domers, d'on deriva el seu nom.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-name-two-priests",
+      "chapter": "medieval",
+      "claim": "The Gran Enciclopèdia Catalana instead derives the name la Doma from two priests who took turns by the week (hebdomada = week).",
+      "source": "g1-gec-garriga",
+      "passage": "el nom de la qual li ve d’haver estat regida des d’antic per dos sacerdots que s’alternaven per setmanes –hebdòmada = setmana–",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-fortified",
+      "chapter": "medieval",
+      "claim": "The fortified walls with arrow slits and merlons of la Doma belong to the Gothic period.",
+      "source": "g1-cr-doma",
+      "passage": "A l’exterior hi ha murs fortificats amb espitlleres coronats amb merlets que ja pertanyen a l’època gòtica",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-necropolis",
+      "chapter": "medieval",
+      "claim": "Four graves excavated in 2008 next to la Doma belong to the church's medieval cemetery, broadly 11th to 13th century.",
+      "source": "g1-doma2008",
+      "passage": "podem atribuir-los una cronologia dins l’època medieval , entre el segle XI-XIII a grans trets",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-bell-tower-15th",
+      "chapter": "medieval",
+      "claim": "The Gran Enciclopèdia Catalana says the pyramid-roofed bell tower of la Doma seems to have been added in the 15th century.",
+      "source": "g1-gec-garriga",
+      "passage": "s’hi afegí, sembla que en el segle XV, el campanar d’estructura piramidal",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-bell-tower-16th",
+      "chapter": "medieval",
+      "claim": "The 2008 report dates the bell tower to the 16th century.",
+      "source": "g1-doma2008",
+      "passage": "El campanar, del segle XVI, està situat a llevant i és de planta quadrada amb coberta piramidal de teula.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-doma-retable-vergos",
+      "chapter": "medieval",
+      "claim": "La Doma keeps a Gothic altarpiece of the end of the 15th century dedicated to Saint Stephen, from the Vergós workshop.",
+      "source": "g1-gec-garriga",
+      "passage": "Aquesta església conserva un magnífic retaule gòtic de la fi del segle XV, dedicat a sant Esteve protomàrtir, del taller dels Vergós.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-921-tentative",
+      "chapter": "medieval",
+      "claim": "According to some indications, in 921 a small monastic community dependent on Sant Joan de les Abadesses was founded at Santa Maria del Camí, led by Xixilona, sister of Abbess Emma.",
+      "source": "g1-cr-cami",
+      "passage": "Segons alguns indicis el 921 es fundà en aquest lloc un nucli monàstic dependent de Sant Joan de les Abadesses i regentat per Xixilona, germana de l’abadessa Emma.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-921-gec",
+      "chapter": "medieval",
+      "claim": "The Gran Enciclopèdia Catalana states that the priory was set up in 921 by Emma, abbess of Sant Joan, for her sister Quíxol, daughter of Count Guifré el Pelós.",
+      "source": "g1-gec-garriga",
+      "passage": "Fa referència a Quíxol, filla del comte Guifre el Pelós, que regí un priorat erigit en aquests indrets l’any 921 per la seva germana Emma, abadessa de Sant Joan.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-945",
+      "chapter": "medieval",
+      "claim": "The small convent is securely documented in 945, the year of Xixilona's death, by an inscription saying she was a nun.",
+      "source": "g1-cr-cami",
+      "passage": "Aquest petit cenobi ja és ben documentat el 945, any de la mort de Xixilona, en la inscripció epigràfica que ens diu que era monja.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-epitaph-date",
+      "chapter": "medieval",
+      "claim": "The epitaph says Quíxol died on 24 February 945.",
+      "source": "g1-cr-cami",
+      "passage": "Va morir el 24 de febrer de l’era 983, any del senyor 945",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-parassols-sunyer",
+      "chapter": "medieval",
+      "claim": "Mossèn Pau Parassols claimed that after her death her goods passed to her brother Sunyer, who ended monastic life there, but the documents he used are unknown.",
+      "source": "g1-cr-cami",
+      "passage": "mossèn Pau Parassols afirma que, un cop morta, els seus béns passaren al seu germà Sunyer, el qual suprimí la vida monàstica a Santa Maria del Camí. De moment desconeixem la documentació utilitzada per mossèn Parassols.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-12th-building",
+      "chapter": "medieval",
+      "claim": "The present chapel was built in the 12th century.",
+      "source": "g1-cr-cami",
+      "passage": "Fins al segle XII, que es construí el nou edifici, no tornem a tenir notícies de la vida en aquest lloc",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-portal-late-12th",
+      "chapter": "medieval",
+      "claim": "The sculpture of the portal belongs to the sphere of the Ripoll-Vic workshop and dates from the end of the 12th century.",
+      "source": "g1-cr-cami",
+      "passage": "cal situar l’escultura en aquest marc d’influència, amb la mateixa datació que els exemples esmentats: a les acaballes del segle XII",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-hospital-13th",
+      "chapter": "medieval",
+      "claim": "In the 13th century Santa Maria del Camí was a hospital on the main road, run by donades, probably to lodge travellers.",
+      "source": "g1-cr-cami",
+      "passage": "Al segle XIII Santa Maria del Camí era un hospital de camí ral atès per unes donades, probablement amb la funció d’hostatjar vianants.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-1266-beatriu",
+      "chapter": "medieval",
+      "claim": "In 1266 there was a community of sisters and confraters led by the donada Beatriu.",
+      "source": "g1-cr-cami",
+      "passage": "El 1266 hi havia una comunitat de germanes i confrares dirigida per la donada Beatriu.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-1307-closure",
+      "chapter": "medieval",
+      "claim": "Monastic life ended in the 14th century: after a visit in 1307, Bishop Ponç de Gualba decided to close the convent, where only two nuns remained.",
+      "source": "g1-cr-cami",
+      "passage": "La vida monàstica de Santa Maria del Camí s’acabà definitivament al segle XIV, quan tan sols hi havia dues monges. La visita del bisbe Ponç de Gualba el 1307 decidí la clausura del cenobi",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-cami-documented-1227",
+      "chapter": "medieval",
+      "claim": "Santa Maria del Camí is documented in 1227, the mas Terrers existed nearby by 1275 and the mas Illa is mentioned in 1298.",
+      "source": "g1-llac-plana",
+      "passage": "Documentada l’any 1227, a la seva rodalia ja existia el mas Terrers el 1275 i, amb l’esment del mas Illa del 1298",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-placa-de-la-garriga",
+      "chapter": "medieval",
+      "claim": "In 1488 a square next to Santa Maria del Camí is described as the one formerly called \"de la Garriga\", a sign of a settled neighbourhood there in the 13th-14th centuries.",
+      "source": "g1-llac-plana",
+      "passage": "El mateix any es documenta, al costat de la capella de Santa Maria del Camí, la plaça que abans es deia de la Garriga (“platea que olim vocabatur de la Garriga”), senyal de l’existència d’un veïnat consolidat entre els segles XIII-XIV.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-medieval-lake-1314",
+      "chapter": "medieval",
+      "claim": "A medieval lake lay at the north-east end of the alluvial plain, north of Santa Maria del Camí, and is documented regularly from 1314.",
+      "source": "g1-llac-llac",
+      "passage": "El documentem prou assíduament a partir de l’any 1314 (“as lach”)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-lake-became-field",
+      "chapter": "medieval",
+      "claim": "By the end of the 15th century (1492-1497) the lake had been colonised and was more a field than a lake.",
+      "source": "g1-llac-llac",
+      "passage": "A finals de la mateixa centúria (1492-1497), els esments de «lo camp del Lach» ens confirmen la colonització de les vores i que, aleshores, ja era més un camp que el llac antic que li donava nom.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-mills-dates",
+      "chapter": "medieval",
+      "claim": "Mills on the Congost appear in the documents successively: Palau (late 12th century), Hortes (1239), Noguera (1279), Blancafort (1297) and Sant Miquel del Fai (1364).",
+      "source": "g1-llac-plana",
+      "passage": "Els molins són successivament el de Palau (finals del segle XII), el d’Hortes (any 1239), el de Noguera (any 1279), el de Blancafort (any 1297), el de Sant Miquel del Fai (any 1364)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-rec-monar-centelles",
+      "chapter": "medieval",
+      "claim": "All the mills on the Rec Monar belonged to the eminent domain of the feudal Centelles family.",
+      "source": "g1-llac-plana",
+      "passage": "Tots els molins situats sobre aquest Rec pertanyien al domini eminent dels feudals Centelles",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-ca-nilla-1298",
+      "chapter": "medieval",
+      "claim": "The house of Ca n'Illa, documented from 1298 under the Centelles, stood on a small island between two arms of the Congost.",
+      "source": "g1-llac-plana",
+      "passage": "Documentada des del 1298 sota domini dels feudals Centelles, la casa “de Insula” es trobava, en efecte, a “sa illa”",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-rosanes-10th",
+      "chapter": "medieval",
+      "claim": "The Rosanes family is documented as early as the 10th century.",
+      "source": "g1-cr-rosanes",
+      "passage": "La família Rosanes apareix documentada ja al segle X.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-rosanes-12th",
+      "chapter": "medieval",
+      "claim": "The Romanesque fortified house of Rosanes dates from the 12th century.",
+      "source": "g1-cr-rosanes",
+      "passage": "La construcció cal situar-la al segle XII.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-rosanes-walls-towers",
+      "chapter": "medieval",
+      "claim": "The Romanesque complex had a square central block inside a walled enclosure that probably had a round tower at each corner.",
+      "source": "g1-cr-rosanes",
+      "passage": "Hom dedueix que el recinte emmurallat formava un quadre en què cada cantonada tenia una torre cilíndrica.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-rosanes-extinct-16th",
+      "chapter": "medieval",
+      "claim": "In the 16th century the Rosanes line died out and the house passed to the Masdovelles family.",
+      "source": "g1-cr-rosanes",
+      "passage": "Al segle XVI el llinatge dels Rosanes s’extingí i la casa o castell de Rosanes passà a la família Masdovelles",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-rosanes-urgell",
+      "chapter": "medieval",
+      "claim": "During the Interregnum (1410-12), Galceran (III) de Rosanes led the Urgell party in the Catalan Parliament and stayed loyal to Jaume d'Urgell to the end.",
+      "source": "g1-gec-garriga",
+      "passage": "Durant l’Interregne (1410-12), Galceran (III) de Rosanes fou capdavanter del partit urgellista al Parlament català i un dels pocs que restà fidel fins l’últim moment a Jaume d’Urgell.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-not-franqueses-1267",
+      "chapter": "medieval",
+      "claim": "A document of 1267 signed by King Jaume I suggests that La Garriga, though a franchise, was not included in the Franqueses del Vallès.",
+      "source": "g1-gec-garriga",
+      "passage": "Sembla que la Garriga, tot i ésser de franquesa, no fou englobada en les Franqueses del Vallès. Així es dedueix d’un primer document datat el 1267 i signat pel rei Jaume I",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-alienations",
+      "chapter": "medieval",
+      "claim": "Short of money, the kings more than once sold or pledged La Garriga's jurisdiction, but each time the town returned to royal jurisdiction of its own will by paying its ransom.",
+      "source": "g1-gec-garriga",
+      "passage": "A causa de l’estat deficitari de les seves finances, els sobirans més d’una vegada l’alienaren o empenyoraren; cada vegada, però, el poble tornà a la jurisdicció reial per pròpia voluntat, pagant l’import del seu rescat.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-centelles-1380",
+      "chapter": "medieval",
+      "claim": "This happened in 1358 under Pere III and in 1380, when the jurisdiction was sold to Eimeric de Centelles and recovered in 1397.",
+      "source": "g1-gec-garriga",
+      "passage": "Així passà el 1358, amb Pere III el Cerimoniós, i el 1380, que la jurisdicció fou venuda a Eimeric de Centelles, i recuperada el 1397",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-batllia-1397",
+      "chapter": "medieval",
+      "claim": "On 22 December 1397 King Martí I made La Garriga a batllia.",
+      "source": "g1-gec-garriga",
+      "passage": "El 22 de desembre de 1397, Martí I l’Humà erigí la Garriga en batllia",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-first-batlle-vilanova",
+      "chapter": "medieval",
+      "claim": "The first batlle was Marc de Vilanova, who had taken part in negotiating the return to royal lordship.",
+      "source": "g1-gec-garriga",
+      "passage": "en fou el primer batlle Marc de Vilanova, personatge que havia intervingut ja en les negociacions dels capítols de retorn a la senyoria reial",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-baths-1326",
+      "chapter": "medieval",
+      "claim": "The first written reference to the baths is a land grant made in 1326.",
+      "source": "g1-gec-garriga",
+      "passage": "La primera al·lusió escrita als banys és un establiment fet el 1326",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-baths-pia-almoina",
+      "chapter": "medieval",
+      "claim": "The site of the baths belonged to the Pia Almoina, which in May 1329 granted land with irrigation water at the place called Banys.",
+      "source": "g1-gec-garriga",
+      "passage": "De fet, el lloc era propietat de la Pia Almoina, ja que el maig del 1329 fa un establiment a Pere Camps d’una peça de terra amb aigua regant, que l’esmentat Camps posseïa en el lloc dit Banys.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-baths-hospital-1347",
+      "chapter": "medieval",
+      "claim": "In January 1347 the Pia Almoina approved the sale of the land holding the hot water of the baths, on condition that a hospital and some houses were built there.",
+      "source": "g1-gec-garriga",
+      "passage": "El 5 dels idus de gener de 1347, la Pia Almoina va aprovar aquesta venda, però amb l’obligació de construir-hi un hospital i algunes cases.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-sant-macari-chapel",
+      "chapter": "medieval",
+      "claim": "The old bath building, with its 14th-century chapel of Sant Macari, was painted by Santiago Rusiñol.",
+      "source": "g1-gec-garriga",
+      "passage": "Les característiques de l’edifici enderrocat, amb la seva capella del segle XIV, dedicada a sant Macari, meresqueren que fos pintat per Santiago Rusiñol.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-nucleus-14th",
+      "chapter": "medieval",
+      "claim": "The early town centre formed in the 14th century beside the thermal spring, around the plaça de Santa Isabel.",
+      "source": "g1-secreta",
+      "passage": "Al costat de la deu termal, al voltant de la plaça de Santa Isabel, s’hi va formar al segle XIV el primerenc nucli urbà",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-nucleus-around-spring",
+      "chapter": "medieval",
+      "claim": "The original town centre of La Garriga clearly formed around the thermal spring.",
+      "source": "g1-gec-garriga",
+      "passage": "És evident que el primitiu nucli urbà del poble de la Garriga (13.942 h agl [2006]; 252 m alt.) es formà entorn de la deu termal.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-pilgrims-hospital",
+      "chapter": "medieval",
+      "claim": "More than 800 years ago La Garriga already had a so-called hospital for the poor and pilgrims.",
+      "source": "g1-secreta",
+      "passage": "fa més de 800 anys ja hi havia el que en deien un “hospital de pobres i pelegrins” a la Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-drove-road",
+      "chapter": "medieval",
+      "claim": "The town's leaflet says that a medieval drove road, which took flocks from the winter pastures of the Vallès plain to the summer pastures of the Pyrenees, ran through the old core of La Garriga.",
+      "source": "g1-secreta",
+      "passage": "del recorregut d’un dels camins ramaders medievals, que permetien als ramats de bestiar anar sense problemes des dels prats d’hivern de la plana vallesana fins els prats d’estiu dels Pirineus",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-medieval-hearths",
+      "chapter": "medieval",
+      "claim": "Hearth censuses recorded 30 households in La Garriga in the 14th century, 34 in 1470 and 43 in 1497.",
+      "source": "g1-gec-garriga",
+      "passage": "Durant el segle XIV els diversos fogatjaments registraren una població (garriguencs o garrigans) de 30 focs a la Garriga, que havien augmentat fins a 34 el 1470 i a 43 el 1497.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-stay-1400-dates",
+      "chapter": "royal",
+      "claim": "In 1400 King Martí and Queen Maria de Luna, with their whole court, stayed in La Garriga from 28 April to 28 May.",
+      "source": "g1-gec-garriga",
+      "passage": "Des del 28 d’abril al 28 de maig, els reis i tot l’aparat de la seva cort s’instal·laren a la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-stay-1400-purpose",
+      "chapter": "royal",
+      "claim": "They came to take the thermal baths to cure some ailments.",
+      "source": "g1-gec-garriga",
+      "passage": "El 1400 el rei Martí i la seva muller Maria de Luna feren una estada d’una mesada a la Garriga, amb la finalitat de prendre banys termals, per guarir-se d’algunes dolències.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-stay-1400-letters",
+      "chapter": "royal",
+      "claim": "Many letters were sent from La Garriga during the stay, and the king expressed his satisfaction with it in more than one letter.",
+      "source": "g1-gec-garriga",
+      "passage": "Des d’allí sortí una munió de cartes, tant d’afers generals de la conducció dels regnes com de caràcter íntim i privat. L’estada fou profitosa, ja que el rei manifestà la seva satisfacció en més d’una carta",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-pagina-dor",
+      "chapter": "royal",
+      "claim": "Local historian Josep Maurí called the king's visit the golden page of La Garriga's history.",
+      "source": "g1-mauri-v1r2",
+      "passage": "La pàgina d'or de la història de La Garriga és la de la vinguda del",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-king-illness",
+      "chapter": "royal",
+      "claim": "Maurí cites the physician Josep Maria Roca, who held that the king suffered from arthritism, especially in its rheumatic forms.",
+      "source": "g1-mauri-v1r2",
+      "passage": "assegura que el rei patia d'artritisme en diverses de les seves manifestacions, especialment en les de caràcter reumàtic",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-king-convalescent",
+      "chapter": "royal",
+      "claim": "Once convalescent after falling ill in Zaragoza, the king at once wanted to come to La Garriga.",
+      "source": "g1-mauri-v1r2",
+      "passage": "El cert és que, entrat en convalescència, tot seguit cobejà de venir a La Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-king-letter-bath",
+      "chapter": "royal",
+      "claim": "In a letter quoted by Maurí, the king wrote that he would go straight to the bath of La Garriga.",
+      "source": "g1-mauri-v1r2",
+      "passage": "irem dret camí al bany de La Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-king-barcelona-26-april",
+      "chapter": "royal",
+      "claim": "The Barcelona council's Manual dels Novells Ardits records that on Monday 26 April the king entered the city from Zaragoza on his way to the baths of La Garriga.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Dilluns, XXVI: aquest dia entra lo Senyor Rei en la ciutat qui venia de Saragossa, lo qual Senyor s'en anava als banys de La Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-king-left-27-april",
+      "chapter": "royal",
+      "claim": "The same record says the king left Barcelona for the baths of La Garriga on Tuesday 27 April.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Dimarts, XXVII: aquest dia partí lo Senyor Rei, que s'en anà als banys de La Garriga",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-royal-lodging",
+      "chapter": "royal",
+      "claim": "Maurí thought it more likely that the king and queen lodged in the houses around the placeta de Santa Isabel, in the hostelry and hospital that had belonged to Centelles.",
+      "source": "g1-mauri-v1r2",
+      "passage": "els reis varen allotjar-se a les cases construïdes al volt de la placeta de Santa Isabel",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-can-surell-claim",
+      "chapter": "royal",
+      "claim": "Some had claimed that the royal couple stayed at Can Surell.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Algú ha afirmat que la reial parella va instal·lar-se a can Surell",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-mayol-licence",
+      "chapter": "royal",
+      "claim": "A royal document from the 1400 stay is titled \"Petri Mayol; licentia construendi balnea\", a licence for Pere Mayol to build baths.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Petri Mayol; licentia construendi balnea",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-mayol-licence-reason",
+      "chapter": "royal",
+      "claim": "The licence explains that many sick and weak people came to the baths of La Garriga to recover their health, but the existing baths were too small.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Com que molts malalts i dèbils vénen sovint als banys del poble de Sa Garriga, per recuperar la desitjada salut; 3. Els quals., per raó de la petitesa dels banys que actualment hi existeixen",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-mayol-licence-date",
+      "chapter": "royal",
+      "claim": "The licence was given at La Garriga on 14 May 1400.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Donat en el lloc o poble de La Garriga, el dia 14 de maig de l'any, de la Nativitat del Senyor, mil quatre-centèssim",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-queen-left-26-may",
+      "chapter": "royal",
+      "claim": "The queen left La Garriga after lunch on Wednesday 26 May and spent the night in Granollers.",
+      "source": "g1-mauri-v1r2",
+      "passage": "Dimecres, a XXVI dies del mes de maig, la .Senyora Reina partí, après dinar, de La Garriga, e venc sopar e albergar a Granollers.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-stay-ended-28-29",
+      "chapter": "royal",
+      "claim": "Maurí concludes that the king's stay ended on 28 or 29 May 1400.",
+      "source": "g1-mauri-v1r2",
+      "passage": "De manera que el dia 28 o el 29 de maig de l'any 1400 va terminar l'estada del rei Martí a La Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-blancafort-tradition",
+      "chapter": "royal",
+      "claim": "A 1977 heritage report calls the royal visit a tradition: King Martí and Queen Maria de Luna went to La Garriga in 1400, drawn by the fame of its waters.",
+      "source": "g1-blanc1977",
+      "passage": "Existe la tradición de que Martín I, el Humano y su esposa, la reina María de Luna, en el año 1400 fueron a La Garriga, atraídos por la fama de las virtudes de sus aguas.",
+      "passageLang": "es",
+      "verified": false
+    },
+    {
+      "id": "F-royal-blancafort-tradition-spring",
+      "chapter": "royal",
+      "claim": "The same report says there are signs that they used the spring now owned by the Balneari Blancafort.",
+      "source": "g1-blanc1977",
+      "passage": "Existen indicios de credibilidad de que utilizaron las del manantial térmico que es propiedad, actualmente, del Balneario.",
+      "passageLang": "es",
+      "verified": false
+    },
+    {
+      "id": "F-royal-old-bath-building-1881",
+      "chapter": "royal",
+      "claim": "The old bath building lasted until 1881, when it was demolished to build a modern spa that was never built.",
+      "source": "g1-gec-garriga",
+      "passage": "L’edifici termal, amb les consegüents modificacions sofertes pel pas del temps, aguantà fins el 1881, que fou enderrocat amb la finalitat de construir-hi un modern balneari, que no es dugué a terme.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-doma-additions-1563",
+      "chapter": "royal",
+      "claim": "The most important changes to la Doma were the Gothic south aisle and the portal, and the whole work was finished in 1563.",
+      "source": "g1-gec-garriga",
+      "passage": "les obres de modificació més importants foren l’afegiment de la nau de migjorn, d’estructura gòtica, i la portalada; el 1563 es posà terme a tot el conjunt",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-doma-portal-felip",
+      "chapter": "royal",
+      "claim": "The Gothic entrance portal of la Doma is the work of Bertran Felip and was finished in 1563.",
+      "source": "g1-doma2008",
+      "passage": "La portalada d'accés és un obra gòtica de Bertran Felip acabada el 1563.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-doma-gothic-naves-1559",
+      "chapter": "royal",
+      "claim": "An inscription on the sacristy door dates the Gothic side naves to between 1559 and 1561.",
+      "source": "g1-doma2008",
+      "passage": "amb una nau gòtica a cada costat, datades entre 1559 i 1561 segons apareix a la inscripció de la porta de la sagristia",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-doma-1551-licence",
+      "chapter": "royal",
+      "claim": "At the pastoral visit of 1551 permission was given to enlarge the church.",
+      "source": "g1-cr-doma",
+      "passage": "En la visita pastoral de l’any 1551 es donà llicència d’obres per a engrandir l’església.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-doma-french-chapel",
+      "chapter": "royal",
+      "claim": "A side chapel added in the first quarter of the 16th century was built by French immigrants and first dedicated to Saint James.",
+      "source": "g1-gec-garriga",
+      "passage": "Fou construïda per francesos immigrats i dedicada inicialment a sant Jaume.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-town-gates-16th",
+      "chapter": "royal",
+      "claim": "In the 16th century the crossing of carrer dels Banys and carrer de la Doma was the end of the street, where gates could close the town on the north and turn it into a fortification.",
+      "source": "g1-secreta",
+      "passage": "al segle XVI, era el cap de carrer: aquí es podien tancar les portes d’accés al nucli urbà de la Garriga pel nord i convertir el poble en una fortificació",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-pere-gil-1600",
+      "chapter": "royal",
+      "claim": "In 1600 Pere Gil wrote in his Geografia de Catalunya that many important channels were taken from the Congost to drive mills and irrigate much of the Vallès.",
+      "source": "g1-llac-horta",
+      "passage": "de aquest riu, per anar com està dit pla, se trauen moltas y molt principals sèquies de aygua per a molins, y per a regar, de les quals se rega bona part del Vellès",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-rec-monar-community",
+      "chapter": "royal",
+      "claim": "The community of irrigators of the Rec Monar had been formed by the mid-16th century.",
+      "source": "g1-llac-horta",
+      "passage": "També s’havia constituït, a mitjans del segle XVI, la comunitat de regants del Rec Monar.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-concordia-1616",
+      "chapter": "royal",
+      "claim": "In 1616 the Batllia General de Catalunya granted the town and its inhabitants the right to use the waters of the Congost, the channels and the springs.",
+      "source": "g1-llac-horta",
+      "passage": "L’any 1616, aquest document recull que la Batllia General de Catalunya va concedir al municipi de la Garriga i als seus habitants (“a los jurados y prohombres de la universidad y particulares”) el dret de servir-se de les aigües del Congost, les sèquies i les fonts del terme",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-hemp-18th",
+      "chapter": "royal",
+      "claim": "In the 18th century hemp was for a time a very profitable crop.",
+      "source": "g1-secreta",
+      "passage": "Al segle XVIII, el cànem era un cultiu que, durant un temps, va donar molt bon rendiment econòmic.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-hemp-workshops",
+      "chapter": "royal",
+      "claim": "When the village had only two hundred houses, eleven of them made ropes and hemp sandals.",
+      "source": "g1-secreta",
+      "passage": "quan el poble tenia només dues-centes cases, onze d’aquestes es dedicaven a manufacturar cordes i espardenyes de cànem",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-vines-olives",
+      "chapter": "royal",
+      "claim": "For centuries La Garriga was surrounded by vineyards and olive groves, and for a long time it had four oil mills working at once.",
+      "source": "g1-secreta",
+      "passage": "La Garriga va ser durant segles un poble envoltat de vinyes i olivars, fins al punt que durant molt de temps va tenir quatre trulls funcionant al mateix temps.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-reason",
+      "chapter": "royal",
+      "claim": "Settlement shifted north, and in the 17th century a new parish church was needed on that side because floods of the river often prevented people from attending services at la Doma.",
+      "source": "g1-gec-garriga",
+      "passage": "fet que suscità, al segle XVII, la necessitat de construir una nova església parroquial en aquesta banda, ja que les revingudes del riu impedien molt sovint l’assistència als actes litúrgics",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-1686-1737",
+      "chapter": "royal",
+      "claim": "The new church was begun in 1686 and opened for worship in 1737, although it was not completely finished.",
+      "source": "g1-gec-garriga",
+      "passage": "Iniciada el 1686, no s’obrí al culte fins el 1737, encara que no estava enllestida del tot.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-decision-1685",
+      "chapter": "royal",
+      "claim": "Maurí records that on 30 December 1685 a general meeting of the inhabitants agreed to build the new church.",
+      "source": "g1-mauri-v2r2",
+      "passage": "A 30 de desembre de 1685 s'acordà construir l'església nova",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-1686-in-book",
+      "chapter": "royal",
+      "claim": "Maurí notes that the town's Llibre medià gives 1686 instead of 1685 for that meeting.",
+      "source": "g1-mauri-v2r2",
+      "passage": "diu 1686 en lloc de 1685",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-begun-1685",
+      "chapter": "royal",
+      "claim": "The town's leaflet says construction of the church of Sant Esteve began in 1685 and took more than 50 years to finish.",
+      "source": "g1-secreta",
+      "passage": "L’església de Sant Esteve de la Garriga es va començar a construir l’any 1685. Sempre va tenir molts problemes de finançament i va tardar més de 50 anys a acabar-se",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-ruin-soon",
+      "chapter": "royal",
+      "claim": "Soon after it was finished the church already threatened ruin.",
+      "source": "g1-secreta",
+      "passage": "i al cap de poc ja amenaçava ruïna!",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-collective-work",
+      "chapter": "royal",
+      "claim": "According to Josep Maurí i Serra, building the new church was the greatest collective work ever carried out by the people of La Garriga.",
+      "source": "g1-gec-garriga",
+      "passage": "és segons Josep Maurí i Serra, la major obra col·lectiva realitzada pels garriguencs",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-giralt-cerda",
+      "chapter": "royal",
+      "claim": "The design seems to have been by Giralt Cerdà, a master builder from Gascony long settled in La Garriga.",
+      "source": "g1-gec-garriga",
+      "passage": "el projecte sembla que era de Giralt Cerdà, mestre de cases, procedent de Gascunya, però establert a la Garriga d’anys",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-plan-changed",
+      "chapter": "royal",
+      "claim": "A plan for a Latin-cross church with a dome over the crossing was abandoned late in the works in favour of a single nave with a round apse.",
+      "source": "g1-gec-garriga",
+      "passage": "El projecte de construir-la amb planta de creu llatina i cobrir el creuer amb cúpula s’abandonà molt avançada l’obra, i es canvià pel pla d’una sola nau amb un absis circular.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-zamora-1787",
+      "chapter": "royal",
+      "claim": "In 1787 Francisco de Zamora remarked in his travel diary on the unattractive look the slow, fitful building had given the church.",
+      "source": "g1-gec-garriga",
+      "passage": "La lentitud de la construcció, per causa de les circumstàncies del moment, donava a la construcció, feta a batzegades, un aire no gaire falaguer, com ja apuntà Francisco de Zamora el 1787",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-accident-1691",
+      "chapter": "royal",
+      "claim": "On 17 April 1691 one of the stone blocks being carted for the new church fatally injured a carter.",
+      "source": "g1-secreta",
+      "passage": "una d’aquestes pedres el va ferir de mort el 17 d’abril de 1691",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-blessed-1737",
+      "chapter": "royal",
+      "claim": "On 13 May 1737 the new church was blessed.",
+      "source": "g1-mauri-v3r1",
+      "passage": "A 13 de maig de 1737 fou beneïda l'església nova",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-church-aguado-1737",
+      "chapter": "royal",
+      "claim": "In 1737 Bishop Felip Aguado i Reguero allowed the new church on the east bank to be blessed, because many families had moved there and la Doma was far away and hard to reach in winter.",
+      "source": "g1-cr-doma",
+      "passage": "El bisbe Felip Aguado i Reguero donà permís per a beneir la nova església de Sant Esteve, que s’havia construït a la banda oriental del riu, vora la via Reial, perquè un bon nombre de famílies s’havien desplaçat a viure en aquella zona i la Doma els quedava lluny.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-parishes-1740-1860",
+      "chapter": "royal",
+      "claim": "In 1740 Bishop Castillo ordered the two parishes separated, which led to many disputes between the rectors that ended in 1860, when Bishop Palau declared la Doma an auxiliary church of the new parish.",
+      "source": "g1-cr-doma",
+      "passage": "L’any 1740 el bisbe Castillo ordenà separar les parròquies i que cada església tingués cura dels seus feligresos. Això comportà molts enfrontaments entre els rectors, que acabaren el 1860 quan el bisbe Palau declarà que la Doma era definitivament l’ajudantia de la nova parròquia.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-doma-unchanged-1685",
+      "chapter": "royal",
+      "claim": "La Doma has not been altered since 1685, when all efforts went into the new church, apart from a 1958 restoration that removed later additions.",
+      "source": "g1-gec-garriga",
+      "passage": "no s’han vist alterades des del 1685 –llevat de la restauració del 1958, que li retornà l’estampa exterior primitiva, suprimint tota una sèrie d’afegits–",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-succession-sided-archduke",
+      "chapter": "royal",
+      "claim": "In his account of the War of the Spanish Succession, Maurí states that La Garriga lined up with the Archduke's party.",
+      "source": "g1-mauri-v2r1",
+      "passage": "Garriga és arrenglerada al partit de l'Arxiduc",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-succession-letter-july-1705",
+      "chapter": "royal",
+      "claim": "A printed letter dated 8 July 1705, urging peace and quiet, was received in La Garriga.",
+      "source": "g1-mauri-v2r3",
+      "passage": "tenim notícia d'haver-se rebut a La Garriga, amb data del 8 de juliol de 1705, una carta estampada",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-succession-planell",
+      "chapter": "royal",
+      "claim": "The royal batlle of La Garriga, Antic Planell, disappears from the record after July 1705, and Maurí thinks he may have stayed loyal to Philip V and left with his army.",
+      "source": "g1-mauri-v2r3",
+      "passage": "és possible que En Planell restés fidel a Felip V i emigrés seguint l'exèrcit d'aquest",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-congost-1705-29-july",
+      "chapter": "royal",
+      "claim": "On 29 July 1705 the Vigatans drove back the men sent by Viceroy Velasco to subdue them, between La Garriga and Granollers.",
+      "source": "g1-gec-moragues",
+      "passage": "El 29 de juliol feren recular els homes enviats per Velasco per a sotmetre’ls, entre la Garriga i Granollers",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-congost-1705-3-august",
+      "chapter": "royal",
+      "claim": "On 3 August 1705 Moragues repelled a new attempt by Philip V's side to enter the Congost.",
+      "source": "g1-gec-moragues",
+      "passage": "el 3 d’agost Moragues rebutjà amb èxit un nou intent filipista de penetrar en el Congost",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-congost-1705-first-clash",
+      "chapter": "royal",
+      "claim": "Viquipèdia describes the Combat del Congost of 1705 as considered the first formal armed clash of the pro-Austrian rising of 1705.",
+      "source": "g1-wiki-combat",
+      "passage": "Hom el considera el primer enfrontament bèl·lic formal de l'aixecament militar austriacista del 1705.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-congost-1705-4-august",
+      "chapter": "royal",
+      "claim": "A contemporary chronicle quoted by Francesc Costa dates to 4 August the clash in which Don Gerónimo Moxó was captured and taken to the Congost by Josep Moragues.",
+      "source": "g1-costa2015",
+      "passage": "quedando prisionero Don Geronymo Moxó, al qual llevó al Congost Joseph Moragues, llevándole despues prisionero a Vique. Sucedió este choque á quatro de agosto",
+      "passageLang": "es",
+      "verified": false
+    },
+    {
+      "id": "F-royal-congost-1705-15-august",
+      "chapter": "royal",
+      "claim": "The same chronicle says a further force sent by Velasco against the Congost was driven back to Granollers on the 15th of that month.",
+      "source": "g1-costa2015",
+      "passage": "obligaron á los soldados a retirarse á Granollés con alguna pérdida, y de esta villa a Barcelona, y a los somatenes a sus lugares. Sucedió lo referido el dia 15 de dicho mes",
+      "passageLang": "es",
+      "verified": false
+    },
+    {
+      "id": "F-royal-population-1718-1857",
+      "chapter": "royal",
+      "claim": "Thanks to agricultural prosperity, the 773 inhabitants recorded in 1718 rose to 1,188 in 1787 and 1,518 in 1857.",
+      "source": "g1-gec-garriga",
+      "passage": "Per causa de la prosperitat agrícola, els 773 habitants registrats el 1718 augmentaren a 1.188 h el 1787 i 1.518 el 1857.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-placeta-southern-edge",
+      "chapter": "royal",
+      "claim": "In the 18th century the placeta de Santa Isabel was almost at the southern end of the village.",
+      "source": "g1-gec-garriga",
+      "passage": "al segle XVIII la placeta de Santa Isabel era gairebé a l’extrem meridional de la població",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-royal-grant-1756",
+      "chapter": "royal",
+      "claim": "In 1756 the Crown granted the town council the underground, rain, spring and mill waters and those of the Congost within its territory.",
+      "source": "g1-llac-horta",
+      "passage": "Després que l’any 1756 es produís la concessió reial a l’ajuntament de la Garriga “de las aguas subterráneas, pluviales, de fuentes, molinos y de la riera del Congost que pasan y discurren por el referido término",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-new-irrigation-1757-1784",
+      "chapter": "royal",
+      "claim": "Between 1757 and 1784 the council granted out the waters of the municipality, creating new irrigated areas such as the Roques d'en Nualart and Can Terrers.",
+      "source": "g1-llac-horta",
+      "passage": "Entre els anys 1757-1784, també fou el municipi el que va procedir a establir les aigües del terme, donant origen a nous regadius com els de les Roques d’en Nualart i el de Can Terrers.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-menador-1773",
+      "chapter": "royal",
+      "claim": "In 1773 irrigators were charged a fee to pay a water warden and maintain the channel, breaking with the tradition of negotiated settlement dating from the late Middle Ages.",
+      "source": "g1-llac-horta",
+      "passage": "Fou en aquest context que l’any 1773 es va imposar als regants una taxa per pagar els serveis d’un menador, policia de l’aigua que vigilava el règim de torns, i per cobrir les despeses de manteniment del rec.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-great-flood-18th",
+      "chapter": "royal",
+      "claim": "A great flood in the mid-18th century swept away landscapes inherited from the medieval and early modern periods and made way for a reorganisation of property and irrigation.",
+      "source": "g1-llac-horta",
+      "passage": "la gran rierada de mitjan segle XVIII que, arrasant els paisatges heretats de les èpoques medieval i moderna, va facilitar, en el marc dels treballs posteriors (drenatge, nou traçat de camins i límits de parcel·les, nous recs, etc.), la refecció dels drets de propietat i accés a la terra",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-besos-floods-list",
+      "chapter": "royal",
+      "claim": "The Besòs basin suffered major floods in 1634, 1636, 1642, 1678, 1687, 1726, 1727, 1739, 1787, 1790, 1791 and 1796, among other years.",
+      "source": "g1-llac-llac",
+      "passage": "(1634, 1636, 1642, 1678, 1687, 1726, 1727, 1739, 1787, 1790, 1791, 1796, etc.)",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-can-terrers-mill-1766",
+      "chapter": "royal",
+      "claim": "In 1766 Francesc de Rosselló i Caselles, owner of Can Terrers, and his neighbour Josep Nualart agreed to build a channel at shared cost.",
+      "source": "g1-llac-horta",
+      "passage": "El 1766, Francesc de Rosselló i Caselles, amo de Can Terrers, i al seu veí Josep Nualart van acordar la construcció “a expensas comunas” d’un rec",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-can-terrers-mill-1772",
+      "chapter": "royal",
+      "claim": "The Can Terrers mill was already finished in 1772.",
+      "source": "g1-llac-horta",
+      "passage": "El molí ja estava acabat l’any 1772.",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-malda-1808",
+      "chapter": "royal",
+      "claim": "In 1808 the Baró de Maldà described the main road between Barcelona and Vic at La Garriga as a road made of rocks and stones.",
+      "source": "g1-secreta",
+      "passage": "l’any 1808, el baró de Maldà la va descriure així: un camí fet de rochs y pedras",
+      "passageLang": "ca",
+      "verified": false
+    },
+    {
+      "id": "F-royal-cami-ral-main-street",
+      "chapter": "royal",
+      "claim": "The road through the town is at least 2,000 years old and became La Garriga's main street 600 years ago.",
+      "source": "g1-secreta",
+      "passage": "El camí, en canvi, té almenys 2.000 anys d’història, i ja en fa 600 que es va convertir en el carrer major de la Garriga.",
+      "passageLang": "ca",
+      "verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "g1-gec-garriga",
+      "title": "la Garriga",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/EC-GEC-0029246",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g1-cr-doma",
+      "title": "Sant Esteve de la Doma (la Garriga), Catalunya Romànica",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/catalunya-romanica/sant-esteve-de-la-doma-la-garriga",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g1-cr-cami",
+      "title": "Santa Maria del Camí (la Garriga), Catalunya Romànica",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/catalunya-romanica/santa-maria-del-cami-la-garriga",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g1-cr-rosanes",
+      "title": "Casal fortificat de Rosanes (la Garriga), Catalunya Romànica",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/catalunya-romanica/casal-fortificat-de-rosanes-la-garriga",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g1-gec-moragues",
+      "title": "El general Moragues i els vigatans (Història. Política, societat i cultura dels Països Catalans)",
+      "author": null,
+      "publisher": "Enciclopèdia Catalana (enciclopedia.cat)",
+      "year": null,
+      "url": "https://www.enciclopedia.cat/historia.-politica-societat-i-cultura-dels-paisos-catalans/el-general-moragues-i-els-vigatans",
+      "lang": "ca",
+      "kind": "encyclopedia"
+    },
+    {
+      "id": "g1-crat2022",
+      "title": "Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022",
+      "author": "CRAT Conservació i Restauració (Isabel Parra Alé, dir.)",
+      "publisher": "Ajuntament de la Garriga, Centre de Documentació Històrica",
+      "year": "2023",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/MEM%C3%92RIA%20%20INTERVENCI%C3%93%20DE%20MANTENIMENT%20AL%20JACIMENT%20DE%20LA%20VIL%C2%B7LA%20ROMANA%20DE%20CAN%20TERRERS.%20LA%20GARRIGA%202022.pdf",
+      "lang": "ca",
+      "kind": "heritage"
+    },
+    {
+      "id": "g1-doma2008",
+      "title": "Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)",
+      "author": "Òscar Matas Pareja; Jordi Roig Buxó (Arqueologia i Patrimoni ARRAGO)",
+      "publisher": "Ajuntament de la Garriga, Centre de Documentació Històrica",
+      "year": "2008",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2016-06/5_Sant%20Esteve%20de%20la%20Doma_maig%202008.pdf",
+      "lang": "ca",
+      "kind": "heritage"
+    },
+    {
+      "id": "g1-secreta",
+      "title": "La Garriga Secreta (itinerari: La Garriga rural)",
+      "author": null,
+      "publisher": "Ajuntament de la Garriga",
+      "year": "2016",
+      "url": "https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf",
+      "lang": "ca",
+      "kind": "official"
+    },
+    {
+      "id": "g1-blanc1977",
+      "title": "El Balneario Blancafort de La Garriga (informe)",
+      "author": "Comissió de Defensa del Patrimoni Arquitectònic, Delegació de Barcelona",
+      "publisher": "Cuadernos de Arquitectura y Urbanismo (hosted by the Centre de Documentació Històrica de la Garriga)",
+      "year": "1977",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/3_El_Balneario_Blancafort_de_La_Garriga.pdf",
+      "lang": "es",
+      "kind": "heritage"
+    },
+    {
+      "id": "g1-mauri-v1r2",
+      "title": "Història de la Garriga, volum I (part 2 of the digitised copy)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+      "year": "1949",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v1r2@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-mauri-v2r1",
+      "title": "Història de la Garriga, volum II (part 1 of the digitised copy)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+      "year": "1953",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v2r1@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-mauri-v2r2",
+      "title": "Història de la Garriga, volum II (part 2 of the digitised copy)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+      "year": "1953",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v2r2@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-mauri-v2r3",
+      "title": "Història de la Garriga, volum II (part 3 of the digitised copy)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+      "year": "1953",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v2r3@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-mauri-v3r1",
+      "title": "Història de la Garriga, volum III (part 1 of the digitised copy)",
+      "author": "Josep Maurí i Serra",
+      "publisher": "Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller)",
+      "year": "1954",
+      "url": "https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r1@amatller.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-llac-intro",
+      "title": "Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga",
+      "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+      "publisher": "Centre de Documentació Històrica de la Garriga",
+      "year": null,
+      "url": "https://cdh.lagarriga.cat/contingut/introduccio-la-recerca-dels-paisatges-garriguencs-desapareguts-el-llac-de-la-garriga",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-llac-llac",
+      "title": "El llac de la Garriga (A la recerca de paisatges garriguencs desapareguts)",
+      "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+      "publisher": "Centre de Documentació Històrica de la Garriga",
+      "year": null,
+      "url": "https://cdh.lagarriga.cat/contingut/el-llac-de-la-garriga",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-llac-plana",
+      "title": "La plana al·luvial entre l'edat mitjana i l'edat moderna (segles X-XVIII)",
+      "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+      "publisher": "Centre de Documentació Històrica de la Garriga",
+      "year": null,
+      "url": "https://cdh.lagarriga.cat/contingut/la-plana-alluvial-entre-ledat-mitjana-i-ledat-moderna-segles-x-xviii",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-llac-horta",
+      "title": "El gran moment de l'horta garriguenca (c.1750-1850)",
+      "author": "Arnau Garcia Molsosa; Jaume Oliver (dir.)",
+      "publisher": "Centre de Documentació Històrica de la Garriga",
+      "year": null,
+      "url": "https://cdh.lagarriga.cat/contingut/el-gran-moment-de-lhorta-garriguenca-c1750-1850",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-geot1988",
+      "title": "Aproximación a la anomalía geotérmica de La Garriga - Samalús (Vallès - Penedès)",
+      "author": "M. Fernández; E. Banda",
+      "publisher": "Acta Geologica Hispanica 23 (1), pp. 1-20 (hosted by the Centre de Documentació Històrica de la Garriga)",
+      "year": "1988",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/1_Aproximacion_a_la_anomalia_geotermica_de_La_Garriga-Samalus.pdf",
+      "lang": "es",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-riu2006",
+      "title": "El riu Congost: ecologia i conservació d'un ecosistema «més estable»",
+      "author": null,
+      "publisher": "Anuari del Centre d'Estudis de Granollers (hosted by the Centre de Documentació Històrica de la Garriga)",
+      "year": "2006",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/El_riu_Congost_ecologia_i_conservacio_dun_ecosistema_mes_estable.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-costa2015",
+      "title": "Congost. Un viatge cultural i històric",
+      "author": "Francesc Costa Oller",
+      "publisher": "La història a peu (hosted by the Centre de Documentació Històrica de la Garriga)",
+      "year": "2015",
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Francesc%20Costa%20-%20Congost.%20Un%20viatge%20cultural%20i%20hist%C3%B2ric.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-turon",
+      "title": "Can Terrers abans de Can Terrers",
+      "author": "Ramon Turon",
+      "publisher": "Centre de Documentació Històrica de la Garriga",
+      "year": null,
+      "url": "https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/ramon_turon_can_terrers_abans_de_can_terrers.pdf",
+      "lang": "ca",
+      "kind": "scholarly"
+    },
+    {
+      "id": "g1-mev17149",
+      "title": "Fragment of mosaic with the depiction of a female figure (MEV 17149)",
+      "author": null,
+      "publisher": "Museu d'Art Medieval (Museu Episcopal de Vic)",
+      "year": null,
+      "url": "https://museuartmedieval.cat/en/colleccions/archaeology/fragment-of-mosaic-with-the-depiction-of-a-female-figure-mev-17149",
+      "lang": "en",
+      "kind": "heritage"
+    },
+    {
+      "id": "g1-wiki-combat",
+      "title": "Combat del Congost",
+      "author": null,
+      "publisher": "Viquipèdia",
+      "year": null,
+      "url": "https://ca.wikipedia.org/wiki/Combat_del_Congost",
+      "lang": "ca",
+      "kind": "wikipedia"
+    },
+    {
+      "id": "g1-cawiki",
+      "title": "La Garriga",
+      "author": null,
+      "publisher": "Viquipèdia",
+      "year": null,
+      "url": "https://ca.wikipedia.org/wiki/La_Garriga",
+      "lang": "ca",
+      "kind": "wikipedia"
+    }
+  ]
+}

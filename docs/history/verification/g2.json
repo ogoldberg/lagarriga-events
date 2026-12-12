@@ -1,0 +1,808 @@
+[
+  {
+    "id": "F-spa-blancafort-c1840-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 4 of file (journal p. 100), section on balnearis: passage found verbatim, cites Manzaneque 1883."
+  },
+  {
+    "id": "F-spa-blancafort-1875-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 14, paragraph on building permits (grafic 1): 'el Balneari Blancafort, que es crea el 1875 (BLANCAFORT, 1976)'."
+  },
+  {
+    "id": "F-spa-blancafort-100-rooms-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 4: 'serà el més gran de la localitat i arribarà a tenir fins a cent habitacions'."
+  },
+  {
+    "id": "F-spa-blancafort-1840-six-baths",
+    "verified": true,
+    "verifierNote": "Found verbatim (OCR spacing only) in PDF page 3 (printed p.101), section 'Historia'. Note: the PDF text itself does not print '1977' or 'COAC'; the report is headed 'Comissió de Defensa del Patrimoni Arquitectònic, Delegació de Barcelona' in Cuadernos de Arquitectura y Urbanismo; the year comes from the source metadata."
+  },
+  {
+    "id": "F-spa-blancafort-1876-enlarged",
+    "verified": true,
+    "verifierNote": "Found verbatim in PDF page 3 (printed p.101), 'Historia', directly after the 1840 sentence. Same caveat: '1977'/'COAC' not printed in the PDF text, from source metadata."
+  },
+  {
+    "id": "F-spa-blancafort-u-plan-1840-wing",
+    "verified": true,
+    "verifierNote": "Found in PDF page 4 (printed p.103), architectural description (two-column OCR interleaved but words match). Same caveat on '1977'/'COAC'."
+  },
+  {
+    "id": "F-spa-blancafort-1840-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat 'la Garriga' entry, economy paragraph on the two spas."
+  },
+  {
+    "id": "F-spa-royal-decrees-1860-1881",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 2: three royal decree dates and owners Blancafort, Martí, Roselló 'respectivament' found verbatim."
+  },
+  {
+    "id": "F-spa-blancafort-1860-ipac",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 28826 (nomactual 'BALNEARI BLANCAFORT'), field 'noticieshist'."
+  },
+  {
+    "id": "F-spa-marti-1874-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 4: 'el 1874, apareixen les instal·lacions de Can Martí, que es convertirà en el Balneari Martí'."
+  },
+  {
+    "id": "F-spa-termes-victoria-1941-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 4: Josep Martí Gay installations -> Termes Victoria, reopened 1941 as Termes La Garriga."
+  },
+  {
+    "id": "F-spa-termes-1874-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim in the same enciclopedia.cat paragraph ('i les Termes la Garriga (1874)')."
+  },
+  {
+    "id": "F-spa-marti-gay-permit-1874",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 37: '21 de juny de 1874 l'ajuntament concedí permís a Josep Martí Gay per a fer obres en les dues cases, números 25 i 27, del carrer dels Banys'."
+  },
+  {
+    "id": "F-spa-termes-victoria-mauri",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 118: after the war widow Josefina Beso ran Banys Nualart and old Can Martí, which passed to her ownership, renamed Termes Victòria, much reformed and enlarged; 'Termes Victòria té trenta-sis habitacions' at time of writing."
+  },
+  {
+    "id": "F-spa-other-bathhouses",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 4: list of Mallol (Can Macari Mallol), Nualart, Banys d'en Poy, Ca la Bàrbara found verbatim."
+  },
+  {
+    "id": "F-spa-blancafort-first-gallery",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 6: 'primitiva galeria de banys, amb dotze cambres amb banyeres de marbre i dutxes, i una altra per als serveis d'hidroteràpia'."
+  },
+  {
+    "id": "F-spa-blancafort-1954-size",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 117: at time of writing a hundred bedrooms, about forty bathrooms, large garden and fields for tennis and other sports."
+  },
+  {
+    "id": "F-spa-manzaneque-director-1877",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 38: 'En 1877 fou nomenat metge director de les termes de La Garriga, Manuel Manzaneque Montes'."
+  },
+  {
+    "id": "F-spa-tartanes-before-railway",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 7 (journal p. 105): tartana service Barcelona-Balneari Blancafort twice a week, before the railway, advertised in El Brusi."
+  },
+  {
+    "id": "F-spa-season-1875-guide",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 10: 15 May-15 October per the Guía del Bañista o Compendio de Hidrología Médica de 1875."
+  },
+  {
+    "id": "F-spa-clients-trias-sanllehy",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 7 (journal p. 105): Trias de Bes and mayor J. Sanllehy 'client habitual'."
+  },
+  {
+    "id": "F-spa-tertulies-liceu-ateneu",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 7: tertúlies in the balneari café gallery by members of Cercle del Liceu, Ateneu Barcelonès and colony summer residents."
+  },
+  {
+    "id": "F-spa-clinica-plato-1922",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 7: meetings held at the spa include the one that founded what became Clínica Plató c.1922, with the five named doctors."
+  },
+  {
+    "id": "F-spa-cure-to-leisure-1930",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 4: 19th century mainly for cure; by c.1930 a 'lloc d'esbarjo'."
+  },
+  {
+    "id": "F-spa-water-sent-to-vic",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 3 (journal p. 101): water sent by rail to Vic in esparto-covered barrels to keep temperature (Blancafort 1976 p. 41)."
+  },
+  {
+    "id": "F-spa-francisquets-home-delivery",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 3: Vinyes brothers 'Francisquets' carried casks (bocois) by cart to homes of those unable to bathe at the spa."
+  },
+  {
+    "id": "F-spa-fournier-bottling-1930",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 3: bottling of Founier spring water, 'declarada d'utilitat pública RO 1/3/1930', north of La Garriga."
+  },
+  {
+    "id": "F-spa-blancafort-pianola-perfume",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 3: spa profits used to expand and diversify; owners became owners/managers of a pianola and a perfume industry."
+  },
+  {
+    "id": "F-spa-angelus-pianola-1905",
+    "verified": true,
+    "verifierNote": "Found verbatim on PDF page 10 (Roquer 2018), section on Joan Baptista Blancafort (1866-1948), followed by Pere Blancafort's 1976 quote confirming the purchase and the Catalonia representation."
+  },
+  {
+    "id": "F-spa-roll-workshop-basement",
+    "verified": false,
+    "verifierNote": "Passage found verbatim on PDF page 10 (printed p.10). But the source says 'al cap d'un temps' (after a while), not 'soon'; the claim's 'soon' is stronger than the text.",
+    "suggestedClaim": "After a while, Joan Baptista Blancafort had a small workshop installed in the spa's basement producing piano rolls commercially."
+  },
+  {
+    "id": "F-spa-la-solfa-factory-1912",
+    "verified": true,
+    "verifierNote": "Found verbatim on PDF page 11: the 'enorme èxit de la producció' forced a new building, commissioned from Manuel Joaquim Raspall (1877-1937), finished in 1912."
+  },
+  {
+    "id": "F-spa-la-solfa-name",
+    "verified": true,
+    "verifierNote": "Found verbatim on PDF page 11, same paragraph as the 1912 building."
+  },
+  {
+    "id": "F-spa-la-solfa-1933-blavi",
+    "verified": true,
+    "verifierNote": "Found verbatim on PDF page 17 (printed p.17)."
+  },
+  {
+    "id": "F-spa-la-solfa-fire-1965",
+    "verified": true,
+    "verifierNote": "Found verbatim on PDF page 17: the fire totally destroyed the 1912 factory 'que encara conservava una quantitat importantíssima de documentació'; the next sentence says the surviving Fons Blancafort is practically the only source, so the loss of the documentation is stated in context."
+  },
+  {
+    "id": "F-spa-visitors-coac1977",
+    "verified": true,
+    "verifierNote": "Found in PDF page 3 (printed p.101), 'Historia'; all seven names in the claim appear in the list. Same caveat on '1977'/'COAC'."
+  },
+  {
+    "id": "F-spa-visitors-ipac",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 28826, field 'noticieshist'; all seven names present."
+  },
+  {
+    "id": "F-spa-consell-generalitat",
+    "verified": true,
+    "verifierNote": "Found verbatim in PDF page 3 (printed p.101), end of 'Historia'. Same caveat on '1977'/'COAC'."
+  },
+  {
+    "id": "F-spa-visitors-vinas-modernistes",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 2: Rusiñol, Maragall, Apel·les Mestres came to the balneari Blancafort, 'com abans ho havien fet el canonge Collell i Jacint Verdaguer'."
+  },
+  {
+    "id": "F-spa-rusinol-auca-1907",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 2: quotation from L'auca del Sr. Esteve (1907): going to La Garriga hoping to be cured, water 'bullent' without human heating."
+  },
+  {
+    "id": "F-spa-dors-vall-de-tedi",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 10: Eugeni d'Ors wrote La vall de tedi en el parc from the Balneari Blancafort, saying the town smelled of straw ('feia olor de palla')."
+  },
+  {
+    "id": "F-spa-mblancafort-born-1897",
+    "verified": true,
+    "verifierNote": "Found verbatim at the head of the enciclopedia.cat entry 'Manuel Blancafort i de Rosselló'."
+  },
+  {
+    "id": "F-spa-mblancafort-rollos-victoria",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat Manuel Blancafort entry, section 'Primers anys' (names R. Lamote de Grignon, F. Pedrell, A. Massana, J. Pahissa)."
+  },
+  {
+    "id": "F-spa-mblancafort-mompou-1914",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat Manuel Blancafort entry, section 'Primers anys'."
+  },
+  {
+    "id": "F-spa-blancafort-phone-number-6",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 8: Balneari Blancafort had telephone no. 6, later no. 27."
+  },
+  {
+    "id": "F-spa-blancafort-sale-threat-1977",
+    "verified": true,
+    "verifierNote": "Found in PDF page 2 (printed p.100), 'Justificación de la propuesta': the report proposes inclusion in the Catálogo Complementario de Monumentos because zoning and the imminent sale endanger it. Caveat: the year 1977 is not printed in the PDF text (from source metadata; the bibliography's latest item is 1976, consistent)."
+  },
+  {
+    "id": "F-spa-blancafort-bcil-2007",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/28826/proteccions: proteccio BCIL, numRegistre 8992-I, data 19/07/2007 (Aprovació definitiva comissió urbanisme), dataPublicacio 18/01/2008. Matches."
+  },
+  {
+    "id": "F-spa-blancafort-raspall-1908",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/28826/autors: Manuel Joaquim Raspall, arquitecte, any_inici null, any_fi 1908. Matches."
+  },
+  {
+    "id": "F-spa-pou-calent-1863",
+    "verified": false,
+    "verifierNote": "Passage found verbatim in invarquit API Card 32559 ('POU CALENT', c/ Banys 27-29), field 'noticieshist'. The 1863 lintel date and the January 1863 municipal proceedings are supported, but the record never calls it a 'public' or 'hot-water' fountain: it describes a well set against a house facade with a fountain spout, and the proceedings were to decide whether residents' use was a communal servitude at all.",
+    "suggestedClaim": "The Pou Calent well on carrer dels Banys bears the date 1863 on its lintel but is older: in January 1863 municipal sessions began proceedings and lawsuits to decide whether residents' use of it constituted a communal servitude."
+  },
+  {
+    "id": "F-spa-pou-calent-1891-ruling",
+    "verified": true,
+    "verifierNote": "Found verbatim on page 1 of the La Garriga Secreta leaflet (2016), stop on the thermal water near plaça de Santa Isabel; context makes clear 'l'aigua' is the thermal water. (Text read with plain pdftotext; the -layout extraction interleaves columns.)"
+  },
+  {
+    "id": "F-spa-spa-tradition-1850-1950",
+    "verified": true,
+    "verifierNote": "Found on PDF page 3 of the council's Jornades Modernistes 2023 programme (hosted on the Ajuntament site, contact promocio@ajlagarriga.cat), in the blurb for the 13 October talk by Dr. Joaquim M. Puigvert."
+  },
+  {
+    "id": "F-railway-line-purpose-coal",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 2: line projected to carry coal from that mining field to Barcelona."
+  },
+  {
+    "id": "F-railway-granollers-vic-8-july-1875",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 2: Granollers-Vic practically finished end of 1873; due to Third Carlist War in service only 8 July 1875; line completed 1880."
+  },
+  {
+    "id": "F-railway-train-1875-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat entry, section 'El poble de la Garriga', paragraph on the 19th-century spa boom."
+  },
+  {
+    "id": "F-railway-railway-1875-vinas",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 2: road Barcelona-Vic since mid-19th c.; railway inauguration 1875 'el que provocaria més canvis en els costums socials'."
+  },
+  {
+    "id": "F-railway-railway-1875-mauri",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 32, footnote: 'va inaugurar-se fins a Vic en 1875; va arribar a Sant Joan en 1880'."
+  },
+  {
+    "id": "F-railway-railway-1871-1875-ipac",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 32625 ('PONTS DEL FERROCARRIL DE CAN PALAU I DE GALLICANT'), field 'noticieshist', about the Sant Joan de les Abadesses line."
+  },
+  {
+    "id": "F-railway-railway-1876-carner",
+    "verified": true,
+    "verifierNote": "Found on PDF page 21 of Alfons Carner i Suñol, 'Els Suñol i la Garriga' (2013); two-column OCR interleaved but the sentence is intact ('Té un clima sec i, des del 1876, està ben comunicada per ferrocarril, al sud, amb Barcelona')."
+  },
+  {
+    "id": "F-railway-first-houses-1876-carner",
+    "verified": true,
+    "verifierNote": "Found on PDF page 22 of Carner 2013 (columns interleaved, words intact); continues 'amb algunes excepcions notables'."
+  },
+  {
+    "id": "F-railway-house-1877-ronda-carril",
+    "verified": true,
+    "verifierNote": "Found as a photo caption on PDF page 15 of Carner 2013 (printed p.12): the house of Maria Victòria Carner Forn, ronda del Carril 60, built 1877, 'una de les primeres aixecades després de l'arribada del ferrocarril a la Garriga, un any abans'."
+  },
+  {
+    "id": "F-railway-station-site-dispute-1864",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 32 (book p. 291): 24 April 1864 mayor reported engineers placed station far from centre; council to press for most central point."
+  },
+  {
+    "id": "F-railway-three-viaducts",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 32: three important viaducts in the north of the municipality, the long one called pont de can Palau."
+  },
+  {
+    "id": "F-railway-can-palau-first-bridge",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 3: first iron bridge of Can Palau from projects by Nicolau Tous and Josep M. Cornet."
+  },
+  {
+    "id": "F-railway-can-palau-1931",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 3: present bridge built 1931 by MTM replacing the one the same firm built in the early 1870s."
+  },
+  {
+    "id": "F-railway-can-palau-heavier-locomotives",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 4: 'Pel que sembla, les locomotores cada cop pesaven més tones i els primers ponts no suportaven tant de pes' in the context of the 1929-31 replacement."
+  },
+  {
+    "id": "F-railway-can-palau-length",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 1, data card for the 1931 bridge: 'Longitud: 153'500 m'."
+  },
+  {
+    "id": "F-railway-can-palau-eiffel-popular",
+    "verified": true,
+    "verifierNote": "Cantarell & Planas 2000 (Lauro 18, CDH PDF), PDF p. 3: popularly associated with the French engineer (Gustave Eiffel, named in the preceding sentence) and remembered plaque with his name."
+  },
+  {
+    "id": "F-railway-can-palau-eiffel-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 8: 'el pont de Can Palau del francès Alexandre G. Eiffel (BLANCAFORT, 1975, p. 128)'."
+  },
+  {
+    "id": "F-railway-passenger-station",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 33: station 'no ha pas estat de molt trànsit de càrrega, però sí de gran trànsit de viatgers'."
+  },
+  {
+    "id": "F-railway-station-most-tickets-1924",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 33: council permanent commission 24 Dec 1924 minute: 'es la estación donde se expenden más billetes de pasajeros' on the San Juan de las Abadesas line."
+  },
+  {
+    "id": "F-railway-railway-brought-barcelonins",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 33: railway brought Barcelona people 'en gran escala', above all for the summer season."
+  },
+  {
+    "id": "F-railway-bourgeoisie-towers-along-line",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 8: bourgeoisie only class able to afford it; summer towers aligned beside the railway."
+  },
+  {
+    "id": "F-railway-ronda-carril-born-with-railway",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 28904 ('RONDA DEL CARRIL'), field 'noticieshist'."
+  },
+  {
+    "id": "F-railway-ronda-llevant-unique-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat entry, section 'El poble de la Garriga'."
+  },
+  {
+    "id": "F-railway-villa-de-aguas-1883",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 11: Manzaneque y Montes quotation, attributed '(MANZANEQUE, 1883, p. 7)'; he is introduced as 'director de banys de la Garriga'."
+  },
+  {
+    "id": "F-railway-passeig-proposal-17-feb-1878",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 40 (section 523): 17 Feb 1878 session, proposal by Rosselló i Puig and Nualart i Bosch for a paseo from the torrent d'en Caselles to their woods, ceding the land (two-column text slightly interleaved, words all present)."
+  },
+  {
+    "id": "F-railway-passeig-accepted-24-feb-1878",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 40: at next session, 24 Feb 1878, proposal accepted with conditions."
+  },
+  {
+    "id": "F-railway-passeig-1878-1000m",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 15: inaugurated 1878, c.1,000 m, central 10 m section, two lateral 5 m sections."
+  },
+  {
+    "id": "F-railway-passeig-plane-trees-girona",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 15: two lateral rows of plane trees from the Devesa de Girona (Hernandes 1985)."
+  },
+  {
+    "id": "F-railway-passeig-ronda-1878-1875",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1 (Casa Barbey description): 'el Paseo y la Ronda de Navarra (línea férrea) abiertos en 1878 y 1875 respectivamente' (years split onto next line in the text layer)."
+  },
+  {
+    "id": "F-railway-eixample-plan-april-1878",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 13: from April 1878 programme of eixample projects 'elaborats pel senyor Nualart' (identified earlier in the paragraph as Tomàs Nualart i Bosch)."
+  },
+  {
+    "id": "F-railway-eixample-approved-1894",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 13: 21 June 1894, Sagasta government via Ministre de Foment communicates the signature of the eixample plan file."
+  },
+  {
+    "id": "F-railway-colonia-reference-town",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 14: 'la població catalana de referència per a la configuració de la colònia d'estiueig de canvi de segle'."
+  },
+  {
+    "id": "F-railway-building-permits-1911-1912",
+    "verified": false,
+    "verifierNote": "Molina 2001 PDF p. 14: passage found, but the source only says 1911 'cal destacar' with 19 permits and 1912 rose to 26; it does not call 1911 a peak (1924 also had 19, 1925 had 24). 'Peaked' overstates.",
+    "suggestedClaim": "In the 1910s building permits stood out in 1911, with 19, and rose to 26 in 1912, among them those for La Bombonera and Torre Iris."
+  },
+  {
+    "id": "F-railway-building-permits-1930s-decline",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 14: 1930s decline: 1930 only 16, 1934 13, 1936 only 2."
+  },
+  {
+    "id": "F-railway-torre-rellotge-1887",
+    "verified": true,
+    "verifierNote": "Found on PDF page 23 of Carner 2013 under the chapter 'La Torre del Rellotge de Don Carles Salvador (1887-88)': 1887 start by Tomàs Nualart and Pòlit, the block bounded by carrer de la Mina, Passeig, carrer Caselles and ronda del Carril, owner the 'relator de l'Audiència de Barcelona' Don Carles Salvador. Minor: the text says 'alguns anomenen aquesta casa d'estiu la Torre del Rellotge' (some call it), not explicitly 'later called'."
+  },
+  {
+    "id": "F-railway-second-home-1898-fear",
+    "verified": true,
+    "verifierNote": "Found on PDF page 22 of Carner 2013 (printed p.19), as the third of three realities behind the building boom (bourgeois wealth, spa enlargement, threat of a US squadron)."
+  },
+  {
+    "id": "F-railway-torre-sant-miquel-1916",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 28878 ('TORRE SANT MIQUEL - JULIO MARIAL TEY', Ronda del Carril 67-71), field 'noticieshist'. Note: the same record's 'descripcio' speaks of 'l'addició de la primera planta', an internal inconsistency in the source; the claim follows 'noticieshist'."
+  },
+  {
+    "id": "F-railway-telegraph-1880",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 8: 18 July 1880 the council 'disposa la instal·lació d'una estació telegràfica'."
+  },
+  {
+    "id": "F-railway-telephone-1908",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 8: c.1908 council cedes ground floor space of town hall to Companyia Telefònica del Vallès for a small exchange."
+  },
+  {
+    "id": "F-railway-telephone-before-granollers",
+    "verified": true,
+    "verifierNote": "Found verbatim on page 2 of the La Garriga Secreta leaflet, 'Parada 2: Fàbrica del gas'."
+  },
+  {
+    "id": "F-railway-gas-lighting-1890-1900",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 14 (journal p. 112): gas lighting awarded 1890 to Sucesores de José Piñol y Compañía, fifty lamps, inaugurated 24 June 1900."
+  },
+  {
+    "id": "F-railway-gas-factory-summer-visitors",
+    "verified": true,
+    "verifierNote": "Found verbatim on page 2 of the La Garriga Secreta leaflet, 'Parada 2: Fàbrica del gas' (the factory beside the camí de la Doma)."
+  },
+  {
+    "id": "F-railway-gas-small-town-first",
+    "verified": false,
+    "verifierNote": "Passage found verbatim on page 2 of the La Garriga Secreta leaflet, 'Parada 2: Fàbrica del gas'. The first half is supported, but 'A la foto la veureu poc abans del seu enderroc, el 1980' is ambiguous: it can mean the photo was taken in 1980 shortly before the demolition, so it does not firmly state the demolition year.",
+    "suggestedClaim": "La Garriga was one of the first small municipalities to install a gas street-lighting network, replacing poor oil lamps; the leaflet shows the gas works in a 1980 photo taken shortly before it was demolished."
+  },
+  {
+    "id": "F-railway-electric-lighting-1901",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 9: early 1901 written request by Luis Huguet for electric lighting permit."
+  },
+  {
+    "id": "F-railway-tartanes-riells-1914",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 9: 1914 licence to Ramon Aussó i Gallifa for tartana service La Garriga-Riells del Fai."
+  },
+  {
+    "id": "F-railway-casino-founded-1924",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 17: from the Casino minutes book, society took shape 18.30 on 14 March 1924 at a meeting in a hall of the Ateneu Barcelonès, Barcelona."
+  },
+  {
+    "id": "F-railway-casino-building-1924-1931",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 49568 (Casino de la Garriga, on the Passeig), field 'noticieshist'."
+  },
+  {
+    "id": "F-railway-casino-architect-turull",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/49568/autors: nom Xavier, cognoms TURULL VENTOSA, funció Arquitecte (no dates)."
+  },
+  {
+    "id": "F-railway-boating-dam-1920",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 18: small irrigation dam under the Doma bridge in 1920 raised river level allowing boating; the landing area became the place for dances and musical parties."
+  },
+  {
+    "id": "F-railway-forasters-1929",
+    "verified": true,
+    "verifierNote": "Maurí, Història de la Garriga vol. III part 3 (UAB DDD PDF), PDF p. 119: Sociedad de Atracción de Forasteros constituted under statutes signed 4 January 1929."
+  },
+  {
+    "id": "F-railway-population-1900-agricultural",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 1-2: 'L'any 1900, la Garriga tenia 1.767 habitants i era un poble eminentment agrícola'."
+  },
+  {
+    "id": "F-railway-population-1900-1930-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat entry, demography paragraph."
+  },
+  {
+    "id": "F-modernisme-raspall-born-24-may-1877",
+    "verified": true,
+    "verifierNote": "Found in the council's 'Jornades Modernistes / modernisme del Vallès, 27-29 de maig de 2022' leaflet (lagarriga.cat), inside panel: 'En commemoració del naixement de l'arquitecte Manuel Joaquim Raspall i Mayol (24 de maig de 1877)'."
+  },
+  {
+    "id": "F-modernisme-raspall-dates-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim at the head of the enciclopedia.cat entry 'Manuel Joaquim Raspall i Mayol'. Note: this conflicts with the La Vanguardia 17 Sept 1937 death notice (fact F-modernisme-raspall-death-1937-notice); the claim only reports what the GEC says, which is accurate."
+  },
+  {
+    "id": "F-modernisme-raspall-death-1937-notice",
+    "verified": true,
+    "verifierNote": "Found in La Vanguardia, Friday 17 September 1937, p.2 (Wayback copy of the hemeroteca PDF, as cited): notice 'Manuel J. Raspall Mayol ARQUITECTO ha fallecido (E.P.D.) ... ocurrida el día 15 del actual en su casa de La Garriga. La Garriga, 17 septiembre de 1937'. Plain pdftotext extraction reads it cleanly; -layout interleaves columns."
+  },
+  {
+    "id": "F-modernisme-raspall-1877-1937-cuadernos",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1, intro: 'el arquitecto que más ha contribuido a definirla: Manuel Joaquim Raspall (1877-1937)'."
+  },
+  {
+    "id": "F-modernisme-raspall-1877-1937-salvador",
+    "verified": true,
+    "verifierNote": "PDF page 1 (printed p.57, Lauro 'Fitxa', Casa Barbey) has no text layer for this block; verified by rendering the page image and reading it: 'Arquitecte: Manuel Joaquim Raspall i Mayol (1877-1937)' under 'Fitxa tècnica'. The year 1994 is not printed on the page (from source metadata)."
+  },
+  {
+    "id": "F-modernisme-raspall-degree-1904",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat Raspall entry, main paragraph."
+  },
+  {
+    "id": "F-modernisme-raspall-municipal-architect",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat Raspall entry, main paragraph."
+  },
+  {
+    "id": "F-modernisme-raspall-second-generation",
+    "verified": true,
+    "verifierNote": "Found verbatim as the last sentence of the enciclopedia.cat Raspall entry."
+  },
+  {
+    "id": "F-modernisme-can-raspall-1903-ipac",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 28873 (Can Raspall), field 'noticieshist', including 'Ampliació de la casa el 1920'."
+  },
+  {
+    "id": "F-modernisme-can-raspall-1921-cuadernos",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1: Can Raspall 'formado por una masía del siglo XIV reformada en 1903 y de una ampliación de 1921, realizada por M. J. Raspall'."
+  },
+  {
+    "id": "F-modernisme-raspall-200-buildings",
+    "verified": true,
+    "verifierNote": "Found verbatim in the 2022 council leaflet, inside panel right after the 24 May 1877 commemoration sentence."
+  },
+  {
+    "id": "F-modernisme-raspall-100-signposted",
+    "verified": false,
+    "verifierNote": "Found in the 2022 council leaflet (programme for 27-29 May 2022), but in the future tense: 'Durant les jornades, més d'un centenar d'edificis ... estaran senyalitzats'. It is an announcement in a programme printed beforehand, not a record that the signposting happened.",
+    "suggestedClaim": "The programme for the May 2022 commemoration announced that during the event more than a hundred buildings by Raspall would be signposted with the slogan 'Jo sóc Raspall'."
+  },
+  {
+    "id": "F-modernisme-raspall-24-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 11 (journal p. 109-110): Manuel J. Raspall i Mayol with more than twenty-four modernista buildings and towers and five noucentista towers."
+  },
+  {
+    "id": "F-modernisme-raspall-urban-planning",
+    "verified": true,
+    "verifierNote": "Found verbatim in the 2022 council leaflet, inside panel ('A la Garriga va ser l'encarregat del planejament urbanístic i de l'Illa Raspall, illa de quatre cases única a tot Catalunya ...')."
+  },
+  {
+    "id": "F-modernisme-mansana-1910-1913-ipac",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 384, field 'noticieshist' ('MEMÒRIA HISTÒRICA'); 'al nostre país' rendered as Catalonia, fair in context."
+  },
+  {
+    "id": "F-modernisme-mansana-promoters",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 384, field 'noticieshist'."
+  },
+  {
+    "id": "F-modernisme-mansana-gateway-passeig",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 384, field 'noticieshist' (subject: 'Les Cases Raspall')."
+  },
+  {
+    "id": "F-modernisme-barbey-bcin-1997",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/384/proteccions: BCIN, 340-MH-EN, Monument històric, Acord Govern Generalitat, data 31/10/1997, dataPublicacio 26/01/1998. Card 384 is 'CASA BARBEY' (altresnoms: Casa Juli Barbey i Poinsard, Mansana Raspall), so the record identity matches."
+  },
+  {
+    "id": "F-modernisme-iris-bcin-1997",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/17675/proteccions: BCIN, 1964-MH-EN, Monument històric, Acord Govern Generalitat, 31/10/1997, published 26/01/1998. Record identity confirmed via API Card/17675 = 'TORRE IRIS'."
+  },
+  {
+    "id": "F-modernisme-bombonera-bcin-1997",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/17674/proteccions: BCIN, 1963-MH-EN, Monument històric, Acord Govern Generalitat, 31/10/1997, published 26/01/1998. Record identity confirmed via API Card/17674 = 'LA BOMBONERA'."
+  },
+  {
+    "id": "F-modernisme-barraquer-bcin-1997",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/17676/proteccions: BCIN, 1965-MH-EN, Monument històric, Acord Govern Generalitat, 31/10/1997, published 26/01/1998. Record identity confirmed via API Card/17676 = 'CASA BARRAQUER'."
+  },
+  {
+    "id": "F-modernisme-mansana-dates-salvador",
+    "verified": true,
+    "verifierNote": "No text layer for this block; verified from the rendered image of PDF page 1 (printed p.57), section beside 'Localització': 'Foren construïdes en el període 1910-1913: Casa Barbey (1910-1911), la Torre Iris (1911), la Bombonera (1911) i la casa Barraquer (1913) ... l'únic conjunt d'aquest tipus a Catalunya'."
+  },
+  {
+    "id": "F-modernisme-barraquer-1912-gec",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat entry, section 'El poble de la Garriga' ('Mançana Raspall' sentence)."
+  },
+  {
+    "id": "F-modernisme-barraquer-1913-gec-raspall",
+    "verified": true,
+    "verifierNote": "Found verbatim in the enciclopedia.cat Raspall entry ('la Casa J.Barraquer (1913)'). Note: the GEC 'la Garriga' entry dates Can Barraquer to 1912 (fact F-modernisme-barraquer-1912-gec); both claims accurately report their own entry."
+  },
+  {
+    "id": "F-modernisme-barraquer-1912-1913-ipac",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/17676/autors: Manuel Joaquim Raspall, arquitecte, any_inici 1912, any_fi 1913 (record 17676 = CASA BARRAQUER)."
+  },
+  {
+    "id": "F-modernisme-barbey-for-juli-barbey",
+    "verified": true,
+    "verifierNote": "No text layer for this block; verified from the rendered image of PDF page 1 (printed p.57), 'Fitxa tècnica': 'Obra: Casa per a Juli Barbey'."
+  },
+  {
+    "id": "F-modernisme-barbey-decoration",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 2, Casa Barbey: column-interleaved text but words clearly present: Triadó painted a Sitges beach in the dining room and drew the Sant Jordi on the west façade, executed in mosaic by Lluís Bru; Raspall drew most furniture and lamps."
+  },
+  {
+    "id": "F-modernisme-barbey-verdaguer-hearth",
+    "verified": true,
+    "verifierNote": "PDF page 2 (printed p.58), end of 'Descripció' continuing into the next column; text layer cuts off after 'escut de Catalunya', the rest read from the rendered page image: 'en mosaic, i la inscripció verdagueriana «Dolça Catalunya pàtria del meu cor, quan de tu s'allunya d'enyorança's mor»'."
+  },
+  {
+    "id": "F-modernisme-raspall-stained-glass",
+    "verified": false,
+    "verifierNote": "Found on PDF page 2 (printed p.58), section 'Vitralls'. Oriach workshop and personal design of much of the glass are supported, but the source says Raspall used stained glass 'amb gran profusió de recursos tècnics' (with a great wealth of technical resources), not that he used it lavishly in quantity.",
+    "suggestedClaim": "Raspall used stained glass with a great wealth of technical resources, generally executed by the Oriach workshop in Barcelona, and was one of the few architects who personally designed much of the glass in his buildings."
+  },
+  {
+    "id": "F-modernisme-protection-began-1974",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1: first steps for effective defence of the heritage 'se iniciaron a finales de 1974'."
+  },
+  {
+    "id": "F-modernisme-mansana-threat-1975",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1: the Colegio began steps to protect the Mansana Raspall (Barbey, Iris, Bombonera, Barraquer); danger of demolition of one tower or construction of another beside them made it urgent."
+  },
+  {
+    "id": "F-modernisme-mansana-incoacio-1975",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 4: 'En el momento de corregir pruebas, la Dirección General del Patrimonio Arquitectónico ha notificado la incoación del expediente de declaración monumental'."
+  },
+  {
+    "id": "F-modernisme-mansana-unique-same-architect",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1: 'única existente en la que la totalidad de edificios son obra del mismo arquitecto'."
+  },
+  {
+    "id": "F-modernisme-furriols-puig-cadafalch",
+    "verified": true,
+    "verifierNote": "Found verbatim in invarquit API Card 28874 ('CASA AGUSTÍ FURRIOLS', c/ Carrerada 1), field 'noticieshist'."
+  },
+  {
+    "id": "F-modernisme-furriols-1902-1903",
+    "verified": true,
+    "verifierNote": "invarquit API Inventary/28874/autors: Josep PUIG I CADAFALCH, Arquitecte, any_inici 1902, any_fi 1903."
+  },
+  {
+    "id": "F-modernisme-modernista-architects-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 11: modernisme represented by Puig i Cadafalch, Sala i Cortès, Planas i Calvet (buildings) and Vicenç Artigues Albertí (a tower)."
+  },
+  {
+    "id": "F-modernisme-aplec-8-september",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 2: with permission of owner, local landowner Carles de Rosselló, the 8 September aplec had been held for years in the Can Terrés wood."
+  },
+  {
+    "id": "F-modernisme-gelabert-film-1909",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 2: 1909 film report of the festival by Fructuós Gelabert."
+  },
+  {
+    "id": "F-modernisme-narcisa-freixas-tertulies",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 2: tertúlies around Narcisa Freixas, Sabadell composer of children's songs, settled in a house beside the Can Terrés wood."
+  },
+  {
+    "id": "F-modernisme-teatre-first-in-catalonia-1911",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 3: after Laberint d'Horta, Parc Güell and Vallvidrera, not until 1911 at La Garriga was the 'primer' Teatre de la Natura spoken of."
+  },
+  {
+    "id": "F-modernisme-teatre-organisers",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 4: association mainly of summer residents; board chaired by provincial deputy Fèlix Fages i Vila; main promoter Joan Nualart, Barcelona councillor."
+  },
+  {
+    "id": "F-modernisme-teatre-lliga-sponsors",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 4: financial contributors Ildefons Suñol and Juli Barbey, Lliga figures with summer houses in La Garriga."
+  },
+  {
+    "id": "F-modernisme-teatre-1911-1914",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 4: 'Les dues grans representacions del Teatre de la Natura van ser els anys 1911 i 1914'."
+  },
+  {
+    "id": "F-modernisme-teatre-alarma-raspall",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 4: artistic director Salvador Alarma; architect Manuel Joaquim Raspall, member of the organising association, helped with technical infrastructure."
+  },
+  {
+    "id": "F-modernisme-flors-de-cingle-1911",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 6: three-column page whose text layer interleaves columns, but the words are clearly there: 'La primera obra que es va estrenar dins el Teatre de la Natura de la Garriga, l'any 1911, va ser Flors de cingle, d'Ignasi Iglésias'."
+  },
+  {
+    "id": "F-modernisme-flors-de-cingle-audience",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 7: more than 3,500 chairs, some thirty boxes; chronicles say about 6,000 spectators."
+  },
+  {
+    "id": "F-modernisme-special-train-1911-disaster",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 5: 1911 special train to stop at a special platform in the Xambonera wood was a disaster; in 1914 the platform was cancelled and the train ran direct."
+  },
+  {
+    "id": "F-modernisme-gaspar-film-1911",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 8: documentary filmed during Flors de cingle by Josep Gaspar of Manresa, shown the same night at 10 pm at the Palacio de la Ilusión, Barcelona."
+  },
+  {
+    "id": "F-modernisme-viola-dor-30-aug-1914",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 8: 30 Aug 1914 premiere of Apel·les Mestres's La viola d'or, music by Enric Morera, directed by Adrià Gual."
+  },
+  {
+    "id": "F-modernisme-gual-typhus-zalamea-1914",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 8: Gual spent periods in La Garriga, recovering from typhus in 1914; that year filmed El alcalde de Zalamea at the Can Terrés masia."
+  },
+  {
+    "id": "F-modernisme-prat-de-la-riba-1914",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 9: OCR-garbled but clear: 'En aquesta ocasió van assistir a la representació de La viola d'or el governador de Barcelona i el president de la Mancomunitat de Catalunya, Enric Prat de la Riba'."
+  },
+  {
+    "id": "F-modernisme-electric-light-wood-1914",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 6: column-interleaved text layer, words clearly present: 'És de destacar que el 1914, per primera vegada, hi va haver llum elèctrica al bosc'."
+  },
+  {
+    "id": "F-modernisme-teatre-ended-1914",
+    "verified": true,
+    "verifierNote": "Viñas 1997 PDF (Lauro 13), text layer extracted without layout; p. 10: festivals continued to end of the 1920s; Teatre de la Natura ended in 1914."
+  },
+  {
+    "id": "F-modernisme-teatre-1911-1914-cuadernos",
+    "verified": true,
+    "verifierNote": "Cuadernos de Arquitectura 1975 (CDH PDF), PDF p. 1: column-interleaved but clearly present: fiestas modernistes in the 'Bosc de la Naturalesa de Can Tarres', premieres 1911 Flors de Cingle (Iglesias) and 1914 La Viola d'Or (Mestres)."
+  },
+  {
+    "id": "F-modernisme-teatre-naturalesa-1905-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 18: Teatre de la Naturalesa 'en honor a la Mare de Déu del Camí i referenciada el 1905'."
+  },
+  {
+    "id": "F-modernisme-special-train-1913-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 18: 3 Sept 1913 Ferrocarrils del Nord special train, halt in Xambonera wood 100 m from the stage (Blancafort 1975)."
+  },
+  {
+    "id": "F-modernisme-iglesias-dinner-1913-molina",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 18: dinner at the balneari night of 3 Sept 1913, honour to Ignasi Iglésias, tables with Ildefons Suñol and Apel·les Mestres (Blancafort 1976)."
+  },
+  {
+    "id": "F-modernisme-aplec-to-casino-1924",
+    "verified": true,
+    "verifierNote": "Molina 2001 PDF p. 17: 2 Aug 1924 Carlos de Roselló, organiser of the annual Aplec in Can Tarrés wood, incorporates the activity as an initiative of the Casino (Casino minutes 1924)."
+  }
+]

@@ -1,0 +1,864 @@
+[
+ {
+  "id": "F-industry-wine-olive-past",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-vineyards-1858",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 7 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written. Table 1 ('Socioeconomic features of our study area in mid-nineteenth century'), La Garriga column: 504.8 ha (Figaró-Montmany 245.4)."
+ },
+ {
+  "id": "F-industry-hemp-vegetables",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-taxpayers-1852",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 4 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-textiles-furniture-developed",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 5 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-phylloxera-1880s",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 14 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-vines-1956-2pct",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 14 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-phylloxera-near-1900",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-phylloxera-1895-neighbours",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 75 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written. The same sentence says these towns asked for tax relief (condonació de contribucions) because of the harvest losses; claim omits that but states nothing the passage does not."
+ },
+ {
+  "id": "F-industry-phylloxera-garriga-mauri",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 76 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-frost-1956-olives",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written. Text layer interleaves a photo caption between 'van matar' and 'les oliveres'; words otherwise identical."
+ },
+ {
+  "id": "F-industry-trull-tresserras-1972",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-trull-motor-1920s",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-bagulaire",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-bagulaire-trunks",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-tejidos-1885",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 114 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-1905",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 115 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-first-spain",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 115 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-cellar-workshop",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 10 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written. Subject in context is Joan Baptista Blancafort ('la passió compartida de Joan Baptista per la tecnologia...')."
+ },
+ {
+  "id": "F-industry-solfa-1912-building",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 11 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-name",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 11 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-only-own-rolls",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 5 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-35-workers",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 115 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-catalogue-4000",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 114 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-catalogue-8000",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 31 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-end-mauri",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 115 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-end-roquer",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 17 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-solfa-fire-1965",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 17 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-oris-most-important",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 114 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written. Context identifies the mill as Filatures Oris S.A. (Fàbrica Vilanova)."
+ },
+ {
+  "id": "F-industry-oris-88",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 164 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-textile-300-1954",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 165 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-luna-1930",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 165 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-luna-1934-permit",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 165 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-luna-terry",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 165 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-luna-1936-move",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 165 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-canluna-towels",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 7 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-ebenisteria-60",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 165 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-cluster-1956",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 19 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-lorries-planks",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-sati-1961",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/societat/la-textil-sati-sadjudica-els-dos-oferents-i-fara-fora-169-treballadors.html); supports the claim as written."
+ },
+ {
+  "id": "F-industry-wood-1960s-boom",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 11 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-newcomers-furniture-jobs",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 45 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written. Section 'La vida al barri' of the carrer Nord study (1960s-70s newcomers). The relative clause 'on gran part de la població nouvinguda va treballar' can be read as attaching only to the furniture factories; the claim's reading (all three) is plausible but slightly broader."
+ },
+ {
+  "id": "F-industry-agri-decline-gec",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-industry-ebenisteria-1980s",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-industry-fira-moble",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-industry-textile-declined",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-industry-emad-25-years",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://www.granollers.cat/printpdf/noticies/cultura/emad-25-anys-fent-projectes-propera-exposici%C3%B3-lespai-darts-roca-umbert); supports the claim as written."
+ },
+ {
+  "id": "F-industry-setmana-fusta-2005",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/6_El_disseny_de_mobles_reflexions_per_a_una_professio.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-union-20-to-4",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/societat/reportatge-el-moble-de-la-garriga-en-perill-dextincio.html); supports the claim as written."
+ },
+ {
+  "id": "F-industry-union-crisis-quote",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/societat/reportatge-el-moble-de-la-garriga-en-perill-dextincio.html); supports the claim as written."
+ },
+ {
+  "id": "F-industry-wood-crisis-2015",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 17 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-sati-2013-layoffs",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/societat/la-textil-sati-sadjudica-els-dos-oferents-i-fara-fora-169-treballadors.html); supports the claim as written."
+ },
+ {
+  "id": "F-industry-sati-2013-march",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/societat/uns-200-treballadors-de-la-sati-es-manifesten-a-la-garriga-contra-els-169-acomiadaments.html); supports the claim as written."
+ },
+ {
+  "id": "F-industry-sati-site-2022",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/societat/els-terrenys-de-la-sati-a-la-garriga-acolliran-nova-industria.html); supports the claim as written."
+ },
+ {
+  "id": "F-industry-service-shift",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-industry-embotits",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-industry-fira-botifarra",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://lagarriga.cat/media/repository//documents/tramits/comerc/2026/Fira_botifarra/Bases.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-industry-polygons",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-festa-major-3-agost",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-festa-major-1740",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 59 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r1@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-festa-major-1737",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 45 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r1@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-envelat",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 143 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-santa-rita-1892",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 143 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-barri-festes-declined",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 143 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-biggest",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-14c",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-200-years",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 3 (https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-carpets-mid20c",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://parcs.diba.cat/en/web/el-patrimoni-cultural-immaterial-del-montseny/inventari/detall/-/contingut/29193465/festes-fires-i-aplecs-festes-de-corpus); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-organisers",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-carnation",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-guerra-clavells",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-carnations-2008",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-carpets-materials",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-2008-candidate",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-carpets-2015-national",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 7 (https://lagarriga.cat/media/repository/documents/noticies/2022-06/Corpus_lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-2015-29carpets",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 8 (https://www.lagarriga.cat/media/repository/documents/noticies/2015-06/0206151132_garric136.def21.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-enramada",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 8 (https://www.lagarriga.cat/media/repository/documents/noticies/2015-06/0206151132_garric136.def21.pdf); supports the claim as written. El Garric 136: 'Enramada: el dissabte 6 de juny a partir de les 16 hores' (Corpus Sunday 7 June 2015)."
+ },
+ {
+  "id": "F-culture-gegants-1959",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-geganters-1989",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-trobada-2008",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://naciodigital.cat/granollers/cultura/la-garriga-celebra-el-corpus-optant-a-ser-declarada-festa-tradicional-dinteres-nacional.html); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-dances-2015",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://ddd.uab.cat/pub/caplli/2018/202229/Manyosa.pdf); supports the claim as written. Manyosa, La Garriga entry: 'Organització: La Garriga Balla' and 'Totes les danses són ballades pels dansaires de l'associació La Garriga Balla'."
+ },
+ {
+  "id": "F-culture-ball-cintes-amades",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://ddd.uab.cat/pub/caplli/2018/202229/Manyosa.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-corpus-imaginari-cd",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 8 (https://www.lagarriga.cat/media/repository/documents/noticies/2015-06/0206151132_garric136.def21.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-gitanes-1907",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://commons.wikimedia.org/wiki/File:La_Garriga_-_Ball_de_Gitanes_-1907_-_Colla_del_Grans.jpg); supports the claim as written."
+ },
+ {
+  "id": "F-culture-gitanes-carnival",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 143 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-gitanes-2022",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 3 (https://lagarriga.cat/media/repository/documents/noticies/2022-06/Corpus_lagarriga.pdf); supports the claim as written. Passage is the last line of the signatories under the programme text 'La vessant popular i patrimonial del Corpus' (Geganters, Front Diabòlic, La Garriga Balla, Grallarriga, Ball de Nans, Agrupació Sardanista, Ball de Gitanes)."
+ },
+ {
+  "id": "F-culture-sardana-1949",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 143 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-orfeo-1920",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 141 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-pastorets",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 144 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-mauri-museum-1968",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-mauri-bequest",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-mauri-collections",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-mauri-founded-1968",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://lagarriga.cat/media/repository//elgarric/2022/El_Garric_206_novembre_desembre22_laGarriga_entrevista.pdf); supports the claim as written. Profile is in El Garric núm. 205 (set.-oct. 2022) per its own footer, although the source URL filename says 206."
+ },
+ {
+  "id": "F-culture-mauri-founded-1969",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-mauri-holdings",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 9 (https://www.lagarriga.cat/media/repository/imatges/actualitat/programa_corpus_2019_lagarriga-1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-culture-fornells-pla-1993",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/francesc-fornells-i-pla); supports the claim as written."
+ },
+ {
+  "id": "F-culture-refugi-2006",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-puiggracios",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-culture-41-entitats",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 18 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written. Year is the 2015 document's date (present-tense description)."
+ },
+ {
+  "id": "F-culture-immigrants-no-festivals",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 47 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-people-benet-1711",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/benet-de-la-garriga); supports the claim as written."
+ },
+ {
+  "id": "F-people-benet-prefect",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/benet-de-la-garriga); supports the claim as written."
+ },
+ {
+  "id": "F-people-benet-upata",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/benet-de-la-garriga); supports the claim as written."
+ },
+ {
+  "id": "F-people-sancho-1879",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-sancho-i-marraco); supports the claim as written."
+ },
+ {
+  "id": "F-people-sancho-cathedral",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-sancho-i-marraco); supports the claim as written."
+ },
+ {
+  "id": "F-people-aymerich-school",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-people-aymerich-half-century",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 140 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-people-blancafort-1897",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-blancafort-i-de-rossello); supports the claim as written."
+ },
+ {
+  "id": "F-people-blancafort-mompou-1914",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-blancafort-i-de-rossello); supports the claim as written."
+ },
+ {
+  "id": "F-people-blancafort-rolls",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-blancafort-i-de-rossello); supports the claim as written."
+ },
+ {
+  "id": "F-people-blancafort-puiggracios",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/manuel-blancafort-i-de-rossello); supports the claim as written."
+ },
+ {
+  "id": "F-people-ablancafort",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/albert-blancafort-i-paris); supports the claim as written."
+ },
+ {
+  "id": "F-people-ablancafort-rtve",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/albert-blancafort-i-paris); supports the claim as written."
+ },
+ {
+  "id": "F-people-gblancafort",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/gabriel-blancafort-i-paris); supports the claim as written."
+ },
+ {
+  "id": "F-people-gblancafort-134",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/gabriel-blancafort-i-paris); supports the claim as written."
+ },
+ {
+  "id": "F-people-dameson-born",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa); supports the claim as written."
+ },
+ {
+  "id": "F-people-dameson-death-gec",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa); supports the claim as written."
+ },
+ {
+  "id": "F-people-dameson-death-wiki",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://ca.wikipedia.org/wiki/La_Garriga); supports the claim as written."
+ },
+ {
+  "id": "F-people-dameson-nyc-1932",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa); supports the claim as written."
+ },
+ {
+  "id": "F-people-dameson-fill-predilecte",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa); supports the claim as written."
+ },
+ {
+  "id": "F-people-dameson-exile",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/andreu-dameson-i-aspa); supports the claim as written."
+ },
+ {
+  "id": "F-people-mauri-bio",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-mauri-i-serra); supports the claim as written."
+ },
+ {
+  "id": "F-people-mauri-notary",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-mauri-i-serra); supports the claim as written."
+ },
+ {
+  "id": "F-people-mauri-history",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/josep-mauri-i-serra); supports the claim as written."
+ },
+ {
+  "id": "F-people-albo-born",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons); supports the claim as written."
+ },
+ {
+  "id": "F-people-albo-mayor",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons); supports the claim as written."
+ },
+ {
+  "id": "F-people-albo-books",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons); supports the claim as written."
+ },
+ {
+  "id": "F-people-cuspinera",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-cuspinera-i-font); supports the claim as written."
+ },
+ {
+  "id": "F-people-cuspinera-museu",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-cuspinera-i-font); supports the claim as written."
+ },
+ {
+  "id": "F-people-sindreu",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/carles-sindreu-i-pons); supports the claim as written."
+ },
+ {
+  "id": "F-people-benzekry",
+  "verified": false,
+  "verifierNote": "Found verbatim on PDF page 1 (https://lagarriga.cat/media/repository//elgarric/2022/El_Garric_206_novembre_desembre22_laGarriga_entrevista.pdf). Passage found (El Garric profile, opening line: 'va néixer el 1938'). It supports only the birth year; the 120,000-photograph archive is in a later sentence of the same profile (cited separately as F-people-benzekry-archive), not in this passage. Cite both passages or narrow the claim.",
+  "suggestedClaim": "Albert Benzekry i Fortuny was born in 1938."
+ },
+ {
+  "id": "F-people-benzekry-archive",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://lagarriga.cat/media/repository//elgarric/2022/El_Garric_206_novembre_desembre22_laGarriga_entrevista.pdf); supports the claim as written. Profile is in El Garric núm. 205 (set.-oct. 2022) per its own footer, although the source URL filename says 206."
+ },
+ {
+  "id": "F-people-benzekry-illustre",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 1 (https://lagarriga.cat/media/repository//elgarric/2022/El_Garric_206_novembre_desembre22_laGarriga_entrevista.pdf); supports the claim as written. Profile is in El Garric núm. 205 (set.-oct. 2022) per its own footer, although the source URL filename says 206."
+ },
+ {
+  "id": "F-people-budo-gec",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/meritxell-budo-i-pla); supports the claim as written."
+ },
+ {
+  "id": "F-people-budo-2019",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/meritxell-budo-i-pla); supports the claim as written."
+ },
+ {
+  "id": "F-growth-fogs-14c",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-pop-1718-1857",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-village-1000",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 2 (https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-pop-1900-1950",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-pop-doubled-1900-1930",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 8 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2018-05/LA%20SOLFA%20DESDE%20DINS%20web1.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-growth-accelerated-1950s",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-war-8000",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-literacy-1940",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 160 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-literacy-1877",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 161 (https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf); supports the claim as written. Context: 'Segons el cens de la població de l'any 1877 hi havia a la Garriga ...' (layout splits the sentence)."
+ },
+ {
+  "id": "F-growth-series-canluna",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 11 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-pop-1981-8178",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-pop-2013",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 11 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-pop-2025",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-tenfold",
+  "verified": true,
+  "verifierNote": "Found (matches apart from OCR/line-break noise) on PDF page 5 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-andalusia-1960s",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 11 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-valles-from-1960",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 18 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-1975-339pct",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 19 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-reasons-construction-textile",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 19 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-carrer-nord-40pct",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 19 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-carrer-nord-fields",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 24 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-carrer-nord-unpaved",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 23 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-segregated",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 21 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-secretari-name",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 30 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2022-11/LG_INVISIBLE_CARRER_NORD_PROJECTE_DEF.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-secretari-deficiencies",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://ca.wikipedia.org/wiki/La_Garriga); supports the claim as written."
+ },
+ {
+  "id": "F-growth-bypass-1966",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://ca.wikipedia.org/wiki/La_Garriga); supports the claim as written."
+ },
+ {
+  "id": "F-growth-highway-1970s",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 4 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-commuters",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 10 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-wildfire-1994",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 10 (https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/Backwards%20into%20a%20Mediterranean%20env.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-2000-2013-30pct",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 12 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-second-homes-main",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 17 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-foreign-7pct",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 13 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written. The study (dated March 2015) gives no data year for the 7.38%; 'In 2015' is the document's date."
+ },
+ {
+  "id": "F-growth-high-commuting",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 17 (https://lagarriga-prd.diba.cat/media/repository/documents/noticies/2015-03/1103151219_lasniesestrataugiquesusosculturalscanluna-lagarriga.pdf); supports the claim as written."
+ },
+ {
+  "id": "F-growth-urbanitzacions",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-falange-1950s",
+  "verified": true,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/EC-GEC-0029246); supports the claim as written."
+ },
+ {
+  "id": "F-growth-mayor-albo",
+  "verified": false,
+  "verifierNote": "Found verbatim on the page (https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons). Passage found in the GEC entry for Núria Albó ('En 1979-87 fou alcaldessa de la Garriga'), but neither it nor the rest of the entry says she was the first mayor of the democratic period; that qualifier is not supported by this source.",
+  "suggestedClaim": "Núria Albó was mayor of La Garriga from 1979 to 1987."
+ },
+ {
+  "id": "F-growth-mayor-castella-2022",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 2 (https://www.lagarriga.cat/media/repository/documents/noticies/2022-07/Programa_FESTA_MAJOR_La_Garriga_v5_2022_OK.pdf); supports the claim as written. Signature of the mayor's greeting in the 2022 Festa Major programme."
+ },
+ {
+  "id": "F-growth-mayor-budo-2023",
+  "verified": true,
+  "verifierNote": "Found verbatim on PDF page 4 (https://lagarriga-prd.diba.cat/media/repository/elgarric/2023/El_Garric_210_juliol_agost23_laGarriga.pdf); supports the claim as written."
+ }
+]
