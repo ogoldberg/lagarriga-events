@@ -13,6 +13,7 @@ Read `FORMAT.md` at the repository root first. It is the format every event must
 - `date`: `{dateStart, timeStart, dateEnd, timeEnd}` from the feed, in La Garriga time. `otherDates`:
   other dates (with the start time, when the feed gives one) the same page is listed on. Each is its
   own candidate, including another session the same day; draft only `date`.
+- `ongoing: true` means the feed event is already running.
 - `pageText`: the readable text of the event page, links as `text [url]`. `pageError` if it could not be read.
 - `sameDayOnCalendar`: events already on the calendar that day (title, location, source).
 - Submissions only: `revisedOnCalendar`, see "Visitor submissions".
@@ -55,6 +56,8 @@ Times (La Garriga time, no offset):
   `endTime` equals `startTime`. Never guess a duration.
 - All-day: `"allDay": true`, `startTime` = `dateStart` as `YYYY-MM-DD`, `endTime` = the day after the last
   day as `YYYY-MM-DD`. Use all-day for exhibitions and fairs running several days (`dateEnd` after `dateStart`).
+- For an ongoing event, draft it as all-day from the published `dateStart` through `dateEnd` inclusive.
+  Describe it as already running and treat its opening or start date as past in the text.
 
 Title: the event's real name, translated naturally into English, Catalan and Spanish. Keep proper
 names (venues, groups, shows with a title) as they are. Sentence case, not ALL CAPS. No dates in the title.
