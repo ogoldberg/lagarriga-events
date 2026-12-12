@@ -18,6 +18,15 @@ test("duplicate drafts compare normalized titles on the same start date", () => 
   ), false);
   assert.equal(sameEvent(show, draft("Spring Concert | Concert de primavera | Concierto de primavera")), false);
   assert.equal(sameEvent(show, draft(show.summary, "2026-12-13")), false);
+  const at = (summary, location) => ({ summary, location, startTime: "2026-12-13T10:00:00" });
+  assert.equal(sameEvent(
+    at("Christmas Fair | Fira de Nadal | Feria de Navidad", "Santa Eulàlia de Ronçana"),
+    at("Christmas Fair: Photocall | Fira de Nadal: Photocall | Feria de Navidad: Photocall", "Plaça de l'Espolsada, Les Franqueses del Vallès"),
+  ), false);
+  assert.equal(sameEvent(
+    at("Christmas Fair | Fira de Nadal | Feria de Navidad", "Plaça de l'Espolsada, Les Franqueses del Vallès"),
+    at("Christmas Fair: Photocall | Fira de Nadal: Photocall | Feria de Navidad: Photocall", "Les Franqueses del Vallès"),
+  ), true);
 });
 
 const RSS = `<rss><channel>

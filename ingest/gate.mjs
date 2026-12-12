@@ -87,8 +87,11 @@ async function main() {
     const out = [];
     const accepted = new Map();
     for (const cid of Object.keys(published).sort()) {
-      const event = published[cid].event || (await draftOf(dir, cid))?.event;
-      if (event) accepted.set(cid, event);
+      const recorded = published[cid].event;
+      // Records written before locations were saved lack one; take it from the draft.
+      const event = recorded?.location !== undefined ? recorded
+        : { ...recorded, location: (await draftOf(dir, cid))?.event?.location, ...(recorded ? {} : (await draftOf(dir, cid))?.event) };
+      if (event?.summary) accepted.set(cid, event);
     }
     for (const cid of [...cands.keys()].sort()) {
       if (published[cid]) continue;
@@ -110,8 +113,8 @@ async function main() {
     if (!extra) throw new Error("record needs the calendar event id");
     const { why, draft } = await judge(dir, today, cand, id);
     if (why) throw new Error(`${id} was not publishable; nothing recorded`);
-    const { summary, startTime } = draft.event;
-    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime } };
+    const { summary, startTime, location } = draft.event;
+    published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary, startTime, location } };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     console.log(`recorded ${id}`);
     return;

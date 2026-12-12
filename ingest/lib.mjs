@@ -374,6 +374,12 @@ export function checkDraft(ev, cand, today) {
 // Match any corresponding title translation on the same local start date.
 export function sameEvent(a, b) {
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
+  // Same-day events in different places are different events, even when a generic title
+  // ("Christmas Fair") is contained in a longer one. Only when both locations are known.
+  const words = loc => new Set(String(loc ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+    .split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4));
+  const [wa, wb] = [words(a.location), words(b.location)];
+  if (wa.size && wb.size && ![...wa].some(w => wb.has(w))) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
     .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const other = parts(b.summary);
