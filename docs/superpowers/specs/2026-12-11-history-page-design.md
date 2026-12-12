@@ -95,7 +95,7 @@ The owner left the choice to me; A was chosen for those reasons.
 
 - **People in the war chapters:** name only people the town itself publicly commemorates (its memorials, commemorations and published lists presented as remembrance). Everyone else appears only in counts, cited to the town's 2024 list. `facts.json` follows the same rule.
 - **Sources:** online sources only for this version. Print-only works (Joan Garriga on the war, Gesalí and Íñiguez on the Rosanes airfield, Cuspinera on Raspall) are left for a later step, which would need someone to check the actual pages; contacting the town's documentation centre (cdh.lagarriga.cat) is also left for later and would be done in the owner's name, only with their go-ahead. Chapters that depend on those works stay shorter for now.
-- **Corrections:** each chapter has a "report a mistake" link into the corrections feature (see `2026-12-11-corrections-design.md`). A history correction needs a source link and the owner approves it before it goes live.
+- **Corrections:** each chapter has a "report a mistake" link into the corrections feature (see `2026-12-11-corrections-design.md`, in PR #13). A history correction needs a source link and the owner approves it before it goes live.
 
 ## My calls (the owner can override)
 
