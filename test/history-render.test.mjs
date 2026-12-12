@@ -197,8 +197,9 @@ test("without JavaScript all three languages show, labelled", () => {
   }
 });
 
-function runPage(stored, browserLanguage, writeFails = false) {
-  const root = { dataset: {}, lang: "en" };
+function runPage(stored, browserLanguage, writeFails = false, { hash = "", ids = {}, fonts } = {}) {
+  const root = { dataset: {}, lang: "en", style: {} };
+  const userEvents = {};
   const buttons = ["en", "ca", "es"].map((lang) => ({
     dataset: { l: lang },
     setAttribute(name, value) { this[name] = value; },
@@ -215,6 +216,8 @@ function runPage(stored, browserLanguage, writeFails = false) {
     documentElement: root,
     title: titles.en,
     querySelector: (selector) => ({ textContent: titles[selector.match(/"([^"]+)"/)[1]] }),
+    getElementById: (id) => ids[id] ?? null,
+    fonts,
     querySelectorAll: (selector) => ({
       ".langs button": buttons,
       "img[data-alt-en]": [img],
@@ -238,10 +241,16 @@ function runPage(stored, browserLanguage, writeFails = false) {
         saved.push([key, value]);
       },
     },
+    location: { hash },
     window: { posthog },
+    addEventListener(type, callback, options) {
+      (userEvents[type] ||= []).push(callback);
+      assert.equal(options?.passive, true, `${type} listener should be passive`);
+    },
   });
 
-  return { root, buttons, img, saved, captured, document };
+  const userDoes = (type) => (userEvents[type] || []).forEach((callback) => callback({ type }));
+  return { root, buttons, img, saved, captured, document, userEvents, userDoes };
 }
 
 test("page.js sets data-show on load", () => {
@@ -280,6 +289,82 @@ test("blocked storage writes leave the switch working", () => {
   buttons[2].click();
   assert.equal(root.dataset.show, "es");
   assert.equal(img.alt, "Torre de La Doma");
+});
+
+// Deep links: web fonts that arrive after the browser's jump to #anchor reflow the text above it.
+function deferred() {
+  let resolve;
+  const promise = new Promise((r) => { resolve = r; });
+  return { promise, resolve };
+}
+const anchorTarget = () => {
+  const el = { calls: [] };
+  el.scrollIntoView = (options) => el.calls.push(options);
+  return el;
+};
+
+test("a deep link is scrolled to again once the web fonts are ready", async () => {
+  const war = anchorTarget();
+  const ready = deferred();
+  const { root } = runPage("en", "en-US", false, { hash: "#war", ids: { war }, fonts: { ready: ready.promise } });
+  assert.deepEqual(war.calls, [], "must wait for the fonts");
+  assert.equal(root.style.scrollBehavior, "auto", "the browser's own jump to the anchor must not animate");
+  ready.resolve();
+  await ready.promise;
+  await new Promise((r) => setImmediate(r));
+  assert.equal(war.calls.length, 1);
+  assert.deepEqual({ ...war.calls[0] }, { block: "start", behavior: "instant" });
+  assert.equal(root.style.scrollBehavior, "", "smooth scrolling comes back for in-page links");
+});
+
+test("a deep link is left alone once the visitor scrolls or acts", async () => {
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    const war = anchorTarget();
+    const ready = deferred();
+    const page = runPage("en", "en-US", false, { hash: "#war", ids: { war }, fonts: { ready: ready.promise } });
+    assert.ok(page.userEvents[type]?.length, `listens for ${type}`);
+    page.userDoes(type);
+    ready.resolve();
+    await ready.promise;
+    await new Promise((r) => setImmediate(r));
+    assert.deepEqual(war.calls, [], `no jump back after ${type}`);
+    assert.equal(page.root.style.scrollBehavior, "");
+  }
+});
+
+test("no hash, an unknown hash or no font API: nothing to re-scroll", async () => {
+  const war = anchorTarget();
+  const ready = deferred();
+  const pages = [
+    runPage("en", "en-US", false, { hash: "", ids: { war }, fonts: { ready: ready.promise } }),
+    runPage("en", "en-US", false, { hash: "#nowhere", ids: { war }, fonts: { ready: ready.promise } }),
+    runPage("en", "en-US", false, { hash: "#war", ids: { war } }),
+  ];
+  for (const page of pages) assert.equal(page.root.style.scrollBehavior, undefined);
+  ready.resolve();
+  await ready.promise;
+  await new Promise((r) => setImmediate(r));
+  assert.deepEqual(war.calls, []);
+});
+
+test("a percent-encoded hash finds its element", async () => {
+  const el = anchorTarget();
+  const ready = deferred();
+  runPage("en", "en-US", false, { hash: "#guerra%20civil", ids: { "guerra civil": el }, fonts: { ready: ready.promise } });
+  ready.resolve();
+  await ready.promise;
+  await new Promise((r) => setImmediate(r));
+  assert.equal(el.calls.length, 1);
+});
+
+test("the page loads web fonts without a late swap and re-scrolls deep links", () => {
+  const html = render();
+  const fontLinks = [...html.matchAll(/<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)" rel="stylesheet">/g)].map((m) => m[1]);
+  assert.equal(fontLinks.length, 1);
+  assert.match(fontLinks[0], /&amp;display=optional$/, "font-display: optional, so a late font never reflows the page");
+  assert.doesNotMatch(html, /display=swap/);
+  assert.match(html, /document\.fonts\.ready/);
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) assert.ok(html.includes(`"${type}"`), `guard on ${type}`);
 });
 
 test("build refuses invalid content", (t) => {

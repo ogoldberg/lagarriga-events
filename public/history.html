@@ -23,7 +23,7 @@ posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=optional" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#14211d,#eef3ef);--mute:light-dark(#56655f,#a7b6af);--line:light-dark(#e2e8e4,#24342e);--card:light-dark(#f4f7f5,#14221e);--chip:light-dark(#e9f0ec,#1b2b26);--pine:#13392f;--sun:#f2b632;--tag:light-dark(#d9eef4,#1c3a44);--tagink:light-dark(#13485a,#bfe4ee);--link:light-dark(#0f6b55,#7fd6b8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -2383,6 +2383,26 @@ figcaption{margin-top:8px}
         localStorage.setItem(key, to);
       } catch {}
       window.posthog?.capture?.("language_changed", { to, page: "history" });
+    });
+  }
+
+  // A deep link (/history#war) lands where the browser jumped before the web fonts settled the
+  // layout, and the smooth scrolling the page uses for its own links animates that jump towards a
+  // stale position. Jump there instantly, and again once the fonts are ready, unless the visitor has
+  // already scrolled or acted; then give the page its smooth scrolling back.
+  let target = null;
+  try {
+    target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch {}
+  if (target && document.fonts) {
+    let acted = false;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+      addEventListener(type, () => { acted = true; }, { once: true, passive: true });
+    }
+    root.style.scrollBehavior = "auto";
+    document.fonts.ready.then(() => {
+      if (!acted) target.scrollIntoView({ block: "start", behavior: "instant" });
+      root.style.scrollBehavior = "";
     });
   }
 })();

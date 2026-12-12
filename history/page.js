@@ -33,4 +33,24 @@
       window.posthog?.capture?.("language_changed", { to, page: "history" });
     });
   }
+
+  // A deep link (/history#war) lands where the browser jumped before the web fonts settled the
+  // layout, and the smooth scrolling the page uses for its own links animates that jump towards a
+  // stale position. Jump there instantly, and again once the fonts are ready, unless the visitor has
+  // already scrolled or acted; then give the page its smooth scrolling back.
+  let target = null;
+  try {
+    target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch {}
+  if (target && document.fonts) {
+    let acted = false;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+      addEventListener(type, () => { acted = true; }, { once: true, passive: true });
+    }
+    root.style.scrollBehavior = "auto";
+    document.fonts.ready.then(() => {
+      if (!acted) target.scrollIntoView({ block: "start", behavior: "instant" });
+      root.style.scrollBehavior = "";
+    });
+  }
 })();
