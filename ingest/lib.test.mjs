@@ -177,6 +177,33 @@ test("gencatDates resolves days without a month and keeps multiple times on one 
   ]);
 });
 
+test("gencatDates keeps sessions across the year end before a duration note", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "Divendres 25 de desembre: 19 h Dissabte 26 de desembre: 19 h Diumenge 27 de desembre: 18 h Dissabte 9 de gener: 19 h Durada: 120 minuts + mitja part";
+  assert.deepEqual(gencatDates(schedule("2026-12-25", "2027-01-09", horari)), [
+    session("2026-12-25", "19:00"), session("2026-12-26", "19:00"),
+    session("2026-12-27", "18:00"), session("2027-01-09", "19:00"),
+  ]);
+});
+
+test("gencatDates keeps all times on the last day before a duration note", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  const horari = "Dissabte 19: 17 h Diumenge 20: 11 i 17 h Durada aproximada: 2 h i 15 minuts";
+  assert.deepEqual(gencatDates(schedule("2026-12-19", "2026-12-20", horari)), [
+    session("2026-12-19", "17:00"), session("2026-12-20", "11:00"), session("2026-12-20", "17:00"),
+  ]);
+});
+
+test("gencatDates treats a trailing duration starting with a number as a note", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  for (const note of ["2 h i 15 minuts", "2 i 3 h", "19 minuts"]) {
+    const horari = `Dissabte 19: 17 h Diumenge 20: 11 i 17 h ${note}`;
+    assert.deepEqual(gencatDates(schedule("2026-12-19", "2026-12-20", horari)), [
+      session("2026-12-19", "17:00"), session("2026-12-20", "11:00"), session("2026-12-20", "17:00"),
+    ], horari);
+  }
+});
+
 test("gencatDates reads grouped dates without times and accepts Catalan apostrophes", async () => {
   const { gencatDates } = await import("./lib.mjs");
   const horari = "13, 19, 20, 25, 26 i 27 de desembre 1, 3, 6 i 10 de gener";
@@ -203,6 +230,16 @@ test("gencatDates keeps a span when the schedule does not establish sessions for
     "Dissabte 19: 17 h Dilluns 21: 24 h",
   ]) assert.deepEqual(gencatDates(schedule(start, end, horari)), [session(start, null, end)], horari);
   assert.deepEqual(gencatDates(schedule(start, "2027-01-21", "19: 17 h 21 de gener: 19 h")), [session(start, null, "2027-01-21")]);
+});
+
+test("gencatDates keeps a span for invalid day groups and schedules that start with prose", async () => {
+  const { gencatDates } = await import("./lib.mjs");
+  for (const [start, end, horari] of [
+    ["2026-12-26", "2026-12-27", "Dissabte 27: 19 h Diumenge 28: 19 h Durada aproximada: 90 min."],
+    ["2026-12-26", "2026-12-27", "Dissabte: 19 h Dumenge: 19 h"],
+    ["2026-12-11", "2026-12-13", "Passis continuats cada 45 minuts, des de les 17 h fins a les 20 h."],
+    ["2026-12-19", "2026-12-20", "Horari: Dissabte 19: 17 h Diumenge 20: 11 i 17 h"],
+  ]) assert.deepEqual(gencatDates(schedule(start, end, horari)), [session(start, null, end)], horari);
 });
 
 const gencatSource = {

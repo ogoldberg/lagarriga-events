@@ -390,7 +390,7 @@ const GENCAT_TIME = /\d{1,2}(?:[.:]\d{2})?/;
 const GENCAT_TIME_LIST = new RegExp(`^(${GENCAT_TIME.source}(?:(?:${GENCAT_LIST_SEPARATOR.source})${GENCAT_TIME.source})*)\\s+h\\b`, "i");
 const GENCAT_DAY_GROUP = new RegExp(
   `^(?:(${GENCAT_WEEKDAYS.join("|")})\\s+)?(\\d{1,2}(?:(?:${GENCAT_LIST_SEPARATOR.source})\\d{1,2})*)(?!\\d)` +
-  `(?:\\s+(?:de\\s+|d['’])(${GENCAT_MONTHS.join("|")})\\b)?(?:\\s*:)?`, "i",
+  `(?:\\s+(?:de\\s+|d['’])(${GENCAT_MONTHS.join("|")})\\b)?(\\s*:)?`, "i",
 );
 
 function gencatTimes(list) {
@@ -423,13 +423,19 @@ function gencatSessions(horari, start, end) {
   let rest = horari;
   while (rest) {
     const group = rest.match(GENCAT_DAY_GROUP);
-    if (!group) return [];
-    const [, weekday, days, month] = group;
-    rest = rest.slice(group[0].length).trimStart();
-    const timeList = rest.match(GENCAT_TIME_LIST);
+    if (!group) break;
+    const [, weekday, days, month, colon] = group;
+    const afterGroup = rest.slice(group[0].length).trimStart();
+    const timeList = afterGroup.match(GENCAT_TIME_LIST);
+    if (!month && !colon) {
+      // A time-like note can start with the same numbers as a day group.
+      if (/^h\b/i.test(afterGroup)) break;
+      // Bare day numbers can end the schedule or be followed by another group or a time.
+      if (!weekday && afterGroup && !timeList && !GENCAT_DAY_GROUP.test(afterGroup)) break;
+    }
     const times = timeList ? gencatTimes(timeList[1]) : [null];
     if (!times) return [];
-    if (timeList) rest = rest.slice(timeList[0].length).trimStart();
+    rest = timeList ? afterGroup.slice(timeList[0].length).trimStart() : afterGroup;
 
     const dayNumbers = days.split(GENCAT_LIST_SEPARATOR);
     const monthNumber = month ? pad(GENCAT_MONTHS.indexOf(month.toLowerCase()) + 1) : null;

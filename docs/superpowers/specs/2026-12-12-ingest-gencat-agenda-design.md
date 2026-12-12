@@ -60,6 +60,8 @@ right title). Its text includes the description, `Inici`/`Fi` and the full `Hora
      `'`), then an optional `:` and a time list. A day without a month resolves to the single date in [S, E]
      with that day of month; if there is none or more than one, the parse fails. A weekday given before a single
      day number must match that date's weekday, or the parse fails.
+   - After at least one day group, text that does not start a new group (such as `Durada: 120 minuts`)
+     ends the list and is ignored as a note; a day group's numbers are never followed directly by ` h`.
    - The session parse is accepted only when it yields at least two sessions, every date is within [S, E],
      and both S and E are among the dates. Each date gets one session per time in its group (no time: one
      session with `timeStart` null). Sorted by date and time.
