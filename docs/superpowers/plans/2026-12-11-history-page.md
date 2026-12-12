@@ -4,7 +4,7 @@
 
 **Goal:** Publish `/history`, a trilingual (en/ca/es), fully cited history of La Garriga, built from a verified research record.
 
-**Architecture:** The page is generated, not hand-written. Content lives in JSON (`history/content/`: overview, one file per chapter, sources, images), each note pointing at facts in `docs/history/facts.json` that an independent verifier has marked `verified: true`. A validator refuses any content that breaks the citation rules; a renderer turns valid content into one self-contained `public/history.html` (inline CSS/JS), which is committed and checked to be up to date by `npm test`. Part A built the tooling against test fixtures (Codex; merged in PR #7 at `5d9ccdd`). Part A2 (Codex) brings that merged tooling in line with the content model below, which was revised after PR #7: cited per-figure captions and heading claims (Task A4, merged in PR #9 at `1ac9b43`), then claim-free titles and timeline-year validation (Task A5) and all three languages visible without JavaScript (Task A6), which remain. Part B does the research, verification, writing and translation (Claude sub-agents with web access) and ships the page.
+**Architecture:** The page is generated, not hand-written. Content lives in JSON (`history/content/`: overview, one file per chapter, sources, images), each note pointing at facts in `docs/history/facts.json` that an independent verifier has marked `verified: true`. A validator refuses any content that breaks the citation rules; a renderer turns valid content into one self-contained `public/history.html` (inline CSS/JS), which is committed and checked to be up to date by `npm test`. Part A built the tooling against test fixtures (Codex; merged in PR #7 at `5d9ccdd`). Part A2 (Codex) brings that merged tooling in line with the content model below, which was revised after PR #7: cited per-figure captions and heading claims (Task A4, merged in PR #9 at `1ac9b43`), then claim-free titles and timeline-year validation (Task A5, merged in PR #10 at `449c506`) and all three languages visible without JavaScript (Task A6, merged in PR #11 at `ffd7f5c`); Part A2 is complete. Part B does the research, verification, writing and translation (Claude sub-agents with web access) and ships the page.
 
 **Tech Stack:** Node 20+ ESM, `node:test`, no new dependencies. Images resized with macOS `sips`.
 
@@ -37,13 +37,13 @@
 3. A note cited in two paragraphs gets one number and one entry. Test: Task A2 `reuses one number for a repeated note`.
 4. A stored `lge.lang` of `fr`, or a localStorage that throws (Safari private mode), must fall back to the browser language or English without breaking the page. Test: Task A2 `language script survives bad storage`.
 5. Source URLs containing `'`, `%` and `&` (the cdh.lagarriga.cat PDFs) must survive into `href` unchanged except for `&` -> `&amp;`. Test: Task A2 `escapes text and attributes`.
-6. A timeline year changed while its text keeps a valid note, a heading or caption that states a date with only an image credit, or a chapter or overview title that carries a date or a note marker in any language, must fail validation. Tests: Task A5 `timeline year not in a cited fact`, `a title may not carry a claim`; Task A4 (merged in PR #9) `heading with a claim needs a note`, `caption without note or label`.
-7. With JavaScript disabled, all three languages are readable, each block labelled with its language. Test: Task A6 `without JavaScript all three languages show, labelled`.
+6. A timeline year changed while its text keeps a valid note, a heading or caption that states a date with only an image credit, or a chapter or overview title that carries a date or a note marker in any language, must fail validation. Tests: Task A5 (merged in PR #10) `timeline year not in a cited fact`, `a title may not carry a claim`; Task A4 (merged in PR #9) `heading with a claim needs a note`, `caption without note or label`.
+7. With JavaScript disabled, all three languages are readable, each block labelled with its language. Test: Task A6 (merged in PR #11) `without JavaScript all three languages show, labelled`.
 8. A caption that states a fact is cited where it appears: the caption lives on the figure block, its notes are numbered in block order, and `images.json` carries no caption. Tests: Task A4 (merged in PR #9) `image caption outside the chapter is refused`, `heading and caption notes`.
 
 ---
 
-## Content model (decided here; Tasks A1 and A2 implemented its first version in PR #7, Task A4 the per-figure captions, heading claims and labels in PR #9; Tasks A5 and A6 implement the rest)
+## Content model (decided here; Tasks A1 and A2 implemented its first version in PR #7, Task A4 the per-figure captions, heading claims and labels in PR #9, Task A5 the claim-free titles and timeline-year check in PR #10, Task A6 the no-JavaScript rendering in PR #11)
 
 `docs/history/facts.json`: array of
 ```json
@@ -85,7 +85,7 @@ Inline markup: `{key}` is a note marker (key `[a-z0-9]+`); `*text*` is italics (
 
 ## Part A: tooling (Codex) -- merged in PR #7 (`5d9ccdd`)
 
-Status: Tasks A1 to A3 are merged (PR #7), and so is Part A2's Task A4 (PR #9, `1ac9b43`). The A1 and A2 text below states the target behaviour, revised after PR #7. Current merged code, after PR #9: captions live on the figure block (`caption` optional; with notes, the same non-empty marker set in every language, or `label: true` on the block, which then allows no digit and no marker in any language); an h3 follows the same rule; a `caption` key in `images.json` is an error; the renderer takes the caption from the block, numbers h3 and caption notes in block position, renders a figure without a caption with its credit only, and lists used images in the credits with their alt text. These parts are **not** in the merged code and remain in Part A2: the A1 tests `a title may not carry a claim` and `timeline year not in a cited fact` (Task A5; the merged validator checks titles and timeline years only for presence), and the A2 rule and test `without JavaScript all three languages show, labelled` (Task A6; the merged renderer still emits `<html lang="en" data-show="en">`).
+Status: Tasks A1 to A3 are merged (PR #7), and so is all of Part A2: Task A4 (PR #9, `1ac9b43`), Task A5 (PR #10, `449c506`) and Task A6 (PR #11, `ffd7f5c`). The A1 and A2 text below states the target behaviour, revised after PR #7. Current merged code, after PR #9: captions live on the figure block (`caption` optional; with notes, the same non-empty marker set in every language, or `label: true` on the block, which then allows no digit and no marker in any language); an h3 follows the same rule; a `caption` key in `images.json` is an error; the renderer takes the caption from the block, numbers h3 and caption notes in block position, renders a figure without a caption with its credit only, and lists used images in the credits with their alt text. Since then the A1 tests `a title may not carry a claim` and `timeline year not in a cited fact` are merged too (Task A5, PR #10), and so are the A2 rule and test `without JavaScript all three languages show, labelled` (Task A6, PR #11: the renderer emits `<html lang="en">` with no `data-show`).
 
 ### Task A1: Content loader and validator
 
@@ -192,7 +192,7 @@ Rendering decisions:
 
 ## Part A2: tooling follow-up to PR #7 (Codex; prerequisite for Part B)
 
-Each task is one PR against main with its tests; Part B starts only after all three are merged. Task A4 is merged (PR #9, `1ac9b43`), without the title rule it was first planned with, which moved to Task A5; Tasks A5 and A6 are the remaining tooling prerequisites. They touch the merged files `history/lib/validate.mjs`, `history/lib/render.mjs`, `history/page.css`, `history/page.js`, the fixtures in `test/fixtures/history/` and the tests `test/history-validate.test.mjs` and `test/history-render.test.mjs`. Run the remaining ones in order (A5, then A6): they edit the same files.
+Each task is one PR against main with its tests; Part B starts only after all three are merged, and all three are: Task A4 (PR #9, `1ac9b43`), without the title rule it was first planned with, which moved to Task A5; Task A5 (PR #10, `449c506`); Task A6 (PR #11, `ffd7f5c`). No tooling prerequisite remains; the next step is Part B.
 
 ### Task A4: Cited per-figure captions and heading claims (merged in PR #9, `1ac9b43`)
 
@@ -215,7 +215,9 @@ Done; kept as the record of what PR #9 implemented. The title rule first planned
 - [x] **Step 4: Run** `npm test`. Expected: all pass.
 - [x] **Step 5: Commit** `Cite figure captions and headings in the chapter`.
 
-### Task A5: Timeline years validated against cited facts, and claim-free titles
+### Task A5: Timeline years validated against cited facts, and claim-free titles (merged in PR #10, `449c506`)
+
+Done; kept as the record of what PR #10 implemented.
 
 **Files:**
 - Modify: `history/lib/validate.mjs`
@@ -225,13 +227,15 @@ Done; kept as the record of what PR #9 implemented. The title rule first planned
 - For each overview timeline entry, after the existing presence check: the `year` string must appear verbatim in the `claim` of at least one fact cited by the notes the entry's text cites (the marker set is the same in every language, so English is used). Otherwise `overview.json timeline <i>: year <year> appears in no cited fact`. An entry whose notes are unknown reports only the unknown-note error, not this one.
 - Titles (moved from Task A4, not in PR #9): after the existing presence check, a chapter's or the overview's `title` with a marker in any language is an error (`<file> title <lang>: a title may not cite a note (marker <key>)`), and so is one with a digit (`<file> title <lang>: contains a digit`); titles are labels (content model, "Claims and citations").
 
-- [ ] **Step 1: Write the failing tests:** `timeline year not in a cited fact` (the fixture's year `1961` changed to `1962`, notes unchanged) -> `/timeline 0.*year 1962.*no cited fact/`; `a timeline year found in any cited fact passes` (an entry citing two notes, the year only in the second note's fact); `a title may not carry a claim` (the war chapter's es title `La Guerra Civil, 1936-1939` -> `/war.*title.*es.*digit/`; its en title with `{a}` -> `/war.*title.*en.*marker/`; the overview's ca title with a digit -> `/overview.*title.*ca.*digit/`); `the fixture set is valid` unchanged.
-- [ ] **Step 2: Run** `node --test test/history-validate.test.mjs`. Expected: the new tests fail.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** `npm test`. Expected: all pass.
-- [ ] **Step 5: Commit** `Check timeline years against the facts they cite and keep titles claim-free`.
+- [x] **Step 1: Write the failing tests:** `timeline year not in a cited fact` (the fixture's year `1961` changed to `1962`, notes unchanged) -> `/timeline 0.*year 1962.*no cited fact/`; `a timeline year found in any cited fact passes` (an entry citing two notes, the year only in the second note's fact); `a title may not carry a claim` (the war chapter's es title `La Guerra Civil, 1936-1939` -> `/war.*title.*es.*digit/`; its en title with `{a}` -> `/war.*title.*en.*marker/`; the overview's ca title with a digit -> `/overview.*title.*ca.*digit/`); `the fixture set is valid` unchanged.
+- [x] **Step 2: Run** `node --test test/history-validate.test.mjs`. Expected: the new tests fail.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** `npm test`. Expected: all pass.
+- [x] **Step 5: Commit** `Check timeline years against the facts they cite and keep titles claim-free`.
 
-### Task A6: All three languages visible without JavaScript
+### Task A6: All three languages visible without JavaScript (merged in PR #11, `ffd7f5c`)
+
+Done; kept as the record of what PR #11 implemented.
 
 **Files:**
 - Modify: `history/lib/render.mjs` (the initial document is `<html lang="en">` with no `data-show`), `history/page.css` (no-JS labels, buttons hidden without JS), `history/page.js` (unchanged behaviour: it sets `data-show` on load)
@@ -239,17 +243,17 @@ Done; kept as the record of what PR #9 implemented. The title rule first planned
 
 **Interfaces:** the "Rendering decisions" rule above on JavaScript: no `data-show` in the generated HTML; the only rules hiding a `[data-lang]` element start with `html[data-show=`; `html:not([data-show]) [data-lang=en]::before { content: "EN" }` (likewise `CA`, `ES`, styled as a small tag); `html:not([data-show]) .langs { display: none }`. Once `page.js` has set `data-show`, only the chosen language shows and the labels are gone.
 
-- [ ] **Step 1: Write the failing tests:** `without JavaScript all three languages show, labelled` (the rendered `<html` tag has no `data-show` attribute; every rule in `page.css` that sets `display: none` on a selector containing `[data-lang` starts with `html[data-show=`; `page.css` has `::before` label rules for `en`, `ca` and `es` scoped to `html:not([data-show])`; the `.langs` buttons are hidden only under `html:not([data-show])`); `page.js sets data-show on load` (in the existing `vm` harness, the fake root gets `data-show` from the stored or browser language). The existing `language script survives bad storage` and `deterministic` tests still pass.
-- [ ] **Step 2: Run** `node --test test/history-render.test.mjs`. Expected: the new tests fail.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** `npm test`. Expected: all pass. Then build the fixture page to a scratch file, open it in a browser with JavaScript disabled and confirm all three languages show, each labelled, and the language buttons are hidden; with JavaScript on, the switch shows one language.
-- [ ] **Step 5: Commit** `Show every language, labelled, when JavaScript is off`.
+- [x] **Step 1: Write the failing tests:** `without JavaScript all three languages show, labelled` (the rendered `<html` tag has no `data-show` attribute; every rule in `page.css` that sets `display: none` on a selector containing `[data-lang` starts with `html[data-show=`; `page.css` has `::before` label rules for `en`, `ca` and `es` scoped to `html:not([data-show])`; the `.langs` buttons are hidden only under `html:not([data-show])`); `page.js sets data-show on load` (in the existing `vm` harness, the fake root gets `data-show` from the stored or browser language). The existing `language script survives bad storage` and `deterministic` tests still pass.
+- [x] **Step 2: Run** `node --test test/history-render.test.mjs`. Expected: the new tests fail.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** `npm test`. Expected: all pass. Then build the fixture page to a scratch file, open it in a browser with JavaScript disabled and confirm all three languages show, each labelled, and the language buttons are hidden; with JavaScript on, the switch shows one language.
+- [x] **Step 5: Commit** `Show every language, labelled, when JavaScript is off`.
 
 ---
 
 ## Part B: content and release (Claude, sequential after Part A2 merges)
 
-**Starts after:** Part A2 is merged (Task A4 in PR #9; Tasks A5 and A6 remaining); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
+**Starts after:** Part A2 is merged (done: Task A4 in PR #9, Task A5 in PR #10, Task A6 in PR #11); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
 
 ### Task B1: Research
 
