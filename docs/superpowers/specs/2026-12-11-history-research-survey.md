@@ -16,7 +16,7 @@ Source tags used repeatedly:
 ### Ch. 1. The valley, the river and the hot water (geography as the start of the story)
 
 1. The Congost river runs through the town from north to south. It was badly polluted for many years and has since been ecologically restored. [CaWiki] para. Treat as Wikipedia-level until confirmed with the CDH study "El riu Congost: ecologia i conservació…" (listed at [CDH]).
-2. The hot springs come out at more than 60 °C. The water is classed as oligometallic, hypothermal and radioactive. [GEC] para.: springs "exceed 60°C at the outlet". The page also says one natural spring rises at the Placeta de Santa Isabel, the rest is drawn from a well, and some homes there used the hot water for winter heating.
+2. The hot springs come out at more than 60 °C. The water is classed as oligometallic, hyperthermal (above 60 °C at the outlet) and radioactive. [GEC] para.: springs "exceed 60°C at the outlet". The page also says one natural spring rises at the Placeta de Santa Isabel, the rest is drawn from a well, and some homes there used the hot water for winter heating.
 3. The thermal water is presented as a defining factor of the town. [GEC] "Les aigües termals són un dels factors determinants de la Garriga".
 4. The Rec Monar is an irrigation channel taken from a weir near the Figaró bridges. It runs mostly underground through the town. [CaWiki] para.
 5. The town tells its own story through water. La Garriga Secreta leaflet (Ajuntament): "L'aigua, en totes les seves formes, ha determinat i condicionat la història i l'evolució de la Garriga". https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf
