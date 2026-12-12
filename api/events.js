@@ -26,7 +26,9 @@ export function withFeedZones(text, fn) {
     for (const vtz of comp.getAllSubcomponents("vtimezone")) {
       const tz = new ICAL.Timezone(vtz);
       if (!tz.tzid) continue;
-      if (!before.has(tz.tzid)) before.set(tz.tzid, ICAL.TimezoneService.has(tz.tzid) ? ICAL.TimezoneService.get(tz.tzid) : null);
+      // get, not has: has reports false before the registry's first use, while get fills it with the
+      // built-ins (UTC, GMT, Z) first, so a feed's own UTC is put back to the built-in, not removed.
+      if (!before.has(tz.tzid)) before.set(tz.tzid, ICAL.TimezoneService.get(tz.tzid) ?? null);
       ICAL.TimezoneService.register(tz);
     }
     const out = fn(comp, new Set(before.keys()));

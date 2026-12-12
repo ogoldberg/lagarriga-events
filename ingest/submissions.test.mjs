@@ -1305,6 +1305,53 @@ test("cleanup keeps a record re-stamped moments ago, so an older parked edit can
   assert.equal(records[0].id, original.id);
 });
 
+// Round 20. The pulled snapshot is past the hold, so done tries its delete; the re-read finds a fresh re-stamp.
+test("cleanup of an aged record keeps a fresh re-stamp it re-reads, so an older parked edit cannot come back", async t => {
+  const { BlobPreconditionFailedError } = await import("@vercel/blob");
+  const { RECEIPT_HOLD_MS } = await import("./lib.mjs");
+  const realNow = Date.now();
+  // The original form was received 11 minutes ago and pulled then (new Date() and Date.now() both).
+  t.mock.timers.enable({ apis: ["Date"], now: realNow - RECEIPT_HOLD_MS - 60_000 });
+  const { shared, send, parked, today: day } = await apiHarness(t);
+  const dir = await runDir(t);
+  t.mock.method(globalThis, "fetch", async () => emptyFeed());
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal((await send("Original title")).status, 200);
+  await pull(dir, 15, store, day);
+  const [original] = shared.records();
+  const pulledEtag = (await json(dir, "candidates.json")).candidates.find(c => c.id === original.id).etag;
+  // Now: an edit B arrives and stalls in BotID; then the visitor sends the original A again, later.
+  t.mock.timers.setTime(realNow);
+  const older = send("Superseded title", true);
+  const releaseOlder = await parked();
+  t.mock.timers.setTime(realNow + 50);
+  assert.equal((await send("Original title")).status, 200);
+  const deletes = [];
+  const del = stubs.del;
+  stubs.del = async (pathname, options) => {
+    const call = { pathname, ifMatch: options?.ifMatch };
+    deletes.push(call);
+    try {
+      return await del(pathname, options);
+    } catch (err) {
+      call.failed = err instanceof BlobPreconditionFailedError;
+      throw err;
+    }
+  };
+  t.mock.timers.setTime(realNow + 100);
+  await writeFile(path.join(dir, "drafts", `${original.id}.json`), JSON.stringify({ id: original.id, decision: "skip", reason: "test" }));
+  assert.equal(await done(dir, store), 0, "the re-stamped record's last receipt is recent, so it stays");
+  assert.deepEqual(deletes, [{ pathname: keyPath(original), ifMatch: pulledEtag, failed: true }],
+    "done tried the delete at the pulled version only, and did not delete the re-read re-stamp");
+  assert.ok(errors.mock.calls.some(call => /sent again less than/.test(call.arguments.join(" "))));
+  releaseOlder();
+  assert.equal((await older).status, 200);
+  const records = shared.records();
+  assert.equal(records.length, 1);
+  assert.equal(records[0].title, "Original title", "the older parked edit must not replace or recreate the later resend");
+  assert.equal(records[0].id, original.id);
+});
+
 test("once the hold has passed, cleanup deletes the record, and an earlier request still in flight is refused, creating nothing", async t => {
   const { RECEIPT_HOLD_MS, SUBMIT_DEADLINE_MS } = await import("./lib.mjs");
   assert.ok(RECEIPT_HOLD_MS > SUBMIT_DEADLINE_MS * 10, "the hold must leave a wide margin past the request deadline");

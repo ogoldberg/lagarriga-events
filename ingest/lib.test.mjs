@@ -521,3 +521,28 @@ test("readCalendar and parseIcalFeed read zones from their own feed and leave th
   assert.equal(own[0].dates[0].timeStart, "18:30");
   assert.equal(ICAL.TimezoneService.has("Europe/Madrid"), false, "parseIcalFeed leaves no zone registered");
 });
+
+// Round 20. A feed that defines its own UTC zone leaves ical.js's built-in UTC alias for later feeds.
+test("parseIcalFeed reads a later feed's TZID=UTC time as UTC after a feed that defined UTC, as in a fresh process", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const lib = new URL("./lib.mjs", import.meta.url).href;
+  const vcal = lines => ["BEGIN:VCALENDAR", "VERSION:2.0", ...lines, "END:VCALENDAR", ""].join("\r\n");
+  const defining = vcal(["BEGIN:VTIMEZONE", "TZID:UTC", "BEGIN:STANDARD", "TZOFFSETFROM:+0000", "TZOFFSETTO:+0000",
+    "TZNAME:UTC", "DTSTART:19700101T000000", "END:STANDARD", "END:VTIMEZONE",
+    "BEGIN:VEVENT", "UID:d", "DTSTART;TZID=UTC:20261214T100000", "SUMMARY:Defined", "END:VEVENT"]);
+  // 18:30 UTC is 19:30 in La Garriga in December.
+  const naming = vcal(["BEGIN:VEVENT", "UID:n", "DTSTART;TZID=UTC:20261215T183000", "SUMMARY:Named", "END:VEVENT"]);
+  const script = `
+    import { parseIcalFeed } from ${JSON.stringify(lib)};
+    const [defining, naming] = JSON.parse(process.argv[1]);
+    const run = text => parseIcalFeed(text, { from: "2026-12-01", to: "2026-12-31" }).map(i => i.dates[0].timeStart);
+    if (process.argv[2] !== "fresh") run(defining);
+    console.log(JSON.stringify(run(naming)));`;
+  const times = mode => {
+    const child = spawnSync(process.execPath, ["--input-type=module", "-e", script, JSON.stringify([defining, naming]), mode], { encoding: "utf8" });
+    assert.equal(child.status, 0, child.stderr);
+    return JSON.parse(child.stdout);
+  };
+  assert.deepEqual(times("fresh"), ["19:30"]);
+  assert.deepEqual(times("warm"), ["19:30"], "a feed's own UTC zone must not remove the built-in alias");
+});

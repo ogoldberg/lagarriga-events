@@ -205,3 +205,29 @@ END:VEVENT`;
   const real = parseIcs(feed([single]), now);
   assert.equal(real[0].start, "2026-12-15T17:30:00.000Z");
 });
+
+// Round 20. ical.js fills its registry (with the built-in UTC alias) lazily, on first use; a feed that
+// defines its own UTC zone must not take that alias away from the feeds a warm process parses after it.
+test("a feed that defines UTC leaves the built-in UTC alias for a later feed, as in a fresh process", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const events = new URL("../api/events.js", import.meta.url).href;
+  const utcZone = ["BEGIN:VTIMEZONE", "TZID:UTC", "BEGIN:STANDARD", "TZOFFSETFROM:+0000", "TZOFFSETTO:+0000",
+    "TZNAME:UTC", "DTSTART:19700101T000000", "END:STANDARD", "END:VTIMEZONE"].join("\r\n");
+  const oneOff = ["BEGIN:VEVENT", "UID:once@test", "DTSTART;TZID=UTC:20261213T100000", "SUMMARY:Once", "END:VEVENT"].join("\r\n");
+  const series = ["BEGIN:VEVENT", "UID:named-utc@test", "DTSTART;TZID=UTC:20261212T100000", "DTEND;TZID=UTC:20261212T110000",
+    "RRULE:FREQ=WEEKLY;COUNT=4", "SUMMARY:Named UTC", "END:VEVENT"].join("\r\n");
+  const script = `
+    import { parseIcs } from ${JSON.stringify(events)};
+    const [defining, naming, now] = JSON.parse(process.argv[1]);
+    const run = text => parseIcs(text, new Date(now)).map(e => e.series && e.series.tzid);
+    if (process.argv[2] !== "fresh") run(defining);
+    console.log(JSON.stringify(run(naming)));`;
+  const args = JSON.stringify([bare([utcZone, oneOff]), bare([series]), now.toISOString()]);
+  const zones = mode => {
+    const child = spawnSync(process.execPath, ["--input-type=module", "-e", script, args, mode], { encoding: "utf8" });
+    assert.equal(child.status, 0, child.stderr);
+    return JSON.parse(child.stdout);
+  };
+  assert.deepEqual(zones("fresh"), ["UTC", "UTC", "UTC", "UTC"]);
+  assert.deepEqual(zones("warm"), ["UTC", "UTC", "UTC", "UTC"], "a feed's own UTC zone must not remove the built-in alias");
+});
