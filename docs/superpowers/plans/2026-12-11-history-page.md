@@ -235,7 +235,7 @@ Done; kept as the record of what PR #10 implemented.
 
 ### Task A6: All three languages visible without JavaScript (merged in PR #11, `ffd7f5c`)
 
-Done; kept as the record of what PR #11 implemented.
+Done except the browser check (Step 4b), which was never published with visual evidence; kept as the record of what PR #11 implemented. The source test below reads the HTML and CSS only: Codex's round-8 review of PR #6 added a no-JS rule giving the Catalan text `visibility: hidden` on the PR #11 snapshot and the test still passed, while Chrome showed the Catalan heading hidden. The open follow-up after this task adds the rendered check.
 
 **Files:**
 - Modify: `history/lib/render.mjs` (the initial document is `<html lang="en">` with no `data-show`), `history/page.css` (no-JS labels, buttons hidden without JS), `history/page.js` (unchanged behaviour: it sets `data-show` on load)
@@ -246,14 +246,31 @@ Done; kept as the record of what PR #11 implemented.
 - [x] **Step 1: Write the failing tests:** `without JavaScript all three languages show, labelled` (the rendered `<html` tag has no `data-show` attribute; every rule in `page.css` that sets `display: none` on a selector containing `[data-lang` starts with `html[data-show=`; `page.css` has `::before` label rules for `en`, `ca` and `es` scoped to `html:not([data-show])`; the `.langs` buttons are hidden only under `html:not([data-show])`); `page.js sets data-show on load` (in the existing `vm` harness, the fake root gets `data-show` from the stored or browser language). The existing `language script survives bad storage` and `deterministic` tests still pass.
 - [x] **Step 2: Run** `node --test test/history-render.test.mjs`. Expected: the new tests fail.
 - [x] **Step 3: Implement.**
-- [x] **Step 4: Run** `npm test`. Expected: all pass. Then build the fixture page to a scratch file, open it in a browser with JavaScript disabled and confirm all three languages show, each labelled, and the language buttons are hidden; with JavaScript on, the switch shows one language.
+- [x] **Step 4: Run** `npm test`. Expected: all pass.
+- [ ] **Step 4b:** Build the fixture page to a scratch file, open it in a browser with JavaScript disabled and confirm all three languages show, each labelled, and the language buttons are hidden; with JavaScript on, the switch shows one language. Not done: no screenshot was published on PR #11 or PR #6. Done by the follow-up below, with published screenshots.
 - [x] **Step 5: Commit** `Show every language, labelled, when JavaScript is off`.
+
+### Task A6 follow-up: rendered visibility in a browser, and no flash before page.js (open)
+
+<!-- gh-issue: 12 -->
+One item for both, since both concern what the page shows before or without `page.js`. GitHub issue #12: `page.js` runs at the end of the body, so on a slow load a visitor with JavaScript can briefly see all three languages before it narrows to one.
+
+**Files:**
+- Modify: `history/lib/render.mjs` (a small inline script in `<head>` that sets `data-show` from the stored or browser language before first paint, with the same storage guard as `page.js`; `page.js` keeps its behaviour), `package.json` (a pinned browser-driver dev dependency and a `test:browser` script, kept out of `npm test`)
+- Create: `test/history-browser.test.mjs`
+- Test: `test/history-render.test.mjs`, `test/history-browser.test.mjs`
+
+- [ ] **Step 1: Write the failing tests:** in `history-render.test.mjs`, `the head script sets data-show before page.js` (run the inline head script in the existing `vm` harness: the fake root gets `data-show` from the stored or browser language, and bad storage does not throw). In `history-browser.test.mjs`, run against the fixture page built to a scratch file in headless Chrome: `without JavaScript all three languages are visible, labelled` (JavaScript disabled for the page: for every chapter heading and paragraph in each of `en`, `ca` and `es`, `getComputedStyle` gives a `display` other than `none`, a `visibility` of `visible` and an `opacity` above 0, the element has a non-empty bounding box, and its visible text (`innerText`) is non-empty; the `::before` content of each is `"EN"`, `"CA"` or `"ES"` as its language; the `.langs` buttons are not displayed); `with JavaScript only the chosen language is visible` (`page.js` on: only the stored or browser language passes the visibility check and no label shows); `no flash of three languages before page.js` (inline scripts on and the request for `page.js` blocked: the head script alone leaves only the chosen language visible). The test fails, not skips, when no browser is found. Check that the first test fails when a no-JS rule gives the Catalan text `visibility: hidden` (the review's mutation), then restore.
+- [ ] **Step 2: Run** `npm test` and `npm run test:browser`. Expected: the new tests fail.
+- [ ] **Step 3: Implement** the head script.
+- [ ] **Step 4: Run** `npm test` and `npm run test:browser`. Expected: all pass. Take screenshots of the fixture page at 1280 and 390 px with JavaScript off (three labelled languages) and on (one language), and publish them as visual evidence in the PR description; this also completes Task A6 Step 4b.
+- [ ] **Step 5: Commit** `Check rendered language visibility in a browser and set the language before first paint`. The PR closes issue #12.
 
 ---
 
 ## Part B: content and release (Claude, sequential after Part A2 merges)
 
-**Starts after:** Part A2 is merged (done: Task A4 in PR #9, Task A5 in PR #10, Task A6 in PR #11); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
+**Starts after:** Part A2 is merged (done: Task A4 in PR #9, Task A5 in PR #10, Task A6 in PR #11, its browser check open in the Task A6 follow-up, which B6 Step 4 needs merged first); B3 to B6 rely on its figure-caption schema, title and timeline-year checks and no-JS rendering. The steps below are research and writing, run by sub-agents with web access. Each produces files in the repo on branch `feat/history-content`, so each can be reviewed. Chapter ids: `valley`, `before`, `medieval`, `royal`, `spa`, `railway`, `modernisme`, `war`, `memory`, `industry`, `culture`, `people`, `growth` (merging or splitting allowed; the ids then change in the same commit).
 
 ### Task B1: Research
 
