@@ -154,7 +154,7 @@ Source tags used repeatedly:
 Each entry has a birth year and one sourced line.
 1. Manuel Blancafort i de Rosselló (La Garriga 1897 - Barcelona 1987), composer. (GEC, URL in ch. 5.)
 2. Manuel J. Raspall (1877-1937), architect. (Ch. 7.)
-3. Núria Albó i Corrons (La Garriga, 2 July 1930), writer and the first democratic mayor (1979-87). GEC: "En 1979-87 fou alcaldessa de la Garriga." https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons
+3. Núria Albó i Corrons (La Garriga, 2 July 1930), writer, the town's first woman mayor and its first mayor of the democratic period (1979-87). GEC gives the term: "En 1979-87 fou alcaldessa de la Garriga." https://www.enciclopedia.cat/gran-enciclopedia-catalana/nuria-albo-i-corrons . The town council's article on her Persona Il·lustre title (30 March 2023) gives the distinction: "la primera alcaldessa de la Garriga (i primera en democràcia)". https://lagarriga.cat/nuria-albo-garriguenca-illustre
 4. Josep Maurí i Serra (1912-1967), local historian. [CaWiki]
 5. Fra Benet de la Garriga (1711-1783), Ramon Pareras i Noguera (1848-1915), Jaume Oliveras i Brossa (1877-1957) and Josep Sancho i Marraco (1879-1960, organist at Barcelona Cathedral). [CaWiki] list only; each needs its own source.
 6. Jordi Mas Castells (1930-2010), missionary priest in Cameroon, made Illustrious Citizen in 2008. Ester Partegàs (b. 1972), sculptor. English Wikipedia "La Garriga" (citing Lapuerta, *Retrats de Garriguencs Il·lustres*, 2009). https://en.wikipedia.org/wiki/La_Garriga
@@ -172,7 +172,7 @@ Each entry has a birth year and one sourced line.
 
 ## 2. Topics found but not well sourced (gaps)
 
-- **Gothic retable of Sant Esteve at the Doma: completion date and author.** Its 1492 payment is documented (Ch. 3, item 10), so the retable is history, not lore. Still open: when it was finished and who painted it. [CaWiki] says it is "dated 1492", which overstates a payment toward the work. The only dated "Retaule de Sant Esteve Protomàrtir" found in official records is the **Granollers** retable (1495-1500, Vergós workshop, MNAC), Diputació record https://patrimonicultural.diba.cat/print/pdf/node/49980 ; Yeguas links the two through a painter who worked on both. *Catalunya Romànica* does not mention a Doma retable.
+- **Gothic retable of Sant Esteve at the Doma: completion date and author.** Its 1492 payment is documented (Ch. 3, item 10), so the retable is history, not lore; only the "dated 1492" wording below is a candidate for the legends chapter (plan Part L). Still open: when it was finished and who painted it. [CaWiki] says it is "dated 1492", which overstates a payment toward the work. The only dated "Retaule de Sant Esteve Protomàrtir" found in official records is the **Granollers** retable (1495-1500, Vergós workshop, MNAC), Diputació record https://patrimonicultural.diba.cat/print/pdf/node/49980 ; Yeguas links the two through a painter who worked on both. *Catalunya Romànica* does not mention a Doma retable.
 - **The "Barri Rosa":** no source found under that name. Sources use "Illa/Mansana Raspall". A "Balneari Rosa" was not found either. The decrees mention J. Roselló's waters, which might be the source of the confusion.
 - **Republican government presence in La Garriga:** no source found. The government seat search led to Torre Salvans (Matadepera). Do not claim it.
 - **The railway opening date** (exact day in 1875) and any documentary evidence for Eiffel's authorship of the Can Palau bridge (only local tradition found; the CDH study cites none).
