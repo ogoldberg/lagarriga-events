@@ -15,7 +15,8 @@
 //   node ingest/gate.mjs record <runDir> <id> <calendarEventId> <fingerprint>   note that the draft listed
 //                                                  with that fingerprint (the one sent to Calendar) was published
 //                                                  (accepted even after a later pull superseded the candidate);
-//                                                  for a create an earlier run issued, it is recorded in this run
+//                                                  for a create an earlier run issued, it is recorded in this run.
+//                                                  Its ledger entry becomes a receipt (see below)
 //   node ingest/gate.mjs record-failed <runDir> <id> <fingerprint>   note that the Calendar create of the draft
 //                                                  listed with that fingerprint failed: the event is not on the
 //                                                  calendar SETTLE_HOURS or more after it was issued. Earlier it
@@ -44,9 +45,13 @@
 // overwrite each other's copy or loaded version (issued.json.base). It holds every create publish-list issued that has neither receipt, from any run:
 // { "<run>|<id>|<fingerprint>": { run, id, fingerprint, summary, startTime, source, issuedAt, formKey? } }:
 // source is the [meta] source: the gate sent (what the calendar row carries, so a run without the
-// candidate can still find it), issuedAt when publish-list listed it. record and record-failed remove
-// an entry; record-failed only from SETTLE_HOURS after issuedAt, so a late success and a retry never
-// both reach the calendar. RUN.md loads it from and saves it to branch claude/ingest-state
+// candidate can still find it), issuedAt when publish-list listed it. record-failed removes an entry,
+// only from SETTLE_HOURS after issuedAt, so a late success and a retry never both reach the calendar.
+// record turns it into a receipt, the same entry plus { eventId, createdAt }: the create succeeded. A
+// receipt is not an unresolved create; it stays on the shared ledger until the calendar feed shows the
+// event (collect.mjs prunes it, lib.mjs pruneReceipts), so a later run whose feed snapshot does not show
+// the event yet still holds back that occurrence (same source and start) and any same-titled event
+// (sameEvent) instead of listing it again. RUN.md loads it from and saves it to branch claude/ingest-state
 // (skips.sh), so an interrupted run's creates are reconciled before any later run issues anything.
 // One run at a time is the supported model: a run first takes the run lease on claude/ingest-state
 // (skips.sh lock-acquire) and stops if another run holds it. may-send also requires the lease to be this
@@ -86,7 +91,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { checkDraft, createArgs, draftFingerprint, newRunDir, sameEvent, sourceKey, sourceOf } from "./lib.mjs";
+import { checkDraft, createArgs, draftFingerprint, isReceipt, newRunDir, occurrenceOf, sameEvent, sourceKey, sourceOf } from "./lib.mjs";
 
 // A Calendar create issued this long ago has landed or failed for good; before that, an event missing
 // from the calendar may be a create still in flight. Shorter than the daily run interval, so the next
@@ -206,6 +211,8 @@ function validLedger(p, ledger) {
     if (!isObject(e) || !nonEmpty(e.run) || !nonEmpty(e.id) || !nonEmpty(e.fingerprint) || key !== ledgerKey(e.run, e.id, e.fingerprint) ||
         typeof e.summary !== "string" || typeof e.startTime !== "string" || !nonEmpty(e.source) || !isTime(e.issuedAt))
       throw new Error(`${p}: entry ${JSON.stringify(key)} is not { run, id, fingerprint, summary, startTime, source, issuedAt }`);
+    else if (isReceipt(e) && (!isTime(e.createdAt) || !nonEmpty(e.eventId)))
+      throw new Error(`${p}: receipt ${JSON.stringify(key)} has no calendar event id and creation time`);
   return ledger;
 }
 const readLedger = async dir => validLedger(ledgerPath(dir), await readJson(ledgerPath(dir), {}));
@@ -224,16 +231,13 @@ async function savedLedger() {
   }
 }
 
-// One occurrence: a source key and a start time (to the minute; an all-day start is its date).
-const occurrenceOf = (source, startTime) =>
-  nonEmpty(source) && typeof startTime === "string" ? `${sourceKey(source)}|${startTime.slice(0, 16)}` : null;
 const writeLedger = (dir, ledger) => writeFile(ledgerPath(dir), JSON.stringify(ledger, null, 2));
 
-// Every issued create with neither receipt: the ledger's entries, and (should the ledger have lost one)
-// this run's listed versions that are neither recorded nor recorded as failed.
+// Every issued create with neither receipt: the ledger's reservations (not its receipts), and (should the
+// ledger have lost one) this run's listed versions that are neither recorded nor recorded as failed.
 function unresolvedAll(dir, ledger, listed, published) {
   const run = path.basename(dir);
-  const all = new Map(Object.entries(ledger));
+  const all = new Map(Object.entries(ledger).filter(([, e]) => !isReceipt(e)));
   for (const cid of Object.keys(listed)) {
     if (published[cid]) continue;
     for (const [fingerprint, v] of unresolvedOf(listed, cid))
@@ -274,7 +278,7 @@ function issuedCreate(dir, ledger, listed, id, fingerprint) {
   const run = path.basename(dir);
   const sent = isObject(listed) && isObject(listed[id]) ? listed[id][fingerprint] : undefined;
   if (isObject(sent)) return { key: ledgerKey(run, id, fingerprint), sent, here: true };
-  const key = Object.keys(ledger).sort().find(k => ledger[k].id === id && ledger[k].fingerprint === fingerprint);
+  const key = Object.keys(ledger).sort().find(k => !isReceipt(ledger[k]) && ledger[k].id === id && ledger[k].fingerprint === fingerprint);
   return { key, sent: key ? ledger[key] : undefined, here: false };
 }
 
@@ -351,6 +355,19 @@ async function main() {
       }
       if (event) accepted.set(cid, event);
     }
+    // Receipts on the shared ledger: creates recorded by any run, kept until the calendar feed shows them.
+    // An occurrence or same-titled event among them is on the calendar already, even when this run's
+    // feed snapshot does not show it yet.
+    const receipts = new Map(); // "<run>/<id>" -> its receipt
+    for (const e of Object.values(ledger).filter(isReceipt).sort((x, y) => x.run.localeCompare(y.run) || x.id.localeCompare(y.id))) {
+      if (e.run === path.basename(dir) && published[e.id]) continue; // this run's own record: published.json has it
+      const name = `${e.run}/${e.id}`;
+      receipts.set(name, e);
+      const occ = occurrenceOf(e.source, e.startTime);
+      if (occ && !occurrences.has(occ)) occurrences.set(occ, name);
+      if (!accepted.has(name)) accepted.set(name, { summary: e.summary, startTime: e.startTime });
+    }
+    const whereRecorded = other => published[other] ? "recorded in this run" : receipts.has(other) ? "recorded by an earlier run (a receipt on the shared ledger)" : "issued in this list";
     // A submission edited during the run: only the newest version may be published. Refuse a version
     // another candidate revises, and a version whose earlier version this run already published.
     const revisedBy = new Map();
@@ -387,14 +404,14 @@ async function main() {
       }
       const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
       if (duplicate) {
-        console.error(`${cid}: duplicates ${duplicate[0]} in this run`);
+        console.error(`${cid}: duplicates ${duplicate[0]}${receipts.has(duplicate[0]) ? `, ${whereRecorded(duplicate[0])}` : " in this run"}`);
         held[cid] = { duplicates: duplicate[0], fingerprint: draftFingerprint(draft.event) };
         continue;
       }
       const occ = occurrenceOf(sourceOf(draft.event.description), draft.event.startTime);
       if (occ && occurrences.has(occ)) {
         const other = occurrences.get(occ);
-        console.error(`${cid}: not publishable, the same source and start time as ${other}, ${published[other] ? "recorded in this run" : "issued in this list"}`);
+        console.error(`${cid}: not publishable, the same source and start time as ${other}, ${whereRecorded(other)}`);
         held[cid] = { duplicates: other, fingerprint: draftFingerprint(draft.event) };
         continue;
       }
@@ -432,7 +449,12 @@ async function main() {
     published[id] = { eventId: extra, at: new Date().toISOString(), event: { summary: sent.summary, startTime: sent.startTime }, fingerprint,
       ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, ...nonEmpty(sent.source) ? { source: sent.source } : {} };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
-    delete ledger[key];
+    // The reservation becomes a receipt, saved to the shared ledger by the next issued-save: until the
+    // calendar feed shows the event, later runs hold back its occurrence by it.
+    const { run: issuedBy = path.basename(dir), issuedAt = sent.issuedAt } = isObject(ledger[key]) ? ledger[key] : {};
+    ledger[key] = { run: issuedBy, id, fingerprint, summary: sent.summary, startTime: sent.startTime, source: sent.source,
+      issuedAt, ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, eventId: extra, createdAt: published[id].at };
+    validLedger(ledgerPath(dir), ledger);
     await writeLedger(dir, ledger);
     console.log(`recorded ${id}`);
     return;
@@ -444,6 +466,8 @@ async function main() {
     const listedPath = path.join(dir, "listed.json");
     const listed = await readJson(listedPath, {});
     const ledger = await readLedger(dir);
+    const receipt = Object.values(ledger).find(e => isReceipt(e) && e.id === id && e.fingerprint === fingerprint);
+    if (receipt) throw new Error(`${id}: the create with fingerprint ${fingerprint} is recorded as created (calendar event ${receipt.eventId}); nothing recorded`);
     const { key, sent, here } = issuedCreate(dir, ledger, listed, id, fingerprint);
     if (!isObject(sent)) throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
     if (here && published[id]?.fingerprint === fingerprint)
@@ -491,6 +515,7 @@ async function main() {
       refuse(err.message);
     }
     const reservation = saved[ledgerKey(run, id, fingerprint)];
+    if (reservation && isReceipt(reservation)) refuse(`it is recorded as created on the saved ledger (calendar event ${reservation.eventId})`);
     if (!reservation) refuse(`this run's reservation for it is not on the saved ledger (never saved, reconciled since, or the event is reserved by another run)`);
     if (reservation.issuedAt !== sent.issuedAt)
       refuse(`the reservation on the saved ledger (issued ${reservation.issuedAt}) is not the one this list issued (${sent.issuedAt})`);

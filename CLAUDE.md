@@ -47,6 +47,11 @@ adds town-hall events and approved visitor submissions to that calendar.
   refused if the branch moved since `issued-load`; each create needs `gate.mjs may-send` first (this run's
   reservation on the saved ledger, within 2 h of issue); `record-failed` only accepts a failure 12 h after issue.
   A candidate with the source and start time of a recorded or listed create is held, whatever its id or title.
+  `record` turns a reservation into a receipt on `issued.json` (eventId, createdAt): later runs treat it as on
+  the calendar (collect and publish-list) until `collect.mjs` sees the event in the feed (or 7 days / its day pass).
+  One run at a time: `skips.sh lock-acquire|lock-check|lock-release RUN` (run lease `run-lock.json` on the same
+  branch, CAS push, 6 h); `save`/`issued-save` write only on top of this run's live lease, and every branch read
+  fetches into a fresh ref (a failed fetch is an error, never a stale copy). Tests use `ingest/fake-git.mjs`.
 
 ## Keep as is
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.

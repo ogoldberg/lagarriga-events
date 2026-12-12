@@ -69,6 +69,9 @@ test("stores only the cleaned submission fields in private Blob", async () => {
   assert.equal(options.access, "private");
   assert.equal(options.contentType, "application/json");
   assert.equal(options.addRandomSuffix, false);
+  // A first create never overwrites: a record another request stored meanwhile is compared, not replaced.
+  assert.equal(options.allowOverwrite, false);
+  assert.equal(options.ifMatch, undefined);
   assert.ok(!data.includes(ip));
 });
 
@@ -156,6 +159,49 @@ test("same-IP retries succeed at capacity and concurrent retries keep a single r
   assert.deepEqual({ ...saved.values().next().value, updatedAt: undefined }, { ...original, updatedAt: undefined });
   assert.deepEqual(await request({}, { headers: { "x-forwarded-for": "203.0.113.29" } }), ok);
   assert.equal(saved.size, 6);
+});
+
+test("two first creates racing with different fields: the first stored keeps its id, the later one revises it", async () => {
+  const saved = memoryStore();
+  const ok = { status: 200, body: { ok: true } };
+  const pathname = `submissions/${ipHash}/${body.idempotencyId}.json`;
+  const storedPut = stubs.put;
+  // Both requests list the queue (no record yet) and reach their first create before either writes.
+  const waiting = [];
+  let bothParked;
+  const parked = new Promise(resolve => { bothParked = resolve; });
+  stubs.put = async (name, data, options) => {
+    if (!options.allowOverwrite) {
+      await new Promise(resolve => { waiting.push({ title: JSON.parse(data).title, resolve }); if (waiting.length === 2) bothParked(); });
+    }
+    return storedPut(name, data, options);
+  };
+  const first = request({ title: "First concert" });
+  await new Promise(resolve => setTimeout(resolve, 5));
+  const second = request({ title: "Second concert" });
+  // Both first creates must reach the store without overwrite permission; fail (not hang) otherwise.
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("both first creates did not reach the store as non-overwriting writes")), 2000).unref());
+  await Promise.race([parked, timeout]);
+  // The earlier request's create lands first; the later request's create finds the record stored.
+  waiting.find(w => w.title === "First concert").resolve();
+  await new Promise(resolve => setTimeout(resolve, 5));
+  const winner = saved.get(pathname);
+  assert.equal(winner.title, "First concert");
+  waiting.find(w => w.title === "Second concert").resolve();
+  assert.deepEqual(await Promise.all([first, second]), [ok, ok]);
+  const creates = calls.filter(call => call[0] === "put" && call[2].allowOverwrite !== true);
+  assert.equal(creates.length, 2);
+  assert.ok(creates.every(call => call[2].allowOverwrite === false), "a first create never allows an overwrite");
+  // The later request went through the conflict path: an edit of the winner (new id, revises it), never
+  // a fresh record replacing it.
+  const stored = saved.get(pathname);
+  assert.equal(stored.title, "Second concert");
+  assert.notEqual(stored.id, winner.id);
+  assert.deepEqual(stored.revises, [winner.id]);
+  assert.equal(stored.receivedAt, winner.receivedAt);
+  const overwrite = calls.filter(call => call[0] === "put" && call[2].allowOverwrite === true);
+  assert.equal(overwrite.length, 1);
+  assert.equal(overwrite[0][2].ifMatch, "v1", "the replacement is conditional on the winner's version");
 });
 
 test("an identical resend keeps the record and advances its order; an edited resend replaces the record, even at the caps", async () => {

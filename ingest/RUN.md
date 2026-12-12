@@ -18,9 +18,14 @@ refused), it exits 1 and this run stops at once, publishing nothing and releasin
 taken for 6 hours, far longer than a run takes; once it has expired, a later run may take it over
 (again by compare-and-swap). Every create is authorized by `gate.mjs may-send`, which re-reads the
 lease and refuses unless it is still this run's with more than the 2-hour send window left, so a run
-that paused past its lease sends nothing. A takeover also moves the branch, so the paused run's next
-`issued-save` is refused. Release the lease at the very end (step 6), and also whenever you stop the
-run early after acquiring it.
+that paused past its lease sends nothing. Every shared write (`issued-save`, `save`) is made only on
+top of a branch commit whose lease is still this run's (the token in `RUN/run-lock.json`, not
+expired), and the push is a compare-and-swap on that commit. **Once this run has lost its lease (any
+`may-send`, `lock-check`, `issued-save` or `save` says the lease is held by another run, expired, or
+held by no run), the run stops: no more creates and no more shared writes.** Report it and end; do not
+release. Every read of the branch fetches it afresh; if the fetch fails, the command fails (it never
+reads an older local copy), and you treat that as a refusal. Release the lease at the very end
+(step 6), and also whenever you stop the run early for another reason after acquiring it.
 
 What remains: a run paused between its last lease check (`may-send`) and the `create_event` call for
 longer than the send window could still create an event after another run took the lease over. That
@@ -51,11 +56,16 @@ that branch does not exist yet. `issued-load` reads the issued ledger from the s
 creates an earlier run issued and never reconciled (for example because it was interrupted).
 `gate.mjs` keeps this run's copy at `RUN/issued.json`; `issued-load` also writes `RUN/issued.json.base`,
 the branch commit it read, and every later `issued-save` is refused if the branch has moved since.
+The issued ledger also holds receipts: creates a run recorded (step 5), kept until the calendar feed
+shows them, so this run does not list them again while its calendar snapshot lags.
 If either fails, stop, release the lease and report the error. Then read the calendar and collect:
 ```
 node ingest/collect.mjs --max 30 --skips RUN/skips.json --out RUN
 ```
-`collect.mjs` reads the calendar, prints a report and writes `RUN/candidates.json`. If it fails, stop,
+`collect.mjs` reads the calendar, prints a report and writes `RUN/candidates.json`. It counts every
+receipt in `RUN/issued.json` as on the calendar, and removes from that file the receipts the calendar
+now shows (and those for a past day or recorded more than 7 days ago); the next `issued-save` stores
+that. If it fails, stop,
 release the lease and report the error: nothing can be added safely. A source with an `error` in the
 report is skipped for this run. Mention it at the end. Then pull the oldest pending submissions:
 
@@ -107,7 +117,8 @@ let a later run look again. Always use this run's RUN, even for an entry an earl
 create an event for an unresolved entry directly: once it is recorded as failed, a later
 `publish-list` issues it again if its draft is still approved.
 If you recorded any, save the ledger: `bash ingest/skips.sh issued-save RUN/issued.json`.
-If that save is refused, stop the publish step (create nothing) and go to step 6.
+If that save is refused, stop the publish step (create nothing) and go to step 6 (or, if it says this
+run does not hold the lease, stop the run: see "One run at a time").
 Then:
 ```
 node ingest/gate.mjs publish-list RUN
@@ -139,7 +150,10 @@ listed), and any draft or review file it could not read (that candidate is not p
 
 When a create succeeds, run
 `node ingest/gate.mjs record RUN <id> <the created event's id> <the entry's fingerprint>`, with the
-fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created. If a create fails, note the error and
+fingerprint from the same entry whose `args` you sent, so the record is of exactly what was created.
+`record` turns the entry's reservation into a receipt (source, start, summary, event id, time); once
+saved, every later run holds back that occurrence (same source and start, or the same event by title)
+until the calendar feed shows it, even if its own calendar snapshot does not show it yet. If a create fails, note the error and
 go on with the next one; do not retry it (the failed call may have created the event after all, and a
 retry would add it twice). Do not run `record-failed` for it in this run: an error does not prove that
 no event was created, so the entry stays unresolved and a run at least
@@ -150,7 +164,7 @@ create that succeeded, save the ledger again:
 bash ingest/skips.sh issued-save RUN/issued.json
 ```
 If that fails, say so in the report: the next run will find these creates unresolved and reconcile
-them against the calendar. If the publish step was interrupted (or you are not sure every create was
+them against the calendar (it records each one it finds, which makes its receipt). If the publish step was interrupted (or you are not sure every create was
 recorded), reconcile as at the start of this step before anything else.
 
 ## 6. Process submissions, remember skips and report
@@ -180,10 +194,11 @@ Then save the drafter's permanent skips so later runs don't redo them:
 bash ingest/skips.sh save RUN/new-skips.json
 ```
 It merges the new skips into the saved ledger and pushes one commit to `claude/ingest-state` without
-checking anything out. If it fails (for example the push is refused), say so in the report; the run's
-events are added either way.
+checking anything out, only while this run holds the lease. If it fails (for example the push is
+refused), say so in the report; the run's events are added either way. If it fails because this run
+no longer holds the lease, do not release (step below): end with the report.
 
-Finally release the lease:
+Finally release the lease (unless the run lost it):
 ```
 bash ingest/skips.sh lock-release RUN
 ```

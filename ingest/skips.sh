@@ -3,11 +3,13 @@
 # the issued-create ledger (issued.json, see gate.mjs: Calendar creates issued and not yet reconciled).
 #
 #   bash ingest/skips.sh load <out.json>          write the saved skip ledger to out.json ({} when the branch does not exist yet)
-#   bash ingest/skips.sh save <new-skips.json>    merge new skips into the skip ledger and push one commit
+#   bash ingest/skips.sh save <RUN/new-skips.json>  merge new skips into the skip ledger and push one commit, only
+#                                                 while the branch holds the lease of RUN (the file's directory)
 #   bash ingest/skips.sh issued-load <out.json>   write the saved issued ledger to out.json ({} when there is none yet)
 #                                                 and the branch commit it was read from to out.json.base
-#   bash ingest/skips.sh issued-save <issued.json>  replace the saved issued ledger with this file and push one commit,
-#                                                 only if the branch is still at the commit in issued.json.base
+#   bash ingest/skips.sh issued-save <RUN/issued.json>  replace the saved issued ledger with this file and push one
+#                                                 commit, only if the branch is still at the commit in issued.json.base
+#                                                 and that commit holds the lease of RUN (the file's directory)
 #   bash ingest/skips.sh lock-acquire <RUN>       take the run lease (run-lock.json) for run directory RUN; exit 1 when
 #                                                 another run holds a live lease or the push is refused
 #   bash ingest/skips.sh lock-check <RUN> [secs]  exit 0 only if the saved lease is still RUN's and has more than secs
@@ -19,8 +21,9 @@
 # on success) also holds. lock-acquire pushes it as a compare-and-swap (the parent is the commit it read
 # and the push is never forced), so of two runs acquiring at once only one succeeds. A lease past its
 # expiresAt (LEASE_HOURS after it was taken) may be taken over the same way. Every other command keeps
-# the lease as it is on the branch, and a takeover moves the branch, so a run that lost its lease can no
-# longer issued-save (its loaded version is stale).
+# the lease as it is on the branch. save and issued-save write only on top of a commit whose run-lock.json
+# is this run's (its token in RUN/run-lock.json, not expired): a run that lost its lease (taken over, or
+# released) makes no more shared writes, even when it loaded the ledger after the takeover.
 #
 # Each run loads the issued ledger into its own run directory (RUN/issued.json, with RUN/issued.json.base),
 # so two runs sharing a checkout never overwrite each other's copy or loaded version.
@@ -29,25 +32,39 @@
 # worker saved, skips included). The pushed commit's parent is the loaded commit and the push is never
 # forced, so a save racing another is refused by the remote too. After a save, .base names the new commit.
 # Each commit carries both files; saving one keeps the other as it is on the branch.
-# Works in any clone (shallow, single-branch): it fetches the branch to an explicit ref and never
-# checks anything out. A failed fetch is an error, not an empty ledger. Exit 0 on success.
+# Works in any clone (shallow, single-branch): every read fetches the branch into a new ref of its own and
+# reads the commit that fetch brought, never a ref an earlier command left behind, and it never checks
+# anything out. A failed fetch is an error (exit non-zero, nothing read or written), not an empty ledger or
+# an old copy. Exit 0 on success.
 set -euo pipefail
 
 REMOTE=${SKIPS_REMOTE:-origin}
 BRANCH=claude/ingest-state
-REF=refs/ingest-state/skips
 LOCK=run-lock.json
 # Far longer than a daily run takes; gate.mjs may-send needs more than its send window left.
 LEASE_HOURS=6
 
-# Prints the remote branch's commit after fetching it to $REF, or nothing when the branch does not exist.
+# Prints the remote branch's commit, or nothing when the branch does not exist; returns non-zero when the
+# remote cannot be read. It runs inside $(...), where errexit is off, so every step checks its own status.
+# The fetch goes to a new ref used only by this call, so what it prints is the commit this fetch brought:
+# a failed fetch can never fall back to a commit an earlier fetch left in a shared ref.
 fetch_state() {
-  local code=0
+  local code=0 ref commit
   git ls-remote --exit-code --heads "$REMOTE" "refs/heads/$BRANCH" >/dev/null || code=$?
   if [ "$code" = 2 ]; then return 0; fi
-  if [ "$code" != 0 ]; then echo "skips.sh: cannot reach $REMOTE (git ls-remote exit $code)" >&2; return 1; fi
-  git fetch --quiet --no-tags "$REMOTE" "+refs/heads/$BRANCH:$REF" >&2
-  git rev-parse "$REF"
+  if [ "$code" != 0 ]; then echo "skips.sh: cannot reach $REMOTE (git ls-remote exit $code); nothing read" >&2; return 1; fi
+  ref="refs/ingest-state/fetch-$$-$RANDOM$RANDOM"
+  code=0
+  git fetch --quiet --no-tags "$REMOTE" "+refs/heads/$BRANCH:$ref" >&2 || code=$?
+  if [ "$code" != 0 ]; then
+    git update-ref -d "$ref" 2>/dev/null || true
+    echo "skips.sh: cannot fetch $BRANCH from $REMOTE (git fetch exit $code); nothing read" >&2
+    return 1
+  fi
+  commit=$(git rev-parse --verify --quiet "$ref^{commit}") || commit=''
+  git update-ref -d "$ref" 2>/dev/null || true
+  if [ -z "$commit" ]; then echo "skips.sh: the fetch of $BRANCH brought no commit; nothing read" >&2; return 1; fi
+  echo "$commit"
 }
 
 # Writes file $2 of commit $1 to $3, or {} when there is no commit or it has no such file.
@@ -91,6 +108,18 @@ lease_is_mine() {
     console.error(`skips.sh: the lease is this run'"'"'s until ${s.expiresAt}`);' "$1" "$2" "$3"
 }
 
+# Exits 1 unless commit $1 holds the lease of the run whose directory holds file $2 (RUN/run-lock.json):
+# a save is written only on top of this run's own live lease.
+require_lease() {
+  local run_dir
+  run_dir=$(dirname "$2")
+  [ -s "$run_dir/$LOCK" ] || { echo "skips.sh: $run_dir holds no lease (run lock-acquire first); nothing saved" >&2; exit 1; }
+  if ! lease_is_mine "$(lease_of "$1")" "$run_dir/$LOCK" 0; then
+    echo "skips.sh: this run does not hold the lease; nothing saved. The run makes no more shared writes." >&2
+    exit 1
+  fi
+}
+
 cmd=${1:-}
 file=${2:-}
 [ -n "$cmd" ] && [ -n "$file" ] || { echo "usage: skips.sh load|issued-load <out.json> | save <new-skips.json> | issued-save <issued.json> | lock-acquire|lock-check|lock-release <RUN>" >&2; exit 2; }
@@ -104,6 +133,7 @@ case "$cmd" in
     ;;
   save)
     parent=$(fetch_state)
+    require_lease "$parent" "$file"
     old=$(mktemp)
     state_file "$parent" skips.json "$old"
     merged=$(mktemp)
@@ -117,14 +147,17 @@ case "$cmd" in
     if [ "$added" = 0 ] && [ -n "$parent" ]; then echo "skips.sh: no new skips"; exit 0; fi
     issued=$(mktemp)
     state_file "$parent" issued.json "$issued"
-    push_state "$parent" "$merged" "$issued" "$(lease_of "$parent")" "Ingest skips $(date +%F): $added new"
+    if ! push_state "$parent" "$merged" "$issued" "$(lease_of "$parent")" "Ingest skips $(date +%F): $added new"; then
+      echo "skips.sh: the push was refused ($BRANCH changed meanwhile); nothing saved" >&2
+      exit 1
+    fi
     echo "skips.sh: saved $added new skips"
     ;;
   issued-load)
     commit=$(fetch_state)
     state_file "$commit" issued.json "$file"
     echo "${commit:-none}" > "$file.base"
-    node -e 'const n=Object.keys(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))).length;console.error(`skips.sh: ${n} unresolved issued creates loaded`)' "$file"
+    node -e 'const v=Object.values(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")));const r=v.filter(e=>e&&e.createdAt!==undefined).length;console.error(`skips.sh: ${v.length-r} unresolved issued creates and ${r} receipts loaded`)' "$file"
     ;;
   issued-save)
     n=$(node -e 'const v=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(!v||typeof v!=="object"||Array.isArray(v))throw new Error("not a JSON object");console.log(Object.keys(v).length)' "$file")
@@ -136,14 +169,18 @@ case "$cmd" in
       echo "skips.sh: another run saved in between. Create nothing from this list; a later run loads the new ledger." >&2
       exit 1
     fi
+    require_lease "$parent" "$file"
     old=$(mktemp)
     state_file "$parent" issued.json "$old"
     if [ -n "$parent" ] && cmp -s "$old" "$file"; then echo "skips.sh: issued ledger unchanged"; exit 0; fi
     skips=$(mktemp)
     state_file "$parent" skips.json "$skips"
-    push_state "$parent" "$skips" "$file" "$(lease_of "$parent")" "Ingest issued $(date +%F): $n unresolved"
+    if ! push_state "$parent" "$skips" "$file" "$(lease_of "$parent")" "Ingest issued $(date +%F): $n entries"; then
+      echo "skips.sh: the push was refused ($BRANCH moved since issued-load); nothing saved. Create nothing from this list." >&2
+      exit 1
+    fi
     echo "$pushed" > "$file.base"
-    echo "skips.sh: saved the issued ledger ($n unresolved)"
+    echo "skips.sh: saved the issued ledger ($n entries)"
     ;;
   lock-acquire)
     [ -d "$file" ] || { echo "skips.sh: run directory $file does not exist" >&2; exit 2; }

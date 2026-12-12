@@ -103,6 +103,13 @@ export async function readCalendar(today, options) {
     if (!byDay.has(day)) byDay.set(day, []);
     byDay.get(day).push({ title: e.title, location: e.location, source: src });
   }
+  // occurrences: occurrenceOf(source, local start) of every event, the listing's expanded repeats and each
+  // event's own first start, so pruneReceipts can tell a recorded create the feed now shows.
+  const occurrences = new Set();
+  for (const e of existing) {
+    const occ = occurrenceOf(sourceOf(e.description), e.allDay ? e.start : localStart(new Date(e.start)));
+    if (occ) occurrences.add(occ);
+  }
   // source -> its events on every day, so an edit that moved the date still finds the published version.
   // byForm: the same, by submission form key (formKeyOf), so a copy of the form finds the published one.
   const bySource = new Map();
@@ -114,6 +121,8 @@ export async function readCalendar(today, options) {
     if (!src) continue;
     const day = ev.startDate.isDate ? ev.startDate.toString() : ymd.format(ev.startDate.toJSDate());
     const entry = { day, title: ev.summary || "", location: ev.location || "", source: src };
+    const occ = occurrenceOf(src, ev.startDate.isDate ? day : localStart(ev.startDate.toJSDate()));
+    if (occ) occurrences.add(occ);
     if (!bySource.has(src)) bySource.set(src, []);
     bySource.get(src).push(entry);
     const form = formOf(ev.description || "");
@@ -122,7 +131,55 @@ export async function readCalendar(today, options) {
       byForm.get(form).push(entry);
     }
   }
-  return { existing, known, byDay, bySource, byForm };
+  return { existing, known, byDay, bySource, byForm, occurrences };
+}
+
+const madridDay = new Intl.DateTimeFormat("en-CA", { timeZone: TZ });
+const madridTime = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+// "YYYY-MM-DDTHH:MM" in La Garriga time, the form of a draft's startTime to the minute.
+const localStart = d => `${madridDay.format(d)}T${madridTime.format(d)}`;
+
+// One occurrence: a source key and a start time (to the minute; an all-day start is its date), or null.
+export const occurrenceOf = (source, startTime) =>
+  typeof source === "string" && source.trim() !== "" && typeof startTime === "string" ? `${sourceKey(source)}|${startTime.slice(0, 16)}` : null;
+
+// Receipts on the issued ledger (gate.mjs record): a create that succeeded, kept on the shared ledger
+// until the calendar feed shows it, so a later run whose feed snapshot lags does not list it again.
+// A receipt is pruned once a calendar snapshot holds its occurrence, once its day has passed, or
+// RECEIPT_DAYS after it was recorded, far longer than any feed cache (the public iCal feed and the
+// site's CDN cache are about 15 minutes).
+export const RECEIPT_DAYS = 7;
+export const isReceipt = e => e !== null && typeof e === "object" && e.createdAt !== undefined;
+
+// { ledger, pruned: [{ key, why }] }: the ledger without the receipts that are no longer needed.
+// onCalendar: a Set of occurrenceOf keys (readCalendar's occurrences). Reservations are never touched.
+export function pruneReceipts(ledger, onCalendar, today, now = Date.now()) {
+  const out = {};
+  const pruned = [];
+  for (const [key, e] of Object.entries(ledger)) {
+    const why = !isReceipt(e) ? null
+      : onCalendar.has(occurrenceOf(e.source, e.startTime)) ? "on the calendar"
+      : e.startTime.slice(0, 10) < today ? "its day has passed"
+      : now - Date.parse(e.createdAt) > RECEIPT_DAYS * 864e5 ? `recorded more than ${RECEIPT_DAYS} days ago`
+      : null;
+    if (why) pruned.push({ key, why });
+    else out[key] = e;
+  }
+  return { ledger: out, pruned };
+}
+
+// Adds every receipt with a web source to known (readCalendar's index: sourceKey -> day -> start times),
+// so the collector treats a recorded create as on the calendar before the feed shows it.
+export function addReceiptsToKnown(known, ledger) {
+  for (const e of Object.values(ledger)) {
+    if (!isReceipt(e) || !/^https?:\/\//i.test(e.source || "")) continue;
+    const k = sourceKey(e.source);
+    const day = e.startTime.slice(0, 10);
+    if (!known.has(k)) known.set(k, new Map());
+    if (!known.get(k).has(day)) known.get(k).set(day, new Set());
+    known.get(k).get(day).add(e.startTime.length > 10 ? e.startTime.slice(11, 16) : "all");
+  }
+  return known;
 }
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", ordf: "ª", ordm: "º", euro: "€", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", iexcl: "¡", iquest: "¿" };

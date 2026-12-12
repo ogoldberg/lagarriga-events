@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { draftFingerprint } from "./lib.mjs";
+import { fakeGit } from "./fake-git.mjs";
 
 const GATE = path.join(path.dirname(fileURLToPath(import.meta.url)), "gate.mjs");
 const TODAY = "2026-12-11";
@@ -28,8 +29,8 @@ async function runDir(cases, root, name = "run") {
   const dir = path.join(root ?? await mkdtemp(path.join(tmpdir(), "gate-test-")), name);
   await mkdir(path.join(dir, "drafts"), { recursive: true });
   await mkdir(path.join(dir, "reviews"));
-  // A case's url, when given, is its candidate's source page (default URL_).
-  const candidates = Object.entries(cases).map(([id, c]) => ({ ...cand(id), ...c.url ? { url: c.url } : {} }));
+  // A case's url and date, when given, are its candidate's source page and date (default URL_ and cand's).
+  const candidates = Object.entries(cases).map(([id, c]) => ({ ...cand(id), ...c.url ? { url: c.url } : {}, ...c.date ? { date: c.date } : {} }));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today: TODAY }, candidates }));
   for (const [id, { draft, review }] of Object.entries(cases)) {
     if (draft) await writeFile(path.join(dir, "drafts", `${id}.json`), JSON.stringify({ id, decision: "add", event: draft }));
@@ -94,17 +95,27 @@ test("publish-list emits only approved drafts whose approval matches the current
   const puppet = onPage({ ...event("A puppet show."), summary: "Puppet Show | Espectacle de titelles | Espectáculo de títeres" }, staleUrl);
   const edited = { ...puppet, description: puppet.description.replace("A puppet show.", "A puppet show. Edited after approval.") };
   const rejectedDraft = onPage({ ...ok, summary: "Magic Show | Espectacle de màgia | Espectáculo de magia" }, rejectedUrl);
+  const badFormatUrl = "https://www.ametlla.cat/actualitat/agenda/juggling-show.html";
+  const badFormat = { ...onPage({ ...ok, summary: "Only one part" }, badFormatUrl), startTime: "2026-12-12T19:00:00", endTime: "2026-12-12T19:00:00" };
   const dir = await runDir({
     approved: { draft: ok, review: { verdict: "APPROVE", fingerprint: draftFingerprint(ok) } },
     // Approved before its edit: the approval is for the puppet draft, not the edited one on disk.
     stale: { draft: edited, review: { verdict: "APPROVE", fingerprint: draftFingerprint(puppet) }, url: staleUrl },
     rejected: { draft: rejectedDraft, review: { verdict: "REJECT", fingerprint: draftFingerprint(rejectedDraft), issues: ["wrong"] }, url: rejectedUrl },
     unreviewed: { draft: ok },
-    badFormat: { draft: { ...ok, summary: "Only one part" }, review: { verdict: "APPROVE", fingerprint: draftFingerprint({ ...ok, summary: "Only one part" }) } },
+    // Its own source page and start time, so neither the occurrence nor the title check holds it back:
+    // only the format check (a one-part title) keeps it off the list.
+    badFormat: { draft: badFormat, review: { verdict: "APPROVE", fingerprint: draftFingerprint(badFormat) }, url: badFormatUrl,
+      date: { dateStart: "2026-12-12", timeStart: "19:00", dateEnd: "2026-12-12", timeEnd: "19:00" } },
   });
   try {
+    const check = spawnSync("node", [GATE, "check", dir, "badFormat"], { encoding: "utf8" });
+    assert.equal(check.status, 1, check.stdout);
+    assert.match(check.stdout, /summary/i);
     const out = publishList(dir);
     assert.deepEqual(out.map((o) => o.id), ["approved"]);
+    const summary = execFileSync("node", [GATE, "summary", dir], { encoding: "utf8" });
+    assert.match(summary, /HELD 2026-12-12 L'Ametlla del Vallès: Varietés \(https:\/\/www\.ametlla\.cat\/actualitat\/agenda\/juggling-show\.html\)\n {4}format: /);
     assert.equal(out[0].args.description, ok.description);
     assert.equal(out[0].args.endTime, "2026-12-12T17:01:00");
   } finally {
@@ -590,8 +601,13 @@ async function sharedCheckout() {
   execFileSync("git", ["init", "-q", "--bare", remote]);
   execFileSync("git", ["init", "-q", checkout]);
   const env = { ...process.env, SKIPS_REMOTE: remote, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
-  const sh = (...args) => spawnSync("bash", [SKIPS, ...args], { cwd: checkout, env, encoding: "utf8" });
-  const gate = (...args) => spawnSync("node", [GATE, ...args], { cwd: checkout, env, encoding: "utf8" });
+  // A last argument that is an object is extra env (a fake git on PATH).
+  const spawn = (cmd, pre, args) => {
+    const extra = typeof args.at(-1) === "object" ? args.pop() : {};
+    return spawnSync(cmd, [...pre, ...args], { cwd: checkout, env: { ...env, ...extra }, encoding: "utf8" });
+  };
+  const sh = (...args) => spawn("bash", [SKIPS], args);
+  const gate = (...args) => spawn("node", [GATE], args);
   // Rewrites the run lease saved on the remote (as time passing would), keeping every other file.
   const git = (args, input) => execFileSync("git", args, { cwd: checkout, encoding: "utf8", input,
     env: { ...env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } }).trim();
@@ -852,6 +868,77 @@ test("may-send refuses a reservation that never reached the saved ledger, or who
     const moved = gate("may-send", a, "x", entry.fingerprint);
     assert.equal(moved.status, 1, moved.stderr);
     assert.match(moved.stderr, /not the one this list issued/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Round 16.
+
+test("may-send refuses when the lease or ledger cannot be fetched, never reading a stale local copy", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    const failFetch = { ...await fakeGit(root), FAKE_GIT_FAIL_FETCH: "1" };
+    const refused = gate("may-send", a, "x", entry.fingerprint, failFetch);
+    assert.equal(refused.status, 1, refused.stderr);
+    assert.match(refused.stderr, /do not send/);
+    assert.match(refused.stderr, /fetch/);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a recorded create stays on the shared ledger as a receipt, so the next run does not list that occurrence again", async () => {
+  const ok = event();
+  const { root, work, sh, gate } = await sharedCheckout();
+  try {
+    // Run A publishes x, records it, saves and releases the lease.
+    const a = await runDir({ x: approvedCase(ok) }, work, "A");
+    assert.equal(sh("lock-acquire", a).status, 0);
+    assert.equal(sh("issued-load", path.join(a, "issued.json")).status, 0);
+    const [entry] = JSON.parse(gate("publish-list", a).stdout);
+    assert.equal(sh("issued-save", path.join(a, "issued.json")).status, 0);
+    assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+    assert.equal(gate("record", a, "x", "calendar-x", entry.fingerprint).status, 0);
+    const saved = sh("issued-save", path.join(a, "issued.json"));
+    assert.equal(saved.status, 0, saved.stderr);
+    assert.equal(sh("lock-release", a).status, 0);
+    // Run B starts after A, while the calendar feed does not show the event yet: its collector found the
+    // same occurrence (x), the same source and start under another id with another title (y), and the
+    // same event on another page (z).
+    const otherUrl = "https://www.ametlla.cat/actualitat/agenda/varietes-again.html";
+    const retitled = { ...ok, summary: "Piano Concert | Concert de piano | Concierto de piano" };
+    const otherPage = { ...ok, description: ok.description.replaceAll(URL_, otherUrl) };
+    const b = await runDir({ x: approvedCase(ok), y: approvedCase(retitled), z: { ...approvedCase(otherPage), url: otherUrl } }, work, "B");
+    assert.equal(sh("lock-acquire", b).status, 0);
+    assert.equal(sh("issued-load", path.join(b, "issued.json")).status, 0);
+    const receipt = (await ledgerIn(b))[`A|x|${entry.fingerprint}`];
+    assert.equal(receipt.eventId, "calendar-x");
+    assert.equal(receipt.source, URL_);
+    assert.equal(receipt.startTime, ok.startTime);
+    assert.equal(receipt.summary, ok.summary);
+    assert.ok(Date.now() - Date.parse(receipt.createdAt) < 60e3, receipt.createdAt);
+    // A receipt is not an unresolved create: nothing blocks the list, and nothing is listed.
+    assert.deepEqual(JSON.parse(gate("unresolved", b).stdout), []);
+    const list = gate("publish-list", b);
+    assert.equal(list.status, 0, list.stderr);
+    assert.deepEqual(JSON.parse(list.stdout), []);
+    for (const id of ["x", "y", "z"]) assert.match(list.stderr, new RegExp(`${id}: .*A/x`));
+    const held = JSON.parse(await readFile(path.join(b, "held.json"), "utf8"));
+    assert.deepEqual(Object.keys(held).sort(), ["x", "y", "z"]);
+    // Nothing listed, nothing to send; and the receipt cannot be turned into a failure.
+    assert.equal(gate("may-send", b, "x", entry.fingerprint).status, 1);
+    const failed = gate("record-failed", b, "x", entry.fingerprint);
+    assert.notEqual(failed.status, 0, failed.stdout);
+    assert.ok((await ledgerIn(b))[`A|x|${entry.fingerprint}`].createdAt);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

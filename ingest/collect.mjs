@@ -12,10 +12,15 @@
 // ingest/work; a directory that already holds candidates.json is refused, atomically).
 // Exits 1 if the calendar itself cannot be read, since without it duplicates cannot
 // be ruled out.
+//
+// Receipts on DIR/issued.json (this run's copy of the issued ledger, from `skips.sh issued-load`): a
+// create an earlier run recorded counts as on the calendar even when the feed does not show it yet.
+// Receipts the feed now shows (or past their day or RECEIPT_DAYS old) are pruned from DIR/issued.json;
+// the run's next issued-save stores that.
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar } from "./lib.mjs";
+import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
@@ -46,9 +51,15 @@ async function main() {
   const { sources } = JSON.parse(await readFile(path.join(HERE, "sources.json"), "utf8"));
   const skips = skipsFile ? JSON.parse(await readFile(skipsFile, "utf8")) : {};
 
-  const { existing, known, byDay } = await readCalendar(today);
+  const { existing, known, byDay, occurrences } = await readCalendar(today);
+  const ledgerFile = path.join(outDir, "issued.json");
+  const ledger = JSON.parse(await readFile(ledgerFile, "utf8").catch(err => { if (err.code === "ENOENT") return "{}"; throw err; }));
+  if (ledger === null || typeof ledger !== "object" || Array.isArray(ledger)) throw new Error(`${ledgerFile}: is not a JSON object`);
+  const { ledger: kept, pruned } = pruneReceipts(ledger, occurrences, today);
+  if (pruned.length) await writeFile(ledgerFile, JSON.stringify(kept, null, 2));
+  addReceiptsToKnown(known, kept);
 
-  const report = { today, window: [today, to], calendarEvents: existing.length, sources: [], candidates: 0, skippedKnown: 0, skippedBefore: 0, overCap: 0 };
+  const report = { today, window: [today, to], calendarEvents: existing.length, receiptsPruned: pruned.length, sources: [], candidates: 0, skippedKnown: 0, skippedBefore: 0, overCap: 0 };
   const cands = [];
   const seen = new Set(); // occurrence keys, across all sources: one occurrence may be in two feeds
   const perPage = new Map(); // sourceKey -> occurrences taken this run
