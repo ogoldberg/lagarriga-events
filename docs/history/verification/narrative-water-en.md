@@ -1,4 +1,4 @@
-Checked at: 3bc0abb2d0a4f6a5f9659ce37595ba38fecccfef
+Checked at: e134bec57e6d79c1b3e9af36ab64973f14366563
 Pages: history/water
 Languages: en
 
@@ -300,3 +300,63 @@ history/water parts.json part water note c en
 | water block 36 | en | And what might La Garriga look like if the town owned both? | no assertion | — |
 
 “Pay twice” frames a proposed subsidy as a question. “What if” governs the following “would have to” sentence. The closing questions imagine public spending and ownership. None states a current entitlement, fee, tax, obligation or municipal purchase in La Garriga. One small ambiguity remains in block 36. “Both” follows three options, though the two assets can be inferred as water rights and a stake in the spas.
+
+## Recheck of Where does the water go?
+
+Checked at: e134bec57e6d79c1b3e9af36ab64973f14366563
+
+The independent check covered the following fields since `3bc0abb2d0a4f6a5f9659ce37595ba38fecccfef`. Block numbers in this section start at zero.
+
+```
+history/water parts.json part water block 1 en
+history/water parts.json part water block 31 en
+history/water parts.json part water block 32 en
+history/water parts.json part water block 33 en
+history/water parts.json part water block 34 en
+history/water parts.json part water block 35 en
+history/water parts.json part water block 36 en
+history/water parts.json part water block 37 en
+history/water parts.json part water block 38 en
+history/water parts.json part water block 39 en
+history/water parts.json part water block 40 en
+history/water parts.json part water block 41 en
+history/water parts.json part water block 42 en
+history/water parts.json part water block 8 en
+history/water parts.json part water block 9 en
+history/water parts.json part water note aa en
+history/water parts.json part water note ab en
+history/water parts.json part water note ac en
+history/water parts.json part water note b en
+history/water parts.json part water note c en
+history/water parts.json part water note y en
+history/water parts.json part water note z en
+```
+
+**CLEAN.** All 15 English blocks match the rendered page. All 14 citations lead to the expected numbered notes. Their locators and source links match the seven note records. Each of the ten verified facts is used, and each assertion is supported by its own note.
+
+| Marker | Rendered number | Fact ID | Stated | Citing sentences by block | Supported |
+|---|---|---|---|---|---|
+| `{b}` | 2 | `F-valley-caldes-washhouse` | yes | 1 “In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water.”<br>8 “Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.”<br>40 “You can go there for a bath today.” | yes |
+| `{c}` | 7 | `F-valley-caldes-purchase` | yes | 9 “In 1997 the town council bought a spa, Termas La Salud.”<br>9 “With it came the rights to its thermal water.”<br>40 “The council says those baths were possible because it bought the rights to the thermal water along with the spa.” | yes |
+| `{c}` | 7 | `F-valley-caldes-public-use` | yes | 9 “The council says those rights made the public baths at El Safareig possible.”<br>40 “The council says those baths were possible because it bought the rights to the thermal water along with the spa.” | yes |
+| `{y}` | 29 | `F-valley-pou-reopening` | yes | 32 “Back on carrer Banys, La Garriga’s council reopened the Pou Calent public fountain in June 2026 after replacing the pump.” | yes |
+| `{y}` | 29 | `F-valley-pou-hours` | yes | 32 “The council said the water ran without a break from 9 am to 9 pm every day and could reach 57°C at the spout.” | yes |
+| `{y}` | 29 | `F-valley-pou-temperature` | yes | 32 “The council said the water ran without a break from 9 am to 9 pm every day and could reach 57°C at the spout.” | yes |
+| `{z}` | 30 | `F-valley-pou-grate` | yes | 33 “The plans for carrer Banys in 2017 called for cleaning the fountain’s bronze spout and drain grate.” | yes |
+| `{aa}` | 31 | `F-valley-pou-drainage` | yes | 33 “The plans proposed a combined sewer for the street, but we couldn’t trace the fountain drain in the drawings.” | yes |
+| `{ab}` | 32 | `F-valley-pou-street-washing` | yes | 34 “During the drought in October 2023, La Garriga resumed washing its streets with water drawn from the Pou Calent well.”<br>34 “El Garric didn’t say whether anyone collected it after it came through the spout.” | yes |
+| `{ac}` | 33 | `F-valley-caldes-irrigation` | yes | 35 “In Caldes, they collected surplus hot water from spas and washhouses to irrigate the plots at the Hortes de Baix.” | yes |
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+|---|---|---|---|---|
+| water block 31 h2 | en | Where does the water go? | no assertion | — |
+| water block 33 question | en | Where does the water go from there? | no assertion | — |
+| water block 36 narration | en | Could La Garriga keep the fountain running and recover enough heat from its water to help warm a nearby public building? | no assertion | — |
+| water block 37 h2 | en | Who should pay? | no assertion | — |
+| water block 38 narration | en | If the water belongs to the public, should residents pay twice for a bath — once at the door and again through their taxes to bring down the price of admission? | no assertion | — |
+| water block 39 narration | en | What if the right to profit from the water came with a condition? The spas would have to offer residents a lower price and cover the difference themselves. | no assertion | — |
+| water block 40 question | en | Remember the washhouse in Caldes de Montbui? | no assertion | — |
+| water block 41 narration | en | If La Garriga were to spend public money, what should it buy? A cheaper bath for residents? A lasting right to the water? Or a stake in the spas themselves? | no assertion | — |
+| water block 42 narration | en | And what might La Garriga look like if the town owned both? | no assertion | — |
+
+Block 33 leaves the drain route open. Block 36 asks about feasibility. Blocks 38–39 and 41–42 pose hypothetical arrangements without claiming current ownership, charges or obligations. Block 40 recalls the washhouse identified in blocks 1 and 8.
