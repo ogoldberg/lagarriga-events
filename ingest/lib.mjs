@@ -197,9 +197,9 @@ export function addReceiptsToCalendar({ byDay, bySource, byForm }, ledger) {
   for (const e of Object.values(ledger)) {
     if (!isReceipt(e)) continue;
     const day = e.startTime.slice(0, 10);
-    const entry = { day, title: e.summary, location: "", source: e.source };
+    const entry = { day, title: e.summary, location: e.location ?? "", source: e.source };
     if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push({ title: e.summary, location: "", source: e.source });
+    byDay.get(day).push({ title: e.summary, location: e.location ?? "", source: e.source });
     if (!bySource.has(e.source)) bySource.set(e.source, []);
     bySource.get(e.source).push(entry);
     if (typeof e.formKey === "string" && e.formKey) {
@@ -683,18 +683,16 @@ export function checkDraft(ev, cand, today) {
   return p;
 }
 
-// The distinctive words of a location: 4+ letters, no postcodes, none of the words many venues share.
-const COMMON_PLACE_WORDS = new Set(["valles", "oriental", "occidental", "barcelona", "catalunya", "placa", "carrer",
-  "avinguda", "passeig", "rambla", "cami", "carretera", "ronda", "sala", "centre", "civic", "espai", "local"]);
-const placeWords = location => new Set(String(location ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
-  .split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4 && !/^\d+$/.test(w) && !COMMON_PLACE_WORDS.has(w)));
-// False only when both places are known and clearly differ: they share fewer than half the
-// distinctive words of the shorter one. A town written more or less fully still matches.
-function samePlace(a, b) {
-  const [wa, wb] = [placeWords(a), placeWords(b)];
-  if (!wa.size || !wb.size) return true;
-  const shared = [...wa].filter(w => wb.has(w)).length;
-  return shared >= 0.5 * Math.min(wa.size, wb.size);
+// A town name compared loosely: case, accents and punctuation aside ("Santa Eulàlia de Ronçana" is
+// "santa eulalia de roncana"). The town is the candidate's own (its source's, or the submission's),
+// so two venues in one town never read as two places.
+const townKey = town => String(town ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+  .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+// False only when both towns are known and differ. A record without a town (one written before
+// towns were kept) leaves the titles to decide, as before.
+function sameTown(a, b) {
+  const [ta, tb] = [townKey(a), townKey(b)];
+  return !ta || !tb || ta === tb;
 }
 
 // Match any corresponding title translation on the same local start date. Normalized titles match
@@ -702,12 +700,12 @@ function samePlace(a, b) {
 // the longer one and has at least 3 words and 60% of the longer one's words. A short title alone
 // ("Concert" in "Concert de Nadal") is not enough. Two timed events with different explicit start
 // times are different sessions, whatever their titles; an all-day start (a bare date) has no time.
-// Two events whose places are both known and clearly different are different events too: a
-// generic title ("Christmas Fair") runs in many towns on the same day.
+// Two events whose towns are both known and differ are different events too: a generic title
+// ("Christmas Fair", "Taller infantil") runs in many towns on the same day.
 export function sameEvent(a, b) {
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
   if (a.startTime.length > 10 && b.startTime.length > 10 && a.startTime.slice(11, 16) !== b.startTime.slice(11, 16)) return false;
-  if (!samePlace(a.location, b.location)) return false;
+  if (!sameTown(a.town, b.town)) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
     .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const other = parts(b.summary);

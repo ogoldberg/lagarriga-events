@@ -57,18 +57,22 @@ test("title containment boundaries: at least 3 words, at least 60% of the longer
     draft("Market | Fira de Nadalenc 2026 | Mercado")), false);
 });
 
-test("same-day events in clearly different places are different events, whatever their titles", () => {
-  const at = (summary, location, startTime = "2026-12-13T10:00:00") => ({ summary, location, startTime });
+test("same-day events in different towns are different events, whatever their titles or venues", () => {
+  const at = (summary, town, location = town) => ({ summary, town, location, startTime: "2026-12-13T10:00:00" });
   const fair = "Christmas Fair | Fira de Nadal | Feria de Navidad";
   const photocall = "Christmas Fair: Photocall | Fira de Nadal photocall | Feria de Navidad: photocall";
+  const workshop = "Children's workshop | Taller infantil | Taller infantil";
   // Another town: not a duplicate, though the Catalan title is contained in the other.
-  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, "Plaça de l'Espolsada, Les Franqueses del Vallès")), false);
-  // A shared county word or postcode alone does not make two places the same.
-  assert.equal(sameEvent(at(fair, "Can Muntanyola, 08480 L'Ametlla del Vallès"), at(photocall, "Plaça de l'Espolsada, 08520 Les Franqueses del Vallès")), false);
-  // The same town, written more or less fully: still a duplicate.
-  assert.equal(sameEvent(at(fair, "Plaça de l'Espolsada, Les Franqueses del Vallès"), at(photocall, "Les Franqueses del Vallès")), true);
-  // One place unknown: the titles decide, as before.
-  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, undefined)), true);
+  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, "Les Franqueses del Vallès")), false);
+  // The same venue name in two towns, and two towns that share a first word: different events.
+  assert.equal(sameEvent(at(workshop, "Cardedeu", "Biblioteca Municipal, Cardedeu"), at(workshop, "Granollers", "Biblioteca Municipal, Granollers")), false);
+  assert.equal(sameEvent(at(workshop, "Sant Celoni"), at(workshop, "Sant Antoni de Vilamajor")), false);
+  // The same town, whatever the venue text, accents or case: still a duplicate.
+  assert.equal(sameEvent(at(workshop, "La Garriga", "Teatre de La Garriga, Carrer dels Banys 52, La Garriga"),
+    at(workshop, "la garriga", "Sala Polivalent Can Raspall, La Garriga")), true);
+  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, "Santa Eulalia de Roncana")), true);
+  // One town unknown (a record from before towns were kept): the titles decide, as before.
+  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), { ...at(photocall, undefined), location: "Les Franqueses del Vallès" }), true);
   assert.equal(sameEvent(at(fair, ""), at(photocall, "Les Franqueses del Vallès")), true);
 });
 

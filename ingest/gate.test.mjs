@@ -354,7 +354,7 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
     const recorded = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"))["a-first"];
     assert.equal(recorded.eventId, "created");
     assert.equal(recorded.fingerprint, draftFingerprint(sent));
-    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime, location: sent.location });
+    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime, location: sent.location, town: "L'Ametlla del Vallès" });
   } finally {
     await rm(path.dirname(dir), { recursive: true, force: true });
   }
@@ -927,6 +927,7 @@ test("a recorded create stays on the shared ledger as a receipt, so the next run
     assert.equal(receipt.startTime, ok.startTime);
     assert.equal(receipt.summary, ok.summary);
     assert.equal(receipt.location, ok.location);
+    assert.equal(receipt.town, "L'Ametlla del Vallès");
     assert.ok(Date.now() - Date.parse(receipt.createdAt) < 60e3, receipt.createdAt);
     // A receipt is not an unresolved create: nothing blocks the list, and nothing is listed.
     assert.deepEqual(JSON.parse(gate("unresolved", b).stdout), []);
@@ -1051,6 +1052,31 @@ test("may-send reads the lease and the ledger with a single fetch, and refuses w
   }
 });
 
+test("a receipt from before towns were kept still holds a same-titled event in another town", async () => {
+  const ok = event();
+  const otherUrl = "https://www.lesfranqueses.cat/agenda/varietats-photocall.html";
+  const elsewhere = { ...ok, summary: "Variety Show: Photocall | Espectacle de varietats photocall | Espectáculo de variedades: photocall",
+    location: "Plaça de l'Espolsada, 08520 Les Franqueses del Vallès", description: ok.description.replaceAll(URL_, otherUrl) };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ a: approved(ok) });
+  const root = path.dirname(dir);
+  try {
+    publishList(dir);
+    execFileSync("node", [GATE, "record", dir, "a", "cal-a", draftFingerprint(ok)], { encoding: "utf8" });
+    const later = await runDir({ b: { ...approved(elsewhere), url: otherUrl, town: "Les Franqueses del Vallès" } }, root, "later");
+    const ledger = await ledgerOf(dir);
+    // Strip what older runs never wrote.
+    for (const k of Object.keys(ledger)) { delete ledger[k].town; delete ledger[k].location; }
+    await writeFile(path.join(later, "issued.json"), JSON.stringify(ledger));
+    const result = spawnSync("node", [GATE, "publish-list", later], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), []);
+    assert.match(result.stderr, /b: duplicates run\/a/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("a same-day event in another town is not held as a duplicate of a recorded one, in this run or a later one", async () => {
   const ok = event();
   // Same day and time; the Catalan title contains the recorded one, but the place is another town.
@@ -1068,6 +1094,7 @@ test("a same-day event in another town is not held as a duplicate of a recorded 
     execFileSync("node", [GATE, "record", dir, "b", "cal-b", draftFingerprint(elsewhere)], { encoding: "utf8" });
     const published = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"));
     assert.equal(published.a.event.location, ok.location);
+    assert.equal(published.b.event.town, "Les Franqueses del Vallès");
     // A later run sees only the receipt for a: a different-town copy is listed, a same-town copy is held.
     const later = await runDir({ c: { ...approved(elsewhere), ...franqueses }, d: { ...approved(sameTown), url: otherUrl } }, root, "later");
     const ledger = await ledgerOf(dir);
@@ -1076,7 +1103,7 @@ test("a same-day event in another town is not held as a duplicate of a recorded 
     const result = spawnSync("node", [GATE, "publish-list", later], { encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["c"]);
-    assert.match(result.stderr, /d: .*run\/a/);
+    assert.match(result.stderr, /d: duplicates run\/a/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

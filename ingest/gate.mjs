@@ -43,7 +43,7 @@
 // The issued ledger, this run's copy at <runDir>/issued.json (INGEST_ISSUED_LEDGER overrides the path),
 // loaded from the remote by `skips.sh issued-load` into the run dir, so two runs sharing a checkout never
 // overwrite each other's copy or loaded version (issued.json.base). It holds every create publish-list issued that has neither receipt, from any run:
-// { "<run>|<id>|<fingerprint>": { run, id, fingerprint, summary, startTime, location?, source, issuedAt, formKey? } }:
+// { "<run>|<id>|<fingerprint>": { run, id, fingerprint, summary, startTime, location?, town?, source, issuedAt, formKey? } }:
 // source is the [meta] source: the gate sent (what the calendar row carries, so a run without the
 // candidate can still find it), issuedAt when publish-list listed it. record-failed removes an entry,
 // only from SETTLE_HOURS after issuedAt, so a late success and a retry never both reach the calendar.
@@ -199,7 +199,7 @@ export function holdOf(held, id, draft) {
 
 export const readRunState = (dir, name) => readJson(path.join(dir, name), {});
 
-// listed.json: { <candidate id>: { <fingerprint>: { summary, startTime, location?, source, issuedAt, formKey?, failed? } } }, written by
+// listed.json: { <candidate id>: { <fingerprint>: { summary, startTime, location?, town?, source, issuedAt, formKey?, failed? } } }, written by
 // publish-list. A version without failed is an issued create: unresolved until `record` lands.
 const unresolvedOf = (listed, id) =>
   isObject(listed[id]) ? Object.entries(listed[id]).filter(([, v]) => !isObject(v) || !v.failed) : [];
@@ -258,7 +258,7 @@ function unresolvedAll(dir, ledger, listed, published) {
   return [...all.values()].sort((a, b) => a.run.localeCompare(b.run) || a.id.localeCompare(b.id) || a.fingerprint.localeCompare(b.fingerprint));
 }
 
-// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime, location? }, fingerprint?, formKey?, source? } },
+// published.json: { <candidate id>: { eventId, at, event?: { summary, startTime, location?, town? }, fingerprint?, formKey?, source? } },
 // written by `record`; fingerprint and event are those of the draft publish-list listed and the run
 // sent to Calendar (listed.json), whatever the draft on disk says by then. Cleanup deletes a
 // submission only when that fingerprint matches its current approved draft, and publish-list holds
@@ -375,7 +375,7 @@ async function main() {
       receipts.set(name, e);
       const occ = occurrenceOf(e.source, e.startTime);
       if (occ && !occurrences.has(occ)) occurrences.set(occ, name);
-      if (!accepted.has(name)) accepted.set(name, { summary: e.summary, startTime: e.startTime, location: e.location });
+      if (!accepted.has(name)) accepted.set(name, { summary: e.summary, startTime: e.startTime, location: e.location, town: e.town });
     }
     const whereRecorded = other => published[other] ? "recorded in this run" : receipts.has(other) ? "recorded by an earlier run (a receipt on the shared ledger)" : "issued in this list";
     // A submission edited during the run: only the newest version may be published. Refuse a version
@@ -417,7 +417,9 @@ async function main() {
         held[cid] = { duplicates: sameForm, fingerprint: draftFingerprint(draft.event) };
         continue;
       }
-      const duplicate = [...accepted].find(([, event]) => sameEvent(draft.event, event));
+      // The candidate's own town: checkDraft made the draft's location end with it.
+      const town = cands.get(cid).town;
+      const duplicate = [...accepted].find(([, event]) => sameEvent({ ...draft.event, town }, event));
       if (duplicate) {
         console.error(`${cid}: duplicates ${duplicate[0]}${receipts.has(duplicate[0]) ? `, ${whereRecorded(duplicate[0])}` : " in this run"}`);
         held[cid] = { duplicates: duplicate[0], fingerprint: draftFingerprint(draft.event) };
@@ -430,13 +432,14 @@ async function main() {
         held[cid] = { duplicates: other, fingerprint: draftFingerprint(draft.event) };
         continue;
       }
-      accepted.set(cid, draft.event);
+      accepted.set(cid, { ...draft.event, town });
       if (nonEmpty(formKey)) issuedForms.set(formKey, cid);
       if (occ) occurrences.set(occ, cid);
       const fingerprint = draftFingerprint(draft.event);
       // What the calendar row will carry, as the index reads it (checkDraft made it the draft's own).
       const sent = { summary: draft.event.summary, startTime: draft.event.startTime, source: sourceOf(draft.event.description),
         ...nonEmpty(draft.event.location) ? { location: draft.event.location } : {},
+        ...nonEmpty(town) ? { town } : {},
         issuedAt: new Date().toISOString(), ...nonEmpty(formKey) ? { formKey } : {} };
       // Every version ever listed stays, so `record` can name the one that was actually sent.
       // Listing a version again (even one whose create failed) makes its create outstanding again.
@@ -463,14 +466,16 @@ async function main() {
       throw new Error(`${id}: publish-list never listed a draft with fingerprint ${fingerprint}; nothing recorded`);
     // The source sent too: a later candidate for the same occurrence under another id is held by it.
     published[id] = { eventId: extra, at: new Date().toISOString(),
-      event: { summary: sent.summary, startTime: sent.startTime, ...nonEmpty(sent.location) ? { location: sent.location } : {} }, fingerprint,
+      event: { summary: sent.summary, startTime: sent.startTime, ...nonEmpty(sent.location) ? { location: sent.location } : {},
+        ...nonEmpty(sent.town) ? { town: sent.town } : {} }, fingerprint,
       ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, ...nonEmpty(sent.source) ? { source: sent.source } : {} };
     await writeFile(path.join(dir, "published.json"), JSON.stringify(published, null, 2));
     // The reservation becomes a receipt, saved to the shared ledger by the next issued-save: until the
     // receipt expires, later runs hold back its occurrence, revisions and form copies by it.
     const { run: issuedBy = path.basename(dir), issuedAt = sent.issuedAt } = isObject(ledger[key]) ? ledger[key] : {};
     ledger[key] = { run: issuedBy, id, fingerprint, summary: sent.summary, startTime: sent.startTime, source: sent.source,
-      ...nonEmpty(sent.location) ? { location: sent.location } : {}, issuedAt, ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, eventId: extra, createdAt: published[id].at };
+      ...nonEmpty(sent.location) ? { location: sent.location } : {},
+      ...nonEmpty(sent.town) ? { town: sent.town } : {}, issuedAt, ...nonEmpty(sent.formKey) ? { formKey: sent.formKey } : {}, eventId: extra, createdAt: published[id].at };
     validLedger(ledgerPath(dir), ledger);
     await writeLedger(dir, ledger);
     console.log(`recorded ${id}`);
