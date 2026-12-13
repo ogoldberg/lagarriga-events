@@ -71,6 +71,14 @@ The right to draw water from a public well could coexist with limits on the quan
 
 The [council’s 2018 account of the reopening](https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar) mentions tests to check the effect on flow. Seek the test reports, pumping hours, and simultaneous measurements of levels, flows and temperatures in neighbouring wells over time. Compare these with the volumes used by households, public facilities and spas. A physical reason for limiting withdrawals leaves a separate historical question open. Whose supply was protected when demand grew?
 
+## Could a town secure a share for public baths?
+
+A nearby example comes from Caldes de Montbui. In 1997 the council [bought Termas La Salud and its thermal water rights](https://www.caldesdemontbui.cat/actualitat/noticies/on-i-quan-va-existir-lantic-balneari-termes-la-salud.html). The council credits those rights with making [El Safareig](https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html) possible. The public baths occupy a former washhouse. The town’s [municipal services company](https://www.caldesdemontbui.cat/actualitat/noticies/gmssa-ara-es-serveis-municipals.html) took on their management in 2015.
+
+Under the [agreement announced on 13 May 2026](https://www.caldesdemontbui.cat/actualitat/noticies/ajuntament-i-balnearis-signen-un-conveni-per-a-la-gestio-i-repartiment-de-laigua-termal-a-caldes-de-montbui.html), the council and two private spa groups share a common well. At the reference flow of 14,340 litres per hour, each contributes 1,000 litres per hour for public fountains and the Santa Susanna residence. Each of those two uses receives 1,500 litres per hour. This allocation is separate from the municipal baths. If flow falls, the agreed percentages apply to the reduced supply.
+
+The comparison separates three choices a town could make. It could acquire water rights, run a public bath, and agree in advance how to share a shortage. Caldes documents a modern arrangement. It leaves open whether La Garriga could have acquired comparable rights over its separate wells, financed baths, or met residents’ needs for laundry and heating.
+
 ## Where to look next
 
 The [municipal archive](https://www.lagarriga.cat/el-municipi-per-temes/arxiu-municipal/servei-darxiu-municipal) offers document consultation and reproduction. The priority is to identify the litigants, the court and the final decision. For the later loss of household water, look for well measurements, correspondence, complaints and any restrictions on taking water. The inventory includes a [1982–87 project](https://www.lagarriga.cat/media/repository/documents/temes/arxiu-municipal/1606160951_inventaripublicacio.pdf#page=148) and a [1987 works contract](https://www.lagarriga.cat/media/repository/documents/temes/arxiu-municipal/1606160951_inventaripublicacio.pdf#page=28) for the Pou Calent. Those are leads, not proof of what happened.
