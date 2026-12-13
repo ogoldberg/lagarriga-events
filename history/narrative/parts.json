@@ -1,0 +1,101 @@
+[
+  {
+    "id": "spring",
+    "title": {
+      "en": "The spring",
+      "ca": "La font",
+      "es": "El manantial"
+    },
+    "chapters": [
+      "valley",
+      "before"
+    ],
+    "teaser": {
+      "en": "Start with a load of washing. Follow the water back to the spring."
+    },
+    "opening": [
+      {
+        "type": "p",
+        "text": {
+          "en": "In La Garriga, you could once have hot spring water delivered to your house to do the laundry {a}."
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "I’d like to follow that water back to its source. And on the way, keep a question in mind. Who had the right to it?"
+        }
+      }
+    ],
+    "bridge": [
+      {
+        "type": "narration",
+        "text": {
+          "en": "Let’s go back to the question we started with. Who had the right to the water? Now ask it of the whole town. Who could call La Garriga theirs?"
+        }
+      }
+    ],
+    "notes": {
+      "a": {
+        "source": "g1-secreta",
+        "facts": [
+          "F-valley-thermal-water-laundry"
+        ],
+        "locator": {
+          "en": "PDF p. 1"
+        }
+      }
+    }
+  },
+  {
+    "id": "owners",
+    "title": {
+      "en": "Who owns the town",
+      "ca": "De qui és el poble",
+      "es": "De quién es el pueblo"
+    },
+    "chapters": [
+      "medieval",
+      "royal"
+    ]
+  },
+  {
+    "id": "resort",
+    "title": {
+      "en": "The resort",
+      "ca": "La vila balneària",
+      "es": "La villa balnearia"
+    },
+    "chapters": [
+      "spa",
+      "railway",
+      "modernisme"
+    ]
+  },
+  {
+    "id": "taken-back",
+    "title": {
+      "en": "Taken back",
+      "ca": "La recuperació",
+      "es": "La recuperación"
+    },
+    "chapters": [
+      "war",
+      "memory"
+    ]
+  },
+  {
+    "id": "town",
+    "title": {
+      "en": "The town that stayed",
+      "ca": "El poble que es va quedar",
+      "es": "El pueblo que se quedó"
+    },
+    "chapters": [
+      "industry",
+      "culture",
+      "people",
+      "growth"
+    ]
+  }
+]
