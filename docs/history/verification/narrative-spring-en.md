@@ -1,4 +1,4 @@
-Checked at: 1e6aac4c3fcf3f4396181492c2ba9f16042e5a33
+Checked at: f57f3790ec08dea0bb983acb247ebed9c2d45e23
 Pages: history/spring
 Languages: en
 
@@ -656,3 +656,158 @@ All locators match the supplied verification records for item 11. The minutes co
 | Uncited field | Language | Text | Verdict | Asserting words |
 |---|---|---|---|---|
 | Spring bridge block 12 | en | Whose water was it? And whose town? | Pass. Both questions leave ownership open. | None |
+
+## The spring and its companion page
+
+Checked at: f57f3790ec08dea0bb983acb247ebed9c2d45e23
+
+```
+full refresh: history/lib/render.mjs
+full refresh: history/lib/validate.mjs
+```
+
+The tables below supersede the earlier checks for the combined narrative. The companion has a [separate check](narrative-water-en.md). The revision uses the leaflet’s wording on the lawfulness of communal use in 1891. All fields below are English.
+
+The spring passes at `f57f3790ec08dea0bb983acb247ebed9c2d45e23`. The 48 references in `valley` resolve to 36 notes and 42 fact pairs. The 57 references in `before` resolve to 34 notes and 45 fact pairs. The part has no notes. All 87 pairs are stated. Each factual statement is supported by its own citation or joint citations in the supplied verified material. The revised 1891 sentence says communal use was lawful. The two markers on the Can Terrers sentence support location and identification respectively.
+
+| Scope | Marker | Rendered no. | Fact ID | Exact citing sentence(s) or caption | Stated? |
+| --- | --- | --- | --- | --- | --- |
+| valley | `{j}` | 1 | `F-valley-single-spring` | This is the one place in La Garriga where hot spring water comes to the surface of its own accord. A well draws the water from a small area here. | Yes |
+| valley | `{w}` | 2 | `F-valley-pou-calent-coat-of-arms` | It’s the oldest known representation of La Garriga’s arms. | Yes |
+| valley | `{x}` | 3 | `F-valley-maria-baths` | When the town put together its heritage leaflet, the public baths next door were still a recent memory. | Yes |
+| valley | `{x}` | 3 | `F-valley-thermal-water-laundry` | The leaflet also tells us about hot spring water delivered to people’s homes for the washing. | Yes |
+| valley | `{ah}` | 4 | `F-valley-access-passage` | To get to the well, you once had to walk down a small passage on private ground. | Yes |
+| valley | `{ah}` | 4 | `F-valley-access-move` | The owner asked to move the well to the street so the passage could be closed. The council agreed. The well by the street was built in 1872. | Yes |
+| valley | `{v}` | 5 | `F-valley-access-disputes` | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves. | Yes |
+| valley | `{v}` | 5 | `F-valley-ruling-1891` | In 1891, according to the leaflet, the courts ruled that using the water in common was lawful. | Yes |
+| valley | `{t}` | 6 | `F-valley-hot-water-houses` | The Gran Enciclopèdia Catalana says that every house around the spring has naturally hot water and some households use it to heat their homes in winter. | Yes |
+| valley | `{u}` | 7 | `F-valley-hot-water-privilege-lost` | The town’s leaflet says that as the use of thermal water grew, most houses in the centre that had once had hot water for free lost that privilege. | Yes |
+| valley | `{ak}` | 8 | `F-valley-wells-loss` | The display beside the well says that in recent decades most homes with thermal wells lost their hot water because large projects drew too much of it. | Yes |
+| valley | `{al}` | 9 | `F-valley-more-wells` | In a 2008 interview, one resident recalled how the water dwindled as people dug more wells. | Yes |
+| valley | `{al}` | 9 | `F-valley-water-heating` | Another remembered heating the house with it. | Yes |
+| valley | `{al}` | 9 | `F-valley-warm-water` | A little water still came through, that resident recalled, but it was only lukewarm. | Yes |
+| valley | `{k}` | 10 | `F-valley-spring-over-60` | The Gran Enciclopèdia Catalana says more than 60 °C. | Yes |
+| valley | `{l}` | 11 | `F-valley-spring-60-doma` | The 2008 archaeological report on la Doma gives the temperature at the placeta as 60 °C. | Yes |
+| valley | `{n}` | 12 | `F-valley-water-classification` | The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive. | Yes |
+| valley | `{o}` | 13 | `F-valley-geothermal-forced-convection` | A geological study in 1988 traced its most likely route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault. | Yes |
+| valley | `{m}` | 14 | `F-valley-geothermal-little-mixing` | For the water to reach the surface at about 60 °C, the study found, very little cold water could mix with it on the way up. | Yes |
+| valley | `{p}` | 15 | `F-valley-geothermal-not-magma` | It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat. | Yes |
+| valley | `{q}` | 16 | `F-valley-common-origin-caldes` | The Gran Enciclopèdia Catalana mentions the possibility that the water here and the waters of Caldes de Montbui and Caldes d’Estrac all have the same origin. The clue, according to the encyclopaedia, is that all three rise in granite at the same temperature and with the same composition. | Yes |
+| valley | `{r}` | 17 | `F-valley-thermal-water-determining` | The encyclopaedia singles out the hot water as a decisive influence on La Garriga, perhaps the greatest of all. | Yes |
+| valley | `{s}` | 18 | `F-valley-water-shaped-history` | The town’s own heritage leaflet says that water in all its forms shaped the town and its history. | Yes |
+| valley | `{f}` | 19 | `F-valley-la-riera` | Here in La Garriga, the Congost is better known as la riera, a name that catches the way a torrential river’s flow varies through the year. | Yes |
+| valley | `{a}` | 20 | `F-valley-municipality-congost-terrace` | La Garriga, in the Vallès Oriental, sits on the highest terrace above the river, where the Congost valley meets the beginning of the Vallès plain. | Yes |
+| valley | `{b}` | 21 | `F-valley-area-19-72` | From the mouth of the gorge in the north down to the gentle slopes of the plain in the south, the municipality covers 19.72 km². | Yes |
+| valley | `{c}` | 22 | `F-valley-montseny-meets-valles` | In the north, the Palaeozoic rocks of the Montseny meet the Tertiary and Quaternary ground of the Vallès. | Yes |
+| valley | `{d}` | 23 | `F-valley-congost-natural-passage` | Follow the Congost from north to south through the municipality and you’re following a natural passage between the Plana de Vic and the Vallès. | Yes |
+| valley | `{e}` | 24 | `F-valley-congost-torrential` | It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn. | Yes |
+| valley | `{e}` | 24 | `F-valley-congost-peak-flow` | It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn. | Yes |
+| valley | `{g}` | 25 | `F-valley-rainfall-600` | La Garriga gets about 600 mm of rain a year. | Yes |
+| valley | `{h}` | 26 | `F-valley-flood-1994` | Heavy downpours in spring and autumn bring floods. For La Garriga itself, a local study singled out the flood of autumn 1994 as the worst in recent years at the time of writing. | Yes |
+| valley | `{i}` | 27 | `F-valley-flood-1962` | Across the river basins of the Vallès, the floods of 1962 killed about 700 people. | Yes |
+| valley | `{y}` | 28 | `F-valley-blancafort-mill-13th` | The Congost once turned the wheels of several flour mills. One of them, the molí de Blancafort, turns up in records as early as the 13th century. | Yes |
+| valley | `{z}` | 29 | `F-valley-rec-monar-13th` | So does the Rec Monar. | Yes |
+| valley | `{aa}` | 30 | `F-valley-rec-monar-mills` | A rec monar was a channel with one mill after another along it. La Garriga’s grew out of the molí de Palau and then the molí de Blancafort, which took its place. | Yes |
+| valley | `{ab}` | 31 | `F-valley-rec-monar-weir-figaro` | Viquipèdia puts the start of the channel at a weir near the Figaró bridges. | Yes |
+| valley | `{ad}` | 32 | `F-valley-otter-absent` | From the 1960s on, aquatic predators such as the otter were entirely absent from the Congost. | Yes |
+| valley | `{ac}` | 33 | `F-valley-besos-polluted` | In the second half of the 20th century the Besòs basin, to which the Congost belongs, earned a reputation as one of the most polluted in the world. | Yes |
+| valley | `{ae}` | 34 | `F-valley-consorci-1988` | The Consorci per a la Defensa del Besòs was set up in 1988. | Yes |
+| valley | `{af}` | 35 | `F-valley-quality-1998` | By 1998 the water in the Congost was considerably cleaner. | Yes |
+| valley | `{ag}` | 36 | `F-valley-natura-2000` | In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network. | Yes |
+| before | `{a}` | 1 | `F-before-congost-terraces-palaeolithic` | Some of the pebbles found on the terraces of the Congost had been worked. They point to open-air camps here in the Lower to Middle Palaeolithic. | Yes |
+| before | `{b}` | 2 | `F-before-aurignacian-scraper` | One find at the bòbila d’en Font, at Malhivern, was a scraper from the Aurignacian period, dated to 30,000 BC. | Yes |
+| before | `{c}` | 3 | `F-before-turon-five-periods` | One study makes the case that nomadic hunter-gatherers visited Can Terrers in five distinct periods of prehistory. | Yes |
+| before | `{d}` | 4 | `F-before-turon-surface` | The stone tools it examined had all been collected on the surface, without excavation, over the course of thirty years. | Yes |
+| before | `{e}` | 5 | `F-before-neolithic-doma` | The 2008 report on la Doma suggests that anyone travelling between Osona and the Vallès could hardly avoid coming this way, and that this was why people settled here from the Neolithic onwards. It points to Can Poi and the bòbila Dasquens. | Yes |
+| before | `{f}` | 6 | `F-before-neolithic-can-poi` | At Can Poi, building work in the vineyards uncovered the floors of Neolithic huts, with plenty of pottery and stone tools. The people who lived there belonged to the pit-grave culture. | Yes |
+| before | `{f}` | 6 | `F-before-neolithic-dasquens` | In the 1940s a burial ground of that same culture came to light at the bòbila Dasquens. Pieces of a bell beaker were also found there. | Yes |
+| before | `{g}` | 7 | `F-before-bronze-spring-1975` | In July 1975, work inside the enclosure of the hot spring itself turned up a great many pieces of pottery. Some went back to the Late Bronze Age, to 1100 BC. | Yes |
+| before | `{h}` | 8 | `F-before-bronze-spring-offerings` | The Gran Enciclopèdia Catalana takes their sheer number as a sign that people attributed magical or religious powers to the spring and threw in offerings as part of a ritual. | Yes |
+| before | `{i}` | 9 | `F-before-hallstatt-ovens` | At la Tallada, the remains of two square ovens from the Hallstatt period are recorded together with a bronze awl and abundant pottery. | Yes |
+| before | `{j}` | 10 | `F-before-olivero-finds` | In the fields and woods of Ca l’Oliveró, the finds range from Late Bronze Age potsherds to Roman and medieval ones. | Yes |
+| before | `{k}` | 11 | `F-before-iberian-pottery` | The vineyards of Can Poi and Can Morull yielded quantities of Iberian pottery. | Yes |
+| before | `{l}` | 12 | `F-before-laietani` | Across the Vallès, the remains of Iberian villages and fields of storage pits show that the region became part of the territory of the Laietani. | Yes |
+| before | `{p}` | 13 | `F-before-roman-tile-spring` | Two pieces of Roman roof tile were found inside the spring enclosure. | Yes |
+| before | `{p}` | 13 | `F-before-placeta-roman-baths` | The Gran Enciclopèdia Catalana wonders whether the rectangular shape of the square might follow the lines of earlier buildings, perhaps Roman baths. | Yes |
+| before | `{o}` | 14 | `F-before-no-proof-roman-use` | The 2008 report on la Doma says the archaeological evidence so far cannot establish that the Romans used the spring, and the first written evidence for the use of its waters comes from the Middle Ages. | Yes |
+| before | `{n}` | 15 | `F-before-romanisation-intense` | Whether anyone used the spring or not, the Gran Enciclopèdia Catalana describes the Romanisation of the area as particularly intense. | Yes |
+| before | `{m}` | 16 | `F-before-roman-road-barcino-ausa` | A Roman road linked Barcino and Ausa, the cities we know as Barcelona and Vic. | Yes |
+| before | `{r}` | 17 | `F-before-doma-ipac-roman` | The Generalitat’s archaeological inventory lists la Doma both as a burial ground and as the site of a Roman villa, with dates running from 218 BC to AD 715. | Yes |
+| before | `{q}` | 18 | `F-before-villas-became-farms` | Can Poi, Can Queló, Can Busquets de Pagès and Ca l’Illa were all Roman villas that continued as farmhouses. | Yes |
+| before | `{s}` | 19 | `F-before-can-terrers-location` | We can be much more certain about the baths south of town, at Can Terrers. The villa stands on the highest part of a terrace on the left bank of the Congost. | Yes |
+| before | `{s}` | 19 | `F-before-can-terrers-roman-road` | Like other Roman settlements here, it lay along the Roman road that ran parallel to the river. | Yes |
+| before | `{z}` | 20 | `F-before-can-terrers-dig-1961` | We can be much more certain about the baths south of town, at Can Terrers. The first excavation, in 1961, identified the remains in the bathing area as the private baths of a Roman villa. | Yes |
+| before | `{y}` | 21 | `F-before-can-terrers-19th-ruins` | In the 19th century, excursion societies described the substantial remains of a monumental building half hidden in the woods here. | Yes |
+| before | `{y}` | 21 | `F-before-can-terrers-demolished-1940s` | In the 1940s, when the holm oaks came down to make more room for farming, those structures were demolished too. | Yes |
+| before | `{aa}` | 22 | `F-before-can-terrers-1971-1977` | From 1971 to 1977, teams from the Diputació Provincial de Barcelona uncovered the entire bath complex. | Yes |
+| before | `{aa}` | 22 | `F-before-can-terrers-rooms` | There was a changing room, a warm room, a hot room, a sauna and a cold pool. The excavators even found the furnace that supplied the underfloor heating. | Yes |
+| before | `{ab}` | 23 | `F-before-can-terrers-area-13300` | The 2022 conservation report estimates that buildings covered 5,600 m² of a site measuring 13,300 m². | Yes |
+| before | `{ab}` | 23 | `F-before-can-terrers-excavated-part` | For all those rooms, the baths and their annexes took up just 200 m² of the small area excavated. The other building excavated, with its buttresses, covered at least 529 m². | Yes |
+| before | `{ad}` | 24 | `F-before-buttress-building-2nd-ad` | It may date from the end of the 2nd century AD. | Yes |
+| before | `{ac}` | 25 | `F-before-can-terrers-area-3500` | The Gran Enciclopèdia Catalana gives the villa an area of more than 3,500 m². | Yes |
+| before | `{w}` | 26 | `F-before-can-terrers-gec-phases` | The encyclopaedia dates the building of the villa and its baths together to the middle of the 1st century BC. The encyclopaedia describes a second phase, an enlargement at the end of the 3rd century AD, which lasted beyond the 5th. | Yes |
+| before | `{x}` | 27 | `F-before-baths-built-1st-ad` | The conservation report dates the bath building to the 1st century AD and says it was in use until at least the 4th century AD. | Yes |
+| before | `{t}` | 28 | `F-before-can-terrers-1st-bc` | Like most Roman settlements in the Vallès, Can Terrers dated from the 1st century BC, according to the conservation report. | Yes |
+| before | `{t}` | 28 | `F-before-can-terrers-until-5th` | It describes a large farming estate still active in the 5th century AD. | Yes |
+| before | `{v}` | 29 | `F-before-can-terrers-doma-dating` | The report on la Doma also puts its beginnings in the 1st century BC and suggests it was probably abandoned around the 5th century AD. | Yes |
+| before | `{u}` | 30 | `F-before-can-terrers-1983-chronology` | Surveys in 1983 had put the settlement between the 1st century BC and the 4th century AD, but later studies extended that span to the middle of the 6th century AD. | Yes |
+| before | `{ae}` | 31 | `F-before-can-terrers-neglect-1989` | After the excavations of 1971–1977, the remains went unprotected for almost twenty years. | Yes |
+| before | `{ae}` | 31 | `F-before-can-terrers-restoration-1993` | Restoration campaigns followed between 1993 and 1996. | Yes |
+| before | `{af}` | 32 | `F-before-can-terrers-bcin-2001` | On 3 April 2001 the Generalitat de Catalunya declared the villa a Bé Cultural d’Interès Nacional in the archaeological zone category. | Yes |
+| before | `{ag}` | 33 | `F-before-can-terrers-mosaic-vic` | The Museu d’Art Medieval (Museu Episcopal de Vic) keeps it under the number MEV 17149, a fragment of mosaic from the villa it records as Can Tarrés. A fragment of the Can Terrers mosaic in Vic | Yes |
+| before | `{ag}` | 33 | `F-before-can-terrers-mosaic-severan` | The museum dates it to the Severan period, at the beginning of the 3rd century AD. | Yes |
+| before | `{ag}` | 33 | `F-before-can-terrers-mosaic-winter` | The museum thinks the female figure was probably part of a larger composition showing the four seasons. Her covered head suggests winter. | Yes |
+| before | `{ah}` | 34 | `F-before-visigothic-chancel` | At Santa Maria del Camí, a Visigothic relief from the second half of the 7th century was put to use again in the 10th, for an epitaph. | Yes |
+| before | `{ah}` | 34 | `F-before-remains-5th-8th` | Other remains nearby date from the 5th to the 8th centuries. | Yes |
+
+### English fields and labels
+
+| Language | Field | Uncited wording | Independent historical assertion? | Assessment |
+| --- | --- | --- | --- | --- |
+| en | Spring · document title | The spring · History of La Garriga | No | Page and site labels. |
+| en | Spring · H1 and guide link | The spring | No | Subject label. |
+| en | Spring · guide teaser | Follow the water from the square to the river. | No | Reading invitation. The chapter moves from the square to the river without claiming a hydrological connection. |
+| en | Spring · meta description and data-desc-en | Follow the water from the square to the river. | No | Same invitation. |
+| en | Spring · opening | How far back can we follow a spring? | No | Question about the scope of the account. |
+| en | valley · H2 and guide link | The valley and its waters | No | Chapter label. |
+| en | valley · unmarked sentence | Start at the placeta de Santa Isabel. | No | Route instruction. The next sentence locates the spring at the placeta in valley {j}. |
+| en | valley · H3 | A house with hot water | No | Topic label. Hot water in houses is covered by valley {t}, {u}, {ak} and {al}. |
+| en | valley · unmarked sentence | Look for the coat of arms on the public fountain of the Pou Calent. | No | Looking instruction. The fountain and its arms are identified by the following valley {w} and its verified fact. |
+| en | valley · narration | What if you had a well of your own? | No | Hypothetical question. |
+| en | valley · H3 | The way up | No | Topic label for the proposed route of ascent. |
+| en | valley · unmarked sentence | How hot is the water when it comes out? | No | Question. The following answers carry valley {k} and {l}. |
+| en | valley · unmarked sentence | To follow the water any further back, we have to leave the square. | No | Narrative transition to the geological hypothesis in valley {o}. |
+| en | valley · H3 | La riera | No | Name used as a heading. Local usage is stated in valley {f}. |
+| en | valley · caption | A view over La Garriga | No | Image subject label. |
+| en | valley · H3 | The mill channel | No | Topic label. The channel is discussed in valley {z}, {aa} and {ab}. |
+| en | valley · H3 | The river and the otter | No | Topic label. It makes no claim about the otter’s presence today. |
+| en | valley · narration | Let’s stay by the river a little longer. | No | Narrative transition. |
+| en | valley · narration | Look down at the pebbles. | No | Looking instruction introducing before {a}. |
+| en | before · H2 and guide link | Before La Garriga | No | Chapter label. |
+| en | before · H3 | A handful of stones | No | Figurative heading, giving no exact count. |
+| en | before · unmarked sentence | Remember the route through the valley? | No | Callback to the route in valley {d}. |
+| en | before · H3 | Pots at the spring | No | Subject label. Pottery finds are described in before {g}. |
+| en | before · unmarked sentence | Why so many in that particular spot? | No | Question referring to the quantity in before {g}. |
+| en | before · H3 | The question of the Roman baths | No | Frames an open question. |
+| en | before · unmarked sentence | Did the Romans bathe in the hot water at the placeta de Santa Isabel? | No | Question left open by before {p} and {o}. |
+| en | before · H3 | The baths at Can Terrers | No | Subject label. Identification of the baths is covered by before {z}. |
+| en | before · caption | Remains of the Roman villa of Can Terrers | No | Image subject label. The villa and its excavation are covered by before {s} and {z}. |
+| en | before · unmarked sentence | To get a sense of the whole estate, we have to go beyond the excavated rooms. | No | Transition from the excavated rooms to estimates for the site in before {ac} and {ab}. |
+| en | before · unmarked sentence | When were the baths built? | No | Question introducing different dates in before {w} and {x}. |
+| en | before · unmarked sentence | And how long did the farm last? | No | Question introducing dates in before {t}, {v}, {w} and {u}. |
+| en | before · unmarked sentence | There’s one more thing I’d like you to see. | No | Invitation to look at the mosaic. |
+| en | before · unmarked sentence | Look at the veil. | No | Looking instruction. The covered head and interpretation are covered by before {ag}. |
+| en | before · H3 | At Santa Maria del Camí | No | Place label. |
+| en | Spring · bridge | Who could call La Garriga theirs? | No | Question about the next topic. |
+| en | Spring · companion link and guide | Whose water is it? | No | Asks about ownership without assigning it. |
+| en | Spring · companion teaser and guide | What would it take to open public baths in La Garriga? | No | Hypothetical question. No claim about current provision or plans. |
+| en | Town view · alt and data-alt-en | View over the rooftops of La Garriga towards the surrounding hills, seen from la Doma | No | Image identification and description. No further historical proposition. |
+| en | Town view · image credit | El noi de la garriga, Public domain (PD-self), source | No | Attribution, licence and source link. |
+| en | Villa · alt and data-alt-en | Low excavated stone walls of the Can Terrers Roman villa beside a lawn, with a road behind | No | Image identification and description. No further historical proposition. |
+| en | Villa · image credit | Pere López Brosa, CC BY-SA 4.0, source | No | Attribution, licence and source link. |
+| en | Mosaic · alt and data-alt-en | A diamond-shaped Roman mosaic of a woman's face displayed on a museum wall | No | Image identification and description. No further historical proposition. |
+| en | Mosaic · image credit | Enric, CC BY-SA 4.0, source | No | Attribution, licence and source link. |
+| en | Spring · navigation | Events | No | Interface label. |
+| en | Spring · navigation | EN | No | Interface label. |
+| en | Spring · navigation | History of La Garriga | No | Interface label. |
+| en | Spring · navigation | Sources | No | Interface label. |
