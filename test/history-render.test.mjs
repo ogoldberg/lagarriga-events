@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { loadHistory } from "../history/lib/load.mjs";
 import { renderHistory } from "../history/lib/render.mjs";
-import { validateHistory } from "../history/lib/validate.mjs";
+import { LANGS, validateHistory } from "../history/lib/validate.mjs";
 
 const dir = fileURLToPath(new URL("./fixtures/history/", import.meta.url));
 const build = fileURLToPath(new URL("../scripts/build-history.mjs", import.meta.url));
@@ -453,10 +453,18 @@ test("a script in <head> sets data-show before the body is drawn, as page.js wou
     [new Error("storage blocked"), "de"],
     [null, undefined],
     ["ca", "en-US"],
+    ["en", "ca-ES"],
+    [null, "CA"],
+    [null, ""],
   ]) {
     const early = runHeadScript(html, stored, browser);
     const late = runPage(stored, browser).root;
     assert.equal(early.dataset.show, late.dataset.show, `stored ${stored}, browser ${browser}`);
     assert.equal(early.lang, late.lang, `stored ${stored}, browser ${browser}`);
   }
+});
+
+test("the head script knows the same languages the page renders", () => {
+  const code = readFileSync(new URL("../history/head.js", import.meta.url), "utf8");
+  assert.deepEqual(JSON.parse(code.match(/const langs = (\[[^\]]*\])/)[1]), [...LANGS]);
 });
