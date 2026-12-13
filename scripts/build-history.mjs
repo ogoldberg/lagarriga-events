@@ -9,7 +9,7 @@ import { loadHistory } from "../history/lib/load.mjs";
 import { renderHistory, renderSite } from "../history/lib/render.mjs";
 import { LANGS, validateHistory } from "../history/lib/validate.mjs";
 
-const root = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
+const root = realpathSync.native(fileURLToPath(new URL("../", import.meta.url)));
 const shared = join(root, "history/content");
 const narrative = join(root, "history/narrative");
 const manifest = ".history-draft-output";
@@ -25,15 +25,19 @@ function checkOutDir(dir) {
   function refuse(reason) {
     throw new Error(`refusing --out ${dir}: ${reason}`);
   }
-  let parent = resolve(dir);
+  // Preserve link/.. until the filesystem has resolved it. Native realpath
+  // also returns the on-disk spelling on case-insensitive volumes.
+  if (!dir) refuse("empty directory name");
+  let parent = isAbsolute(dir) ? dir : process.cwd() + sep + dir;
   const missing = [];
   while (!inspect(parent)) {
+    if (basename(parent) === "..") refuse("cannot resolve parent of a missing directory");
     missing.unshift(basename(parent));
     parent = dirname(parent);
   }
   let existing;
   try {
-    existing = realpathSync(parent);
+    existing = realpathSync.native(parent);
   } catch {
     refuse("cannot resolve directory");
   }
@@ -71,7 +75,7 @@ function checkOutPaths({ path, previous, refuse }, writes) {
       current = join(current, component);
       const stat = inspect(current);
       if (!stat) break;
-      if (stat.isSymbolicLink() || !inside(path, realpathSync(current))) refuse(name);
+      if (stat.isSymbolicLink() || !inside(path, realpathSync.native(current))) refuse(name);
       if (i < parts.length - 1) {
         if (!stat.isDirectory()) refuse(name);
       } else {

@@ -430,3 +430,16 @@ test("preview serves pages, images and routes within the draft only", async (t) 
     assert.equal((await request(path)).status, 404, path);
   }
 });
+
+test("draft refuses a repository alias with different case on case-insensitive volumes", (t) => {
+  const { dir, repo, refused } = draftFixture(t, { scratchRepo: true });
+  const alias = join(dir, "REPO");
+  if (!existsSync(alias) || lstatSync(alias).ino !== lstatSync(repo).ino) return t.skip("case-sensitive volume");
+  refused(join(alias, "new-output"));
+});
+
+test("draft resolves symlinks before parent segments when checking the output directory", (t) => {
+  const { dir, repo, refused } = draftFixture(t, { scratchRepo: true });
+  symlinkSync(join(repo, "public"), join(dir, "into-public"));
+  refused(join(dir, "into-public") + "/../new-output");
+});
