@@ -161,15 +161,23 @@ export function claimScope(before, after) {
 function atCommit(root, commit) {
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 ** 2 });
   const sha = git("rev-parse", "--verify", "--end-of-options", `${commit}^{commit}`).trim();
-  const paths = git("ls-tree", "-r", "--name-only", sha, "--", "history").trim().split("\n");
+  const extra = "docs/history/additional-sources.json";
+  const paths = git("ls-tree", "-r", "--name-only", sha, "--", "history", extra).trim().split("\n");
   const shared = "history/content";
   const dir = paths.includes(`${shared}/parts.json`) ? shared : "history/narrative";
   const read = (file) => JSON.parse(git("show", `${sha}:${file}`));
   const index = (file) => new Map(read(file).map((row) => [row.id, row]));
+  const sources = index(`${shared}/sources.json`);
+  if (paths.includes(extra)) {
+    for (const source of read(extra)) {
+      if (sources.has(source.id)) throw new Error(`${extra}: duplicate id ${source.id}`);
+      sources.set(source.id, source);
+    }
+  }
   return { content: {
     parts: read(`${dir}/parts.json`), overview: read(`${dir}/overview.json`),
     chapters: paths.filter((path) => path.startsWith(`${dir}/chapters/`) && /\/\d\d-[a-z0-9-]+\.json$/.test(path)).map(read),
-    sources: index(`${shared}/sources.json`), images: index(`${shared}/images.json`),
+    sources, images: index(`${shared}/images.json`),
     facts: index("docs/history/facts.json"),
   } };
 }

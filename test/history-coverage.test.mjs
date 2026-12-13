@@ -301,3 +301,34 @@ test("a renderer or untracked page file requires a full refresh even with no pro
   assert.equal(check.status, 1);
   assert.match(check.stdout, /stale, full refresh, history\/lib\/render.mjs/);
 });
+
+test("additional sources beside facts cannot replace a v1 source", (t) => {
+  const { dir, narrative } = cliFixture(t);
+  const docs = join(dir, "docs/history");
+  const sharedDir = join(dir, "history/content");
+  const extra = { id: "archive", title: "Archive", url: "https://example.org/archive" };
+  writeFileSync(join(docs, "additional-sources.json"), JSON.stringify([extra, { ...extra, id: "fixture" }]));
+  const content = loadHistory(narrative, join(docs, "facts.json"), { sharedDir });
+  assert.deepEqual(content.sources.get("archive"), extra);
+  assert.equal(content.sources.get("fixture").title, "Fixture record");
+  assert.match(content.loadErrors.join(" "), /additional-sources.json.*duplicate id fixture/);
+});
+
+test("a report accounts for additional sources at both revisions", (t) => {
+  const { dir, run, chapter, write, commit } = reportFixture(t);
+  const file = join(dir, "docs/history/additional-sources.json");
+  const extra = { id: "archive", title: "Archive", url: "https://example.org/archive" };
+  const entry = JSON.parse(readFileSync(chapter));
+  entry.notes.a.source = extra.id;
+  writeFileSync(chapter, JSON.stringify(entry));
+  writeFileSync(file, JSON.stringify([extra]));
+  const report = write("narrative-spring-en.md", "history/spring", "en", commit());
+  const clean = run("--stale", report);
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.equal(clean.stdout, "");
+  writeFileSync(file, JSON.stringify([{ ...extra, title: "Revised" }]));
+  const edited = run("--stale", report);
+  assert.equal(edited.status, 0, edited.stderr);
+  assert.match(edited.stdout, /history\/spring chapter valley block 0 en/);
+  assert.match(edited.stdout, /history\/spring chapter valley note a en/);
+});

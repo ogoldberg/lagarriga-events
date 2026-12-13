@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const CHAPTER_FILE = /^\d\d-[a-z0-9-]+\.json$/;
 
@@ -50,11 +50,19 @@ export function loadHistory(dir, factsPath, { sharedDir = dir } = {}) {
 
   const exclusionsFile = join(dir, "excluded-facts.json");
   const exclusions = indexJson(exclusionsFile, loadErrors, readOptionalJson(exclusionsFile, []));
+  // Keep new research with its fact ledger while the v1 bibliography is frozen.
+  // Both builds validate the whole ledger and render only the sources they cite.
+  const sources = indexJson(join(sharedDir, "sources.json"), loadErrors);
+  const extra = join(dirname(factsPath), "additional-sources.json");
+  for (const [id, source] of indexJson(extra, loadErrors, readOptionalJson(extra, []))) {
+    if (sources.has(id)) loadErrors.push(`${extra}: duplicate id ${id}`);
+    else sources.set(id, source);
+  }
   const content = {
     overview: readJson(join(dir, "overview.json")),
     chapters: chapterEntries.map(({ chapter }) => chapter),
     chapterFiles: chapterEntries.map(({ name }) => name),
-    sources: indexJson(join(sharedDir, "sources.json"), loadErrors),
+    sources,
     images: indexJson(join(sharedDir, "images.json"), loadErrors),
     imageDir: join(sharedDir, "img"),
     facts: indexJson(factsPath, loadErrors),
