@@ -170,6 +170,43 @@
       {
         "type": "h2",
         "text": {
+          "en": "Where the wells lie"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In 2000 Spain’s official gazette published notice of a request from Balneari Blancafort and Termes la Garriga for a joint protection zone for their water.{az} The Generalitat’s mining register lists the joint zone as granted and gives the date 10 June 2003.{ba}"
+        }
+      },
+      {
+        "type": "figure",
+        "image": "pou-calent",
+        "caption": {
+          "en": "The green zone takes in the whole of the Pou Calent site, marked in red, along with six wells at Termes la Garriga and a borehole at Blancafort.{bb}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "On the map, the nearest of the Termes wells lies about 12 metres from the edge of the Pou Calent site.{bb} The map can’t tell us who owns the water or whether pumping at one well leaves less for another.{bb}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Every six months the Generalitat asks the spas to report how much water they draw.{bc} The form asks for meter readings, the volume drawn and the water level in the wells, month by month.{bd} How much did the spas draw in La Garriga, and how much were they allowed to take? The blank form tells us neither.{bd}"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "If the water ran low, whose share would shrink?"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "en": "The washhouse in Caldes"
         }
       },
@@ -416,7 +453,19 @@
       {
         "type": "narration",
         "text": {
-          "en": "And what about a neighbour who never goes to the baths? Perhaps their share could be a warm room in a public building, or water for a vegetable plot. And for whoever comes next, a spring that still runs."
+          "en": "What about a neighbour who never goes to the baths? Perhaps their share could be a warm room in a public building, or water for a vegetable plot. And for whoever comes next, a spring that still runs."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Remember the ten-litre limit on the size of a vessel at the Pou Calent?{ap} In 1889 La Garriga decided that residents would share the cost of the appeal.{aq}"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "Do the people of La Garriga get a fair share of what the springs give their town today?"
         }
       }
     ],
@@ -828,6 +877,53 @@
         ],
         "locator": {
           "en": "Fitxa 118, action 9.1.3, description (PDF p. 214)"
+        }
+      },
+      "az": {
+        "source": "water-zone-notice",
+        "facts": [
+          "F-valley-water-zone-request"
+        ],
+        "locator": {
+          "en": "18 February 2000, p. 2136, centre column, heading and first paragraph"
+        }
+      },
+      "ba": {
+        "source": "water-zone-register",
+        "facts": [
+          "F-valley-water-zone-record"
+        ],
+        "locator": {
+          "en": "Section B, MINES_MINEROMED.3, La Garriga, SITUACIO and DATPROF, viewed 13 December 2026"
+        }
+      },
+      "bb": {
+        "source": "water-zone-map",
+        "facts": [
+          "F-valley-water-zone-sites",
+          "F-valley-water-zone-distance",
+          "F-valley-water-zone-scope"
+        ],
+        "locator": {
+          "en": "13 December 2026, MINES_MINEROMED.3, PATRIMONI_MONUMENTS_01.32559 and MINES_CAPTACIONS_BALNEARIS.50 (Pou 1). Distances measured in ETRS89 / UTM 31N."
+        }
+      },
+      "bc": {
+        "source": "water-spa-returns",
+        "facts": [
+          "F-valley-water-return-interval"
+        ],
+        "locator": {
+          "en": "Terminis and Altres informacions, DAMT for spas"
+        }
+      },
+      "bd": {
+        "source": "water-spa-meter",
+        "facts": [
+          "F-valley-water-return-fields"
+        ],
+        "locator": {
+          "en": "DAMT, blank form, p. 2, sections 6 and 7"
         }
       }
     }

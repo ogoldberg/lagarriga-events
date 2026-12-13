@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450" viewBox="0 0 820 450">
+  <title>La Garriga · Pou Calent</title>
+  <rect width="820" height="450" rx="14" fill="#f3f2e9"/>
+  <rect x="398" y="12" width="410" height="426" rx="10" fill="#d9ede3"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="29" fill="#13392f">
+    <text x="29" y="63" font-weight="700">La Garriga</text>
+    <text x="349" y="59" font-size="25" text-anchor="middle">N</text>
+    <path d="M349 68l-9 29 9-5 9 5Z" fill="#13392f"/>
+    <polygon points="30.03,125.41 30.03,318.36 315.63,223.16 364.93,116.07 200.03,156.86 30.03,125.41" fill="#d9ede3" stroke="#00705e" stroke-width="2.5"/>
+    <rect x="42.58" y="161.22" width="46.47" height="48.28" stroke="#13392f" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
+    <circle cx="59.58" cy="178.56" r="6" fill="#b53f1e"/>
+    <polygon points="535.16,166.76 536.21,173.28 546.91,171.92 562.98,170.14 560.60,154.66 534.01,157.83 535.16,166.76" fill="#b53f1e" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="647.23" cy="393.56" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="587.23" cy="116.06" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="609.95" cy="102.30" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="629.90" cy="112.20" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="604.25" cy="106.80" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="580.64" cy="137.44" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="568.49" cy="138.57" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <path d="M610 68v14M646 316v66" stroke="#13392f" stroke-width="2"/>
+    <text x="606" y="55" font-weight="700" text-anchor="middle">Termes la Garriga</text>
+    <text x="477" y="226" fill="#9b3214" font-weight="700">Pou Calent</text>
+    <path d="M546 194l4 -13" stroke="#9b3214" stroke-width="2"/>
+    <text x="648" y="300" font-weight="700" text-anchor="middle">Blancafort</text>
+    <g font-size="26" text-anchor="middle">
+      <text x="115" y="390">1 km</text>
+      <text x="502" y="390">100 m</text>
+      <path d="M30 401v12m0 -6h170m0 -6v12m227 -12v12m0 -6h150m0 -6v12" fill="none" stroke="#13392f" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

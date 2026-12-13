@@ -288,5 +288,55 @@
     "url": "https://www.lagarriga.cat/media/repository/documents/temes/medi-ambient/1510131201_pla-accioa21.pdf#page=214",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "water-zone-notice",
+    "title": "Solicitud de perímetro de protección conjunto para el Balneari Blancafort y las Termes la Garriga",
+    "author": null,
+    "publisher": "Boletín Oficial del Estado",
+    "year": 2000,
+    "url": "https://www.boe.es/boe/dias/2000/02/18/pdfs/B02136-02136.pdf#page=1",
+    "lang": "es",
+    "kind": "official"
+  },
+  {
+    "id": "water-zone-register",
+    "title": "Cadastre Miner de Catalunya · Perímetre conjunt la Garriga",
+    "author": null,
+    "publisher": "Generalitat de Catalunya",
+    "year": null,
+    "url": "https://sig.gencat.cat/visors/CadastreMinerCat.html",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-zone-map",
+    "title": "Cadastre Miner de Catalunya i Inventari del Patrimoni Arquitectònic · La Garriga (GeoJSON)",
+    "author": null,
+    "publisher": "Generalitat de Catalunya · Agenda La Garriga",
+    "year": 2026,
+    "url": "https://github.com/ogoldberg/lagarriga-events/blob/68939e7ecbec73137073d1f0a7c4e326d19ee535/docs/history/research/pou-calent.geojson",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-spa-returns",
+    "title": "Declaracions de les empreses sobre aprofitament de l’aigua mineral · DAMT",
+    "author": null,
+    "publisher": "Generalitat de Catalunya",
+    "year": null,
+    "url": "https://web.gencat.cat/ca/seu-electronica/tramitacio/21760-declaracions-de-les-empreses-sobre-aprofitament-de-laigua-minera/mod/3",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-spa-meter",
+    "title": "Declaració semestral de les dades d’aigües mineromedicinals i termals · Balnearis",
+    "author": null,
+    "publisher": "Generalitat de Catalunya",
+    "year": null,
+    "url": "https://empresa.extranet.gencat.cat/impresos/AppJava/downloadFile.html?idDoc=G346NMIN-032-00.pdf#page=2",
+    "lang": "ca",
+    "kind": "official"
   }
 ]

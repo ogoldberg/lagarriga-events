@@ -7626,5 +7626,75 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Fitxa 118, action 9.1.3, description (PDF p. 214). The phrase “s’ha repetit en diverses ocasions” refers to the wish expressed in the workshops. The plan records no agreement on a specific remedy."
+  },
+  {
+    "id": "F-valley-water-zone-request",
+    "chapter": "valley",
+    "claim": "In 2000 the Spanish official gazette published notice of a request from Balneari Blancafort and Termes la Garriga for a joint protection zone for their mineral water.",
+    "source": "water-zone-notice",
+    "passage": "solicitud de perímetro de protección conjunto del agua minero medicinal para el «Balneari Blancafort» y para las «Termes la Garriga»",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. BOE 42, p. 2136, centre column. This notice records the application only."
+  },
+  {
+    "id": "F-valley-water-zone-record",
+    "chapter": "valley",
+    "claim": "The Generalitat’s mining cadastre lists the joint protection zone for Termes Victòria de la Garriga and Blancafort Resort as granted and gives the date 10 June 2003.",
+    "source": "water-zone-register",
+    "passage": "PERÍMETRE CONJUNT LA GARRIGA · TERMES VICTÒRIA DE LA GARRIGA i BLANCAFORT RESORT · ATORGAT · 2003-06-10T00:00:00+02:00",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Fields NOM, TITULAR, SITUACIO and DATPROF of MINES_MINEROMED.3. The date is reported as recorded. The legal instrument was not available for comparison."
+  },
+  {
+    "id": "F-valley-water-zone-sites",
+    "chapter": "valley",
+    "claim": "The joint perimeter contains the entire mapped Pou Calent heritage site, six wells of Termes la Garriga and one Blancafort borehole.",
+    "source": "water-zone-map",
+    "passage": "PERÍMETRE CONJUNT LA GARRIGA · POU CALENT · TERMES LA GARRIGA · POU BLANCAFORT",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The official projected geometries show all six distinct heritage vertices inside the boundary with no edge crossings. The spa points are 50, 49, 4, 46, 47, 48 (wells 1 to 6) and 3 (borehole). The snapshot preserves all ten features, including the duplicate perimeter."
+  },
+  {
+    "id": "F-valley-water-zone-distance",
+    "chapter": "valley",
+    "claim": "The closest mapped Termes well point lies about 12 metres from the edge of the mapped Pou Calent site.",
+    "source": "water-zone-map",
+    "passage": "Pou 1 · POU CALENT",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Independently calculated from EPSG 25831 features 50 and 32559. The distance from (440593.66, 4614905.62) to (440588.401, 4614894.8942) is 11.9457 m. The next closest point lies 17.6 m away. This measures a gap on the surface only."
+  },
+  {
+    "id": "F-valley-water-zone-scope",
+    "chapter": "valley",
+    "claim": "The mapped positions alone cannot establish ownership of the water or whether pumping from one well affects another.",
+    "source": "water-zone-map",
+    "passage": "TITULAR · CAPTACIO · NOM_ACTUAL",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The data identify holders, locations and a protection zone. They include no deeds or hydraulic observations from which to draw either conclusion."
+  },
+  {
+    "id": "F-valley-water-return-interval",
+    "chapter": "valley",
+    "claim": "The Generalitat asks spas to report on the water they draw every six months.",
+    "source": "water-spa-returns",
+    "passage": "Aquest tràmit s’ha de realitzar cada sis mesos.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The DAMT procedure for spas covers the volume of water extracted. The guidance allows a common meter where individual meters are missing."
+  },
+  {
+    "id": "F-valley-water-return-fields",
+    "chapter": "valley",
+    "claim": "The blank form asks for monthly meter readings, volumes drawn and well levels. It gives no actual readings or authorised pumping limits for La Garriga.",
+    "source": "water-spa-meter",
+    "passage": "Lectura del comptador (m3) · Volum extret (m3) · Nivell dels pous",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Sections 6 and 7 ask for monthly totals and maximum, minimum and mean levels. The blank form supplies no local results or limits."
   }
 ]
