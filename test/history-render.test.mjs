@@ -419,3 +419,44 @@ test("build refuses invalid content", (t) => {
   assert.equal(retry.status, 1);
   assert.equal(readFileSync(out, "utf8"), "existing output");
 });
+
+// Issue #12: page.js runs at the end of the body, so on a slow load all three languages would show
+// until it ran. A small script in <head> picks the language before the body is drawn.
+function runHeadScript(html, stored, browserLanguage) {
+  const head = html.slice(0, html.indexOf("</head>"));
+  const scripts = Array.from(head.matchAll(/<script>([\s\S]*?)<\/script>/g), (match) => match[1]);
+  const code = scripts.find((script) => script.includes("lge.lang"));
+  assert.ok(code, "no language script in <head>");
+  const root = { dataset: {}, lang: "en" };
+  runInNewContext(code, {
+    document: { documentElement: root },
+    navigator: { language: browserLanguage },
+    localStorage: {
+      getItem(key) {
+        assert.equal(key, "lge.lang");
+        if (stored instanceof Error) throw stored;
+        return stored;
+      },
+    },
+  });
+  return root;
+}
+
+test("a script in <head> sets data-show before the body is drawn, as page.js would", () => {
+  const html = render();
+  const head = html.slice(0, html.indexOf("</head>"));
+  assert.ok(head.indexOf("lge.lang") < head.indexOf("<style>"), "the language script should come before the styles");
+  for (const [stored, browser] of [
+    ["ca", "es-ES"],
+    [null, "es-ES"],
+    ["fr", "es-ES"],
+    [new Error("storage blocked"), "de"],
+    [null, undefined],
+    ["ca", "en-US"],
+  ]) {
+    const early = runHeadScript(html, stored, browser);
+    const late = runPage(stored, browser).root;
+    assert.equal(early.dataset.show, late.dataset.show, `stored ${stored}, browser ${browser}`);
+    assert.equal(early.lang, late.lang, `stored ${stored}, browser ${browser}`);
+  }
+});

@@ -3,6 +3,7 @@ import { LANGS, markers } from "./validate.mjs";
 
 const css = readFileSync(new URL("../page.css", import.meta.url), "utf8");
 const page = readFileSync(new URL("../page.js", import.meta.url), "utf8");
+const head = readFileSync(new URL("../head.js", import.meta.url), "utf8");
 
 const labels = {
   events: { en: "Events", ca: "Agenda", es: "Agenda" },
@@ -144,6 +145,9 @@ ${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="n
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#13392f">
+<script>
+${head.trimEnd()}
+</script>
 ${posthog}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
