@@ -10,13 +10,13 @@
     <rect x="42.58" y="161.22" width="46.47" height="48.28" stroke="#13392f" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
     <circle cx="59.58" cy="178.56" r="6" fill="#b53f1e"/>
     <polygon points="535.16,166.76 536.21,173.28 546.91,171.92 562.98,170.14 560.60,154.66 534.01,157.83 535.16,166.76" fill="#b53f1e" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="647.23" cy="393.56" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="587.23" cy="116.06" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="609.95" cy="102.30" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="629.90" cy="112.20" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="604.25" cy="106.80" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="580.64" cy="137.44" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="568.49" cy="138.57" r="4.9" fill="#13392f" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="647.23" cy="393.56" r="3.15" fill="#102e25"/>
+    <circle cx="587.23" cy="116.06" r="3.15" fill="#102e25"/>
+    <circle cx="609.95" cy="102.30" r="3.15" fill="#102e25"/>
+    <circle cx="629.90" cy="112.20" r="3.15" fill="#102e25"/>
+    <circle cx="604.25" cy="106.80" r="3.15" fill="#102e25"/>
+    <circle cx="580.64" cy="137.44" r="3.15" fill="#102e25"/>
+    <circle cx="568.49" cy="138.57" r="3.15" fill="#102e25"/>
     <path d="M610 68v14M646 316v66" stroke="#13392f" stroke-width="2"/>
     <text x="606" y="55" font-weight="700" text-anchor="middle">Termes la Garriga</text>
     <text x="477" y="226" fill="#9b3214" font-weight="700">Pou Calent</text>
