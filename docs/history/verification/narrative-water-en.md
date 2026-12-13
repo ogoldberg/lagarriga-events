@@ -1,4 +1,4 @@
-Checked at: f57f3790ec08dea0bb983acb247ebed9c2d45e23
+Checked at: 6ec1c5553c7e888a3bb613b7840fd58baee63598
 Pages: history/water
 Languages: en
 
@@ -65,3 +65,96 @@ A fresh reader checked the rendered essay, its entry in the guide, the content a
 | en | water · source navigation | Sources | Pass. Navigation. | None |
 
 Water passes at `f57f3790ec08dea0bb983acb247ebed9c2d45e23`. All 38 rendered references resolve to their 23 notes. All 28 note–fact pairs are stated and supported, including the corrected 1891 wording. All 23 locators and source IDs agree with the notes. The 22 field and sentence checks above found no unsupported assertions. The page has no image captions, alt text or credits. Block numbers start at 1.
+
+## Recheck after the editorial review
+
+Checked at: 6ec1c5553c7e888a3bb613b7840fd58baee63598
+
+The previous check covered the first version at `f57f3790ec08dea0bb983acb247ebed9c2d45e23`. The following changes use zero-based block positions from the coverage script. The revised wording on geothermal energy follows clause six, which covers municipal buildings and other uses.
+
+```
+history/water parts.json part water block 10 en
+history/water parts.json part water block 12 en
+history/water parts.json part water block 16 en
+history/water parts.json part water block 17 en
+history/water parts.json part water block 18 en
+history/water parts.json part water block 19 en
+history/water parts.json part water block 20 en
+history/water parts.json part water block 21 en
+history/water parts.json part water block 22 en
+history/water parts.json part water block 23 en
+history/water parts.json part water block 24 en
+history/water parts.json part water block 25 en
+history/water parts.json part water block 26 en
+history/water parts.json part water block 27 en
+history/water parts.json part water block 28 en
+history/water parts.json part water block 29 en
+history/water parts.json part water block 3 en
+history/water parts.json part water block 4 en
+history/water parts.json part water note h en
+history/water parts.json part water note i en
+history/water parts.json part water note j en
+history/water parts.json part water note k en
+history/water parts.json part water note l en
+history/water parts.json part water note m en
+history/water parts.json part water note n en
+history/water parts.json part water note o en
+history/water parts.json part water note p en
+history/water parts.json part water note q en
+history/water parts.json part water note r en
+history/water parts.json part water note s en
+history/water parts.json part water note t en
+history/water parts.json part water note u en
+```
+
+**CLEAN** at `6ec1c5553c7e888a3bb613b7840fd58baee63598`.
+
+The essay has 30 blocks (24 cited paragraphs, five headings and one narration), 47 citation occurrences, 26 notes, 33 distinct facts and 18 distinct sources. The guide carries the essay title and teaser. Both are questions.
+
+The change list covers 18 English blocks and 14 English notes. The 15 cited blocks use 18 notes across 32 occurrences. All 21 listed facts are stated. The remaining three changed blocks are headings. I compared the rendered text, citation targets, source identifiers and locators with the supplied JSON, then checked the English against each note’s verified claims, excerpts and verifier observations. This review used the supplied materials only.
+
+### Affected notes and facts
+
+Block numbers are zero-based. The sentences below retain their wording and punctuation, with citation marks in the first column. Where two notes occur together, each supports its own part of the wording.
+
+| Marker | Fact ID | Stated | Exact citing English sentence(s) |
+| --- | --- | --- | --- |
+| `{ai}` | `F-valley-pou-files` | yes | The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89. |
+| `{v}` | `F-valley-access-disputes` | yes | The town’s heritage leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves. |
+| `{v}` | `F-valley-ruling-1891` | yes | In 1891, according to the leaflet, the courts ruled that using the water in common was lawful. |
+| `{e}` | `F-valley-caldes-cost` | yes | The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs. |
+| `{an}` | `F-valley-caldes-lleo` | yes | In 2023, a geologist writing in *Calderí* remembered a stronger stream of water at the Font del Lleó. The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s. |
+| `{h}` | `F-valley-motion-access` | yes | On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council. The CUP wanted the council to negotiate temporary access to the spas at a price local people could afford while the deeds were under review. |
+| `{s}` | `F-valley-motion-deeds` | yes | On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council. It began with a request to examine the original deeds. What rights did the operators have, and what rights did the town have? The CUP wanted the council to negotiate temporary access to the spas at a price local people could afford while the deeds were under review. |
+| `{t}` | `F-valley-motion-fee` | yes | Two more questions followed. Should there be a fee for using the water, with meters to measure the flow? |
+| `{t}` | `F-valley-motion-allowance` | yes | How much water were the operators allowed to use? |
+| `{i}` | `F-valley-motion-baths` | yes | The fifth called for a study. Could La Garriga open public thermal baths of its own? Where on council land would be the best place for them? |
+| `{m}` | `F-valley-motion-heat` | yes | The sixth asked for a study of how to harness the heat of the spring water for municipal buildings and other uses. |
+| `{u}` | `F-valley-motion-objection` | yes | One speaker opposed the motion on the grounds that the proposals went beyond the council’s powers. |
+| `{u}` | `F-valley-motion-separate-debate` | yes | The same speaker was open to discussing the feasibility studies separately. |
+| `{j}` | `F-valley-motion-caldes` | yes | The speaker who put the motion forward pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths. |
+| `{k}` | `F-valley-motion-vote` | yes | The council voted on all six proposals together. The motion failed by eleven votes to five, with one abstention. There was no separate vote on public baths. |
+| `{l}` | `F-valley-motion-discussion` | yes | Announcing the result, the chair said the council would still discuss whether to commission feasibility studies. |
+| `{p}` | `F-valley-water-vote-2022` | yes | On 26 January 2022, all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes. During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. |
+| `{n}` | `F-valley-water-access-2022` | yes | During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. |
+| `{o}` | `F-valley-water-caldes-2022` | yes | A speaker for the PSC welcomed the idea of public access and mentioned Caldes. |
+| `{q}` | `F-valley-water-register-search` | yes | On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study. The two sets of records overlap. For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020. A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house. |
+| `{r}` | `F-valley-water-platform-search` | yes | On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study. The two sets of records overlap. A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house. |
+
+### Affected uncited fields
+
+| Field | Language | Wording | Verdict | Asserting words |
+| --- | --- | --- | --- | --- |
+| history/water parts.json part water block 3 | en | At the Pou Calent well | no assertion | — |
+| history/water parts.json part water block 24 | en | A different vote | no assertion | — |
+| history/water parts.json part water block 27 | en | Did La Garriga commission either study? | no assertion | — |
+
+### Narrative context
+
+The archive dates the agreement and lawsuit. The leaflet supplies the 1891 ruling. The essay leaves their procedural relationship open. The Caldes accounts include indirect costs, and the geologist’s recollection concerns the fountain alone.
+
+In 2018, `{h}` supplies the date, six-part motion and interim access request. `{s}` identifies the proposer and explains the deeds review. The fee remains conditional. The revised sixth proposal keeps the scope of geothermal use open. One opponent’s assessment remains attributed to that speaker. The council rejected the full motion in a single vote. The chair promised discussion of possible commissions.
+
+In 2022, `{p}` supplies the membership debate and unanimous vote on joining the association and approving its statutes. The essay distinguishes the CUP request for public access from the PSC speaker’s support for the idea. The PSC speaker’s place name remains “Caldes”.
+
+The search reports no identifiable commission in the two overlapping datasets. The register alone supplies the annual counts. The caveats preserve the possibility of missing records, broader descriptions or in-house work. The question introducing this section leaves the outcome open.
