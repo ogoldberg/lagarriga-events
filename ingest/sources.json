@@ -1,5 +1,5 @@
 {
-  "_comment": "Agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. type gencat = Generalitat Agenda Cultural dataset, filtered by comarca. For gencat, town is a source label and each item's town comes from towns. An event's location must end with its town, which must be in TOWNS in public/index.html.",
+  "_comment": "Agendas the daily ingester reads. type rss = Diputacio de Barcelona municipal platform agenda feed (paginated ?page=N). type ical = an iCal feed. type gencat = Generalitat Agenda Cultural dataset, filtered by comarca. For gencat, town is a source label and each item's town comes from towns. type unbrowser = hosted extraction from an agenda listing at url. Optional fields are pageUrl (a template with {page}), firstPage, maxPages and maxChars. Requires UNBROWSER_API_KEY. An event's location must end with its town, which must be in TOWNS in public/index.html. type rss-text = a venue's WordPress RSS whose posts give the event date only in the text, in Catalan; venue names the place for every post. For ical, optional locationIncludes keeps only events whose location names one of those towns. For unbrowser, optional towns (entries as in TOWNS, \"Alias:Town\" allowed) makes the listing multi-town: each event's town is the one its location names, others are dropped. Optional origin \"listing\" marks an aggregator (a newspaper or tourism agenda): the drafter prefers a town-hall or venue candidate for the same event.",
   "sources": [
     { "town": "La Garriga", "type": "rss", "url": "https://lagarriga.webmunicipal.diba.cat/rss/12/0/" },
     { "town": "L'Ametlla del Vallès", "type": "rss", "url": "https://www.ametlla.cat/rss/12" },
@@ -13,6 +13,17 @@
     { "town": "Sant Antoni de Vilamajor", "type": "rss", "url": "https://www.santantonidevilamajor.cat/rss/12" },
     { "town": "Santa Eulàlia de Ronçana", "type": "rss", "url": "https://santaeulaliaderoncana.webmunicipal.diba.cat/rss/12" },
     { "town": "Tagamanent", "type": "ical", "url": "https://tagamanent.cat/esdeveniments/?ical=1" },
+    { "town": "Granollers", "type": "unbrowser", "url": "https://www.granollers.cat/agenda", "pageUrl": "https://www.granollers.cat/agenda?page={page}", "firstPage": 1, "maxPages": 50 },
+    { "town": "Cànoves i Samalús", "type": "unbrowser", "url": "https://www.canovesisamalus.cat/actualitat/agenda-municipal" },
+    { "town": "Bigues i Riells del Fai", "type": "unbrowser", "url": "https://www.biguesiriells.cat/ca/actualitat-2/agenda-1.htm" },
+    { "town": "Granollers", "type": "rss-text", "url": "https://jazzgranollers.com/feed/", "venue": "Casino de Granollers Club de Ritme" },
+    { "town": "La Garriga", "type": "ical", "url": "https://www.bcnswing.org/organitzador/ball-a-la-carta-2/?hide_subsequent_recurrences=1&ical=1", "locationIncludes": ["La Garriga"] },
+    { "town": "Cardedeu", "type": "unbrowser", "url": "https://tarambana.cat/tarambana_que-ha-passat/" },
+    { "town": "La Garriga", "type": "unbrowser", "url": "https://bandit.tickets/artista/festival-silenci-la-garriga" },
+    { "town": "Granollers", "type": "unbrowser", "url": "https://www.elmirallet.cat/agenda" },
+    { "town": "Granollers", "type": "unbrowser", "url": "https://site.fourvenues.com/en/radikal/events" },
+    { "town": "La Garriga", "type": "unbrowser", "origin": "listing", "url": "https://visitalagarriga.cat/ca/agenda-amb-filtres", "pageUrl": "https://visitalagarriga.cat/ca/agenda-amb-filtres?page={page}", "firstPage": 1, "maxPages": 2 },
+    { "town": "El 9 Nou agenda", "type": "unbrowser", "origin": "listing", "url": "https://agenda.el9nou.cat/valles-oriental", "pageUrl": "https://agenda.el9nou.cat/valles-oriental?page={page}", "firstPage": 2, "maxPages": 6, "towns": ["La Garriga", "Granollers", "Cardedeu", "Les Franqueses del Vallès", "Corró d'Avall:Les Franqueses del Vallès", "Bellavista:Les Franqueses del Vallès", "L'Ametlla del Vallès", "Figaró-Montmany", "Figaró:Figaró-Montmany", "Canovelles", "Lliçà d'Amunt", "Sant Feliu de Codines", "Sant Antoni de Vilamajor", "Santa Eulàlia de Ronçana", "Tagamanent", "Fogars de Montclús", "Mosqueroles:Fogars de Montclús", "Montseny", "Cànoves i Samalús", "Bigues i Riells del Fai"] },
     {
       "town": "Generalitat agenda",
       "type": "gencat",
