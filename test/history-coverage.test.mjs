@@ -260,10 +260,10 @@ test("wrong, missing and misspelled report headers and failed comparisons never 
   }
 });
 
-test("report manifest fixes all 21 scopes and detects a missing or misbound report", (t) => {
+test("report manifest fixes all 24 scopes and detects a missing or misbound report", (t) => {
   const { run, write } = reportFixture(t);
   const expected = [];
-  for (const name of ["welcome", "spring", "owners", "resort", "taken-back", "town", "sources"]) {
+  for (const name of ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]) {
     for (const lang of ["en", "ca", "es"]) {
       const file = "narrative-" + name + "-" + lang + ".md";
       const page = name === "welcome" ? "history" : "history/" + name;
@@ -331,4 +331,14 @@ test("a report accounts for additional sources at both revisions", (t) => {
   assert.equal(edited.status, 0, edited.stderr);
   assert.match(edited.stdout, /history\/spring chapter valley block 0 en/);
   assert.match(edited.stdout, /history\/spring chapter valley note a en/);
+});
+
+test("the companion title and teaser affect the page that links to it", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  content.parts.push({ id: "water", chapters: [], companionTo: "spring",
+    title: { en: "Water" }, teaser: { en: "Follow the water." }, blocks: [] });
+  const changed = structuredClone(content);
+  changed.parts.at(-1).teaser.en = "Who decides?";
+  assert.ok(historyChecks.claimScope({ content }, { content: changed }).some(line =>
+    line.startsWith("history/spring ") && line.endsWith("teaser en")));
 });

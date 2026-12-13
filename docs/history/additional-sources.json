@@ -138,5 +138,45 @@
     "url": "https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6181.0&endsAt=6315.0",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "water-2022-debate",
+    "title": "Ple del 26 de gener de 2022 · Associació de Viles Termals de Catalunya",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2022,
+    "url": "https://actes.lagarriga.cat/session/sessionDetail/408181b17d9409f6017e8bb79bfb0036?startAt=1187.0&endsAt=1321.0",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-2022-vote",
+    "title": "Acta de la sessió ordinària del ple de l’Ajuntament del dia 26 de gener de 2022",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2022,
+    "url": "https://media.seu-e.cat/acteca/808850006/2022/a8279a69-fbb4-486b-8f7f-6077d539b141/220126%20po.pdf#page=18",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-register",
+    "title": "Contractació pública a Catalunya · Inscripcions al Registre públic de contractes",
+    "author": null,
+    "publisher": "Generalitat de Catalunya",
+    "year": null,
+    "url": "https://analisi.transparenciacatalunya.cat/Economia/Contractaci-p-blica-a-Catalunya-inscripcions-al-Re/hb6v-jcbf",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-platform",
+    "title": "Contractació pública a Catalunya · Publicacions a la Plataforma de serveis de contractació pública",
+    "author": null,
+    "publisher": "Generalitat de Catalunya",
+    "year": null,
+    "url": "https://analisi.transparenciacatalunya.cat/Economia/Contractaci-p-blica-a-Catalunya-publicacions-a-la-/ybgg-dgi6",
+    "lang": "ca",
+    "kind": "official"
   }
 ]

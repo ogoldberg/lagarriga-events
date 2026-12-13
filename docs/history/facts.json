@@ -7296,5 +7296,65 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Item 11, recording around 1:44:59–1:45:15. The chair described a commitment to discuss whether to commission studies. This does not establish that a study took place."
+  },
+  {
+    "id": "F-valley-motion-heat",
+    "chapter": "valley",
+    "claim": "The sixth proposal sought a study of using the thermal water’s geothermal energy for municipal buildings and other purposes.",
+    "source": "spring-thermal-motion",
+    "passage": "Encarregar un estudi per a l’aprofitament de l’energia geotèrmica de les aigües termals",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Clause six covers municipal premises and other uses. The fifth clause concerns the feasibility and siting of public baths."
+  },
+  {
+    "id": "F-valley-water-access-2022",
+    "chapter": "valley",
+    "claim": "On 26 January 2022 the CUP asked for future working groups to consider making the thermal water available to everyone in La Garriga.",
+    "source": "water-2022-debate",
+    "passage": "posar a l’abast de tot el poble de la Garriga",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The request at 20:09–20:16 concerns future working groups. The municipal news report confirms the speaker’s group and the request for public access."
+  },
+  {
+    "id": "F-valley-water-caldes-2022",
+    "chapter": "valley",
+    "claim": "In the same debate a PSC speaker spoke favourably of the idea of public access and cited Caldes.",
+    "source": "water-2022-debate",
+    "passage": "com ja estan fent a Caldes",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Handoff at 21:05, comparison at 21:43–21:49. The speaker says only Caldes. The 2018 intervention explicitly names Caldes de Montbui."
+  },
+  {
+    "id": "F-valley-water-vote-2022",
+    "chapter": "valley",
+    "claim": "On 26 January 2022 all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.",
+    "source": "water-2022-vote",
+    "passage": "S’adopta l’acord per unanimitat.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Page 18 identifies membership and the statutes. Page 19 records seventeen votes in favour. Public bathing was discussed but was not the subject of this vote."
+  },
+  {
+    "id": "F-valley-water-register-search",
+    "chapter": "valley",
+    "claim": "On 13 December 2026 no entry identified either study in the La Garriga public contract register search. Only seven rows had award dates in 2018, seven in 2019 and none in 2020.",
+    "source": "water-register",
+    "passage": "dos mòduls frigorífics per a la màquina de geotèrmia de CanRaspall",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Filter id_organisme_contractant = 0808850006, 383 rows, 359 distinct file codes. Counts by data_adjudicacio. Search of titles and descriptions where available, ignoring accents and case, including termal, balneari, banys, Pou Calent, geotèrmia and viabilitat. The passage identifies the sole geothermal hit, equipment installation under 11685/2023. The datasets overlap and cannot exclude internal work or an award under a broader heading."
+  },
+  {
+    "id": "F-valley-water-platform-search",
+    "chapter": "valley",
+    "claim": "On 13 December 2026 no La Garriga publication identified a commission for either study on the public procurement platform.",
+    "source": "water-platform",
+    "passage": "dos mòduls frigorífics per a la màquina de geotèrmia de Can Raspall",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Filter codi_ine10 = 0808850006, 331 rows, 324 distinct file codes. Search of titles and descriptions where available, ignoring accents and case, including termal, balneari, banys, Pou Calent, geotèrmia and viabilitat. The passage identifies the sole geothermal hit, equipment installation under 11685/2023. The datasets overlap and cannot exclude internal work or an award under a broader heading."
   }
 ]

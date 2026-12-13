@@ -134,7 +134,16 @@ function claimInputs({ content, facts = content.facts }) {
     }
   }
   section("history", "overview.json", content.overview);
-  for (const part of content.parts) section(`history/${part.id}`, `parts.json part ${part.id}`, part);
+  for (const part of content.parts) {
+    section(`history/${part.id}`, `parts.json part ${part.id}`, part);
+    if (part.companionTo) {
+      const parent = content.parts.find(({ id }) => id === part.companionTo);
+      field(`history/${part.id} parent title`, [part.companionTo, parent?.title]);
+      for (const key of ["title", "teaser"]) {
+        field(`history/${part.companionTo} companion ${part.id} ${key}`, part[key]);
+      }
+    }
+  }
   for (const chapter of content.chapters) section(`history/${owners.get(chapter.id)}`, `chapter ${chapter.id}`, chapter);
   return { fields, notes };
 }
@@ -188,7 +197,7 @@ export const OUTPUT_FILES = [
   "history/narrative-page.js", "scripts/build-history.mjs",
 ];
 
-export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "sources"]
+export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]
   .flatMap((name) => LANGS.map((lang) => ({
     file: `docs/history/verification/narrative-${name}-${lang}.md`,
     page: name === "welcome" ? "history" : `history/${name}`,

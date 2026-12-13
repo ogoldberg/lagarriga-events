@@ -85,7 +85,7 @@ export function validateHistory({
     checkTranslations(alt, `${location} alt`);
   }
 
-  function checkSection(section, location, { isOverview = false, isPart = false, lastPart = false, titleFile = location } = {}) {
+  function checkSection(section, location, { isOverview = false, isPart = false, companion = false, lastPart = false, titleFile = location } = {}) {
     let notes = section?.notes;
     const narrationOnly = !isOverview && section?.blocks?.length > 0
       && Array.isArray(section.blocks) && section.blocks.every((block) => block?.type === "narration");
@@ -140,6 +140,10 @@ export function validateHistory({
         errors.push(`${at}: only p and narration are allowed in a part`);
         return;
       }
+      if (companion && block?.type === "h2") {
+        checkTitle(block.text, at);
+        return;
+      }
       switch (block?.type) {
         case "p":
           checkCitations(block.text, at);
@@ -168,9 +172,9 @@ export function validateHistory({
       }
     }
 
-    if (!isPart) checkTitle(section?.title, `${titleFile} title`);
+    if (!isPart && !companion) checkTitle(section?.title, `${titleFile} title`);
+    if (isPart || companion) checkNarration(section.teaser, `${location} teaser`);
     if (isPart) {
-      checkNarration(section.teaser, `${location} teaser`);
       for (const field of ["opening", "bridge"]) {
         const at = `${location} ${field}`;
         const blocks = section[field];
@@ -252,7 +256,9 @@ export function validateHistory({
     let previousPosition = -1;
     let outOfOrder = false;
 
-    array(parts, "parts.json").forEach((part, index, entries) => {
+    const entries = array(parts, "parts.json");
+    const sequence = entries.filter((entry) => entry?.companionTo === undefined);
+    entries.forEach((part, index) => {
       const id = part?.id;
       const location = `parts.json part ${id ?? index}`;
       if (typeof id !== "string" || !SLUG.test(id)) errors.push(`${location}: id must be a slug`);
@@ -263,6 +269,17 @@ export function validateHistory({
       checkTitle(part?.title, `${location} title`);
 
       const selected = !selectedParts || selectedParts.has(id);
+      if (part?.companionTo !== undefined) {
+        if (!sequence.some((entry) => entry?.id === part.companionTo)) {
+          errors.push(`${location} companionTo: expected a numbered part`);
+        }
+        if (array(part.chapters, `${location} chapters`).length) errors.push(`${location} chapters: expected none`);
+        if (selected) {
+          if (part.blocks?.length === 0) errors.push(`${location} blocks: expected at least one block`);
+          checkSection(part, location, { companion: true });
+        }
+        return;
+      }
       for (const chapter of array(part?.chapters, `${location} chapters`)) {
         if (!chapterPositions.has(chapter)) errors.push(`${location}: unknown chapter ${chapter}`);
         else if (assigned.has(chapter)) errors.push(`parts.json: chapter ${chapter} is in more than one part`);
@@ -274,7 +291,7 @@ export function validateHistory({
         }
         if (selected) selectedChapters.add(chapter);
       }
-      if (part && selected) checkSection(part, location, { isPart: true, lastPart: index === entries.length - 1 });
+      if (part && selected) checkSection(part, location, { isPart: true, lastPart: part === sequence.at(-1) });
     });
 
     for (const id of chapterPositions.keys()) {

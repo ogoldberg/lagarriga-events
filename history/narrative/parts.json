@@ -11,9 +11,90 @@
       "before"
     ],
     "teaser": {
-      "en": "Start with a load of washing. Who gets a share of the water?"
+      "en": "Follow the water from the square to the river."
     },
     "opening": [
+      {
+        "type": "narration",
+        "text": {
+          "en": "How far back can we follow a spring?"
+        }
+      }
+    ],
+    "bridge": [
+      {
+        "type": "narration",
+        "text": {
+          "en": "Who could call La Garriga theirs?"
+        }
+      }
+    ],
+    "notes": {}
+  },
+  {
+    "id": "owners",
+    "title": {
+      "en": "Who owns the town",
+      "ca": "De qui és el poble",
+      "es": "De quién es el pueblo"
+    },
+    "chapters": [
+      "medieval",
+      "royal"
+    ]
+  },
+  {
+    "id": "resort",
+    "title": {
+      "en": "The resort",
+      "ca": "La vila balneària",
+      "es": "La villa balnearia"
+    },
+    "chapters": [
+      "spa",
+      "railway",
+      "modernisme"
+    ]
+  },
+  {
+    "id": "taken-back",
+    "title": {
+      "en": "Taken back",
+      "ca": "La recuperació",
+      "es": "La recuperación"
+    },
+    "chapters": [
+      "war",
+      "memory"
+    ]
+  },
+  {
+    "id": "town",
+    "title": {
+      "en": "The town that stayed",
+      "ca": "El poble que es va quedar",
+      "es": "El pueblo que se quedó"
+    },
+    "chapters": [
+      "industry",
+      "culture",
+      "people",
+      "growth"
+    ]
+  },
+  {
+    "id": "water",
+    "companionTo": "spring",
+    "title": {
+      "en": "Whose water is it?",
+      "ca": "De qui és l’aigua?",
+      "es": "¿De quién es el agua?"
+    },
+    "chapters": [],
+    "teaser": {
+      "en": "What would it take to open public baths in La Garriga?"
+    },
+    "blocks": [
       {
         "type": "p",
         "text": {
@@ -29,15 +110,43 @@
       {
         "type": "narration",
         "text": {
-          "en": "Keep that washhouse in mind. First, let’s follow the water back through La Garriga. Who had the right to draw it?"
+          "en": "Keep that washhouse in mind. In La Garriga, who could draw water from the well?"
         }
-      }
-    ],
-    "bridge": [
+      },
       {
-        "type": "narration",
+        "type": "h2",
         "text": {
-          "en": "What became of the washhouse in Caldes de Montbui?"
+          "en": "At the Pou Calent"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts upheld the right to use the water in common.{v}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "How much could you take? And what could you do with it? The display beside the well says the spa businesses pressed for rules on both counts and got them.{aj}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "For one private well in La Garriga, the authorities corrected their figures in 1892 and put the flow at about 12,700 litres a day.{am} They kept the daily limit at 2,765 litres.{am} Drawing any more, they said, would harm the older wells.{am}"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "The washhouse in Caldes"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.{b}"
         }
       },
       {
@@ -61,6 +170,12 @@
       {
         "type": "p",
         "text": {
+          "en": "Over in Caldes de Montbui, a geologist writing in *Calderí* in 2023 remembered a stronger stream of water at the Font del Lleó.{an} The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s.{an}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
           "en": "In May 2026 the council announced an agreement with two spa groups to share the water from a common well.{d} Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna.{d}"
         }
       },
@@ -71,9 +186,9 @@
         }
       },
       {
-        "type": "p",
+        "type": "h2",
         "text": {
-          "en": "In La Garriga, you could once have the hot water brought home to do the washing.{a} In Caldes de Montbui, you can still go to the old washhouse for a bath.{b}"
+          "en": "A vote in La Garriga"
         }
       },
       {
@@ -86,6 +201,12 @@
         "type": "p",
         "text": {
           "en": "The fifth called for a study.{i} Could La Garriga open public thermal baths of its own? Where on council land would be the best place for them?{i}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The sixth called for a study of how to use the heat in the spring water, for instance to heat municipal buildings.{m}"
         }
       },
       {
@@ -107,9 +228,33 @@
         }
       },
       {
-        "type": "narration",
+        "type": "h2",
         "text": {
-          "en": "Whose water was it? And whose town?"
+          "en": "What became of the studies?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "On 26 January 2022, the CUP asked for future working groups to look at how everyone in La Garriga could have access to the thermal water.{n} A speaker for the PSC liked the idea and brought up Caldes again.{o}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "All seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.{p}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Did La Garriga ever commission the two studies? We checked Catalonia’s public contract register and procurement platform on 13 December 2026. We found no record of the council commissioning either study.{q}{r}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "There are limits to what those records can tell us. For La Garriga, the register has just seven entries with award dates in 2018, seven in 2019 and none in 2020.{q} We could have missed work done in-house or filed under a broader heading.{q}{r}"
         }
       }
     ],
@@ -224,58 +369,110 @@
         "locator": {
           "en": "Item 11, recording at 1:44:59–1:45:15"
         }
+      },
+      "m": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-heat"
+        ],
+        "locator": {
+          "en": "Item 11, PDF p. 52, sixth proposal"
+        }
+      },
+      "n": {
+        "source": "water-2022-debate",
+        "facts": [
+          "F-valley-water-access-2022"
+        ],
+        "locator": {
+          "en": "Item 6, recording at 19:47–20:20"
+        }
+      },
+      "o": {
+        "source": "water-2022-debate",
+        "facts": [
+          "F-valley-water-caldes-2022"
+        ],
+        "locator": {
+          "en": "Item 6, recording at 21:05–21:50"
+        }
+      },
+      "p": {
+        "source": "water-2022-vote",
+        "facts": [
+          "F-valley-water-vote-2022"
+        ],
+        "locator": {
+          "en": "Item 6, PDF pp. 18–19, resolutions and vote"
+        }
+      },
+      "q": {
+        "source": "water-register",
+        "facts": [
+          "F-valley-water-register-search"
+        ],
+        "locator": {
+          "en": "La Garriga, 0808850006 · 383 rows checked on 13 December 2026"
+        }
+      },
+      "r": {
+        "source": "water-platform",
+        "facts": [
+          "F-valley-water-platform-search"
+        ],
+        "locator": {
+          "en": "La Garriga, 0808850006 · 331 rows checked on 13 December 2026"
+        }
+      },
+      "ai": {
+        "source": "spring-archive",
+        "facts": [
+          "F-valley-pou-files"
+        ],
+        "locator": {
+          "en": "Pou Calent entries"
+        }
+      },
+      "aj": {
+        "source": "spring-panels",
+        "facts": [
+          "F-valley-spa-pressure"
+        ],
+        "locator": {
+          "en": "Spa businesses, panel 2"
+        }
+      },
+      "am": {
+        "source": "spring-well-order",
+        "facts": [
+          "F-valley-well-d-rate",
+          "F-valley-well-d-limit"
+        ],
+        "locator": {
+          "en": "PDF p. 19, left column, first order under Reales órdenes"
+        }
+      },
+      "an": {
+        "source": "spring-caldes-flow",
+        "facts": [
+          "F-valley-caldes-lleo"
+        ],
+        "locator": {
+          "en": "Repàs sobre el consum d’aigua termal, paragraphs 2–3"
+        }
+      },
+      "v": {
+        "source": "g1-secreta",
+        "facts": [
+          "F-valley-access-disputes",
+          "F-valley-ruling-1891"
+        ],
+        "locator": {
+          "en": "PDF p. 1",
+          "ca": "PDF p. 1",
+          "es": "PDF p. 1"
+        }
       }
     }
-  },
-  {
-    "id": "owners",
-    "title": {
-      "en": "Who owns the town",
-      "ca": "De qui és el poble",
-      "es": "De quién es el pueblo"
-    },
-    "chapters": [
-      "medieval",
-      "royal"
-    ]
-  },
-  {
-    "id": "resort",
-    "title": {
-      "en": "The resort",
-      "ca": "La vila balneària",
-      "es": "La villa balnearia"
-    },
-    "chapters": [
-      "spa",
-      "railway",
-      "modernisme"
-    ]
-  },
-  {
-    "id": "taken-back",
-    "title": {
-      "en": "Taken back",
-      "ca": "La recuperació",
-      "es": "La recuperación"
-    },
-    "chapters": [
-      "war",
-      "memory"
-    ]
-  },
-  {
-    "id": "town",
-    "title": {
-      "en": "The town that stayed",
-      "ca": "El poble que es va quedar",
-      "es": "El pueblo que se quedó"
-    },
-    "chapters": [
-      "industry",
-      "culture",
-      "people",
-      "growth"
-    ]
   }
 ]
