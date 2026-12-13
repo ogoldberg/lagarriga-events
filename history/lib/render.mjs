@@ -312,8 +312,13 @@ function welcomeRedirects(content, chapterToPart) {
   return `<script type="application/json" id="history-links">${data}</script>
 <script>
 ${redirectScript}
-const destination = historyRedirect(location.hash, JSON.parse(document.getElementById("history-links").textContent));
-if (destination) location.replace(destination);
+const links = JSON.parse(document.getElementById("history-links").textContent);
+function followOldLink() {
+  const destination = historyRedirect(location.hash, links);
+  if (destination) location.replace(destination);
+}
+addEventListener("hashchange", followOldLink);
+followOldLink();
 </script>`;
 }
 
