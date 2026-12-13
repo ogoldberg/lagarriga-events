@@ -290,7 +290,13 @@
       {
         "type": "narration",
         "text": {
-          "en": "If La Garriga were to spend public money, what should it buy? A cheaper bath for residents, a lasting right to use the water, or both?"
+          "en": "If La Garriga were to spend public money, what should it buy? A cheaper bath for residents? A lasting right to the water? Or a stake in the spas themselves?"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "And what might La Garriga look like if the town owned both?"
         }
       }
     ],
