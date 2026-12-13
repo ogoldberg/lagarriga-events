@@ -545,7 +545,7 @@ export async function unbrowserPost(url, body) {
   return response.json();
 }
 
-const unbrowserSchema = today => ({
+const unbrowserSchema = (today, withTown = false) => ({
   type: "object",
   properties: {
     events: {
@@ -560,7 +560,7 @@ const unbrowserSchema = today => ({
           timeStart: { type: "string", description: "Start time HH:MM in 24h, if shown" },
           dateEnd: { type: "string", description: "Last day YYYY-MM-DD, if it spans days" },
           timeEnd: { type: "string", description: "End time HH:MM, if shown" },
-          location: { type: "string", description: "Venue or address, if shown" },
+          location: { type: "string", description: withTown ? "Venue or address, then the town, as shown" : "Venue or address, if shown" },
         },
         required: ["title", "url", "dateStart"],
       },
@@ -588,16 +588,74 @@ function unbrowserTime(time) {
   return Number(hour) <= 23 && Number(minute) <= 59 ? `${pad(hour)}:${minute}` : null;
 }
 
+// Town of a listing's location: the entry of towns ("Name" or "Alias:Name", as TOWNS in
+// public/index.html) whose name or alias ends the location, compared without accents or case; failing
+// that, the one named last anywhere in it. null when none is named.
+const foldText = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").toLowerCase().trim();
+export function townIn(location, towns) {
+  const loc = foldText(location).replace(/[\s.,;)]+$/, "");
+  if (!loc) return null;
+  let best = null;
+  for (const entry of towns) {
+    const [alias, name = alias] = String(entry).split(":");
+    const a = foldText(alias);
+    const re = new RegExp(`(^|[^a-z0-9'])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`, "g");
+    let m, at = -1;
+    while ((m = re.exec(loc))) at = m.index + m[1].length;
+    if (at < 0) continue;
+    const end = at + a.length === loc.length;
+    // Prefer a name that ends the location, then the one named last, then the longer name.
+    const rank = [end ? 1 : 0, at, a.length];
+    if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && (rank[1] > best.rank[1] || (rank[1] === best.rank[1] && rank[2] > best.rank[2])))) best = { name, rank };
+  }
+  return best ? best.name : null;
+}
+
+// RSS of a venue's WordPress blog where each post announces one event and gives its date only in
+// the post text, in Catalan ("11 de desembre de 2026 | 20.00h"; pubDate is when it was posted).
+// The first such date in the title, description or content is the event's day; a time written
+// right after it ("20.00h", "a les 18:30 h") is its start. A post with no such date is dropped
+// (items.dropped.noDate). Every event is at src.venue in src.town.
+const RSS_TEXT_DATE = new RegExp(`(\\d{1,2})\\s+d(?:e\\s+|['’]\\s*)(${GENCAT_MONTHS.join("|")})(?:\\s+de)?\\s+(\\d{4})`, "i");
+const RSS_TEXT_TIME = /^[^\d]{0,24}?(\d{1,2})[.:](\d{2})\s*h?/i;
+export function rssTextDate(text) {
+  const m = String(text).match(RSS_TEXT_DATE);
+  if (!m) return null;
+  const month = GENCAT_MONTHS.indexOf(m[2].toLowerCase()) + 1;
+  const dateStart = `${m[3]}-${pad(month)}-${pad(m[1])}`;
+  if (!real(dateStart)) return null;
+  const t = String(text).slice(m.index + m[0].length).match(RSS_TEXT_TIME);
+  const timeStart = t && Number(t[1]) <= 23 && Number(t[2]) <= 59 ? `${pad(t[1])}:${t[2]}` : null;
+  return { dateStart, timeStart, dateEnd: dateStart, timeEnd: null };
+}
+export function parseTextDatedRss(xml, src) {
+  const items = [];
+  const dropped = { noDate: 0 };
+  items.dropped = dropped;
+  const location = [src.venue, src.town].filter(Boolean).join(", ");
+  for (const m of String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const title = tag(it, "title").replace(/\s+/g, " ");
+    const url = fixScheme(tag(it, "link"));
+    const body = htmlToText(`<body>${tag(it, "content:encoded") || tag(it, "description")}</body>`, src.url);
+    const date = rssTextDate(`${title}\n${body}`);
+    if (!date) { dropped.noDate++; continue; }
+    items.push({ title, url, town: src.town, location, feedText: body.slice(0, 2000), dates: [date] });
+  }
+  return items;
+}
+
 // Keep earlier items after a later page fails. Only stop for dates when the entire page's valid
 // events start beyond the window, since an older event may still be ongoing.
 export async function readUnbrowser(post, src, { from, to, today }) {
-  const options = { outputSchema: unbrowserSchema(today), extractionMode: "llm", maxChars: src.maxChars ?? 100_000 };
+  const options = { outputSchema: unbrowserSchema(today, Boolean(src.towns?.length)), extractionMode: "llm", maxChars: src.maxChars ?? 100_000 };
   const hostOf = url => url.host.replace(/^www\./, "");
   const host = hostOf(new URL(src.url));
   const maxPages = src.pageUrl?.includes("{page}") && src.maxPages > 1 ? src.maxPages : 1;
   const firstPage = src.firstPage ?? 1;
   const items = [];
-  const dropped = { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0 };
+  const towns = Array.isArray(src.towns) && src.towns.length ? src.towns : null;
+  const dropped = { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0, ...(towns ? { offTown: 0 } : {}) };
   items.dropped = dropped;
   const seen = new Set();
   for (let page = 0; page < maxPages; page++) {
@@ -640,11 +698,15 @@ export async function readUnbrowser(post, src, { from, to, today }) {
       seen.add(key);
 
       const venue = typeof event.location === "string" ? event.location.trim().replace(/\s+/g, " ") : "";
-      const location = venue.endsWith(src.town) ? venue : [venue, src.town].filter(Boolean).join(", ");
+      // A listing that covers several towns (src.towns) names each event's town in its location;
+      // an event in a town outside that list is dropped.
+      const town = towns ? townIn(venue, towns) : src.town;
+      if (!town) { dropped.offTown++; continue; }
+      const location = venue.endsWith(town) ? venue : [venue, town].filter(Boolean).join(", ");
       const start = [dateStart, timeStart].filter(Boolean).join(" ");
       const end = [dateEnd !== dateStart ? dateEnd : null, timeEnd].filter(Boolean).join(" ");
       const feedText = `Listing: ${title} — ${start}${end ? ` to ${end}` : ""} — ${location}`;
-      items.push({ title, url: url.href, town: src.town, location, feedText, dates: [date] });
+      items.push({ title, url: url.href, town, location, feedText, dates: [date] });
     }
     if (valid && afterWindow === valid) break;
   }
@@ -659,7 +721,7 @@ export async function readUnbrowser(post, src, { from, to, today }) {
 const madridParts = new Intl.DateTimeFormat("en-CA", {
   timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
-export function parseIcalFeed(text, { from, to }) {
+export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.cat/" }) {
   return withFeedZones(text, (comp, feedZones) => {
     const local = (t) => {
       const id = t.zone && t.zone.tzid;
@@ -681,7 +743,7 @@ export function parseIcalFeed(text, { from, to }) {
       items.push({
         title: decodeEntities(ev.summary || ""),
         url: fixScheme(ve.getFirstPropertyValue("url") || ""),
-        feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
+        feedText: htmlToText(`<body>${ev.description || ""}</body>`, baseUrl),
         location: decodeEntities(ev.location || ""),
         dates: [date],
       });
