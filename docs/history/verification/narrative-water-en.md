@@ -1,4 +1,4 @@
-Checked at: 6ec1c5553c7e888a3bb613b7840fd58baee63598
+Checked at: 3b7fc0b0be2df4c2dd646a5b7a97fb2f4eb1757d
 Pages: history/water
 Languages: en
 
@@ -158,3 +158,91 @@ In 2018, `{h}` supplies the date, six-part motion and interim access request. `{
 In 2022, `{p}` supplies the membership debate and unanimous vote on joining the association and approving its statutes. The essay distinguishes the CUP request for public access from the PSC speaker’s support for the idea. The PSC speaker’s place name remains “Caldes”.
 
 The search reports no identifiable commission in the two overlapping datasets. The register alone supplies the annual counts. The caveats preserve the possibility of missing records, broader descriptions or in-house work. The question introducing this section leaves the outcome open.
+
+## Recheck of the proposed discount and the closing question
+
+Checked at: 3b7fc0b0be2df4c2dd646a5b7a97fb2f4eb1757d
+
+The independent reading covered the changed fields since `6ec1c5553c7e888a3bb613b7840fd58baee63598` and the other occurrences of their markers.
+
+```
+history/water parts.json part water block 1 en
+history/water parts.json part water block 17 en
+history/water parts.json part water block 18 en
+history/water parts.json part water block 19 en
+history/water parts.json part water block 20 en
+history/water parts.json part water block 21 en
+history/water parts.json part water block 22 en
+history/water parts.json part water block 23 en
+history/water parts.json part water block 24 en
+history/water parts.json part water block 25 en
+history/water parts.json part water block 26 en
+history/water parts.json part water block 27 en
+history/water parts.json part water block 28 en
+history/water parts.json part water block 29 en
+history/water parts.json part water block 30 en
+history/water parts.json part water block 31 en
+history/water parts.json part water block 32 en
+history/water parts.json part water block 8 en
+history/water parts.json part water block 9 en
+history/water parts.json part water note b en
+history/water parts.json part water note c en
+history/water parts.json part water note i en
+history/water parts.json part water note j en
+history/water parts.json part water note k en
+history/water parts.json part water note l en
+history/water parts.json part water note m en
+history/water parts.json part water note n en
+history/water parts.json part water note o en
+history/water parts.json part water note p en
+history/water parts.json part water note q en
+history/water parts.json part water note r en
+history/water parts.json part water note t en
+history/water parts.json part water note u en
+history/water parts.json part water note w en
+history/water parts.json part water note x en
+```
+
+**CLEAN.** The 19 changed blocks and 16 changed note fields cover 18 markers, including {h} and {s} from block 17. I checked all 35 occurrences, including the three in block 16, against the supplied claims, passages and verifier notes. All 21 listed facts are stated. The three changed uncited fields make no historical or thematic assertion. The supplied guide and the rest of the essay were read for context.
+
+The full page has 33 blocks, including 26 cited paragraphs, five headings and two narration blocks. Including the title and guide teaser gives nine uncited fields. The 51 references resolve to 28 notes, 35 distinct facts and 19 sources. I matched the rendered wording, marker numbers, locators and source links to the supplied data.
+
+### Affected notes
+
+Numbers in brackets are zero-based block indices. Sentences with joint references appear under each applicable marker. In block 16, {h} supports the date and six-part motion and {s} identifies the proposer. In block 17, {h} supplies the interim arrangement and {s} identifies the deeds under review. In block 27, {p} identifies the membership business and {n} supplies the CUP request. In blocks 29–30 each search supports its own share of the joint finding.
+
+| Marker | Fact ID | Stated | Exact citing English sentence(s) |
+| --- | --- | --- | --- |
+| `{b}` | `F-valley-caldes-washhouse` | yes | [1] In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water.<br>[8] Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.<br>[31] Remember the washhouse in Caldes de Montbui? You can go there for a bath today. |
+| `{c}` | `F-valley-caldes-purchase` | yes | [9] In 1997 the town council bought a spa, Termas La Salud.<br>[9] With it came the rights to its thermal water.<br>[31] The council says those baths were possible because it bought the rights to the thermal water along with the spa. |
+| `{c}` | `F-valley-caldes-public-use` | yes | [9] The council says those rights made the public baths at El Safareig possible.<br>[31] The council says those baths were possible because it bought the rights to the thermal water along with the spa. |
+| `{h}` | `F-valley-motion-access` | yes | [16] On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council.<br>[17] The second proposal asked the council to negotiate temporary access to the spas at a price residents could afford while the deeds were under review. |
+| `{s}` | `F-valley-motion-deeds` | yes | [16] On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council.<br>[16] It began with a request to examine the original deeds. What rights did the operators have, and what rights did the town have?<br>[17] The second proposal asked the council to negotiate temporary access to the spas at a price residents could afford while the deeds were under review. |
+| `{w}` | `F-valley-motion-access-terms` | yes | [17] It set no price and left open who would pay. It made no provision for the town to acquire a stake in a spa. |
+| `{t}` | `F-valley-motion-fee` | yes | [18] Two more questions followed. Should there be a fee for using the water, with meters to measure the flow? |
+| `{t}` | `F-valley-motion-allowance` | yes | [18] How much water were the operators allowed to use? |
+| `{i}` | `F-valley-motion-baths` | yes | [19] The fifth called for a study.<br>[19] Could La Garriga open public thermal baths of its own? Where on council land would be the best place for them? |
+| `{m}` | `F-valley-motion-heat` | yes | [20] The sixth asked for a study of how to harness the heat of the spring water for municipal buildings and other uses. |
+| `{u}` | `F-valley-motion-objection` | yes | [21] One speaker opposed the motion on the grounds that the proposals went beyond the council’s powers. |
+| `{u}` | `F-valley-motion-separate-debate` | yes | [21] The same speaker was open to discussing the feasibility studies separately. |
+| `{x}` | `F-valley-motion-compensation` | yes | [22] In reply, the CUP speaker suggested the council might help cover the cost of residents’ visits. How that would work was still open. |
+| `{j}` | `F-valley-motion-caldes` | yes | [22] The speaker also pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths. |
+| `{k}` | `F-valley-motion-vote` | yes | [23] The council voted on all six proposals together. The motion failed by eleven votes to five, with one abstention.<br>[23] There was no separate vote on public baths. |
+| `{l}` | `F-valley-motion-discussion` | yes | [24] Announcing the result, the chair said the council would still discuss whether to commission feasibility studies. |
+| `{p}` | `F-valley-water-vote-2022` | yes | [26] On 26 January 2022, all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.<br>[27] During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. |
+| `{n}` | `F-valley-water-access-2022` | yes | [27] During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. |
+| `{o}` | `F-valley-water-caldes-2022` | yes | [27] A speaker for the PSC welcomed the idea of public access and mentioned Caldes. |
+| `{q}` | `F-valley-water-register-search` | yes | [29] On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study.<br>[30] The two sets of records overlap.<br>[30] For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020.<br>[30] A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house. |
+| `{r}` | `F-valley-water-platform-search` | yes | [29] On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study.<br>[30] The two sets of records overlap.<br>[30] A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house. |
+
+### Affected uncited fields
+
+| Field | Language | Wording | Verdict | Asserting words |
+| --- | --- | --- | --- | --- |
+| water block 25 (h2) | en | A different vote | no assertion | — |
+| water block 28 (h2) | en | Did La Garriga commission either study? | no assertion | — |
+| water block 32 (narration) | en | If La Garriga were to spend public money, what should it buy? A cheaper bath for residents, a lasting right to use the water, or both? | no assertion | — |
+
+“A different vote” labels the membership vote. The question about commissioning refers back to the two requested studies and leaves their status open. The final question invites the reader to choose how public money might be spent. It does not claim the town paid for visits or acquired rights.
+
+The written second proposal leaves the payer open. The separate reply raises possible municipal help without a commitment. The 2018 result applies to all six proposals together, and the 2022 vote concerns membership and statutes. The negative search result is limited to the records searched, with explicit coverage gaps. No unsupported claim or unused fact found.
