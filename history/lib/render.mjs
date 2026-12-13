@@ -4,6 +4,10 @@ import { LANGS, markers } from "./validate.mjs";
 const css = readFileSync(new URL("../page.css", import.meta.url), "utf8");
 const legacyScript = readFileSync(new URL("../page.js", import.meta.url), "utf8");
 
+const headScript = readFileSync(new URL("../head.js", import.meta.url), "utf8");
+const narrativeScript = readFileSync(new URL("../narrative-page.js", import.meta.url), "utf8");
+const redirectScript = readFileSync(new URL("../redirect.js", import.meta.url), "utf8");
+
 const labels = {
   history: { en: "History of La Garriga", ca: "Història de la Garriga", es: "Historia de La Garriga" },
   timeline: { en: "The long view", ca: "Una mirada al passat", es: "Una mirada al pasado" },
@@ -256,6 +260,63 @@ function selectedParts(entries, parts) {
   return entries.filter(({ id }) => selected.has(id));
 }
 
+function numberedNotes({ blocks, intro, timeline, notes }) {
+  return Array.from(noteNumbers(blocks, intro, timeline), ([key, number]) => ({
+    number, source: notes[key].source, facts: [...new Set(notes[key].facts)].sort(),
+  }));
+}
+
+export function v1NoteAnchors({ overview, chapters }) {
+  const anchors = {};
+  for (const entry of [overview, ...chapters]) {
+    const section = entry === overview ? "overview" : entry.id;
+    for (const { number, source, facts } of numberedNotes(entry)) {
+      anchors[`${section}-n${number}`] = { section, source, facts };
+    }
+  }
+  return anchors;
+}
+
+const citation = ({ source, facts }) => JSON.stringify([source, [...new Set(facts)].sort()]);
+
+export function resolveLegacyAnchors({ overview, chapters, parts }, v1Anchors = {}) {
+  const sources = new Set();
+  const sections = new Map();
+  function index(entry, id, page, anchor) {
+    const targets = new Map();
+    for (const note of numberedNotes(entry)) {
+      sources.add(note.source);
+      const key = citation(note);
+      if (!targets.has(key)) targets.set(key, `${page}#${anchor}-n${note.number}`);
+    }
+    sections.set(id, { targets, fallback: `${page}#${id}` });
+  }
+
+  index(overview, "overview", "/history", "welcome");
+  const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]));
+  for (const part of parts) {
+    for (const id of part.chapters) index(byId.get(id), id, `/history/${part.id}`, id);
+    for (const key of noteNumbers([...part.opening, ...part.bridge]).keys()) sources.add(part.notes[key].source);
+  }
+  const notes = {};
+  for (const [fragment, old] of Object.entries(v1Anchors)) {
+    const section = sections.get(old.section);
+    if (section) notes[fragment] = section.targets.get(citation(old)) ?? section.fallback;
+  }
+  return { notes, sources: [...sources] };
+}
+
+function welcomeRedirects(content, chapterToPart) {
+  const { notes: legacyNotes, sources: citedSources } = resolveLegacyAnchors(content, content.v1Anchors);
+  const data = JSON.stringify({ chapterToPart, legacyNotes, citedSources }).replaceAll("<", "\\u003c");
+  return `<script type="application/json" id="history-links">${data}</script>
+<script>
+${redirectScript}
+const destination = historyRedirect(location.hash, JSON.parse(document.getElementById("history-links").textContent));
+if (destination) location.replace(destination);
+</script>`;
+}
+
 export function renderSite(content, { parts, langs = LANGS } = {}) {
   const { overview, chapters } = content;
   const selected = selectedParts(content.parts, parts);
@@ -266,7 +327,8 @@ export function renderSite(content, { parts, langs = LANGS } = {}) {
   const pages = new Map();
   function add(page, heading, description, body) {
     const title = page === "history" ? heading.en : `${heading.en} · ${labels.history.en}`;
-    pages.set(`${page}.html`, shell({ page, title, description, heading, body, langs }));
+    if (page === "history") body += welcomeRedirects({ ...content, parts: selected }, chapterToPart);
+    pages.set(`${page}.html`, shell({ page, title, description, heading, body, langs, headScript, script: narrativeScript }));
   }
 
   function navLink(url, text, rel = "") {
