@@ -1,4 +1,4 @@
-Checked at: 80ad7e285fef7aa43c915283ca2ccd64c0b26130
+Checked at: 1e6aac4c3fcf3f4396181492c2ba9f16042e5a33
 Pages: history/spring
 Languages: en
 
@@ -614,3 +614,45 @@ The two teaser placements agree with the part JSON. Both description tags repeat
 | history.html guide, part 4 | en | Taken back | Pass · Navigation title | None |
 | history.html guide, part 5 | en | The town that stayed | Pass · Navigation title | None |
 | history.html timeline heading | en | The long view | Pass · Topic label | None |
+
+
+## The vote in La Garriga
+
+Checked at: 1e6aac4c3fcf3f4396181492c2ba9f16042e5a33
+
+A separate reviewer opened the [minutes](https://media.seu-e.cat/acteca/808850006/2018/902999ae-b0c4-45ca-81ee-1adc9161a5f2/180627%20po.pdf#page=50) and independently transcribed the [closing exchange](https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6181.0&endsAt=6315.0) before drafting. The recorded passages use normalized Catalan spelling. The first claim review at 2ae1335 prompted removal of unsupported details about the speakers and more precise wording about temporary access and site selection. A fresh reader checked the revised ending below. All 81 original facts remain, with 25 additions for a total of 106 distinct facts, 107 note–fact pairs and 86 notes.
+
+<details>
+<summary>Fields returned by the freshness check against ecc4f9d</summary>
+
+```text
+history/spring parts.json part spring bridge block 10 en
+history/spring parts.json part spring bridge block 11 en
+history/spring parts.json part spring bridge block 12 en
+history/spring parts.json part spring bridge block 7 en
+history/spring parts.json part spring bridge block 8 en
+history/spring parts.json part spring bridge block 9 en
+history/spring parts.json part spring note h en
+history/spring parts.json part spring note i en
+history/spring parts.json part spring note j en
+history/spring parts.json part spring note k en
+history/spring parts.json part spring note l en
+```
+
+</details>
+
+CLEAN. The 11 changed fields cover bridge blocks 7–12 and notes h–l. All five cited blocks are supported by their own notes, and each of the five facts is stated. The eight references follow the relevant sentences or paired questions in `spring.html`. Each resolves to the intended note. The changed material is absent from `history.html`.
+
+| Bridge block | Marker | Rendered note ID | Fact ID | Stated | Exact English sentences |
+|---|---|---|---|---|---|
+| 7 | `{h}` | `spring-n8` | `F-valley-motion-access` | Yes | On 27 June 2018, La Garriga’s town council debated a motion with six proposals. One asked the council to negotiate temporary access to the spas at a price local people could afford. |
+| 8 | `{i}` | `spring-n9` | `F-valley-motion-baths` | Yes | The fifth called for a study. Could La Garriga open public thermal baths of its own? Where on council land would be the best place for them? |
+| 9 | `{j}` | `spring-n10` | `F-valley-motion-caldes` | Yes | The speaker who put the motion forward pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths. |
+| 10 | `{k}` | `spring-n11` | `F-valley-motion-vote` | Yes | The council voted on all six proposals together. The motion failed by eleven votes to five, with one abstention. |
+| 11 | `{l}` | `spring-n12` | `F-valley-motion-discussion` | Yes | Announcing the result, the chair said they would still discuss whether to commission the studies. |
+
+All locators match the supplied verification records for item 11. The minutes cover the second proposal (pp. 50–52), fifth proposal (p. 52) and single vote on the entire motion (pp. 52–53). The recording supplies the Caldes comparison (1:43:05–1:43:13) and the chair’s commitment to discuss possible studies (1:44:59–1:45:15). The text leaves commissioning open. The two questions in block 8 express the proposed study’s scope without assuming feasibility. This review used the supplied records only.
+
+| Uncited field | Language | Text | Verdict | Asserting words |
+|---|---|---|---|---|
+| Spring bridge block 12 | en | Whose water was it? And whose town? | Pass. Both questions leave ownership open. | None |
