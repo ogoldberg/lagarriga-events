@@ -1,4 +1,4 @@
-Checked at: e134bec57e6d79c1b3e9af36ab64973f14366563
+Checked at: fd951c2cc09edd6ba530dac71a787ff285703343
 Pages: history/water
 Languages: en
 
@@ -360,3 +360,19 @@ history/water parts.json part water note z en
 | water block 42 narration | en | And what might La Garriga look like if the town owned both? | no assertion | — |
 
 Block 33 leaves the drain route open. Block 36 asks about feasibility. Blocks 38–39 and 41–42 pose hypothetical arrangements without claiming current ownership, charges or obligations. Block 40 recalls the washhouse identified in blocks 1 and 8.
+
+## Recheck of the irrigation question
+
+Checked at: fd951c2cc09edd6ba530dac71a787ff285703343
+
+The independent check covered the one field changed since `e134bec57e6d79c1b3e9af36ab64973f14366563`. Block numbers start at zero.
+
+```
+history/water parts.json part water block 36 en
+```
+
+CLEAN. The rendered English narration matches the source exactly. Both questions leave feasibility open. “Once it cooled” describes a hypothetical sequence, and “too” refers to the cited Caldes example in the preceding paragraph. Neither implies that cooling makes irrigation safe or that reuse is viable in La Garriga. The field complies with the uncited narration rule. No citation markers changed.
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+|---|---|---|---|---|
+| `history/water parts.json part water block 36` | en | Could La Garriga keep the fountain running and recover enough heat from its water to help warm a nearby public building? And once it cooled, could that same water irrigate vegetable plots here, too? | no assertion | None |
