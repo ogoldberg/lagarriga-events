@@ -116,13 +116,13 @@
       {
         "type": "h2",
         "text": {
-          "en": "At the Pou Calent"
+          "en": "At the Pou Calent well"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v}"
+          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s heritage leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v}"
         }
       },
       {
@@ -158,7 +158,7 @@
       {
         "type": "p",
         "text": {
-          "en": "Once indirect costs were counted, the baths ran at a loss in both 2018 and 2019.{e}"
+          "en": "The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs.{e}"
         }
       },
       {
@@ -170,7 +170,7 @@
       {
         "type": "p",
         "text": {
-          "en": "Over in Caldes de Montbui, a geologist writing in *Calderí* in 2023 remembered a stronger stream of water at the Font del Lleó.{an} The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s.{an}"
+          "en": "In 2023, a geologist writing in *Calderí* remembered a stronger stream of water at the Font del Lleó.{an} The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s.{an}"
         }
       },
       {
@@ -194,7 +194,13 @@
       {
         "type": "p",
         "text": {
-          "en": "On 27 June 2018, La Garriga’s town council debated a motion with six proposals.{h} One asked the council to negotiate temporary access to the spas at a price local people could afford.{h}"
+          "en": "On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council.{h}{s} It began with a request to examine the original deeds. What rights did the operators have, and what rights did the town have?{s}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The CUP wanted the council to negotiate temporary access to the spas at a price local people could afford while the deeds were under review.{h}{s} Two more questions followed. Should there be a fee for using the water, with meters to measure the flow? How much water were the operators allowed to use?{t}"
         }
       },
       {
@@ -212,49 +218,61 @@
       {
         "type": "p",
         "text": {
+          "en": "One speaker opposed the motion on the grounds that the proposals went beyond the council’s powers.{u} The same speaker was open to discussing the feasibility studies separately.{u}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
           "en": "The speaker who put the motion forward pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths.{j}"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "The council voted on all six proposals together.{k} The motion failed by eleven votes to five, with one abstention.{k}"
+          "en": "The council voted on all six proposals together. The motion failed by eleven votes to five, with one abstention.{k} There was no separate vote on public baths.{k}"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "Announcing the result, the chair said they would still discuss whether to commission the studies.{l}"
+          "en": "Announcing the result, the chair said the council would still discuss whether to commission feasibility studies.{l}"
         }
       },
       {
         "type": "h2",
         "text": {
-          "en": "What became of the studies?"
+          "en": "A different vote"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "On 26 January 2022, the CUP asked for future working groups to look at how everyone in La Garriga could have access to the thermal water.{n} A speaker for the PSC liked the idea and brought up Caldes again.{o}"
+          "en": "On 26 January 2022, all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.{p}"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "All seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.{p}"
+          "en": "During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water.{n}{p} A speaker for the PSC welcomed the idea of public access and mentioned Caldes.{o}"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Did La Garriga commission either study?"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "Did La Garriga ever commission the two studies? We checked Catalonia’s public contract register and procurement platform on 13 December 2026. We found no record of the council commissioning either study.{q}{r}"
+          "en": "On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study.{q}{r}"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "There are limits to what those records can tell us. For La Garriga, the register has just seven entries with award dates in 2018, seven in 2019 and none in 2020.{q} We could have missed work done in-house or filed under a broader heading.{q}{r}"
+          "en": "The two sets of records overlap.{q}{r} For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020.{q} A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house.{q}{r}"
         }
       }
     ],
@@ -471,6 +489,35 @@
           "en": "PDF p. 1",
           "ca": "PDF p. 1",
           "es": "PDF p. 1"
+        }
+      },
+      "s": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-deeds"
+        ],
+        "locator": {
+          "en": "Item 11, PDF pp. 50 and 52, proposer and first proposal"
+        }
+      },
+      "t": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-fee",
+          "F-valley-motion-allowance"
+        ],
+        "locator": {
+          "en": "Item 11, PDF p. 52, third and fourth proposals"
+        }
+      },
+      "u": {
+        "source": "water-motion-response",
+        "facts": [
+          "F-valley-motion-objection",
+          "F-valley-motion-separate-debate"
+        ],
+        "locator": {
+          "en": "Item 11, recording at 1:26:44–1:26:53 and 1:28:17–1:28:25"
         }
       }
     }

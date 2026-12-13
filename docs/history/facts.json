@@ -7356,5 +7356,55 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Filter codi_ine10 = 0808850006, 331 rows, 324 distinct file codes. Search of titles and descriptions where available, ignoring accents and case, including termal, balneari, banys, Pou Calent, geotèrmia and viabilitat. The passage identifies the sole geothermal hit, equipment installation under 11685/2023. The datasets overlap and cannot exclude internal work or an award under a broader heading."
+  },
+  {
+    "id": "F-valley-motion-deeds",
+    "chapter": "valley",
+    "claim": "The CUP brought the motion. Its first proposal called for reviewing the original deeds to clarify the rights of the operators and the municipality.",
+    "source": "spring-thermal-motion",
+    "passage": "estudiï els originals de les escriptures",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Page 50 identifies the group as CUP-PA. The introduction on p. 52 uses CUP. Clause one concerns the rights of both the operators and the municipality."
+  },
+  {
+    "id": "F-valley-motion-fee",
+    "chapter": "valley",
+    "claim": "The third proposal asked the council to consider a fee for using thermal water, with meters to measure the flow.",
+    "source": "spring-thermal-motion",
+    "passage": "si s’escau, implantar una taxa d’aprofitament d’aigües termals",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Clause three makes the fee conditional and includes the installation of meters."
+  },
+  {
+    "id": "F-valley-motion-allowance",
+    "chapter": "valley",
+    "claim": "The fourth proposal sought clarity on how much thermal water the operators were allowed to use.",
+    "source": "spring-thermal-motion",
+    "passage": "Aclarir definitivament la quantitat d’aigua termal que poden utilitzar les empreses explotadores",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Clause four concerns permitted use. It gives no figure for withdrawals."
+  },
+  {
+    "id": "F-valley-motion-objection",
+    "chapter": "valley",
+    "claim": "One speaker opposing the motion argued that the proposals went beyond the council’s powers.",
+    "source": "water-motion-response",
+    "passage": "les competències municipals en aquesta matèria",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording at 1:26:44–1:26:53. The speaker explicitly withholds support and argues the proposals exceed municipal powers. This is the speaker’s assessment. The vote does not tell us the reasons of everyone who voted against."
+  },
+  {
+    "id": "F-valley-motion-separate-debate",
+    "chapter": "valley",
+    "claim": "The same speaker was open to discussing the feasibility studies separately from the motion.",
+    "source": "water-motion-response",
+    "passage": "estem oberts a parlar-ne",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording at 1:28:17–1:28:25. The speaker explicitly refers to the requested feasibility studies and excludes discussion within the present motion. This does not establish a commitment to order either study."
   }
 ]
