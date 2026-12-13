@@ -218,6 +218,20 @@ test("a late English edit makes the same translated field stale until checked ag
   assert.equal(checked.stdout, "");
 });
 
+test("Checked at must pin a commit even when HEAD would give a clean comparison", (t) => {
+  const { write, run, dir } = reportFixture(t);
+  const branch = execFileSync("git", ["branch", "--show-current"], { cwd: dir, encoding: "utf8" }).trim();
+  for (const ref of ["HEAD", branch]) {
+    const report = write("narrative-spring-en.md", "history/spring", "en", ref);
+    const result = run("--stale", report);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Checked at.*SHA/);
+    const check = run("--check-reports", "--pages", "history/spring", "--langs", "en");
+    assert.equal(check.status, 1);
+    assert.match(check.stdout, /Checked at.*SHA/);
+  }
+});
+
 test("wrong, missing and misspelled report headers and failed comparisons never count as fresh", (t) => {
   const { write, run, narrative, commit } = reportFixture(t);
   for (const [file, page, lang, problem] of [

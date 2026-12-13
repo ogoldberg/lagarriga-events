@@ -217,6 +217,7 @@ function checkReports(content, values) {
     const header = (name) => [...report.matchAll(new RegExp(`^${name}:[ \\t]*(.*)$`, "gm"))].at(-1)?.[1].trim();
     const commit = header("Checked at");
     if (!commit) throw new Error("missing Checked at header");
+    if (!/^[0-9a-f]{40}$/i.test(commit)) throw new Error("Checked at must be a full commit SHA");
     const pages = selection("Pages", header("Pages"));
     const langs = selection("Languages", header("Languages"));
     const required = REQUIRED_REPORTS.find(({ file }) => basename(file) === basename(path));
