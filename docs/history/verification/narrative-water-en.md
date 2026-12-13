@@ -1,4 +1,4 @@
-Checked at: 29fdb80b81d69aa6f1452c07460509cca9de8bb0
+Checked at: 6541a3ae16eeafe87746524e94be067678956813
 Pages: history/water
 Languages: en
 
@@ -553,3 +553,63 @@ Block numbers start at zero. Each row quotes the text for that fact. For shared 
 | water block 50 (narration) | en | And what might La Garriga look like if the town owned both? | no assertion | — |
 
 The questions in blocks 9 and 19 illustrate conditions. Those in 21, 23 and 24 restate the proposals. Block 38 leaves the drain route open. Block 48 recalls the washhouse already cited at 2. Blocks 41–44 and 49–50 pose possibilities without claiming a working system, existing subsidy, legal obligation or public ownership.
+
+## Recheck of A share for everyone
+
+Checked at: 6541a3ae16eeafe87746524e94be067678956813
+
+The independent check covered the following fields since `29fdb80b81d69aa6f1452c07460509cca9de8bb0`. Block numbers start at zero.
+
+```
+history/water parts.json part water block 1 en
+history/water parts.json part water block 13 en
+history/water parts.json part water block 14 en
+history/water parts.json part water block 43 en
+history/water parts.json part water block 44 en
+history/water parts.json part water block 45 en
+history/water parts.json part water block 46 en
+history/water parts.json part water block 47 en
+history/water parts.json part water block 48 en
+history/water parts.json part water block 49 en
+history/water parts.json part water block 50 en
+history/water parts.json part water block 51 en
+history/water parts.json part water block 52 en
+history/water parts.json part water block 53 en
+history/water parts.json part water note av en
+history/water parts.json part water note aw en
+history/water parts.json part water note ax en
+history/water parts.json part water note ay en
+history/water parts.json part water note b en
+history/water parts.json part water note c en
+```
+
+**CLEAN.** All 14 changed blocks match the English rendering. The 13 references reach six unique notes with matching locators. Each source link uses the source ID shared by its note and verified facts. The guide links to “Whose water is it?” and asks what opening public baths would take. It promises no scheme.
+
+### Cited sentences by zero-based block
+
+| Marker / number | Fact ID | Stated? | Citing sentences | Supported? |
+|---|---|---|---|---|
+| b / 2 | `F-valley-caldes-washhouse` | Yes | **1** In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water.<br>**13** Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.<br>**47** Remember the washhouse in Caldes de Montbui? You can go there for a bath today. | Yes |
+| c / 14 | `F-valley-caldes-purchase` | Yes | **14** In 1997 the town council bought a spa, Termas La Salud. With it came the rights to its thermal water.<br>**47** The council says those baths were possible because it bought the rights to the thermal water along with the spa. | Yes |
+| c / 14 | `F-valley-caldes-public-use` | Yes | **14** The council says those rights made the public baths at El Safareig possible.<br>**47** The council says those baths were possible because it bought the rights to the thermal water along with the spa. | Yes |
+| av / 41 | `F-valley-baths-cleaning` | Yes | **44** A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs weekly and lodge up to twenty poor people who came for treatment. | Yes |
+| av / 41 | `F-valley-baths-lodging` | Yes | **44** A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs weekly and lodge up to twenty poor people who came for treatment. | Yes |
+| aw / 42 | `F-valley-baths-free-services` | Yes | **45** Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to poor patients. | Yes |
+| aw / 42 | `F-valley-baths-certificates` | Yes | **45** Patients needed a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters. | Yes |
+| ax / 43 | `F-valley-baths-attendance` | Yes | **46** The 1893 season’s attendance figures listed 11 of 711 bathers in La Garriga as poor, and 78 of 2,511 in Caldes de Montbui. The table doesn’t say where they lived or who paid. | Yes |
+| ay / 44 | `F-valley-water-workshops` | Yes | **49** In the public workshops for La Garriga’s Agenda 21 plan, one wish kept coming up — that the whole town should benefit more directly from the thermal springs. | Yes |
+
+Block 47’s reminder refers back to the same Caldes washhouse. Blocks 44–46 distinguish obligations from attendance. The certificates qualify access to free services, and the figures establish neither residency nor payment. Block 49 records a wish without attributing the proposed trial to the workshops.
+
+### Fields without notes
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+|---|---|---|---|---|
+| water block 43 (narration) | en | If a neighbour can’t afford a bath, who should cover the difference? Should the town pay out of taxes, or should the spas offer residents a lower price as a condition of using the water? | No assertion | — |
+| water block 48 (h2) | en | A share for everyone | No assertion | — |
+| water block 50 (narration) | en | Suppose the spas set aside places for residents for a season, at hours people could use. Could they cover the discount themselves and draw no extra water? | No assertion | — |
+| water block 51 (narration) | en | At the end of the season, we could ask who got to go for the first time and who was still left out. Could the spas afford to carry on? | No assertion | — |
+| water block 52 (narration) | en | Before the town bought water rights or the spas themselves, we’d want to know what it could afford each year and how much water the springs could spare in a dry summer. | No assertion | — |
+| water block 53 (narration) | en | And what about a neighbour who never goes to the baths? Perhaps their share could be a warm room in a public building, or water for a vegetable plot. And for whoever comes next, a spring that still runs. | No assertion | — |
+
+Block 43 asks who should pay. The heading introduces an aspiration. “Suppose” sets up the trial and the questions about its outcome. “We’d want to know” makes the purchase conditional. “Perhaps” frames possible benefits and the closing hope for a flowing spring.
