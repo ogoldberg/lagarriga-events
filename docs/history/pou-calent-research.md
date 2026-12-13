@@ -115,6 +115,32 @@ The [July 1891 authorisation for well D, PDF p. 7](https://www.boe.es/gazeta/dia
 
 The [council’s 9 June 2026 account of the reopening](https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar) reports a replacement pump and pipes, tests to check the effect on flow and daily fountain hours of 9 am to 9 pm. The 24-hour calculation above is hypothetical. The announcement gives no sustainable yield for a bath. Seek the test reports, pumping hours, and simultaneous measurements of levels, flows and temperatures in neighbouring wells over time. Compare these with the volumes used by households, public facilities and spas. A physical reason for limiting withdrawals leaves a separate historical question open. Whose supply was protected when demand grew?
 
+### Could the town use its well as leverage?
+
+The “milkshake” analogy raises a question about who could lose water if one user took more. The 1892 decision above gives a local reason to take that risk seriously. It cannot predict how extra pumping at the Pou Calent would affect either spa, households or the fountain today.
+
+**The two spas applied together.** On [18 February 2000, the BOE published a notice, p. 2136](https://www.boe.es/boe/dias/2000/02/18/pdfs/B02136-02136.pdf#page=1) inviting comments on an application for a joint protection zone for Balneari Blancafort and Termes la Garriga. The [IGME inventory, files 016-08-1999 through 020-08-1999](https://info.igme.es/SidPDF/126000/815/126815_0000002.pdf#page=142), points to the Blancafort file for the documentation and lists four Termes collection points. The joint application concerns protection of the water. It gives no evidence of an agreement to restrict public access.
+
+**What was approved?** The [Agència Catalana de l’Aigua’s 2022–27 plan, annex 11, section 7, table 18](https://info.aca.gencat.cat/ca/aca/informacio/geco/plans-programes/PDG/CA/01-11_Annex11_Zones_protegides.pdf#page=68) lists Termes Victòria de la Garriga under identifier 4 and Balneari Blancafort under 6. The entries alone do not tell us whether the final boundaries match the joint application, whether they overlap the Pou Calent or how the wells interact underground.
+
+**What protection means.** For thermal waters used for therapeutic or industrial purposes, [Spain’s Mining Law, arts. 26, 28–30](https://www.boe.es/buscar/act.php?id=BOE-A-1973-1018#aveintiocho), protects authorised uses against interference inside their protection zones. It requires prior approval to change or expand the authorised use and provides for compensation in specified circumstances. The [Generalitat lists procedures](https://tramits.gencat.cat/ca/tramits/tramits-temes/Aiguees-minerals-i-balnearis-autoritzacio-daprofitament-i-del-perimetre-de-proteccio-de-laigua-mineral) for changes to authorised flow and for works within a protection zone. The titles and maps matter for each well. I found no power in these provisions for the council to compel resident discounts.
+
+**A proposal for discussion.** Publish comparable withdrawal and water-level records for municipal and private wells. Ask the competent authority to investigate evidence of interference regardless of who offers a discount. Separately, seek a written commitment from each spa to reserve affordable places, publish uptake and review the arrangement after a season. Protecting the supply should apply equally to everyone, even if talks on access fail.
+
+**Unsent request to the Generalitat’s mining authority**
+
+Assumpte — Perímetres de protecció i cabals autoritzats de les aigües termals de la Garriga
+
+Bon dia,
+
+Us demano còpia electrònica de la resolució que va posar fi a l’expedient de perímetre de protecció conjunt del Balneari Blancafort i les Termes la Garriga, anunciat al BOE del 18 de febrer de 2000, pàgina 2136, i de les modificacions posteriors. M’interessen especialment els plànols aprovats i els informes que tractin la possible afectació al Pou Calent o a altres pous.
+
+Per a les captacions d’aquests dos establiments i del Pou Calent, us demano també els títols vigents que constin als vostres arxius, amb els usos i cabals autoritzats, les condicions de seguiment i les dades disponibles de volums extrets, nivells i temperatures des de 2018. Si disposeu d’assaigs de bombament amb observacions simultànies en altres pous, us agrairia que els incloguéssiu.
+
+No necessito dades personals. Si algun document correspon a un altre organisme, us agrairia que m’indiquéssiu quin és.
+
+Moltes gràcies.
+
 ## Do La Garriga and Caldes de Montbui share a spring?
 
 **The evidence points to two underground circuits along the same fault.** A [2023 study in *Geothermics*](https://diposit.ub.edu/items/e8680cf7-f926-4af1-b4c8-a9b57622762f) describes two geothermal systems on the Vallès-Penedès fault, one at La Garriga–Samalús and one at Caldes de Montbui. At both sites, steps in the fault and fractures in the rock help concentrate the flow of hot water.
@@ -158,6 +184,8 @@ Agenda La Garriga
 ## Could a town secure a share for public baths?
 
 A nearby example comes from Caldes de Montbui. In 1997 the council [bought Termas La Salud and its thermal water rights](https://www.caldesdemontbui.cat/actualitat/noticies/on-i-quan-va-existir-lantic-balneari-termes-la-salud.html). The council credits those rights with making [El Safareig](https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html) possible. The public baths occupy a former washhouse. The town’s [municipal services company](https://www.caldesdemontbui.cat/actualitat/noticies/gmssa-ara-es-serveis-municipals.html) took on their management in 2015.
+
+In Caldes the thermal operators themselves promoted a [study of local flows by the Institut Cartogràfic i Geològic de Catalunya](https://www.caldesdemontbui.cat/actualitat/noticies/ajuntament-i-balnearis-signen-un-conveni-per-a-la-gestio-i-repartiment-de-laigua-termal-a-caldes-de-montbui.html). It covered public fountains, washhouses, municipal baths, a care home and the spas. The study helped inform the sharing agreement. Asking the same kinds of users in La Garriga to measure their supply together would give them a starting point for talks.
 
 Under the [agreement announced on 13 May 2026](https://www.caldesdemontbui.cat/actualitat/noticies/ajuntament-i-balnearis-signen-un-conveni-per-a-la-gestio-i-repartiment-de-laigua-termal-a-caldes-de-montbui.html), the council and two private spa groups share a common well. At the reference flow of 14,340 litres per hour, each contributes 1,000 litres per hour for public fountains and the Santa Susanna residence. Each of those two uses receives 1,500 litres per hour. This allocation is separate from the municipal baths. If flow falls, the agreed percentages apply to the reduced supply.
 
