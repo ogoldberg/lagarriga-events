@@ -13,7 +13,7 @@
     { "town": "Sant Antoni de Vilamajor", "type": "rss", "url": "https://www.santantonidevilamajor.cat/rss/12" },
     { "town": "Santa Eulàlia de Ronçana", "type": "rss", "url": "https://santaeulaliaderoncana.webmunicipal.diba.cat/rss/12" },
     { "town": "Tagamanent", "type": "ical", "url": "https://tagamanent.cat/esdeveniments/?ical=1" },
-    { "town": "Granollers", "type": "unbrowser", "url": "https://www.granollers.cat/agenda", "pageUrl": "https://www.granollers.cat/agenda?page={page}", "firstPage": 1, "maxPages": 4 },
+    { "town": "Granollers", "type": "unbrowser", "url": "https://www.granollers.cat/agenda", "pageUrl": "https://www.granollers.cat/agenda?page={page}", "firstPage": 1, "maxPages": 50 },
     { "town": "Cànoves i Samalús", "type": "unbrowser", "url": "https://www.canovesisamalus.cat/actualitat/agenda-municipal" },
     { "town": "Bigues i Riells del Fai", "type": "unbrowser", "url": "https://www.biguesiriells.cat/ca/actualitat-2/agenda-1.htm" },
     {
