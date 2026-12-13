@@ -7696,5 +7696,35 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Sections 6 and 7 ask for monthly totals and maximum, minimum and mean levels. The blank form supplies no local results or limits."
+  },
+  {
+    "id": "F-valley-water-reply-operators",
+    "chapter": "valley",
+    "claim": "In a written reply to the Parlament de Catalunya in 2001, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga among the operators authorised to draw mineral water.",
+    "source": "water-spa-reply",
+    "passage": "Balneari Blancafort · Balneari Termes Victòria de La Garriga, SA",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. BOPC 199, 20 June 2001, file 314-05850/06, pp. 32–33, point 1. The entry for Termes Victòria de La Garriga is distinct from the one that follows it."
+  },
+  {
+    "id": "F-valley-water-reply-reports",
+    "chapter": "valley",
+    "claim": "The Generalitat’s 2001 reply said mineral water operators reported the flow they extracted and the water levels every six months. It gave no extraction figures for either spa in La Garriga.",
+    "source": "water-spa-reply",
+    "passage": "semestralment, els explotadors d’aigües minerals presenten un informe · el cabal extret, els nivells",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. BOPC 199, 20 June 2001, file 314-05850/06, pp. 32–33, point 5. The reply describes reporting in general. It does not establish whether either spa filed reports or whether any survive."
+  },
+  {
+    "id": "F-valley-water-returns-search",
+    "chapter": "valley",
+    "claim": "On 13 December 2026, Agenda La Garriga’s online search found no completed declaration for either spa or dated series of water meter readings for the Pou Calent.",
+    "source": "water-returns-search",
+    "passage": "I could not locate a completed declaration for either spa or a dated series of water meter readings for the Pou Calent.",
+    "passageLang": "en",
+    "verified": true,
+    "verifierNote": "Independently replicated the checks of the data catalogue, information request subjects, groundwater data, plenary records and mayoral lists. The search leaves open whether the spas filed reports and whether records exist."
   }
 ]

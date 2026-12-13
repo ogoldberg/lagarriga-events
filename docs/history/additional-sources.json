@@ -338,5 +338,25 @@
     "url": "https://empresa.extranet.gencat.cat/impresos/AppJava/downloadFile.html?idDoc=G346NMIN-032-00.pdf#page=2",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "water-spa-reply",
+    "title": "Resposta del Govern sobre l’aprofitament d’aigües minerals a Catalunya · BOPC 199",
+    "author": null,
+    "publisher": "Parlament de Catalunya",
+    "year": 2001,
+    "url": "https://www.parlament.cat/document/bopc/50132.pdf#page=33",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-returns-search",
+    "title": "Can we see what the spas actually took? · Search for extraction records",
+    "author": null,
+    "publisher": "Agenda La Garriga",
+    "year": 2026,
+    "url": "https://github.com/ogoldberg/lagarriga-events/blob/4cfefe901d7037099820dc9b8c2d0ba4f137aefb/docs/history/pou-calent-research.md#can-we-see-what-the-spas-actually-took",
+    "lang": "en",
+    "kind": "research"
   }
 ]

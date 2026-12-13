@@ -195,7 +195,19 @@
       {
         "type": "p",
         "text": {
-          "en": "Every six months the Generalitat asks the spas to report how much water they draw.{bc} The form asks for meter readings, the volume drawn and the water level in the wells, month by month.{bd} How much did the spas draw in La Garriga, and how much were they allowed to take? The blank form tells us neither.{bd}"
+          "en": "In a written reply to the Parlament de Catalunya in 2001, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga among the operators authorised to draw mineral water.{be} It said that every six months operators reported how much water they drew and how high the water stood.{be} The reply gave no figures for either spa.{be}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Today the Generalitat asks spas to report how much they draw every six months.{bc} The form asks for meter readings, the volume drawn and the water level in the wells, month by month.{bd}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "How much did each spa draw, and how much was it allowed to take? The blank form tells us neither.{bd} When we looked online on 13 December 2026, we couldn’t find a completed form for either spa or a series of dated water meter readings for the Pou Calent.{bf}"
         }
       },
       {
@@ -924,6 +936,25 @@
         ],
         "locator": {
           "en": "DAMT, blank form, p. 2, sections 6 and 7"
+        }
+      },
+      "be": {
+        "source": "water-spa-reply",
+        "facts": [
+          "F-valley-water-reply-operators",
+          "F-valley-water-reply-reports"
+        ],
+        "locator": {
+          "en": "BOPC 199, 20 June 2001, file 314-05850/06, pp. 32–33, points 1 and 5"
+        }
+      },
+      "bf": {
+        "source": "water-returns-search",
+        "facts": [
+          "F-valley-water-returns-search"
+        ],
+        "locator": {
+          "en": "“Search on 13 December 2026” and “What is online?”"
         }
       }
     }
