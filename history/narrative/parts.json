@@ -77,6 +77,36 @@
         }
       },
       {
+        "type": "p",
+        "text": {
+          "en": "On 27 June 2018, La Garriga’s town council debated a motion with six proposals.{h} One asked the council to negotiate a temporary rate at the spas that local people could afford.{h}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The fifth called for a study.{i} Could La Garriga open public thermal baths of its own? Where on council land could they go?{i}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The councillor who put the motion forward gave an example.{j} In Caldes de Montbui, he said, the town had turned its washhouse into thermal baths.{j}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The council voted on all six proposals together.{k} Five councillors voted in favour, eleven against and one abstained.{k} The motion failed.{k}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "As she announced the result, the chair said they would still discuss whether to commission the studies.{l}"
+        }
+      },
+      {
         "type": "narration",
         "text": {
           "en": "And La Garriga itself? Who could call the town theirs?"
@@ -148,6 +178,51 @@
         ],
         "locator": {
           "en": "Item 4, PDF pp. 22–23, sections 7.1 and 7.2"
+        }
+      },
+      "h": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-access"
+        ],
+        "locator": {
+          "en": "Item 11, PDF pp. 50–52, especially the second proposal"
+        }
+      },
+      "i": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-baths"
+        ],
+        "locator": {
+          "en": "Item 11, PDF p. 52, fifth proposal"
+        }
+      },
+      "j": {
+        "source": "spring-thermal-debate",
+        "facts": [
+          "F-valley-motion-caldes"
+        ],
+        "locator": {
+          "en": "Item 11, recording at 1:43:05–1:43:13"
+        }
+      },
+      "k": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-vote"
+        ],
+        "locator": {
+          "en": "Item 11, PDF pp. 52–53, vote on the motion"
+        }
+      },
+      "l": {
+        "source": "spring-thermal-debate",
+        "facts": [
+          "F-valley-motion-discussion"
+        ],
+        "locator": {
+          "en": "Item 11, recording at 1:44:59–1:45:15"
         }
       }
     }

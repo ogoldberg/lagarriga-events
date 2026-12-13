@@ -118,5 +118,25 @@
     "url": "https://www.caldesdemontbui.cat/media/repository/2026/OCTUBRE/ACORDS_DEL_PLE_291026.pdf",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "spring-thermal-motion",
+    "title": "Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2018,
+    "url": "https://media.seu-e.cat/acteca/808850006/2018/902999ae-b0c4-45ca-81ee-1adc9161a5f2/180627%20po.pdf#page=50",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "spring-thermal-debate",
+    "title": "Ple del 27 de juny de 2018 · Utilització pública de les aigües termals al municipi",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2018,
+    "url": "https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6181.0&endsAt=6315.0",
+    "lang": "ca",
+    "kind": "official"
   }
 ]

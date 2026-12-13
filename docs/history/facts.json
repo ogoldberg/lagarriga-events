@@ -7246,5 +7246,55 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Council record, item 4, PDF pp. 22–23, sections 7.1 and 7.2. The reference flow is 14.34 cubic metres per hour. Below 7.17, extraordinary measures require unanimity. The correction leaves section 7 unchanged."
+  },
+  {
+    "id": "F-valley-motion-access",
+    "chapter": "valley",
+    "claim": "On 27 June 2018 La Garriga’s council considered a six-part motion that called for negotiations on temporary, affordable spa access for residents.",
+    "source": "spring-thermal-motion",
+    "passage": "una utilització temporal i a preu popular",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF pp. 50–52. The second proposal sought an interim arrangement for residents at the local thermal facilities while rights were examined. The six points appear together on p. 52."
+  },
+  {
+    "id": "F-valley-motion-baths",
+    "chapter": "valley",
+    "claim": "The fifth proposal called for a study of the feasibility of public thermal baths and the best location on municipal land.",
+    "source": "spring-thermal-motion",
+    "passage": "fer uns banys termals públics",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52, fifth proposal. The requested study covered both feasibility and location."
+  },
+  {
+    "id": "F-valley-motion-caldes",
+    "chapter": "valley",
+    "claim": "During the debate the proposer cited Caldes de Montbui’s conversion of its municipal washhouse into thermal baths.",
+    "source": "spring-thermal-debate",
+    "passage": "ha reconvertit el safareig municipal en uns banys termals",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording around 1:43:05–1:43:13. The comparison occurs in the reply before the vote. The written motion does not name this example."
+  },
+  {
+    "id": "F-valley-motion-vote",
+    "chapter": "valley",
+    "claim": "La Garriga’s council rejected the six proposals in a single vote, with eleven against, five in favour and one abstention.",
+    "source": "spring-thermal-motion",
+    "passage": "desestima la moció",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF pp. 52–53. One result covers the full motion. There was no separate vote on the baths."
+  },
+  {
+    "id": "F-valley-motion-discussion",
+    "chapter": "valley",
+    "claim": "Announcing the result, the chair said there would be discussions about whether to commission feasibility studies.",
+    "source": "spring-thermal-debate",
+    "passage": "amb el compromís d’obrir aquests espais de debat",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording around 1:44:59–1:45:15. The chair described a commitment to discuss whether to commission studies. This does not establish that a study took place."
   }
 ]
