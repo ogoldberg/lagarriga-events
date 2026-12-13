@@ -1,1 +1,704 @@
-{}
+{
+  "2026-12-13-060728-2a0dba35|2026-11-21-49495b17|9bfd33343fad2b082c3fcccadd178019c663c9b54ac714f38b7b38cdf3eba8a9": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-11-21-49495b17",
+    "fingerprint": "9bfd33343fad2b082c3fcccadd178019c663c9b54ac714f38b7b38cdf3eba8a9",
+    "summary": "Exhibition: \"Vilamajor a l'hora blava\" | Exposició: \"Vilamajor a l'hora blava\" | Exposición: \"Vilamajor a l'hora blava\"",
+    "startTime": "2026-11-21",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/exposicio-vilamajor-a-lhora-blava.html",
+    "issuedAt": "2026-12-13T05:14:36.645Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-11-28-4a52836e|9b397aa9214396cdae470eaf1222d8aa9fc851c0bafb2da136e3646615348a78": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-11-28-4a52836e",
+    "fingerprint": "9b397aa9214396cdae470eaf1222d8aa9fc851c0bafb2da136e3646615348a78",
+    "summary": "7th Nativity Scene Expo-Route and Song Game | 7a Expo-Ruta de Pessebres i Joc de les Cançons | 7.ª Expo-Ruta de Belenes y Juego de las Canciones",
+    "startTime": "2026-11-28",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/7a-expo-ruta-de-pessebres-i-joc-de-les-cancons.html",
+    "issuedAt": "2026-12-13T05:14:36.647Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-03-51296558|b1b07717c3a84f58cd41f470de8fe9c1b7056632227b3c4191a27bbe771c4315": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-03-51296558",
+    "fingerprint": "b1b07717c3a84f58cd41f470de8fe9c1b7056632227b3c4191a27bbe771c4315",
+    "summary": "Exhibition \"Recuerdos de un Árbol\": wood works by Toni Jurado | Exposició \"Recuerdos de un Árbol\": treball en fusta de Toni Jurado | Exposición \"Recuerdos de un Árbol\": trabajo en madera de Toni Jurado",
+    "startTime": "2026-12-03",
+    "source": "https://www.canovelles.cat/actualitat/agenda/exposicio-recuerdos-de-un-arbol-treball-en-fusta-de-toni-jurado.html",
+    "issuedAt": "2026-12-13T05:14:36.648Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-10-ca4bc5d2|9d3d7c70eb0cb7d66f4ab04cc31dcbb8bd34101230dc50230011c7512bc56d27": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-10-ca4bc5d2",
+    "fingerprint": "9d3d7c70eb0cb7d66f4ab04cc31dcbb8bd34101230dc50230011c7512bc56d27",
+    "summary": "Cinema: Five Seconds | Cinema: Cinc segons | Cine: Cinco segundos",
+    "startTime": "2026-12-10",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-cinc-segons.html",
+    "issuedAt": "2026-12-13T05:14:36.648Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-103e350c|03fe00b24b679a8f3255704b130fe8bfc1cc037fe1363ba037372a054954730d": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-103e350c",
+    "fingerprint": "03fe00b24b679a8f3255704b130fe8bfc1cc037fe1363ba037372a054954730d",
+    "summary": "Concert \"Christmas Postcards\" | Concert \"Postals de Nadal\" | Concierto \"Postales de Navidad\"",
+    "startTime": "2026-12-15T19:30:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/concert-postals-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.650Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-20f00f27|74bc05fe1b82e2bb74dd98cdc97c2d155ceea0eb9b0a1dbe92216f8d3578afac": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-20f00f27",
+    "fingerprint": "74bc05fe1b82e2bb74dd98cdc97c2d155ceea0eb9b0a1dbe92216f8d3578afac",
+    "summary": "\"La Brigada Lluminosa\" by Kameron Hurley — Mons Fantàstics book club | \"La Brigada Lluminosa\", de Kameron Hurley — tertúlia Mons Fantàstics | \"La Brigada Lluminosa\", de Kameron Hurley — tertulia Mons Fantàstics",
+    "startTime": "2026-12-15T18:30:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/la-brigada-lluminosa-de-kameron-hurley.html",
+    "issuedAt": "2026-12-13T05:14:36.650Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-2bc00743|9b39eabba9c501a807646f060890c5f25cec8b77bd8a9706e8a858404b40ff83": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-2bc00743",
+    "fingerprint": "9b39eabba9c501a807646f060890c5f25cec8b77bd8a9706e8a858404b40ff83",
+    "summary": "Open class | Classe oberta | Clase abierta",
+    "startTime": "2026-12-15T17:45:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21612-classe-oberta.html",
+    "issuedAt": "2026-12-13T05:14:36.651Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-67abfa09|9386711660dc16a055563b89816ae74087d8efd7b2644477c32a78dca9932dd0": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-67abfa09",
+    "fingerprint": "9386711660dc16a055563b89816ae74087d8efd7b2644477c32a78dca9932dd0",
+    "summary": "Christmas party | Festa de Nadal | Fiesta de Navidad",
+    "startTime": "2026-12-15T19:00:00",
+    "source": "https://www.ser.cat/actualitat/agenda/21887-festa-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.652Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-86a8f7e9|f34b035796a4c55919dda9341749ac19dd8a09436be03bdb930f8d113c6cac52": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-86a8f7e9",
+    "fingerprint": "f34b035796a4c55919dda9341749ac19dd8a09436be03bdb930f8d113c6cac52",
+    "summary": "SAV Reading Club: \"Lo que hay\" by Sara Torres | Club de lectura SAV: \"Lo que hay\" de Sara Torres | Club de lectura SAV: \"Lo que hay\" de Sara Torres",
+    "startTime": "2026-12-15T19:00:00",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/club-de-lectura-sav-lo-que-hay-de-sara-torres.html",
+    "issuedAt": "2026-12-13T05:14:36.653Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-a02741ef|a0f0a202fad514da8eb4ef25da5d0d26d85b28da4097a0a506c3fe24f1cf9935": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-a02741ef",
+    "fingerprint": "a0f0a202fad514da8eb4ef25da5d0d26d85b28da4097a0a506c3fe24f1cf9935",
+    "summary": "Cercle de Criança: family space for children | Cercle de Criança: espai familiar per a infants | Cercle de Criança: espacio familiar para niños",
+    "startTime": "2026-12-15T17:30:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/cercle-de-crianca-espai-familiar-per-a-infants.html",
+    "issuedAt": "2026-12-13T05:14:36.653Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-15-fe05c179|2dddc4529a62cee8b3a613a87ecbfad6937550250256d218f474fa1baaa25e62": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-15-fe05c179",
+    "fingerprint": "2dddc4529a62cee8b3a613a87ecbfad6937550250256d218f474fa1baaa25e62",
+    "summary": "Cooking workshop: Christmas appetizers | Taller de cuina: aperitius de nadal | Taller de cocina: aperitivos de Navidad",
+    "startTime": "2026-12-15T19:00:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/taller-de-cuina-aperitius-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.654Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-0d714a62|c58d8dd7055e133f1296ec5dd4ba1853517892ad4ff427b71202892c39f2b491": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-0d714a62",
+    "fingerprint": "c58d8dd7055e133f1296ec5dd4ba1853517892ad4ff427b71202892c39f2b491",
+    "summary": "Youth cooking: torrons | Cuina jove: torrons | Cocina joven: turrones",
+    "startTime": "2026-12-16T17:30:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/cuina-jove-torrons-.html",
+    "issuedAt": "2026-12-13T05:14:36.655Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-20c051af|4c0b71ab94681b80b276b4531d7319f180be9e242d4e020f92c140635bf6f842": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-20c051af",
+    "fingerprint": "4c0b71ab94681b80b276b4531d7319f180be9e242d4e020f92c140635bf6f842",
+    "summary": "Library activities: crafts workshop | Activitats a la biblioteca: Taller de manualitats | Actividades en la biblioteca: Taller de manualidades",
+    "startTime": "2026-12-16T18:00:00",
+    "source": "https://www.canovelles.cat/actualitat/agenda/activitats-a-la-biblioteca-taller-de-manualitats.html",
+    "issuedAt": "2026-12-13T05:14:36.656Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-34c77c67|d33c23ea4e53e9463045b2baa83e0d01fd41b1cdb0b1ce348b1aa85442217c6c": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-34c77c67",
+    "fingerprint": "d33c23ea4e53e9463045b2baa83e0d01fd41b1cdb0b1ce348b1aa85442217c6c",
+    "summary": "Job workshop for young people: Looking for a job at Christmas? | Taller laboral per a joves: Busques una feina al Nadal? | Taller laboral para jóvenes: ¿Buscas un trabajo en Navidad?",
+    "startTime": "2026-12-16T16:00:00",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/taller-laboral-per-a-joves-busques-una-feina-al-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.657Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-381b6ba8|5f54a1fc9f247506902b0c15f8843e93b6f36074b2f1124ce960bcb888a66665": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-381b6ba8",
+    "fingerprint": "5f54a1fc9f247506902b0c15f8843e93b6f36074b2f1124ce960bcb888a66665",
+    "summary": "Concert \"Christmas Keys\" | Concert \"Tecles de Nadal\" | Concierto \"Teclas de Navidad\"",
+    "startTime": "2026-12-16T17:45:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/concert-tecles-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.657Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-473da0af|00d732a789ac22d65da46bce75529131e08c4879edd8031d5bd9c63b7acf582f": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-473da0af",
+    "fingerprint": "00d732a789ac22d65da46bce75529131e08c4879edd8031d5bd9c63b7acf582f",
+    "summary": "Concert \"Dona corda al Nadal\" | Concert \"Dona corda al Nadal\" | Concierto \"Dona corda al Nadal\"",
+    "startTime": "2026-12-16T18:45:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/concert-dona-corda-al-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.657Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-531e2ef4|111077bc85510bbdfd0b0dccfa317e87f25e15609a462f4d147f6e5185dbea84": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-531e2ef4",
+    "fingerprint": "111077bc85510bbdfd0b0dccfa317e87f25e15609a462f4d147f6e5185dbea84",
+    "summary": "Christmas workshop for adults | Taller de nadal per a adults | Taller de Navidad para adultos",
+    "startTime": "2026-12-16T18:30:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16327-taller-de-nadal-per-a-adults.html",
+    "issuedAt": "2026-12-13T05:14:36.658Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-54086aec|b34f885437342904e9ae5baebe8676d750091d24f948592ca018883a69cc419e": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-54086aec",
+    "fingerprint": "b34f885437342904e9ae5baebe8676d750091d24f948592ca018883a69cc419e",
+    "summary": "Cooking workshop: Christmas log | Taller de cuina: Tronc de nadal | Taller de cocina: Tronco de Navidad",
+    "startTime": "2026-12-16T18:30:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/taller-de-cuina-tronc-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.658Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-72b39631|4328c840b804125dadaf6e66070977b7c6804cc0a50f9dcd3a1bcb32c42be01c": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-72b39631",
+    "fingerprint": "4328c840b804125dadaf6e66070977b7c6804cc0a50f9dcd3a1bcb32c42be01c",
+    "summary": "Children's cinema: Jasmine & Jambo | Cinema infantil: Jasmine & Jambo | Cine infantil: Jasmine & Jambo",
+    "startTime": "2026-12-16T18:00:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/cinema-infantil-jasmine-and-jambo.html",
+    "issuedAt": "2026-12-13T05:14:36.659Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-911c2e55|207ae26cd95e35c496ce1ec46065409328f1c36feb1795e15e479c6cc2a65e7b": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-911c2e55",
+    "fingerprint": "207ae26cd95e35c496ce1ec46065409328f1c36feb1795e15e479c6cc2a65e7b",
+    "summary": "Community Health Board plenary: Local Health Plan | Plenari de la Taula de Salut Comunitària: Pla Local de Salut | Pleno de la Mesa de Salud Comunitaria: Plan Local de Salud",
+    "startTime": "2026-12-16T17:30:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/vols-coneixer-el-pla-de-salut-i-les-accions-que-sestan-executant.html",
+    "issuedAt": "2026-12-13T05:14:36.660Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-ea4bdbba|5418bad08c78d9cb549104560e15946e47867184c1895dbad6234d971ee0c347": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-ea4bdbba",
+    "fingerprint": "5418bad08c78d9cb549104560e15946e47867184c1895dbad6234d971ee0c347",
+    "summary": "Art brushstrokes: adult crafts | Pinzellades d'art: manualitats adults | Pinceladas de arte: manualidades para adultos",
+    "startTime": "2026-12-16T18:00:00",
+    "source": "https://www.canovelles.cat/actualitat/agenda/pinzellades-dart-manualitats-adults.html",
+    "issuedAt": "2026-12-13T05:14:36.660Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-16-ff67cf1f|622325a5c0501e20ac29ada3becf99c2ad4cbd3733fdf7a228883158c66f862f": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-16-ff67cf1f",
+    "fingerprint": "622325a5c0501e20ac29ada3becf99c2ad4cbd3733fdf7a228883158c66f862f",
+    "summary": "Show and workshop \"The Three Kings and Queen Gaspara\" | Espectacle i taller \"Els tres Reis d'Orient i la reina Gaspara\" | Espectáculo y taller \"Los tres Reyes de Oriente y la reina Gaspara\"",
+    "startTime": "2026-12-16T17:30:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/espectacle-i-taller-els-tres-reis-dorient-i-la-reina-gaspara.html",
+    "issuedAt": "2026-12-13T05:14:36.661Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-0a2fb178|b05cb860f5dafce0260b4363f9f20bc072cdbdfd46e9918ead06b24735daa850": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-0a2fb178",
+    "fingerprint": "b05cb860f5dafce0260b4363f9f20bc072cdbdfd46e9918ead06b24735daa850",
+    "summary": "Story Hour with Elena Codó: The Winter Hut | L'Hora del Conte amb Elena Codó: La barraqueta de l'hivern | La Hora del Cuento con Elena Codó: La barraqueta de l'hivern",
+    "startTime": "2026-12-17T18:45:00",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11510-activitats-a-la-biblioteca-lhora-del-conte-amb-elena-codo.html",
+    "issuedAt": "2026-12-13T05:14:36.661Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-14da85fa|574f2ae52d938065b3ca727a42881961d90f85efca1fecd261cc8d46576ec90b": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-14da85fa",
+    "fingerprint": "574f2ae52d938065b3ca727a42881961d90f85efca1fecd261cc8d46576ec90b",
+    "summary": "TRAÇ comic discussion: \"Daredevil: Born Again\" by Frank Miller and David Mazzucchelli | TRAÇ. Tertúlia de còmic: \"Daredevil: born again\", de Frank Miller i David Mazzucchelli | TRAÇ. Tertulia de cómic: \"Daredevil: born again\", de Frank Miller y David Mazzucchelli",
+    "startTime": "2026-12-17T19:00:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/daredevil-born-again--de-frank-miller-i-david-mazzucchelli.html",
+    "issuedAt": "2026-12-13T05:14:36.661Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-1da5aaec|5080ac78884a07f2e6bf29f6a260c57c0a8fef16a645b7a48c92abffee2e4f8e": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-1da5aaec",
+    "fingerprint": "5080ac78884a07f2e6bf29f6a260c57c0a8fef16a645b7a48c92abffee2e4f8e",
+    "summary": "The Iron Giant: a story in five nights, by Ted Hughes and Chris Mould (group 2) | \"El Gegant de ferro: una història en cinc nits\", de Ted Hughes i Chris Mould (G2) | «El Gigante de hierro: una historia en cinco noches», de Ted Hughes y Chris Mould (G2)",
+    "startTime": "2026-12-17T17:00:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/el-gegant-de-ferro-una-historia-en-cinc-nits-de-ted-hughes-chris-mould-g2.html",
+    "issuedAt": "2026-12-13T05:14:36.662Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-292fb7e1|5964ac313310bbf63521c12b323a74560958c123e6eb0c39b810307ff08773bc": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-292fb7e1",
+    "fingerprint": "5964ac313310bbf63521c12b323a74560958c123e6eb0c39b810307ff08773bc",
+    "summary": "Concert by Cor Trencadís and Cor Jove | Concert del Cor Trencadís i Cor Jove | Concierto del Cor Trencadís y Cor Jove",
+    "startTime": "2026-12-17T20:15:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/concert-del-cor-trencadis-i-cor-jove.html",
+    "issuedAt": "2026-12-13T05:14:36.662Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-3be5b3dc|0384a7c83c4eedf872049f70c1a82c367f0a7c77a31e838af6c1687186eb52e2": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-3be5b3dc",
+    "fingerprint": "0384a7c83c4eedf872049f70c1a82c367f0a7c77a31e838af6c1687186eb52e2",
+    "summary": "Training: Organisational constellations, come and constellate your business | Formació: Constel·lacions organitzacionals, vine a constel·lar el teu negoci | Formación: Constelaciones organizacionales, ven a constelar tu negocio",
+    "startTime": "2026-12-17T16:00:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/14997-formacio-constellacions-organitzacionals-vine-a-constellar-el-teu-negoci-i-les-dinamiques-de-la-teva-empresa-.html",
+    "issuedAt": "2026-12-13T05:14:36.663Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-60c6889c|d1a9c741f9d5e034ad9b1f0221a323f0d6e21f574793284347981995cf309eaf": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-60c6889c",
+    "fingerprint": "d1a9c741f9d5e034ad9b1f0221a323f0d6e21f574793284347981995cf309eaf",
+    "summary": "Street Christmas carol singing | Cantada de nadales al carrer | Cantada de villancicos en la calle",
+    "startTime": "2026-12-17T18:15:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21502-cantada-de-nadales-al-carrer.html",
+    "issuedAt": "2026-12-13T05:14:36.663Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-6baa6ad5|a1f4206fe276006ac848f392d740cf06969019c10357adb371c9a8578a235d98": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-6baa6ad5",
+    "fingerprint": "a1f4206fe276006ac848f392d740cf06969019c10357adb371c9a8578a235d98",
+    "summary": "Parenting Circle for pregnant women and families with babies | Cercle de Criança de dones embarassades i famílies amb nadons | Círculo de Crianza para embarazadas y familias con bebés",
+    "startTime": "2026-12-17T17:30:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/cercle-de-crianca-de-dones-embarassades-i-families-amb-nadons-duplicat.html",
+    "issuedAt": "2026-12-13T05:14:36.664Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-97705a60|fba0c38b66db9997f1889a14a47243914a6e500a04e7e30cf89211b1480f8c12": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-97705a60",
+    "fingerprint": "fba0c38b66db9997f1889a14a47243914a6e500a04e7e30cf89211b1480f8c12",
+    "summary": "Theatre: The Future the Romans Imagined | Teatre: el futur que van imaginar els romans | Teatro: el futuro que imaginaron los romanos",
+    "startTime": "2026-12-17T15:30:00",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/teatre-el-futur-que-van-imaginar-els-romans.html",
+    "issuedAt": "2026-12-13T05:14:36.665Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-a37c0093|99e07905f9d4bc98583f03db21a6e20cbaa83dad3011c8ac6ed87ab8a10ec4e8": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-a37c0093",
+    "fingerprint": "99e07905f9d4bc98583f03db21a6e20cbaa83dad3011c8ac6ed87ab8a10ec4e8",
+    "summary": "Family Art | Art en família | Arte en familia",
+    "startTime": "2026-12-17T17:30:00",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11489-art-en-familia.html",
+    "issuedAt": "2026-12-13T05:14:36.665Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-b3c60c87|d4bb0db68a819d25326bf4f754618f9b9d775d8d8e5d095b7436007e550c0bbb": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-b3c60c87",
+    "fingerprint": "d4bb0db68a819d25326bf4f754618f9b9d775d8d8e5d095b7436007e550c0bbb",
+    "summary": "Christmas Carols in the Street | Nadales al carrer | Villancicos en la calle",
+    "startTime": "2026-12-17T11:00:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/christmas-carols--nadales-al-carrer-2026.html",
+    "issuedAt": "2026-12-13T05:14:36.666Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-b9b6c0a4|f87b71c314ebd1f389610230e173cf0afe761063fec8284d30fdea504c608116": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-b9b6c0a4",
+    "fingerprint": "f87b71c314ebd1f389610230e173cf0afe761063fec8284d30fdea504c608116",
+    "summary": "Espai Zero: Let's make notebooks | Espai Zero. Fem llibretes | Espai Zero: Hagamos libretas",
+    "startTime": "2026-12-17T17:30:00",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20299-espai-zero-fem-llibretes.html",
+    "issuedAt": "2026-12-13T05:14:36.666Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-cccc5cfd|31d69ae48f948ad78f4702968bf7c46c978fe957182dea4113b487246973704d": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-cccc5cfd",
+    "fingerprint": "31d69ae48f948ad78f4702968bf7c46c978fe957182dea4113b487246973704d",
+    "summary": "Feminist Book Club: Medea me cantó un corrido by Dahlia de la Cerda | Club de lectura feminista: Medea me cantó un corrido de Dahlia de la Cerda | Club de lectura feminista: Medea me cantó un corrido de Dahlia de la Cerda",
+    "startTime": "2026-12-17T19:00:00",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/contra-la-historia-unica-medea-me-canto-un-corrido-de-dahlia-de-la-cerda.html",
+    "issuedAt": "2026-12-13T05:14:36.667Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-da2220d5|3d153a13e6dfcdb0f5bd13c4f011ffa037a3794fbebd22becee2d35dbe80a14b": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-da2220d5",
+    "fingerprint": "3d153a13e6dfcdb0f5bd13c4f011ffa037a3794fbebd22becee2d35dbe80a14b",
+    "summary": "Cinema: Los niños están bien | Cinema: Los niños están bien | Cine: Los niños están bien",
+    "startTime": "2026-12-17T20:00:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-los-ninos-estan-bien.html",
+    "issuedAt": "2026-12-13T05:14:36.667Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-17-fce8287b|9a6723ed64ca617d17fe1f376fc79523ec8a024fbe2cef4fcf009ee91948f372": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-17-fce8287b",
+    "fingerprint": "9a6723ed64ca617d17fe1f376fc79523ec8a024fbe2cef4fcf009ee91948f372",
+    "summary": "Christmas Keys concert | Concert \"Tecles de Nadal\" | Concierto «Tecles de Nadal»",
+    "startTime": "2026-12-17T17:30:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21616-concert-tecles-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.667Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-0bd595d2|0cb66c9bd745d60eab943da16b2544e7f5b314200d51d99d723d8f21d9ee37a4": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-0bd595d2",
+    "fingerprint": "0cb66c9bd745d60eab943da16b2544e7f5b314200d51d99d723d8f21d9ee37a4",
+    "summary": "Is the discourse of multiculturalism credible? Contemporary philosophy workshop | És creïble – ens creiem – el discurs de la multiculturalitat? Taller de filosofia contemporània | ¿Es creíble el discurso de la multiculturalidad? Taller de filosofía contemporánea",
+    "startTime": "2026-12-18T18:45:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/es-creible--ens-creiem--el-discurs-de-la-multiculturalitat.html",
+    "issuedAt": "2026-12-13T05:14:36.668Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-3aff7bd2|cb3df9bdc067fcd94009b2b2277b0032a1db28cab742a41ea23971d8bd3f850c": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-3aff7bd2",
+    "fingerprint": "cb3df9bdc067fcd94009b2b2277b0032a1db28cab742a41ea23971d8bd3f850c",
+    "summary": "Opening of the municipal nativity scene | Inauguració del Pessebre municipal | Inauguración del Belén municipal",
+    "startTime": "2026-12-18T19:00:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-del-pessebre-municipal.html",
+    "issuedAt": "2026-12-13T05:14:36.668Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-493f7f5a|00ca051868c0ad2e5a8a3ea683d07c2556e697156a6e06925912b0042a948bd4": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-493f7f5a",
+    "fingerprint": "00ca051868c0ad2e5a8a3ea683d07c2556e697156a6e06925912b0042a948bd4",
+    "summary": "\"Tran traneo\" by Flavo | \"Tran traneo\" by Flavo | \"Tran traneo\" by Flavo",
+    "startTime": "2026-12-18T18:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/tran-traneo-by-flavo.html",
+    "issuedAt": "2026-12-13T05:14:36.668Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-6b24be0a|e4a468748ba6d182b89a744d3b25f57154d0aa20670f5506ec1db9c147db4692": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-6b24be0a",
+    "fingerprint": "e4a468748ba6d182b89a744d3b25f57154d0aa20670f5506ec1db9c147db4692",
+    "summary": "Family Tió hunt | Caçatió familiar | Caza del tió en familia",
+    "startTime": "2026-12-18T17:00:00",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11490-cacatio-familiar.html",
+    "issuedAt": "2026-12-13T05:14:36.669Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-83b536f6|0a34858eaaefd1debe79da5c67b4885443e8cf562d5482908e0142beed3ac2f4": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-83b536f6",
+    "fingerprint": "0a34858eaaefd1debe79da5c67b4885443e8cf562d5482908e0142beed3ac2f4",
+    "summary": "Children's reading club | Club de lectura infantil | Club de lectura infantil",
+    "startTime": "2026-12-18T17:30:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15251-club-de-lectura-infantil.html",
+    "issuedAt": "2026-12-13T05:14:36.669Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-8e2ba53b|ae44b9f3848b1ddbd617fcf5114e0ce9ada936b6708a7ff0711b2399a732713b": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-8e2ba53b",
+    "fingerprint": "ae44b9f3848b1ddbd617fcf5114e0ce9ada936b6708a7ff0711b2399a732713b",
+    "summary": "Youth reading club | Club de lectura juvenil | Club de lectura juvenil",
+    "startTime": "2026-12-18T18:30:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17277-club-de-lectura-juvenil.html",
+    "issuedAt": "2026-12-13T05:14:36.669Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-927d6947|d3e95adbf4370d6a949fe533db8d1499989a731ef3e8f424834f6f5a0898790e": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-927d6947",
+    "fingerprint": "d3e95adbf4370d6a949fe533db8d1499989a731ef3e8f424834f6f5a0898790e",
+    "summary": "Reci - Games | Reci - Jocs | Reci - Juegos",
+    "startTime": "2026-12-18T10:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17313-reci-jocs.html",
+    "issuedAt": "2026-12-13T05:14:36.670Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-9a077df7|58dd69487bd66878edd64454a2e94d144ef439b681addd73783e3ed57bdd1131": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-9a077df7",
+    "fingerprint": "58dd69487bd66878edd64454a2e94d144ef439b681addd73783e3ed57bdd1131",
+    "summary": "Pre-Christmas gathering and tribute to members aged 90 | Prenadal i homenatge als socis de 90 anys | Prenavidad y homenaje a los socios de 90 años",
+    "startTime": "2026-12-18T17:00:00",
+    "source": "https://www.ser.cat/actualitat/agenda/prenadal-i-homenatge-als-socis-de-90-anys.html",
+    "issuedAt": "2026-12-13T05:14:36.670Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-a3585738|86ccd967eb82eb680fa7d8ac568b62fb6ccc4a40e47b57fbed8fb971e759c607": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-a3585738",
+    "fingerprint": "86ccd967eb82eb680fa7d8ac568b62fb6ccc4a40e47b57fbed8fb971e759c607",
+    "summary": "Saligarda Jazz Vent concert | Concert de la Saligarda Jazz Vent | Concierto de la Saligarda Jazz Vent",
+    "startTime": "2026-12-18T19:30:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21618-concert-de-la-saligarda-jazz-vent.html",
+    "issuedAt": "2026-12-13T05:14:36.671Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-c1740d5f|5da3afc245dc698580284233b510f01d16060da0f39f1186b30f6b7987310115": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-c1740d5f",
+    "fingerprint": "5da3afc245dc698580284233b510f01d16060da0f39f1186b30f6b7987310115",
+    "summary": "Torronada party | Festa de la Torronada | Fiesta de la Torronada",
+    "startTime": "2026-12-18T17:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/festa-de-la-torronada.html",
+    "issuedAt": "2026-12-13T05:14:36.671Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-d5d67eb4|4455df8aeafe2664161a7809a736fd5a194a9e3c80e85ab60547c2ba28fcfbc7": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-d5d67eb4",
+    "fingerprint": "4455df8aeafe2664161a7809a736fd5a194a9e3c80e85ab60547c2ba28fcfbc7",
+    "summary": "Reading spaces: visit by author Blanca Busquets | Espais de lectura: visita de l'autora Blanca Busquets | Espacios de lectura: visita de la autora Blanca Busquets",
+    "startTime": "2026-12-18T18:00:00",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/espais-de-lectura-visita-de-lautora-blanca-busquets.html",
+    "issuedAt": "2026-12-13T05:14:36.671Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-ef8d9703|a27de8cd0e921d410e9f5f433dcd1f2ccc86ae02bada0a451997799af0ac06d0": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-ef8d9703",
+    "fingerprint": "a27de8cd0e921d410e9f5f433dcd1f2ccc86ae02bada0a451997799af0ac06d0",
+    "summary": "Christmas Musical Bingo (Nits Joves and PICA) | Bingo Musical de Nadal (Nits Joves i PICA) | Bingo Musical de Navidad (Nits Joves y PICA)",
+    "startTime": "2026-12-18T20:30:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/bingo-musical-de-nadal-nits-joves-i-pica.html",
+    "issuedAt": "2026-12-13T05:14:36.672Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-f1da9207|17e4532f17ae0443be87436cc11fb40f18fe811dde0ee63021719153d2dad3a8": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-f1da9207",
+    "fingerprint": "17e4532f17ae0443be87436cc11fb40f18fe811dde0ee63021719153d2dad3a8",
+    "summary": "Bookmobile visit | Bibliobús | Bibliobús",
+    "startTime": "2026-12-18T11:00:00",
+    "source": "https://www.montseny.cat/actualitat/agenda/6335-bibliobus.html",
+    "issuedAt": "2026-12-13T05:14:36.672Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-f971fec1|d34e27002927b0020a60de3302791298677d056ace0bfa9cd06d3ac29103df4f": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-f971fec1",
+    "fingerprint": "d34e27002927b0020a60de3302791298677d056ace0bfa9cd06d3ac29103df4f",
+    "summary": "Youth reading club | Club de lectura juvenil | Club de lectura juvenil",
+    "startTime": "2026-12-18T17:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17276-club-de-lectura-juvenil.html",
+    "issuedAt": "2026-12-13T05:14:36.673Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-fcc64d18|3242b63efe42cddba9c5a9fddb5f9663bafa80a3c8d1fd1f7021dd22336e64dc": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-fcc64d18",
+    "fingerprint": "3242b63efe42cddba9c5a9fddb5f9663bafa80a3c8d1fd1f7021dd22336e64dc",
+    "summary": "Vilamajor Film Club: \"Hamnet\" | Cinefòrum Vilamajor: \"Hamnet\" | Cinefórum Vilamajor: \"Hamnet\"",
+    "startTime": "2026-12-18T19:00:00",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/cineforum-vilamajor-hamnet.html",
+    "issuedAt": "2026-12-13T05:14:36.673Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-18-ffa13127|d973e61dda50be91cdc6b0026ef5330681602b27a5c8a89a5423d9b0051ed81f": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-18-ffa13127",
+    "fingerprint": "d973e61dda50be91cdc6b0026ef5330681602b27a5c8a89a5423d9b0051ed81f",
+    "summary": "Christmas carol singing | Cantada de Nadales | Cantada de villancicos",
+    "startTime": "2026-12-18T15:30:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21512-cantada-de-nadales.html",
+    "issuedAt": "2026-12-13T05:14:36.673Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-00dc0a53|6c249f670184f6a4f85d7bac90cc6252daae14086e290baba19f4085562c1e70": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-00dc0a53",
+    "fingerprint": "6c249f670184f6a4f85d7bac90cc6252daae14086e290baba19f4085562c1e70",
+    "summary": "Christmas Fair | Fira de Nadal | Feria de Navidad",
+    "startTime": "2026-12-19T10:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17280-fira-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.674Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-00ddf22e|f49c5a2d1af1f84b88fa3780d27154bedec4704e19963ddc006f0656c61e8601": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-00ddf22e",
+    "fingerprint": "f49c5a2d1af1f84b88fa3780d27154bedec4704e19963ddc006f0656c61e8601",
+    "summary": "Laser tag tournament for young people | Torneig de làser tag per a joves | Torneo de láser tag para jóvenes",
+    "startTime": "2026-12-19",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/torneig-de-laser-tag.html",
+    "issuedAt": "2026-12-13T05:14:36.674Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-17f802bd|16c442605b497bdec30c4695c105055c1deb30743b7e5c5b2e8c5e03a8456b6b": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-17f802bd",
+    "fingerprint": "16c442605b497bdec30c4695c105055c1deb30743b7e5c5b2e8c5e03a8456b6b",
+    "summary": "Christmas Log (Tió de Nadal) | Tió de Nadal | Tió de Navidad (Tió de Nadal)",
+    "startTime": "2026-12-19T18:00:00",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/tio-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.675Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-18231746|989e41d8b2767e78f9c56bd96677ba159566ac0e95830e63b9ebceee02f9ea02": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-18231746",
+    "fingerprint": "989e41d8b2767e78f9c56bd96677ba159566ac0e95830e63b9ebceee02f9ea02",
+    "summary": "Let's Find the Tió | Busquem el Tió | Busquemos al Tió",
+    "startTime": "2026-12-19T10:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/busquem-el-tio-.html",
+    "issuedAt": "2026-12-13T05:14:36.675Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-23fa6bee|7a649b7543cd92cd4a68926ce0b3f8449d86019674d74b5a65c84f6860c113d9": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-23fa6bee",
+    "fingerprint": "7a649b7543cd92cd4a68926ce0b3f8449d86019674d74b5a65c84f6860c113d9",
+    "summary": "Cinema: Matilda | Cinema: Matilda | Cine: Matilda",
+    "startTime": "2026-12-19T17:30:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-matilda.html",
+    "issuedAt": "2026-12-13T05:14:36.676Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-2ef2481f|4f89328f577b95e519ad89a21d73d7403a3ebccef05781518436fe40a74a39f4": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-2ef2481f",
+    "fingerprint": "4f89328f577b95e519ad89a21d73d7403a3ebccef05781518436fe40a74a39f4",
+    "summary": "Reci-Jocs | Reci-Jocs | Reci-Jocs",
+    "startTime": "2026-12-19T10:00:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/reci-jocs.html",
+    "issuedAt": "2026-12-13T05:14:36.676Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-35341c77|4cf49bd43d1eae1a2859f74996d1163114609c06081518d96a05cbca742996ea": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-35341c77",
+    "fingerprint": "4cf49bd43d1eae1a2859f74996d1163114609c06081518d96a05cbca742996ea",
+    "summary": "Concert by the Music School groups | Concert de grups de l’Escola de Música | Concierto de grupos de la Escuela de Música",
+    "startTime": "2026-12-19T12:30:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/concert-de-grups-de-lescola-de-musica-.html",
+    "issuedAt": "2026-12-13T05:14:36.677Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-43ce3280|63550cdeb3c77e255bc4d77b277345e2a52a17e00d1b772b37b2f95055b3a2e4": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-43ce3280",
+    "fingerprint": "63550cdeb3c77e255bc4d77b277345e2a52a17e00d1b772b37b2f95055b3a2e4",
+    "summary": "Storytelling in Flight: Christmas Things | Contes al vol: \"Coses de nadal\" | Cuentos al vuelo: \"Coses de nadal\"",
+    "startTime": "2026-12-19T11:00:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/contes-al-vol-coses-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.677Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-457198e8|caa40806ad51ab0f06528bb71ec3786aebf6a45e11336cb496f93341f1fa35ac": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-457198e8",
+    "fingerprint": "caa40806ad51ab0f06528bb71ec3786aebf6a45e11336cb496f93341f1fa35ac",
+    "summary": "Les Pastores d'Amunt and Palaudàries | Les Pastores d'Amunt i Palaudàries | Les Pastores d'Amunt y Palaudàries",
+    "startTime": "2026-12-19T17:00:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16302-les-pastores-damunt-i-palaudaries.html",
+    "issuedAt": "2026-12-13T05:14:36.677Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-4736c54f|1eb27746ebffb70602914ae3fb79f5cac2ab88d0b49185b1d8eaa8eac8886dbd": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-4736c54f",
+    "fingerprint": "1eb27746ebffb70602914ae3fb79f5cac2ab88d0b49185b1d8eaa8eac8886dbd",
+    "summary": "Recycling games from the \"Aquí ho reciclem tot!\" campaign | Reci-jocs de la campanya \"Aquí ho reciclem tot!\" | Reci-juegos de la campaña \"Aquí ho reciclem tot!\"",
+    "startTime": "2026-12-19T10:00:00",
+    "source": "https://www.ser.cat/actualitat/agenda/reci-jocs-de-la-campanya-aqui-ho-reciclem-tot.html",
+    "issuedAt": "2026-12-13T05:14:36.678Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-49e46d4a|0411aebf0e69b9a8e5f53e78c022ffe812ce08b9448641e533257fd82397fbf1": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-49e46d4a",
+    "fingerprint": "0411aebf0e69b9a8e5f53e78c022ffe812ce08b9448641e533257fd82397fbf1",
+    "summary": "20th anniversary party of the Les Caliues nursery school | Festa dels 20 anys de l'escola bressol Les Caliues | Fiesta de los 20 años de la escuela infantil Les Caliues",
+    "startTime": "2026-12-19T11:00:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/festa-dels-20-anys-de-lescola-bressol-les-caliues.html",
+    "issuedAt": "2026-12-13T05:14:36.678Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-4c767583|1300f4031f4808912728ff4a2b31d631db0471bba69264c495c46942fd48d054": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-4c767583",
+    "fingerprint": "1300f4031f4808912728ff4a2b31d631db0471bba69264c495c46942fd48d054",
+    "summary": "Christmas Concert by La Poncella | Concert de Nadal de La Poncella | Concierto de Navidad de La Poncella",
+    "startTime": "2026-12-19T17:30:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15270-concert-de-nadal-de-la-poncella.html",
+    "issuedAt": "2026-12-13T05:14:36.679Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-59ac4621|e7a88b7d6078866b0ec96654fad6e286f0cb414036ad39520613dc38d1ef48d9": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-59ac4621",
+    "fingerprint": "e7a88b7d6078866b0ec96654fad6e286f0cb414036ad39520613dc38d1ef48d9",
+    "summary": "Christmas Quinto | Quinto de Nadal | Quinto de Navidad",
+    "startTime": "2026-12-19T22:00:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15267-quinto-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.679Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-63ddb392|04a1bfed08a1a65ae193e37705a130966cab8641e218e456764b563b7a61c228": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-63ddb392",
+    "fingerprint": "04a1bfed08a1a65ae193e37705a130966cab8641e218e456764b563b7a61c228",
+    "summary": "\"Fem Cagar el Tió\" with Xip Xap | “Fem Cagar el Tió” a càrrec de Xip Xap | “Fem Cagar el Tió” a cargo de Xip Xap",
+    "startTime": "2026-12-19T17:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/fem-cagar-el-tio-a-carrec-de-xip-xap.html",
+    "issuedAt": "2026-12-13T05:14:36.679Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-6f52cb79|d51105f6d600c6c8f9a76568e99706d468306317ab54140099acec721b92078e": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-6f52cb79",
+    "fingerprint": "d51105f6d600c6c8f9a76568e99706d468306317ab54140099acec721b92078e",
+    "summary": "Caga Tió | Caga Tió | Caga Tió",
+    "startTime": "2026-12-19T11:00:00",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11492-caga-tio.html",
+    "issuedAt": "2026-12-13T05:14:36.680Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-8aab1761|6f541c78c2665f01602239682cc0c0428454a7c0ee2d53b9cbcafff90e86c2dd": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-8aab1761",
+    "fingerprint": "6f541c78c2665f01602239682cc0c0428454a7c0ee2d53b9cbcafff90e86c2dd",
+    "summary": "Candle workshop and library book lending | Taller d'espelmes i préstec de llibres de la Biblioteca | Taller de velas y préstamo de libros de la Biblioteca",
+    "startTime": "2026-12-19T10:00:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/taller-espelmes-i-prestec-de-llibres-de-la-biblioteca.html",
+    "issuedAt": "2026-12-13T05:14:36.681Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-8ed54dd6|61200e0bad6d6667eeecc2ad09e3bc5e95432d514cb0f3b687a71fe348fc23fa": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-8ed54dd6",
+    "fingerprint": "61200e0bad6d6667eeecc2ad09e3bc5e95432d514cb0f3b687a71fe348fc23fa",
+    "summary": "Come and make the Tió of Poble Sec poop | Vine a fer cagar el Tió del Poble Sec | Ven a hacer cagar el Tió del Poble Sec",
+    "startTime": "2026-12-19T17:30:00",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/vine-a-fer-cagar-el-tio-del-poble-sec.html",
+    "issuedAt": "2026-12-13T05:14:36.681Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-a1b148cb|0f4bfae930e5efdc7a37906d22cf824c15b43d9f463ef4722feb0b4174f8c315": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-a1b148cb",
+    "fingerprint": "0f4bfae930e5efdc7a37906d22cf824c15b43d9f463ef4722feb0b4174f8c315",
+    "summary": "Macramé workshop: make your own plant hanger or Christmas gift | Taller de macramé: fes el teu propi penjador per a testos o detall de Nadal | Taller de macramé: haz tu propio colgador para macetas o detalle de Navidad",
+    "startTime": "2026-12-19T11:00:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-macrame-fes-el-teu-propi-penjador-per-a-testos-o-detall-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.682Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-c8cbe4e2|ad0a3a347e7fc994e4fef4feb29455be4612a44a729e6bb6d61a12634f5bc45a": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-c8cbe4e2",
+    "fingerprint": "ad0a3a347e7fc994e4fef4feb29455be4612a44a729e6bb6d61a12634f5bc45a",
+    "summary": "The Biggest and Funniest Tió in the World and the Play Square | El Tió més gran i divertit del món i la Plaça del joc | El Tió más grande y divertido del mundo y la Plaza del juego",
+    "startTime": "2026-12-19T12:00:00",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16343-el-tio-mes-gran-i-divertit-del-mon-i-la-placa-del-joc.html",
+    "issuedAt": "2026-12-13T05:14:36.684Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-c8ebac2c|1fe62aa3cfe3463f681494b396d1595591aee5234a67e52641d2ff15c33f0d21": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-c8ebac2c",
+    "fingerprint": "1fe62aa3cfe3463f681494b396d1595591aee5234a67e52641d2ff15c33f0d21",
+    "summary": "Big Christmas Charity Quinto | Gran Quinto Solidari de Nadal | Gran Quinto Solidario de Navidad",
+    "startTime": "2026-12-19T17:30:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17287-gran-quinto-solidari-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.684Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-d24b2ef1|681701b489cf54e07dcbf23d90d07ff8ccdabde03663dac6cfe7b1e01b4fcad1": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-d24b2ef1",
+    "fingerprint": "681701b489cf54e07dcbf23d90d07ff8ccdabde03663dac6cfe7b1e01b4fcad1",
+    "summary": "Christmas Concert by the Music School | Concert de Nadal de l'Escola de música | Concierto de Navidad de la Escuela de música",
+    "startTime": "2026-12-19T12:00:00",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15271-concert-de-nadal-de-lescola-de-musica.html",
+    "issuedAt": "2026-12-13T05:14:36.685Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-efd5d259|cf37aa757993486e1af3c12e5aca9f6b33281c511cd57cb96be5b333bbe0fda8": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-efd5d259",
+    "fingerprint": "cf37aa757993486e1af3c12e5aca9f6b33281c511cd57cb96be5b333bbe0fda8",
+    "summary": "Concert \"Regals de Nadal\" | Concert \"Regals de Nadal\" | Concierto \"Regals de Nadal\"",
+    "startTime": "2026-12-19T10:30:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/concert-regals-de-nadal.html",
+    "issuedAt": "2026-12-13T05:14:36.685Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-f3004cdf|5c97e773d0fd49e9e3da584a3d5e67d089e132dd6d424bf17e6501c11e92d977": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-f3004cdf",
+    "fingerprint": "5c97e773d0fd49e9e3da584a3d5e67d089e132dd6d424bf17e6501c11e92d977",
+    "summary": "Shop at the Market and Win! | Comprar al Mercat té premi! | ¡Comprar en el Mercado tiene premio!",
+    "startTime": "2026-12-19T10:00:00",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21515-comprar-al-mercat-te-premi.html",
+    "issuedAt": "2026-12-13T05:14:36.686Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-f3f2a6be|418e67606e0caba88369d540848a51a88b4533adb6fa309337a668375ba12903": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-f3f2a6be",
+    "fingerprint": "418e67606e0caba88369d540848a51a88b4533adb6fa309337a668375ba12903",
+    "summary": "Gaudí Cycle Cinema: Olivia and the Invisible Earthquake | Cinema Cicle Gaudí: L'Olívia i el terratrèmol invisible | Cine Ciclo Gaudí: Olivia y el terremoto invisible",
+    "startTime": "2026-12-19T18:00:00",
+    "source": "https://www.ser.cat/actualitat/agenda/cinema-cicle-gaudi-lolivia-i-el-terratremol-invisible.html",
+    "issuedAt": "2026-12-13T05:14:36.686Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-19-fd8dc699|d918105d18a9f8b183d34c3cc1f1ea97990bc0912ebd8ff4fc98cb7606447591": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-19-fd8dc699",
+    "fingerprint": "d918105d18a9f8b183d34c3cc1f1ea97990bc0912ebd8ff4fc98cb7606447591",
+    "summary": "Theatre: Els Pastorets (The Shepherds' Play) | Teatre: Els Pastorets | Teatro: Els Pastorets",
+    "startTime": "2026-12-19T18:30:00",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/teatre-els-pastorets.html",
+    "issuedAt": "2026-12-13T05:14:36.687Z"
+  },
+  "2026-12-13-060728-2a0dba35|2026-12-20-022aa8e5|3f086febef820978d4a6776aa3abed0ce7c91f67936a0e04333b86cba1095f9f": {
+    "run": "2026-12-13-060728-2a0dba35",
+    "id": "2026-12-20-022aa8e5",
+    "fingerprint": "3f086febef820978d4a6776aa3abed0ce7c91f67936a0e04333b86cba1095f9f",
+    "summary": "Moniments Psychomotor Play Space | Espai de jocs psicomotricitat Moniments | Espacio de juegos de psicomotricidad Moniments",
+    "startTime": "2026-12-20T09:30:00",
+    "source": "https://www.ametlla.cat/actualitat/agenda/espai-de-jocs-psicomotricitat-moniments-.html",
+    "issuedAt": "2026-12-13T05:14:36.687Z"
+  }
+}
