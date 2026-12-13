@@ -81,9 +81,9 @@ function cliFixture(t, { chapters = true } = {}) {
   parts[0].notes = { a: { facts: ["F-before-add"] } };
   mkdirSync(join(dir, "docs/history"), { recursive: true });
   writeJson(join(dir, "docs/history/facts.json"), [...facts.values()]);
-  writeJson(join(narrative, "v1-cited-facts.json"), ["F-before-drop", "F-valley-drop"]);
+  writeJson(join(narrative, "v1-cited-facts.json"), { before: ["F-before-drop"], valley: ["F-valley-drop"] });
   writeJson(join(narrative, "parts.json"), parts);
-  return { run, citeExcluded() {
+  return { run, dir, narrative, citeExcluded() {
     valley.notes.a.facts.push("F-x");
     writeJson(join(narrative, "chapters/01-valley.json"), valley);
   } };
@@ -94,7 +94,10 @@ test("--parts limits to those parts' chapters", (t) => {
   const selected = run("--parts", "owners");
   assert.equal(selected.status, 0, selected.stderr);
   assert.match(selected.stdout, /F-before-drop.*Dropped fact about the time before the town\./);
-  assert.match(selected.stdout, /F-before-add.*Added fact about the time before the town\./);
+  assert.doesNotMatch(selected.stdout, /F-before-add/);
+  const spring = run("--parts", "spring");
+  assert.equal(spring.status, 0, spring.stderr);
+  assert.match(spring.stdout, /F-before-add.*Added fact about the time before the town\./);
   assert.doesNotMatch(selected.stdout, /F-valley-drop|F-spring/);
 
   const both = run("--parts", "spring,owners");
@@ -131,4 +134,46 @@ test("v1-cited-facts.json matches what history/content cites", () => {
   const content = loadHistory(join(root, "history/content"), join(root, "docs/history/facts.json"));
   const snapshot = JSON.parse(readFileSync(join(root, "history/narrative/v1-cited-facts.json"), "utf8"));
   assert.deepEqual(snapshot, coverage({ v1Cited: new Set(), content }).added);
+});
+
+import { execFileSync } from "node:child_process";
+import { citedOpening } from "./history-fixture.mjs";
+
+test("coverage counts the opening where cited, independently of the fact's chapter", () => {
+  const content = citedOpening();
+  const id = "F-can-terrers-baths-1961";
+  for (const parts of [undefined, ["spring"]]) {
+    const v1Cited = { valley: ["F-spring"], war: ["F-war-record"], overview: ["F-timeline"] };
+    assert.deepEqual(coverage({ v1Cited, content, parts }).added, [id]);
+    v1Cited.valley.push(id);
+    assert.deepEqual(coverage({ v1Cited, content, parts }).dropped, []);
+  }
+  assert.deepEqual(coverage({ v1Cited: {}, content, parts: ["taken-back"] }).added, ["F-war-record"]);
+  assert.throws(() => coverage({ v1Cited: {}, content, parts: ["sprng"] }), /sprng/);
+});
+
+test("--claim-scope expands a changed part note to its opening and bridge in every language", (t) => {
+  const { run, dir, narrative } = cliFixture(t);
+  const git = (...args) => execFileSync("git", args, { cwd: dir });
+  const partFile = join(narrative, "parts.json");
+  const parts = JSON.parse(readFileSync(partFile, "utf8"));
+  const part = parts[0];
+  part.opening.shift();
+  part.bridge = structuredClone(part.opening);
+  writeFileSync(partFile, JSON.stringify(parts));
+  git("init", "-q");
+  git("add", ".");
+  git("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture");
+  const scope = () => {
+    const result = run("--claim-scope", "HEAD");
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim().split("\n").filter(Boolean);
+  };
+  assert.deepEqual(scope(), []);
+  part.notes.a.facts = ["F-spring"];
+  writeFileSync(partFile, JSON.stringify(parts));
+  const fields = ["opening block 0", "bridge block 0", "note a"];
+  assert.deepEqual(scope(), fields.flatMap((field) => ["en", "ca", "es"].map((lang) =>
+    "history/spring parts.json part spring " + field + " " + lang)).sort());
+  assert.equal(run("--claim-scope", "missing").status, 1);
 });

@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { isDeepStrictEqual } from "node:util";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,17 +17,15 @@ function blockTexts(block) {
   }
 }
 
-function citedFacts({ overview, chapters, parts = [] }) {
+function citedFacts(sections) {
   const cited = new Set();
-  for (const section of [overview, ...chapters, ...parts]) {
+  for (const section of sections) {
     const { intro, timeline = [], blocks = [], opening = [], bridge = [], notes = {} } = section;
     const texts = [intro, ...timeline.map(({ text }) => text), ...[...blocks, ...opening, ...bridge].flatMap(blockTexts)];
     const keys = new Set();
     for (const text of texts) {
-      for (const lang of LANGS) {
-        if (typeof text?.[lang] !== "string") continue;
-        for (const key of markers(text[lang])) keys.add(key);
-      }
+      // English is the reference while a draft still carries v1 translations.
+      if (text?.en) for (const key of markers(text.en)) keys.add(key);
     }
     for (const key of keys) {
       for (const id of notes[key]?.facts ?? []) cited.add(id);
@@ -34,54 +34,167 @@ function citedFacts({ overview, chapters, parts = [] }) {
   return cited;
 }
 
-export function coverage({ v1Cited, content }) {
-  const { excludedFacts = new Map() } = content;
-  const cited = citedFacts(content);
+export function coverage({ v1Cited, content, parts }) {
+  const { overview, chapters, excludedFacts = new Map() } = content;
+  const all = citedFacts([overview, ...chapters, ...content.parts]);
+  let cited = all;
+  let previous = v1Cited instanceof Set ? v1Cited : new Set(Object.values(v1Cited).flat());
+  if (parts) {
+    const selected = parts.map((id) => {
+      const part = content.parts.find((entry) => entry.id === id);
+      if (!part) throw new Error(`Unknown part ${JSON.stringify(id)} in history/narrative/parts.json`);
+      return part;
+    });
+    const ids = selected.flatMap((part) => part.chapters);
+    previous = new Set(ids.flatMap((id) => v1Cited[id] ?? []));
+    cited = citedFacts([...selected, ...chapters.filter(({ id }) => ids.includes(id))]);
+  }
   return {
-    dropped: [...v1Cited].filter((id) => !cited.has(id)).sort(),
-    added: [...cited].filter((id) => !v1Cited.has(id)).sort(),
-    excludedCited: [...cited].filter((id) => excludedFacts.has(id)).sort(),
+    dropped: [...previous].filter((id) => !cited.has(id)).sort(),
+    added: [...cited].filter((id) => !previous.has(id)).sort(),
+    excludedCited: [...all].filter((id) => excludedFacts.has(id)).sort(),
   };
 }
 
-function chaptersForParts(parts, selection) {
-  const chapters = new Set();
-  for (const id of selection.split(",")) {
-    const part = parts.find((entry) => entry.id === id);
-    if (!part) throw new Error(`Unknown part ${JSON.stringify(id)} in history/narrative/parts.json`);
-    for (const chapter of part.chapters) chapters.add(chapter);
+// The merged v1 snapshot is a flat list. Recover its section boundaries from
+// the still-frozen v1 chapters, refusing to compare a different baseline.
+function baseline(narrative, sharedDir, factsPath, parts) {
+  const snapshot = JSON.parse(readFileSync(join(narrative, "v1-cited-facts.json"), "utf8"));
+  if (!Array.isArray(snapshot)) return snapshot;
+  if (!parts) return new Set(snapshot);
+  const { overview, chapters } = loadHistory(sharedDir, factsPath);
+  const sections = Object.fromEntries([overview, ...chapters].map((section) =>
+    [section === overview ? "overview" : section.id, [...citedFacts([section])]]));
+  if (!isDeepStrictEqual(new Set(Object.values(sections).flat()), new Set(snapshot))) {
+    throw new Error("v1 chapters differ from v1-cited-facts.json");
   }
-  return chapters;
+  return sections;
 }
 
-function reportRows(ids, facts, chapters) {
-  const rows = [];
-  for (const id of ids) {
+function reportRows(ids, facts) {
+  return ids.map((id) => {
     const fact = facts.get(id);
     if (!fact) throw new Error(`No entry for fact ${id} in docs/history/facts.json`);
-    if (!chapters || chapters.has(fact.chapter)) rows.push(`${id} — ${fact.claim}`);
+    return `${id} — ${fact.claim}`;
+  });
+}
+
+// Keep shared values in every language's comparison, including the block
+// type, timeline year and figure id. Compare note dependencies separately.
+function project(value, lang) {
+  if (Array.isArray(value)) return value.map((item) => project(item, lang));
+  if (!value || typeof value !== "object") return value;
+  const keys = Object.keys(value);
+  if (keys.length && keys.every((key) => LANGS.includes(key))) return value[lang];
+  return Object.fromEntries(keys.map((key) => [key, project(value[key], lang)]));
+}
+
+function claimInputs({ content, facts = content.facts }) {
+  const fields = new Map();
+  const notes = new Map();
+  const owners = new Map(content.parts.flatMap((part) => part.chapters.map((id) => [id, part.id])));
+  function field(name, value) {
+    for (const lang of LANGS) fields.set(`${name} ${lang}`, project(value, lang));
   }
-  return rows;
+  function section(page, label, entry) {
+    const prefix = `${page} ${label}`;
+    const citations = new Map();
+    function prose(name, item) {
+      const key = `${prefix} ${name}`;
+      const image = item.image && content.images.get(item.image);
+      if (image) field(`history/sources images.json image ${item.image}`, image);
+      field(key, [item, image, owners.get(item.chapter)]);
+      const texts = item.items ?? [item.text ?? item.caption ?? item];
+      for (const text of texts) {
+        for (const lang of LANGS) {
+          for (const marker of markers(text[lang] ?? "")) {
+            if (!citations.has(marker)) citations.set(marker, new Set());
+            citations.get(marker).add(`${key} ${lang}`);
+          }
+        }
+      }
+    }
+    for (const key of ["title", "description", "teaser"]) {
+      if (!entry[key]) continue;
+      field(`${prefix} ${key}`, entry[key]);
+      if (page !== "history") field(`history ${label} ${key}`, [page, entry[key]]);
+    }
+    if (entry.intro) prose("intro", entry.intro);
+    for (const [key, location] of Object.entries({
+      blocks: "block", opening: "opening block", bridge: "bridge block", timeline: "timeline",
+    })) {
+      entry[key]?.forEach((item, index) => prose(`${location} ${index}`, item));
+    }
+    for (const [key, note] of Object.entries(entry.notes ?? {})) {
+      const source = content.sources.get(note.source);
+      if (source && citations.has(key)) field(`history/sources sources.json source ${note.source}`, source);
+      notes.set(`${prefix} note ${key}`, {
+        note, source, facts: note.facts.map((id) => facts.get(id)), references: citations.get(key) ?? new Set(),
+      });
+    }
+  }
+  section("history", "overview.json", content.overview);
+  for (const part of content.parts) section(`history/${part.id}`, `parts.json part ${part.id}`, part);
+  for (const chapter of content.chapters) section(`history/${owners.get(chapter.id)}`, `chapter ${chapter.id}`, chapter);
+  return { fields, notes };
+}
+
+export function claimScope(before, after) {
+  const a = claimInputs(before);
+  const b = claimInputs(after);
+  const changed = new Set();
+  for (const key of new Set([...a.fields.keys(), ...b.fields.keys()])) {
+    if (!isDeepStrictEqual(a.fields.get(key), b.fields.get(key))) changed.add(key);
+  }
+  for (const key of new Set([...a.notes.keys(), ...b.notes.keys()])) {
+    const old = a.notes.get(key);
+    const current = b.notes.get(key);
+    if (isDeepStrictEqual(old, current)) continue;
+    for (const lang of LANGS) changed.add(`${key} ${lang}`);
+    for (const note of [old, current]) {
+      for (const line of note?.references ?? []) changed.add(line);
+    }
+  }
+  return [...changed].sort();
+}
+
+function atCommit(root, commit) {
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 ** 2 });
+  const sha = git("rev-parse", "--verify", "--end-of-options", `${commit}^{commit}`).trim();
+  const paths = git("ls-tree", "-r", "--name-only", sha, "--", "history").trim().split("\n");
+  const shared = "history/content";
+  const dir = paths.includes(`${shared}/parts.json`) ? shared : "history/narrative";
+  const read = (file) => JSON.parse(git("show", `${sha}:${file}`));
+  const index = (file) => new Map(read(file).map((row) => [row.id, row]));
+  return { content: {
+    parts: read(`${dir}/parts.json`), overview: read(`${dir}/overview.json`),
+    chapters: paths.filter((path) => path.startsWith(`${dir}/chapters/`) && /\/\d\d-[a-z0-9-]+\.json$/.test(path)).map(read),
+    sources: index(`${shared}/sources.json`), images: index(`${shared}/images.json`),
+    facts: index("docs/history/facts.json"),
+  } };
 }
 
 function main() {
-  const { values } = parseArgs({ options: { parts: { type: "string" } } });
+  const { values } = parseArgs({ options: { "claim-scope": { type: "string" }, parts: { type: "string" } } });
   const root = fileURLToPath(new URL("../", import.meta.url));
-  const narrative = join(root, "history/narrative");
+  const sharedDir = join(root, "history/content");
+  const factsPath = join(root, "docs/history/facts.json");
+  const narrative = existsSync(join(sharedDir, "parts.json")) ? sharedDir : join(root, "history/narrative");
   const chaptersDir = join(narrative, "chapters");
   const noChapters = "No chapters found in history/narrative/chapters";
   if (!existsSync(chaptersDir) || readdirSync(chaptersDir).length === 0) throw new Error(noChapters);
-  const content = loadHistory(narrative, join(root, "docs/history/facts.json"), {
-    sharedDir: join(root, "history/content"),
-  });
+  const content = loadHistory(narrative, factsPath, { sharedDir });
   if (content.chapters.length === 0) throw new Error(noChapters);
   if (content.loadErrors?.length) throw new Error(content.loadErrors.join("\n"));
-
-  const chapters = values.parts === undefined ? undefined : chaptersForParts(content.parts, values.parts);
-  const v1Cited = new Set(JSON.parse(readFileSync(join(narrative, "v1-cited-facts.json"), "utf8")));
-  const { dropped, added, excludedCited } = coverage({ v1Cited, content });
-  const droppedRows = reportRows(dropped, content.facts, chapters);
-  const addedRows = reportRows(added, content.facts, chapters);
+  if (values["claim-scope"] !== undefined) {
+    for (const line of claimScope(atCommit(root, values["claim-scope"]), { content })) console.log(line);
+    return;
+  }
+  const parts = values.parts?.split(",");
+  const v1Cited = baseline(narrative, sharedDir, factsPath, parts);
+  const { dropped, added, excludedCited } = coverage({ v1Cited, content, parts });
+  const droppedRows = reportRows(dropped, content.facts);
+  const addedRows = reportRows(added, content.facts);
   console.log([`Dropped facts (${droppedRows.length})`, ...droppedRows,
     "", `Added facts (${addedRows.length})`, ...addedRows].join("\n"));
   if (excludedCited.length) {

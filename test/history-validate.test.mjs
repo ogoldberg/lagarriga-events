@@ -461,3 +461,24 @@ test("timeline years still need a cited fact when English is skipped", () => {
     "overview.json timeline 0: year 1892 appears in no cited fact",
   ]);
 });
+
+import { citedOpening } from "./history-fixture.mjs";
+
+test("part citations use their own notes and locate errors in the opening and bridge", () => {
+  const content = citedOpening();
+  const part = content.parts[0];
+  assert.deepEqual(validateHistory(content), []);
+  part.opening[0].text = { en: "Missing {b}" };
+  part.bridge.push({ type: "p", text: { en: "Missing {b}" } });
+  assert.deepEqual(validateHistory(content, { langs: ["en"] }), [
+    "parts.json part spring opening block 0 en: unknown note b",
+    "parts.json part spring bridge block 1 en: unknown note b",
+    "parts.json part spring note a: never cited",
+  ]);
+});
+
+test("a part id cannot collide with a chapter id", () => {
+  const content = narrativeFixture();
+  content.parts[0].id = "valley";
+  assert.deepEqual(validateHistory(content), ["parts.json part valley: id is a chapter id"]);
+});
