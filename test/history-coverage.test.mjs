@@ -177,3 +177,113 @@ test("--claim-scope expands a changed part note to its opening and bridge in eve
     "history/spring parts.json part spring " + field + " " + lang)).sort());
   assert.equal(run("--claim-scope", "missing").status, 1);
 });
+
+import * as historyChecks from "../scripts/history-coverage.mjs";
+
+function reportFixture(t) {
+  const { dir, run, narrative } = cliFixture(t);
+  const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
+  const commit = () => {
+    git("add", ".");
+    git("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "snapshot");
+    return git("rev-parse", "HEAD");
+  };
+  const path = join(dir, "docs/history/verification");
+  mkdirSync(path);
+  const render = join(dir, "history/lib/render.mjs");
+  const chapter = join(narrative, "chapters/01-valley.json");
+  git("init", "-q");
+  const base = commit();
+  const write = (file, page, lang, sha = base) => {
+    const report = join(path, file);
+    writeFileSync(report, "Checked at: " + sha + "\nPages: " + page + "\nLanguages: " + lang + "\n");
+    return report;
+  };
+  return { dir, run, narrative, write, base, render, chapter, commit };
+}
+
+test("a late English edit makes the same translated field stale until checked again", (t) => {
+  const { write, chapter, run, commit } = reportFixture(t);
+  const report = write("narrative-spring-ca.md", "history/spring", "ca");
+  const content = JSON.parse(readFileSync(chapter));
+  content.blocks[0].text.en += " Changed.";
+  writeFileSync(chapter, JSON.stringify(content));
+  const sha = commit();
+  const result = run("--stale", report);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "history/spring chapter valley block 0 ca");
+  writeFileSync(report, "\nChecked at: " + sha + "\n", { flag: "a" });
+  const checked = run("--stale", report);
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.equal(checked.stdout, "");
+});
+
+test("wrong, missing and misspelled report headers and failed comparisons never count as fresh", (t) => {
+  const { write, run, narrative, commit } = reportFixture(t);
+  for (const [file, page, lang, problem] of [
+    ["narrative-spring-en.md", "history/taken-back", "en", /history\/spring/],
+    ["narrative-spring-en.md", "history/spring", "es", /Languages/],
+    ["custom.md", "history/sprng", "en", /sprng/],
+    ["custom.md", "history", "de", /de/],
+    ["custom.md", "", "en", /Pages/],
+    ["custom.md", "history", "", /Languages/],
+  ]) {
+    const result = run("--stale", write(file, page, lang));
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, problem);
+    assert.equal(result.stdout, "");
+  }
+  const file = join(narrative, "parts.json");
+  const original = readFileSync(file);
+  writeFileSync(file, "{");
+  const bad = commit();
+  writeFileSync(file, original);
+  for (const sha of [bad, "missing"]) {
+    const result = run("--stale", write("custom.md", "history", "en", sha));
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, "");
+    assert.ok(result.stderr);
+  }
+});
+
+test("report manifest fixes all 21 scopes and detects a missing or misbound report", (t) => {
+  const { run, write } = reportFixture(t);
+  const expected = [];
+  for (const name of ["welcome", "spring", "owners", "resort", "taken-back", "town", "sources"]) {
+    for (const lang of ["en", "ca", "es"]) {
+      const file = "narrative-" + name + "-" + lang + ".md";
+      const page = name === "welcome" ? "history" : "history/" + name;
+      expected.push({ file: "docs/history/verification/" + file, page, lang });
+      write(file, page, lang);
+    }
+  }
+  assert.deepEqual(historyChecks.REQUIRED_REPORTS, expected);
+  const fresh = run("--check-reports");
+  assert.equal(fresh.status, 0, fresh.stderr);
+  assert.equal(fresh.stdout, "");
+  rmSync(write("narrative-sources-ca.md", "history/sources", "ca"));
+  write("narrative-spring-en.md", "history/town", "en");
+  const failed = run("--check-reports");
+  assert.equal(failed.status, 1);
+  assert.match(failed.stdout, /narrative-sources-ca.md.*missing/);
+  assert.match(failed.stdout, /narrative-spring-en.md.*wrong header/);
+  assert.equal(run("--check-reports", "--pages", "history/spring", "--langs", "es").status, 0);
+  assert.equal(run("--check-reports", "--pages", "history/sprng").status, 1);
+});
+
+test("a renderer or untracked page file requires a full refresh even with no prose changes", (t) => {
+  const { dir, render, write, run, base, commit } = reportFixture(t);
+  const report = write("narrative-spring-en.md", "history/spring", "en");
+  writeFileSync(render, "// change");
+  commit();
+  writeFileSync(join(dir, "history/page.css"), "p{}");
+  const changed = run("--output-changes", base);
+  assert.equal(changed.status, 0, changed.stderr);
+  assert.equal(changed.stdout, "history/lib/render.mjs\nhistory/page.css\n");
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: history/lib/render.mjs\nfull refresh: history/page.css\n");
+  const check = run("--check-reports", "--pages", "history/spring", "--langs", "en");
+  assert.equal(check.status, 1);
+  assert.match(check.stdout, /stale, full refresh, history\/lib\/render.mjs/);
+});
