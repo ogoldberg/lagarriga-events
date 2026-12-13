@@ -1,4 +1,4 @@
-Checked at: d8aa5893c1407546096888c648bcab5877ae9357
+Checked at: ebe89eea7fe8fb30927cf133da7c4a8985d35562
 Pages: history/water
 Languages: en
 
@@ -812,3 +812,182 @@ The overview’s red symbol at x = 59.58 lies just inside the green polygon’s 
 At 150 SVG units per 100 m, the two smallest point-to-boundary distances are 11.9469 m and 17.6148 m. The projected coordinates in the verifier note independently give 11.9457 m for the nearest. The overview bar gives 170 units per kilometre. Its 46.47 × 48.28 detail box scales to approximately 410 × 426 inset units. The caption describes mapped containment. Block 15 explicitly leaves ownership and hydraulic interaction unresolved.
 
 The older Pou Calent caution in verification.md concerns a different 1863 record. Block 4 confines the archive claim to the agreement and lawsuit. The current public fountain description in block 43 rests on the separate council reopening notice. The 57°C is a reported outlet value.
+
+## Recheck of the parliamentary reply and extraction records search
+
+Checked at: ebe89eea7fe8fb30927cf133da7c4a8985d35562
+
+An initial reading prompted a clarification in block 16. The reply gave no extraction figures for either spa. A fresh reader checked the following fields since d8aa5893c1407546096888c648bcab5877ae9357. Block numbers start at zero.
+
+```
+history/water parts.json part water block 1 en
+history/water parts.json part water block 16 en
+history/water parts.json part water block 17 en
+history/water parts.json part water block 18 en
+history/water parts.json part water block 19 en
+history/water parts.json part water block 20 en
+history/water parts.json part water block 21 en
+history/water parts.json part water block 22 en
+history/water parts.json part water block 23 en
+history/water parts.json part water block 24 en
+history/water parts.json part water block 25 en
+history/water parts.json part water block 26 en
+history/water parts.json part water block 27 en
+history/water parts.json part water block 28 en
+history/water parts.json part water block 29 en
+history/water parts.json part water block 30 en
+history/water parts.json part water block 31 en
+history/water parts.json part water block 32 en
+history/water parts.json part water block 33 en
+history/water parts.json part water block 34 en
+history/water parts.json part water block 35 en
+history/water parts.json part water block 36 en
+history/water parts.json part water block 37 en
+history/water parts.json part water block 38 en
+history/water parts.json part water block 39 en
+history/water parts.json part water block 40 en
+history/water parts.json part water block 41 en
+history/water parts.json part water block 42 en
+history/water parts.json part water block 43 en
+history/water parts.json part water block 44 en
+history/water parts.json part water block 45 en
+history/water parts.json part water block 46 en
+history/water parts.json part water block 47 en
+history/water parts.json part water block 48 en
+history/water parts.json part water block 49 en
+history/water parts.json part water block 50 en
+history/water parts.json part water block 51 en
+history/water parts.json part water block 52 en
+history/water parts.json part water block 53 en
+history/water parts.json part water block 54 en
+history/water parts.json part water block 55 en
+history/water parts.json part water block 56 en
+history/water parts.json part water block 57 en
+history/water parts.json part water block 58 en
+history/water parts.json part water block 59 en
+history/water parts.json part water block 6 en
+history/water parts.json part water block 60 en
+history/water parts.json part water block 61 en
+history/water parts.json part water block 62 en
+history/water parts.json part water block 63 en
+history/water parts.json part water note aa en
+history/water parts.json part water note ab en
+history/water parts.json part water note ac en
+history/water parts.json part water note an en
+history/water parts.json part water note ap en
+history/water parts.json part water note aq en
+history/water parts.json part water note av en
+history/water parts.json part water note aw en
+history/water parts.json part water note ax en
+history/water parts.json part water note ay en
+history/water parts.json part water note b en
+history/water parts.json part water note bc en
+history/water parts.json part water note bd en
+history/water parts.json part water note be en
+history/water parts.json part water note bf en
+history/water parts.json part water note c en
+history/water parts.json part water note d en
+history/water parts.json part water note e en
+history/water parts.json part water note f en
+history/water parts.json part water note g en
+history/water parts.json part water note h en
+history/water parts.json part water note i en
+history/water parts.json part water note j en
+history/water parts.json part water note k en
+history/water parts.json part water note l en
+history/water parts.json part water note m en
+history/water parts.json part water note n en
+history/water parts.json part water note o en
+history/water parts.json part water note p en
+history/water parts.json part water note q en
+history/water parts.json part water note r en
+history/water parts.json part water note s en
+history/water parts.json part water note t en
+history/water parts.json part water note u en
+history/water parts.json part water note w en
+history/water parts.json part water note x en
+history/water parts.json part water note y en
+history/water parts.json part water note z en
+```
+
+**Verdict CLEAN**
+
+At `ebe89eea7fe8fb30927cf133da7c4a8985d35562`, I checked the 50 English blocks in `changes.txt` (1, 6, 16–63), all 38 listed notes and `ao` in block 6. All 68 calls matched the rendered text, numbers, locators and source links. All 49 facts are verified in the supplied records and match the source ID of their note. The guide links to the essay with its question title and teaser. Neither implies a decision to open baths.
+
+Blocks 16–18 distinguish the reported practice in 2001, current guidance, the blank form and the dated online search. They leave filing, survival of records, actual volumes and limits open. Blocks 42–43 likewise leave commissioning open. No question asserts a water shortage, drainage route, heat recovery, existing subsidy or acquisition.
+
+### Notes and evidence
+
+Block numbers start at zero. Each row quotes the passage for that fact. In paired citations, h covers the motion and access, s the proposer and deeds, n the CUP request, p the membership context, q the register and r the platform. Both searches document overlap and limitations.
+
+| Marker / number | Fact ID | Stated | Citing sentences by block | Supported |
+|---|---|---|---|---|
+| b / 2 | F-valley-caldes-washhouse | yes | **1** In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water.<br>**21** Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.<br>**55** Remember the washhouse in Caldes de Montbui? You can go there for a bath today. | yes |
+| ao / 6 | F-valley-pou-households | yes | **6** In September 1888, 293 heads of household met at the municipal schools to discuss the Pou Calent. | yes |
+| ap / 7 | F-valley-pou-vessels | yes | **6** On 31 December a royal order limited the size of each vessel used at the well to ten litres.<br>**62** Remember the ten-litre limit on the size of a vessel at the Pou Calent? | yes |
+| aq / 8 | F-valley-pou-appeal | yes | **6** In February 1889 the town decided to appeal and pay for it through a levy on residents.<br>**62** In 1889 La Garriga decided that residents would share the cost of the appeal. | yes |
+| be / 17 | F-valley-water-reply-operators | yes | **16** In a written reply to the Parlament de Catalunya in 2001, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga among the operators authorised to draw mineral water. | yes |
+| be / 17 | F-valley-water-reply-reports | yes | **16** It said that every six months operators reported how much water they drew and how high the water stood. The reply gave no extraction figures for either spa. | yes |
+| bc / 18 | F-valley-water-return-interval | yes | **17** Today the Generalitat asks spas to report how much they draw every six months. | yes |
+| bd / 19 | F-valley-water-return-fields | yes | **17** The form asks for meter readings, the volume drawn and the water level in the wells, month by month.<br>**18** How much did each spa draw, and how much was it allowed to take? The blank form tells us neither. | yes |
+| bf / 20 | F-valley-water-returns-search | yes | **18** When we looked online on 13 December 2026, we couldn’t find a completed form for either spa or a series of dated water meter readings for the Pou Calent. | yes |
+| c / 21 | F-valley-caldes-purchase | yes | **22** In 1997 the town council bought a spa, Termas La Salud. With it came the rights to its thermal water.<br>**55** The council says those baths were possible because it bought the rights to the thermal water along with the spa. | yes |
+| c / 21 | F-valley-caldes-public-use | yes | **22** The council says those rights made the public baths at El Safareig possible.<br>**55** The council says those baths were possible because it bought the rights to the thermal water along with the spa. | yes |
+| e / 22 | F-valley-caldes-cost | yes | **23** The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs. | yes |
+| f / 23 | F-valley-caldes-neighbours | yes | **24** When El Safareig turned ten in 2025, Vallès Oriental Televisió reported that more than a third of the bathers came from Caldes itself. | yes |
+| an / 24 | F-valley-caldes-lleo | yes | **25** In 2023, a geologist writing in *Calderí* remembered a stronger stream of water at the Font del Lleó. The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s. | yes |
+| d / 25 | F-valley-caldes-sharing | yes | **26** In May 2026 the council announced an agreement with two spa groups to share the water from a common well. | yes |
+| d / 25 | F-valley-caldes-fountains | yes | **26** Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna. | yes |
+| d / 25 | F-valley-caldes-shortage | yes | **27** What if the flow dwindled? Everyone’s share would shrink in the same proportion. | yes |
+| g / 26 | F-valley-caldes-low-flow | yes | **27** If the flow fell below half the figure in the agreement, any special measures would need the consent of all three. | yes |
+| h / 27 | F-valley-motion-access | yes | **29** On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council.<br>**30** The second proposal asked the council to negotiate temporary access to the spas at a price residents could afford while the deeds were under review. | yes |
+| s / 28 | F-valley-motion-deeds | yes | **29** On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council. It began with a request to examine the original deeds. What rights did the operators have, and what rights did the town have?<br>**30** The second proposal asked the council to negotiate temporary access to the spas at a price residents could afford while the deeds were under review. | yes |
+| w / 29 | F-valley-motion-access-terms | yes | **30** It set no price and left open who would pay. It made no provision for the town to acquire a stake in a spa. | yes |
+| t / 30 | F-valley-motion-fee | yes | **31** Two more questions followed. Should there be a fee for using the water, with meters to measure the flow? | yes |
+| t / 30 | F-valley-motion-allowance | yes | **31** How much water were the operators allowed to use? | yes |
+| i / 31 | F-valley-motion-baths | yes | **32** The fifth called for a study. Could La Garriga open public thermal baths of its own? Where on council land would be the best place for them? | yes |
+| m / 32 | F-valley-motion-heat | yes | **33** The sixth asked for a study of how to harness the heat of the spring water for municipal buildings and other uses. | yes |
+| u / 33 | F-valley-motion-objection | yes | **34** One speaker opposed the motion on the grounds that the proposals went beyond the council’s powers. | yes |
+| u / 33 | F-valley-motion-separate-debate | yes | **34** The same speaker was open to discussing the feasibility studies separately. | yes |
+| x / 34 | F-valley-motion-compensation | yes | **35** In reply, the CUP speaker suggested the council might help cover the cost of residents’ visits. How that would work was still open. | yes |
+| j / 35 | F-valley-motion-caldes | yes | **35** The speaker also pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths. | yes |
+| k / 36 | F-valley-motion-vote | yes | **36** The council voted on all six proposals together. The motion failed by eleven votes to five, with one abstention. There was no separate vote on public baths. | yes |
+| l / 37 | F-valley-motion-discussion | yes | **37** Announcing the result, the chair said the council would still discuss whether to commission feasibility studies. | yes |
+| p / 38 | F-valley-water-vote-2022 | yes | **39** On 26 January 2022, all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.<br>**40** During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. | yes |
+| n / 39 | F-valley-water-access-2022 | yes | **40** During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. | yes |
+| o / 40 | F-valley-water-caldes-2022 | yes | **40** A speaker for the PSC welcomed the idea of public access and mentioned Caldes. | yes |
+| q / 41 | F-valley-water-register-search | yes | **42** On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study.<br>**43** The two sets of records overlap. For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020. A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house. | yes |
+| r / 42 | F-valley-water-platform-search | yes | **42** On 13 December 2026, we searched the available titles and descriptions in Catalonia’s public contract register and procurement platform. We found no record of La Garriga commissioning either study.<br>**43** The two sets of records overlap. A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house. | yes |
+| y / 43 | F-valley-pou-reopening | yes | **45** Back on carrer Banys, La Garriga’s council reopened the Pou Calent public fountain in June 2026 after replacing the pump. | yes |
+| y / 43 | F-valley-pou-hours | yes | **45** The council said the water ran without a break from 9 am to 9 pm every day and could reach 57°C at the spout. | yes |
+| y / 43 | F-valley-pou-temperature | yes | **45** The council said the water ran without a break from 9 am to 9 pm every day and could reach 57°C at the spout. | yes |
+| z / 44 | F-valley-pou-grate | yes | **46** The plans for carrer Banys in 2017 called for cleaning the fountain’s bronze spout and drain grate. | yes |
+| aa / 45 | F-valley-pou-drainage | yes | **46** Where does the water go from there? The plans proposed a combined sewer for the street, but we couldn’t trace the fountain drain in the drawings. | yes |
+| ab / 46 | F-valley-pou-street-washing | yes | **47** During the drought in October 2023, La Garriga resumed washing its streets with water drawn from the Pou Calent well. *El Garric* didn’t say whether anyone collected it after it came through the spout. | yes |
+| ac / 47 | F-valley-caldes-irrigation | yes | **48** In Caldes, they collected surplus hot water from spas and washhouses to irrigate the plots at the Hortes de Baix. | yes |
+| av / 48 | F-valley-baths-cleaning | yes | **52** A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs weekly and lodge up to twenty poor people who came for treatment. | yes |
+| av / 48 | F-valley-baths-lodging | yes | **52** A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs weekly and lodge up to twenty poor people who came for treatment. | yes |
+| aw / 49 | F-valley-baths-free-services | yes | **53** Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to poor patients. | yes |
+| aw / 49 | F-valley-baths-certificates | yes | **53** Patients needed a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters. | yes |
+| ax / 50 | F-valley-baths-attendance | yes | **54** The 1893 season’s attendance figures listed 11 of 711 bathers in La Garriga as poor, and 78 of 2,511 in Caldes de Montbui. The table doesn’t say where they lived or who paid. | yes |
+| ay / 51 | F-valley-water-workshops | yes | **57** In the public workshops for La Garriga’s Agenda 21 plan, one wish kept coming up — that the whole town should benefit more directly from the thermal springs. | yes |
+
+### Fields without notes
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+|---|---|---|---|---|
+| Block 19 (narration) | en | If the water ran low, whose share would shrink? | no assertion | — |
+| Block 20 (h2) | en | The washhouse in Caldes | no assertion | — |
+| Block 28 (h2) | en | A vote in La Garriga | no assertion | — |
+| Block 38 (h2) | en | A different vote | no assertion | — |
+| Block 41 (h2) | en | Did La Garriga commission either study? | no assertion | — |
+| Block 44 (h2) | en | Where does the water go? | no assertion | — |
+| Block 49 (narration) | en | Could La Garriga keep the fountain running and recover enough heat from its water to help warm a nearby public building? And once it cooled, could that same water irrigate vegetable plots here, too? | no assertion | — |
+| Block 50 (h2) | en | Who should pay? | no assertion | — |
+| Block 51 (narration) | en | If a neighbour can’t afford a bath, who should cover the difference? Should the town pay out of taxes, or should the spas offer residents a lower price as a condition of using the water? | no assertion | — |
+| Block 56 (h2) | en | A share for everyone | no assertion | — |
+| Block 58 (narration) | en | Suppose the spas set aside places for residents for a season, at hours people could use. Could they cover the discount themselves and draw no extra water? | no assertion | — |
+| Block 59 (narration) | en | At the end of the season, we could ask who got to go for the first time and who was still left out. Could the spas afford to carry on? | no assertion | — |
+| Block 60 (narration) | en | Before the town bought water rights or the spas themselves, we’d want to know what it could afford each year and how much water the springs could spare in a dry summer. | no assertion | — |
+| Block 61 (narration) | en | What about a neighbour who never goes to the baths? Perhaps their share could be a warm room in a public building, or water for a vegetable plot. And for whoever comes next, a spring that still runs. | no assertion | — |
+| Block 63 (narration) | en | Do the people of La Garriga get a fair share of what the springs give their town today? | no assertion | — |
