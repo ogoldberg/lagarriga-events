@@ -520,6 +520,24 @@ test("readRssPages stops after two consecutive failed pages", async () => {
   assert.match(items.pageError, /500 .*page=3/);
 });
 
+test("readRssPages resets the failure count after a successful page", async () => {
+  const pages = {
+    "https://x.cat/rss/12": page(1, "https://x.cat/rss/12?page=2", "2026-12-20"),
+    "https://x.cat/rss/12?page=2": page(2, "https://x.cat/rss/12?page=3", "2026-12-21"),
+    "https://x.cat/rss/12?page=4": page(4, "https://x.cat/rss/12?page=5", "2026-12-22"),
+    "https://x.cat/rss/12?page=6": page(6, null, "2026-12-23"),
+  };
+  const asked = [];
+  const items = await readRssPages(async (u) => {
+    asked.push(u);
+    if (!pages[u]) throw new Error(`500 ${u}`);
+    return pages[u];
+  }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1", "E2", "E4", "E6"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", ...[2, 3, 4, 5, 6].map(n => `https://x.cat/rss/12?page=${n}`)]);
+  assert.match(items.pageError, /page=5/);
+});
+
 test("readRssPages stops when a failed later page has no numeric page parameter", async () => {
   for (const next of ["https://x.cat/rss/next", "https://x.cat/rss/12?page=next"]) {
     const asked = [];
