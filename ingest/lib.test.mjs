@@ -1011,3 +1011,85 @@ test("parseIcalFeed reads a later feed's TZID=UTC time as UTC after a feed that 
   assert.deepEqual(times("fresh"), ["19:30"]);
   assert.deepEqual(times("warm"), ["19:30"], "a feed's own UTC zone must not remove the built-in alias");
 });
+
+test("townIn picks the town a listing's location ends with, by alias and without accents", async () => {
+  const { townIn } = await import("./lib.mjs");
+  const towns = ["La Garriga", "Granollers", "Les Franqueses del Vallès", "Corró d'Avall:Les Franqueses del Vallès", "Lliçà d'Amunt", "Montseny"];
+  assert.equal(townIn("Casino la Garriga, Passeig 99, La Garriga, Barcelona, Spain", towns), "La Garriga");
+  assert.equal(townIn("Teatre Auditori de Granollers", towns), "Granollers");
+  assert.equal(townIn("Plaça de l'Espolsada, Corró d'Avall", towns), "Les Franqueses del Vallès");
+  assert.equal(townIn("Ateneu L'Aliança, Llica d'Amunt.", towns), "Lliçà d'Amunt");
+  // A town named at the end wins over one named earlier in the venue's name.
+  assert.equal(townIn("Sala Granollers, La Garriga", towns), "La Garriga");
+  // A street or venue named after one of our towns doesn't count when the address ends in another town.
+  assert.equal(townIn("Carrer de Granollers, Mollet del Vallès", towns), null);
+  assert.equal(townIn("Casino, Passeig 99, 08530 La Garriga, Barcelona, Spain", towns), "La Garriga");
+  // Outside the list, or only part of a word.
+  assert.equal(townIn("Museu Abelló, Mollet del Vallès", towns), null);
+  assert.equal(townIn("Granollersa", towns), null);
+  assert.equal(townIn("", towns), null);
+});
+
+test("rssTextDate reads a Catalan date and the time written after it", async () => {
+  const { rssTextDate } = await import("./lib.mjs");
+  assert.deepEqual(rssTextDate("JAZZ\n11 de desembre de 2026 | 20.00h | Casino de Granollers Club de Ritme"),
+    { dateStart: "2026-12-11", timeStart: "20:00", dateEnd: "2026-12-11", timeEnd: null });
+  assert.deepEqual(rssTextDate("Divendres 30 d’octubre de 2026, a les 9:30 h"),
+    { dateStart: "2026-10-30", timeStart: "09:30", dateEnd: "2026-10-30", timeEnd: null });
+  assert.deepEqual(rssTextDate("Dimarts 6 d'octubre 2026"), { dateStart: "2026-10-06", timeStart: null, dateEnd: "2026-10-06", timeEnd: null });
+  assert.equal(rssTextDate("31 de febrer de 2027 | 20.00h"), null);
+  assert.equal(rssTextDate("Concert de Nadal, entrada lliure"), null);
+});
+
+test("parseTextDatedRss takes each post's event date from its text and places it at the venue", async () => {
+  const { parseTextDatedRss } = await import("./lib.mjs");
+  const xml = `<rss><channel>
+    <item><title>JAZZGRANOLLERS ALL STARS</title><link>https://jazzgranollers.com/jazzgranollers-all-stars-3/</link>
+      <pubDate>Mon, 07 Dec 2026 11:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>11 de desembre de 2026 | 20.00h | Casino de Granollers Club de Ritme</p><p>Entrada 10&nbsp;€</p>]]></content:encoded></item>
+    <item><title>Fotos del concert</title><link>https://jazzgranollers.com/fotos/</link><description>Gràcies a tothom!</description></item>
+  </channel></rss>`;
+  const items = parseTextDatedRss(xml, { town: "Granollers", url: "https://jazzgranollers.com/feed/", venue: "Casino de Granollers Club de Ritme" });
+  assert.equal(items.length, 1);
+  assert.deepEqual(items.dropped, { noDate: 1 });
+  const [it] = items;
+  assert.equal(it.title, "JAZZGRANOLLERS ALL STARS");
+  assert.equal(it.url, "https://jazzgranollers.com/jazzgranollers-all-stars-3/");
+  assert.equal(it.town, "Granollers");
+  assert.equal(it.location, "Casino de Granollers Club de Ritme, Granollers");
+  assert.deepEqual(it.dates, [{ dateStart: "2026-12-11", timeStart: "20:00", dateEnd: "2026-12-11", timeEnd: null }]);
+  assert.match(it.feedText, /Entrada 10/);
+});
+
+test("readUnbrowser with towns takes each event's town from its location and drops other towns", async () => {
+  const src = {
+    town: "El 9 Nou agenda", url: "https://agenda.el9nou.cat/valles-oriental", maxPages: 1,
+    towns: ["La Garriga", "Granollers", "Bellavista:Les Franqueses del Vallès"],
+  };
+  let schema;
+  const items = await readUnbrowser(async (endpoint, { options }) => {
+    schema = options.outputSchema;
+    return extracted([
+      { title: "Jam", url: "/e/jam", dateStart: "2026-12-27", location: "Casino, La Garriga" },
+      { title: "Concert", url: "/e/concert", dateStart: "2026-12-20", location: "Sala Bellavista" },
+      { title: "Expo", url: "/e/expo", dateStart: "2026-12-20", location: "Museu Abelló, Mollet del Vallès" },
+      { title: "Fira", url: "/e/fira", dateStart: "2026-12-20" },
+    ]);
+  }, src, unbrowserWindow);
+  assert.deepEqual(items.map(it => [it.title, it.town, it.location]), [
+    ["Jam", "La Garriga", "Casino, La Garriga"],
+    ["Concert", "Les Franqueses del Vallès", "Sala Bellavista, Les Franqueses del Vallès"],
+  ]);
+  assert.deepEqual(items.dropped, { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0, offTown: 2 });
+  assert.match(schema.properties.events.items.properties.location.description, /then the town/);
+});
+
+test("parseIcalFeed resolves description links against the feed's own site", async () => {
+  const { parseIcalFeed } = await import("./lib.mjs");
+  const feed = ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:1", "DTSTART;VALUE=DATE:20261227", "DTEND;VALUE=DATE:20261228",
+    "SUMMARY:Jam", "URL:https://www.bcnswing.org/moguda/jam/2026-12-27/", "LOCATION:Casino la Garriga\\, Passeig 99\\, La Garriga",
+    "DESCRIPTION:<a href=\"/info\">Info</a>", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const [it] = parseIcalFeed(feed, { from: "2026-12-13", to: "2027-01-27", baseUrl: "https://www.bcnswing.org/organitzador/x/?ical=1" });
+  assert.equal(it.location, "Casino la Garriga, Passeig 99, La Garriga");
+  assert.match(it.feedText, /https:\/\/www\.bcnswing\.org\/info/);
+});

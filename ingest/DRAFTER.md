@@ -8,9 +8,14 @@ write in `RUN/reviews/`, never touch the calendar, never edit files outside `RUN
 Read `FORMAT.md` at the repository root first. It is the format every event must follow.
 
 ## What a candidate holds
-- `town`: the town whose agenda listed it. `url`: the event's page on the town-hall site.
+- `town`: the town whose agenda listed it. `url`: the event's page on the town-hall site, or on the
+  venue's or listing's site for those candidates (below).
 - `origin: "gencat"` means the candidate comes from the Generalitat's Agenda Cultural. Its `url`
   is the page on that agenda and its `town` is the municipality of the venue.
+- `origin: "listing"` means the candidate comes from an agenda that collects other organisers'
+  events (a local newspaper or tourism agenda). Its `town` is the town its listing names.
+- No `origin` and a `url` that is not a town hall's: a venue's own agenda or feed (a bar, café,
+  music club, association or festival).
 - `feedTitle`, `feedLocation`, `feedText`: what the agenda feed says.
 - `date`: `{dateStart, timeStart, dateEnd, timeEnd}` from the feed, in La Garriga time. `otherDates`:
   other dates (with the start time, when the feed gives one) the same page is listed on. Each is its
@@ -20,7 +25,15 @@ Read `FORMAT.md` at the repository root first. It is the format every event must
 - `sameDayOnCalendar`: events already on the calendar that day (title, location, source).
 - Submissions only: `revisedOnCalendar`, see "Visitor submissions".
 
-For town-hall and Generalitat candidates, the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
+For candidates from an agenda (town hall, Generalitat, venue or listing), the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
+
+### Venue and listing candidates
+A public event at a privately run place is an event, not an advertisement: a concert, jam session,
+DJ night, talk, book presentation, show, screening, exhibition opening or games afternoon at a bar,
+café, music club, association, cooperative or festival goes on the calendar like a town event.
+Skip with `"permanent": true` a post that is not a dated event someone can go to: menus, offers,
+opening hours, a shop or product, a call for artists, a report on a past event, a workshop series
+sign-up with no public session, or an event for members only.
 
 ## Decide: add or skip
 Skip (`"decision": "skip"`) when any of these hold, with a short `reason`:
@@ -34,8 +47,9 @@ Skip (`"decision": "skip"`) when any of these hold, with a short `reason`:
 
 Skip file: `{"id": "<id>", "decision": "skip", "reason": "...", "permanent": true|false}`
 
-When a Generalitat candidate and a town-hall candidate in `RUN/candidates.json` cover the same event
-and session, prefer the town-hall candidate. Hold the Generalitat candidate with
+When a Generalitat or listing candidate and a town-hall or venue candidate in `RUN/candidates.json`
+cover the same event and session, prefer the town-hall or venue candidate (a town-hall one over a venue
+one). Hold the Generalitat or listing candidate with
 `{"id": "<id>", "decision": "hold", "duplicateOf": "<town-hall candidate id>", "reason": "<why they are the same event>"}`.
 
 ## Add
