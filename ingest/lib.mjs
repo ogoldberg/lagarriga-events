@@ -38,6 +38,10 @@ export function addDays(ymd, n) {
   return d.toISOString().slice(0, 10);
 }
 
+export function inCollectWindow(occ, today, to) {
+  return occ.dateStart <= to && (occ.dateEnd || occ.dateStart) >= today;
+}
+
 export function sha256(s) {
   return createHash("sha256").update(s).digest("hex");
 }
@@ -256,13 +260,18 @@ export function htmlToText(html, baseUrl) {
     .replace(/\n{2,}/g, "\n");
 }
 
-// Key for "same event page": host without www, and the page's numeric id when the
-// last path segment starts with one (the DIBA platform serves one event under
-// several paths, e.g. /21560-mercat... and /actualitat/agenda/21560-mercat...).
+const GENCAT_AGENDA_HOST = "agenda.cultura.gencat.cat";
+
+// Key for "same event page": host without www, and the activity code on the Generalitat
+// agenda or the numeric id at the start of the final path segment on the DIBA platform.
 export function sourceKey(u) {
   const n = normUrl(u);
   try {
     const x = new URL(n);
+    if (x.hostname === GENCAT_AGENDA_HOST) {
+      const activity = x.pathname.match(/^\/[^/]+\/activitat\.html\/([^/]+)(?:\/[^/]+)?\/?$/);
+      if (activity) return `${x.hostname}#${activity[1]}`;
+    }
     const last = x.pathname.split("/").filter(Boolean).pop() || "";
     const id = last.match(/^(\d{3,})-/);
     return id ? `${x.hostname}#${id[1]}` : n;
@@ -374,6 +383,345 @@ const pad = (n) => String(n).padStart(2, "0");
 const ymdOf = (t) => `${t.year}-${pad(t.month)}-${pad(t.day)}`;
 const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
 
+const GENCAT_WEEKDAYS = ["diumenge", "dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte"];
+const GENCAT_MONTHS = ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"];
+const GENCAT_LIST_SEPARATOR = /\s*,\s*|\s+i\s+/i;
+const GENCAT_TIME = /\d{1,2}(?:[.:]\d{2})?/;
+const GENCAT_TIME_LIST = new RegExp(`^(${GENCAT_TIME.source}(?:(?:${GENCAT_LIST_SEPARATOR.source})${GENCAT_TIME.source})*)\\s+h\\b`, "i");
+const GENCAT_DAY_GROUP = new RegExp(
+  `^(?:(${GENCAT_WEEKDAYS.join("|")})\\s+)?(\\d{1,2}(?:(?:${GENCAT_LIST_SEPARATOR.source})\\d{1,2})*)(?!\\d)` +
+  `(?:\\s+(?:de\\s+|d['’])(${GENCAT_MONTHS.join("|")})\\b)?(\\s*:)?`, "i",
+);
+
+function gencatTimes(list) {
+  const times = [];
+  for (const time of list.split(GENCAT_LIST_SEPARATOR)) {
+    const [hour, minute = "00"] = time.split(/[.:]/);
+    if (Number(hour) > 23 || Number(minute) > 59) return null;
+    times.push(`${pad(hour)}:${minute}`);
+  }
+  return times;
+}
+
+// A group omits the year, and sometimes the month too. Its day must resolve uniquely in the span.
+function gencatDay(day, month, start, end) {
+  let date = null;
+  for (let first = `${start.slice(0, 7)}-01`; first <= end; first = `${addDays(first, 32).slice(0, 7)}-01`) {
+    if (month && first.slice(5, 7) !== month) continue;
+    const candidate = `${first.slice(0, 7)}-${pad(day)}`;
+    if (candidate < start || candidate > end || !real(candidate)) continue;
+    if (date) return null;
+    date = candidate;
+  }
+  return date;
+}
+
+const gencatSession = (dateStart, timeStart, dateEnd = dateStart) => ({ dateStart, timeStart, dateEnd, timeEnd: null });
+
+function gencatSessions(horari, start, end) {
+  const sessions = [];
+  let rest = horari;
+  while (rest) {
+    const group = rest.match(GENCAT_DAY_GROUP);
+    if (!group) break;
+    const [, weekday, days, month, colon] = group;
+    const afterGroup = rest.slice(group[0].length).trimStart();
+    const timeList = afterGroup.match(GENCAT_TIME_LIST);
+    if (!month && !colon) {
+      // A time-like note can start with the same numbers as a day group.
+      if (/^h\b/i.test(afterGroup)) break;
+      // Bare day numbers can end the schedule or be followed by another group or a time.
+      if (!weekday && afterGroup && !timeList && !GENCAT_DAY_GROUP.test(afterGroup)) break;
+    }
+    const times = timeList ? gencatTimes(timeList[1]) : [null];
+    if (!times) return [];
+    rest = timeList ? afterGroup.slice(timeList[0].length).trimStart() : afterGroup;
+
+    const dayNumbers = days.split(GENCAT_LIST_SEPARATOR);
+    const monthNumber = month ? pad(GENCAT_MONTHS.indexOf(month.toLowerCase()) + 1) : null;
+    for (const day of dayNumbers) {
+      const date = gencatDay(day, monthNumber, start, end);
+      if (!date) return [];
+      if (weekday && dayNumbers.length === 1 && GENCAT_WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()] !== weekday.toLowerCase()) return [];
+      for (const time of times) sessions.push(gencatSession(date, time));
+    }
+  }
+  return sessions;
+}
+
+export function gencatDates({ data_inici, data_fi, horari }) {
+  const start = data_inici?.slice(0, 10);
+  const end = data_fi?.slice(0, 10);
+  if (!start || !end || !real(start) || !real(end) || start > end) return [];
+  const schedule = (horari || "").trim();
+  const sessions = gencatSessions(schedule, start, end);
+  if (sessions.length >= 2 && sessions.some(d => d.dateStart === start) && sessions.some(d => d.dateStart === end))
+    return sessions.sort((a, b) => (a.dateStart + (a.timeStart || "")).localeCompare(b.dateStart + (b.timeStart || "")));
+
+  if (start === end) {
+    const leading = schedule.match(GENCAT_TIME_LIST);
+    const times = leading && gencatTimes(leading[1]);
+    if (times) return times.sort().map(time => gencatSession(start, time));
+  }
+  return [gencatSession(start, null, end)];
+}
+
+// The open Agenda Cultural dataset lists a row for each venue. Group across all pages before
+// dropping umbrella activities so a code that straddles a page boundary is still detected.
+export async function readGencat(get, src, { from, to }) {
+  const url = new URL(src.url);
+  const limit = 1000;
+  url.searchParams.set("$where", `comarca='${src.comarca}' AND data_fi >= '${from}T00:00:00' AND data_inici <= '${to}T23:59:59'`);
+  url.searchParams.set("$order", "codi");
+  url.searchParams.set("$limit", limit);
+  const rowsByCode = new Map();
+  const items = [];
+  for (let page = 0; page < 5; page++) {
+    url.searchParams.set("$offset", page * limit);
+    let text;
+    try {
+      text = await get(url.href);
+    } catch (err) {
+      if (page === 0) throw err;
+      items.pageError = String(err.message || err);
+      break;
+    }
+    const rows = JSON.parse(text);
+    if (!Array.isArray(rows)) throw new Error("Generalitat agenda response is not a JSON array");
+    for (const row of rows) {
+      if (!rowsByCode.has(row.codi)) rowsByCode.set(row.codi, []);
+      rowsByCode.get(row.codi).push(row);
+    }
+    if (rows.length < limit) break;
+  }
+
+  const dropped = { multiVenue: 0, permanent: 0, nonPresencial: 0, unmappedTown: 0 };
+  for (const [codi, rows] of rowsByCode) {
+    const row = rows[0];
+    const slug = row.municipi?.split("/").at(-1);
+    const town = Object.hasOwn(src.towns, slug) ? src.towns[slug] : null;
+    const reasons = {
+      multiVenue: new Set(rows.map(r => r.espai).filter(Boolean)).size > 1,
+      permanent: row.permanent === "Sí",
+      nonPresencial: !row.modalitat?.includes("Presencial"),
+      unmappedTown: !town,
+    };
+    const matched = Object.keys(reasons).filter(reason => reasons[reason]);
+    if (matched.length) {
+      for (const reason of matched) dropped[reason]++;
+      continue;
+    }
+    items.push({
+      title: row.denominaci,
+      url: `https://${GENCAT_AGENDA_HOST}/ca/activitat.html/${codi}`,
+      town,
+      location: [row.espai, row.adre_a, town].filter(Boolean).join(", "),
+      feedText: [row.subt_tol, row.descripcio, row.horari && `Horari: ${row.horari}`, row.entrades && `Entrades: ${row.entrades}`, row.gratuita && `Gratuïta: ${row.gratuita}`].filter(Boolean).join("\n"),
+      dates: gencatDates(row),
+    });
+  }
+  items.dropped = dropped;
+  return items;
+}
+
+const UNBROWSER_ENDPOINT = "https://api.unbrowser.ai/v1/browse";
+const unbrowserError = error => [error?.code, error?.message].filter(Boolean).join(": ");
+
+export async function unbrowserPost(url, body) {
+  const key = process.env.UNBROWSER_API_KEY;
+  if (!key) throw new Error("UNBROWSER_API_KEY is not set");
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!response.ok) {
+    const text = await response.text().catch(() => "");
+    let reason = text.trim();
+    try { reason = unbrowserError(JSON.parse(text)?.error); } catch { /* The error body may be plain text. */ }
+    throw new Error(`HTTP ${response.status}: ${reason || response.statusText || "Unbrowser request failed"}`);
+  }
+  return response.json();
+}
+
+const unbrowserSchema = (today, withTown = false) => ({
+  type: "object",
+  properties: {
+    events: {
+      type: "array",
+      description: "Every event listed on this agenda page, in page order",
+      items: {
+        type: "object",
+        properties: {
+          title: { type: "string" },
+          url: { type: "string", description: "Link to the event's own page, as written in the page" },
+          dateStart: { type: "string", description: `First day, YYYY-MM-DD (the listing shows upcoming events; today is ${today})` },
+          timeStart: { type: "string", description: "Start time HH:MM in 24h, if shown" },
+          dateEnd: { type: "string", description: "Last day YYYY-MM-DD, if it spans days" },
+          timeEnd: { type: "string", description: "End time HH:MM, if shown" },
+          location: { type: "string", description: withTown ? "Venue or address, then the town, as shown" : "Venue or address, if shown" },
+        },
+        required: ["title", "url", "dateStart"],
+      },
+    },
+  },
+  required: ["events"],
+});
+
+function unbrowserEvents(json) {
+  if (json?.success === false) throw new Error(unbrowserError(json.error) || "Unbrowser returned success: false");
+  const contents = [json?.data?.content, json?.content];
+  for (const content of contents) {
+    if (Array.isArray(content?.extracted?.events)) return content.extracted.events;
+  }
+  const meta = contents.map(content => content?.extractedMeta).find(meta => meta?.reason || meta?.fieldsMissing?.length);
+  const missing = Array.isArray(meta?.fieldsMissing) ? meta.fieldsMissing.join(", ") : meta?.fieldsMissing;
+  const reason = [meta?.reason, missing && `fields missing: ${missing}`].filter(Boolean).join("; ");
+  throw new Error(`Unbrowser response has no extracted.events array${reason ? `: ${reason}` : ""}`);
+}
+
+const unbrowserDate = date => typeof date === "string" && DATE.test(date) && real(date);
+function unbrowserTime(time) {
+  if (typeof time !== "string" || !/^(?:\d{1,2}:|\d{2}\.)\d{2}$/.test(time)) return null;
+  const [hour, minute] = time.split(/[.:]/);
+  return Number(hour) <= 23 && Number(minute) <= 59 ? `${pad(hour)}:${minute}` : null;
+}
+
+// Town of a listing's location: the entry of towns ("Name" or "Alias:Name", as TOWNS in
+// public/index.html) whose name or alias ends the location, compared without accents or case; failing
+// that, the one named last anywhere in it. null when none is named.
+const foldText = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").toLowerCase().trim();
+// When the location is a comma list ("Venue, Street 5, 08400 Town, Barcelona"), only its last part
+// that isn't a province, region, country or bare postcode is read, so a street or venue named after one
+// of our towns doesn't place an event that is in another municipality.
+const PLACE_TAIL = /^(\d{5}|barcelona|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/;
+export function townIn(location, towns) {
+  let loc = foldText(location).replace(/[\s.,;)]+$/, "");
+  if (!loc) return null;
+  if (loc.includes(",")) {
+    const parts = loc.split(",").map(p => p.trim()).filter(Boolean);
+    while (parts.length > 1 && PLACE_TAIL.test(parts.at(-1))) parts.pop();
+    loc = parts.at(-1);
+  }
+  let best = null;
+  for (const entry of towns) {
+    const [alias, name = alias] = String(entry).split(":");
+    const a = foldText(alias);
+    const re = new RegExp(`(^|[^a-z0-9'])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`, "g");
+    let m, at = -1;
+    while ((m = re.exec(loc))) at = m.index + m[1].length;
+    if (at < 0) continue;
+    const end = at + a.length === loc.length;
+    // Prefer a name that ends the location, then the one named last, then the longer name.
+    const rank = [end ? 1 : 0, at, a.length];
+    if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && (rank[1] > best.rank[1] || (rank[1] === best.rank[1] && rank[2] > best.rank[2])))) best = { name, rank };
+  }
+  return best ? best.name : null;
+}
+
+// RSS of a venue's WordPress blog where each post announces one event and gives its date only in
+// the post text, in Catalan ("11 de desembre de 2026 | 20.00h"; pubDate is when it was posted).
+// The first such date in the title, description or content is the event's day; a time written
+// right after it ("20.00h", "a les 18:30 h") is its start. A post with no such date is dropped
+// (items.dropped.noDate). Every event is at src.venue in src.town.
+const RSS_TEXT_DATE = new RegExp(`(\\d{1,2})\\s+d(?:e\\s+|['’]\\s*)(${GENCAT_MONTHS.join("|")})(?:\\s+de)?\\s+(\\d{4})`, "i");
+const RSS_TEXT_TIME = /^[^\d]{0,24}?(\d{1,2})[.:](\d{2})\s*h?/i;
+export function rssTextDate(text) {
+  const m = String(text).match(RSS_TEXT_DATE);
+  if (!m) return null;
+  const month = GENCAT_MONTHS.indexOf(m[2].toLowerCase()) + 1;
+  const dateStart = `${m[3]}-${pad(month)}-${pad(m[1])}`;
+  if (!real(dateStart)) return null;
+  const t = String(text).slice(m.index + m[0].length).match(RSS_TEXT_TIME);
+  const timeStart = t && Number(t[1]) <= 23 && Number(t[2]) <= 59 ? `${pad(t[1])}:${t[2]}` : null;
+  return { dateStart, timeStart, dateEnd: dateStart, timeEnd: null };
+}
+export function parseTextDatedRss(xml, src) {
+  const items = [];
+  const dropped = { noDate: 0 };
+  items.dropped = dropped;
+  const location = [src.venue, src.town].filter(Boolean).join(", ");
+  for (const m of String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const title = tag(it, "title").replace(/\s+/g, " ");
+    const url = fixScheme(tag(it, "link"));
+    const body = htmlToText(`<body>${tag(it, "content:encoded") || tag(it, "description")}</body>`, src.url);
+    const date = rssTextDate(`${title}\n${body}`);
+    if (!date) { dropped.noDate++; continue; }
+    items.push({ title, url, town: src.town, location, feedText: body.slice(0, 2000), dates: [date] });
+  }
+  return items;
+}
+
+// Keep earlier items after a later page fails. Only stop for dates when the entire page's valid
+// events start beyond the window, since an older event may still be ongoing.
+export async function readUnbrowser(post, src, { from, to, today }) {
+  const options = { outputSchema: unbrowserSchema(today, Boolean(src.towns?.length)), extractionMode: "llm", maxChars: src.maxChars ?? 100_000 };
+  const hostOf = url => url.host.replace(/^www\./, "");
+  const host = hostOf(new URL(src.url));
+  const maxPages = src.pageUrl?.includes("{page}") && src.maxPages > 1 ? src.maxPages : 1;
+  const firstPage = src.firstPage ?? 1;
+  const items = [];
+  const towns = Array.isArray(src.towns) && src.towns.length ? src.towns : null;
+  const dropped = { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0, ...(towns ? { offTown: 0 } : {}) };
+  items.dropped = dropped;
+  const seen = new Set();
+  for (let page = 0; page < maxPages; page++) {
+    const pageUrl = page === 0 ? src.url : src.pageUrl.replaceAll("{page}", firstPage + page - 1);
+    let events;
+    try {
+      events = unbrowserEvents(await post(UNBROWSER_ENDPOINT, { url: pageUrl, options }));
+    } catch (err) {
+      const message = `${pageUrl}: ${err?.message || err}`;
+      if (page === 0) throw new Error(message, { cause: err });
+      items.pageError = message;
+      break;
+    }
+    if (!events.length) break;
+
+    let valid = 0;
+    let afterWindow = 0;
+    for (const event of events) {
+      const link = typeof event?.url === "string" ? event.url.trim() : "";
+      if (!link) { dropped.noUrl++; continue; }
+      let url;
+      try { url = new URL(link, pageUrl); } catch { dropped.offHost++; continue; }
+      if (!/^https?:$/.test(url.protocol) || hostOf(url) !== host) { dropped.offHost++; continue; }
+
+      const dateStart = event.dateStart;
+      const dateEnd = (typeof event.dateEnd === "string" && !event.dateEnd.trim() ? dateStart : event.dateEnd) ?? dateStart;
+      if (!unbrowserDate(dateStart) || !unbrowserDate(dateEnd) || dateEnd < dateStart) { dropped.badDate++; continue; }
+
+      const title = typeof event.title === "string" ? event.title.trim().replace(/\s+/g, " ") : "";
+      if (!title) { dropped.noTitle++; continue; }
+      valid++;
+      if (dateStart > to) afterWindow++;
+
+      const timeStart = unbrowserTime(event.timeStart);
+      const timeEnd = unbrowserTime(event.timeEnd);
+      const date = { dateStart, timeStart, dateEnd, timeEnd };
+      if (!inCollectWindow(date, from, to)) continue;
+      const key = `${normUrl(url.href)}|${dateStart}|${timeStart ?? ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const venue = typeof event.location === "string" ? event.location.trim().replace(/\s+/g, " ") : "";
+      // A listing that covers several towns (src.towns) names each event's town in its location;
+      // an event in a town outside that list is dropped.
+      const town = towns ? townIn(venue, towns) : src.town;
+      if (!town) { dropped.offTown++; continue; }
+      const location = venue.endsWith(town) ? venue : [venue, town].filter(Boolean).join(", ");
+      const start = [dateStart, timeStart].filter(Boolean).join(" ");
+      const end = [dateEnd !== dateStart ? dateEnd : null, timeEnd].filter(Boolean).join(" ");
+      const feedText = `Listing: ${title} — ${start}${end ? ` to ${end}` : ""} — ${location}`;
+      items.push({ title, url: url.href, town, location, feedText, dates: [date] });
+    }
+    if (valid && afterWindow === valid) break;
+  }
+  return items;
+}
+
 // iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time: a UTC
 // time, or one in a zone the feed itself defines (withFeedZones), is an instant, shown as the wall time
 // Europe/Madrid has then (Intl, not a VTIMEZONE, so it never depends on a zone another feed left in
@@ -382,7 +730,7 @@ const hmOf = (t) => `${pad(t.hour)}:${pad(t.minute)}`;
 const madridParts = new Intl.DateTimeFormat("en-CA", {
   timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
-export function parseIcalFeed(text, { from, to }) {
+export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.cat/" }) {
   return withFeedZones(text, (comp, feedZones) => {
     const local = (t) => {
       const id = t.zone && t.zone.tzid;
@@ -397,20 +745,16 @@ export function parseIcalFeed(text, { from, to }) {
       const s = local(ev.startDate);
       const e = ev.endDate ? local(ev.endDate) : s;
       const dateStart = s.ymd;
-      if (dateStart < from || dateStart > to) continue;
       // DTEND of an all-day event is the day after the last day.
       const dateEnd = e.isDate ? addDays(e.ymd, -1) : e.ymd;
+      const date = { dateStart, timeStart: s.hm, dateEnd: dateEnd < dateStart ? dateStart : dateEnd, timeEnd: e.hm };
+      if (!inCollectWindow(date, from, to)) continue;
       items.push({
         title: decodeEntities(ev.summary || ""),
         url: fixScheme(ve.getFirstPropertyValue("url") || ""),
-        feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
+        feedText: htmlToText(`<body>${ev.description || ""}</body>`, baseUrl),
         location: decodeEntities(ev.location || ""),
-        dates: [{
-          dateStart,
-          timeStart: s.hm,
-          dateEnd: dateEnd < dateStart ? dateStart : dateEnd,
-          timeEnd: e.hm,
-        }],
+        dates: [date],
       });
     }
     return items;
@@ -518,17 +862,21 @@ export function checkDraft(ev, cand, today) {
     for (const k of ["startTime", "endTime"]) if (!real(ev[k])) p.push(`${k} ${ev[k]} is not a real date and time`);
   if (!p.some((x) => x.includes("startTime") || x.includes("endTime"))) {
     if (ev.allDay ? ev.endTime <= ev.startTime : ev.endTime < ev.startTime) p.push("endTime is before startTime (all-day endTime is the day after the last day)");
+    const d = cand?.date;
+    const sd = ev.startTime.slice(0, 10);
+    const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
     if (cand) {
-      const d = cand.date;
-      const sd = ev.startTime.slice(0, 10);
       if (sd !== d.dateStart) p.push(`start date must be ${d.dateStart}, the date the source publishes`);
       const hasStart = d.timeStart && (submission || (!ev.allDay && d.timeStart !== "00:00"));
       if (hasStart && ev.startTime.slice(11, 16) !== d.timeStart)
         p.push(`start time must be ${d.timeStart}, the time the source provides`);
-      const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
       if (lastDay > d.dateEnd) p.push(`event runs past ${d.dateEnd}, the last date the source publishes`);
     }
-    if (ev.startTime.slice(0, 10) < today) p.push("event starts in the past");
+    if (sd < today) {
+      const ongoing = !submission && sd === d?.dateStart && d.dateEnd >= today;
+      if (!ongoing) p.push("event starts in the past");
+      else if (lastDay < today) p.push("event has already ended");
+    }
   }
   return p;
 }

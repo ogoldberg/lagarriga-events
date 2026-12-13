@@ -8,28 +8,49 @@ write in `RUN/reviews/`, never touch the calendar, never edit files outside `RUN
 Read `FORMAT.md` at the repository root first. It is the format every event must follow.
 
 ## What a candidate holds
-- `town`: the town whose agenda listed it. `url`: the event's page on the town-hall site.
+- `town`: the town whose agenda listed it. `url`: the event's page on the town-hall site, or on the
+  venue's or listing's site for those candidates (below).
+- `origin: "gencat"` means the candidate comes from the Generalitat's Agenda Cultural. Its `url`
+  is the page on that agenda and its `town` is the municipality of the venue.
+- `origin: "listing"` means the candidate comes from an agenda that collects other organisers'
+  events (a local newspaper or tourism agenda). Its `town` is the town its listing names.
+- No `origin` and a `url` that is not a town hall's: a venue's own agenda or feed (a bar, café,
+  music club, association or festival).
 - `feedTitle`, `feedLocation`, `feedText`: what the agenda feed says.
 - `date`: `{dateStart, timeStart, dateEnd, timeEnd}` from the feed, in La Garriga time. `otherDates`:
   other dates (with the start time, when the feed gives one) the same page is listed on. Each is its
   own candidate, including another session the same day; draft only `date`.
+- `ongoing: true` means the feed event is already running.
 - `pageText`: the readable text of the event page, links as `text [url]`. `pageError` if it could not be read.
 - `sameDayOnCalendar`: events already on the calendar that day (title, location, source).
 - Submissions only: `revisedOnCalendar`, see "Visitor submissions".
 
-For town-hall candidates, the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
+For candidates from an agenda (town hall, Generalitat, venue or listing), the feed and the page are your only sources. If you think something is true but neither says it, leave it out.
+
+### Venue and listing candidates
+A public event at a privately run place is an event, not an advertisement: a concert, jam session,
+DJ night, talk, book presentation, show, screening, exhibition opening or games afternoon at a bar,
+café, music club, association, cooperative or festival goes on the calendar like a town event.
+Skip with `"permanent": true` a post that is not a dated event someone can go to: menus, offers,
+opening hours, a shop or product, a call for artists, a report on a past event, a workshop series
+sign-up with no public session, or an event for members only.
 
 ## Decide: add or skip
 Skip (`"decision": "skip"`) when any of these hold, with a short `reason`:
 - Not a public event someone can go to: council or committee meetings, office hours, closures,
   deadlines, registration or grant periods, job offers, notices, election admin. `"permanent": true`.
-- It is already on the calendar: an entry in `sameDayOnCalendar` is the same event (same thing, same
+- It is already on the calendar from any source: an entry in `sameDayOnCalendar` is the same event (same thing, same
   place, possibly under another title or language). Name it in the reason. `"permanent": true`.
   An entry from the same page at another start time is another session, not this one.
 - `pageError` is set and the feed alone does not give a clear title and date. `"permanent": false`.
 - The date or time is unclear or contradicts itself between feed and page. `"permanent": false`.
 
 Skip file: `{"id": "<id>", "decision": "skip", "reason": "...", "permanent": true|false}`
+
+When a Generalitat or listing candidate and a town-hall or venue candidate in `RUN/candidates.json`
+cover the same event and session, prefer the town-hall or venue candidate (a town-hall one over a venue
+one). Hold the Generalitat or listing candidate with
+`{"id": "<id>", "decision": "hold", "duplicateOf": "<town-hall candidate id>", "reason": "<why they are the same event>"}`.
 
 ## Add
 Add file:
@@ -55,6 +76,8 @@ Times (La Garriga time, no offset):
   `endTime` equals `startTime`. Never guess a duration.
 - All-day: `"allDay": true`, `startTime` = `dateStart` as `YYYY-MM-DD`, `endTime` = the day after the last
   day as `YYYY-MM-DD`. Use all-day for exhibitions and fairs running several days (`dateEnd` after `dateStart`).
+- For an ongoing event, draft it as all-day from the published `dateStart` through `dateEnd` inclusive.
+  Describe it as already running and treat its opening or start date as past in the text.
 
 Title: the event's real name, translated naturally into English, Catalan and Spanish. Keep proper
 names (venues, groups, shows with a title) as they are. Sentence case, not ALL CAPS. No dates in the title.
@@ -69,6 +92,8 @@ price; leave out ages and booking when unknown. Plain text, no HTML, no emoji, n
 
 Links: `web: <the candidate url>` always; `tickets: <url>` only for a booking or ticket link on the page;
 `info: <email or phone>` only if the page gives one. Decode any obfuscated email. Nothing else.
+For a Generalitat candidate, use the Agenda Cultural page as `web` in `[links]` and add a `tickets`
+link when that page gives one.
 
 Meta: `source: <the candidate url, exactly>` and `added: <today, the run's date from RUN/candidates.json report.today>`.
 

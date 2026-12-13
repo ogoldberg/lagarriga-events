@@ -79,6 +79,11 @@ label.tog input{width:20px;height:20px;accent-color:var(--pine)}
 details.ev>summary{list-style:none;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:14px 4px 8px;cursor:pointer}
 details.ev>summary::-webkit-details-marker{display:none}
 details.ev>summary:hover{background:var(--card)}
+details.ev>summary,aside summary{position:relative;padding-right:36px}
+details.ev>summary::after,aside summary::after{content:"";position:absolute;right:12px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
+details[open]>summary::after{margin-top:-2px;transform:rotate(-135deg)}
+details.ev>summary:hover::after,aside summary:hover::after{border-color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){details.ev>summary::after,aside summary::after{transition:transform .2s ease,margin-top .2s ease}}
 .t{font:700 20px/1.25 Outfit,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 .t small{display:block;font:400 13px Inter,sans-serif;color:var(--mute)}
 .ttl{font-weight:600;font-size:17px;line-height:1.35}
@@ -101,7 +106,8 @@ aside .quick{padding:10px 0 0}
 aside section{background:var(--card);border-radius:16px;padding:20px;margin-bottom:20px}
 aside h2{font:700 20px/1.2 Outfit,sans-serif;margin:0 0 10px}
 aside details{border-top:1px solid var(--line);padding:10px 0}
-aside summary{cursor:pointer;font-weight:600;font-size:15px;line-height:1.35}
+aside summary{cursor:pointer;font-weight:600;font-size:15px;line-height:1.35;list-style:none}
+aside summary::-webkit-details-marker{display:none}
 aside .when{display:block;font-weight:400;color:var(--mute);font-size:14px}
 aside details p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
 .empty{padding:28px 0;color:var(--mute)}
@@ -245,7 +251,7 @@ const T = {
     submitFailed:"No se ha podido enviar la propuesta. Vuelve a intentarlo en un momento.",submitUnconfigured:"Ahora mismo no se pueden enviar propuestas.",
     subTop:"Suscríbete al calendario",historyLink:"Historia de La Garriga",tagline:"Qué hacer en La Garriga y los pueblos de alrededor",today:"Hoy",tomorrow:"Mañana",weekend:"Este fin de semana",week:"Próximos 7 días",month:"Próximos 30 días",all:"Todo",search:"Buscar actividades y lugares",allTowns:"Todos los pueblos",showClasses:"Mostrar clases semanales",events:n=>n+(n===1?" actividad":" actividades"),allDay:"Todo el día",ongoing:"En marcha ahora y esta temporada",until:"hasta el",weekly:"Clases semanales",addG:"Añadir a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Compartir",shared:"Enlace copiado",every:"Añade todas las fechas",everyIcs:"Apple / Outlook añade todas las fechas",shareLink:"Enlace a esta actividad",map:"Mapa",empty:"No hay nada. Prueba un periodo más largo u otro pueblo.",calTitle:"Todo el calendario",calText:"¿Prefieres la vista de Google? Está aquí abajo. Si te suscribes, las nuevas actividades aparecen solas en tu calendario.",subG:"Suscríbete en Google Calendar",subA:"Suscríbete en Apple u Outlook",copy:"Copiar enlace del calendario",copied:"Copiado",foot:"Un listado de actividades públicas. Las horas son de La Garriga. Los detalles pueden cambiar, así que consulta la página del organizador antes de ir.",loading:"Cargando actividades…",error:"Ahora mismo no se han podido cargar las actividades. El calendario de abajo funciona igualmente.",none:"Ahora mismo no hay nada.",links:{web:"Web",tickets:"Entradas",info:"Información"},preview:d=>"Vista previa hecha con una copia del calendario del "+d+". La web real lee el calendario directamente.",phIframe:"Aquí irá la vista del calendario de Google en la web real."}
 };
-const TOWNS = ["La Garriga","Granollers","Cardedeu","Les Franqueses del Vallès","Corró d'Avall:Les Franqueses del Vallès","Bellavista:Les Franqueses del Vallès","L'Ametlla del Vallès","Figaró-Montmany","Figaró:Figaró-Montmany","Canovelles","Lliçà d'Amunt","Sant Feliu de Codines","Sant Antoni de Vilamajor","Santa Eulàlia de Ronçana","Tagamanent","Fogars de Montclús","Mosqueroles:Fogars de Montclús","Viladrau","Espinelves","Arbúcies","Abrera","L'Hospitalet de Llobregat","Barcelona","Montseny"];
+const TOWNS = ["La Garriga","Granollers","Cardedeu","Les Franqueses del Vallès","Corró d'Avall:Les Franqueses del Vallès","Bellavista:Les Franqueses del Vallès","L'Ametlla del Vallès","Figaró-Montmany","Figaró:Figaró-Montmany","Canovelles","Lliçà d'Amunt","Sant Feliu de Codines","Sant Antoni de Vilamajor","Santa Eulàlia de Ronçana","Tagamanent","Fogars de Montclús","Mosqueroles:Fogars de Montclús","Viladrau","Espinelves","Arbúcies","Abrera","L'Hospitalet de Llobregat","Barcelona","Montseny","Cànoves i Samalús","Bigues i Riells del Fai"];
 const submissionTowns = [...new Set(TOWNS.map(t => t.split(":").at(-1)))];
 const RANGES = ["today","weekend","week","month","all"];
 const store = {get:k=>{try{return localStorage.getItem("lge."+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("lge."+k,v)}catch(e){}}};

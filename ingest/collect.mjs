@@ -1,5 +1,5 @@
-// Step 1 of the daily ingester: read every town-hall agenda in sources.json,
-// keep event occurrences that start in the next WINDOW_DAYS days and are not on
+// Step 1 of the daily ingester: read every agenda in sources.json,
+// keep event occurrences that overlap the window from today through WINDOW_DAYS days ahead and are not on
 // the calendar yet (same source page, day and start time), fetch each one's page,
 // and write the candidates for the drafter.
 //
@@ -21,7 +21,7 @@
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { todayMadrid, addDays, newRunDir, readRssPages, parseIcalFeed, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown } from "./lib.mjs";
+import { todayMadrid, addDays, newRunDir, readRssPages, readGencat, readUnbrowser, unbrowserPost, parseIcalFeed, parseTextDatedRss, townIn, getText, readCalendar, addPageEvidence, sourceKey, sha256, occurrenceKey, isOnCalendar, pruneReceipts, addReceiptsToKnown, inCollectWindow } from "./lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WINDOW_DAYS = 45;
@@ -41,7 +41,17 @@ const to = addDays(today, WINDOW_DAYS);
 const skipsFile = opt("--skips", null);
 
 async function readSource(src) {
-  if (src.type === "ical") return parseIcalFeed(await getText(src.url), { from: today, to });
+  if (src.type === "ical") {
+    const items = parseIcalFeed(await getText(src.url), { from: today, to, baseUrl: src.url });
+    if (!src.locationIncludes?.length) return items;
+    // A feed that also lists events elsewhere (an organiser's calendar): keep those at this town.
+    const kept = items.filter(it => townIn(it.location, src.locationIncludes));
+    kept.dropped = { offTown: items.length - kept.length };
+    return kept;
+  }
+  if (src.type === "rss-text") return parseTextDatedRss(await getText(src.url), src);
+  if (src.type === "gencat") return readGencat(getText, src, { from: today, to });
+  if (src.type === "unbrowser") return readUnbrowser(unbrowserPost, src, { from: today, to, today });
   return readRssPages(getText, src.url, MAX_PAGES);
 }
 
@@ -76,10 +86,11 @@ async function main() {
     }
     row.items = items.length;
     if (items.pageError) row.error = `later page failed: ${items.pageError}`;
+    if (items.dropped) row.dropped = items.dropped;
     for (const it of items) {
       if (!it.url || !it.title) continue;
       for (const d of it.dates) {
-        if (d.dateStart < today || d.dateStart > to) continue;
+        if (!inCollectWindow(d, today, to)) continue;
         const key = occurrenceKey(it.url, d);
         if (seen.has(key)) continue;
         seen.add(key);
@@ -92,12 +103,14 @@ async function main() {
         cands.push({
           id: `${d.dateStart}-${sha256(key).slice(0, 8)}`,
           key,
-          town: src.town,
+          town: it.town || src.town,
+          ...(src.type === "gencat" ? { origin: "gencat" } : src.origin ? { origin: src.origin } : {}),
           url: it.url,
           feedTitle: it.title,
           feedLocation: it.location,
           feedText: it.feedText,
           date: d,
+          ...(d.dateStart < today ? { ongoing: true } : {}),
           otherDates: it.dates.filter((x) => x !== d).map((x) => (x.timeStart ? `${x.dateStart} ${x.timeStart}` : x.dateStart)),
           sameDayOnCalendar: byDay.get(d.dateStart) || [],
         });
