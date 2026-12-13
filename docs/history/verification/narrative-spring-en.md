@@ -444,3 +444,173 @@ history/spring chapter valley block 6 en
 | Valley {p} · 18 | F-valley-geothermal-not-magma | Yes | It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat. |
 
 The sample now has 77 notes, 98 note–fact pairs and 97 distinct facts. The text retains all 81 original facts. No note needed pruning. The only repeated fact across notes is the home delivery of thermal water for washing.
+
+## The fountain, the accounts and the bathers
+
+Checked at: ecc4f9d3f71949a521fc57751e225b758412fc17
+
+A separate source reviewer opened the four original sources and checked each passage in context before drafting. See the [fact ledger](../facts.json) for the passages and the [research notes](../pou-calent-research.md#how-is-caldes-doing) for the distinction between historical costs, a projected budget and a recorded result. The sample now contains 101 distinct facts in 102 note–fact pairs across 81 notes, with no original facts lost. A fresh reader checked the affected fields below.
+
+<details>
+<summary>Fields returned by the freshness check against 52acef1</summary>
+
+```text
+history/spring chapter valley block 11 en
+history/spring chapter valley block 12 en
+history/spring chapter valley block 13 en
+history/spring chapter valley block 14 en
+history/spring chapter valley block 15 en
+history/spring chapter valley block 16 en
+history/spring chapter valley block 17 en
+history/spring chapter valley block 18 en
+history/spring chapter valley block 19 en
+history/spring chapter valley block 20 en
+history/spring chapter valley block 21 en
+history/spring chapter valley block 22 en
+history/spring chapter valley block 23 en
+history/spring chapter valley block 24 en
+history/spring chapter valley block 25 en
+history/spring chapter valley block 26 en
+history/spring chapter valley block 27 en
+history/spring chapter valley block 28 en
+history/spring chapter valley block 29 en
+history/spring chapter valley block 30 en
+history/spring chapter valley note a en
+history/spring chapter valley note aa en
+history/spring chapter valley note ab en
+history/spring chapter valley note ac en
+history/spring chapter valley note ad en
+history/spring chapter valley note ae en
+history/spring chapter valley note af en
+history/spring chapter valley note ag en
+history/spring chapter valley note an en
+history/spring chapter valley note b en
+history/spring chapter valley note c en
+history/spring chapter valley note d en
+history/spring chapter valley note e en
+history/spring chapter valley note f en
+history/spring chapter valley note g en
+history/spring chapter valley note h en
+history/spring chapter valley note i en
+history/spring chapter valley note k en
+history/spring chapter valley note l en
+history/spring chapter valley note m en
+history/spring chapter valley note n en
+history/spring chapter valley note o en
+history/spring chapter valley note p en
+history/spring chapter valley note q en
+history/spring chapter valley note r en
+history/spring chapter valley note s en
+history/spring chapter valley note y en
+history/spring chapter valley note z en
+history/spring parts.json part spring bridge block 1 en
+history/spring parts.json part spring bridge block 2 en
+history/spring parts.json part spring bridge block 3 en
+history/spring parts.json part spring bridge block 4 en
+history/spring parts.json part spring bridge block 5 en
+history/spring parts.json part spring bridge block 6 en
+history/spring parts.json part spring bridge block 7 en
+history/spring parts.json part spring note a en
+history/spring parts.json part spring note b en
+history/spring parts.json part spring note c en
+history/spring parts.json part spring note d en
+history/spring parts.json part spring note e en
+history/spring parts.json part spring note f en
+history/spring parts.json part spring note g en
+history/spring parts.json part spring opening block 0 en
+history/spring parts.json part spring opening block 1 en
+```
+
+</details>
+
+**CLEAN** at `ecc4f9d3f71949a521fc57751e225b758412fc17`. All 64 entries in the list below passed. The 29 blocks include 22 cited paragraphs, five labels and two narration blocks. All 35 affected notes support the text attached to them. All 39 note–fact pairs have a statement in a field using that marker.
+
+I compared the rendered English text, reference positions, targets, source IDs and locators with the supplied JSON. I checked the statements against the corresponding claims, passages and verifier context in `facts.json`. This was a review of the supplied evidence only. Block numbers start at zero. Marker names belong to the part or chapter shown. The same letter in another chapter denotes a separate note.
+
+The two temperatures retain separate attributions. The common origin remains a possibility and the 2006 designation remains a proposal. In bridge 3, “more than a third” conservatively expresses the reported figure of more than 35% of users from Caldes. In bridge 5 the amounts shrink proportionally as the agreed percentages stay fixed. The requirement for unanimity concerns special measures below half the reference flow.
+
+### Statements by marker and fact
+
+| Marker and rendered target | Fact ID | Stated? | Stating sentences in the rendered fields |
+|---|---|---|---|
+| `spring {a}` (spring-n1) | `F-valley-thermal-water-laundry` | Yes | **opening 0** “In La Garriga, you could once have hot spring water brought to your house to do the washing.” **bridge 6** “In La Garriga, you could once have the hot water brought home to do the washing.” |
+| `spring {b}` (spring-n2) | `F-valley-caldes-washhouse` | Yes | **opening 1** “In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water.” **bridge 6** “In Caldes de Montbui, you can still go to the old washhouse for a bath.” |
+| `valley {an}` (valley-n13) | `F-valley-caldes-lleo` | Yes | **valley 11** “Over in Caldes de Montbui, a geologist writing in Calderí in 2023 remembered a stronger stream of water at the Font del Lleó.” **valley 11** “The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s.” |
+| `valley {k}` (valley-n14) | `F-valley-spring-over-60` | Yes | **valley 13** “Back in La Garriga, how hot is the water when it comes out? The Gran Enciclopèdia Catalana says more than 60 °C.” |
+| `valley {l}` (valley-n15) | `F-valley-spring-60-doma` | Yes | **valley 13** “The 2008 archaeological report on la Doma gives the temperature at the placeta as 60 °C.” |
+| `valley {n}` (valley-n16) | `F-valley-water-classification` | Yes | **valley 13** “The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.” |
+| `valley {o}` (valley-n17) | `F-valley-geothermal-forced-convection` | Yes | **valley 14** “To follow the water any further back, we have to leave the square. A geological study in 1988 traced its most likely route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.” |
+| `valley {m}` (valley-n18) | `F-valley-geothermal-little-mixing` | Yes | **valley 15** “For the water to reach the surface at about 60 °C, the study found, very little cold water could mix with it on the way up.” |
+| `valley {p}` (valley-n19) | `F-valley-geothermal-not-magma` | Yes | **valley 15** “It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat.” |
+| `valley {q}` (valley-n20) | `F-valley-common-origin-caldes` | Yes | **valley 16** “The Gran Enciclopèdia Catalana mentions the possibility that the water here and the waters of Caldes de Montbui and Caldes d’Estrac all have the same origin.” **valley 16** “The clue, according to the encyclopaedia, is that all three rise in granite at the same temperature and with the same composition.” |
+| `valley {r}` (valley-n21) | `F-valley-thermal-water-determining` | Yes | **valley 17** “The encyclopaedia singles out the hot water as a decisive influence on La Garriga, perhaps the greatest of all.” |
+| `valley {s}` (valley-n22) | `F-valley-water-shaped-history` | Yes | **valley 17** “The town’s own heritage leaflet says that water in all its forms shaped the town and its history.” |
+| `valley {f}` (valley-n23) | `F-valley-la-riera` | Yes | **valley 19** “Here in La Garriga, the Congost is better known as la riera, a name that catches the way a torrential river’s flow varies through the year.” |
+| `valley {a}` (valley-n24) | `F-valley-municipality-congost-terrace` | Yes | **valley 20** “La Garriga, in the Vallès Oriental, sits on the highest terrace above the river, where the Congost valley meets the beginning of the Vallès plain.” |
+| `valley {b}` (valley-n25) | `F-valley-area-19-72` | Yes | **valley 20** “From the mouth of the gorge in the north down to the gentle slopes of the plain in the south, the municipality covers 19.72 km².” |
+| `valley {c}` (valley-n26) | `F-valley-montseny-meets-valles` | Yes | **valley 20** “In the north, the Palaeozoic rocks of the Montseny meet the Tertiary and Quaternary ground of the Vallès.” |
+| `valley {d}` (valley-n27) | `F-valley-congost-natural-passage` | Yes | **valley 22** “Follow the Congost from north to south through the municipality and you’re following a natural passage between the Plana de Vic and the Vallès.” |
+| `valley {e}` (valley-n28) | `F-valley-congost-torrential` | Yes | **valley 22** “It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn.” |
+| `valley {e}` (valley-n28) | `F-valley-congost-peak-flow` | Yes | **valley 22** “It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn.” |
+| `valley {g}` (valley-n29) | `F-valley-rainfall-600` | Yes | **valley 23** “La Garriga gets about 600 mm of rain a year.” |
+| `valley {h}` (valley-n30) | `F-valley-flood-1994` | Yes | **valley 23** “Heavy downpours in spring and autumn bring floods.” **valley 23** “For La Garriga itself, a local study singled out the flood of autumn 1994 as the worst in recent years at the time of writing.” |
+| `valley {i}` (valley-n31) | `F-valley-flood-1962` | Yes | **valley 23** “Across the river basins of the Vallès, the floods of 1962 killed about 700 people.” |
+| `valley {y}` (valley-n32) | `F-valley-blancafort-mill-13th` | Yes | **valley 25** “The Congost once turned the wheels of several flour mills.” **valley 25** “One of them, the molí de Blancafort, turns up in records as early as the 13th century.” |
+| `valley {z}` (valley-n33) | `F-valley-rec-monar-13th` | Yes | **valley 25** “So does the Rec Monar.” The preceding sentence supplies “turns up in records as early as the 13th century”. |
+| `valley {aa}` (valley-n34) | `F-valley-rec-monar-mills` | Yes | **valley 26** “A rec monar was a channel with one mill after another along it.” **valley 26** “La Garriga’s grew out of the molí de Palau and then the molí de Blancafort, which took its place.” |
+| `valley {ab}` (valley-n35) | `F-valley-rec-monar-weir-figaro` | Yes | **valley 26** “Viquipèdia puts the start of the channel at a weir near the Figaró bridges.” |
+| `valley {ad}` (valley-n36) | `F-valley-otter-absent` | Yes | **valley 28** “From the 1960s on, aquatic predators such as the otter were entirely absent from the Congost.” |
+| `valley {ac}` (valley-n37) | `F-valley-besos-polluted` | Yes | **valley 28** “In the second half of the 20th century the Besòs basin, to which the Congost belongs, earned a reputation as one of the most polluted in the world.” |
+| `valley {ae}` (valley-n38) | `F-valley-consorci-1988` | Yes | **valley 29** “The Consorci per a la Defensa del Besòs was set up in 1988.” |
+| `valley {af}` (valley-n39) | `F-valley-quality-1998` | Yes | **valley 29** “By 1998 the water in the Congost was considerably cleaner.” |
+| `valley {ag}` (valley-n40) | `F-valley-natura-2000` | Yes | **valley 29** “In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network.” |
+| `spring {c}` (spring-n3) | `F-valley-caldes-purchase` | Yes | **bridge 1** “In 1997 the town council bought a spa, Termas La Salud.” **bridge 1** “With it came the rights to its thermal water.” |
+| `spring {c}` (spring-n3) | `F-valley-caldes-public-use` | Yes | **bridge 1** “The council says those rights made the public baths at El Safareig possible.” |
+| `spring {e}` (spring-n4) | `F-valley-caldes-cost` | Yes | **bridge 2** “Once indirect costs were counted, the baths ran at a loss in both 2018 and 2019.” |
+| `spring {f}` (spring-n5) | `F-valley-caldes-neighbours` | Yes | **bridge 3** “When El Safareig turned ten in 2025, Vallès Oriental Televisió reported that more than a third of the bathers came from Caldes itself.” |
+| `spring {d}` (spring-n6) | `F-valley-caldes-sharing` | Yes | **bridge 4** “In May 2026 the council announced an agreement with two spa groups to share the water from a common well.” |
+| `spring {d}` (spring-n6) | `F-valley-caldes-fountains` | Yes | **bridge 4** “Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna.” |
+| `spring {d}` (spring-n6) | `F-valley-caldes-shortage` | Yes | **bridge 5** “What if the flow dwindled? Everyone’s share would shrink in the same proportion.” |
+| `spring {g}` (spring-n7) | `F-valley-caldes-low-flow` | Yes | **bridge 5** “If the flow fell below half the figure in the agreement, any special measures would need the consent of all three.” |
+
+### Uncited English fields
+
+The two teaser placements agree with the part JSON. Both description tags repeat their own text in `data-desc-en`. I also checked the questions in valley 13 and bridge 5 and the invitation to leave the square in valley 14. They introduce the cited material without adding a factual premise.
+
+| Field | Language | Text | Verdict | Asserting words |
+|---|---|---|---|---|
+| spring.html title | en | The spring · History of La Garriga | Pass · Page and series names | None |
+| spring.html h1 | en | The spring | Pass · Part name | None |
+| spring.html teaser, description and data-desc-en | en | Start with a load of washing. Who gets a share of the water? | Pass · Invitation and open question | None |
+| opening 2 narration | en | Keep that washhouse in mind. First, let’s follow the water back through La Garriga. Who had the right to draw it? | Pass · Recall and question about access | None |
+| valley title | en | The valley and its waters | Pass · Chapter name | None |
+| valley 1 h3 | en | A house with hot water | Pass · Subject label | None |
+| valley 7 narration | en | What if you had a well of your own? | Pass · Hypothetical question | None |
+| valley 12 h3 | en | The way up | Pass · Subject label | None |
+| valley 18 h3 | en | La riera | Pass · Subject label | None |
+| valley 21 caption | en | A view over La Garriga | Pass · Subject label | None |
+| valley 24 h3 | en | The mill channel | Pass · Subject label | None |
+| valley 27 h3 | en | The river and the otter | Pass · Subject label | None |
+| valley 30 narration | en | Let’s stay by the river a little longer. Look down at the pebbles. | Pass · Invitation to look, with no claim about the age or origin of the stones | None |
+| before title | en | Before La Garriga | Pass · Chapter name | None |
+| before 0 h3 | en | A handful of stones | Pass · Topic of stones, with no count of finds | None |
+| before 5 h3 | en | Pots at the spring | Pass · Topic of pottery, with no claim of intact vessels | None |
+| before 10 h3 | en | The question of the Roman baths | Pass · Frames a question about baths at the spring | None |
+| before 15 h3 | en | The baths at Can Terrers | Pass · Subject label | None |
+| before 17 caption | en | Remains of the Roman villa of Can Terrers | Pass · Subject label | None |
+| before 30 h3 | en | At Santa Maria del Camí | Pass · Subject label | None |
+| bridge 0 narration | en | What became of the washhouse in Caldes de Montbui? | Pass · Question referring back to the cited washhouse | None |
+| bridge 7 narration | en | And La Garriga itself? Who could call the town theirs? | Pass · Open question about belonging | None |
+| history.html title | en | History of La Garriga | Pass · Series name | None |
+| history.html h1 | en | History of La Garriga | Pass · Series name | None |
+| history.html description and data-desc-en | en | Follow the water through the history of La Garriga. | Pass · Reading invitation | None |
+| history.html guide heading | en | Chapters | Pass · Navigation label | None |
+| history.html guide, part title | en | The spring | Pass · Part name | None |
+| history.html guide, teaser | en | Start with a load of washing. Who gets a share of the water? | Pass · Invitation and open question | None |
+| history.html guide, valley title | en | The valley and its waters | Pass · Chapter name | None |
+| history.html guide, before title | en | Before La Garriga | Pass · Chapter name | None |
+| history.html guide, part 2 | en | Who owns the town | Pass · Navigation title | None |
+| history.html guide, part 3 | en | The resort | Pass · Navigation title | None |
+| history.html guide, part 4 | en | Taken back | Pass · Navigation title | None |
+| history.html guide, part 5 | en | The town that stayed | Pass · Navigation title | None |
+| history.html timeline heading | en | The long view | Pass · Topic label | None |
