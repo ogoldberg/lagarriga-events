@@ -118,5 +118,80 @@
   "reason": "Same event as the calendar entry 'Woodland Animals for the Christmas Table' (taller-de-nadal-animalons-del-bosc...): same library, day, 17:30, ages 5+, same registration date.",
   "title": "Hora del conte: Animalons del bosc a la taula de Nadal",
   "at": "2026-12-12"
+ },
+ "https://montseny.cat/actualitat/agenda/calendari-de-fires-i-festes-2026-a-montseny.html|2026-02-03": {
+  "reason": "A yearly calendar of fairs and festivals, not a single event; the page gives no event, place or time.",
+  "title": "Calendari de Fires i Festes 2026 a Montseny",
+  "at": "2026-12-13"
+ },
+ "https://ser.cat/actualitat/agenda/inscripcions-al-concurs-illuminem-santa-eulalia.html|2026-11-23": {
+  "reason": "Registration period for a contest (23 Nov to 19 Dec), not an event someone can attend.",
+  "title": "Inscripcions al concurs \"Il·luminem Santa Eulàlia\"",
+  "at": "2026-12-13"
+ },
+ "https://participa.savilamajor.cat/pressupostos-participatius|2026-11-30": {
+  "reason": "Online/ballot voting period for the participatory budget, not a public event to attend (election/consultation admin).",
+  "title": "Votació Pressupostos Participatius 2026",
+  "at": "2026-12-13"
+ },
+ "https://ser.cat/actualitat/agenda/campanya-santa-eulalia-sho-val.html|2026-12-01": {
+  "reason": "Local shopping raffle campaign (Dec 1 to Jan 6) with no venue or session to attend; the page gives no event details.",
+  "title": "Campanya \"Santa Eulàlia s'ho val\"",
+  "at": "2026-12-13"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/concert-de-nadal.html|2026-12-13|17:00": {
+  "reason": "Same event already on the calendar: \"Christmas concert for older residents\" at Teatre Auditori de Bellavista, same day (source .../concert-de-nadal-per-a-la-gent-gran.html).",
+  "title": "Concert de Nadal",
+  "at": "2026-12-13"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/conferencia-manuel-de-falla-150-anys-del-seu-naixement.html|2026-12-15|18:30": {
+  "reason": "Already on the calendar: \"Manuel de Falla: 150th Birth Anniversary — Joan Vives\" at Teatre de la Garriga, El Patronat, same day (source lagarriga.cat/actualitat/agenda/conferencia-manuel-de-falla-150-anys-del-seu-naixement).",
+  "title": "Conferència: Manuel de Falla, 150 anys del seu naixement",
+  "at": "2026-12-13"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/inscripcio-als-cursos-de-catala-del-cpnl.html|2026-12-16|09:00": {
+  "reason": "Registration period for CPNL Catalan courses (16-21 Dec), not an event to attend.",
+  "title": "Inscripció als cursos de català del CPNL",
+  "at": "2026-12-13"
+ },
+ "montseny.cat#6359|2026-12-16|09:00": {
+  "reason": "CaixaBank mobile bank service stop in Montseny, a service rather than a public event.",
+  "title": "Servei Banca Mòbil : Caixabank",
+  "at": "2026-12-13"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/dones-i-esport-esport-i-maduresa.html|2026-12-16|18:00": {
+  "reason": "Already on the calendar: 'Women & Sport — sport and maturity' at Biblioteca Municipal de Bellavista, Les Franqueses del Vallès, same day (source lesfranqueses.cat news page).",
+  "title": "Dones i Esport: Esport i maduresa",
+  "at": "2026-12-13"
+ },
+ "https://ser.cat/actualitat/agenda/horari-ajuntament.html|2026-12-17": {
+  "reason": "Town hall early closing notice (closes at 13 h), not a public event.",
+  "title": "Horari Ajuntament",
+  "at": "2026-12-13"
+ },
+ "montseny.cat#6339|2026-12-17|09:30": {
+  "reason": "Mobile Generalitat citizen service office (administrative procedures), office-hours type service, not an event.",
+  "title": "OAC mòbil",
+  "at": "2026-12-13"
+ },
+ "lesfranqueses.cat#20246|2026-12-17|17:30": {
+  "reason": "Already on the calendar: 'Make a Mini Wooden Tió' at Biblioteca Municipal de Corró d'Avall, same day, from source lesfranqueses.cat/.../taller-de-nadal-fem-un-mini-tio-de-fusta.html.",
+  "title": "Taller de Nadal: Fem un mini tió de fusta!",
+  "at": "2026-12-13"
+ },
+ "https://santfeliudecodines.cat/actualitat/agenda/trobada-del-grup-de-suport-al-dol-duplicat.html|2026-12-17|19:00": {
+  "reason": "Page says anyone who wants to join must first contact the organiser, so it is not open to the public; also a recurring group with no confirmation of this date.",
+  "title": "Trobada del Grup de suport al dol",
+  "at": "2026-12-13"
+ },
+ "lagarriga.cat#21558|2026-12-19|10:00": {
+  "reason": "Same event as 'Christmas at Home Market | Mercat Nadal a Casa' already on the calendar for 2026-12-19 at Espai Cultural Can Luna (source lagarriga.cat/actualitat/agenda/21489-nadal-a-casa).",
+  "title": "Nadal a casa",
+  "at": "2026-12-13"
+ },
+ "https://cardedeu.cat/actualitat/agenda/teatre-els-pastorets-gc-de-la-parroquia-de-santa-maria-de-cardedeu.html|2026-12-19|17:00": {
+  "reason": "Already on the calendar: \"The Shepherds’ Play of Cardedeu — Els Pastorets (19 Dec)\" at Teatre Auditori Cardedeu, same day (source teatreauditoricardedeu.cat Pastorets page, linked from this page).",
+  "title": "TEATRE: ELS PASTORETS. G.C. DE LA PARRÒQUIA DE SANTA MARIA DE CARDEDEU",
+  "at": "2026-12-13"
  }
 }
