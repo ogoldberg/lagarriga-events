@@ -71,6 +71,34 @@ The right to draw water from a public well could coexist with limits on the quan
 
 The [council’s 9 June 2026 account of the reopening](https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar) reports a replacement pump and pipes, tests to check the effect on flow and daily fountain hours of 9 am to 9 pm. The 24-hour calculation above is hypothetical. The announcement gives no sustainable yield for a bath. Seek the test reports, pumping hours, and simultaneous measurements of levels, flows and temperatures in neighbouring wells over time. Compare these with the volumes used by households, public facilities and spas. A physical reason for limiting withdrawals leaves a separate historical question open. Whose supply was protected when demand grew?
 
+## Where does the fountain water go?
+
+**The trail ends at the grate.** The [February 2017 Carrer Banys project, item IPOCA001, PDF p. 68](https://www.lagarriga.cat/media/repository/documents/temes/via-publica/projectes/1502170119_projectecomplet-carrerbanys-lagarriga.pdf#page=68) budgets for cleaning both the bronze spout and its drain grate. [Page 6](https://www.lagarriga.cat/media/repository/documents/temes/via-publica/projectes/1502170119_projectecomplet-carrerbanys-lagarriga.pdf#page=6) specifies a combined sewer for the street and calls for a recorded inspection on completion. I could not identify a connection specific to the fountain in the [drainage drawings, pp. 348–350](https://www.lagarriga.cat/media/repository/documents/temes/via-publica/projectes/1502170119_projectecomplet-carrerbanys-lagarriga.pdf#page=348). The sewer is a plausible destination for uncollected water. The drawings alone cannot establish where the water goes today or whether any is reused.
+
+**Two interruptions.** [El Garric, May 2018, p. 10](https://www.lagarriga.cat/media/repository/elgarric/2018/el_garric_168_maig2018_lagarriga.pdf#page=10) dates the recovery of thermal water after a thirty-year gap to August 2017 and describes later opening tests. [El 9 Nou](https://el9nou.cat/valles-oriental/actualitat/societat/el-pou-calent-de-la-garriga-torna-a-brollar-despres-de-dos-anys/) reports a two-year interruption before the June 2026 reopening. The [council](https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar) says faster pumping reduces cooling on the way up, allowing the water to reach 57 °C at the spout. It gives no reason for the uninterrupted twelve-hour schedule and no measured flow through the spout. The well extraction figure above cannot substitute for that measurement.
+
+**A second use for the well.** In October 2023 La Garriga began using non-potable water drawn from the Pou Calent to wash streets during the drought. [El Garric, November–December 2023, p. 15](https://www.lagarriga.cat/media/repository/elgarric/2023/El_Garric_212_novembre_desembre23_laGarriga.pdf#page=15) anticipated about 1,000 litres a week. It does not say the vehicle collected water from the fountain drain or whether the practice continues. In Caldes de Montbui the council [documented a second use for surplus water in 2015](https://www.caldesdemontbui.cat/actualitat/noticies/2015-07-03--els-regants-de-les-hortes-de-baix-estrenen-un-nou-sistema-de-reg-basat-en-la-tradicio-i-en-laigua-termal.html). Its Hortes de Baix irrigation project collected excess water from spas and washhouses and stored thermal water and rainwater for growers.
+
+**Could the heat serve a nearby building?** The [2018 motion, clause six](https://media.seu-e.cat/acteca/808850006/2018/902999ae-b0c4-45ca-81ee-1adc9161a5f2/180627%20po.pdf#page=52) sought a wider municipal geothermal study. The council rejected all six measures in one vote. I found no study specific to the fountain drain in the records reviewed below. To assess a [heat exchanger](https://www.energy.gov/hgeo/geothermal/geothermal-direct-use), measure the unused flow and temperature before mixing, then compare them with nearby heat demand during opening hours. For scale only, cooling a hypothetical 1 litre per minute by 20 °C would release about 1.4 kW of heat, or 16.7 kWh over twelve hours before losses. This assumes roughly 1 kg per litre and [4.184 kJ per kg per °C](https://gchem.cm.utexas.edu/data/section2.php?target=heat-capacities.php), giving 4.184 × 20 ÷ 60 kW. Both the flow and the temperature drop are illustrative.
+
+**Unsent inquiry.** The [June](https://www.lagarriga.cat/media/repository/documents/informacio-oficial/Relacio_de_decrets/2026/Relacio_resolucions_de_11-06-26_a_21-07-26.pdf#page=2) and [October](https://www.lagarriga.cat/media/repository/documents/informacio-oficial/Relacio_de_decrets/2026/Relacio_de_resolucions_d_alcaldia_entre_el_05-10-2026_i_el_08-11-2026.pdf#page=3) maintenance entries point to file 6964/2026. Address to the [municipal contact office](https://lagarriga.cat/altres-continguts/contactar) for Via Pública.
+
+Assumpte — On va a parar l’aigua de la font del Pou Calent?
+
+Bon dia,
+
+Estic documentant per a Agenda La Garriga els usos de l’aigua termal. Us agrairia que féssiu arribar aquesta consulta a l’àrea de Via Pública.
+
+Quan ningú no recull l’aigua que raja pel broc del Pou Calent, on va a parar un cop travessa la reixeta? Va al clavegueram, es recull per a algun altre ús o es recircula? L’aigua que es feia servir per a la neteja viària l’octubre de 2023 es captava directament del pou o es recollia després de passar per la font?
+
+Us agrairia també, si en disposeu, els documents o extractes que indiquin el cabal mesurat al broc, el volum diari, la temperatura al desguàs, el motiu pel qual la font raja sense interrupció de 9 a 21 h i si s’ha estudiat aprofitar la calor de l’aigua abans d’abocar-la.
+
+Per si facilita la cerca, he trobat la partida IPOCA001 del projecte del carrer Banys (2016_53) i l’expedient de manteniment 6964/2026. Per confirmar el destí de l’aigua n’hi ha prou amb una descripció o un extracte de la documentació d’obra acabada.
+
+Moltes gràcies per l’ajuda,
+
+Agenda La Garriga
+
 ## Could a town secure a share for public baths?
 
 A nearby example comes from Caldes de Montbui. In 1997 the council [bought Termas La Salud and its thermal water rights](https://www.caldesdemontbui.cat/actualitat/noticies/on-i-quan-va-existir-lantic-balneari-termes-la-salud.html). The council credits those rights with making [El Safareig](https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html) possible. The public baths occupy a former washhouse. The town’s [municipal services company](https://www.caldesdemontbui.cat/actualitat/noticies/gmssa-ara-es-serveis-municipals.html) took on their management in 2015.
