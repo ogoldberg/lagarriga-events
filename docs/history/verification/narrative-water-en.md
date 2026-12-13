@@ -1,4 +1,4 @@
-Checked at: 3b7fc0b0be2df4c2dd646a5b7a97fb2f4eb1757d
+Checked at: a693efe6f8e49636c5d0307d63a645bf50a9f868
 Pages: history/water
 Languages: en
 
@@ -246,3 +246,19 @@ Numbers in brackets are zero-based block indices. Sentences with joint reference
 “A different vote” labels the membership vote. The question about commissioning refers back to the two requested studies and leaves their status open. The final question invites the reader to choose how public money might be spent. It does not claim the town paid for visits or acquired rights.
 
 The written second proposal leaves the payer open. The separate reply raises possible municipal help without a commitment. The 2018 result applies to all six proposals together, and the 2022 vote concerns membership and statutes. The negative search result is limited to the records searched, with explicit coverage gaps. No unsupported claim or unused fact found.
+
+## Recheck of the closing questions on ownership
+
+Checked at: a693efe6f8e49636c5d0307d63a645bf50a9f868
+
+A fresh reader checked both changes since `3b7fc0b0be2df4c2dd646a5b7a97fb2f4eb1757d` in the rendered essay. The questions invite readers to imagine choices. They make no claim about the feasibility of an acquisition, what the council proposed or what ownership would achieve. No markers changed.
+
+```
+history/water parts.json part water block 32 en
+history/water parts.json part water block 33 en
+```
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+| --- | --- | --- | --- | --- |
+| water block 32 (narration) | en | If La Garriga were to spend public money, what should it buy? A cheaper bath for residents? A lasting right to the water? Or a stake in the spas themselves? | no assertion | None |
+| water block 33 (narration) | en | And what might La Garriga look like if the town owned both? | no assertion | None |
