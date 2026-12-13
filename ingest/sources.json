@@ -21,6 +21,7 @@
     { "town": "Cardedeu", "type": "unbrowser", "url": "https://tarambana.cat/tarambana_que-ha-passat/" },
     { "town": "La Garriga", "type": "unbrowser", "url": "https://bandit.tickets/artista/festival-silenci-la-garriga" },
     { "town": "Granollers", "type": "unbrowser", "url": "https://www.elmirallet.cat/agenda" },
+    { "town": "Granollers", "type": "unbrowser", "url": "https://site.fourvenues.com/en/radikal/events" },
     { "town": "La Garriga", "type": "unbrowser", "origin": "listing", "url": "https://visitalagarriga.cat/ca/agenda-amb-filtres", "pageUrl": "https://visitalagarriga.cat/ca/agenda-amb-filtres?page={page}", "firstPage": 1, "maxPages": 2 },
     { "town": "El 9 Nou agenda", "type": "unbrowser", "origin": "listing", "url": "https://agenda.el9nou.cat/valles-oriental", "pageUrl": "https://agenda.el9nou.cat/valles-oriental?page={page}", "firstPage": 2, "maxPages": 6, "towns": ["La Garriga", "Granollers", "Cardedeu", "Les Franqueses del Vallès", "Corró d'Avall:Les Franqueses del Vallès", "Bellavista:Les Franqueses del Vallès", "L'Ametlla del Vallès", "Figaró-Montmany", "Figaró:Figaró-Montmany", "Canovelles", "Lliçà d'Amunt", "Sant Feliu de Codines", "Sant Antoni de Vilamajor", "Santa Eulàlia de Ronçana", "Tagamanent", "Fogars de Montclús", "Mosqueroles:Fogars de Montclús", "Montseny", "Cànoves i Samalús", "Bigues i Riells del Fai"] },
     {
