@@ -78,5 +78,45 @@
     "url": "https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "spring-caldes-flow",
+    "title": "La fi de l’aigua termal a Caldes?",
+    "author": null,
+    "publisher": "Calderí",
+    "year": 2023,
+    "url": "https://www.calderi.cat/2023/04/la-fi-de-laigua-termal-a-caldes/",
+    "lang": "ca",
+    "kind": "press"
+  },
+  {
+    "id": "spring-caldes-accounts",
+    "title": "Gestió Municipal de Serveis, S.A. · Informe complementari de l’exercici 2021",
+    "author": "Uniaudit Oliver Camps, SL",
+    "publisher": "Gestió Municipal de Serveis, S.A.",
+    "year": 2023,
+    "url": "https://serveisdecaldes.cat/wp-content/uploads/2024/11/INFORME-2021.pdf",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "spring-caldes-local",
+    "title": "El Safareig Termal de Caldes ha registrat més de 125.000 en els primers 10 anys de vida",
+    "author": null,
+    "publisher": "Vallès Oriental Televisió",
+    "year": 2025,
+    "url": "https://votv.cat/el-safreig-termal-de-caldes-ha-registrat-mes-de-125-000-en-els-primers-10-anys-de-vida/",
+    "lang": "ca",
+    "kind": "press"
+  },
+  {
+    "id": "spring-caldes-terms",
+    "title": "Acords del ple ordinari del 29 d’octubre de 2026",
+    "author": null,
+    "publisher": "Ajuntament de Caldes de Montbui",
+    "year": 2026,
+    "url": "https://www.caldesdemontbui.cat/media/repository/2026/OCTUBRE/ACORDS_DEL_PLE_291026.pdf",
+    "lang": "ca",
+    "kind": "official"
   }
 ]

@@ -430,6 +430,15 @@
       "locator": {
         "en": "PDF p. 19, left column, first order under Reales órdenes"
       }
+    },
+    "an": {
+      "source": "spring-caldes-flow",
+      "facts": [
+        "F-valley-caldes-lleo"
+      ],
+      "locator": {
+        "en": "Repàs sobre el consum d’aigua termal, paragraphs 2–3"
+      }
     }
   },
   "blocks": [
@@ -509,6 +518,12 @@
       }
     },
     {
+      "type": "p",
+      "text": {
+        "en": "Over in Caldes de Montbui, a geologist writing in *Calderí* in 2023 remembered a stronger stream of water at the Font del Lleó.{an} The flow at the fountain, the geologist wrote, had fallen sharply in the 1980s.{an}"
+      }
+    },
+    {
       "type": "h3",
       "label": true,
       "text": {
@@ -520,7 +535,7 @@
     {
       "type": "p",
       "text": {
-        "en": "How hot is it when it comes out? The *Gran Enciclopèdia Catalana* says more than 60 °C.{k} The 2008 archaeological report on la Doma gives the temperature at the placeta as 60 °C.{l} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n}"
+        "en": "Back in La Garriga, how hot is the water when it comes out? The *Gran Enciclopèdia Catalana* says more than 60 °C.{k} The 2008 archaeological report on la Doma gives the temperature at the placeta as 60 °C.{l} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n}"
       }
     },
     {
