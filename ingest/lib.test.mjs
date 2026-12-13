@@ -481,12 +481,57 @@ test("readRssPages follows next links past a page of past events, onto the start
 });
 
 test("readRssPages keeps earlier pages when a later one fails, and stops at the page limit", async () => {
-  const items = await readRssPages(async (u) => { if (u.endsWith("page=2")) throw new Error("boom"); return page(1, "https://x.cat/rss/12?page=2", "2026-12-20"); }, "https://x.cat/rss/12", 8);
+  const asked = [];
+  const items = await readRssPages(async (u) => { asked.push(u); if (u.endsWith("page=2")) throw new Error("boom"); return page(1, "https://x.cat/rss/12?page=2", "2026-12-20"); }, "https://x.cat/rss/12", 2);
   assert.equal(items.length, 1);
   assert.match(items.pageError, /boom/);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", "https://x.cat/rss/12?page=2"]);
   let n = 0;
   const capped = await readRssPages(async () => page(++n, `https://x.cat/rss/12?page=${n + 1}`, "2026-12-20"), "https://x.cat/rss/12", 3);
   assert.equal(capped.length, 3);
+});
+
+test("readRssPages skips a failed page=3 and keeps items from page=4", async () => {
+  const pages = {
+    "https://x.cat/rss/12": page(1, "https://x.cat/rss/12?lang=ca&page=2", "2026-12-20"),
+    "https://x.cat/rss/12?lang=ca&page=2": page(2, "https://x.cat/rss/12?lang=ca&page=3", "2026-12-21"),
+    "https://x.cat/rss/12?lang=ca&page=4": page(4, null, "2026-12-22"),
+  };
+  const asked = [];
+  const items = await readRssPages(async (u) => {
+    asked.push(u);
+    if (!pages[u]) throw new Error(`500 ${u}`);
+    return pages[u];
+  }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1", "E2", "E4"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", ...[2, 3, 4].map(n => `https://x.cat/rss/12?lang=ca&page=${n}`)]);
+  assert.match(items.pageError, /500 .*page=3/);
+});
+
+test("readRssPages stops after two consecutive failed pages", async () => {
+  const asked = [];
+  const items = await readRssPages(async (u) => {
+    asked.push(u);
+    if (u.includes("?")) throw new Error(`500 ${u}`);
+    return page(1, "https://x.cat/rss/12?page=2", "2026-12-20");
+  }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", "https://x.cat/rss/12?page=2", "https://x.cat/rss/12?page=3"]);
+  assert.match(items.pageError, /500 .*page=3/);
+});
+
+test("readRssPages stops when a failed later page has no numeric page parameter", async () => {
+  for (const next of ["https://x.cat/rss/next", "https://x.cat/rss/12?page=next"]) {
+    const asked = [];
+    const items = await readRssPages(async (u) => {
+      asked.push(u);
+      if (u === next) throw new Error("boom");
+      return page(1, next, "2026-12-20");
+    }, "https://x.cat/rss/12", 8);
+    assert.deepEqual(items.map((i) => i.title), ["E1"]);
+    assert.deepEqual(asked, ["https://x.cat/rss/12", next]);
+    assert.match(items.pageError, /boom/);
+  }
 });
 
 test("addDays crosses month ends", () => {
