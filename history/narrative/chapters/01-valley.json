@@ -372,6 +372,54 @@
         "ca": "PDF p. 1",
         "es": "PDF p. 1"
       }
+    },
+    "ah": {
+      "source": "spring-access",
+      "facts": [
+        "F-valley-access-passage",
+        "F-valley-access-move"
+      ],
+      "locator": {
+        "en": "Last two paragraphs"
+      }
+    },
+    "ai": {
+      "source": "spring-archive",
+      "facts": [
+        "F-valley-pou-files"
+      ],
+      "locator": {
+        "en": "Pou Calent entries"
+      }
+    },
+    "aj": {
+      "source": "spring-panels",
+      "facts": [
+        "F-valley-spa-pressure"
+      ],
+      "locator": {
+        "en": "Spa businesses, panel 2"
+      }
+    },
+    "ak": {
+      "source": "spring-panels",
+      "facts": [
+        "F-valley-wells-loss"
+      ],
+      "locator": {
+        "en": "El negoci per davant de les persones, panel 3"
+      }
+    },
+    "al": {
+      "source": "spring-memory",
+      "facts": [
+        "F-valley-more-wells",
+        "F-valley-water-heating",
+        "F-valley-warm-water"
+      ],
+      "locator": {
+        "en": "Closing exchange on wells and heating"
+      }
     }
   },
   "blocks": [
@@ -403,7 +451,31 @@
     {
       "type": "p",
       "text": {
-        "en": "The *Gran Enciclopèdia Catalana* says that every house in the area around the spring has naturally hot water.{t} Some households even use it to heat their homes in winter.{t}",
+        "en": "To get to the well, you once had to walk down a small passage on private ground.{ah} The owner asked to move the well to the street so the passage could be closed.{ah} The council agreed.{ah} The well by the street was built in 1872.{ah}"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts upheld the right to use the water in common.{v}"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "How much could you take? And what could you do with it? The display beside the well says the spa businesses pressed for rules on both counts and got them.{aj}"
+      }
+    },
+    {
+      "type": "narration",
+      "text": {
+        "en": "What if you had a well of your own?"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The *Gran Enciclopèdia Catalana* says that every house around the spring has naturally hot water and some households use it to heat their homes in winter.{t}",
         "ca": "Sobre l’aigua calenta a les cases, els dos documents no coincideixen. L’enciclopèdia diu que totes les cases de la zona de la font tenen aigua calenta natural, i que fins i tot algunes la fan servir per escalfar la casa a l’hivern {t}. El fullet diu que la majoria de cases del centre de la vila que antigament tenien aigua calenta gratuïta han perdut aquest privilegi a mesura que ha augmentat l’explotació de l’aigua termal {u}.",
         "es": "Sobre el agua caliente en las casas, las dos obras discrepan. La enciclopedia dice que todas las casas de la zona de la fuente tienen agua caliente natural, y que algunas incluso la usan para calentar sus viviendas en invierno {t}. El folleto dice que la mayoría de las casas del centro que antes tenían agua caliente gratuita han perdido ese privilegio a medida que ha aumentado la explotación del agua termal {u}."
       }
@@ -411,13 +483,13 @@
     {
       "type": "p",
       "text": {
-        "en": "There’s a difference, though, between having hot water and having it for free. The town’s leaflet says that as the use of thermal water grew, most houses in the centre that had once had it free of charge lost that privilege.{u}"
+        "en": "The town’s leaflet says that as the use of thermal water grew, most houses in the centre that had once had hot water for free lost that privilege.{u} The display beside the well says that in recent decades most homes with thermal wells lost their hot water because large projects drew too much of it.{ak}"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "Private economic interests often challenged the public’s right to the water, wanting the exclusive use of it.{v} In 1891 the courts ruled that the people of La Garriga could lawfully use the water in common.{v}"
+        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} By the time of the interview, she said, they still had a little lukewarm water.{al}"
       }
     },
     {

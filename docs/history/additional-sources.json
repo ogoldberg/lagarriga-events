@@ -1,0 +1,42 @@
+[
+  {
+    "id": "spring-access",
+    "title": "La Garriga reabre al público una fuente de agua termal pese a que no es potable",
+    "author": null,
+    "publisher": "Revista del Vallès",
+    "year": 2018,
+    "url": "https://revistadelvalles.es/2018/11/03/la-garriga-reabre-al-publico-una-fuente-de-agua-termal-pese-a-que-no-es-potable/",
+    "lang": "es",
+    "kind": "press"
+  },
+  {
+    "id": "spring-archive",
+    "title": "Aigües. Fons Arxiu Històric Municipal de la Garriga",
+    "author": null,
+    "publisher": "Centre de Documentació Històrica de la Garriga",
+    "year": null,
+    "url": "https://cdh.lagarriga.cat/index.php/contingut/aigues",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "spring-panels",
+    "title": "Pou Calent · La Garriga. Plafons del Pou Calent",
+    "author": null,
+    "publisher": "Llocs de Catalunya",
+    "year": 2023,
+    "url": "https://joandalmaujuscafresa.blogspot.com/2023/03/pou-calent-la-garriga-el-valles.html",
+    "lang": "ca",
+    "kind": "heritage"
+  },
+  {
+    "id": "spring-memory",
+    "title": "Entrevista · 2008. Història oral de la Garriga",
+    "author": null,
+    "publisher": "Centre de Documentació Històrica de la Garriga",
+    "year": 2008,
+    "url": "https://cdh.lagarriga.cat/contingut/entrevista-marosa-garriga-carme-padros-i-teresa-padros-2008",
+    "lang": "ca",
+    "kind": "oral history"
+  }
+]

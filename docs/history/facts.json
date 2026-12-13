@@ -7046,5 +7046,85 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 1, record card, read from the rendered page."
+  },
+  {
+    "id": "F-valley-access-passage",
+    "chapter": "valley",
+    "claim": "The well stood on private ground and people reached it through a small passage.",
+    "source": "spring-access",
+    "passage": "de propiedad particular, y se accedía a él a través de un pequeño pasillo",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Penultimate paragraph. The subject is the well within the privately owned plot."
+  },
+  {
+    "id": "F-valley-access-move",
+    "chapter": "valley",
+    "claim": "The council allowed the owner to move the well to the street so the passage could be closed. The well by the street was built in 1872.",
+    "source": "spring-access",
+    "passage": "El Ayuntamiento lo permitió, y este es el Pou Calent",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Final paragraph, including the two preceding sentences and the date following the quoted words. The owner wanted to close the passage and requested a move to the street. The council agreed and the well at the street was built in 1872."
+  },
+  {
+    "id": "F-valley-pou-files",
+    "chapter": "valley",
+    "claim": "The municipal archive lists an 1863 agreement over the Pou Calent and a lawsuit over its water dated 1888–89.",
+    "source": "spring-archive",
+    "passage": "Conveni entre l´Ajuntament i Joan Blancafort i Llavina sobre el Pou Calent. 1863. - Plet per l´aigua del Pou Calent 1888-1889.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. The Pou Calent entries list the dates of the agreement and lawsuit. The catalogue does not give the verdict."
+  },
+  {
+    "id": "F-valley-spa-pressure",
+    "chapter": "valley",
+    "claim": "The display by the well credits pressure from spa businesses with bringing about rules on how much water residents could use and for what purposes.",
+    "source": "spring-panels",
+    "passage": "van forçar que es regulés la quantitat i l’ús de l’aigua",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Historical display, panel 2 on the spa business. Read the final paragraph about the businesses seeking to end communal uses, including the rest of the sentence specifying residents."
+  },
+  {
+    "id": "F-valley-wells-loss",
+    "chapter": "valley",
+    "claim": "The display attributes the loss of hot water in most houses with thermal wells in recent decades to overextraction for large projects.",
+    "source": "spring-panels",
+    "passage": "per la sobreexplotació que se n’ha fet en grans projectes",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Historical display, panel 3, opening paragraph. In the same sentence the display specifies most homes with thermal wells, hot water lost over recent decades and the attributed cause."
+  },
+  {
+    "id": "F-valley-more-wells",
+    "chapter": "valley",
+    "claim": "In a 2008 interview one resident linked the loss of water with the digging of more wells.",
+    "source": "spring-memory",
+    "passage": "han anat fent més pous i l’aigua s’ha anat perdent",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Closing exchange, first speaker on the decline."
+  },
+  {
+    "id": "F-valley-water-heating",
+    "chapter": "valley",
+    "claim": "In that interview another resident recalled heating the house with hot water.",
+    "source": "spring-memory",
+    "passage": "la calefacció i tot que ens anava amb aigua calenta",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Closing exchange, response to the comment about new wells."
+  },
+  {
+    "id": "F-valley-warm-water",
+    "chapter": "valley",
+    "claim": "The same resident recalled still having a little lukewarm water.",
+    "source": "spring-memory",
+    "passage": "aigua tèbia fins a última hora",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Same response, immediately followed by the speaker saying a little remained."
   }
 ]
