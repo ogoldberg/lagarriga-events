@@ -1,4 +1,4 @@
-Checked at: a693efe6f8e49636c5d0307d63a645bf50a9f868
+Checked at: 3bc0abb2d0a4f6a5f9659ce37595ba38fecccfef
 Pages: history/water
 Languages: en
 
@@ -262,3 +262,41 @@ history/water parts.json part water block 33 en
 | --- | --- | --- | --- | --- |
 | water block 32 (narration) | en | If La Garriga were to spend public money, what should it buy? A cheaper bath for residents? A lasting right to the water? Or a stake in the spas themselves? | no assertion | None |
 | water block 33 (narration) | en | And what might La Garriga look like if the town owned both? | no assertion | None |
+
+## Recheck of Who should pay?
+
+Checked at: 3bc0abb2d0a4f6a5f9659ce37595ba38fecccfef
+
+The independent reading covered the changed fields since `a693efe6f8e49636c5d0307d63a645bf50a9f868` and the other occurrences of their markers.
+
+```
+history/water parts.json part water block 1 en
+history/water parts.json part water block 31 en
+history/water parts.json part water block 32 en
+history/water parts.json part water block 33 en
+history/water parts.json part water block 34 en
+history/water parts.json part water block 35 en
+history/water parts.json part water block 36 en
+history/water parts.json part water block 8 en
+history/water parts.json part water block 9 en
+history/water parts.json part water note b en
+history/water parts.json part water note c en
+```
+
+**CLEAN** at `3bc0abb2d0a4f6a5f9659ce37595ba38fecccfef`. I checked the eleven fields listed above against the supplied English page, guide context and verified fact records. The cited sentences stay within their own notes and all three facts are used. The notes render as 2 and 7 and point to the matching sources. The guide asks about opening baths in La Garriga. The purchase and public baths described in the cited passages are in Caldes de Montbui.
+
+| Marker | Fact ID | Stated | Exact citing sentences |
+|---|---|---|---|
+| {b} · 2 | F-valley-caldes-washhouse | Yes | (1) In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water. <br>(8) Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath. <br>(34) Remember the washhouse in Caldes de Montbui? You can go there for a bath today. |
+| {c} · 7 | F-valley-caldes-purchase | Yes | (9) In 1997 the town council bought a spa, Termas La Salud. With it came the rights to its thermal water. <br>(34) The council says those baths were possible because it bought the rights to the thermal water along with the spa. |
+| {c} · 7 | F-valley-caldes-public-use | Yes | (9) The council says those rights made the public baths at El Safareig possible. <br>(34) The council says those baths were possible because it bought the rights to the thermal water along with the spa. |
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+|---|---|---|---|---|
+| water block 31 | en | Who should pay? | no assertion | — |
+| water block 32 | en | If the water belongs to the public, should residents pay twice for a bath — once at the door and again through their taxes to bring down the price of admission? | no assertion | — |
+| water block 33 | en | What if the right to profit from the water came with a condition? The spas would have to offer residents a lower price and cover the difference themselves. | no assertion | — |
+| water block 35 | en | If La Garriga were to spend public money, what should it buy? A cheaper bath for residents? A lasting right to the water? Or a stake in the spas themselves? | no assertion | — |
+| water block 36 | en | And what might La Garriga look like if the town owned both? | no assertion | — |
+
+“Pay twice” frames a proposed subsidy as a question. “What if” governs the following “would have to” sentence. The closing questions imagine public spending and ownership. None states a current entitlement, fee, tax, obligation or municipal purchase in La Garriga. One small ambiguity remains in block 36. “Both” follows three options, though the two assets can be inferred as water rights and a stake in the spas.
