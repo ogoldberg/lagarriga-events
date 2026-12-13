@@ -1021,6 +1021,9 @@ test("townIn picks the town a listing's location ends with, by alias and without
   assert.equal(townIn("Ateneu L'Aliança, Llica d'Amunt.", towns), "Lliçà d'Amunt");
   // A town named at the end wins over one named earlier in the venue's name.
   assert.equal(townIn("Sala Granollers, La Garriga", towns), "La Garriga");
+  // A street or venue named after one of our towns doesn't count when the address ends in another town.
+  assert.equal(townIn("Carrer de Granollers, Mollet del Vallès", towns), null);
+  assert.equal(townIn("Casino, Passeig 99, 08530 La Garriga, Barcelona, Spain", towns), "La Garriga");
   // Outside the list, or only part of a word.
   assert.equal(townIn("Museu Abelló, Mollet del Vallès", towns), null);
   assert.equal(townIn("Granollersa", towns), null);

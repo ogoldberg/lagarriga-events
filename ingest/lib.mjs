@@ -592,9 +592,18 @@ function unbrowserTime(time) {
 // public/index.html) whose name or alias ends the location, compared without accents or case; failing
 // that, the one named last anywhere in it. null when none is named.
 const foldText = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").toLowerCase().trim();
+// When the location is a comma list ("Venue, Street 5, 08400 Town, Barcelona"), only its last part
+// that isn't a province, region, country or bare postcode is read, so a street or venue named after one
+// of our towns doesn't place an event that is in another municipality.
+const PLACE_TAIL = /^(\d{5}|barcelona|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/;
 export function townIn(location, towns) {
-  const loc = foldText(location).replace(/[\s.,;)]+$/, "");
+  let loc = foldText(location).replace(/[\s.,;)]+$/, "");
   if (!loc) return null;
+  if (loc.includes(",")) {
+    const parts = loc.split(",").map(p => p.trim()).filter(Boolean);
+    while (parts.length > 1 && PLACE_TAIL.test(parts.at(-1))) parts.pop();
+    loc = parts.at(-1);
+  }
   let best = null;
   for (const entry of towns) {
     const [alias, name = alias] = String(entry).split(":");
