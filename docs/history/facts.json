@@ -7496,5 +7496,125 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. 3 July 2015, opening paragraphs and section on thermal water and rainwater. The council describes the irrigation project for the growers of the Hortes de Baix."
+  },
+  {
+    "id": "F-valley-pou-households",
+    "chapter": "valley",
+    "claim": "In September 1888, 293 heads of household met at the municipal schools to discuss use of the Pou Calent.",
+    "source": "g2-mauri1954",
+    "passage": "293 caps de casa",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 321 (PDF p. 64), September 1888 meeting. The account gives the venue in the call for the assembly, then records attendance and the discussion of the communal well."
+  },
+  {
+    "id": "F-valley-pou-vessels",
+    "chapter": "valley",
+    "claim": "A royal order of 31 December 1888 limited the capacity of each vessel used to draw water at the Pou Calent to ten litres.",
+    "source": "g2-mauri1954",
+    "passage": "en vasijas que no excedan de diez litros",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 322 (PDF p. 65), royal order of 31 December 1888. The wording quoted in the town history specifies vessel size. It gives no daily allowance."
+  },
+  {
+    "id": "F-valley-pou-appeal",
+    "chapter": "valley",
+    "claim": "In February 1889 the town decided to appeal the royal order and cover the costs through a levy on residents.",
+    "source": "g2-mauri1954",
+    "passage": "por medio de un repartimiento vecinal",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 322 (PDF p. 65), municipal meeting of 9 February 1889. The account records the decision to appeal and the proposed way of paying the expenses. It does not establish that the levy was collected."
+  },
+  {
+    "id": "F-valley-santa-isabel-flow",
+    "chapter": "valley",
+    "claim": "The town history reports that, according to the March 1890 council minutes, a municipal commission attributed reduced flow at another public well, in plaça de Santa Isabel, to water conduits and requested a notarial record. The account does not establish the cause.",
+    "source": "g2-mauri1954",
+    "passage": "conductes d’absorció d’aigua",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, pp. 322–323 (PDF pp. 65–66), account of the minutes of 23 March 1890. The list on p. 322 identifies the municipal wells. Page 323 gives the commission’s view of the drop in water at plaça de Santa Isabel and its request for a notarial record. The author expressly attributes this version to the municipal minutes."
+  },
+  {
+    "id": "F-valley-pou-limit-lifted",
+    "chapter": "valley",
+    "claim": "The judgment read to the council in September 1891 lifted the restriction on the size of vessels used at the Pou Calent.",
+    "source": "g2-mauri1954",
+    "passage": "en cuanto a la limitación expresada",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 324 (PDF p. 67), judgment read on 13 September 1891. The judgment revoked the order of 31 December 1888 as to the stated restriction. The account on p. 322 identifies that restriction as the ten-litre vessel limit. The September date is the reading of the judgment."
+  },
+  {
+    "id": "F-valley-water-private-use",
+    "chapter": "valley",
+    "claim": "Under Spain’s 1879 water law, if work on an artesian well threatened to divert or reduce water for an existing private use with lawfully acquired rights, the mayor could suspend the work on a complaint from those affected.",
+    "source": "water-law-1879",
+    "passage": "mediante denuncia de los interesados en el segundo, podrá suspender las obras",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Article 23, p. 800, first column (PDF p. 2). The second case in article 23 concerns an existing private use. The household in the question illustrates that case. The power was discretionary. No local application of the law is asserted."
+  },
+  {
+    "id": "F-valley-pou-guard",
+    "chapter": "valley",
+    "claim": "In 1910 La Garriga’s council refused a request from four spa owners to post a guard at the Pou Calent at their own expense.",
+    "source": "g2-mauri1954",
+    "passage": "de posar un guarda al pou, pagat per ells",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 325 (PDF p. 68), council decision of 5 June 1910. The entry records the refusal, lists four proprietors and specifies who offered to pay the guard."
+  },
+  {
+    "id": "F-valley-baths-cleaning",
+    "chapter": "valley",
+    "claim": "A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs every week.",
+    "source": "g1-mauri-v1r3",
+    "passage": "netejar cada setmana les banyeres",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. I, §192, pp. 395–396 (PDF pp. 150–151), grant of 10 May 1466. The account describes the two houses and the terms of the grant. Weekly cleaning applied to the tubs."
+  },
+  {
+    "id": "F-valley-baths-lodging",
+    "chapter": "valley",
+    "claim": "The grant required the recipient to lodge up to twenty poor people who came to the baths for treatment.",
+    "source": "g1-mauri-v1r3",
+    "passage": "fins el nombre de vint pobres",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. I, §192, pp. 395–396 (PDF pp. 150–151), grant of 10 May 1466. The lodging clause specified a maximum of twenty. It records an obligation, with no count of people actually housed."
+  },
+  {
+    "id": "F-valley-baths-free-services",
+    "chapter": "valley",
+    "claim": "Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to patients who documented their poverty.",
+    "source": "water-baths-1874",
+    "passage": "Facilitarán gratuitamente las aguas, baños y el servicio de bañero",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Articles 50 and 69, pp. 416–417 (PDF pp. 4–5). Article 69 spans the page break and refers to article 50 for eligibility. The rule concerns the services listed."
+  },
+  {
+    "id": "F-valley-baths-certificates",
+    "chapter": "valley",
+    "claim": "Patients had to present a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters.",
+    "source": "water-baths-1874",
+    "passage": "justificando estos su pobreza con certificado del Alcalde",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Articles 50 and 69, pp. 416–417 (PDF pp. 4–5). Article 50 also specifies the certificate from the doctor who prescribed the waters."
+  },
+  {
+    "id": "F-valley-baths-attendance",
+    "chapter": "valley",
+    "claim": "The attendance table for the 1893 season listed 11 of 711 bathers in La Garriga and 78 of 2,511 in Caldes de Montbui as poor. It gives neither their place of residence nor who paid.",
+    "source": "water-attendance-1893",
+    "passage": "Acomodados. Pobres. Tropa. Total.",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. 25 February 1894, p. 122 (PDF p. 10), 1893 season, Barcelona rows. The La Garriga row reads 700 / 11 / » / 711. The Caldas de Montbuy row reads 2.308 / 78 / 125 / 2.511. The figures come from the Pobres and Total columns. The categories do not establish that particular services were provided free."
   }
 ]

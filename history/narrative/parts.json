@@ -122,7 +122,7 @@
       {
         "type": "p",
         "text": {
-          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s heritage leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v}"
+          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s heritage leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v}"
         }
       },
       {
@@ -134,7 +134,37 @@
       {
         "type": "p",
         "text": {
+          "en": "In September 1888, 293 heads of household met at the municipal schools to discuss the Pou Calent.{ao} On 31 December a royal order limited the size of each vessel used at the well to ten litres.{ap} In February 1889 the town decided to appeal and pay for it through a levy on residents.{aq}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The town history quotes the council’s March 1890 account of another public well, in plaça de Santa Isabel.{ar} A municipal commission blamed water conduits for a drop in flow there and asked for a notarial record.{ar} The account leaves the cause unproven.{ar}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In September 1891 the council heard the judgment that lifted the limit on container size at the Pou Calent.{as} The town’s leaflet puts it more broadly, saying the courts ruled in 1891 that using the water in common was lawful.{v}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "What if work on an artesian well threatened to divert or reduce a household’s water supply? Spain’s 1879 water law said the mayor could suspend the work if the household already had a lawful right to that private use and those affected complained.{at}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
           "en": "For one private well in La Garriga, the authorities corrected their figures in 1892 and put the flow at about 12,700 litres a day.{am} They kept the daily limit at 2,765 litres.{am} Drawing any more, they said, would harm the older wells.{am}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In 1910 four spa owners asked the council to let them pay for a guard at the Pou Calent.{au} The council refused.{au}"
         }
       },
       {
@@ -333,6 +363,24 @@
         "type": "narration",
         "text": {
           "en": "What if the right to profit from the water came with a condition? The spas would have to offer residents a lower price and cover the difference themselves."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs weekly and lodge up to twenty poor people who came for treatment.{av}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to poor patients.{aw} Patients needed a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters.{aw}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The 1893 season’s attendance figures listed 11 of 711 bathers in La Garriga as poor, and 78 of 2,511 in Caldes de Montbui.{ax} The table doesn’t say where they lived or who paid.{ax}"
         }
       },
       {
@@ -661,6 +709,98 @@
         ],
         "locator": {
           "en": "3 July 2015, opening paragraphs and Aprofitament d’aigües termals i pluvials"
+        }
+      },
+      "ao": {
+        "source": "g2-mauri1954",
+        "facts": [
+          "F-valley-pou-households"
+        ],
+        "locator": {
+          "en": "Vol. III, p. 321 (PDF p. 64), September 1888 meeting"
+        }
+      },
+      "ap": {
+        "source": "g2-mauri1954",
+        "facts": [
+          "F-valley-pou-vessels"
+        ],
+        "locator": {
+          "en": "Vol. III, p. 322 (PDF p. 65), royal order of 31 December 1888"
+        }
+      },
+      "aq": {
+        "source": "g2-mauri1954",
+        "facts": [
+          "F-valley-pou-appeal"
+        ],
+        "locator": {
+          "en": "Vol. III, p. 322 (PDF p. 65), municipal meeting of 9 February 1889"
+        }
+      },
+      "ar": {
+        "source": "g2-mauri1954",
+        "facts": [
+          "F-valley-santa-isabel-flow"
+        ],
+        "locator": {
+          "en": "Vol. III, pp. 322–323 (PDF pp. 65–66), account of the minutes of 23 March 1890"
+        }
+      },
+      "as": {
+        "source": "g2-mauri1954",
+        "facts": [
+          "F-valley-pou-limit-lifted"
+        ],
+        "locator": {
+          "en": "Vol. III, p. 324 (PDF p. 67), judgment read on 13 September 1891"
+        }
+      },
+      "at": {
+        "source": "water-law-1879",
+        "facts": [
+          "F-valley-water-private-use"
+        ],
+        "locator": {
+          "en": "Article 23, p. 800, first column (PDF p. 2)"
+        }
+      },
+      "au": {
+        "source": "g2-mauri1954",
+        "facts": [
+          "F-valley-pou-guard"
+        ],
+        "locator": {
+          "en": "Vol. III, p. 325 (PDF p. 68), council decision of 5 June 1910"
+        }
+      },
+      "av": {
+        "source": "g1-mauri-v1r3",
+        "facts": [
+          "F-valley-baths-cleaning",
+          "F-valley-baths-lodging"
+        ],
+        "locator": {
+          "en": "Vol. I, §192, pp. 395–396 (PDF pp. 150–151), grant of 10 May 1466"
+        }
+      },
+      "aw": {
+        "source": "water-baths-1874",
+        "facts": [
+          "F-valley-baths-free-services",
+          "F-valley-baths-certificates"
+        ],
+        "locator": {
+          "en": "Articles 50 and 69, pp. 416–417 (PDF pp. 4–5)"
+        }
+      },
+      "ax": {
+        "source": "water-attendance-1893",
+        "facts": [
+          "F-valley-baths-attendance"
+        ],
+        "locator": {
+          "en": "25 February 1894, p. 122 (PDF p. 10), 1893 season, Barcelona rows"
         }
       }
     }
