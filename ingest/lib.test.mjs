@@ -71,6 +71,7 @@ test("same-day events in different towns are different events, whatever their ti
   assert.equal(sameEvent(at(workshop, "La Garriga", "Teatre de La Garriga, Carrer dels Banys 52, La Garriga"),
     at(workshop, "la garriga", "Sala Polivalent Can Raspall, La Garriga")), true);
   assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, "Santa Eulalia de Roncana")), true);
+  assert.equal(sameEvent(at(workshop, "L\u2019Ametlla del Vallès"), at(workshop, "L'Ametlla del Vallès")), true);
   // One town unknown (a record from before towns were kept): the titles decide, as before.
   assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), { ...at(photocall, undefined), location: "Les Franqueses del Vallès" }), true);
   assert.equal(sameEvent(at(fair, ""), at(photocall, "Les Franqueses del Vallès")), true);
@@ -817,4 +818,23 @@ test("parseIcalFeed reads a later feed's TZID=UTC time as UTC after a feed that 
   };
   assert.deepEqual(times("fresh"), ["19:30"]);
   assert.deepEqual(times("warm"), ["19:30"], "a feed's own UTC zone must not remove the built-in alias");
+});
+
+test("every source town is a canonical town, so the gate's town comparison never splits one town in two", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { submissionTowns } = await import("../api/submit.js");
+  const { sources } = JSON.parse(await readFile(new URL("./sources.json", import.meta.url), "utf8"));
+  const towns = sources.flatMap(src => src.type === "gencat" ? Object.values(src.towns) : [src.town]);
+  assert.ok(towns.length > 0);
+  for (const town of towns) assert.ok(submissionTowns.includes(town), `${town} is not in TOWNS`);
+});
+
+test("receipts on the drafters' calendar index show the venue they recorded", async () => {
+  const { addReceiptsToCalendar } = await import("./lib.mjs");
+  const calendar = { byDay: new Map(), bySource: new Map(), byForm: new Map() };
+  const receipt = { run: "r", id: "a", fingerprint: "f", summary: "Concert", startTime: "2026-12-12T18:00:00",
+    source: "https://x.cat/a", issuedAt: "2026-12-11T10:00:00Z", eventId: "e", createdAt: "2026-12-11T10:01:00Z" };
+  addReceiptsToCalendar(calendar, { "r|a|f": { ...receipt, location: "Auditori, La Garriga" }, "r|b|g": { ...receipt, id: "b", source: "https://x.cat/b" } });
+  assert.deepEqual(calendar.byDay.get("2026-12-12").map(e => e.location), ["Auditori, La Garriga", ""]);
+  assert.equal(calendar.bySource.get("https://x.cat/a")[0].location, "Auditori, La Garriga");
 });

@@ -363,7 +363,8 @@ async function main() {
           event = undefined;
         }
       }
-      if (event) accepted.set(cid, event);
+      // The candidate's own town, as a new record carries it: a legacy draft event has none.
+      if (event) accepted.set(cid, { ...event, town: event.town ?? cands.get(cid)?.town });
     }
     // Receipts on the shared ledger: creates recorded by any run, kept until both their day and horizon have passed.
     // An occurrence or same-titled event among them is on the calendar already, even when this run's
