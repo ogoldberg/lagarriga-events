@@ -57,6 +57,21 @@ test("title containment boundaries: at least 3 words, at least 60% of the longer
     draft("Market | Fira de Nadalenc 2026 | Mercado")), false);
 });
 
+test("same-day events in clearly different places are different events, whatever their titles", () => {
+  const at = (summary, location, startTime = "2026-12-13T10:00:00") => ({ summary, location, startTime });
+  const fair = "Christmas Fair | Fira de Nadal | Feria de Navidad";
+  const photocall = "Christmas Fair: Photocall | Fira de Nadal photocall | Feria de Navidad: photocall";
+  // Another town: not a duplicate, though the Catalan title is contained in the other.
+  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, "Plaça de l'Espolsada, Les Franqueses del Vallès")), false);
+  // A shared county word or postcode alone does not make two places the same.
+  assert.equal(sameEvent(at(fair, "Can Muntanyola, 08480 L'Ametlla del Vallès"), at(photocall, "Plaça de l'Espolsada, 08520 Les Franqueses del Vallès")), false);
+  // The same town, written more or less fully: still a duplicate.
+  assert.equal(sameEvent(at(fair, "Plaça de l'Espolsada, Les Franqueses del Vallès"), at(photocall, "Les Franqueses del Vallès")), true);
+  // One place unknown: the titles decide, as before.
+  assert.equal(sameEvent(at(fair, "Santa Eulàlia de Ronçana"), at(photocall, undefined)), true);
+  assert.equal(sameEvent(at(fair, ""), at(photocall, "Les Franqueses del Vallès")), true);
+});
+
 const RSS = `<rss><channel>
 <atom:link rel="self" href="https://www.x.cat/rss/12?page=1" type="application/rss+xml" />
 <atom:link rel="next" href="https://www.x.cat/rss/12?page=2"/>
