@@ -15,7 +15,7 @@ export const submissionTowns = [
   "La Garriga", "Granollers", "Cardedeu", "Les Franqueses del Vallès", "L'Ametlla del Vallès",
   "Figaró-Montmany", "Canovelles", "Lliçà d'Amunt", "Sant Feliu de Codines", "Sant Antoni de Vilamajor",
   "Santa Eulàlia de Ronçana", "Tagamanent", "Fogars de Montclús", "Viladrau", "Espinelves", "Arbúcies",
-  "Abrera", "L'Hospitalet de Llobregat", "Barcelona", "Montseny",
+  "Abrera", "L'Hospitalet de Llobregat", "Barcelona", "Montseny", "Cànoves i Samalús", "Bigues i Riells del Fai",
 ];
 
 const MAX_BYTES = 8192;

@@ -69,7 +69,9 @@ past day and recorded more than 7 days ago; the next `issued-save` stores that. 
 `publish-list` also count those receipts as on the calendar (a revision of a recorded submission or a
 copy of its form, on any day, is held back). If it fails, stop,
 release the lease and report the error: nothing can be added safely. A source with an `error` in the
-report is skipped for this run. Mention it at the end. Then pull the oldest pending submissions:
+report is skipped for this run. Mention it at the end. Unbrowser sources need `UNBROWSER_API_KEY` in
+the task environment. A missing key is reported as an error for each affected source and the run
+continues. Then pull the oldest pending submissions:
 
 ```
 node ingest/submissions.mjs pull RUN

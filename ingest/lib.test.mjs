@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, sameEvent, formKeyOf, occurrenceOf, pruneReceipts, addReceiptsToKnown, RECEIPT_DAYS } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, readUnbrowser, unbrowserPost, sameEvent, formKeyOf, occurrenceOf, pruneReceipts, addReceiptsToKnown, RECEIPT_DAYS } from "./lib.mjs";
 
 test("duplicate drafts compare normalized titles on the same start date", () => {
   const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
@@ -319,6 +319,218 @@ test("readGencat throws on malformed JSON and non-array responses", async () => 
   await assert.rejects(readGencat(async () => '{"error":true}', gencatSource, gencatWindow), /array/);
   const full = JSON.stringify(Array(1000).fill(gencatRow("1")));
   await assert.rejects(readGencat(async url => new URL(url).searchParams.get("$offset") === "0" ? full : "{}", gencatSource, gencatWindow), /array/);
+});
+
+const unbrowserSource = {
+  town: "Granollers", url: "https://www.granollers.cat/agenda",
+  pageUrl: "https://www.granollers.cat/pages/{page}/agenda", firstPage: 3, maxPages: 4,
+};
+const unbrowserWindow = { from: "2026-12-12", to: "2027-01-26", today: "2026-12-12" };
+const unbrowserEndpoint = "https://api.unbrowser.ai/v1/browse";
+const listedEvent = (fields = {}) => ({ title: "Concert", url: "/agenda/concert", dateStart: "2026-12-25", ...fields });
+const extracted = events => ({ success: true, data: { content: { extracted: { events } } } });
+
+test("readUnbrowser posts the schema for each listing and stops on an empty page", async () => {
+  const asked = [];
+  const items = await readUnbrowser(async (endpoint, body) => {
+    assert.equal(endpoint, unbrowserEndpoint);
+    asked.push(body);
+    if (asked.length === 1) return extracted([listedEvent()]);
+    if (asked.length === 2) {
+      return { success: true, data: { content: {} }, content: {
+        extracted: { events: [listedEvent({ title: "Market", url: "market" })] },
+      } };
+    }
+    return extracted([]);
+  }, { ...unbrowserSource, maxChars: 50_000 }, unbrowserWindow);
+  assert.deepEqual(asked.map(body => body.url), [
+    unbrowserSource.url, "https://www.granollers.cat/pages/3/agenda", "https://www.granollers.cat/pages/4/agenda",
+  ]);
+  for (const { options } of asked) {
+    assert.equal(options.extractionMode, "llm");
+    assert.equal(options.maxChars, 50_000);
+    const schema = options.outputSchema;
+    assert.equal(schema.type, "object");
+    assert.deepEqual(schema.required, ["events"]);
+    const events = schema.properties.events;
+    assert.equal(events.type, "array");
+    assert.equal(events.description, "Every event listed on this agenda page, in page order");
+    assert.equal(events.items.type, "object");
+    assert.deepEqual(events.items.required, ["title", "url", "dateStart"]);
+    assert.deepEqual(Object.keys(events.items.properties), ["title", "url", "dateStart", "timeStart", "dateEnd", "timeEnd", "location"]);
+    assert.ok(Object.values(events.items.properties).every(field => field.type === "string"));
+    assert.match(events.items.properties.dateStart.description, /the listing shows upcoming events; today is 2026-12-12/);
+  }
+  assert.deepEqual(items.map(item => item.url), [
+    "https://www.granollers.cat/agenda/concert", "https://www.granollers.cat/pages/3/market",
+  ]);
+  assert.deepEqual(items.dropped, { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0 });
+});
+
+test("readUnbrowser normalises event fields and counts invalid links, dates and titles", async () => {
+  const events = [
+    listedEvent({ title: "  Concert\n de   Nadal  ", timeStart: "9:05", dateEnd: "2026-12-26", timeEnd: "10.30", location: " Teatre Auditori " }),
+    listedEvent({ url: "http://granollers.cat/agenda/market", timeStart: "24:00", timeEnd: "12:60", location: "La Porxada, Granollers" }),
+    listedEvent({ url: "/agenda/fair", timeStart: "9.05", timeEnd: "10:30:00" }),
+    listedEvent({ url: "/agenda/night", timeStart: "00:00", timeEnd: "23:59" }),
+    listedEvent({ url: "  " }),
+    listedEvent({ url: "https://other.granollers.cat/agenda/concert" }),
+    listedEvent({ url: "ftp://www.granollers.cat/agenda/concert" }),
+    listedEvent({ url: "http://[" }),
+    listedEvent({ dateStart: "2026-02-29" }),
+    listedEvent({ dateStart: "2026-12-25T00:00:00" }),
+    listedEvent({ dateEnd: "2026-12-32" }),
+    listedEvent({ dateEnd: "2026-12-24" }),
+    listedEvent({ title: " \n " }),
+  ];
+  const items = await readUnbrowser(async () => extracted(events), { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+  assert.deepEqual(items[0], {
+    title: "Concert de Nadal", url: "https://www.granollers.cat/agenda/concert", town: "Granollers",
+    location: "Teatre Auditori, Granollers",
+    feedText: "Listing: Concert de Nadal — 2026-12-25 09:05 to 2026-12-26 10:30 — Teatre Auditori, Granollers",
+    dates: [{ dateStart: "2026-12-25", timeStart: "09:05", dateEnd: "2026-12-26", timeEnd: "10:30" }],
+  });
+  assert.equal(items[1].url, "http://granollers.cat/agenda/market");
+  assert.equal(items[1].location, "La Porxada, Granollers");
+  assert.equal(items[2].location, unbrowserSource.town);
+  assert.deepEqual(items.slice(1).map(item => item.dates[0]), [
+    session("2026-12-25"), session("2026-12-25"),
+    { dateStart: "2026-12-25", timeStart: "00:00", dateEnd: "2026-12-25", timeEnd: "23:59" },
+  ]);
+  assert.deepEqual(items.dropped, { noUrl: 1, offHost: 3, badDate: 4, noTitle: 1 });
+});
+
+test("readUnbrowser keeps single-day events with an absent or blank end date", async () => {
+  for (const dateEnd of [undefined, null, "", " \t\n "]) {
+    const items = await readUnbrowser(async () => extracted([listedEvent({ dateEnd })]),
+      { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+    assert.equal(items.length, 1, `dateEnd: ${JSON.stringify(dateEnd)}`);
+    assert.deepEqual(items[0].dates, [session("2026-12-25")]);
+    assert.equal(items.dropped.badDate, 0);
+  }
+});
+
+test("readUnbrowser keeps events with blank times as untimed events", async () => {
+  for (const time of ["", " \t\n "]) {
+    const items = await readUnbrowser(async () => extracted([listedEvent({ timeStart: time, timeEnd: time })]),
+      { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+    assert.equal(items.length, 1);
+    assert.deepEqual(items[0].dates, [session("2026-12-25")]);
+    assert.equal(items.dropped.badDate, 0);
+  }
+});
+
+test("readUnbrowser keeps ongoing events and stops on a page wholly beyond the window", async () => {
+  const ongoing = listedEvent({ dateStart: "2026-12-01", dateEnd: unbrowserWindow.from });
+  const future = listedEvent({ dateStart: "2027-01-27" });
+  const pages = [
+    [listedEvent({ dateStart: "2026-12-01" })],
+    [future, ongoing],
+    [future, listedEvent({ dateStart: "2027-02-01" }), listedEvent({ title: "" })],
+  ];
+  const asked = [];
+  const items = await readUnbrowser(async (endpoint, { url }) => {
+    asked.push(url);
+    return extracted(pages[asked.length - 1]);
+  }, unbrowserSource, unbrowserWindow);
+  assert.equal(asked.length, 3);
+  assert.deepEqual(items.map(item => item.dates[0]), [session("2026-12-01", null, unbrowserWindow.from)]);
+  assert.equal(items.dropped.noTitle, 1);
+});
+
+test("readUnbrowser caps paging and dedupes normalised occurrences across pages", async () => {
+  const event = listedEvent({ timeStart: "9:05" });
+  const asked = [];
+  const items = await readUnbrowser(async (endpoint, { url, options }) => {
+    assert.equal(options.maxChars, 100_000);
+    asked.push(url);
+    return extracted(asked.length === 1 ? [event] : [
+      { ...event, url: "http://granollers.cat/agenda/concert/#listing", timeStart: "09.05" },
+      { ...event, timeStart: "00:00" },
+      { ...event, timeStart: null },
+      { ...event, dateStart: "2026-12-26" },
+    ]);
+  }, { ...unbrowserSource, firstPage: undefined, maxPages: 2 }, unbrowserWindow);
+  assert.deepEqual(asked, [unbrowserSource.url, "https://www.granollers.cat/pages/1/agenda"]);
+  assert.deepEqual(items.map(item => item.dates[0]), [
+    session("2026-12-25", "09:05"), session("2026-12-25", "00:00"), session("2026-12-25"), session("2026-12-26", "09:05"),
+  ]);
+});
+
+test("readUnbrowser defaults to one request with no page template or page limit", async () => {
+  for (const src of [
+    { ...unbrowserSource, pageUrl: undefined },
+    { ...unbrowserSource, maxPages: undefined },
+  ]) {
+    const asked = [];
+    await readUnbrowser(async (endpoint, { url }) => {
+      asked.push(url);
+      return extracted([listedEvent()]);
+    }, src, unbrowserWindow);
+    assert.deepEqual(asked, [src.url]);
+  }
+});
+
+test("readUnbrowser reports request failures with the listing URL and retains earlier pages", async () => {
+  const fail = () => { throw new Error("HTTP 503: unavailable"); };
+  await assert.rejects(readUnbrowser(fail, unbrowserSource, unbrowserWindow),
+    { message: `${unbrowserSource.url}: HTTP 503: unavailable` });
+  const items = await readUnbrowser(async (endpoint, { url }) => url === unbrowserSource.url ? extracted([listedEvent()]) : fail(),
+    unbrowserSource, unbrowserWindow);
+  assert.equal(items.length, 1);
+  assert.equal(items.pageError, "https://www.granollers.cat/pages/3/agenda: HTTP 503: unavailable");
+});
+
+test("readUnbrowser reports API errors and missing extraction diagnostics", async () => {
+  const failed = { success: false, error: { code: "BLOCKED", message: "listing denied" } };
+  const missing = { success: true, data: { content: {
+    extracted: { events: {} }, extractedMeta: { reason: "no listing content", fieldsMissing: ["events"] },
+  } } };
+  await assert.rejects(readUnbrowser(async () => failed, unbrowserSource, unbrowserWindow),
+    { message: `${unbrowserSource.url}: BLOCKED: listing denied` });
+  await assert.rejects(readUnbrowser(async () => missing, unbrowserSource, unbrowserWindow),
+    { message: `${unbrowserSource.url}: Unbrowser response has no extracted.events array: no listing content; fields missing: events` });
+  const items = await readUnbrowser(async (endpoint, { url }) => url === unbrowserSource.url ? extracted([listedEvent()]) : missing,
+    unbrowserSource, unbrowserWindow);
+  assert.equal(items.length, 1);
+  assert.match(items.pageError, /pages\/3\/agenda: .*no listing content/);
+});
+
+test("unbrowserPost requires a key before calling fetch", async t => {
+  const original = process.env.UNBROWSER_API_KEY;
+  t.after(() => {
+    if (original !== undefined) process.env.UNBROWSER_API_KEY = original;
+  });
+  delete process.env.UNBROWSER_API_KEY;
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw new Error("unexpected fetch"); });
+  await assert.rejects(unbrowserPost(unbrowserEndpoint, {}), { message: "UNBROWSER_API_KEY is not set" });
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("unbrowserPost sends a bearer-authenticated JSON request and reads HTTP errors", async t => {
+  const original = process.env.UNBROWSER_API_KEY;
+  t.after(() => {
+    if (original === undefined) delete process.env.UNBROWSER_API_KEY;
+    else process.env.UNBROWSER_API_KEY = original;
+  });
+  process.env.UNBROWSER_API_KEY = "test-key";
+  const responses = [
+    Response.json(extracted([])),
+    Response.json({ error: { code: "QUOTA", message: "quota exceeded" } }, { status: 429 }),
+    new Response("service unavailable", { status: 503 }),
+  ];
+  const body = { url: unbrowserSource.url, options: { extractionMode: "llm" } };
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, unbrowserEndpoint);
+    assert.equal(options.method, "POST");
+    assert.deepEqual(options.headers, { Authorization: "Bearer test-key", "Content-Type": "application/json" });
+    assert.deepEqual(JSON.parse(options.body), body);
+    assert.ok(options.signal instanceof AbortSignal);
+    return responses.shift();
+  });
+  assert.deepEqual(await unbrowserPost(unbrowserEndpoint, body), extracted([]));
+  await assert.rejects(unbrowserPost(unbrowserEndpoint, body), /HTTP 429: QUOTA: quota exceeded/);
+  await assert.rejects(unbrowserPost(unbrowserEndpoint, body), /HTTP 503: service unavailable/);
 });
 
 test("decodeEntities handles numeric and accented named entities", () => {

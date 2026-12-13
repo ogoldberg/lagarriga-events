@@ -524,6 +524,133 @@ export async function readGencat(get, src, { from, to }) {
   return items;
 }
 
+const UNBROWSER_ENDPOINT = "https://api.unbrowser.ai/v1/browse";
+const unbrowserError = error => [error?.code, error?.message].filter(Boolean).join(": ");
+
+export async function unbrowserPost(url, body) {
+  const key = process.env.UNBROWSER_API_KEY;
+  if (!key) throw new Error("UNBROWSER_API_KEY is not set");
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!response.ok) {
+    const text = await response.text().catch(() => "");
+    let reason = text.trim();
+    try { reason = unbrowserError(JSON.parse(text)?.error); } catch { /* The error body may be plain text. */ }
+    throw new Error(`HTTP ${response.status}: ${reason || response.statusText || "Unbrowser request failed"}`);
+  }
+  return response.json();
+}
+
+const unbrowserSchema = today => ({
+  type: "object",
+  properties: {
+    events: {
+      type: "array",
+      description: "Every event listed on this agenda page, in page order",
+      items: {
+        type: "object",
+        properties: {
+          title: { type: "string" },
+          url: { type: "string", description: "Link to the event's own page, as written in the page" },
+          dateStart: { type: "string", description: `First day, YYYY-MM-DD (the listing shows upcoming events; today is ${today})` },
+          timeStart: { type: "string", description: "Start time HH:MM in 24h, if shown" },
+          dateEnd: { type: "string", description: "Last day YYYY-MM-DD, if it spans days" },
+          timeEnd: { type: "string", description: "End time HH:MM, if shown" },
+          location: { type: "string", description: "Venue or address, if shown" },
+        },
+        required: ["title", "url", "dateStart"],
+      },
+    },
+  },
+  required: ["events"],
+});
+
+function unbrowserEvents(json) {
+  if (json?.success === false) throw new Error(unbrowserError(json.error) || "Unbrowser returned success: false");
+  const contents = [json?.data?.content, json?.content];
+  for (const content of contents) {
+    if (Array.isArray(content?.extracted?.events)) return content.extracted.events;
+  }
+  const meta = contents.map(content => content?.extractedMeta).find(meta => meta?.reason || meta?.fieldsMissing?.length);
+  const missing = Array.isArray(meta?.fieldsMissing) ? meta.fieldsMissing.join(", ") : meta?.fieldsMissing;
+  const reason = [meta?.reason, missing && `fields missing: ${missing}`].filter(Boolean).join("; ");
+  throw new Error(`Unbrowser response has no extracted.events array${reason ? `: ${reason}` : ""}`);
+}
+
+const unbrowserDate = date => typeof date === "string" && DATE.test(date) && real(date);
+function unbrowserTime(time) {
+  if (typeof time !== "string" || !/^(?:\d{1,2}:|\d{2}\.)\d{2}$/.test(time)) return null;
+  const [hour, minute] = time.split(/[.:]/);
+  return Number(hour) <= 23 && Number(minute) <= 59 ? `${pad(hour)}:${minute}` : null;
+}
+
+// Keep earlier items after a later page fails. Only stop for dates when the entire page's valid
+// events start beyond the window, since an older event may still be ongoing.
+export async function readUnbrowser(post, src, { from, to, today }) {
+  const options = { outputSchema: unbrowserSchema(today), extractionMode: "llm", maxChars: src.maxChars ?? 100_000 };
+  const hostOf = url => url.host.replace(/^www\./, "");
+  const host = hostOf(new URL(src.url));
+  const maxPages = src.pageUrl?.includes("{page}") && src.maxPages > 1 ? src.maxPages : 1;
+  const firstPage = src.firstPage ?? 1;
+  const items = [];
+  const dropped = { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0 };
+  items.dropped = dropped;
+  const seen = new Set();
+  for (let page = 0; page < maxPages; page++) {
+    const pageUrl = page === 0 ? src.url : src.pageUrl.replaceAll("{page}", firstPage + page - 1);
+    let events;
+    try {
+      events = unbrowserEvents(await post(UNBROWSER_ENDPOINT, { url: pageUrl, options }));
+    } catch (err) {
+      const message = `${pageUrl}: ${err?.message || err}`;
+      if (page === 0) throw new Error(message, { cause: err });
+      items.pageError = message;
+      break;
+    }
+    if (!events.length) break;
+
+    let valid = 0;
+    let afterWindow = 0;
+    for (const event of events) {
+      const link = typeof event?.url === "string" ? event.url.trim() : "";
+      if (!link) { dropped.noUrl++; continue; }
+      let url;
+      try { url = new URL(link, pageUrl); } catch { dropped.offHost++; continue; }
+      if (!/^https?:$/.test(url.protocol) || hostOf(url) !== host) { dropped.offHost++; continue; }
+
+      const dateStart = event.dateStart;
+      const dateEnd = (typeof event.dateEnd === "string" && !event.dateEnd.trim() ? dateStart : event.dateEnd) ?? dateStart;
+      if (!unbrowserDate(dateStart) || !unbrowserDate(dateEnd) || dateEnd < dateStart) { dropped.badDate++; continue; }
+
+      const title = typeof event.title === "string" ? event.title.trim().replace(/\s+/g, " ") : "";
+      if (!title) { dropped.noTitle++; continue; }
+      valid++;
+      if (dateStart > to) afterWindow++;
+
+      const timeStart = unbrowserTime(event.timeStart);
+      const timeEnd = unbrowserTime(event.timeEnd);
+      const date = { dateStart, timeStart, dateEnd, timeEnd };
+      if (!inCollectWindow(date, from, to)) continue;
+      const key = `${normUrl(url.href)}|${dateStart}|${timeStart ?? ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const venue = typeof event.location === "string" ? event.location.trim().replace(/\s+/g, " ") : "";
+      const location = venue.endsWith(src.town) ? venue : [venue, src.town].filter(Boolean).join(", ");
+      const start = [dateStart, timeStart].filter(Boolean).join(" ");
+      const end = [dateEnd !== dateStart ? dateEnd : null, timeEnd].filter(Boolean).join(" ");
+      const feedText = `Listing: ${title} — ${start}${end ? ` to ${end}` : ""} — ${location}`;
+      items.push({ title, url: url.href, town: src.town, location, feedText, dates: [date] });
+    }
+    if (valid && afterWindow === valid) break;
+  }
+  return items;
+}
+
 // iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time: a UTC
 // time, or one in a zone the feed itself defines (withFeedZones), is an instant, shown as the wall time
 // Europe/Madrid has then (Intl, not a VTIMEZONE, so it never depends on a zone another feed left in
