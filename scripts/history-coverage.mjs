@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { loadHistory } from "../history/lib/load.mjs";
+import { indexWithAdditions, loadHistory } from "../history/lib/load.mjs";
 import { LANGS, markers } from "../history/lib/validate.mjs";
 
 function blockTexts(block) {
@@ -170,31 +170,30 @@ export function claimScope(before, after) {
 function atCommit(root, commit) {
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 ** 2 });
   const sha = git("rev-parse", "--verify", "--end-of-options", `${commit}^{commit}`).trim();
-  const extra = "docs/history/additional-sources.json";
-  const paths = git("ls-tree", "-r", "--name-only", sha, "--", "history", extra).trim().split("\n");
+  const extraSources = "docs/history/additional-sources.json";
+  const paths = git("ls-tree", "-r", "--name-only", sha, "--", "history", extraSources).trim().split("\n");
   const shared = "history/content";
   const dir = paths.includes(`${shared}/parts.json`) ? shared : "history/narrative";
   const read = (file) => JSON.parse(git("show", `${sha}:${file}`));
-  const index = (file) => new Map(read(file).map((row) => [row.id, row]));
-  const sources = index(`${shared}/sources.json`);
-  if (paths.includes(extra)) {
-    for (const source of read(extra)) {
-      if (sources.has(source.id)) throw new Error(`${extra}: duplicate id ${source.id}`);
-      sources.set(source.id, source);
-    }
-  }
+  const errors = [];
+  const index = (file, extra) => indexWithAdditions(file, extra, errors, {
+    entries: read(file), additions: paths.includes(extra) ? read(extra) : [],
+  });
+  const sources = index(`${shared}/sources.json`, extraSources);
+  const images = index(`${shared}/images.json`, `${dir}/additional-images.json`);
+  if (errors.length) throw new Error(errors.join("\n"));
   return { content: {
     parts: read(`${dir}/parts.json`), overview: read(`${dir}/overview.json`),
     chapters: paths.filter((path) => path.startsWith(`${dir}/chapters/`) && /\/\d\d-[a-z0-9-]+\.json$/.test(path)).map(read),
-    sources, images: index(`${shared}/images.json`),
-    facts: index("docs/history/facts.json"),
+    sources, images,
+    facts: new Map(read("docs/history/facts.json").map((row) => [row.id, row])),
   } };
 }
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 export const OUTPUT_FILES = [
   "history/lib/", "history/page.css", "history/head.js", "history/redirect.js",
-  "history/narrative-page.js", "scripts/build-history.mjs",
+  "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/pou-calent.svg",
 ];
 
 export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]

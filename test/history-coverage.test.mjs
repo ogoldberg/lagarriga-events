@@ -342,3 +342,80 @@ test("the companion title and teaser affect the page that links to it", () => {
   assert.ok(historyChecks.claimScope({ content }, { content: changed }).some(line =>
     line.startsWith("history/spring ") && line.endsWith("teaser en")));
 });
+
+const mapImage = {
+  id: "pou-calent", file: "pou-calent.svg", width: 800, height: 600, alt: { en: "Map of the spring" },
+  author: "Fixture author", sourceUrl: "https://example.org/map",
+  licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+};
+
+test("additional images are scoped to the selected content and cannot replace shared images", (t) => {
+  const { dir, narrative, run } = cliFixture(t);
+  const sharedDir = join(dir, "history/content");
+  const shared = { ...mapImage, id: "tower", file: "tower.jpg" };
+  writeFileSync(join(sharedDir, "images.json"), JSON.stringify([shared]));
+  writeFileSync(join(narrative, "additional-images.json"), JSON.stringify([
+    mapImage, { ...mapImage, id: "tower" }, { ...mapImage, id: "" },
+  ]));
+  const content = loadHistory(narrative, join(dir, "docs/history/facts.json"), { sharedDir });
+  assert.deepEqual(content.images.get("tower"), shared);
+  assert.deepEqual(content.images.get("pou-calent"), mapImage);
+  assert.equal(content.images.size, 2);
+  assert.match(content.loadErrors.join(" "), /additional-images\.json.*duplicate id tower/);
+  assert.match(content.loadErrors.join(" "), /additional-images\.json.*non-empty/);
+  assert.equal(run("--parts", "spring").status, 1);
+});
+
+test("--claim-scope refuses a checked commit with conflicting image ids", (t) => {
+  const { dir, narrative, run, commit } = reportFixture(t);
+  const file = join(narrative, "additional-images.json");
+  writeFileSync(join(dir, "history/content/images.json"), JSON.stringify([mapImage]));
+  writeFileSync(file, JSON.stringify([mapImage]));
+  const bad = commit();
+  rmSync(file);
+  const result = run("--claim-scope", bad);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /additional-images\.json.*duplicate id pou-calent/);
+});
+
+test("additional image edits affect the companion figure and its sources credit at both revisions", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  const file = join(narrative, "additional-images.json");
+  const partFile = join(narrative, "parts.json");
+  const parts = JSON.parse(readFileSync(partFile));
+  parts.push({ id: "water", chapters: [], companionTo: "spring",
+    title: { en: "Water" }, teaser: { en: "Follow the water." },
+    blocks: [{ type: "figure", image: mapImage.id, label: true }] });
+  writeFileSync(partFile, JSON.stringify(parts));
+  writeFileSync(file, JSON.stringify([mapImage]));
+  const sha = commit();
+  const report = write("map.md", "history/water history/sources", "en", sha);
+  const check = (...args) => {
+    const result = run(...args);
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim().split("\n").filter(Boolean);
+  };
+  assert.deepEqual(check("--claim-scope", sha), []);
+  assert.deepEqual(check("--stale", report), []);
+  const fields = ["history/sources images.json image pou-calent", "history/water parts.json part water block 0"];
+  for (const [change, langs] of [
+    [{ alt: { en: "Revised map" } }, ["en"]],
+    [{ author: "Revised credit" }, ["ca", "en", "es"]],
+  ]) {
+    writeFileSync(file, JSON.stringify([{ ...mapImage, ...change }]));
+    assert.deepEqual(check("--claim-scope", sha), fields.flatMap(field => langs.map(lang => field + " " + lang)));
+    assert.deepEqual(check("--stale", report), fields.map(field => field + " en"));
+  }
+});
+
+test("changing the map SVG requires a full refresh even with no metadata edits", (t) => {
+  const { dir, run, write, commit } = reportFixture(t);
+  const path = "public/history/img/pou-calent.svg";
+  mkdirSync(join(dir, "public/history/img"), { recursive: true });
+  writeFileSync(join(dir, path), "<svg/>");
+  const report = write("narrative-water-en.md", "history/water", "en", commit());
+  writeFileSync(join(dir, path), "<svg><circle/></svg>");
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: " + path + "\n");
+});

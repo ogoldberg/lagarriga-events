@@ -36,6 +36,17 @@ function indexJson(file, errors, entries = readJson(file)) {
   return index;
 }
 
+export function indexWithAdditions(file, extra, errors, {
+  entries = readJson(file), additions = readOptionalJson(extra, []),
+} = {}) {
+  const index = indexJson(file, errors, entries);
+  for (const [id, entry] of indexJson(extra, errors, additions)) {
+    if (index.has(id)) errors.push(`${extra}: duplicate id ${id}`);
+    else index.set(id, entry);
+  }
+  return index;
+}
+
 export function loadHistory(dir, factsPath, { sharedDir = dir } = {}) {
   const chaptersDir = join(dir, "chapters");
   const chapterEntries = readdirSync(chaptersDir, { withFileTypes: true })
@@ -52,18 +63,15 @@ export function loadHistory(dir, factsPath, { sharedDir = dir } = {}) {
   const exclusions = indexJson(exclusionsFile, loadErrors, readOptionalJson(exclusionsFile, []));
   // Keep new research with its fact ledger while the v1 bibliography is frozen.
   // Both builds validate the whole ledger and render only the sources they cite.
-  const sources = indexJson(join(sharedDir, "sources.json"), loadErrors);
-  const extra = join(dirname(factsPath), "additional-sources.json");
-  for (const [id, source] of indexJson(extra, loadErrors, readOptionalJson(extra, []))) {
-    if (sources.has(id)) loadErrors.push(`${extra}: duplicate id ${id}`);
-    else sources.set(id, source);
-  }
+  const sources = indexWithAdditions(join(sharedDir, "sources.json"),
+    join(dirname(factsPath), "additional-sources.json"), loadErrors);
+  const images = indexWithAdditions(join(sharedDir, "images.json"), join(dir, "additional-images.json"), loadErrors);
   const content = {
     overview: readJson(join(dir, "overview.json")),
     chapters: chapterEntries.map(({ chapter }) => chapter),
     chapterFiles: chapterEntries.map(({ name }) => name),
     sources,
-    images: indexJson(join(sharedDir, "images.json"), loadErrors),
+    images,
     imageDir: join(sharedDir, "img"),
     facts: indexJson(factsPath, loadErrors),
     parts: parts ?? [],
