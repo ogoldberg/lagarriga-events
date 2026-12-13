@@ -1,36 +1,159 @@
-import { existsSync, writeFileSync } from "node:fs";
+import {
+  existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync,
+  rmdirSync, unlinkSync, writeFileSync,
+} from "node:fs";
 import { parseArgs } from "node:util";
-import { join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadHistory } from "../history/lib/load.mjs";
-import { renderHistory } from "../history/lib/render.mjs";
-import { validateHistory } from "../history/lib/validate.mjs";
+import { renderHistory, renderSite } from "../history/lib/render.mjs";
+import { LANGS, validateHistory } from "../history/lib/validate.mjs";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
-const defaultContent = join(root, "history/content");
+const root = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
+const shared = join(root, "history/content");
+const narrative = join(root, "history/narrative");
+const manifest = ".history-draft-output";
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+const inspect = (path) => lstatSync(path, { throwIfNoEntry: false });
+
+function inside(parent, path) {
+  const name = relative(parent, path);
+  return !isAbsolute(name) && name !== ".." && !name.startsWith(".." + sep);
+}
+
+function checkOutDir(dir) {
+  function refuse(reason) {
+    throw new Error(`refusing --out ${dir}: ${reason}`);
+  }
+  let parent = resolve(dir);
+  const missing = [];
+  while (!inspect(parent)) {
+    missing.unshift(basename(parent));
+    parent = dirname(parent);
+  }
+  let existing;
+  try {
+    existing = realpathSync(parent);
+  } catch {
+    refuse("cannot resolve directory");
+  }
+  const path = join(existing, ...missing);
+  if (inside(root, path)) refuse("inside repository");
+  if (!inspect(existing).isDirectory()) refuse("not a directory");
+  const previous = new Set();
+  if (!missing.length && readdirSync(path).length) {
+    const file = join(path, manifest);
+    if (!inspect(file)?.isFile()) refuse(manifest + " missing or not a regular file");
+    let entries;
+    try {
+      entries = readJson(file);
+    } catch {
+      refuse(manifest + " is invalid");
+    }
+    if (!Array.isArray(entries)) refuse(manifest + " is invalid");
+    for (const entry of entries) {
+      if (typeof entry !== "string" || isAbsolute(entry) || entry === manifest) continue;
+      if (entry.split(sep).some((part) => !part || part === "." || part === "..")) continue;
+      previous.add(entry);
+    }
+  }
+  return { path, previous, refuse };
+}
+
+// Preflight the entire rebuild, including retired paths, before touching any file.
+function checkOutPaths({ path, previous, refuse }, writes) {
+  const remove = [];
+  for (const name of new Set([...previous, ...writes.keys(), manifest])) {
+    const parts = name.split(sep);
+    if (isAbsolute(name) || parts.some((part) => !part || part === "." || part === "..")) refuse(name);
+    let current = path;
+    for (const [i, component] of parts.entries()) {
+      current = join(current, component);
+      const stat = inspect(current);
+      if (!stat) break;
+      if (stat.isSymbolicLink() || !inside(path, realpathSync(current))) refuse(name);
+      if (i < parts.length - 1) {
+        if (!stat.isDirectory()) refuse(name);
+      } else {
+        if (stat.isDirectory() && previous.has(name) && !writes.has(name)) continue;
+        if (!stat.isFile()) refuse(name);
+        if (name !== manifest && !previous.has(name)) refuse(name + " exists and the last build did not write it");
+        remove.push(current);
+      }
+    }
+  }
+  return remove;
+}
+
+function writeDraft(output, pages, imageDir) {
+  const writes = new Map(pages);
+  if (existsSync(imageDir)) {
+    for (const file of readdirSync(imageDir, { withFileTypes: true })) {
+      if (file.isFile()) writes.set("history/img/" + file.name, readFileSync(join(imageDir, file.name)));
+    }
+  }
+  const remove = checkOutPaths(output, writes);
+  const dirs = new Set();
+  for (const file of remove) {
+    unlinkSync(file);
+    for (let dir = dirname(file); dir !== output.path; dir = dirname(dir)) dirs.add(dir);
+  }
+  for (const dir of [...dirs].sort((a, b) => b.length - a.length)) {
+    if (!readdirSync(dir).length) rmdirSync(dir);
+  }
+  writes.set(manifest, JSON.stringify([...writes.keys()], null, 2) + "\n");
+  for (const [file, data] of writes) {
+    const target = join(output.path, file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, data, { flag: "wx" });
+  }
+}
+
+function draftSelection(progress) {
+  const { parts, langs } = progress ?? {};
+  if (!Array.isArray(parts)) throw new Error("progress.parts must be an array");
+  if (!Array.isArray(langs) || !langs.includes("en") || new Set(langs).size !== langs.length ||
+      langs.some((lang) => !LANGS.includes(lang))) {
+    throw new Error("progress.langs must include en and contain only distinct supported languages");
+  }
+  return { parts, langs };
+}
+
+function build({ draft, content, facts, out, progress }) {
+  const output = draft && checkOutDir(out ?? "/tmp/history-draft");
+  const dir = resolve(content ?? (draft ? narrative : shared));
+  const isNarrative = draft && dir === narrative;
+  if (isNarrative && !existsSync(join(dir, "v1-note-anchors.json"))) {
+    throw new Error("Missing history/narrative/v1-note-anchors.json");
+  }
+  const imageDir = isNarrative || dir === shared ? join(root, "public/history/img") : join(dir, "img");
+  const data = loadHistory(dir, facts, { sharedDir: isNarrative ? shared : dir });
+  const selection = draft ? draftSelection(progress ? readJson(progress) : data.progress) : {};
+  const errors = validateHistory(data, {
+    ...selection,
+    imageExists: (file) => inspect(join(imageDir, file))?.isFile() ?? false,
+  });
+  if (errors.length) throw new Error(errors.join("\n"));
+  if (draft) {
+    if (!data.hasPartsFile) throw new Error("Missing parts.json");
+    writeDraft(output, renderSite(data, selection), imageDir);
+    console.log(out ?? "/tmp/history-draft");
+  } else {
+    writeFileSync(out ?? join(root, "public/history.html"), renderHistory(data));
+  }
+}
 
 try {
   const { values } = parseArgs({
     options: {
-      content: { type: "string", default: defaultContent },
+      draft: { type: "boolean" },
+      progress: { type: "string" },
+      content: { type: "string" },
       facts: { type: "string", default: join(root, "docs/history/facts.json") },
-      out: { type: "string", default: join(root, "public/history.html") },
+      out: { type: "string" },
     },
   });
-  const imageDir = resolve(values.content) === defaultContent
-    ? join(root, "public/history/img")
-    : join(values.content, "img");
-  const content = loadHistory(values.content, values.facts);
-  const errors = validateHistory(content, {
-    imageExists: (file) => existsSync(join(imageDir, file)),
-  });
-
-  if (errors.length) {
-    console.error(errors.join("\n"));
-    process.exitCode = 1;
-  } else {
-    writeFileSync(values.out, renderHistory(content));
-  }
+  build(values);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

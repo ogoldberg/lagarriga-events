@@ -1,5 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import * as checker from "../scripts/check-history-links.mjs";
 import { checkLinks } from "../scripts/check-history-links.mjs";
 
 const url = "https://example.com/source";
@@ -16,7 +20,7 @@ test("a successful HEAD request checks the link with the checker user agent", as
   assert.deepEqual(results, [{ url, ok: true, status: 200 }]);
 });
 
-for (const status of [403, 405, 501]) {
+for (const status of [302, 403, 404, 405, 500, 501]) {
   test(`HEAD ${status} falls back to GET`, async () => {
     const methods = [];
     const results = await checkLinks([url], {
@@ -43,7 +47,7 @@ test("a HEAD network error falls back to GET", async () => {
   assert.deepEqual(results, [{ url, ok: true, status: 200 }]);
 });
 
-test("HEAD 404 fails without a GET retry", async () => {
+test("HEAD 404 is retried with GET and the GET status decides", async () => {
   const methods = [];
   const [result] = await checkLinks([url], {
     fetch: async (_, { method }) => {
@@ -51,7 +55,7 @@ test("HEAD 404 fails without a GET retry", async () => {
       return new Response(null, { status: 404 });
     },
   });
-  assert.deepEqual(methods, ["HEAD"]);
+  assert.deepEqual(methods, ["HEAD", "GET"]);
   assert.equal(result.url, url);
   assert.equal(result.ok, false);
   assert.equal(result.status, 404);
@@ -89,4 +93,28 @@ test("the concurrency limit bounds requests and preserves input order", async ()
   });
   assert.equal(peak, 2);
   assert.deepEqual(results, urls.map((url) => ({ url, ok: true, status: 200 })));
+});
+
+test("link checker reads every history page, decodes URLs and skips unrelated files", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "history-links-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "history/nested"), { recursive: true });
+  for (const [i, file] of ["history.html", "history/spring.html", "history/sources.html", "history/nested/x.html",
+    "index.html", "history/other.txt"].entries()) {
+    writeFileSync(join(dir, file), `<a href="${url}/${i}?x=1&amp;y=2">link</a><a href="/history">internal</a>`);
+  }
+  assert.deepEqual([...checker.historyLinks(dir)].sort(), [0, 1, 2, 3].map((i) => `${url}/${i}?x=1&y=2`));
+});
+
+test("a HEAD timeout still gives GET a chance", async () => {
+  const methods = [];
+  const [result] = await checkLinks([url], {
+    timeoutMs: 30,
+    fetch: async (_, { method }) => {
+      methods.push(method);
+      return method === "HEAD" ? new Promise(() => {}) : new Response(null, { status: 200 });
+    },
+  });
+  assert.deepEqual(methods, ["HEAD", "GET"]);
+  assert.equal(result.ok, true);
 });
