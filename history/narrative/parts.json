@@ -356,13 +356,7 @@
       {
         "type": "narration",
         "text": {
-          "en": "If the water belongs to the public, should residents pay twice for a bath — once at the door and again through their taxes to bring down the price of admission?"
-        }
-      },
-      {
-        "type": "narration",
-        "text": {
-          "en": "What if the right to profit from the water came with a condition? The spas would have to offer residents a lower price and cover the difference themselves."
+          "en": "If a neighbour can’t afford a bath, who should cover the difference? Should the town pay out of taxes, or should the spas offer residents a lower price as a condition of using the water?"
         }
       },
       {
@@ -390,15 +384,39 @@
         }
       },
       {
-        "type": "narration",
+        "type": "h2",
         "text": {
-          "en": "If La Garriga were to spend public money, what should it buy? A cheaper bath for residents? A lasting right to the water? Or a stake in the spas themselves?"
+          "en": "A share for everyone"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "La Garriga’s Agenda 21 plan recorded a wish that came up several times in public workshops. Participants wanted the whole town to benefit more directly from the thermal springs.{ay}"
         }
       },
       {
         "type": "narration",
         "text": {
-          "en": "And what might La Garriga look like if the town owned both?"
+          "en": "Suppose the spas set aside places for residents for a season, at hours people could use. Could they cover the discount themselves and draw no extra water?"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "At the end of the season, we could ask who got to go for the first time and who was still left out. Could the spas afford to carry on?"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "Before the town bought water rights or the spas themselves, we’d want to know what it could afford each year and how much water the springs could spare in a dry summer."
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "And what about a neighbour who never goes to the baths? Perhaps their share could be a warm room in a public building, or water for a vegetable plot. And for whoever comes next, a spring that still runs."
         }
       }
     ],
@@ -801,6 +819,15 @@
         ],
         "locator": {
           "en": "25 February 1894, p. 122 (PDF p. 10), 1893 season, Barcelona rows"
+        }
+      },
+      "ay": {
+        "source": "water-agenda-21",
+        "facts": [
+          "F-valley-water-workshops"
+        ],
+        "locator": {
+          "en": "Fitxa 118, action 9.1.3, description (PDF p. 214)"
         }
       }
     }

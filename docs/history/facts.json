@@ -7616,5 +7616,15 @@
     "passageLang": "es",
     "verified": true,
     "verifierNote": "Independently verified. 25 February 1894, p. 122 (PDF p. 10), 1893 season, Barcelona rows. The La Garriga row reads 700 / 11 / » / 711. The Caldas de Montbuy row reads 2.308 / 78 / 125 / 2.511. The figures come from the Pobres and Total columns. The categories do not establish that particular services were provided free."
+  },
+  {
+    "id": "F-valley-water-workshops",
+    "chapter": "valley",
+    "claim": "La Garriga’s Agenda 21 plan records that participants in public workshops repeatedly expressed a wish for the whole town to benefit more directly from the thermal springs.",
+    "source": "water-agenda-21",
+    "passage": "pugui ser aprofitat col·lectivament i de manera més directa pel conjunt de garriguencs i garriguenques.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Fitxa 118, action 9.1.3, description (PDF p. 214). The phrase “s’ha repetit en diverses ocasions” refers to the wish expressed in the workshops. The plan records no agreement on a specific remedy."
   }
 ]
