@@ -282,6 +282,24 @@
         }
       },
       {
+        "type": "h2",
+        "text": {
+          "en": "Who should pay?"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "If the water belongs to the public, should residents pay twice for a bath — once at the door and again through their taxes to bring down the price of admission?"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "What if the right to profit from the water came with a condition? The spas would have to offer residents a lower price and cover the difference themselves."
+        }
+      },
+      {
         "type": "p",
         "text": {
           "en": "Remember the washhouse in Caldes de Montbui? You can go there for a bath today.{b} The council says those baths were possible because it bought the rights to the thermal water along with the spa.{c}"
