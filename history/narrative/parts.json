@@ -11,19 +11,25 @@
       "before"
     ],
     "teaser": {
-      "en": "Start with a load of washing. Follow the water back to the spring."
+      "en": "Start with a load of washing. Who gets a share of the water?"
     },
     "opening": [
       {
         "type": "p",
         "text": {
-          "en": "In La Garriga, you could once have hot spring water delivered to your house to do the laundry.{a}"
+          "en": "In La Garriga, you could once have hot spring water brought to your house to do the washing.{a}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In Caldes de Montbui, they built a washhouse so you could bring the washing to the hot water.{b}"
         }
       },
       {
         "type": "narration",
         "text": {
-          "en": "I’d like to follow that water back to its source. And on the way, keep a question in mind. Who had the right to it?"
+          "en": "Keep that washhouse in mind. First, let’s follow the water back through La Garriga. Who had the right to draw it?"
         }
       }
     ],
@@ -31,7 +37,31 @@
       {
         "type": "narration",
         "text": {
-          "en": "Let’s go back to the question we started with. Who had the right to the water? Now ask it of the whole town. Who could call La Garriga theirs?"
+          "en": "What became of the washhouse in Caldes de Montbui?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In 1997 the town council bought a spa, Termas La Salud.{c} With it came the rights to its thermal water.{c}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In May 2026 the council announced an agreement with two spa groups to share the water from a common well.{d} Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna.{d} If the flow dwindled, everyone’s share would shrink in the same proportion.{d}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "The council says the water rights it bought with the spa made the public baths at El Safareig possible.{c} You can take a bath there now, in the old washhouse.{b}"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "And La Garriga itself? Who could call the town theirs?"
         }
       }
     ],
@@ -43,6 +73,36 @@
         ],
         "locator": {
           "en": "PDF p. 1"
+        }
+      },
+      "b": {
+        "source": "spring-caldes-baths",
+        "facts": [
+          "F-valley-caldes-washhouse"
+        ],
+        "locator": {
+          "en": "Opening paragraphs on the washhouse"
+        }
+      },
+      "c": {
+        "source": "spring-caldes-rights",
+        "facts": [
+          "F-valley-caldes-purchase",
+          "F-valley-caldes-public-use"
+        ],
+        "locator": {
+          "en": "The purchase in 1997 and the public use of the water"
+        }
+      },
+      "d": {
+        "source": "spring-caldes-well",
+        "facts": [
+          "F-valley-caldes-sharing",
+          "F-valley-caldes-fountains",
+          "F-valley-caldes-shortage"
+        ],
+        "locator": {
+          "en": "Antecedents and Repartiment del cabal"
         }
       }
     }

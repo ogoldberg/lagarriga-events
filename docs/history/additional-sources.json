@@ -38,5 +38,45 @@
     "url": "https://cdh.lagarriga.cat/contingut/entrevista-marosa-garriga-carme-padros-i-teresa-padros-2008",
     "lang": "ca",
     "kind": "oral history"
+  },
+  {
+    "id": "spring-well-order",
+    "title": "Gaceta de Madrid, núm. 38. Reales órdenes, 28 de enero de 1892",
+    "author": null,
+    "publisher": "Gaceta de Madrid",
+    "year": 1892,
+    "url": "https://www.boe.es/diario_gazeta/comun/pdf.php?do=1&p=1892%2F02%2F07%2Fpdfs%2FGMD-1892-38.pdf",
+    "lang": "es",
+    "kind": "official"
+  },
+  {
+    "id": "spring-caldes-rights",
+    "title": "On i quan va existir l'antic balneari Termes La Salud?",
+    "author": null,
+    "publisher": "Ajuntament de Caldes de Montbui",
+    "year": 2026,
+    "url": "https://www.caldesdemontbui.cat/actualitat/noticies/on-i-quan-va-existir-lantic-balneari-termes-la-salud.html",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "spring-caldes-well",
+    "title": "Ajuntament i balnearis signen un conveni per a la gestió i repartiment de l'aigua termal a Caldes de Montbui",
+    "author": null,
+    "publisher": "Ajuntament de Caldes de Montbui",
+    "year": 2026,
+    "url": "https://www.caldesdemontbui.cat/actualitat/noticies/ajuntament-i-balnearis-signen-un-conveni-per-a-la-gestio-i-repartiment-de-laigua-termal-a-caldes-de-montbui.html",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "spring-caldes-baths",
+    "title": "Banys Termals “El Safareig”",
+    "author": null,
+    "publisher": "Ajuntament de Caldes de Montbui",
+    "year": null,
+    "url": "https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html",
+    "lang": "ca",
+    "kind": "official"
   }
 ]

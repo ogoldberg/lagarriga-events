@@ -7126,5 +7126,85 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Located verbatim and independently verified in context. Same response, immediately followed by the speaker saying a little remained."
+  },
+  {
+    "id": "F-valley-well-d-rate",
+    "chapter": "valley",
+    "claim": "In 1892 the authorities corrected the recorded flow of a privately owned well in La Garriga to about 12,700 litres a day.",
+    "source": "spring-well-order",
+    "passage": "529 litros 20 centilitros por hora",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Gaceta, PDF p. 19, printed p. 413, first order under Reales órdenes, paragraphs 1–3. The order gives the private well’s corrected flow as 529.20 litres per hour and rounds the daily figure to 12.700 cubic metres."
+  },
+  {
+    "id": "F-valley-well-d-limit",
+    "chapter": "valley",
+    "claim": "They kept the daily withdrawal limit at 2,765 litres because they judged that taking more would harm older wells.",
+    "source": "spring-well-order",
+    "passage": "el perjuicio que se ocasionaría á otros pozos",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Same order, paragraphs 2–3. The scan gives a daily limit of 2.765 cubic metres and explains the risk to existing wells. The printed word following the excerpt is prexistentes, split across two lines."
+  },
+  {
+    "id": "F-valley-caldes-purchase",
+    "chapter": "valley",
+    "claim": "In 1997 the council of Caldes de Montbui bought the spa Termas La Salud, acquiring its thermal water rights.",
+    "source": "spring-caldes-rights",
+    "passage": "drets de l'aigua termal",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Council notice of 20 February 2026, opening three paragraphs. The deeds date the purchase to 1997. The body uses Termas La Salud and includes the rights among the assets transferred."
+  },
+  {
+    "id": "F-valley-caldes-public-use",
+    "chapter": "valley",
+    "claim": "The council credits that purchase with making the baths at El Safareig possible through public rights to use thermal water.",
+    "source": "spring-caldes-rights",
+    "passage": "va fer possibles projectes com els banys termals El Safareig",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Same notice, paragraph beginning “Aquesta adquisició”. The council explicitly connects El Safareig to the public right to use the water."
+  },
+  {
+    "id": "F-valley-caldes-sharing",
+    "chapter": "valley",
+    "claim": "In May 2026 Caldes de Montbui announced an agreement between the council and two spa groups to share the water of a common well.",
+    "source": "spring-caldes-well",
+    "passage": "l'Ajuntament i els dos grups balnearis",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Council notice of 13 May 2026, opening and last paragraph of Antecedents. The date is that of the announcement. The three operators share a common well."
+  },
+  {
+    "id": "F-valley-caldes-fountains",
+    "chapter": "valley",
+    "claim": "Under the agreement all three were to contribute equal shares for the public fountains and the Fundació Residència Santa Susanna.",
+    "source": "spring-caldes-well",
+    "passage": "contribuiran en parts iguals al subministrament social",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Repartiment del cabal, second paragraph. Each contributes one cubic metre per hour at the reference flow. The allocations for the fountains and residence are distinct from the municipal baths."
+  },
+  {
+    "id": "F-valley-caldes-shortage",
+    "chapter": "valley",
+    "claim": "If the flow fell the agreement provided for the agreed percentages to apply to the reduced supply.",
+    "source": "spring-caldes-well",
+    "passage": "s'aplicaran els percentatges anteriors",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Repartiment del cabal, paragraph immediately below the table. The percentages apply when available flow falls."
+  },
+  {
+    "id": "F-valley-caldes-washhouse",
+    "chapter": "valley",
+    "claim": "El Safareig in Caldes de Montbui is a place for public bathing in a former thermal washhouse built for washing clothes.",
+    "source": "spring-caldes-baths",
+    "passage": "l'estructura d'un safareig d'aigua termal",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Municipal service description, first two paragraphs. The public baths use the structure of a thermal washhouse built for laundry."
   }
 ]

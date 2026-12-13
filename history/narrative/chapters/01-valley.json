@@ -420,6 +420,16 @@
       "locator": {
         "en": "Closing exchange on wells and heating"
       }
+    },
+    "am": {
+      "source": "spring-well-order",
+      "facts": [
+        "F-valley-well-d-rate",
+        "F-valley-well-d-limit"
+      ],
+      "locator": {
+        "en": "PDF p. 19, left column, first order under Reales órdenes"
+      }
     }
   },
   "blocks": [
@@ -443,7 +453,7 @@
     {
       "type": "p",
       "text": {
-        "en": "Look for the coat of arms on the public fountain of the Pou Calent. It’s the oldest known representation of La Garriga’s arms.{w} When the town put together its heritage leaflet, the public baths next to the Pou Calent were still a recent memory.{x} The same leaflet tells us about those deliveries of thermal water for the laundry.{x}",
+        "en": "Look for the coat of arms on the public fountain of the Pou Calent. It’s the oldest known representation of La Garriga’s arms.{w} When the town put together its heritage leaflet, the public baths next door were still a recent memory.{x} The leaflet also tells us about those deliveries of hot spring water for the washing.{x}",
         "ca": "L’accés públic a l’aigua termal va ser sovint disputat per interessos econòmics privats que la volien per a ells, i el 1891 els tribunals van declarar legal l’ús comunal de l’aigua {v}. La font pública del Pou Calent té la representació més antiga de l’escut de la Garriga {w}. Segons el fullet, fins no fa gaires anys hi havia uns banys públics al costat del Pou Calent, i fins i tot es portava aigua termal a les cases per fer la bugada {x}.",
         "es": "El acceso público al agua termal fue a menudo disputado por intereses económicos privados que la querían para sí, y en 1891 los tribunales declararon lícito el uso comunal del agua {v}. La fuente pública del Pou Calent lleva la representación más antigua del escudo de La Garriga {w}. Según el folleto, hasta hace no muchos años había baños públicos junto al Pou Calent, e incluso se llevaba agua termal a las casas para hacer la colada {x}."
       }
@@ -464,6 +474,12 @@
       "type": "p",
       "text": {
         "en": "How much could you take? And what could you do with it? The display beside the well says the spa businesses pressed for rules on both counts and got them.{aj}"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "For one private well in La Garriga, the authorities corrected their figures in 1892 and put the flow at about 12,700 litres a day.{am} They kept the owner’s daily allowance at 2,765 litres.{am} Drawing any more, they said, would harm the older wells.{am}"
       }
     },
     {
@@ -489,7 +505,7 @@
     {
       "type": "p",
       "text": {
-        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little lukewarm water still came through, that resident recalled.{al}"
+        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little water still came through, that resident recalled, but it was only lukewarm.{al}"
       }
     },
     {
@@ -524,7 +540,7 @@
     {
       "type": "p",
       "text": {
-        "en": "There’s even a suggestion that the water here and the waters at Caldes de Montbui and Caldes d’Estrac have a common origin.{q} The clue, according to the encyclopaedia, is that all three rise in granite at the same temperature and with the same composition.{q}"
+        "en": "The *Gran Enciclopèdia Catalana* mentions the possibility that the water here and the waters of Caldes de Montbui and Caldes d’Estrac all have the same origin.{q} The clue, according to the encyclopaedia, is that all three rise in granite at the same temperature and with the same composition.{q}"
       }
     },
     {
