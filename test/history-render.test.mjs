@@ -679,11 +679,17 @@ test("welcome calls location.replace for old links and leaves new fragments alon
   const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, js]) => js.includes("historyRedirect"));
   assert.ok(code);
   const replacements = [];
-  for (const hash of ["#war", "#welcome-n1"]) {
-    runInNewContext(code[1], {
-      document: { getElementById: () => ({ textContent: links }) },
-      location: { hash, replace: (target) => replacements.push(target) },
-    });
-  }
+  const location = { hash: "#war", replace: (target) => replacements.push(target) };
+  const handlers = {};
+  runInNewContext(code[1], {
+    document: { getElementById: () => ({ textContent: links }) },
+    location, addEventListener(type, listener) { handlers[type] = listener; },
+  });
   assert.deepEqual(replacements, ["/history/taken-back#war"]);
+  assert.ok(handlers.hashchange, "an old link can be opened from the welcome page itself");
+  for (const hash of ["#welcome-n1", "#overview", "#valley", "#sources"]) {
+    location.hash = hash;
+    handlers.hashchange();
+  }
+  assert.deepEqual(replacements, ["/history/taken-back#war", "/history/spring#valley", "/history/sources#sources"]);
 });
