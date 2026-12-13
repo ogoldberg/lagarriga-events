@@ -198,5 +198,45 @@
     "url": "https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6115.0&endsAt=6150.0",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "water-pou-reopening",
+    "title": "El Pou Calent torna a brollar",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2026,
+    "url": "https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-banys-plans",
+    "title": "Projecte de reurbanització d’un tram del carrer Banys",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2017,
+    "url": "https://www.lagarriga.cat/media/repository/documents/temes/via-publica/projectes/1502170119_projectecomplet-carrerbanys-lagarriga.pdf#page=68",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-street-washing",
+    "title": "El Garric, núm. 212 · Neteja viària amb aigua termal no potable",
+    "author": null,
+    "publisher": "Ajuntament de la Garriga",
+    "year": 2023,
+    "url": "https://www.lagarriga.cat/media/repository/elgarric/2023/El_Garric_212_novembre_desembre23_laGarriga.pdf#page=15",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-caldes-irrigation",
+    "title": "Els regants de les Hortes de Baix estrenen un nou sistema de reg basat en la tradició i en l'aigua termal",
+    "author": null,
+    "publisher": "Ajuntament de Caldes de Montbui",
+    "year": 2015,
+    "url": "https://www.caldesdemontbui.cat/actualitat/noticies/2015-07-03--els-regants-de-les-hortes-de-baix-estrenen-un-nou-sistema-de-reg-basat-en-la-tradicio-i-en-laigua-termal.html",
+    "lang": "ca",
+    "kind": "official"
   }
 ]

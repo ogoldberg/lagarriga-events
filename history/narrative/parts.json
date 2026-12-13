@@ -284,6 +284,42 @@
       {
         "type": "h2",
         "text": {
+          "en": "Where does the water go?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Back on carrer Banys, La Garriga’s council reopened the Pou Calent public fountain in June 2026 after replacing the pump.{y} The council said the water ran without a break from 9 am to 9 pm every day and could reach 57°C at the spout.{y}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "We can follow the water from the bronze spout to the drain grate.{z} Then where? The 2017 plans proposed a combined sewer for the street, but we couldn’t trace the fountain drain in the drawings.{aa}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "During the drought in October 2023, La Garriga resumed washing its streets with water drawn from the Pou Calent well.{ab} *El Garric* didn’t say whether anyone collected it after it came through the spout.{ab}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "In Caldes, they collected surplus hot water from spas and washhouses to irrigate the plots at the Hortes de Baix.{ac}"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "Could La Garriga keep the fountain running and recover enough heat from its water to help warm a nearby public building?"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "en": "Who should pay?"
         }
       },
@@ -578,6 +614,53 @@
         ],
         "locator": {
           "en": "Item 11, recording at 1:41:55–1:42:02 and 1:42:20–1:42:27"
+        }
+      },
+      "y": {
+        "source": "water-pou-reopening",
+        "facts": [
+          "F-valley-pou-reopening",
+          "F-valley-pou-hours",
+          "F-valley-pou-temperature"
+        ],
+        "locator": {
+          "en": "9 June 2026, lead and paragraphs 1–4"
+        }
+      },
+      "z": {
+        "source": "water-banys-plans",
+        "facts": [
+          "F-valley-pou-grate"
+        ],
+        "locator": {
+          "en": "PDF p. 68, item IPOCA001"
+        }
+      },
+      "aa": {
+        "source": "water-banys-plans",
+        "facts": [
+          "F-valley-pou-drainage"
+        ],
+        "locator": {
+          "en": "PDF p. 6, Sanejament, and drainage drawings on pp. 348–350"
+        }
+      },
+      "ab": {
+        "source": "water-street-washing",
+        "facts": [
+          "F-valley-pou-street-washing"
+        ],
+        "locator": {
+          "en": "November–December 2023, PDF p. 15, Neteja viària amb aigua termal no potable"
+        }
+      },
+      "ac": {
+        "source": "water-caldes-irrigation",
+        "facts": [
+          "F-valley-caldes-irrigation"
+        ],
+        "locator": {
+          "en": "3 July 2015, opening paragraphs and Aprofitament d’aigües termals i pluvials"
         }
       }
     }

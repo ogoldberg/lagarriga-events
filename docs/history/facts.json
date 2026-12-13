@@ -7426,5 +7426,75 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Item 11, recording at 1:41:55–1:42:02 and 1:42:20–1:42:27. Local transcription of the official video. The speaker explains affordable access for residents and mentions possible municipal compensation. No amount, payee, share of the price or commitment to pay is specified. The essay paraphrases the reply."
+  },
+  {
+    "id": "F-valley-pou-reopening",
+    "chapter": "valley",
+    "claim": "In June 2026 La Garriga’s council reopened the Pou Calent public fountain on carrer Banys after replacing the pump.",
+    "source": "water-pou-reopening",
+    "passage": "després de substituir la bomba",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 9 June 2026, paragraphs 1–3. The council identifies the public fountain and street, dates the reopening to the previous Thursday and describes the pump replacement."
+  },
+  {
+    "id": "F-valley-pou-hours",
+    "chapter": "valley",
+    "claim": "The council reported that the fountain ran continuously from 9 am to 9 pm every day.",
+    "source": "water-pou-reopening",
+    "passage": "raja entre les 9 i les 21 hores, de manera ininterrompuda",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 9 June 2026, lead and paragraph 2. The lead specifies daily operation."
+  },
+  {
+    "id": "F-valley-pou-temperature",
+    "chapter": "valley",
+    "claim": "According to the council, water at the spout could reach 57°C.",
+    "source": "water-pou-reopening",
+    "passage": "arriba a sortir a 57 graus",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 9 June 2026, paragraph 4. The temperature is for the water as it comes out."
+  },
+  {
+    "id": "F-valley-pou-grate",
+    "chapter": "valley",
+    "claim": "The Pou Calent fountain has a bronze spout and a drain grate.",
+    "source": "water-banys-plans",
+    "passage": "neteja del broc de bronze, neteja de la reixeta de desguàs",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. February 2017, PDF p. 68. Item IPOCA001 provides for cleaning both parts of the fountain."
+  },
+  {
+    "id": "F-valley-pou-drainage",
+    "chapter": "valley",
+    "claim": "The 2017 plans proposed a combined sewer for carrer Banys. We could not trace the route from the fountain drain in the drawings.",
+    "source": "water-banys-plans",
+    "passage": "El sistema és unitari",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. February 2017, PDF p. 6, Sanejament. The drainage drawings on PDF pp. 348–350 do not establish where the fountain water goes. The proposal alone cannot confirm a connection."
+  },
+  {
+    "id": "F-valley-pou-street-washing",
+    "chapter": "valley",
+    "claim": "During the drought in October 2023 La Garriga resumed washing its streets using water drawn from the Pou Calent well. El Garric did not say whether it was collected after passing through the spout.",
+    "source": "water-street-washing",
+    "passage": "utilitzant-ne de termal i no potable, extreta del Pou Calent",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. El Garric 212, PDF p. 15, opening paragraphs and Servei ordinari. The account identifies the source of the water and leaves the collection point unspecified."
+  },
+  {
+    "id": "F-valley-caldes-irrigation",
+    "chapter": "valley",
+    "claim": "In Caldes de Montbui the irrigation system for the Hortes de Baix collected surplus thermal water from spas and washhouses.",
+    "source": "water-caldes-irrigation",
+    "passage": "la millora de l'eficiència de la recollida d'aigües termals sobrants de balnearis i safareigs",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 3 July 2015, opening paragraphs and section on thermal water and rainwater. The council describes the irrigation project for the growers of the Hortes de Baix."
   }
 ]
