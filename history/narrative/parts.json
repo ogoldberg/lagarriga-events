@@ -200,7 +200,13 @@
       {
         "type": "p",
         "text": {
-          "en": "The CUP wanted the council to negotiate temporary access to the spas at a price local people could afford while the deeds were under review.{h}{s} Two more questions followed. Should there be a fee for using the water, with meters to measure the flow? How much water were the operators allowed to use?{t}"
+          "en": "The second proposal asked the council to negotiate temporary access to the spas at a price residents could afford while the deeds were under review.{h}{s} It set no price and left open who would pay. It made no provision for the town to acquire a stake in a spa.{w}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Two more questions followed. Should there be a fee for using the water, with meters to measure the flow? How much water were the operators allowed to use?{t}"
         }
       },
       {
@@ -224,7 +230,7 @@
       {
         "type": "p",
         "text": {
-          "en": "The speaker who put the motion forward pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths.{j}"
+          "en": "In reply, the CUP speaker suggested the council might help cover the cost of residents’ visits. How that would work was still open.{x} The speaker also pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths.{j}"
         }
       },
       {
@@ -273,6 +279,18 @@
         "type": "p",
         "text": {
           "en": "The two sets of records overlap.{q}{r} For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020.{q} A commission could be missing from the records or filed under a broader heading. Our search could also have missed work done in-house.{q}{r}"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Remember the washhouse in Caldes de Montbui? You can go there for a bath today.{b} The council says those baths were possible because it bought the rights to the thermal water along with the spa.{c}"
+        }
+      },
+      {
+        "type": "narration",
+        "text": {
+          "en": "If La Garriga were to spend public money, what should it buy? A cheaper bath for residents, a lasting right to use the water, or both?"
         }
       }
     ],
@@ -518,6 +536,24 @@
         ],
         "locator": {
           "en": "Item 11, recording at 1:26:44–1:26:53 and 1:28:17–1:28:25"
+        }
+      },
+      "w": {
+        "source": "spring-thermal-motion",
+        "facts": [
+          "F-valley-motion-access-terms"
+        ],
+        "locator": {
+          "en": "Item 11, PDF p. 52, full text of the second proposal"
+        }
+      },
+      "x": {
+        "source": "water-motion-compensation",
+        "facts": [
+          "F-valley-motion-compensation"
+        ],
+        "locator": {
+          "en": "Item 11, recording at 1:41:55–1:42:02 and 1:42:20–1:42:27"
         }
       }
     }

@@ -7406,5 +7406,25 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Independently verified. Item 11, recording at 1:28:17–1:28:25. The speaker explicitly refers to the requested feasibility studies and excludes discussion within the present motion. This does not establish a commitment to order either study."
+  },
+  {
+    "id": "F-valley-motion-access-terms",
+    "chapter": "valley",
+    "claim": "The second clause set no price, assigned no payment to the council and proposed no ownership stake in a spa for the town.",
+    "source": "spring-thermal-motion",
+    "passage": "Negociar immediatament",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Read the full second clause, from SEGON to TERCER. It calls for negotiations over temporary access at an affordable price while the deeds are reviewed. It leaves out any amount, payer, division of cost or acquisition of an ownership interest. This describes the scope of that clause only. The first clause asks for clarification of existing rights."
+  },
+  {
+    "id": "F-valley-motion-compensation",
+    "chapter": "valley",
+    "claim": "In the debate, the CUP proposer raised the possibility of the council helping to cover the cost of affordable spa access for residents and said the arrangement was still open.",
+    "source": "water-motion-compensation",
+    "passage": "fins i tot compensant-ho per part de l’Ajuntament, està per definir",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording at 1:41:55–1:42:02 and 1:42:20–1:42:27. Local transcription of the official video. The speaker explains affordable access for residents and mentions possible municipal compensation. No amount, payee, share of the price or commitment to pay is specified. The essay paraphrases the reply."
   }
 ]
