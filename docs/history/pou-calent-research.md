@@ -141,21 +141,58 @@ The three linked geographic data queries use ETRS89 / UTM zone 31N (EPSG 25831).
 
 **A proposal for discussion.** Publish comparable withdrawal and water-level records for municipal and private wells. Ask the competent authority to investigate evidence of interference regardless of who offers a discount. Separately, seek a written commitment from each spa to reserve affordable places, publish uptake and review the arrangement after a season. Protecting the supply should apply equally to everyone, even if talks on access fail.
 
-**Unsent request to the Generalitat’s mining authority** · [Public information request form](https://web.gencat.cat/ca/seu-electronica/tramitacio/20313-acces-a-la-informacio-publica)
+### Can we see what the spas actually took?
 
-Assumpte — Perímetres de protecció i cabals autoritzats de les aigües termals de la Garriga
+**Search on 13 December 2026.** I could not locate a completed declaration for either spa or a dated series of water meter readings for the Pou Calent. A blank form, a maximum authorised flow, a reading from a pump test and a month’s withdrawals answer different questions.
+
+**A paper trail back to 2001.** A [reply to Parliament, file 314-05850/06, pp. 32–33](https://www.parlament.cat/document/bopc/50132.pdf#page=33) lists Balneari Blancafort and Balneari Termes Victòria de La Garriga among authorised operators. The reply describes six-monthly reports covering withdrawals, water levels, incidents in the protection zone and water analyses. Its inspection examples refer to bottling plants. It gives no readings for either spa and cannot establish how far back their files survive. The [current DAMT instructions](https://web.gencat.cat/ca/seu-electronica/tramitacio/21760-declaracions-de-les-empreses-sobre-aprofitament-de-laigua-minera/mod/3) allow a general meter where there is no individual meter at each intake. Seven points on the map need not produce seven series of readings.
+
+**What is online?**
+
+- The [Catalan open data catalogue](https://api.eu.socrata.com/api/catalog/v1?domains=analisi.transparenciacatalunya.cat&q=balnearis) returned no datasets for the individual queries `balnearis`, `termals`, `mineromedicinals`, `DAMT` or `extraccions`. The [groundwater observations](https://analisi.transparenciacatalunya.cat/resource/6899-hrme.json?codi_ine_municipi=08088) for municipality 08088 gave 64 water levels from six stations. None of their names or coordinates matched the mapped spa points or the Pou Calent site. The [IGME statistical series](https://aguasmineralesytermales.igme.es/datos-estadisticos) describes volumes bottled and visits to spas. A bather count cannot be converted into a volume pumped.
+- I searched the [Generalitat’s information request register](https://analisi.transparenciacatalunya.cat/Sector-P-blic/Relaci-de-sol-licituds-d-acc-s-a-la-informaci-p-bl/yjpn-vcw8/about_data) for earlier releases. The extract had 24,397 distinct request IDs from June 2015 to 2 December 2026, one without a subject. Searches of the subject field for Garriga, Blancafort, Pou Calent, thermal and spa terms, DAMT and groundwater extraction found no identifiable release for these sites. Broad titles, unindexed attachments and municipal requests can escape that search.
+- I searched the text of 233 [plenary records](https://dadesobertes.seu-e.cat/dataset/47f12506-6098-4f20-a749-2ae592082516/resource/b5d370d0-7916-48b6-8a69-3c7fa62a1467) from September 2010 to July 2026 and 52 [mayoral lists](https://www.lagarriga.cat/ajuntament-seu-electronica/informacio-oficial/relacio-de-decretsresolucions-dalcaldia) for well and spa names near references to flows, meters, withdrawals and pumps. This included duplicates. [Decree 2026-2187, PDF p. 22](https://www.lagarriga.cat/media/repository/documents/informacio-oficial/Relacio_de_decrets/2026/Relacio_resolucions_de_11-06-26_a_21-07-26.pdf#page=22) mentions a meter module and a main service panel for the Pou Calent. It could concern the electricity supply. I found no water readings in that entry.
+- [El 9 Nou reported 5,000 litres an hour on 31 October 2018](https://el9nou.cat/valles-oriental/actualitat/la-garriga-reobre-el-pou-calent-del-carrer-dels-banys/). The same rate appears on the tourism page above. It predates the [2026 pump change](https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar). Multiplying it by today’s opening hours would not establish daily withdrawals. A [1980 gas analysis reproduced in an IGME report, PDF p. 114](https://info.igme.es/SidPDF/000000/851/851_0001.pdf#page=114) lists 9 litres a second under La Garriga without identifying either operator. The [Universitat de Girona project list](https://www.udg.edu/es/directori/pagina-personal?IDP=93706&language=en-US&om=PP) records a 2000 assessment of the La Garriga–Samalús thermal aquifer for the mining department. I could not verify its contents.
+
+**Why request the limits and the readings separately?** The [ACA decision on 2023 water use, p. 5](https://documents.dadesobertes.gencat.cat/saip/ACA_2024_EXP_SIP001SOL2_00011138.pdf#page=5) directed the applicant to authorised volumes and refused access to actual use. In a separate [mineral water case, p. 10](https://documents.dadesobertes.gencat.cat/saip/EMT_2024_EXP_SIP001SOL2_00008694.pdf#page=10), the administration agreed to provide annual aggregates. Two decisions on bottling show that outcomes also vary by file. [11787, pp. 7–8](https://documents.dadesobertes.gencat.cat/saip/PRE_2025_EXP_SIP001SOL2_00011787.pdf#page=7) granted access to both authorised flow and five years of quarterly returns. [11760, pp. 9 and 12–13](https://documents.dadesobertes.gencat.cat/saip/PRE_2025_EXP_SIP001SOL2_00011760.pdf#page=12) allowed access to the limit and withheld the returns. The name in the register for 11760 differs from the name on the first PDF page. Identify the cases by file number. None decides disclosure for the two spas.
+
+**Unsent request to the Generalitat** · [Public information request form](https://web.gencat.cat/ca/seu-electronica/tramitacio/20313-acces-a-la-informacio-publica) · [Servei d’Investigació i Recursos Minerals](https://web.gencat.cat/ca/adreces-i-telefons/detall/index.html?codInf=13119)
+
+Assumpte — Volums d’aigua termal extrets a la Garriga i límits autoritzats
 
 Bon dia,
 
-El Cadastre Miner de Catalunya mostra el «Perímetre conjunt la Garriga» com a atorgat, amb data de 10 de juny de 2003. La sol·licitud es va publicar al BOE del 18 de febrer de 2000, pàgina 2136. Us demano còpia electrònica dels documents següents, si consten als vostres arxius.
+A l’atenció del Servei d’Investigació i Recursos Minerals. Estic documentant l’ús de l’aigua termal a la Garriga per a Agenda La Garriga. Us demano accés als registres existents dels pous 1 a 6 de Termes la Garriga i del sondeig del Pou Blancafort. Si disposeu de dades del Pou Calent municipal, també m’interessen, per separat.
 
-- La resolució d’atorgament, els plànols aprovats, les modificacions posteriors i els informes sobre l’afectació al Pou Calent o a altres pous, inclosos els assaigs de bombament amb observacions simultànies.
-- Els títols i les condicions vigents dels pous 1 a 6 de Termes la Garriga, del sondeig del Pou Blancafort i del Pou Calent, amb els usos admesos, els cabals màxims, els límits de volum individuals o conjunts i les obligacions de seguiment.
-- Des de 2018, les dades dels apartats 6, 7 i 12 a 14 de les declaracions semestrals DAMT dels dos balnearis, en especial els volums mensuals extrets, els nivells piezomètrics, les temperatures i les obres comunicades. Si és possible, en format reutilitzable i per captació. També us demano les dades equivalents del Pou Calent de què disposeu.
+- Des de gener de 2018 fins al darrer semestre disponible, les lectures, dates, volums mensuals extrets en m³ i nivells piezomètrics dels apartats 6 i 7 de les declaracions semestrals DAMT. Si hi ha un comptador general, us demano la sèrie conjunta i la indicació de les captacions que inclou. Agrairia també els registres de temperatura i d’obres dels apartats 12 a 14.
+- Per separat, els títols i les modificacions vigents durant aquest període, amb els usos admesos, els cabals i volums màxims individuals o conjunts i les condicions de seguiment.
+- La resolució i els plànols aprovats del «Perímetre conjunt la Garriga» que el Cadastre Miner identifica amb data de 10 de juny de 2003, les modificacions posteriors i els assaigs o informes sobre l’afectació a altres pous, inclòs el Pou Calent.
 
-No necessito dades personals. Si algun document correspon a un altre organisme, us agrairia que m’indiquéssiu quin és.
+Si alguna part no es pot facilitar, demano accés parcial a la resta. Si no es poden facilitar dades per captació, m’interessen els totals existents per establiment o, subsidiàriament, els totals conjunts dels dos balnearis per mes, semestre o any. Si és possible, en format reutilitzable. No demano dades personals ni de facturació.
 
-Moltes gràcies.
+Us agrairia que m’indiquéssiu quins anys anteriors a 2018 es conserven, si hi ha un inventari de les sèries i, si escau, quin altre organisme custodia els documents.
+
+Moltes gràcies,
+
+Agenda La Garriga
+
+**Unsent request for the town’s meter readings** · [Municipal information access service](https://lagarriga.cat/ajuntament-seu-electronica/2831-tramits-i-gestions/dret-dacces-a-la-informacio-publica) · [Contact office](https://lagarriga.cat/altres-continguts/contactar)
+
+Assumpte — Lectures i volums d’aigua extreta del Pou Calent de la Garriga
+
+Bon dia,
+
+Us agrairia que traslladéssiu aquesta petició a l’àrea responsable del Pou Calent del carrer dels Banys. Estic documentant l’ús de l’aigua termal per a Agenda La Garriga.
+
+Demano còpia dels registres disponibles des de 2018 de lectures del comptador d’aigua, volums extrets, hores de funcionament i períodes d’aturada de la bomba. M’interessen especialment les proves de cabal i les lectures anteriors i posteriors a la substitució de la bomba anunciada el juny de 2026. Si hi ha mesures separades del cabal al broc i del volum destinat a la neteja viària, us agrairia que les incloguéssiu.
+
+L’expedient 6964/2026 fa referència al manteniment de la font. El decret 2026-2187, expedient 9167/2026, esmenta un mòdul de comptadors. Podríeu indicar-me si correspon només a l’escomesa elèctrica o si també es mesura el volum d’aigua?
+
+Si no hi ha lectures de volum, agrairia els aforaments disponibles amb les dates i les unitats de mesura. Si és possible, en format electrònic reutilitzable i sense dades personals.
+
+Moltes gràcies,
+
+Agenda La Garriga
 
 ## Do La Garriga and Caldes de Montbui share a spring?
 
