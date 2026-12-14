@@ -433,7 +433,8 @@
     "aq": {
       "source": "water-pou-reopening",
       "facts": [
-        "F-valley-pou-temperature"
+        "F-valley-pou-temperature",
+        "F-valley-pou-reopening"
       ],
       "locator": {
         "en": "9 June 2026, lead and paragraphs 1–4"
@@ -462,7 +463,7 @@
     {
       "type": "p",
       "text": {
-        "en": "Start at the placeta de Santa Isabel. The *Gran Enciclopèdia Catalana* describes it as the one place in La Garriga where a spring flowed out of its own accord, its water drawn by a well from a small area.{j} The square had its own public well until 1903, when the council allowed Ginés Mallol to close it because of its poor condition.{am} From there, walk along carrer dels Banys to the Pou Calent, a separate public well. Its water is now pumped from 65 metres down.{an}",
+        "en": "Start at the placeta de Santa Isabel. The *Gran Enciclopèdia Catalana* puts La Garriga’s only naturally flowing thermal spring here, with the water drawn through a well in a small area.{j} On 24 May 1903 the council gave permission to close the square’s public well because it was in poor condition.{am} At the Pou Calent, the town’s tourism site says, the water is drawn from 65 metres down.{an}",
         "ca": "Només una font termal brolla de manera natural a la superfície, a la placeta de Santa Isabel; les aigües s’extreuen per mitjà d’un pou en una àrea limitada {j}. Els documents en donen la temperatura en termes lleugerament diferents. La Gran Enciclopèdia Catalana diu que l’aigua surt a més de 60 °C {k}, l’informe arqueològic del 2008 sobre la Doma dona 60 °C {l}, i un estudi geològic del 1988 parla de temperatures de sortida d’uns 60 °C {m}. L’enciclopèdia classifica l’aigua com a oligometàl·lica, hipertermal i radioactiva {n}.",
         "es": "Solo una fuente termal brota de forma natural en la superficie, en la placeta de Santa Isabel; las aguas se extraen mediante un pozo en una zona limitada {j}. Las obras consultadas dan su temperatura en términos ligeramente distintos. La Gran Enciclopèdia Catalana dice que el agua sale a más de 60 °C {k}, el informe arqueológico de 2008 sobre la Doma da 60 °C {l} y un estudio geológico de 1988 habla de temperaturas de salida de unos 60 °C {m}. La enciclopedia clasifica el agua como oligometálica, hipertermal y radiactiva {n}."
       }
@@ -479,7 +480,7 @@
     {
       "type": "p",
       "text": {
-        "en": "Look for the coat of arms on the public fountain of the Pou Calent. The town’s heritage leaflet calls it the oldest known representation of La Garriga’s arms.{w} When the town put together that leaflet, the public baths next door were still a recent memory.{x} The leaflet also tells us about hot spring water delivered to people’s homes for the washing.{x}",
+        "en": "Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms.{w} The leaflet recalls the public baths next door, the baths *de la Maria*, still there until shortly before the account was written.{x} It tells us that hot spring water was even delivered to people’s homes for the washing.{x}",
         "ca": "L’accés públic a l’aigua termal va ser sovint disputat per interessos econòmics privats que la volien per a ells, i el 1891 els tribunals van declarar legal l’ús comunal de l’aigua {v}. La font pública del Pou Calent té la representació més antiga de l’escut de la Garriga {w}. Segons el fullet, fins no fa gaires anys hi havia uns banys públics al costat del Pou Calent, i fins i tot es portava aigua termal a les cases per fer la bugada {x}.",
         "es": "El acceso público al agua termal fue a menudo disputado por intereses económicos privados que la querían para sí, y en 1891 los tribunales declararon lícito el uso comunal del agua {v}. La fuente pública del Pou Calent lleva la representación más antigua del escudo de La Garriga {w}. Según el folleto, hasta hace no muchos años había baños públicos junto al Pou Calent, e incluso se llevaba agua termal a las casas para hacer la colada {x}."
       }
@@ -487,13 +488,13 @@
     {
       "type": "p",
       "text": {
-        "en": "The well stood on private ground, and people reached it through a small passage.{ah} The owner asked to move the well to the street so the passage could be closed.{ah} The council agreed, on condition that the town’s arms were carved in the stone above the new well.{ao} The well by the street was built in 1872, but it carries the date 1863, when its public use was confirmed.{ah}"
+        "en": "The well stood on private ground, and people reached it through a small passage.{ah} In 1872 the council agreed to let the owner move the well to the street so the passage could be closed.{ah}{ao} The condition was that the town’s arms be carved in the stone above the new well.{ao} The street well was built that year, but the date it carries is 1863, when its public use was confirmed.{ah}"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment itself revoked a royal order only as to its limit on the size of the vessels residents could fill.{ap}"
+        "en": "The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.{ap}"
       }
     },
     {
@@ -505,7 +506,7 @@
     {
       "type": "p",
       "text": {
-        "en": "The *Gran Enciclopèdia Catalana*, describing an earlier state of affairs, says that every house in the sector around the spring had naturally hot water, and that some households used it to heat their homes in winter.{t}",
+        "en": "The *Gran Enciclopèdia Catalana* says that every house in the sector around the spring had naturally hot water, and that some households used it to heat their homes in winter.{t}",
         "ca": "Sobre l’aigua calenta a les cases, els dos documents no coincideixen. L’enciclopèdia diu que totes les cases de la zona de la font tenen aigua calenta natural, i que fins i tot algunes la fan servir per escalfar la casa a l’hivern {t}. El fullet diu que la majoria de cases del centre de la vila que antigament tenien aigua calenta gratuïta han perdut aquest privilegi a mesura que ha augmentat l’explotació de l’aigua termal {u}.",
         "es": "Sobre el agua caliente en las casas, las dos obras discrepan. La enciclopedia dice que todas las casas de la zona de la fuente tienen agua caliente natural, y que algunas incluso la usan para calentar sus viviendas en invierno {t}. El folleto dice que la mayoría de las casas del centro que antes tenían agua caliente gratuita han perdido ese privilegio a medida que ha aumentado la explotación del agua termal {u}."
       }
@@ -534,7 +535,7 @@
     {
       "type": "p",
       "text": {
-        "en": "How hot is the water? The *Gran Enciclopèdia Catalana* gives more than 60 °C at the spring.{k} At the Pou Calent it comes out cooler. According to the town’s tourism site, it is drawn at about 59 °C and reaches the surface below 50 °C.{an} After the pump was replaced in 2026, the council said the water could reach 57 °C at the spout.{aq} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n}"
+        "en": "How hot is the water? The *Gran Enciclopèdia Catalana* gives more than 60 °C at the spring.{k} At the Pou Calent, the town’s tourism site gives about 59 °C at depth and below 50 °C at the surface.{an} It describes the water as unfit to drink.{an} In June 2026 the council reopened the fountain on carrer Banys after replacing the pump.{aq} It said the water could reach 57 °C at the spout.{aq} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n}"
       }
     },
     {
@@ -554,7 +555,7 @@
     {
       "type": "p",
       "text": {
-        "en": "The *Gran Enciclopèdia Catalana* notes that the town’s springs rise in granite at the same temperature and with the same composition, and that this led one author to suggest a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study treats La Garriga and Caldes de Montbui as two established geothermal systems on the same fault.{ar}"
+        "en": "The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to suggest a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.{ar}"
       }
     },
     {
@@ -657,7 +658,7 @@
     {
       "type": "p",
       "text": {
-        "en": "The Consorci per a la Defensa del Besòs was set up in 1988.{ae} By 1998 the water in the Congost was considerably cleaner.{af} In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network.{ag}",
+        "en": "The Consorci per a la Defensa del Besòs was set up in 1988.{ae} By 1998 the water quality of the Congost was considerably better.{af} In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network.{ag}",
         "ca": "El Consorci per a la Defensa del Besòs es va crear el 1988 {ae}. El 1998 la qualitat de l’aigua del Congost era considerablement millor {af}. El setembre del 2006 es va proposar part de la conca, inclòs el Congost, com a Lloc d’Importància Comunitària, cosa que la incorporaria a la xarxa europea Natura 2000 {ag}.",
         "es": "El Consorci per a la Defensa del Besòs se creó en 1988 {ae}. En 1998 la calidad del agua del Congost era considerablemente mejor {af}. En septiembre de 2006 una parte de la cuenca, incluido el Congost, se propuso como Lugar de Importancia Comunitaria, lo que la incorporaría a la red europea Natura 2000 {ag}."
       }
@@ -665,7 +666,7 @@
     {
       "type": "p",
       "text": {
-        "en": "The otter came back. In January 2005, ten of its droppings were found in the stretch of river studied, more than forty years after it had disappeared.{as}"
+        "en": "In January 2005, more than forty years after the otter had disappeared, ten otter droppings were found in the stretch of river studied.{as}"
       }
     },
     {
