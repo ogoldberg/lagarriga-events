@@ -611,6 +611,12 @@ END:VEVENT`]);
   const {parseIcalFeed} = await import("../ingest/lib.mjs");
   const items = parseIcalFeed(shifted, {from:"2026-10-25", to:"2026-10-25"});
   assert.deepEqual(items.map(i => i.dates[0].timeStart), ["02:45","02:45"]);
+  const outside = shifted.replace("20261017T191500\nDTEND;TZID=Europe/Madrid:20261017T193000\nLOCATION",
+    "20261017T194500\nDTEND;TZID=Europe/Madrid:20261017T200000\nLOCATION");
+  const together = parseIcs(outside, new Date("2026-10-25T00:00Z"));
+  assert.deepEqual(together.map(e => e.start), ["2026-10-25T02:15:00.000Z","2026-10-25T02:15:00.000Z"]);
+  assert.equal(new Set(together.map(e => e.id)).size, 2);
+  assert.deepEqual(parseIcs(outside, new Date("2026-10-25T00:00Z")).map(e => e.id), together.map(e => e.id));
 });
 
 test("UTC extras on the following Madrid day do not end a floating venue series early", async () => {
@@ -679,6 +685,15 @@ END:VEVENT`]);
   assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-03-29T01:30:00.000Z","2026-03-29T02:00:00.000Z"]]);
   const venue = parseIcalFeed(input, {from:"2026-03-29", to:"2026-03-29"});
   assert.deepEqual(venue.map(i => i.dates[0].timeStart), ["03:30"]);
+  const fixed = input.replace(TZ, `BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE`);
+  assert.deepEqual(parseIcs(fixed, new Date("2026-03-29T00:00Z")).map(e => e.start), ["2026-03-29T02:30:00.000Z"]);
 });
 
 test("old Madrid hourly series reach both listing windows", async () => {

@@ -77,15 +77,16 @@ export function* feedGroups(comp) {
   for (const exceptions of overrides.values()) yield {master: null, exceptions};
 }
 
-// Compare real offsets for UTC periods without converting through an
-// ambiguous wall time. The venue reader also uses Madrid civil time.
-const madridOffset = new Intl.DateTimeFormat("en", {
-  timeZone:"Europe/Madrid", timeZoneName:"longOffset",
-});
-function offsetSeconds(instant) {
-  const name = madridOffset.formatToParts(instant.toJSDate()).find(p => p.type === "timeZoneName").value;
-  const match = /^GMT([+-])(\d+):(\d+)$/.exec(name);
-  return match ? (match[1] === "-" ? -1 : 1) * (Number(match[2]) * 3600 + Number(match[3]) * 60) : 0;
+// ical.js resolves utcOffset for a wall time. For a known UTC instant
+// use the feed's transitions instead, including both sides of a folded hour.
+function offsetSeconds(instant, zone) {
+  const fallback = zone.utcOffset(instant); // expands this year's VTIMEZONE transitions
+  const ms = instant.toJSDate().getTime();
+  for (let i = (zone.changes?.length || 0) - 1; i >= 0; i--) {
+    const c = zone.changes[i];
+    if (Date.UTC(c.year, c.month - 1, c.day, c.hour, c.minute, c.second) <= ms) return c.utcOffset;
+  }
+  return fallback;
 }
 
 // Jump by whole wall-clock intervals in the series' own zone.
@@ -220,14 +221,15 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       // through wall time would collapse the repeated hour into one slot.
       const shifted = start.clone();
       shifted.addDuration(range.startDate.subtractDate(range.recurrenceId));
-      if (start.zone.tzid === "UTC" && range.startDate.zone.tzid === "Europe/Madrid") {
+      const zone = range.startDate.zone;
+      if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
         // Crossing the spring gap advances the clock by an extra hour.
         // Keep a correction only if it represents the requested wall time.
-        const after = offsetSeconds(shifted);
-        const correction = offsetSeconds(start) - after;
+        const after = offsetSeconds(shifted, zone);
+        const correction = offsetSeconds(start, zone) - after;
         if (correction) {
           shifted.adjust(0, 0, 0, correction);
-          if (offsetSeconds(shifted) !== after) shifted.adjust(0, 0, 0, -correction);
+          if (offsetSeconds(shifted, zone) !== after) shifted.adjust(0, 0, 0, -correction);
         }
       }
       const duration = range.duration;
@@ -318,13 +320,19 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
   };
 
   const out = [];
+  const idCounts = new Map();
   const push = (ev, start, end, seriesId, series) => {
     if (ev.component.getFirstPropertyValue("status") === "CANCELLED") return;
     const s = start.toJSDate();
     const e = end ? end.toJSDate() : s;
     if (e < from || s > to) return;
+    // Distinct original slots can land at the same instant after a change.
+    // Keep existing deep links and disambiguate later slots in source order.
+    const baseId = `${ev.uid}-${s.toISOString()}`;
+    const ordinal = (idCounts.get(baseId) || 0) + 1;
+    idCounts.set(baseId, ordinal);
     out.push({
-      id: `${ev.uid}-${s.toISOString()}`,
+      id: ordinal === 1 ? baseId : `${baseId}-${ordinal}`,
       title: ev.summary || "",
       start: start.isDate ? start.toString() : s.toISOString(),
       end: end ? (end.isDate ? end.toString() : e.toISOString()) : null,
