@@ -122,6 +122,8 @@ function rangeTime(time, zone) {
   return instant;
 }
 
+const calendarDayMs = time => Date.UTC(time.year, time.month - 1, time.day);
+
 // A change of time is expressed on the new schedule's clock. Relabelling
 // the old wall time with the new zone would add the zone difference twice.
 function rangeShift(change) {
@@ -152,17 +154,16 @@ function addOnClock(start, duration, zone) {
 function rangeSlot(master, range, start, period) {
   const zone = range.startDate.zone;
   let shifted;
-  if (range.startDate.isDate !== range.recurrenceId.isDate) {
+  if (range.startDate.isDate !== range.recurrenceId.isDate || range.startDate.isDate !== start.isDate) {
     // Anchor a type change on the replacement, preserving calendar days.
-    const day = time => Date.UTC(time.year, time.month - 1, time.day);
     const original = rangeTime(start, range.recurrenceId.zone);
     shifted = range.startDate.clone();
-    shifted.adjust((day(original) - day(range.recurrenceId)) / 864e5, 0, 0, 0);
+    shifted.adjust((calendarDayMs(original) - calendarDayMs(range.recurrenceId)) / 864e5, 0, 0, 0);
   } else {
     shifted = addOnClock(start, rangeShift(range), zone);
   }
   const sameDuration = range.duration.toSeconds() === master.duration.toSeconds();
-  const end = sameDuration && period?.end
+  const end = !shifted.isDate && sameDuration && period?.end
     ? addOnClock(shifted, period.end.subtractDate(start), shifted.zone)
     : addOnClock(shifted, range.duration, zone);
   return {item: range, start: shifted, end};
@@ -274,9 +275,15 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   for (let i = ranges.length - 1; i >= -1; i--) {
     const change = i < 0 ? master : ranges[i];
     if (cancelled(change) || !change.startDate) continue;
-    const shift = i < 0 ? 0 : rangeShift(change).toSeconds();
-    const margin = i < 0 || change.startDate.isDate ||
-      (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
+    const changesType = i >= 0 && change.startDate.isDate !== change.recurrenceId.isDate;
+    const shift = i < 0 ? 0 : changesType
+      ? (calendarDayMs(change.startDate) - calendarDayMs(change.recurrenceId)) / 1000
+      : rangeShift(change).toSeconds();
+    // An override changing the date type can move any slot on the
+    // original day to a different local day, regardless of its hour.
+    const exact = i < 0 || (!changesType && (change.startDate.isDate ||
+      (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC")));
+    const margin = exact ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
     // A segment starting after the lower bound cannot require a rewind.
     if (i >= 0 && change.recurrenceId.toJSDate().getTime() >= fromMs && change.startDate.toJSDate().getTime() >= fromMs) continue;

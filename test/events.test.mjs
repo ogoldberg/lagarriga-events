@@ -1458,3 +1458,47 @@ END:VEVENT`]);
       : [true, "2026-12-15", "2026-12-16"]);
   }
 });
+
+test("the first visible all-day shift retains every original hourly slot and its link", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:to-day
+DTSTART:20261101T000000Z
+DURATION:PT1H
+RRULE:FREQ=HOURLY
+SUMMARY:Orig
+END:VEVENT
+BEGIN:VEVENT
+UID:to-day
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261102T230000Z
+DTSTART;VALUE=DATE:20261103
+DURATION:P1D
+SUMMARY:NextDay
+END:VEVENT`]);
+  const ids = date => parseIcs(input, date, {maxPerSeries: 200}).filter(e => e.start === "2026-11-30").map(e => e.id);
+  const last = ids(new Date(2026, 11, 2));
+  assert.equal(last.length, 24);
+  assert.deepEqual(last, ids(new Date(2026, 11, 1)));
+});
+
+test("period and date-only extras follow the replacement's date type", () => {
+  const calendar = (duration, extra, start) => feed([`BEGIN:VEVENT
+UID:extra
+DTSTART:20261201T180000Z
+DURATION:${duration}
+RRULE:FREQ=WEEKLY;COUNT=3
+RDATE;VALUE=${extra}
+SUMMARY:Orig
+END:VEVENT
+BEGIN:VEVENT
+UID:extra
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261208T180000Z
+DTSTART${start}
+DURATION:${duration}
+SUMMARY:Replacement
+END:VEVENT`]);
+  const last = input => parseIcs(input, new Date("2026-12-01T00:00Z")).at(-1);
+  const day = last(calendar("P1D", "PERIOD:20261215T180000Z/PT30M", ";VALUE=DATE:20261208"));
+  const timed = last(calendar("PT1H", "DATE:20261216", ":20261208T200000Z"));
+  assert.deepEqual([day.start, day.end, timed.start, timed.end],
+    ["2026-12-15", "2026-12-16", "2026-12-16T20:00:00.000Z", "2026-12-16T21:00:00.000Z"]);
+});
