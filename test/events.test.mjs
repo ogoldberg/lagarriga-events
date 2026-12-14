@@ -1251,9 +1251,13 @@ DTSTART:20261202T083000Z
 DURATION:PT15M
 SUMMARY:Resumed
 END:VEVENT`]);
-  const id = date => parseIcs(text, new Date(date), {maxPerSeries: 200})
-    .find(e => e.title === "Resumed" && e.start === "2026-12-02T09:00:00.000Z").id;
-  assert.equal(id("2026-12-02T00:00Z"), id("2026-12-04T09:00Z"));
+  const id = (input, date, start) => parseIcs(input, new Date(date), {maxPerSeries: 200})
+    .find(e => e.title === "Resumed" && e.start === start).id;
+  const check = (input, early, late, start) => assert.equal(id(input, early, start), id(input, late, start));
+  check(text, "2026-12-02T00:00Z", "2026-12-04T09:00Z", "2026-12-02T09:00:00.000Z");
+  const shifted = text.replace("20261202T070000Z", "20261202T060000Z")
+    .replaceAll("DTSTART:20261202T08", "DTSTART:20261204T08");
+  check(shifted, "2026-12-04T00:00Z", "2026-12-07T00:00Z", "2026-12-04T09:00:00.000Z");
 });
 
 test("a feed with multiple recurrence rules offers only individual exports", () => {
@@ -1267,4 +1271,38 @@ SUMMARY:Class
 END:VEVENT`]);
   const [first] = parseIcs(text, new Date("2026-12-13T00:00Z"));
   assert.equal(first.series, null);
+});
+
+test("changing zones without moving the start still changes the clock for local durations", () => {
+  const text = feed([`BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:overseas
+DTSTART;TZID=America/New_York:20261023T180000
+DURATION:PT1H
+RRULE:FREQ=DAILY;COUNT=3
+SUMMARY:Slot
+END:VEVENT
+BEGIN:VEVENT
+UID:overseas
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=America/New_York:20261023T180000
+DTSTART;TZID=Europe/Madrid:20261024T000000
+DURATION:P1D
+SUMMARY:Festival
+END:VEVENT`]);
+  const slot = parseIcs(text, new Date("2026-10-25T12:00Z")).find(e => e.start === "2026-10-24T22:00:00.000Z");
+  assert.equal(slot.end, "2026-10-25T23:00:00.000Z");
 });

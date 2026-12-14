@@ -132,7 +132,8 @@ function rangeShift(change) {
 // Preserve UTC identity through a folded hour while adding wall time.
 // Keep an offset correction only when the requested wall time exists.
 function addOnClock(start, duration, zone) {
-  const shifted = start.clone();
+  if (!duration.toSeconds()) return start.clone();
+  const shifted = start.zone.tzid === "UTC" ? start.clone() : rangeTime(start, zone);
   shifted.addDuration(duration);
   if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
     const after = offsetSeconds(shifted, zone);
@@ -143,6 +144,17 @@ function addOnClock(start, duration, zone) {
     }
   }
   return shifted;
+}
+
+// Use the same effective period for visibility and for the slot itself.
+function rangeSlot(master, range, start, period) {
+  const zone = range.startDate.zone;
+  const shifted = addOnClock(start, rangeShift(range), zone);
+  const sameDuration = range.duration.toSeconds() === master.duration.toSeconds();
+  const end = sameDuration && period?.end
+    ? addOnClock(shifted, period.end.subtractDate(start), start.zone)
+    : addOnClock(shifted, range.duration, zone);
+  return {item: range, start: shifted, end};
 }
 
 // Jump by whole wall-clock intervals in the series' own zone.
@@ -235,9 +247,13 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // An active, explicitly extended slot can still share a link with an
   // earlier delayed occurrence after the earlier occurrence has ended.
   if (ranges.length) {
-    for (const {start, end} of periods.values()) {
+    for (const period of periods.values()) {
+      const active = ranges.findLast(r => r.recurrenceId.compare(period.start) <= 0);
+      if (active && cancelled(active)) continue;
+      const {start, end} = active?.startDate
+        ? rangeSlot(master, active, period.start, period) : period;
       if (end.toJSDate().getTime() < fromMs || start.toJSDate().getTime() >= fromMs) continue;
-      const duration = end.subtractDate(start).toSeconds();
+      const duration = end.subtractDateTz(start).toSeconds();
       if (duration > longest) {
         longest = duration;
         longestZone = start.zone;
@@ -333,18 +349,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     }
     let slot;
     if (range?.startDate) {
-      // Shift on the new schedule's clock. Keep explicit UTC instants
-      // distinct through the repeated hour, even for a location-only edit.
-      const zone = range.startDate.zone;
-      const shift = rangeShift(range);
-      const original = start.zone.tzid === "UTC" || !shift.toSeconds()
-        ? start : rangeTime(start, zone);
-      const shifted = addOnClock(original, shift, zone);
-      const sameDuration = range.duration.toSeconds() === master.duration.toSeconds();
-      const end = sameDuration && period?.end
-        ? addOnClock(shifted, period.end.subtractDate(start), start.zone)
-        : addOnClock(shifted, range.duration, zone);
-      slot = {item: range, start: shifted, end};
+      slot = rangeSlot(master, range, start, period);
     } else {
       const detail = master.getOccurrenceDetails(start);
       slot = {item: detail.item, start: detail.startDate,
