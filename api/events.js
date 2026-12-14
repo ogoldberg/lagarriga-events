@@ -77,7 +77,18 @@ export function* feedGroups(comp) {
   for (const exceptions of overrides.values()) yield {master: null, exceptions};
 }
 
-// Jump by whole intervals only when UTC makes their length constant.
+// Compare real offsets for UTC periods without converting through an
+// ambiguous wall time. The venue reader also uses Madrid civil time.
+const madridOffset = new Intl.DateTimeFormat("en", {
+  timeZone:"Europe/Madrid", timeZoneName:"longOffset",
+});
+function offsetSeconds(instant) {
+  const name = madridOffset.formatToParts(instant.toJSDate()).find(p => p.type === "timeZoneName").value;
+  const match = /^GMT([+-])(\d+):(\d+)$/.exec(name);
+  return match ? (match[1] === "-" ? -1 : 1) * (Number(match[2]) * 3600 + Number(match[3]) * 60) : 0;
+}
+
+// Jump by whole wall-clock intervals in the series' own zone.
 // Keep the original DTSTART for exports, RDATEs and exception matching.
 // Calendar filters and multiple rules need the full iterator.
 function ruleIterator(component, master, lookback, fromMs) {
@@ -91,12 +102,14 @@ function ruleIterator(component, master, lookback, fromMs) {
     (field === "BYMINUTE" && rule.freq === "HOURLY" && values[0] === dtstart.minute) ||
     (field === "BYSECOND" && rule.freq !== "SECONDLY" && values[0] === dtstart.second));
   const slots = (rule.parts.BYMINUTE?.length || 1) * (rule.parts.BYSECOND?.length || 1);
-  if (seconds && Number.isFinite(fromMs) && dtstart.zone.tzid === "UTC" &&
-      rules.length === 1 && fixed) {
+  if (seconds && Number.isFinite(fromMs) && !dtstart.isDate && rules.length === 1 && fixed) {
     const interval = seconds * rule.interval;
     const elapsed = (fromMs - dtstart.toJSDate().getTime()) / 1000;
     // Include a slot starting before the window if its end is still visible.
-    const skip = Math.floor((elapsed - lookback) / interval);
+    // Wall-clock steps are independent of DST. Leave room for offset changes
+    // between DTSTART and the window before filtering exact instants.
+    const padding = dtstart.zone.tzid === "UTC" ? 0 : 86400;
+    const skip = Math.floor((elapsed - lookback - padding) / interval);
     if (skip > 0) {
       if (rule.count && skip * slots >= rule.count) return null;
       if (rule.count) {
@@ -207,6 +220,16 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       // through wall time would collapse the repeated hour into one slot.
       const shifted = start.clone();
       shifted.addDuration(range.startDate.subtractDate(range.recurrenceId));
+      if (start.zone.tzid === "UTC" && range.startDate.zone.tzid === "Europe/Madrid") {
+        // Crossing the spring gap advances the clock by an extra hour.
+        // Keep a correction only if it represents the requested wall time.
+        const after = offsetSeconds(shifted);
+        const correction = offsetSeconds(start) - after;
+        if (correction) {
+          shifted.adjust(0, 0, 0, correction);
+          if (offsetSeconds(shifted) !== after) shifted.adjust(0, 0, 0, -correction);
+        }
+      }
       const duration = range.duration;
       const end = shifted.clone();
       const periodEnd = periods.get(key);

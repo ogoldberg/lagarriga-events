@@ -758,7 +758,7 @@ export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.ca
           title: decodeEntities(ev.summary || master?.summary || ""),
           url: fixScheme(ev.component.getFirstPropertyValue("url") || master?.component.getFirstPropertyValue("url") || ""),
           feedText: htmlToText(`<body>${ev.description || master?.description || ""}</body>`, baseUrl),
-          location: decodeEntities(ev.location || master?.location || ""),
+          location: decodeEntities((ev.component.hasProperty("location") ? ev.location : master?.location) || ""),
           dates: [date],
         });
       }

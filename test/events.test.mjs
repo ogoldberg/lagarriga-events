@@ -657,3 +657,61 @@ END:VEVENT`]);
   assert.deepEqual(parseIcs(finite, now).map(e => e.start),
     ["2026-11-30T00:00:00.000Z","2026-11-30T00:30:00.000Z","2026-11-30T01:00:00.000Z"]);
 });
+
+test("a UTC period and Madrid rule agree when the new time crosses the spring clock change", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:clock
+DTSTART;TZID=Europe/Madrid:20260315T013000
+DTEND;TZID=Europe/Madrid:20260315T020000
+RRULE:FREQ=WEEKLY;COUNT=3
+RDATE;VALUE=PERIOD:20260329T003000Z/PT30M
+SUMMARY:Slot
+END:VEVENT
+BEGIN:VEVENT
+UID:clock
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20260322T013000
+DTSTART;TZID=Europe/Madrid:20260322T033000
+DTEND;TZID=Europe/Madrid:20260322T040000
+SUMMARY:Moved
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-03-29T00:00Z"));
+  assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-03-29T01:30:00.000Z","2026-03-29T02:00:00.000Z"]]);
+  const venue = parseIcalFeed(input, {from:"2026-03-29", to:"2026-03-29"});
+  assert.deepEqual(venue.map(i => i.dates[0].timeStart), ["03:30"]);
+});
+
+test("old Madrid hourly series reach both listing windows", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:local
+DTSTART;TZID=Europe/Madrid:20000101T100000
+RRULE:FREQ=HOURLY
+SUMMARY:Slot
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"));
+  assert.equal(events[0]?.start, "2026-11-30T00:00:00.000Z");
+  assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"}).length, 24);
+});
+
+test("venue overrides inherit the original location only if the field is omitted", async () => {
+  const {parseIcalFeed, townIn} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:tour
+DTSTART:20261214T100000Z
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Tour
+LOCATION:La Garriga
+URL:https://example.org/tour
+END:VEVENT
+BEGIN:VEVENT
+UID:tour
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261221T100000Z
+DTSTART:20261221T100000Z
+LOCATION:
+END:VEVENT`]);
+  const locations = text => parseIcalFeed(text, {from:"2026-12-14", to:"2026-12-31"}).map(i => i.location);
+  assert.deepEqual(locations(input), ["La Garriga","",""]);
+  assert.deepEqual(locations(input.replace("LOCATION:\n","")), ["La Garriga","La Garriga","La Garriga"]);
+  assert.equal(locations(input).filter(place => townIn(place,["La Garriga"])).length, 1);
+});
