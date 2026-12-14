@@ -741,8 +741,12 @@ export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.ca
     const items = [];
     // Madrid midnight falls on the preceding UTC date in both seasons.
     const earliest = Date.parse(from + "T00:00:00Z") - 864e5;
+    // Bound traversal in the iterator's instant order. Mixed floating and
+    // zoned dates can have different local days in that order. Apply the
+    // actual inclusive Madrid window below, after converting each slot.
+    const cutoff = Date.parse(to + "T00:00:00Z") + 2 * 864e5;
     for (const {master, exceptions} of feedGroups(comp)) {
-      for (const {item: ev, start, end} of occurrences(master, exceptions, t => local(t).ymd > to, earliest)) {
+      for (const {item: ev, start, end} of occurrences(master, exceptions, t => t.toJSDate().getTime() >= cutoff, earliest)) {
         const s = local(start);
         const e = end ? local(end) : s;
         const dateStart = s.ymd;

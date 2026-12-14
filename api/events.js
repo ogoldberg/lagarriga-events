@@ -85,8 +85,14 @@ function ruleIterator(component, master, lookback, fromMs) {
   const rules = component.getAllProperties("rrule");
   const rule = rules[0].getFirstValue();
   const seconds = {HOURLY: 3600, MINUTELY: 60, SECONDLY: 1}[rule.freq];
+  // Explicit minute/second defaults do not change the phase or slot count.
+  const fixed = Object.entries(rule.parts).every(([field, values]) =>
+    values.length === 1 && (
+      (field === "BYMINUTE" && rule.freq === "HOURLY" && values[0] === dtstart.minute) ||
+      (field === "BYSECOND" && rule.freq !== "SECONDLY" && values[0] === dtstart.second)
+    ));
   if (seconds && Number.isFinite(fromMs) && dtstart.zone.tzid === "UTC" &&
-      rules.length === 1 && !Object.keys(rule.parts).length) {
+      rules.length === 1 && fixed) {
     const interval = seconds * rule.interval;
     const elapsed = (fromMs - dtstart.toJSDate().getTime()) / 1000;
     // Include a slot starting before the window if its end is still visible.
@@ -194,9 +200,21 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     const local = (range || hasExcludedDays) && !start.isDate && start.zone.tzid !== master.startDate.zone.tzid
       ? start.convertToZone(master.startDate.zone) : start;
     if (hasExcludedDays && excluded.has(local.toString().slice(0, 10))) continue;
-    const detail = master.getOccurrenceDetails(range ? local : start);
-    const slot = {item: detail.item, start: detail.startDate,
-      end: (detail.item === master && periods.get(key)) || detail.endDate};
+    let slot;
+    if (range?.startDate && range.recurrenceId.zone.tzid === range.startDate.zone.tzid &&
+        range.recurrenceId.compare(range.startDate) === 0) {
+      // A metadata-only edit must not round-trip an instant through an
+      // ambiguous local hour or erase a period's individual duration.
+      const duration = range.duration;
+      const end = start.clone();
+      end.addDuration(duration);
+      const sameDuration = duration.toSeconds() === master.duration.toSeconds();
+      slot = {item: range, start, end: (sameDuration && periods.get(key)) || end};
+    } else {
+      const detail = master.getOccurrenceDetails(range ? local : start);
+      slot = {item: detail.item, start: detail.startDate,
+        end: (detail.item === master && periods.get(key)) || detail.endDate};
+    }
     if (ranges.some(x => !cancelled(x) && x.startDate && x.startDate.compare(slot.start) < 0)) {
       deferred.push(slot);
       continue;

@@ -567,3 +567,66 @@ END:VEVENT`]);
     ["2026-10-25T01:30:00.000Z","2026-10-25T01:55:00.000Z"],
   ]);
 });
+
+test("an hourly rule with a matching minute filter can seek through decades of history", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:filtered
+DTSTART:19900101T100000Z
+RRULE:FREQ=HOURLY;BYMINUTE=0
+SUMMARY:Slot
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"), {maxPerSeries:1});
+  assert.deepEqual(events.map(e => e.start), ["2026-11-30T00:00:00.000Z"]);
+  assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"}).length, 24);
+});
+
+test("a location-only change preserves both UTC instants across the autumn clock change", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:repeat
+DTSTART;TZID=Europe/Madrid:20261017T190000
+DTEND;TZID=Europe/Madrid:20261017T191500
+RDATE;VALUE=PERIOD:20261025T003000Z/PT15M,20261025T013000Z/PT25M
+SUMMARY:Show
+END:VEVENT
+BEGIN:VEVENT
+UID:repeat
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261017T190000
+DTSTART;TZID=Europe/Madrid:20261017T190000
+DTEND;TZID=Europe/Madrid:20261017T191500
+LOCATION:New hall
+SUMMARY:Show
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-10-25T00:00Z"));
+  assert.deepEqual(events.map(e => [e.location,e.start,e.end]), [
+    ["New hall","2026-10-25T00:30:00.000Z","2026-10-25T00:45:00.000Z"],
+    ["New hall","2026-10-25T01:30:00.000Z","2026-10-25T01:55:00.000Z"],
+  ]);
+});
+
+test("UTC extras on the following Madrid day do not end a floating venue series early", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:mixed
+DTSTART:20261219T234500
+RRULE:FREQ=DAILY;COUNT=3
+RDATE:20261220T233000Z
+SUMMARY:Slot
+END:VEVENT`]);
+  const items = parseIcalFeed(input, {from:"2026-12-20", to:"2026-12-20"});
+  assert.deepEqual(items.map(i => i.dates[0].timeStart), ["23:45"]);
+});
+
+test("infinite hints cannot skip the fixed UTC interval", async () => {
+  const {feedGroups, occurrences, withFeedZones} = await import("../api/events.js");
+  const input = feed([`BEGIN:VEVENT
+UID:finite
+DTSTART:20261201T100000Z
+RRULE:FREQ=HOURLY;COUNT=3
+SUMMARY:Slot
+END:VEVENT`]);
+  withFeedZones(input, comp => {
+    const [{master, exceptions}] = feedGroups(comp);
+    assert.equal([...occurrences(master, exceptions, () => false, Infinity)].length, 3);
+  });
+});
