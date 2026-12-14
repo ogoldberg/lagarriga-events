@@ -991,3 +991,171 @@ Block numbers start at zero. Each row quotes the passage for that fact. In paire
 | Block 60 (narration) | en | Before the town bought water rights or the spas themselves, we’d want to know what it could afford each year and how much water the springs could spare in a dry summer. | no assertion | — |
 | Block 61 (narration) | en | What about a neighbour who never goes to the baths? Perhaps their share could be a warm room in a public building, or water for a vegetable plot. And for whoever comes next, a spring that still runs. | no assertion | — |
 | Block 63 (narration) | en | Do the people of La Garriga get a fair share of what the springs give their town today? | no assertion | — |
+
+## Independent English check · 14 December 2026
+
+Checked at: ba405fc95062a3aceadb25b5e52b853997f59c89
+Pages: history/water
+Languages: en
+
+Gemini through Antigravity read the rendered guide, part, English source text and fact records. The tables record the full check before the final corrections. The follow-up below supersedes the affected rows.
+
+The first review of 38a4420 prompted changes to the account of the spa businesses, the 1888 communication, the proposed well, charges, the extraction search and operating figures. Two separate source checks covered the municipal washhouse description and the pages of the operator’s accounts and audit. See the [research notes](../pou-calent-research.md) for the documents, figures, limits and draft requests. The second reader found the English text expressed all 82 facts in 60 notes. We checked every marker and fact ID against the part file.
+
+The second review prompted separate attribution of the leaflet and judgment, specification of artesian wells and the public utility qualification, and exact amounts by accounting year. The English map description now identifies symbols and labels. The distance remains in the cited paragraph. The credit and map caption are unchanged. The source page shares the map metadata and needs its own complete review before release.
+
+The 2021 audit distinguishes the operating loss from the estimate after council expenses. Closure during the pandemic makes this an exceptional period. The later service revenue table cannot establish profit or the council’s contribution.
+
+### Cited text and reverse check
+
+| Scope | Marker | Fact ID | Stated | Exact supporting English excerpt | Supported |
+|---|---|---|---|---|---|
+| Opening | `{a}` (`n1`) | `F-valley-thermal-water-laundry` | yes | In La Garriga you could once have hot spring water brought to your door to do the washing. | yes |
+| Opening | `{by}` (`n2`) | `F-valley-municipal-washhouse` | yes | In 1931–32 the council decided to build a municipal washhouse and bring the water there from the Pou Calent. Since 2011 that building has housed the visitor centre. | yes |
+| At the Pou Calent well | `{ai}` (`n3`) | `F-valley-pou-files` | yes | The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89. | yes |
+| At the Pou Calent well | `{v}` (`n4`) | `F-valley-access-disputes` | yes | The town’s heritage leaflet says private interests that wanted the water to themselves often challenged public access. | yes |
+| At the Pou Calent well | `{v}` (`n4`) | `F-valley-ruling-1891` | yes | The town’s leaflet describes the outcome more broadly, saying the courts ruled that using the water in common was lawful. | no (adds uncited *"describes the outcome more broadly"*) |
+| At the Pou Calent well | `{aj}` (`n5`) | `F-valley-spa-pressure` | yes | The display beside the well attributes the rules on how much water residents could take, and for what purposes, to pressure from the spa businesses. | yes |
+| At the Pou Calent well | `{bh}` (`n6`) | `F-valley-pou-governor` | yes | In 1888 some thought a communication from the provincial governor infringed the right to use the Pou Calent. The mayor said the council would defend the residents’ rights, but not the ‘supposed rights of the speculators in the common water’. | yes |
+| At the Pou Calent well | `{ao}` (`n7`) | `F-valley-pou-households` | yes | In September 1888, 293 heads of household met at the municipal schools to discuss the well. | yes |
+| At the Pou Calent well | `{bi}` (`n8`) | `F-valley-pou-alzada` | yes | The council appealed against the governor, and a royal order of 31 December 1888 decided the appeal in a way the council called harmful to the town’s rights. | yes |
+| At the Pou Calent well | `{ap}` (`n9`) | `F-valley-pou-vessels` | yes | The order limited each vessel used at the well to ten litres. | yes |
+| At the Pou Calent well | `{aq}` (`n10`) | `F-valley-pou-appeal` | yes | In February 1889 the town decided to appeal again and pay for it through a levy on residents. | yes |
+| At the Pou Calent well | `{as}` (`n11`) | `F-valley-pou-limit-lifted` | yes | In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit. | yes |
+| At the Pou Calent well | `{as}` (`n11`) | `F-valley-pou-revoked-limit` | yes | In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit. | yes |
+| At the Pou Calent well | `{bj}` (`n12`) | `F-valley-pou-appeal-cost` | yes | The appeal had cost the town 4,991.40 pessetes. | yes |
+| At the Pou Calent well | `{bk}` (`n13`) | `F-valley-mallol-lapsed` | yes | A separate case against the same royal order lapsed in 1896. | yes |
+| At the Pou Calent well | `{au}` (`n14`) | `F-valley-pou-guard` | yes | In 1910 the council refused a request from four spa owners to post a guard at the Pou Calent at their own expense. | yes |
+| The law and the private wells | `{at}` (`n15`) | `F-valley-water-private-use` | yes | Spain’s 1879 water law let the mayor suspend work on a new well that threatened water already used for a public service or under an established private right. … otherwise those affected had to complain. | no (broadens *"artesian well"* to *"new well"*) |
+| The law and the private wells | `{at}` (`n15`) | `F-valley-water-public-service` | yes | Spain’s 1879 water law let the mayor suspend work on a new well that threatened water already used for a public service … Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request; otherwise those affected had to complain. | no (passage specifies artesian well, shaft or gallery, not any *"new well"*) |
+| The law and the private wells | `{bl}` (`n16`) | `F-valley-water-mineral-distances` | yes | The law applied the same distance rules to mineral and medicinal water. | yes |
+| The law and the private wells | `{bm}` (`n17`) | `F-valley-nualart-cap` | yes | In 1891 a mining engineer reported that a well could yield 2,765 litres a day without affecting the springs already declared of public utility. | yes |
+| The law and the private wells | `{bm}` (`n17`) | `F-valley-nualart-compensation` | yes | The spa owners kept the right to claim compensation if a larger draw harmed them. | yes (minor: drops *"declared of public utility"* on owners) |
+| Where the wells lie | `{az}` (`n18`) | `F-valley-water-zone-request` | yes | In 2000 Spain’s official gazette published notice of a request from Balneari Blancafort and Termes la Garriga for a joint protection zone for their water. | yes |
+| Where the wells lie | `{ba}` (`n19`) | `F-valley-water-zone-record` | yes | The Generalitat’s mining register lists the joint zone as granted and gives the date 10 June 2003. | yes |
+| Where the wells lie (caption) | `{bb}` (`n20`) | `F-valley-water-zone-sites` | yes | The green zone includes the entire mapped Pou Calent heritage site (in red), six wells at Termes la Garriga and a borehole at Blancafort. | yes |
+| Where the wells lie | `{bb}` (`n20`) | `F-valley-water-zone-distance` | yes | On the map, the nearest Termes well lies about 12 metres from the edge of the Pou Calent site. | yes |
+| Where the wells lie | `{bb}` (`n20`) | `F-valley-water-zone-scope` | yes | The map alone cannot tell us who owns the water or whether pumping at one well affects another. | yes |
+| Where the wells lie | `{bn}` (`n21`) | `F-valley-wells-2021` | yes | In 2021 the recognition of mineral and thermal water was extended to Termes wells 4, 5 and 6 inside the zone. | yes |
+| Where the wells lie | `{bo}` (`n22`) | `F-valley-espargaro-2006` | yes | In 2006 the water from two other boreholes in La Garriga, at Ca l’Espargaró, was declared mineral-medicinal and thermal. | yes |
+| Where the wells lie | `{bp}` (`n23`) | `F-valley-mining-thermal` | yes | Under Spain’s 1973 Mining Law, thermal water used for therapy or industry counts as mineral water. | yes |
+| Where the wells lie | `{bp}` (`n23`) | `F-valley-mining-exclusive` | yes | A grant gives its holder the exclusive right to use the water and to stop work inside the protection zone that could harm it. | yes |
+| What can we tell from the records? | `{bq}` (`n24`) | `F-valley-trlac-exclusion` | yes | Catalonia’s water law leaves mineral and thermal water to its own legislation, except for the law’s tax rules. | yes |
+| What can we tell from the records? | `{br}` (`n25`) | `F-valley-canon-tax` | yes | The cànon de l’aigua is a tax on water use and pollution. | yes |
+| What can we tell from the records? | `{br}` (`n25`) | `F-valley-canon-wells` | yes | It also applies to water people draw from their own sources, such as wells. | yes |
+| What can we tell from the records? | `{be}` (`n26`) | `F-valley-water-reply-operators` | yes | In a written reply to the Parlament de Catalunya in 2001, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga among the operators authorised to draw mineral water. | yes |
+| What can we tell from the records? | `{be}` (`n26`) | `F-valley-water-reply-reports` | yes | It said that every six months operators reported how much water they drew and how high the water stood. The reply gave no extraction figures for either spa. | yes |
+| What can we tell from the records? | `{bf}` (`n27`) | `F-valley-water-returns-search` | yes | On 13 December 2026 we looked online for any completed declarations for either spa and for a dated series of meter readings for the Pou Calent, without finding either. | yes |
+| From the spa to the fountain | `{bs}` (`n28`) | `F-valley-blancafort-1860` | yes | Blancafort’s spring was declared of public utility by royal order in 1860. | yes |
+| From the spa to the fountain | `{y}` (`n29`) | `F-valley-pou-reopening` | yes | La Garriga’s council reopened the Pou Calent in June 2026 after replacing the pump. | yes |
+| From the spa to the fountain | `{y}` (`n29`) | `F-valley-pou-hours` | yes | It said the water ran from 9 am to 9 pm every day and could reach 57 °C at the spout. | yes |
+| From the spa to the fountain | `{y}` (`n29`) | `F-valley-pou-temperature` | yes | It said the water ran from 9 am to 9 pm every day and could reach 57 °C at the spout. | yes |
+| From the spa to the fountain | `{bt}` (`n30`) | `F-valley-pou-unfit` | yes | In 2018 Revista del Vallès reported that the water was classed as unfit to drink because one chemical parameter exceeded the legal limit. | yes |
+| From the spa to the fountain | `{ab}` (`n31`) | `F-valley-pou-street-washing` | yes | During the drought in October 2023, La Garriga resumed washing its streets with water from the Pou Calent. | yes |
+| The other washhouse | `{b}` (`n32`) | `F-valley-caldes-washhouse` | yes | Walk into the old thermal washhouse in Caldes de Montbui and you can take a bath. | yes |
+| The other washhouse | `{bu}` (`n33`) | `F-valley-safareig-prices` | yes | At El Safareig general entry costs €8, or €5.25 for under-16s, students, pensioners and the unemployed. | yes |
+| The other washhouse | `{bu}` (`n33`) | `F-valley-safareig-no-resident` | yes | The price list has no separate rate for residents of Caldes. | yes |
+| The other washhouse | `{c}` (`n34`) | `F-valley-caldes-purchase` | yes | In 1997 the town council bought a spa, Termas La Salud. With it came the rights to its thermal water. | yes |
+| The other washhouse | `{c}` (`n34`) | `F-valley-caldes-public-use` | yes | The council says those rights made the public baths at El Safareig possible. | yes |
+| The other washhouse | `{e}` (`n35`) | `F-valley-caldes-cost` | yes | The operating accounts, which include indirect costs, show losses in 2018 and 2019. | yes |
+| The other washhouse | `{e}` (`n35`) | `F-valley-caldes-2021-result` | yes | That year the baths took in €40,050 and lost €32,667. The auditors put the loss at €40,792 after allowing for the council’s expenses. They used the previous year’s €8,125 because they lacked the figure for 2021. | yes (minor: rounded to nearest €) |
+| The other washhouse | `{e}` (`n35`) | `F-valley-caldes-closed-2021` | yes | The baths closed in March 2020 because of COVID and reopened in June 2021. | yes |
+| The other washhouse | `{bz}` (`n36`) | `F-valley-caldes-revenue-2025` | yes | By 2024 the municipal operator was reporting €165,149 in bath revenue. In 2025 it reported €186,079. The revenue table doesn’t tell us whether the baths covered their costs. | yes (minor: rounded to nearest €; reporting tense) |
+| The other washhouse | `{f}` (`n37`) | `F-valley-caldes-neighbours` | yes | When El Safareig turned ten in 2025, Vallès Oriental Televisió reported that more than 35% of the bathers came from Caldes itself. | yes |
+| The other washhouse | `{d}` (`n38`) | `F-valley-caldes-sharing` | yes | In May 2026 the council announced an agreement with two spa groups to share the water from a common well. | yes |
+| The other washhouse | `{d}` (`n38`) | `F-valley-caldes-fountains` | yes | Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna. | yes |
+| The other washhouse | `{bw}` (`n39`) | `F-valley-two-systems` | yes | A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault. | yes |
+| A vote in La Garriga | `{h}` (`n40`) | `F-valley-motion-access` | yes | On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council. … The second asked the council to negotiate temporary access to the spas at a price residents could afford. | yes |
+| A vote in La Garriga | `{s}` (`n41`) | `F-valley-motion-deeds` | yes | On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council. The first asked to examine the original deeds to clarify the rights of the operators and of the town. | yes |
+| A vote in La Garriga | `{w}` (`n42`) | `F-valley-motion-access-terms` | yes | The second asked the council to negotiate temporary access to the spas at a price residents could afford. It set no price, assigned no payment to the council and proposed no stake for the town in a spa. | yes |
+| A vote in La Garriga | `{t}` (`n43`) | `F-valley-motion-fee` | yes | The third and fourth asked whether there should be a fee for using the water, with meters to measure the flow, and how much water the operators were allowed to use. | yes |
+| A vote in La Garriga | `{t}` (`n43`) | `F-valley-motion-allowance` | yes | The third and fourth asked whether there should be a fee for using the water, with meters to measure the flow, and how much water the operators were allowed to use. | yes |
+| A vote in La Garriga | `{i}` (`n44`) | `F-valley-motion-baths` | yes | The fifth and sixth asked for studies of public thermal baths on council land and of using the water’s heat in municipal buildings. | yes |
+| A vote in La Garriga | `{m}` (`n45`) | `F-valley-motion-heat` | yes | The fifth and sixth asked for studies of public thermal baths on council land and of using the water’s heat in municipal buildings. | yes |
+| A vote in La Garriga | `{u}` (`n46`) | `F-valley-motion-objection` | yes | One speaker opposed the motion on the grounds that the proposals went beyond the council’s powers. | yes |
+| A vote in La Garriga | `{u}` (`n46`) | `F-valley-motion-separate-debate` | yes | The same speaker was open to discussing the feasibility studies separately. | yes |
+| A vote in La Garriga | `{x}` (`n47`) | `F-valley-motion-compensation` | yes | During the debate the CUP speaker suggested that the council might help pay for residents’ visits and said the details were open. | yes |
+| A vote in La Garriga | `{j}` (`n48`) | `F-valley-motion-caldes` | yes | The speaker also pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths. | yes |
+| A vote in La Garriga | `{k}` (`n49`) | `F-valley-motion-vote` | yes | The council voted on all six proposals together. The motion failed by eleven votes to five, with one abstention. | yes |
+| A vote in La Garriga | `{l}` (`n50`) | `F-valley-motion-discussion` | yes | Announcing the result, the chair said there would be discussions about whether to commission the studies. | yes |
+| A different vote | `{p}` (`n51`) | `F-valley-water-vote-2022` | yes | On 26 January 2022, all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes. | yes |
+| A different vote | `{n}` (`n52`) | `F-valley-water-access-2022` | yes | During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water. | yes |
+| A different vote | `{o}` (`n53`) | `F-valley-water-caldes-2022` | yes | A speaker for the PSC welcomed the idea of public access and mentioned Caldes. | yes |
+| Did La Garriga commission either study? | `{q}` (`n54`) | `F-valley-water-register-search` | yes | On 13 December 2026 we searched Catalonia’s public contract register and procurement platform without finding a record of La Garriga commissioning either study. For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020. That leaves the question open. | yes |
+| Did La Garriga commission either study? | `{r}` (`n55`) | `F-valley-water-platform-search` | yes | On 13 December 2026 we searched Catalonia’s public contract register and procurement platform without finding a record of La Garriga commissioning either study. … That leaves the question open. | yes |
+| Bathing and poverty | `{bx}` (`n56`) | `F-valley-baths-common` | yes | In 1466 a citizen of Barcelona granted two houses with baths in La Garriga to a smith from Granollers on a perpetual lease. The deed describes a common bath for all who needed it. | yes |
+| Bathing and poverty | `{bx}` (`n56`) | `F-valley-baths-no-rent` | yes | No payment of the rent was found in the receipt books for 1571–1784. | yes |
+| Bathing and poverty | `{bx}` (`n56`) | `F-valley-baths-no-hospital` | yes | Nor was there any memory or tradition of the hospital having existed. | yes |
+| Bathing and poverty | `{av}` (`n57`) | `F-valley-baths-cleaning` | yes | In 1466 a citizen of Barcelona granted two houses with baths in La Garriga … It required the smith to clean the tubs weekly and lodge up to twenty poor people who came for treatment. | yes |
+| Bathing and poverty | `{av}` (`n57`) | `F-valley-baths-lodging` | yes | It required the smith to clean the tubs weekly and lodge up to twenty poor people who came for treatment. | yes |
+| Bathing and poverty | `{aw}` (`n58`) | `F-valley-baths-free-services` | yes | Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to patients who documented their poverty. | yes |
+| Bathing and poverty | `{aw}` (`n58`) | `F-valley-baths-certificates` | yes | Patients needed a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters. | yes |
+| Bathing and poverty | `{ax}` (`n59`) | `F-valley-baths-attendance` | yes | The 1893 season’s attendance figures listed 11 of 711 bathers in La Garriga as poor, and 78 of 2,511 in Caldes de Montbui. The table doesn’t say where they lived or who paid. | yes |
+| A share for the town? | `{ay}` (`n60`) | `F-valley-water-workshops` | yes | In the public workshops for La Garriga’s Agenda 21 plan, one wish kept coming up: that the whole town should benefit more directly from the thermal springs. | yes |
+
+---
+
+#### Uncited fields
+
+| Field / Scope | Exact English text | Lang | Verdict | Asserting wording / notes |
+|---|---|---|---|---|
+| Guide companion title (`history.html` `aside.companion > a`) | Whose water is it? | en | no assertion | Question |
+| Guide companion teaser (`history.html` `aside.companion > p`) | Who benefits from La Garriga’s thermal water? | en | no assertion | Question; topic label only |
+| Page `<title>` (`water.html`) | Whose water is it? · History of La Garriga | en | no assertion | Question + site title |
+| Page `<meta name="description">` & `data-desc-en` (`water.html`), `teaser.en` (`parts.json`) | Who benefits from La Garriga’s thermal water? | en | no assertion | Question; topic label only |
+| Page `<h1>` (`water.html`), `title.en` (`parts.json`) | Whose water is it? | en | no assertion | Question |
+| Chapter titles (`parts.json` `chapters`) | *(none; `chapters: []`)* | en | no assertion | No chapter JSONs or titles |
+| Header / footer nav links (`water.html`) | Events / The spring / History of La Garriga / Sources | en | no assertion | Navigation labels |
+| Narration block 1 | What else could a town do with a washhouse? | en | no assertion | Clearly labelled question |
+| Heading `h2` | At the Pou Calent well | en | no assertion | Topic heading |
+| Heading `h2` | The law and the private wells | en | no assertion | Topic heading |
+| Heading `h2` | Where the wells lie | en | no assertion | Topic heading |
+| Figure `img alt` & `data-alt-en` (`pou-calent.svg`) | The Pou Calent in red near the western edge of the green protection zone. The detail shows the wells of Termes la Garriga to the northeast, the nearest about 12 metres from the edge of the mapped heritage site, and the Blancafort borehole to the southeast. | en | **asserts** | *"near the western edge"*, *"to the northeast"*, *"the nearest about 12 metres from the edge of the mapped heritage site"*, *"to the southeast"* (12 m is in `{bb}`/`F-valley-water-zone-distance`; *"western edge"* and *"southeast"* describe the SVG map and are not in `facts.json`) |
+| Figure `.credit` (`pou-calent.svg`) | Agenda La Garriga · Generalitat de Catalunya, 13-12-2026, Llicència oberta d’ús d’informació – Catalunya, source | en | no assertion | Attribution/licence metadata |
+| Heading `h2` | What can we tell from the records? | en | no assertion | Clearly labelled question |
+| Narration block 2 | How much water, if any, does each spa draw, and on what terms? | en | no assertion | Clearly labelled question (uses *"if any"*) |
+| Heading `h2` | From the spa to the fountain | en | no assertion | Topic heading |
+| Heading `h2` | The other washhouse | en | no assertion | Topic heading introducing Caldes washhouse section |
+| Uncited opening sentence in `p` (`The other washhouse`, block 30) | What did it cost to keep the doors open? | en | no assertion | Clearly labelled question |
+| Heading `h2` | A vote in La Garriga | en | no assertion | Topic heading |
+| Heading `h2` | A different vote | en | no assertion | Topic heading |
+| Heading `h2` | Did La Garriga commission either study? | en | no assertion | Clearly labelled question |
+| Heading `h2` | Bathing and poverty | en | no assertion | Topic heading |
+| Heading `h2` | A share for the town? | en | no assertion | Clearly labelled question |
+| Narration block 3 | Who should pay for a resident’s bath? The resident, the council, or the business that draws the water? | en | no assertion | Clearly labelled normative questions |
+| Narration block 4 | What share of the water and the baths should the town own? And what could it offer everyone without drawing more than the spring can spare? | en | no assertion | Clearly labelled normative questions |
+
+## Follow-up on revised English text · 14 December 2026
+
+Checked at: 5146f7b167ce8f9685721bb6e972a56d5d9089a7
+Pages: history/water
+Languages: en
+
+A fresh reader checked the changed English passages and their cited records. Unchanged rows above still apply.
+
+| scope | block | marker | fact id | stated | supporting English excerpt | supported |
+| --- | --- | --- | --- | --- | --- | --- |
+| water | 6 | as | `F-valley-pou-limit-lifted` | yes | "In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit." | yes |
+| water | 6 | as | `F-valley-pou-revoked-limit` | yes | "which revoked the royal order only as to the vessel limit." | yes |
+| water | 6 | bj | `F-valley-pou-appeal-cost` | yes | "The appeal had cost the town 4,991.40 pessetes." | yes |
+| water | 6 | v | `F-valley-access-disputes` | no | — | n/a |
+| water | 6 | v | `F-valley-ruling-1891` | yes | "The town’s leaflet says that in 1891 the courts ruled that using the water in common was lawful." | yes |
+| water | 9 | at | `F-valley-water-private-use` | yes | "Spain’s 1879 water law let the mayor suspend work on an artesian well that threatened water already used ... under an established private right. ... For a private right, the people affected had to complain." | yes |
+| water | 9 | at | `F-valley-water-public-service` | yes | "Spain’s 1879 water law let the mayor suspend work on an artesian well that threatened water already used for a public service or under an established private right. Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request. For a private right, the people affected had to complain." *(S2 lacks its own marker before the period)* | yes |
+| water | 9 | bl | `F-valley-water-mineral-distances` | yes | "The law applied the same distance rules to mineral and medicinal water." | yes |
+| water | 10 | bm | `F-valley-nualart-cap` | yes | "In 1891 a mining engineer reported that a well could yield 2,765 litres a day without affecting the springs already declared of public utility." | yes |
+| water | 10 | bm | `F-valley-nualart-compensation` | yes | "The owners of spas already declared of public utility kept the right to claim compensation if a larger draw harmed them." | yes |
+| water | 29 | — | *(uncited question)* | yes | "What did it cost to keep the doors open?" | yes |
+| water | 29 | e | `F-valley-caldes-cost` | yes | "The operating accounts, which include indirect costs, show losses in 2018 and 2019." | yes |
+| water | 29 | e | `F-valley-caldes-closed-2021` | yes | "The baths closed in March 2020 because of COVID and reopened in June 2021." | yes |
+| water | 29 | e | `F-valley-caldes-2021-result` | yes | "That year the baths took in €40,050.11 and lost €32,666.97. The auditors put the loss at €40,792.01 after allowing for the council’s expenses. They used the previous year’s €8,125.04 because they lacked the figure for 2021." | yes |
+| water | 30 | bz | `F-valley-caldes-revenue-2025` | yes | "The municipal operator’s accounts show €165,148.78 in bath revenue for 2024 and €186,078.83 for 2025. The revenue table doesn’t tell us whether the baths covered their costs." | yes |
+| map | pou-calent | — | *(uncited `alt.en`)* | yes | "The map marks the Pou Calent in red and the protection zone in green. The detail labels the Termes la Garriga wells and the Blancafort borehole." | no |
+
+### Resolution of follow-up flags
+
+- The second reader had the diagram in isolation. Its dots alone do not identify their use. In the rendered figure the immediately adjacent caption supplies this information with note 20, including six wells and one borehole. Note 19 identifies the protection zone. Retain the accessible description with the cited caption. It makes no additional distance or hydrological claim.
+- The excerpt for block 6 omitted an earlier use of note 4. In the first section, “private interests that wanted the water to themselves often challenged public access” expresses the disputed fact. The full check above and the regenerated HTML confirm it.
+- Note 15 follows both linked clauses about public and private uses. It covers both in the same paragraph. The independent reader confirmed the supporting fact for the first clause. Note 16 concerns the same well works. The next sentence carries its own marker. Source descriptions identify the linked leaflet. The individual well owner’s name is omitted by design.
+
+The [English preview](narrative-water-en.png) was captured in Chrome with images loaded. The local fragment check found no missing targets. This review covers English only. The owner’s editorial decision and both translation checks remain open.
