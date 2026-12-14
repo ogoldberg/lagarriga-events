@@ -48,7 +48,18 @@ export function parseIcs(text, now = new Date(), options = {}) {
   return withFeedZones(text, (comp, feedZones) => expand(comp, feedZones, now, options));
 }
 
-const stamp = t => t.isDate ? t.toString() : t.toJSDate().toISOString();
+function stamp(t) {
+  if (t.isDate) return t.toString();
+  const instant = t.toJSDate();
+  const first = t.zone.changes?.[0];
+  // ical.js may assume UTC before the first supplied transition. Match
+  // the rule's local slot to a UTC RDATE using the incoming offset.
+  if (first?.prevUtcOffset && t.utcOffset() === 0) {
+    const prior = instant.getTime() - first.prevUtcOffset * 1000;
+    if (prior < transitionTime(first)) return new Date(prior).toISOString();
+  }
+  return instant.toISOString();
+}
 const cancelled = ev => ev.component.getFirstPropertyValue("status") === "CANCELLED";
 function dates(ev, name) {
   const set = new Set();
@@ -77,6 +88,8 @@ export function* feedGroups(comp) {
   for (const exceptions of overrides.values()) yield {master: null, exceptions};
 }
 
+const transitionTime = c => Date.UTC(c.year, c.month - 1, c.day, c.hour, c.minute, c.second);
+
 // ical.js resolves utcOffset for a wall time. For a known UTC instant
 // use the feed's transitions instead, including both sides of a folded hour.
 function offsetSeconds(instant, zone) {
@@ -84,7 +97,7 @@ function offsetSeconds(instant, zone) {
   const ms = instant.toJSDate().getTime();
   for (let i = (zone.changes?.length || 0) - 1; i >= 0; i--) {
     const c = zone.changes[i];
-    if (Date.UTC(c.year, c.month - 1, c.day, c.hour, c.minute, c.second) <= ms) return c.utcOffset;
+    if (transitionTime(c) <= ms) return c.utcOffset;
   }
   return zone.changes?.[0]?.prevUtcOffset ?? fallback;
 }
@@ -148,14 +161,17 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // Bound both ends in the original schedule. A later start or longer
   // duration can bring an old slot into view. An earlier start can bring
   // a future one into view. Allow for offset changes across zones and DST.
-  let advance = 0, lookback = Math.max(0, master.duration.toSeconds());
+  // A short original slot can share a start with a longer shifted one.
+  // Reserve its ID even after only the longer occurrence overlaps the window.
+  let advance = 0, delay = 0, longest = Math.max(0, master.duration.toSeconds());
   for (const change of ranges) {
     if (cancelled(change) || !change.startDate) continue;
     const shift = change.startDate.subtractDate(change.recurrenceId).toSeconds();
     const margin = change.startDate.isDate ||
       (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
-    lookback = Math.max(lookback, margin + shift + Math.max(0, change.duration.toSeconds()));
+    delay = Math.max(delay, margin + shift);
+    longest = Math.max(longest, change.duration.toSeconds());
   }
   const periods = new Map();
   const extra = [master.startDate];
@@ -169,7 +185,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // ical.js compares RDATE periods as if they were dates. Merge them
   // separately so their individual end times survive, even without a rule.
   extra.sort((a,b) => b.compare(a));
-  const iter = ruleDates(master, lookback, fromMs);
+  const iter = ruleDates(master, delay + longest, fromMs);
   // A range can move back past slots from the preceding segment. Hold
   // just the overlapping tail until we can merge it in effective order.
   const byStart = (a,b) => a.start.compare(b.start);

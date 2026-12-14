@@ -704,7 +704,9 @@ TZOFFSETTO:+0200
 DTSTART:20260329T020000
 END:DAYLIGHT
 END:VTIMEZONE`);
-  assert.deepEqual(parseIcs(firstTransition, new Date("2026-03-29T00:00Z")).map(e => e.start), ["2026-03-29T01:30:00.000Z"]);
+  for (const text of [firstTransition, firstTransition.replace("RDATE;VALUE=", "RRULE:FREQ=WEEKLY;COUNT=3\nRDATE;VALUE=")]) {
+    assert.deepEqual(parseIcs(text, new Date("2026-03-29T00:00Z")).map(e => e.start), ["2026-03-29T01:30:00.000Z"]);
+  }
 });
 
 test("old Madrid hourly series reach both listing windows", async () => {
@@ -740,4 +742,24 @@ END:VEVENT`]);
   assert.deepEqual(locations(input), ["La Garriga","",""]);
   assert.deepEqual(locations(input.replace("LOCATION:\n","")), ["La Garriga","La Garriga","La Garriga"]);
   assert.equal(locations(input).filter(place => townIn(place,["La Garriga"])).length, 1);
+});
+
+test("seeking past a shorter colliding hourly slot preserves the surviving share link", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:seek
+DTSTART:20261201T080000Z
+DURATION:PT15M
+RRULE:FREQ=HOURLY;COUNT=12
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:seek
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261201T140000Z
+DTSTART:20261201T100000Z
+DURATION:PT2H
+SUMMARY:Moved
+END:VEVENT`]);
+  const slot = now => parseIcs(input, new Date(now)).find(e =>
+    e.title === "Moved" && e.start === "2026-12-01T11:00:00.000Z");
+  assert.equal(slot("2026-12-02T12:45Z").id, slot("2026-12-01T10:00Z").id);
 });
