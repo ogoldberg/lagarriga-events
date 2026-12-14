@@ -181,3 +181,12 @@ test("the submission dialog keeps input and id on retries, then resets them afte
   await form.handlers.submit(evt);
   assert.deepEqual(sentIds, ["idempotency-id-1", "idempotency-id-1", "idempotency-id-1", "idempotency-id-2"]);
 });
+
+test("town filters put the municipality ahead of a street name, province or partial word", () => {
+  const townOf = vm.runInNewContext(code + ";townOf", {navigator:{language:"ca"}, URLSearchParams});
+  assert.equal(townOf("Carrer de la Garriga 7, 08400 Granollers, Barcelona, Spain"), "Granollers");
+  assert.equal(townOf("Centre, Corró d’Avall"), "Les Franqueses del Vallès");
+  assert.equal(townOf("Carrer de Granollers, Mollet del Vallès"), "");
+  assert.equal(townOf("Granollersa"), "");
+  assert.equal(townOf("Teatre, Barcelona"), "Barcelona");
+});

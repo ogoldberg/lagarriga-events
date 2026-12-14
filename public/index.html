@@ -270,7 +270,25 @@ const noon = k => new Date(k+"T12:00:00Z");
 const loc = () => ({en:"en-GB",ca:"ca-ES",es:"es-ES"})[lang];
 const fmt = (d,o) => new Intl.DateTimeFormat(loc(),{timeZone:TZ,...o}).format(d);
 const hm = d => fmt(d,{hour:"2-digit",minute:"2-digit",hour12:false});
-const townOf = l => { const f = fold(l); for (const t of TOWNS) { const [m,n] = t.split(":"); if (f.includes(fold(m))) return n || m; } return ""; };
+// Read the municipality at the end of the address, as ingest/lib.mjs does.
+// Barcelona can be either a city or a province after a more specific town.
+const townOf = location => {
+  const parts = fold(location).split(",").map(s => s.trim().replace(/[.;)]+$/, "")).filter(Boolean);
+  while (parts.length > 1 && /^(\d{5}|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/.test(parts.at(-1))) parts.pop();
+  const match = part => {
+    let last = -1, town = "";
+    for (const entry of TOWNS) {
+      const [alias, name = alias] = entry.split(":");
+      const key = fold(alias), index = part.lastIndexOf(key);
+      if (index <= last || /[a-z0-9']/.test(part[index-1] || "") || /[a-z0-9]/.test(part[index+key.length] || "")) continue;
+      last = index;
+      town = name;
+    }
+    return town;
+  };
+  if (parts.at(-1) === "barcelona" && parts.length > 1) return match(parts.at(-2)) || "Barcelona";
+  return match(parts.at(-1) || "");
+};
 // Titles: "English | Català | Español" (v2) or older "English | Català"
 const titlesOf = t => { const p = String(t||"").split(" | ").map(x => x.trim()).filter(Boolean); if (!p.length) return {en:"",ca:"",es:""}; return p.length >= 3 ? {en:p[0],ca:p[1],es:p[2]} : p.length === 2 ? {en:p[0],ca:p[1],es:p[0]} : {en:p[0],ca:p[0],es:p[0]}; };
 const ttl = e => e.titles[lang] || e.titles.en;

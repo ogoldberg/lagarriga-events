@@ -1093,3 +1093,20 @@ test("parseIcalFeed resolves description links against the feed's own site", asy
   assert.equal(it.location, "Casino la Garriga, Passeig 99, La Garriga");
   assert.match(it.feedText, /https:\/\/www\.bcnswing\.org\/info/);
 });
+
+test("an off-town Unbrowser row cannot hide the later valid copy", async () => {
+  const event = {title:"Jam", url:"/e/jam", dateStart:"2026-12-27"};
+  const items = await readUnbrowser(async () => extracted([event,{...event,location:"Casino, La Garriga"}]),
+    {town:"Regional", url:"https://agenda.el9nou.cat/valles-oriental", maxPages:1, towns:["La Garriga"]}, unbrowserWindow);
+  assert.deepEqual(items.map(i => i.town), ["La Garriga"]);
+  assert.equal(items.dropped.offTown, 1);
+});
+
+test("Gencat treats an identical venue name at two addresses or in two towns as multi-venue", async () => {
+  const {readGencat} = await import("./lib.mjs");
+  const rows = [gencatRow("1"), gencatRow("1",{municipi:gencatSource.comarca+"/la-garriga"}),
+    gencatRow("2"),gencatRow("2",{adre_a:"Carrer Major, 4"})];
+  const items = await readGencat(async () => JSON.stringify(rows), gencatSource, gencatWindow);
+  assert.equal(items.length, 0);
+  assert.equal(items.dropped.multiVenue, 2);
+});
