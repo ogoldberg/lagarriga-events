@@ -1015,7 +1015,8 @@ test("mixed-zone resumptions keep folded, pre-transition and floating rule slots
     [starts(sparse, "2026-03-08T00:00Z"),
       ["2026-03-08T08:00:00.000Z", "2026-03-08T08:30:00.000Z", "2026-03-08T09:00:00.000Z"]],
     [parseIcalFeed(floating, { from: "2026-11-30", to: "2026-11-30" }).map(x => x.dates[0].timeStart),
-      ["08:05", "08:06", "08:07"]],
+      // The override explicitly restarts at 08:04 UTC, 09:04 in Madrid.
+      ["08:00", "08:01", "09:04", "09:05", "09:06", "09:07"]],
   ];
   for (const [actual, expected] of cases) {
     for (const time of expected) assert.ok(actual.includes(time), time);
@@ -1305,4 +1306,43 @@ SUMMARY:Festival
 END:VEVENT`]);
   const slot = parseIcs(text, new Date("2026-10-25T12:00Z")).find(e => e.start === "2026-10-24T22:00:00.000Z");
   assert.equal(slot.end, "2026-10-25T23:00:00.000Z");
+});
+
+test("a floating series assigned a zone keeps both endpoints on the new clock", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:float
+DTSTART:20261201T180000
+DURATION:PT30M
+RRULE:FREQ=WEEKLY;COUNT=2
+SUMMARY:Class
+END:VEVENT
+BEGIN:VEVENT
+UID:float
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261201T180000
+DTSTART;TZID=Europe/Madrid:20261201T180000
+DURATION:PT30M
+SUMMARY:Updated
+END:VEVENT`]);
+  const [,second] = parseIcs(text, new Date("2026-12-01T00:00Z"));
+  assert.deepEqual([second.start, second.end], ["2026-12-08T17:00:00.000Z", "2026-12-08T17:30:00.000Z"]);
+});
+
+test("a moved floating period keeps its own duration in the new zone", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:period
+DTSTART;TZID=Europe/Madrid:20261201T180000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;COUNT=2
+RDATE;VALUE=PERIOD:20261215T180000/PT30M
+SUMMARY:Class
+END:VEVENT
+BEGIN:VEVENT
+UID:period
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261208T180000
+DTSTART;TZID=Europe/Madrid:20261208T190000
+DURATION:PT1H
+SUMMARY:Updated
+END:VEVENT`]);
+  const third = parseIcs(text, new Date("2026-12-01T00:00Z"))[2];
+  assert.deepEqual([third.start, third.end], ["2026-12-15T18:00:00.000Z", "2026-12-15T18:30:00.000Z"]);
 });

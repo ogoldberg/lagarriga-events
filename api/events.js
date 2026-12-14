@@ -132,8 +132,8 @@ function rangeShift(change) {
 // Preserve UTC identity through a folded hour while adding wall time.
 // Keep an offset correction only when the requested wall time exists.
 function addOnClock(start, duration, zone) {
-  if (!duration.toSeconds()) return start.clone();
   const shifted = start.zone.tzid === "UTC" ? start.clone() : rangeTime(start, zone);
+  if (!duration.toSeconds()) return shifted;
   shifted.addDuration(duration);
   if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
     const after = offsetSeconds(shifted, zone);
@@ -152,7 +152,7 @@ function rangeSlot(master, range, start, period) {
   const shifted = addOnClock(start, rangeShift(range), zone);
   const sameDuration = range.duration.toSeconds() === master.duration.toSeconds();
   const end = sameDuration && period?.end
-    ? addOnClock(shifted, period.end.subtractDate(start), start.zone)
+    ? addOnClock(shifted, period.end.subtractDate(start), shifted.zone)
     : addOnClock(shifted, range.duration, zone);
   return {item: range, start: shifted, end};
 }
