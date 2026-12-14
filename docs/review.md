@@ -28,8 +28,10 @@ gh pr view "$PR_NUMBER" --repo ogoldberg/lagarriga-events --json baseRefName,hea
 bash "$LOOPKIT_ROOT/plugin/scripts/promote-pre-pr-marker.sh" "$PR_NUMBER"
 ```
 
+If you use an independent clone, the promoted marker stays in that clone. After verifying the PR number and commit, transfer the generated `.claude/markers/pr-<number>.marker` to the same location in the checkout used for merge. Preserve existing markers and resolve mismatches by reviewing the current head again.
+
 ## History and release
 
 - A separate reader checks new facts against the original sources. Distinguish the date covered by the evidence from the publication date. Separate budget forecasts, sales, costs and financial results. Identify exceptional periods such as pandemic closures.
-- For narrative changes, follow the history plan’s two-way claim check. Check the rendered text against the facts listed in each note, then confirm each listed fact is actually stated. Check uncited text separately. Rebuild the preview and refresh affected reports after changes. Record missing evidence and unresolved translations.
+- For narrative changes, perform a two-way claim check. Check the rendered text against the facts listed in each note, then confirm each listed fact is actually stated. Check uncited text separately. Rebuild the preview and refresh affected reports after changes. Record missing evidence and unresolved translations.
 - The owner approves English voice and coverage before translation. Check Catalan and Spanish against the approved text. Review approval does not grant permission to merge or deploy. Production deployment is a separate manual Vercel CLI action from the owner’s machine and requires explicit approval each time. Pushing to main does not deploy.
