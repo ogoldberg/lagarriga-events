@@ -189,4 +189,7 @@ test("town filters put the municipality ahead of a street name, province or part
   assert.equal(townOf("Carrer de Granollers, Mollet del Vallès"), "");
   assert.equal(townOf("Granollersa"), "");
   assert.equal(townOf("Teatre, Barcelona"), "Barcelona");
+  assert.equal(townOf("Teatre, Granollers, Vallès Oriental, Barcelona, Spain"), "Granollers");
+  assert.equal(townOf("Teatre, La Garriga, 08530, Barcelona, Spain"), "La Garriga");
+  assert.equal(townOf("Granollers - Granollersa"), "Granollers");
 });
