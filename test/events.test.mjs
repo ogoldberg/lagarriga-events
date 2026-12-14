@@ -878,8 +878,11 @@ UID:dst
 RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261025T000000
 STATUS:CANCELLED
 END:VEVENT`]);
-  const events = parseIcs(input, new Date("2026-10-28T22:30Z"), {maxPerSeries:1});
-  assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-10-24T21:30:00.000Z","2026-10-27T22:30:00.000Z"]]);
+  const utc = input.replace("THISANDFUTURE;TZID=Europe/Madrid:20261025T000000", "THISANDFUTURE:20261024T220000Z");
+  for (const text of [input, utc]) {
+    const events = parseIcs(text, new Date("2026-10-28T22:30Z"), {maxPerSeries:1});
+    assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-10-24T21:30:00.000Z","2026-10-27T22:30:00.000Z"]]);
+  }
 });
 
 test("a resumed schedule survives a long cancelled interval across the autumn clock change", () => {
@@ -1085,4 +1088,57 @@ SUMMARY:Moved
 END:VEVENT`]);
   const events = parseIcs(text, new Date("2026-03-29T00:00Z"));
   assert.deepEqual(events.map(e => e.start), ["2026-03-29T02:30:00.000Z", "2026-04-05T02:30:00.000Z"]);
+});
+
+test("day exclusions use the original zone at the instant of a zoned extra date", () => {
+  const text = feed([`BEGIN:VTIMEZONE
+TZID:America/Havana
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+DTSTART:19701101T010000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+DTSTART:19700308T000000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:hav
+DTSTART;TZID=America/Havana:20260306T233000
+RDATE;TZID=Europe/Madrid:20260308T053000
+EXDATE;VALUE=DATE:20260307
+SUMMARY:Havana
+END:VEVENT`]);
+  const events = parseIcs(text, new Date("2026-03-07T00:00Z"));
+  assert.deepEqual(events.map(e => e.start), ["2026-03-07T04:30:00.000Z"]);
+});
+
+test("a range identifier before the first supplied transition matches its UTC slot", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:early
+DTSTART:20260302T093000Z
+RRULE:FREQ=MINUTELY;INTERVAL=30;COUNT=3
+SUMMARY:Class
+END:VEVENT
+BEGIN:VEVENT
+UID:early
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20260302T110000
+DTSTART:20260302T120000Z
+SUMMARY:Moved
+END:VEVENT`]).replace(TZ, `BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+DTSTART:20260329T020000
+END:DAYLIGHT
+END:VTIMEZONE`);
+  const events = parseIcs(text, new Date("2026-03-01T00:00Z"));
+  assert.deepEqual(events.map(e => e.start), [
+    "2026-03-02T09:30:00.000Z", "2026-03-02T12:00:00.000Z", "2026-03-02T12:30:00.000Z",
+  ]);
 });
