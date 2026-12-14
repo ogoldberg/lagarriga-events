@@ -231,3 +231,32 @@ test("a feed that defines UTC leaves the built-in UTC alias for a later feed, as
   assert.deepEqual(zones("fresh"), ["UTC", "UTC", "UTC", "UTC"]);
   assert.deepEqual(zones("warm"), ["UTC", "UTC", "UTC", "UTC"], "a feed's own UTC zone must not remove the built-in alias");
 });
+
+test("a moved class appears once at its new time and cannot export a misleading series", () => {
+  const events = parseIcs(feed([weekly.replace("STATUS:CANCELLED", "LOCATION:New hall")
+    .replace("DTSTART;TZID=Europe/Madrid:20261222T183000", "DTSTART;TZID=Europe/Madrid:20261223T173000")
+    .replace("DTEND;TZID=Europe/Madrid:20261222T193000", "DTEND;TZID=Europe/Madrid:20261223T183000")]),
+    new Date("2026-12-19T12:00Z"), {daysAhead: 13});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-23T16:30:00.000Z","2026-12-29T17:30:00.000Z"]);
+  assert.ok(events.every(e => e.seriesId && e.series === null));
+});
+
+test("RDATE-only series respects an excluded first day", () => {
+  const events = parseIcs(feed([single.replace("SUMMARY:", "RDATE;TZID=Europe/Madrid:20261220T200000\nEXDATE;TZID=Europe/Madrid:20261219T200000\nSUMMARY:")]),
+    new Date("2026-12-18T12:00Z"));
+  assert.deepEqual(events.map(e => e.start), ["2026-12-20T19:00:00.000Z"]);
+});
+
+test("the series cap keeps the earliest dates even with a later moved class", () => {
+  const events = parseIcs(feed([weekly.replace("STATUS:CANCELLED","LOCATION:Hall")]),
+    new Date("2026-12-07T12:00Z"), {daysAhead: 30, maxPerSeries: 1});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-08T17:30:00.000Z"]);
+});
+
+test("changes from this class onward apply only to the same UID", () => {
+  const changes = weekly.replace("RECURRENCE-ID;", "RECURRENCE-ID;RANGE=THISANDFUTURE;")
+    .replace("STATUS:CANCELLED","LOCATION:New hall");
+  const events = parseIcs(feed([changes, weekly.split("END:VEVENT")[0].replace("yoga@test","other@test") + "END:VEVENT"]),
+    new Date("2026-12-28T12:00Z"), {daysAhead: 3});
+  assert.deepEqual(events.map(e => [e.seriesId,e.location]).sort(), [["other@test",""],["yoga@test","New hall"]]);
+});

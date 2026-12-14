@@ -4,7 +4,7 @@ import ICAL from "ical.js";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { parseIcs, withFeedZones } from "../api/events.js";
+import { parseIcs, withFeedZones, feedGroups, occurrences } from "../api/events.js";
 
 export const TZ = "Europe/Madrid";
 export const CALENDAR_ID =
@@ -739,23 +739,23 @@ export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.ca
       return { ymd: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`, isDate: false };
     };
     const items = [];
-    for (const ve of comp.getAllSubcomponents("vevent")) {
-      const ev = new ICAL.Event(ve);
-      if (ve.getFirstPropertyValue("status") === "CANCELLED") continue;
-      const s = local(ev.startDate);
-      const e = ev.endDate ? local(ev.endDate) : s;
-      const dateStart = s.ymd;
-      // DTEND of an all-day event is the day after the last day.
-      const dateEnd = e.isDate ? addDays(e.ymd, -1) : e.ymd;
-      const date = { dateStart, timeStart: s.hm, dateEnd: dateEnd < dateStart ? dateStart : dateEnd, timeEnd: e.hm };
-      if (!inCollectWindow(date, from, to)) continue;
-      items.push({
-        title: decodeEntities(ev.summary || ""),
-        url: fixScheme(ve.getFirstPropertyValue("url") || ""),
-        feedText: htmlToText(`<body>${ev.description || ""}</body>`, baseUrl),
-        location: decodeEntities(ev.location || ""),
-        dates: [date],
-      });
+    for (const {master, exceptions} of feedGroups(comp)) {
+      for (const {item: ev, start, end} of occurrences(master, exceptions, t => local(t).ymd > to)) {
+        const s = local(start);
+        const e = end ? local(end) : s;
+        const dateStart = s.ymd;
+        // DTEND of an all-day event is the day after the last day.
+        const dateEnd = e.isDate ? addDays(e.ymd, -1) : e.ymd;
+        const date = { dateStart, timeStart: s.hm, dateEnd: dateEnd < dateStart ? dateStart : dateEnd, timeEnd: e.hm };
+        if (!inCollectWindow(date, from, to)) continue;
+        items.push({
+          title: decodeEntities(ev.summary || master?.summary || ""),
+          url: fixScheme(ev.component.getFirstPropertyValue("url") || master?.component.getFirstPropertyValue("url") || ""),
+          feedText: htmlToText(`<body>${ev.description || master?.description || ""}</body>`, baseUrl),
+          location: decodeEntities(ev.location || master?.location || ""),
+          dates: [date],
+        });
+      }
     }
     return items;
   });

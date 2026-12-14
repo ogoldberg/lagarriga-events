@@ -1093,3 +1093,55 @@ test("parseIcalFeed resolves description links against the feed's own site", asy
   assert.equal(it.location, "Casino la Garriga, Passeig 99, La Garriga");
   assert.match(it.feedText, /https:\/\/www\.bcnswing\.org\/info/);
 });
+
+test("venue feed expands old series, honoring skips, cancellations and dates moved into the window", async () => {
+  const {parseIcalFeed} = await import("./lib.mjs");
+  const feed = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:club
+SUMMARY:Club
+URL:https://example.org/club
+DTSTART:20260315T100000Z
+DTEND:20260315T110000Z
+RRULE:FREQ=WEEKLY
+EXDATE:20260405T100000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:club
+RECURRENCE-ID:20260412T100000Z
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:club
+RECURRENCE-ID:20260419T100000Z
+DTSTART:20260411T140000Z
+DTEND:20260411T150000Z
+SUMMARY:Extra club
+END:VEVENT
+END:VCALENDAR`;
+  const items = parseIcalFeed(feed, {from:"2026-03-22", to:"2026-04-15"});
+  assert.deepEqual(items.map(i => [i.title,i.url,i.dates[0].dateStart,i.dates[0].timeStart,i.dates[0].timeEnd]).sort(), [
+    ["Club","https://example.org/club","2026-03-22","11:00","12:00"],
+    ["Club","https://example.org/club","2026-03-29","12:00","13:00"],
+    ["Extra club","https://example.org/club","2026-04-11","16:00","17:00"]
+  ]);
+});
+
+test("venue RDATE keeps the first day once, excludes dates and preserves all-day duration", async () => {
+  const {parseIcalFeed} = await import("./lib.mjs");
+  const feed = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:fair
+SUMMARY:Fair
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261212
+RDATE;VALUE=DATE:20261210,20261217,20261224
+EXDATE;VALUE=DATE:20261217
+END:VEVENT
+END:VCALENDAR`;
+  const items = parseIcalFeed(feed, {from:"2026-12-11", to:"2026-12-25"});
+  assert.deepEqual(items.map(i => [i.dates[0].dateStart,i.dates[0].dateEnd]),
+    [["2026-12-10","2026-12-11"], ["2026-12-24","2026-12-25"]]);
+});

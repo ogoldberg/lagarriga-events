@@ -48,31 +48,76 @@ export function parseIcs(text, now = new Date(), options = {}) {
   return withFeedZones(text, (comp, feedZones) => expand(comp, feedZones, now, options));
 }
 
+const stamp = t => t.isDate ? t.toString() : t.toJSDate().toISOString();
+const cancelled = ev => ev.component.getFirstPropertyValue("status") === "CANCELLED";
+function dates(ev, name) {
+  const set = new Set();
+  for (const p of ev.component.getAllProperties(name))
+    for (const v of p.getValues()) set.add(stamp(v.start || v));
+  return set;
+}
+
+// Group by UID ourselves. By default ical.js relates exceptions from every
+// VEVENT in the calendar, including unrelated series with the same time.
+export function* feedGroups(comp) {
+  const masters = [], overrides = new Map();
+  for (const ve of comp.getAllSubcomponents("vevent")) {
+    const ev = new ICAL.Event(ve, {exceptions: []});
+    if (ev.isRecurrenceException()) {
+      if (!overrides.has(ev.uid)) overrides.set(ev.uid, new Map());
+      overrides.get(ev.uid).set(stamp(ev.recurrenceId), ev);
+    } else masters.push(ev);
+  }
+  for (const master of masters) {
+    const exceptions = overrides.get(master.uid) || new Map();
+    overrides.delete(master.uid);
+    if (!cancelled(master)) yield {master, exceptions};
+  }
+  // Some venues publish only the changed date in their rolling feed.
+  for (const exceptions of overrides.values()) yield {master: null, exceptions};
+}
+
+export function* occurrences(master, exceptions, pastEnd) {
+  // A date beyond the window can be moved into it. Handle replacements
+  // independently of the iterator, skipping their original slots below.
+  const moved = [];
+  for (const item of exceptions.values()) {
+    if (!cancelled(item) && item.startDate) {
+      moved.push({item, start: item.startDate, end: item.endDate});
+      if (item.modifiesFuture()) master?.relateException(item);
+    }
+  }
+  moved.sort((a,b) => a.start.compare(b.start));
+  if (!master?.isRecurring()) {
+    if (master?.startDate) yield {item: master, start: master.startDate, end: master.endDate};
+    yield* moved;
+    return;
+  }
+  const seen = dates(master, "exdate");
+  const iter = master.iterator();
+  // ical.js can omit DTSTART for an RDATE-only event.
+  let first = master.component.hasProperty("rrule") ? null : master.startDate;
+  for (let steps = 0; steps < 100000; steps++) {
+    const start = first || iter.next();
+    if (!start || (!first && pastEnd(start))) {
+      yield* moved;
+      return;
+    }
+    first = null;
+    const key = stamp(start);
+    if (exceptions.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    const detail = master.getOccurrenceDetails(start);
+    // Keep chronological order before applying the public listing cap.
+    while (moved.length && moved[0].start.compare(detail.startDate) <= 0) yield moved.shift();
+    yield {item: detail.item, start: detail.startDate, end: detail.endDate};
+  }
+  throw new Error("Too many occurrences in a calendar series");
+}
+
 function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = MAX_PER_SERIES }) {
   const from = new Date(now.getTime() - DAYS_BACK * 864e5);
   const to = new Date(now.getTime() + daysAhead * 864e5);
-  const vevents = comp.getAllSubcomponents("vevent");
-
-  // Changed or cancelled single dates of a repeating event
-  const exceptions = new Map(); // uid -> Map(recurrenceIdISO -> Event)
-  const masters = [];
-  for (const ve of vevents) {
-    const ev = new ICAL.Event(ve);
-    if (ev.isRecurrenceException()) {
-      if (!exceptions.has(ev.uid)) exceptions.set(ev.uid, new Map());
-      exceptions.get(ev.uid).set(ev.recurrenceId.toJSDate().toISOString(), ev);
-    } else {
-      masters.push(ev);
-    }
-  }
-
-  const stamp = (t) => (t.isDate ? t.toString() : t.toJSDate().toISOString());
-  const dates = (ev, name) => {
-    const set = new Set();
-    for (const p of ev.component.getAllProperties(name))
-      for (const v of p.getValues()) set.add(stamp(v.start || v)); // an RDATE may be a period
-    return set;
-  };
   // The zone a timed series repeats in, so an export keeps its wall time across summer time:
   // "UTC", or "Europe/Madrid" when THIS feed defines it (feedZones, never a zone an earlier parse
   // knew). Anything else (floating, an undefined name, or another zone the feed defines, which calendar
@@ -84,15 +129,19 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
   };
   // The whole series, so a visitor can add every repeat, not one date. A timed series whose
   // zone is unknown has none: its exports could shift by an hour, so they add one date.
-  const seriesOf = (ev) => {
+  const seriesOf = (ev, exceptions) => {
     const rrule = ev.component.getFirstPropertyValue("rrule");
     const rdates = dates(ev, "rdate");
     if (!rrule && !rdates.size) return null;
     const tzid = ev.startDate.isDate ? null : zoneOf(ev.startDate);
     if (!ev.startDate.isDate && !tzid) return null;
     const exdates = dates(ev, "exdate");
-    for (const x of (exceptions.get(ev.uid) || new Map()).values())
-      if (x.component.getFirstPropertyValue("status") === "CANCELLED") exdates.add(stamp(x.recurrenceId));
+    // Neither export format here carries overrides. Never offer the original,
+    // now incorrect schedule as a whole series.
+    for (const x of exceptions.values()) {
+      if (!cancelled(x)) return null;
+      exdates.add(stamp(x.recurrenceId));
+    }
     return {
       rrule: rrule ? rrule.toString() : null,
       tzid,
@@ -122,36 +171,15 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
     });
   };
 
-  for (const ev of masters) {
-    if (!ev.isRecurring()) {
-      push(ev, ev.startDate, ev.endDate, null);
-      continue;
-    }
-    const series = seriesOf(ev);
-    const iter = ev.iterator();
-    const exc = exceptions.get(ev.uid) || new Map();
-    let next;
+  for (const {master, exceptions} of feedGroups(comp)) {
+    const recurring = master?.isRecurring();
+    const series = recurring ? seriesOf(master, exceptions) : null;
     let n = 0;
-    // ical.js leaves DTSTART out when an event repeats only by RDATE; add it first.
-    const rdateOnly = !ev.component.getFirstPropertyValue("rrule");
-    const first = ev.startDate;
-    let firstSeen = false;
-    const pending = rdateOnly ? [first] : [];
-    while ((next = pending.shift() || iter.next())) {
-      if (rdateOnly && next.compare(first) === 0) {
-        if (firstSeen) continue;
-        firstSeen = true;
-      }
-      const occ = next.toJSDate();
-      if (occ > to || n >= maxPerSeries) break;
-      const moved = exc.get(occ.toISOString());
-      const details = ev.getOccurrenceDetails(next);
-      const item = moved || details.item;
-      const start = moved ? moved.startDate : details.startDate;
-      const end = moved ? moved.endDate : details.endDate;
+    if (recurring && maxPerSeries <= 0) continue;
+    for (const {item, start, end} of occurrences(master, exceptions, t => t.toJSDate() > to)) {
       const before = out.length;
-      push(item, start, end, ev.uid, series);
-      if (out.length > before) n++;
+      push(item, start, end, recurring ? master.uid : null, series);
+      if (out.length > before && ++n >= maxPerSeries) break;
     }
   }
 
