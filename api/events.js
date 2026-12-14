@@ -79,19 +79,18 @@ export function* feedGroups(comp) {
 
 // Jump by whole intervals only when UTC makes their length constant.
 // Keep the original DTSTART for exports, RDATEs and exception matching.
-// Calendar filters, wall-time shifts and multiple rules need the full iterator.
-function ruleIterator(component, master, ranges, fromMs) {
+// Calendar filters and multiple rules need the full iterator.
+function ruleIterator(component, master, lookback, fromMs) {
   let dtstart = master.startDate;
   const rules = component.getAllProperties("rrule");
   const rule = rules[0].getFirstValue();
   const seconds = {HOURLY: 3600, MINUTELY: 60, SECONDLY: 1}[rule.freq];
   if (seconds && Number.isFinite(fromMs) && dtstart.zone.tzid === "UTC" &&
-      rules.length === 1 && !ranges.length && !Object.keys(rule.parts).length) {
+      rules.length === 1 && !Object.keys(rule.parts).length) {
     const interval = seconds * rule.interval;
     const elapsed = (fromMs - dtstart.toJSDate().getTime()) / 1000;
     // Include a slot starting before the window if its end is still visible.
-    const duration = Math.max(0, master.duration.toSeconds());
-    const skip = Math.floor((elapsed - duration) / interval);
+    const skip = Math.floor((elapsed - lookback) / interval);
     if (skip > 0) {
       if (rule.count && skip >= rule.count) return null;
       if (rule.count) {
@@ -121,12 +120,23 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     yield* moved;
     return;
   }
-  const seen = dates(master, "exdate");
+  const excluded = dates(master, "exdate");
+  const hasExcludedDays = [...excluded].some(key => key.length === 10);
+  const seen = new Set();
   const ranges = [...exceptions.values()].filter(x => x.modifiesFuture())
     .sort((a,b) => a.recurrenceId.compare(b.recurrenceId));
-  // Look far enough beyond the window to include dates shifted into it.
-  const advance = Math.max(0, ...ranges.filter(x => !cancelled(x) && x.startDate)
-    .map(x => x.recurrenceId.subtractDate(x.startDate).toSeconds()));
+  // Bound both ends in the original schedule. A later start or longer
+  // duration can bring an old slot into view. An earlier start can bring
+  // a future one into view. Allow for offset changes across zones and DST.
+  let advance = 0, lookback = Math.max(0, master.duration.toSeconds());
+  for (const change of ranges) {
+    if (cancelled(change) || !change.startDate) continue;
+    const shift = change.startDate.subtractDate(change.recurrenceId).toSeconds();
+    const margin = change.startDate.isDate ||
+      (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
+    advance = Math.max(advance, margin - shift);
+    lookback = Math.max(lookback, margin + shift + Math.max(0, change.duration.toSeconds()));
+  }
   const periods = new Map();
   const extra = [master.startDate];
   for (const property of master.component.getAllProperties("rdate")) {
@@ -143,8 +153,18 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   if (rule) {
     const component = new ICAL.Component(structuredClone(master.component.toJSON()));
     component.removeAllProperties("rdate");
-    iter = ruleIterator(component, master, ranges, fromMs);
+    iter = ruleIterator(component, master, lookback, fromMs);
   }
+  // A range can move back past slots from the preceding segment. Hold
+  // just the overlapping tail until we can merge it in effective order.
+  const byStart = (a,b) => a.start.compare(b.start);
+  const deferred = [];
+  const mergeDeferred = () => {
+    if (!deferred.length) return;
+    for (const occurrence of deferred) moved.push(occurrence);
+    deferred.length = 0;
+    moved.sort(byStart);
+  };
   let next = iter?.next(), range;
   // Allow extra historical steps for older rules, with a fixed ceiling
   // even when a feed starts decades ago or no usable window was supplied.
@@ -161,24 +181,36 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       else earliest.adjust(0, 0, 0, -advance);
     }
     if (!start || pastEnd(earliest)) {
+      mergeDeferred();
       yield* moved;
       return;
     }
-    while (ranges.length && ranges[0].recurrenceId.compare(start) <= 0) range = ranges.shift();
+    while (ranges.length && ranges[0].recurrenceId.compare(start) <= 0) {
+      range = ranges.shift();
+      mergeDeferred();
+    }
     const key = stamp(start);
     if (range && cancelled(range)) {
       if (ranges.length) continue;
       yield* moved;
       return;
     }
-    if (exceptions.has(key) || seen.has(key)) continue;
+    if (exceptions.has(key) || seen.has(key) || excluded.has(key) ||
+        (hasExcludedDays && excluded.has(start.toString().slice(0, 10)))) continue;
     seen.add(key);
     const detail = master.getOccurrenceDetails(start);
-    while (moved.length && moved[0].start.compare(detail.startDate) <= 0) yield moved.shift();
-    yield {item: detail.item, start: detail.startDate, end: (detail.item === master && periods.get(key)) || detail.endDate};
+    const slot = {item: detail.item, start: detail.startDate,
+      end: (detail.item === master && periods.get(key)) || detail.endDate};
+    if (ranges.some(x => !cancelled(x) && x.startDate && x.startDate.compare(slot.start) < 0)) {
+      deferred.push(slot);
+      continue;
+    }
+    while (moved.length && moved[0].start.compare(slot.start) <= 0) yield moved.shift();
+    yield slot;
   }
   // A dense series must not take down unrelated events or explicit changes.
   console.warn("Calendar recurrence expansion stopped at the per-series limit");
+  mergeDeferred();
   yield* moved;
 }
 

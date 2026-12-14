@@ -282,7 +282,7 @@ test("future dates moved earlier are filtered by their new date at the end of th
 });
 
 test("an earlier RDATE precedes DTSTART under the listing cap", () => {
-  const input = feed([single.replace("SUMMARY:","RDATE;TZID=Europe/Madrid:20261212T200000\nSUMMARY:")]);
+  const input = feed([single.replace("SUMMARY:","RDATE;TZID=Europe/Madrid:20261212T200000,20261225T200000\nSUMMARY:")]);
   const events = parseIcs(input,new Date("2026-12-11T12:00Z"),{maxPerSeries:1});
   assert.deepEqual(events.map(e => e.start),["2026-12-12T19:00:00.000Z"]);
 });
@@ -338,7 +338,7 @@ END:VEVENT`]);
   assert.equal(last.end, "2026-12-23T22:00:00.000Z");
 });
 
-test("an old hourly series cancelled permanently stops before the iteration limit", () => {
+test("an old hourly series cancelled permanently stops before the iteration limit", async () => {
   const input = feed([`BEGIN:VEVENT
 UID:hour
 DTSTART:20100101T100000Z
@@ -351,6 +351,14 @@ RECURRENCE-ID;RANGE=THISANDFUTURE:20100101T110000Z
 STATUS:CANCELLED
 END:VEVENT`]);
   assert.deepEqual(parseIcs(input, new Date("2026-12-01T00:00Z")), []);
+  const {feedGroups, occurrences, withFeedZones} = await import("../api/events.js");
+  withFeedZones(input, comp => {
+    const [{master, exceptions}] = feedGroups(comp);
+    let steps = 0;
+    const slots = [...occurrences(master, exceptions, () => ++steps > 5)];
+    assert.equal(slots.length, 1);
+    assert.ok(steps <= 4, "must stop when the permanent cancellation is reached");
+  });
 });
 
 test("years of hourly history do not consume the calendar or venue listing budget", async () => {
@@ -442,4 +450,48 @@ SUMMARY:Slot
 END:VEVENT`]);
   const items = parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"});
   assert.equal(items.length, 24);
+});
+
+function rangeFeed(start, rule, original, changed) {
+  return feed([`BEGIN:VEVENT
+UID:range
+DTSTART:${start}
+RRULE:${rule}
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:range
+RECURRENCE-ID;RANGE=THISANDFUTURE:${original}
+DTSTART${changed}
+SUMMARY:Moved
+END:VEVENT`]);
+}
+
+test("a future range moving before an earlier class sorts before either listing cap", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = rangeFeed("20261201T120000Z", "FREQ=WEEKLY;COUNT=4", "20261215T120000Z", ":20261130T120000Z");
+  const events = parseIcs(input, new Date("2026-12-07T00:00Z"), {maxPerSeries:1});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-07T12:00:00.000Z"]);
+  const items = parseIcalFeed(input, {from:"2026-12-06", to:"2026-12-31"});
+  assert.deepEqual(items.map(i => i.dates[0].dateStart), ["2026-12-07","2026-12-08"]);
+});
+
+test("a switch from UTC to Madrid brings the next slot inside the cutoff", () => {
+  const input = rangeFeed("20261201T180000Z", "FREQ=WEEKLY;COUNT=3", "20261208T180000Z", ";TZID=Europe/Madrid:20261208T180000");
+  const events = parseIcs(input, new Date("2026-12-15T17:30Z"), {daysAhead:0});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-15T17:00:00.000Z"]);
+});
+
+test("a range override on an old minutely series remains active after seeking", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = rangeFeed("20260701T120000Z", "FREQ=MINUTELY", "20261129T120000Z", ":20261129T120000Z");
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"), {maxPerSeries:1});
+  assert.deepEqual(events.map(e => [e.title,e.start]), [["Moved","2026-11-30T00:00:00.000Z"]]);
+  assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"}).length, 1440);
+});
+
+test("an all-day exclusion suppresses a timed additional date on that local day", () => {
+  const input = feed([single.replace("SUMMARY:", "RDATE;TZID=Europe/Madrid:20261220T003000,20261221T003000\nEXDATE;VALUE=DATE:20261220\nSUMMARY:")]);
+  const events = parseIcs(input, new Date("2026-12-18T00:00Z"));
+  assert.deepEqual(events.map(e => e.start), ["2026-12-19T19:00:00.000Z","2026-12-20T23:30:00.000Z"]);
 });
