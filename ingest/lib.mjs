@@ -739,8 +739,10 @@ export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.ca
       return { ymd: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`, isDate: false };
     };
     const items = [];
+    // Madrid midnight falls on the preceding UTC date in both seasons.
+    const earliest = Date.parse(from + "T00:00:00Z") - 864e5;
     for (const {master, exceptions} of feedGroups(comp)) {
-      for (const {item: ev, start, end} of occurrences(master, exceptions, t => local(t).ymd > to)) {
+      for (const {item: ev, start, end} of occurrences(master, exceptions, t => local(t).ymd > to, earliest)) {
         const s = local(start);
         const e = end ? local(end) : s;
         const dateStart = s.ymd;

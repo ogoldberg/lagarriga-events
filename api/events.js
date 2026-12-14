@@ -71,13 +71,40 @@ export function* feedGroups(comp) {
   for (const master of masters) {
     const exceptions = overrides.get(master.uid) || new Map();
     overrides.delete(master.uid);
-    if (!cancelled(master)) yield {master, exceptions};
+    if (!cancelled(master) && master.startDate) yield {master, exceptions};
   }
   // Some venues publish only the changed date in their rolling feed.
   for (const exceptions of overrides.values()) yield {master: null, exceptions};
 }
 
-export function* occurrences(master, exceptions, pastEnd) {
+// Jump by whole intervals only when UTC makes their length constant.
+// Keep the original DTSTART for exports, RDATEs and exception matching.
+// Calendar filters, wall-time shifts and multiple rules need the full iterator.
+function ruleIterator(component, master, ranges, fromMs) {
+  let dtstart = master.startDate;
+  const rules = component.getAllProperties("rrule");
+  const rule = rules[0].getFirstValue();
+  const seconds = {HOURLY: 3600, MINUTELY: 60, SECONDLY: 1}[rule.freq];
+  if (seconds && Number.isFinite(fromMs) && dtstart.zone.tzid === "UTC" &&
+      rules.length === 1 && !ranges.length && !Object.keys(rule.parts).length) {
+    const interval = seconds * rule.interval;
+    const elapsed = (fromMs - dtstart.toJSDate().getTime()) / 1000;
+    // Include a slot starting before the window if its end is still visible.
+    const skip = Math.floor((elapsed - master.duration.toSeconds()) / interval);
+    if (skip > 0) {
+      if (rule.count && skip >= rule.count) return null;
+      if (rule.count) {
+        rule.count -= skip;
+        rules[0].setValue(rule);
+      }
+      dtstart = dtstart.clone();
+      dtstart.adjust(0, 0, 0, skip * interval);
+    }
+  }
+  return new ICAL.RecurExpansion({component, dtstart});
+}
+
+export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // A date beyond the window can be moved into it. Handle replacements
   // independently of the iterator, skipping their original slots below.
   const moved = [];
@@ -115,10 +142,13 @@ export function* occurrences(master, exceptions, pastEnd) {
   if (rule) {
     const component = new ICAL.Component(structuredClone(master.component.toJSON()));
     component.removeAllProperties("rdate");
-    iter = new ICAL.RecurExpansion({component, dtstart: master.startDate});
+    iter = ruleIterator(component, master, ranges, fromMs);
   }
   let next = iter?.next(), range;
-  for (let steps = 0; steps < 100000; steps++) {
+  // Allow hourly traversal of older calendar rules that cannot be jumped.
+  const historyMs = (fromMs ?? 0) - master.startDate.toJSDate().getTime();
+  const budget = 100000 + Math.max(0, Math.ceil(historyMs / 3600000));
+  for (let steps = 0; steps < budget; steps++) {
     let start;
     if (extra.length && (!next || extra.at(-1).compare(next) <= 0)) start = extra.pop();
     else if (next) { start = next; next = iter.next(); }
@@ -145,7 +175,9 @@ export function* occurrences(master, exceptions, pastEnd) {
     while (moved.length && moved[0].start.compare(detail.startDate) <= 0) yield moved.shift();
     yield {item: detail.item, start: detail.startDate, end: (detail.item === master && periods.get(key)) || detail.endDate};
   }
-  throw new Error("Too many occurrences in a calendar series");
+  // A dense series must not take down unrelated events or explicit changes.
+  console.warn("Calendar recurrence expansion stopped at the per-series limit");
+  yield* moved;
 }
 
 function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = MAX_PER_SERIES }) {
@@ -210,7 +242,7 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
     const series = recurring ? seriesOf(master, exceptions) : null;
     let n = 0;
     if (recurring && maxPerSeries <= 0) continue;
-    for (const {item, start, end} of occurrences(master, exceptions, t => t.toJSDate() > to)) {
+    for (const {item, start, end} of occurrences(master, exceptions, t => t.toJSDate() > to, from.getTime())) {
       const before = out.length;
       push(item, start, end, recurring ? master.uid : null, series);
       if (out.length > before && ++n >= maxPerSeries) break;

@@ -352,3 +352,61 @@ STATUS:CANCELLED
 END:VEVENT`]);
   assert.deepEqual(parseIcs(input, new Date("2026-12-01T00:00Z")), []);
 });
+
+test("years of hourly history do not consume the calendar or venue listing budget", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([single,`BEGIN:VEVENT
+UID:hour
+DTSTART:20100101T100000Z
+RRULE:FREQ=HOURLY
+SUMMARY:Slot
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"));
+  const slots = events.filter(e => e.seriesId === "hour");
+  assert.equal(slots.length, 60);
+  assert.equal(slots[0].start, "2026-11-30T00:00:00.000Z");
+  assert.ok(events.some(e => e.title.startsWith("Concert")));
+  const items = parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"});
+  assert.equal(items.length, 24);
+  assert.equal(items[0].dates[0].timeStart, "00:00");
+});
+
+test("a recurring event missing DTSTART does not hide unrelated events", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:missing
+RRULE:FREQ=WEEKLY
+SUMMARY:Broken
+END:VEVENT`,single]);
+  assert.equal(parseIcs(input, new Date("2026-12-01T00:00Z")).length, 1);
+  assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-31"}).length, 1);
+});
+
+test("seeking a fixed interval retains its phase and overlapping duration, never extending COUNT", () => {
+  const pattern = `BEGIN:VEVENT
+UID:interval
+DTSTART:20100101T100500Z
+DURATION:PT2H
+RRULE:FREQ=MINUTELY;INTERVAL=30
+SUMMARY:Slot
+END:VEVENT`;
+  const now = new Date("2026-12-01T00:00Z");
+  const events = parseIcs(feed([pattern]), now, {maxPerSeries:2});
+  assert.deepEqual(events.map(e => e.start), ["2026-11-29T22:05:00.000Z","2026-11-29T22:35:00.000Z"]);
+  assert.deepEqual(parseIcs(feed([pattern.replace("INTERVAL=30","INTERVAL=30;COUNT=4")]), now), []);
+});
+
+test("seeking keeps the remaining count, exclusions and original export rule", () => {
+  const pattern = `BEGIN:VEVENT
+UID:finite
+DTSTART:20261129T000000Z
+RRULE:FREQ=HOURLY;COUNT=27
+EXDATE:20261130T010000Z
+SUMMARY:Slot
+END:VEVENT`;
+  const now = new Date("2026-12-01T00:00Z");
+  const events = parseIcs(feed([pattern]), now);
+  assert.deepEqual(events.map(e => e.start), ["2026-11-30T00:00:00.000Z", "2026-11-30T02:00:00.000Z"]);
+  assert.match(events[0].series.rrule, /COUNT=27/);
+  assert.deepEqual(parseIcs(feed([pattern.replace("COUNT=27", "UNTIL=20261129T180000Z")]), now), []);
+});
