@@ -605,6 +605,8 @@ export function townIn(location, towns) {
     while (parts.length > 1 && PLACE_TAIL.test(parts.at(-1))) parts.pop();
     loc = parts.at(-1);
   }
+  // Without a comma, the last postcode separates the street from the municipality.
+  loc = loc.split(/\b\d{5}\b/).at(-1).trim() || loc;
   let best = null;
   for (const entry of towns) {
     const [alias, name = alias] = String(entry).split(":");
