@@ -781,6 +781,10 @@ RDATE;VALUE=PERIOD:20260307T230000Z/PT30M
 END:VEVENT`]);
   const events = parseIcs(input, new Date("2026-03-07T00:00Z"), {daysAhead:1});
   assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-03-07T23:00:00.000Z","2026-03-07T23:30:00.000Z"]]);
+  const excluded = input.replace("20260307T180000","20260307T200000")
+    .replace("DAILY;COUNT=2","DAILY;COUNT=1\nEXDATE;VALUE=DATE:20260307")
+    .replace("20260307T230000Z","20260308T010000Z");
+  assert.deepEqual(parseIcs(excluded, new Date("2026-03-07T12:00Z"), {daysAhead:1}), []);
 });
 
 test("seeking does not add the duration of one range to the delay of another", () => {
@@ -800,4 +804,31 @@ SUMMARY:Moved
 END:VEVENT`]);
   const events = parseIcs(input, new Date("2026-12-02T00:00Z"), {maxPerSeries:1});
   assert.equal(events[0]?.end, "2026-12-01T00:00:00.000Z");
+});
+
+test("two colliding future ranges retain their share links while the shorter slot expires", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:collision
+DTSTART:20261201T000000Z
+DURATION:PT1H
+RRULE:FREQ=HOURLY
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:collision
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261202T000000Z
+DTSTART:20261204T000000Z
+DURATION:PT1H
+SUMMARY:Short
+END:VEVENT
+BEGIN:VEVENT
+UID:collision
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261203T000000Z
+DTSTART:20261203T000000Z
+DURATION:PT3H
+SUMMARY:Long
+END:VEVENT`]);
+  const id = now => parseIcs(input, new Date(now)).find(e =>
+    e.title === "Long" && e.start === "2026-12-04T01:00:00.000Z").id;
+  assert.equal(id("2026-12-05T00:00Z"), id("2026-12-05T03:00Z"));
 });

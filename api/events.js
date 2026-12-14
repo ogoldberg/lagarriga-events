@@ -163,16 +163,18 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // a future one into view. Allow for offset changes across zones and DST.
   // A short original slot can share a start with a longer shifted one.
   // Reserve its ID even after only the longer occurrence overlaps the window.
-  let advance = 0, lookback = Math.max(0, master.duration.toSeconds());
+  let advance = 0, delay = 0, lookback = Math.max(0, master.duration.toSeconds());
   for (const change of ranges) {
     if (cancelled(change) || !change.startDate) continue;
     const shift = change.startDate.subtractDate(change.recurrenceId).toSeconds();
     const margin = change.startDate.isDate ||
       (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
-    // Count each range's own delay and duration together. Combining
-    // unrelated maxima can exhaust the iterator before the first live slot.
-    lookback = Math.max(lookback, margin + Math.max(0, shift) + Math.max(0, change.duration.toSeconds()));
+    // Earlier slots can collide with this range if they were delayed.
+    // Consider delays up to this point only. A later delay cannot move
+    // a slot backwards to collide with an earlier, longer event.
+    delay = Math.max(delay, margin + shift);
+    lookback = Math.max(lookback, delay + Math.max(0, change.duration.toSeconds()));
   }
   const periods = new Map();
   const extra = [master.startDate];
@@ -234,7 +236,14 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     // during the repeated hour, so that case must keep the original start.
     const local = (range || hasExcludedDays) && !start.isDate && start.zone.tzid !== master.startDate.zone.tzid
       ? start.convertToZone(master.startDate.zone) : start;
-    if (hasExcludedDays && excluded.has(local.toString().slice(0, 10))) continue;
+    if (hasExcludedDays) {
+      // The period's own UTC date may differ from its recurrence day,
+      // including before the first supplied VTIMEZONE transition.
+      const day = start.zone.tzid === "UTC" && !start.isDate
+        ? new Date(start.toJSDate().getTime() + offsetSeconds(start, master.startDate.zone) * 1000).toISOString()
+        : local.toString();
+      if (excluded.has(day.slice(0, 10))) continue;
+    }
     let slot;
     if (range?.startDate && range.recurrenceId.zone.tzid === range.startDate.zone.tzid &&
         (range.recurrenceId.compare(range.startDate) === 0 || start.zone.tzid === "UTC")) {
