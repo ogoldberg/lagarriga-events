@@ -181,3 +181,69 @@ test("the submission dialog keeps input and id on retries, then resets them afte
   await form.handlers.submit(evt);
   assert.deepEqual(sentIds, ["idempotency-id-1", "idempotency-id-1", "idempotency-id-1", "idempotency-id-2"]);
 });
+
+// The owner's analytics switch (?me=1 / ?me=0), run from the page's own head script.
+const optOut = (() => {
+  const start = html.indexOf('const key = "lge.analytics-off"');
+  const open = html.lastIndexOf("<script>", start) + "<script>".length;
+  return html.slice(open, html.indexOf("</script>", start));
+})();
+const runOptOut = (href, stored = {}) => {
+  const store = { ...stored };
+  const inits = [];
+  let replaced = null;
+  const note = { hidden: true };
+  const link = { href: "?me=0" };
+  const listeners = [];
+  const scriptEl = { parentNode: { insertBefore() {} } };
+  const sandbox = {
+    URL,
+    location: { href },
+    history: { state: null, replaceState: (_s, _t, u) => { replaced = String(u); } },
+    localStorage: {
+      getItem: k => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: k => { delete store[k]; },
+    },
+    document: {
+      addEventListener: (_e, fn) => listeners.push(fn),
+      getElementById: () => note,
+      querySelector: () => link,
+      createElement: () => ({}),
+      getElementsByTagName: () => [scriptEl],
+    },
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(optOut, sandbox);
+  listeners.forEach(fn => fn());
+  const loaded = !!sandbox.posthog && sandbox.posthog._i.length > 0;
+  return { store, loaded, replaced, noteShown: !note.hidden, onLink: link.href };
+};
+
+test("?me=1 stores the switch, skips PostHog, shows the note and drops only me from the URL", () => {
+  const r = runOptOut("https://agendalagarriga.org/?town=lagarriga&me=1");
+  assert.equal(r.store["lge.analytics-off"], "1");
+  assert.equal(r.loaded, false);
+  assert.equal(r.noteShown, true);
+  assert.equal(r.replaced, "https://agendalagarriga.org/?town=lagarriga");
+  assert.equal(r.onLink, "https://agendalagarriga.org/?town=lagarriga&me=0");
+});
+
+test("a stored switch keeps PostHog off on later visits", () => {
+  const r = runOptOut("https://agendalagarriga.org/", { "lge.analytics-off": "1" });
+  assert.equal(r.loaded, false);
+  assert.equal(r.replaced, null);
+});
+
+test("?me=0 clears the switch and PostHog loads again", () => {
+  const r = runOptOut("https://agendalagarriga.org/?me=0", { "lge.analytics-off": "1" });
+  assert.equal("lge.analytics-off" in r.store, false);
+  assert.equal(r.loaded, true);
+  assert.equal(r.noteShown, false);
+});
+
+test("the analytics note is translated in every language", () => {
+  for (const k of ["analyticsOff", "analyticsOn"]) {
+    for (const lang of ["en", "ca", "es"]) assert.ok(page.T[lang][k], `${lang}.${k}`);
+  }
+});
