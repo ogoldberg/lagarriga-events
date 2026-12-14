@@ -1176,3 +1176,19 @@ test("the incoming zone offset applies to display, cancellation order and resume
     resumed: ["00:00", "10:00", "10:30", "11:00", "11:30", "12:00"],
   });
 });
+
+test("unsorted minute and second lists retain the final finite occurrence", () => {
+  for (const [start, rule, expected] of [
+    ["20261129T003000Z", "FREQ=HOURLY;BYMINUTE=30,0;COUNT=48", "2026-11-30T00:30:00.000Z"],
+    ["20261129T003030Z", "FREQ=MINUTELY;BYSECOND=30,0;COUNT=120", "2026-11-29T01:30:30.000Z"],
+  ]) {
+    const text = feed([`BEGIN:VEVENT
+UID:unsorted
+DTSTART:${start}
+RRULE:${rule}
+SUMMARY:Class
+END:VEVENT`]);
+    const now = new Date(Date.parse(expected) + 86400000);
+    assert.deepEqual(parseIcs(text, now).map(event => event.start), [expected]);
+  }
+});

@@ -139,9 +139,11 @@ function ruleIterator(component, master, lookback, fromMs, resumeAt, current) {
   const seconds = {HOURLY: 3600, MINUTELY: 60, SECONDLY: 1}[rule.freq];
   // Minute/second lists repeat the same slots each interval. Only seek
   // when DTSTART begins the pattern, so a finite COUNT remains exact.
+  const orderedFrom = (values, start) =>
+    values[0] === start && values.every((v, i) => i === 0 || v > values[i - 1]);
   const fixed = Object.entries(rule.parts).every(([field, values]) =>
-    (field === "BYMINUTE" && rule.freq === "HOURLY" && values[0] === dtstart.minute) ||
-    (field === "BYSECOND" && rule.freq !== "SECONDLY" && values[0] === dtstart.second));
+    (field === "BYMINUTE" && rule.freq === "HOURLY" && orderedFrom(values, dtstart.minute)) ||
+    (field === "BYSECOND" && rule.freq !== "SECONDLY" && orderedFrom(values, dtstart.second)));
   const slots = (rule.parts.BYMINUTE?.length || 1) * (rule.parts.BYSECOND?.length || 1);
   if (seconds && (resumeAt || Number.isFinite(fromMs)) && !dtstart.isDate && rules.length === 1 && fixed) {
     const interval = seconds * rule.interval;
@@ -187,7 +189,6 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   for (const item of exceptions.values()) {
     if (!cancelled(item) && item.startDate) {
       moved.push({item, start: item.startDate, end: item.endDate, original: item.recurrenceId});
-      if (item.modifiesFuture()) master?.relateException(item);
     }
   }
   moved.sort((a,b) => a.start.compare(b.start));
