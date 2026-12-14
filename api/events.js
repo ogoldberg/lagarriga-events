@@ -174,7 +174,15 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     const duration = Math.max(longest, change.duration.toSeconds());
     const reach = Math.max(0, margin + shift) + duration;
     const nextChange = ranges[i + 1];
-    if (nextChange && nextChange.recurrenceId.toJSDate().getTime() + reach * 1000 < fromMs) continue;
+    if (nextChange) {
+      // Duration is in local calendar time. Across a fall-back transition
+      // the last possible end can be later than adding seconds in UTC.
+      const boundary = nextChange.recurrenceId;
+      const localEnd = boundary.clone();
+      localEnd.adjust(Math.floor(reach / 86400), 0, 0, reach % 86400);
+      const latestEnd = Math.max(localEnd.toJSDate().getTime(), boundary.toJSDate().getTime() + reach * 1000);
+      if (latestEnd < fromMs) continue;
+    }
     longest = duration;
     lookback = Math.max(lookback, reach);
   }

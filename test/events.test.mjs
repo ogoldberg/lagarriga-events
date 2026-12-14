@@ -864,3 +864,20 @@ test("a future delay cannot exhaust the budget for dates already in view", () =>
   const events = parseIcs(input, new Date("2026-12-02T00:00Z"), {maxPerSeries:1});
   assert.equal(events[0]?.start, "2026-12-01T00:00:00.000Z");
 });
+
+test("a local duration crossing the autumn clock change is visible through its inclusive end", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:dst
+DTSTART;TZID=Europe/Madrid:20261023T000000
+DURATION:P3D
+RRULE:FREQ=MINUTELY
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:dst
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261025T000000
+STATUS:CANCELLED
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-10-28T22:30Z"), {maxPerSeries:1});
+  assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-10-24T21:30:00.000Z","2026-10-27T22:30:00.000Z"]]);
+});
