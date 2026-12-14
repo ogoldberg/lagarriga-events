@@ -419,3 +419,22 @@ test("build refuses invalid content", (t) => {
   assert.equal(retry.status, 1);
   assert.equal(readFileSync(out, "utf8"), "existing output");
 });
+
+test("the PostHog snippet stays off when the owner's analytics switch is stored", () => {
+  const html = render();
+  const start = html.indexOf('localStorage.getItem("lge.analytics-off")');
+  assert.ok(start > 0, "history page reads the analytics switch");
+  const open = html.lastIndexOf("<script>", start) + "<script>".length;
+  const snippet = html.slice(open, html.indexOf("</script>", start));
+  const run = (stored) => {
+    const sandbox = {
+      localStorage: { getItem: (k) => (k === "lge.analytics-off" ? stored : null) },
+      document: { createElement: () => ({}), getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }] },
+    };
+    sandbox.window = sandbox;
+    runInNewContext(snippet, sandbox);
+    return !!sandbox.posthog && sandbox.posthog._i.length > 0;
+  };
+  assert.equal(run("1"), false);
+  assert.equal(run(null), true);
+});

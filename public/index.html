@@ -32,6 +32,9 @@ const submitBotIdReady = import("/botid-client.js").then(({initBotId}) => {
 
   if (analyticsOff) {
     document.addEventListener("DOMContentLoaded", () => {
+      const on = new URL(location.href);
+      on.searchParams.set("me", "0");
+      document.querySelector("#analytics-off a").href = on.href;
       document.getElementById("analytics-off").hidden = false;
     });
   } else {

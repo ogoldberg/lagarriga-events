@@ -193,6 +193,7 @@ const runOptOut = (href, stored = {}) => {
   const inits = [];
   let replaced = null;
   const note = { hidden: true };
+  const link = { href: "?me=0" };
   const listeners = [];
   const scriptEl = { parentNode: { insertBefore() {} } };
   const sandbox = {
@@ -207,6 +208,7 @@ const runOptOut = (href, stored = {}) => {
     document: {
       addEventListener: (_e, fn) => listeners.push(fn),
       getElementById: () => note,
+      querySelector: () => link,
       createElement: () => ({}),
       getElementsByTagName: () => [scriptEl],
     },
@@ -215,7 +217,7 @@ const runOptOut = (href, stored = {}) => {
   vm.runInNewContext(optOut, sandbox);
   listeners.forEach(fn => fn());
   const loaded = !!sandbox.posthog && sandbox.posthog._i.length > 0;
-  return { store, loaded, replaced, noteShown: !note.hidden };
+  return { store, loaded, replaced, noteShown: !note.hidden, onLink: link.href };
 };
 
 test("?me=1 stores the switch, skips PostHog, shows the note and drops only me from the URL", () => {
@@ -224,6 +226,7 @@ test("?me=1 stores the switch, skips PostHog, shows the note and drops only me f
   assert.equal(r.loaded, false);
   assert.equal(r.noteShown, true);
   assert.equal(r.replaced, "https://agendalagarriga.org/?town=lagarriga");
+  assert.equal(r.onLink, "https://agendalagarriga.org/?town=lagarriga&me=0");
 });
 
 test("a stored switch keeps PostHog off on later visits", () => {
