@@ -211,7 +211,7 @@ footer{font-size:14px;color:var(--mute)}
   <p data-i="foot">A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.</p>
   <button class="btn pri" type="button" id="submit-open" data-i="submitEvent">Submit an event</button>
   <p id="preview" hidden></p>
-  <p id="analytics-off" lang="en" hidden>Analytics off on this device · <a href="?me=0">turn on</a></p>
+  <p id="analytics-off" hidden><span data-i="analyticsOff">Analytics off on this device</span> · <a href="?me=0" data-i="analyticsOn">turn on</a></p>
 </footer>
 
 <dialog id="submit-dialog" aria-labelledby="submit-title" aria-describedby="submit-note">
@@ -250,7 +250,7 @@ const TZ = "Europe/Madrid";
 const FEED = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(CAL_ID) + "/public/basic.ics";
 const T = {
   en:{
-    submitEvent:"Submit an event",submitNote:"We check every submission. If accepted, it appears within about a day. The event must be open to the public and take place in one of the towns listed.",
+    submitEvent:"Submit an event",analyticsOff:"Analytics off on this device",analyticsOn:"turn on",submitNote:"We check every submission. If accepted, it appears within about a day. The event must be open to the public and take place in one of the towns listed.",
     submitName:"Event name",submitDate:"Date",submitStart:"Start time (optional)",submitEnd:"End time (optional)",
     submitTown:"Town",submitChooseTown:"Choose a town",submitVenue:"Venue or address",submitDescription:"Description",
     submitHelp:"Say what it is, who it is for, what it costs, and how to book.",submitLink:"Event link (optional)",submitWebsite:"Website",
@@ -258,7 +258,7 @@ const T = {
     submitFailed:"We couldn’t send your proposal. Try again in a moment.",submitUnconfigured:"Event submissions are temporarily unavailable.",
     subTop:"Subscribe to the calendar",historyLink:"History of La Garriga",tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Share",shared:"Link copied",every:"Adds every date",everyIcs:"Apple / Outlook adds every date",shareLink:"Link to this event",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",links:{web:"Website",tickets:"Tickets",info:"Info"},preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
   ca:{
-    submitEvent:"Proposa un acte",submitNote:"Revisem totes les propostes. Si s’accepta, l’acte es publica en aproximadament un dia. Ha de ser obert al públic i tenir lloc en un dels municipis de la llista.",
+    submitEvent:"Proposa un acte",analyticsOff:"Analítica desactivada en aquest dispositiu",analyticsOn:"activa-la",submitNote:"Revisem totes les propostes. Si s’accepta, l’acte es publica en aproximadament un dia. Ha de ser obert al públic i tenir lloc en un dels municipis de la llista.",
     submitName:"Nom de l’acte",submitDate:"Data",submitStart:"Hora d’inici (opcional)",submitEnd:"Hora de fi (opcional)",
     submitTown:"Municipi",submitChooseTown:"Tria un municipi",submitVenue:"Lloc o adreça",submitDescription:"Descripció",
     submitHelp:"Explica què és, a qui s’adreça, quant costa i com s’hi pot reservar plaça.",submitLink:"Enllaç de l’acte (opcional)",submitWebsite:"Lloc web",
@@ -266,7 +266,7 @@ const T = {
     submitFailed:"No s’ha pogut enviar la proposta. Torna-ho a provar d’aquí a un moment.",submitUnconfigured:"Ara mateix no es poden enviar propostes.",
     subTop:"Subscriu-te al calendari",historyLink:"Història de la Garriga",tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"En marxa ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Comparteix",shared:"Enllaç copiat",every:"Afegeix totes les dates",everyIcs:"Apple / Outlook afegeix totes les dates",shareLink:"Enllaç a aquesta activitat",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Ara mateix no hi ha res.",links:{web:"Web",tickets:"Entrades",info:"Informació"},preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
   es:{
-    submitEvent:"Propón un evento",submitNote:"Revisamos todas las propuestas. Si se acepta, el evento se publica en aproximadamente un día. Debe estar abierto al público y celebrarse en uno de los municipios de la lista.",
+    submitEvent:"Propón un evento",analyticsOff:"Analítica desactivada en este dispositivo",analyticsOn:"activarla",submitNote:"Revisamos todas las propuestas. Si se acepta, el evento se publica en aproximadamente un día. Debe estar abierto al público y celebrarse en uno de los municipios de la lista.",
     submitName:"Nombre del evento",submitDate:"Fecha",submitStart:"Hora de inicio (opcional)",submitEnd:"Hora de fin (opcional)",
     submitTown:"Municipio",submitChooseTown:"Elige un municipio",submitVenue:"Lugar o dirección",submitDescription:"Descripción",
     submitHelp:"Explica qué es, a quién va dirigido, cuánto cuesta y cómo reservar.",submitLink:"Enlace del evento (opcional)",submitWebsite:"Sitio web",
