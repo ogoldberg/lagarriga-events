@@ -480,7 +480,7 @@
     {
       "type": "p",
       "text": {
-        "en": "Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms.{w} The leaflet recalls the public baths next door, the baths *de la Maria*, still there until shortly before the account was written.{x} It tells us that hot spring water was even delivered to people’s homes for the washing.{x}",
+        "en": "Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms.{w} The leaflet recalls the public baths next door, the baths *de la Maria*, which it says were still there until not many years before it was written.{x} It tells us that hot spring water was even delivered to people’s homes for the washing.{x}",
         "ca": "L’accés públic a l’aigua termal va ser sovint disputat per interessos econòmics privats que la volien per a ells, i el 1891 els tribunals van declarar legal l’ús comunal de l’aigua {v}. La font pública del Pou Calent té la representació més antiga de l’escut de la Garriga {w}. Segons el fullet, fins no fa gaires anys hi havia uns banys públics al costat del Pou Calent, i fins i tot es portava aigua termal a les cases per fer la bugada {x}.",
         "es": "El acceso público al agua termal fue a menudo disputado por intereses económicos privados que la querían para sí, y en 1891 los tribunales declararon lícito el uso comunal del agua {v}. La fuente pública del Pou Calent lleva la representación más antigua del escudo de La Garriga {w}. Según el folleto, hasta hace no muchos años había baños públicos junto al Pou Calent, e incluso se llevaba agua termal a las casas para hacer la colada {x}."
       }
@@ -488,7 +488,7 @@
     {
       "type": "p",
       "text": {
-        "en": "The well stood on private ground, and people reached it through a small passage.{ah} In 1872 the council agreed to let the owner move the well to the street so the passage could be closed.{ah}{ao} The condition was that the town’s arms be carved in the stone above the new well.{ao} The street well was built that year, but the date it carries is 1863, when its public use was confirmed.{ah}"
+        "en": "The well stood on private ground, and people reached it through a small passage.{ah} In 1872 the council agreed to let the owner move the well to the street so the passage could be closed.{ah}{ao} One condition was that the town’s arms be carved in the stone above the new well.{ao} The street well was built that year, but the date it carries is 1863, when its public use was confirmed.{ah}"
       }
     },
     {
@@ -541,7 +541,7 @@
     {
       "type": "p",
       "text": {
-        "en": "To follow the water any further back, we have to leave the square. A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.{o}",
+        "en": "How far has the water travelled to reach the square? A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.{o}",
         "ca": "L’estudi del 1988 va concloure que l’aigua molt probablement es recarrega al massís del Montseny, circula per roques paleozoiques i puja pel pla de la falla del Vallès {o}. Per arribar tan calenta a la superfície, segons l’estudi, l’aigua només es pot barrejar lleugerament amb aigua freda durant la pujada {m}. L’estudi va considerar poc probable que la fricció a la falla o una intrusió magmàtica fossin les causes de l’anomalia geotèrmica {p}. Com que les fonts brollen en granit amb la mateixa temperatura i composició, també s’ha suggerit que aquestes aigües comparteixen un origen comú amb les de Caldes de Montbui i Caldes d’Estrac {q}.",
         "es": "El estudio de 1988 concluyó que el agua se recarga muy probablemente en el macizo del Montseny, circula por roca paleozoica y asciende por el plano de la falla del Vallès {o}. Para llegar a la superficie tan caliente, según constató, el agua solo puede mezclarse ligeramente con agua fría en su ascenso {m}. El estudio consideró poco probables como causas de la anomalía geotérmica la fricción en la falla y la intrusión magmática {p}. Como los manantiales surgen en granito con la misma temperatura y composición, también se ha sugerido que estas aguas comparten un origen común con las de Caldes de Montbui y Caldes d'Estrac {q}."
       }
@@ -555,7 +555,7 @@
     {
       "type": "p",
       "text": {
-        "en": "The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to suggest a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.{ar}"
+        "en": "The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to consider a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.{ar}"
       }
     },
     {
