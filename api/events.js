@@ -123,18 +123,27 @@ export function* occurrences(master, exceptions, pastEnd) {
     if (extra.length && (!next || extra.at(-1).compare(next) <= 0)) start = extra.pop();
     else if (next) { start = next; next = iter.next(); }
     const earliest = start?.clone();
-    if (advance && earliest) earliest.adjust(0, 0, 0, -advance);
+    if (advance && earliest) {
+      // DATE values ignore sub-day adjustments in ical.js.
+      if (earliest.isDate) earliest.adjust(-Math.ceil(advance / 86400), 0, 0, 0);
+      else earliest.adjust(0, 0, 0, -advance);
+    }
     if (!start || pastEnd(earliest)) {
       yield* moved;
       return;
     }
     while (ranges.length && ranges[0].recurrenceId.compare(start) <= 0) range = ranges.shift();
     const key = stamp(start);
-    if ((range && cancelled(range)) || exceptions.has(key) || seen.has(key)) continue;
+    if (range && cancelled(range)) {
+      if (ranges.length) continue;
+      yield* moved;
+      return;
+    }
+    if (exceptions.has(key) || seen.has(key)) continue;
     seen.add(key);
     const detail = master.getOccurrenceDetails(start);
     while (moved.length && moved[0].start.compare(detail.startDate) <= 0) yield moved.shift();
-    yield {item: detail.item, start: detail.startDate, end: periods.get(key) || detail.endDate};
+    yield {item: detail.item, start: detail.startDate, end: (detail.item === master && periods.get(key)) || detail.endDate};
   }
   throw new Error("Too many occurrences in a calendar series");
 }

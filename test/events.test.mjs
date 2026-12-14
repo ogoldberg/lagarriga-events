@@ -293,3 +293,62 @@ test("a period RDATE keeps its own duration without offering a lossy whole-serie
   assert.deepEqual(events.map(e => e.end),["2026-12-19T21:00:00.000Z","2026-12-21T19:30:00.000Z"]);
   assert.ok(events.every(e => !e.series));
 });
+
+test("an all-day range moved earlier reaches both listings at the cutoff", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:market
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Market
+END:VEVENT
+BEGIN:VEVENT
+UID:market
+RECURRENCE-ID;RANGE=THISANDFUTURE;VALUE=DATE:20261219
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Market
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-23T12:00Z"), {daysAhead: 2});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-24"]);
+  const items = parseIcalFeed(input, {from:"2026-12-23",to:"2026-12-25"});
+  assert.deepEqual(items.map(i => i.dates[0].dateStart), ["2026-12-24"]);
+});
+
+test("a range override replaces the end of a moved RDATE period", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:show
+DTSTART:20261201T180000Z
+DTEND:20261201T190000Z
+RRULE:FREQ=WEEKLY;COUNT=4
+RDATE;VALUE=PERIOD:20261222T180000Z/PT30M
+SUMMARY:Show
+END:VEVENT
+BEGIN:VEVENT
+UID:show
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261208T180000Z
+DTSTART:20261209T200000Z
+DTEND:20261209T220000Z
+SUMMARY:Show
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"), {daysAhead: 40});
+  const last = events.at(-1);
+  assert.equal(last.start, "2026-12-23T20:00:00.000Z");
+  assert.equal(last.end, "2026-12-23T22:00:00.000Z");
+});
+
+test("an old hourly series cancelled permanently stops before the iteration limit", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:hour
+DTSTART:20100101T100000Z
+RRULE:FREQ=HOURLY
+SUMMARY:Slot
+END:VEVENT
+BEGIN:VEVENT
+UID:hour
+RECURRENCE-ID;RANGE=THISANDFUTURE:20100101T110000Z
+STATUS:CANCELLED
+END:VEVENT`]);
+  assert.deepEqual(parseIcs(input, new Date("2026-12-01T00:00Z")), []);
+});
