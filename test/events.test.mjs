@@ -763,3 +763,41 @@ END:VEVENT`]);
     e.title === "Moved" && e.start === "2026-12-01T11:00:00.000Z");
   assert.equal(slot("2026-12-02T12:45Z").id, slot("2026-12-01T10:00Z").id);
 });
+
+test("an explicit UTC period owns both endpoints when a matching local rule precedes the first transition", () => {
+  const input = bare([`BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+DTSTART:20260308T020000
+END:DAYLIGHT
+END:VTIMEZONE`, `BEGIN:VEVENT
+UID:period
+DTSTART;TZID=America/New_York:20260307T180000
+DURATION:PT30M
+RRULE:FREQ=DAILY;COUNT=2
+RDATE;VALUE=PERIOD:20260307T230000Z/PT30M
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-03-07T00:00Z"), {daysAhead:1});
+  assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-03-07T23:00:00.000Z","2026-03-07T23:30:00.000Z"]]);
+});
+
+test("seeking does not add the duration of one range to the delay of another", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:dense
+DTSTART:20261101T000000Z
+DURATION:PT30H
+RRULE:FREQ=SECONDLY
+SUMMARY:Slot
+END:VEVENT
+BEGIN:VEVENT
+UID:dense
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261102T000000Z
+DTSTART:20261103T050000Z
+DURATION:PT1S
+SUMMARY:Moved
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-02T00:00Z"), {maxPerSeries:1});
+  assert.equal(events[0]?.end, "2026-12-01T00:00:00.000Z");
+});

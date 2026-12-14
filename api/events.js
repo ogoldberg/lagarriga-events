@@ -163,15 +163,16 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // a future one into view. Allow for offset changes across zones and DST.
   // A short original slot can share a start with a longer shifted one.
   // Reserve its ID even after only the longer occurrence overlaps the window.
-  let advance = 0, delay = 0, longest = Math.max(0, master.duration.toSeconds());
+  let advance = 0, lookback = Math.max(0, master.duration.toSeconds());
   for (const change of ranges) {
     if (cancelled(change) || !change.startDate) continue;
     const shift = change.startDate.subtractDate(change.recurrenceId).toSeconds();
     const margin = change.startDate.isDate ||
       (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
-    delay = Math.max(delay, margin + shift);
-    longest = Math.max(longest, change.duration.toSeconds());
+    // Count each range's own delay and duration together. Combining
+    // unrelated maxima can exhaust the iterator before the first live slot.
+    lookback = Math.max(lookback, margin + Math.max(0, shift) + Math.max(0, change.duration.toSeconds()));
   }
   const periods = new Map();
   const extra = [master.startDate];
@@ -179,13 +180,13 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     for (const date of property.getValues()) {
       // Preserve the supplied instant, including both sides of a clock change.
       extra.push(date.start || date);
-      if (date.start) periods.set(stamp(date.start), date.getEnd());
+      if (date.start) periods.set(stamp(date.start), {start: date.start, end: date.getEnd()});
     }
   }
   // ical.js compares RDATE periods as if they were dates. Merge them
   // separately so their individual end times survive, even without a rule.
   extra.sort((a,b) => b.compare(a));
-  const iter = ruleDates(master, delay + longest, fromMs);
+  const iter = ruleDates(master, lookback, fromMs);
   // A range can move back past slots from the preceding segment. Hold
   // just the overlapping tail until we can merge it in effective order.
   const byStart = (a,b) => a.start.compare(b.start);
@@ -222,6 +223,10 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       yield* moved;
       return;
     }
+    // A matching period supplies both endpoints. Let the explicit slot
+    // win even if ical.js orders its equivalent rule date first.
+    const period = periods.get(key);
+    if (period && period.start !== start) continue;
     if (exceptions.has(key) || seen.has(key) || excluded.has(key)) continue;
     seen.add(key);
     // Compare days and calculate range shifts in the recurrence zone.
@@ -250,14 +255,14 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       }
       const duration = range.duration;
       const end = shifted.clone();
-      const periodEnd = periods.get(key);
+      const periodEnd = period?.end;
       const sameDuration = duration.toSeconds() === master.duration.toSeconds();
       end.addDuration(sameDuration && periodEnd ? periodEnd.subtractDate(start) : duration);
       slot = {item: range, start: shifted, end};
     } else {
       const detail = master.getOccurrenceDetails(range ? local : start);
       slot = {item: detail.item, start: detail.startDate,
-        end: (detail.item === master && periods.get(key)) || detail.endDate};
+        end: (detail.item === master && period?.end) || detail.endDate};
     }
     slot.original = start;
     if (ranges.some(x => !cancelled(x) && x.startDate && x.startDate.compare(slot.start) < 0)) {
