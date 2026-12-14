@@ -102,6 +102,27 @@ function offsetSeconds(instant, zone) {
   return zone.changes?.[0]?.prevUtcOffset ?? fallback;
 }
 
+function rangeTime(time, zone) {
+  const floating = ICAL.Timezone.localTimezone;
+  if (time.isDate || time.zone.tzid === zone.tzid || time.zone === floating || zone === floating) {
+    return time.convertToZone(zone);
+  }
+  // ical.js looks up the destination offset as if UTC were wall time.
+  // At a transition use the offset in force at the actual instant.
+  const instant = time.convertToZone(ICAL.Timezone.utcTimezone);
+  instant.adjust(0, 0, 0, offsetSeconds(instant, zone));
+  instant.zone = zone;
+  return instant;
+}
+
+// A change of time is expressed on the new schedule's clock. Relabelling
+// the old wall time with the new zone would add the zone difference twice.
+function rangeShift(change) {
+  const zone = change.startDate.zone;
+  const original = rangeTime(change.recurrenceId, zone);
+  return change.startDate.subtractDate(original);
+}
+
 // Jump by whole wall-clock intervals in the series' own zone.
 // Keep the original DTSTART for exports, RDATEs and exception matching.
 // Calendar filters and multiple rules need the full iterator.
@@ -181,7 +202,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   for (let i = ranges.length - 1; i >= -1; i--) {
     const change = i < 0 ? master : ranges[i];
     if (cancelled(change) || !change.startDate) continue;
-    const shift = i < 0 ? 0 : change.startDate.subtractDate(change.recurrenceId).toSeconds();
+    const shift = i < 0 ? 0 : rangeShift(change).toSeconds();
     const margin = i < 0 || change.startDate.isDate ||
       (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
@@ -261,27 +282,23 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     if (period && period.start !== start) continue;
     if (exceptions.has(key) || seen.has(key) || excluded.has(key)) continue;
     seen.add(key);
-    // Compare days and calculate range shifts in the recurrence zone.
-    // Converting an unmodified UTC period to wall time loses its identity
-    // during the repeated hour, so that case must keep the original start.
-    const local = (range || hasExcludedDays) && !start.isDate && start.zone.tzid !== master.startDate.zone.tzid
-      ? start.convertToZone(master.startDate.zone) : start;
     if (hasExcludedDays) {
       // The period's own UTC date may differ from its recurrence day,
       // including before the first supplied VTIMEZONE transition.
       const day = start.zone.tzid === "UTC" && !start.isDate
         ? new Date(start.toJSDate().getTime() + offsetSeconds(start, master.startDate.zone) * 1000).toISOString()
-        : local.toString();
+        : start.convertToZone(master.startDate.zone).toString();
       if (excluded.has(day.slice(0, 10))) continue;
     }
     let slot;
-    if (range?.startDate && range.recurrenceId.zone.tzid === range.startDate.zone.tzid &&
-        (range.recurrenceId.compare(range.startDate) === 0 || start.zone.tzid === "UTC")) {
-      // Apply a range shift directly to explicit UTC instants. Converting
-      // through wall time would collapse the repeated hour into one slot.
-      const shifted = start.clone();
-      shifted.addDuration(range.startDate.subtractDate(range.recurrenceId));
+    if (range?.startDate) {
+      // Shift on the new schedule's clock. Keep explicit UTC instants
+      // distinct through the repeated hour, even for a location-only edit.
       const zone = range.startDate.zone;
+      const shift = rangeShift(range);
+      const shifted = start.zone.tzid === "UTC" || !shift.toSeconds()
+        ? start.clone() : rangeTime(start, zone);
+      shifted.addDuration(shift);
       if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
         // Crossing the spring gap advances the clock by an extra hour.
         // Keep a correction only if it represents the requested wall time.
@@ -299,7 +316,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       end.addDuration(sameDuration && periodEnd ? periodEnd.subtractDate(start) : duration);
       slot = {item: range, start: shifted, end};
     } else {
-      const detail = master.getOccurrenceDetails(range ? local : start);
+      const detail = master.getOccurrenceDetails(start);
       slot = {item: detail.item, start: detail.startDate,
         end: (detail.item === master && period?.end) || detail.endDate};
     }

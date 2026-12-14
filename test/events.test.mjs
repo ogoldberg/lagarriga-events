@@ -1040,3 +1040,49 @@ test("a long mixed-zone cancellation does not consume the traversal limit", asyn
   ]);
   assert.equal(venue.length, 4);
 });
+
+test("weekly moves across zones apply the same shift to later dates in both readers", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const zone = (name, offset) => ["BEGIN:VTIMEZONE", "TZID:" + name, "BEGIN:STANDARD",
+    "DTSTART:19700101T000000", "TZOFFSETFROM:" + offset, "TZOFFSETTO:" + offset, "END:STANDARD", "END:VTIMEZONE"];
+  const event = (...lines) => ["BEGIN:VEVENT", "UID:yoga", ...lines, "SUMMARY:Yoga", "DURATION:PT1H", "END:VEVENT"];
+  for (const [series, id, moved] of [
+    [";TZID=Europe/Madrid:20261201T190000", ":20261208T180000Z", ":20261208T190000Z"],
+    [";TZID=Europe/Madrid:20261201T190000", ";TZID=Europe/Madrid:20261208T190000", ":20261208T190000Z"],
+    [";TZID=Local-West:20261201T130000", ";TZID=Europe/Madrid:20261208T190000", ";TZID=Europe/Madrid:20261208T200000"],
+    [":20261201T180000Z", ":20261208T180000Z", ";TZID=Europe/Madrid:20261208T200000"],
+  ]) {
+    const text = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test",
+      ...zone("Europe/Madrid", "+0100"), ...zone("Local-West", "-0500"),
+      ...event("DTSTART" + series, "RRULE:FREQ=WEEKLY;COUNT=3"),
+      ...event("RECURRENCE-ID;RANGE=THISANDFUTURE" + id, "DTSTART" + moved),
+      "END:VCALENDAR",
+    ].join("\r\n");
+    const listing = parseIcs(text, new Date("2026-12-01T00:00Z"));
+    const dates = parseIcalFeed(text, {from: "2026-12-01", to: "2026-12-21"}).map(row => row.dates[0]);
+    assert.deepEqual(listing.map(row => row.start), [
+      "2026-12-01T18:00:00.000Z", "2026-12-08T19:00:00.000Z", "2026-12-15T19:00:00.000Z",
+    ]);
+    assert.deepEqual(dates.map(date => [date.timeStart, date.timeEnd]), [
+      ["19:00", "20:00"], ["20:00", "21:00"], ["20:00", "21:00"],
+    ]);
+  }
+});
+
+test("a UTC change on the spring transition uses the Madrid offset at that instant", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:clock
+DTSTART:20260322T013000Z
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Slot
+END:VEVENT
+BEGIN:VEVENT
+UID:clock
+RECURRENCE-ID;RANGE=THISANDFUTURE:20260329T013000Z
+DTSTART;TZID=Europe/Madrid:20260329T043000
+SUMMARY:Moved
+END:VEVENT`]);
+  const events = parseIcs(text, new Date("2026-03-29T00:00Z"));
+  assert.deepEqual(events.map(e => e.start), ["2026-03-29T02:30:00.000Z", "2026-04-05T02:30:00.000Z"]);
+});
