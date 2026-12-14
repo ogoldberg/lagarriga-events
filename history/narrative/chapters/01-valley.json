@@ -387,8 +387,7 @@
       "facts": [
         "F-valley-more-wells",
         "F-valley-water-heating",
-        "F-valley-warm-water",
-        "F-valley-wells-blancafort"
+        "F-valley-warm-water"
       ],
       "locator": {
         "en": "Closing exchange on wells and heating"
@@ -500,7 +499,7 @@
     {
       "type": "narration",
       "text": {
-        "en": "Some households once had hot water wells of their own."
+        "en": "And at home?"
       }
     },
     {
@@ -520,7 +519,7 @@
     {
       "type": "p",
       "text": {
-        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little water still came through, that resident recalled, but it was only lukewarm.{al} Asked who took the water, one of them named the Blancafort and the Termes spas, the Blancafort above all.{al}"
+        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little water still came through, that resident recalled, but it was only lukewarm.{al}"
       }
     },
     {

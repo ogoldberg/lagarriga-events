@@ -7750,12 +7750,12 @@
   {
     "id": "F-valley-pou-unfit",
     "chapter": "valley",
-    "claim": "The Pou Calent water is classified as unfit to drink because one chemical parameter exceeds the legal limit.",
+    "claim": "In 2018 Revista del Vallès reported that the water was classified as unfit to drink because one chemical parameter exceeded the legal limit.",
     "source": "spring-access",
     "passage": "el agua que sale está clasificada como 'No apta para el consumo' dado que hay un parámetro químico superior al límite permitido por la normativa actual (RD140 / 2003).",
     "passageLang": "es",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. Paragraph on water quality."
+    "verifierNote": "The article is dated 3 November 2018. Its report of the classification at that time does not establish the result of any later test."
   },
   {
     "id": "F-valley-pou-lintel",
@@ -8010,22 +8010,22 @@
   {
     "id": "F-valley-caldes-2021-result",
     "chapter": "valley",
-    "claim": "In 2021 the public baths took in €40,050.11 against costs of €40,792.01, which included €8,125.04 paid by the council.",
+    "claim": "In 2021 El Safareig took in €40,050.11 and had an operating loss of €32,666.97. The audit estimated an adjusted loss of €40,792.01 using the council’s 2020 expenses of €8,125.04 because its 2021 figure was unavailable.",
     "source": "spring-caldes-accounts",
-    "passage": "Ingressos Vendes 40.050,11 24.546,75 ... (-)32.666,97 (-)27.007,55 ... Despeses asumides per l'Ajuntament (-)8.125,04 (-)8.125,04 ... (-)40.792,01 (-)35.132,59",
+    "passage": "Ingressos Vendes 40.050,11 ... Resultats (-)32.666,97 ... Despeses asumides per l'Ajuntament (-)8.125,04 ... Resultats ajustat (-)40.792,01 ... no ens ha estat facilitada aquesta dada per a l’exercici 2021",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. Section 3.10, table comparing 2021 and 2020."
+    "verifierNote": "Independently rechecked 14 December 2026, §3.10, PDF p. 23 (printed p. 21), 2021 column and paragraph below. The operator’s expenses total €72,717.08. The adjusted balance is negative and includes an estimate."
   },
   {
     "id": "F-valley-caldes-closed-2021",
     "chapter": "valley",
-    "claim": "The public thermal baths could not open to the public until June 2021.",
+    "claim": "The baths closed in March 2020 because of COVID-19 and reopened in June 2021.",
     "source": "spring-caldes-accounts",
-    "passage": "el servei públic de banys termals no s'ha pogut obrir al públic fins el juny de 2021",
+    "passage": "pandèmia de la COVID-19, es va tancar al públic la instal·lació en març de 2020 sense que hagi tornat a estar en funcionament fins juny de 2021.",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. Section 3.10."
+    "verifierNote": "Independently rechecked 14 December 2026, §3.10, PDF p. 24, paragraph below the operating results."
   },
   {
     "id": "F-valley-caldes-council-costs",
@@ -8096,5 +8096,25 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Checked against the source text for the December 2026 rewrite. Vol. I, §192."
+  },
+  {
+    "id": "F-valley-municipal-washhouse",
+    "chapter": "valley",
+    "claim": "In 1931–32 La Garriga’s council decided to build a municipal washhouse supplied with hot water from the Pou Calent. The building has housed the visitor centre since 2011.",
+    "source": "garriga-washhouse",
+    "passage": "El Centre de Visitants és, des del 2011 ... entre 1931 i 1932, qui va decidir construir uns safarejos municipals ... aigua calenta portada expressament del Pou Calent",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently checked against the municipal heritage text on 14 December 2026. The date describes the decision. The interior works budget does not establish a completion date."
+  },
+  {
+    "id": "F-valley-caldes-revenue-2025",
+    "chapter": "valley",
+    "claim": "The municipal operator reports thermal bath revenue of €165,148.78 in 2024 and €186,078.83 in 2025. Its revenue table gives no operating result for the baths.",
+    "source": "caldes-accounts-2025",
+    "passage": "Ingressos de l’exercici ... 2025 ... 2024 ... Banys Termals 186.078,83 165.148,78",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified against the page image, printed p. 24. The 2024 comparator agrees with the 2024 accounts, §10.1. Currency in §2.5. No conclusion about council income or profitability."
   }
 ]
