@@ -616,6 +616,8 @@ END:VEVENT`]);
   const together = parseIcs(outside, new Date("2026-10-25T00:00Z"));
   assert.deepEqual(together.map(e => e.start), ["2026-10-25T02:15:00.000Z","2026-10-25T02:15:00.000Z"]);
   assert.equal(new Set(together.map(e => e.id)).size, 2);
+  const later = parseIcs(outside, new Date("2026-10-26T02:35Z"));
+  assert.deepEqual(later.map(e => e.id), [together[1].id]);
   assert.deepEqual(parseIcs(outside, new Date("2026-10-25T00:00Z")).map(e => e.id), together.map(e => e.id));
 });
 
@@ -694,6 +696,15 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE`);
   assert.deepEqual(parseIcs(fixed, new Date("2026-03-29T00:00Z")).map(e => e.start), ["2026-03-29T02:30:00.000Z"]);
+  const firstTransition = input.replace("RRULE:FREQ=WEEKLY;COUNT=3\n","").replace(TZ, `BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+DTSTART:20260329T020000
+END:DAYLIGHT
+END:VTIMEZONE`);
+  assert.deepEqual(parseIcs(firstTransition, new Date("2026-03-29T00:00Z")).map(e => e.start), ["2026-03-29T01:30:00.000Z"]);
 });
 
 test("old Madrid hourly series reach both listing windows", async () => {

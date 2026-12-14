@@ -86,7 +86,7 @@ function offsetSeconds(instant, zone) {
     const c = zone.changes[i];
     if (Date.UTC(c.year, c.month - 1, c.day, c.hour, c.minute, c.second) <= ms) return c.utcOffset;
   }
-  return fallback;
+  return zone.changes?.[0]?.prevUtcOffset ?? fallback;
 }
 
 // Jump by whole wall-clock intervals in the series' own zone.
@@ -130,7 +130,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   const moved = [];
   for (const item of exceptions.values()) {
     if (!cancelled(item) && item.startDate) {
-      moved.push({item, start: item.startDate, end: item.endDate});
+      moved.push({item, start: item.startDate, end: item.endDate, original: item.recurrenceId});
       if (item.modifiesFuture()) master?.relateException(item);
     }
   }
@@ -243,6 +243,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       slot = {item: detail.item, start: detail.startDate,
         end: (detail.item === master && periods.get(key)) || detail.endDate};
     }
+    slot.original = start;
     if (ranges.some(x => !cancelled(x) && x.startDate && x.startDate.compare(slot.start) < 0)) {
       deferred.push(slot);
       continue;
@@ -321,18 +322,18 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
 
   const out = [];
   const idCounts = new Map();
-  const push = (ev, start, end, seriesId, series) => {
+  const push = (ev, start, end, seriesId, series, original) => {
     if (ev.component.getFirstPropertyValue("status") === "CANCELLED") return;
     const s = start.toJSDate();
     const e = end ? end.toJSDate() : s;
-    if (e < from || s > to) return;
-    // Distinct original slots can land at the same instant after a change.
-    // Keep existing deep links and disambiguate later slots in source order.
+    // Reserve the first slot's legacy link before filtering. Another slot
+    // ending later must keep its own identity when the first leaves view.
     const baseId = `${ev.uid}-${s.toISOString()}`;
     const ordinal = (idCounts.get(baseId) || 0) + 1;
     idCounts.set(baseId, ordinal);
+    if (e < from || s > to) return;
     out.push({
-      id: ordinal === 1 ? baseId : `${baseId}-${ordinal}`,
+      id: ordinal === 1 ? baseId : `${baseId}-${original ? stamp(original) : ordinal}`,
       title: ev.summary || "",
       start: start.isDate ? start.toString() : s.toISOString(),
       end: end ? (end.isDate ? end.toString() : e.toISOString()) : null,
@@ -349,9 +350,9 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
     const series = recurring ? seriesOf(master, exceptions) : null;
     let n = 0;
     if (recurring && maxPerSeries <= 0) continue;
-    for (const {item, start, end} of occurrences(master, exceptions, t => t.toJSDate() > to, from.getTime())) {
+    for (const {item, start, end, original} of occurrences(master, exceptions, t => t.toJSDate() > to, from.getTime())) {
       const before = out.length;
-      push(item, start, end, recurring ? master.uid : null, series);
+      push(item, start, end, recurring ? master.uid : null, series, original);
       if (out.length > before && ++n >= maxPerSeries) break;
     }
   }
