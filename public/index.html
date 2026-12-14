@@ -138,6 +138,13 @@ footer{font-size:14px;color:var(--mute)}
 @media(max-width:600px){details.ev>summary{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.t{font-size:18px}.body,.quick,.shareurl{padding-left:calc(3.6em + 14px)}}
 @media(prefers-reduced-motion:no-preference){#sunG{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
 </style>
+<noscript>
+<style>
+header .tagline, header .subtop, header .langs, main .controls, main .status, main .grid, #calendar, footer { display: none; }
+main section[lang] { margin: 2rem auto; max-width: 42rem; }
+main section[lang] a { text-decoration: underline; }
+</style>
+</noscript>
 </head>
 <body>
 <header class="band">
@@ -156,6 +163,23 @@ footer{font-size:14px;color:var(--mute)}
 </header>
 
 <main class="band wrap">
+  <noscript>
+    <section lang="ca">
+      <h2>Català</h2>
+      <p>Per consultar els actes sense JavaScript, <a href="https://calendar.google.com/calendar/ical/2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e%40group.calendar.google.com/public/basic.ics">obre l’agenda al teu calendari (.ics)</a>. Les hores són les de la Garriga. Confirma els detalls amb qui organitza l’acte.</p>
+      <p><a href="/history">Història de la Garriga</a></p>
+    </section>
+    <section lang="es">
+      <h2>Español</h2>
+      <p>Para consultar los actos sin JavaScript, <a href="https://calendar.google.com/calendar/ical/2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e%40group.calendar.google.com/public/basic.ics">abre la agenda en tu calendario (.ics)</a>. Las horas son las de La Garriga. Confirma los detalles con quien organiza el acto.</p>
+      <p><a href="/history">Historia de La Garriga</a></p>
+    </section>
+    <section lang="en">
+      <h2>English</h2>
+      <p>To view events without JavaScript, <a href="https://calendar.google.com/calendar/ical/2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e%40group.calendar.google.com/public/basic.ics">open the listings in your calendar (.ics)</a>. Times are local to La Garriga. Check with the organiser before you go.</p>
+      <p><a href="/history">History of La Garriga</a></p>
+    </section>
+  </noscript>
   <div class="controls">
     <div class="chips" id="ranges" role="group"></div>
     <input type="search" id="q" autocomplete="off">
@@ -256,8 +280,9 @@ const submissionTowns = [...new Set(TOWNS.map(t => t.split(":").at(-1)))];
 const RANGES = ["today","weekend","week","month","all"];
 const store = {get:k=>{try{return localStorage.getItem("lge."+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("lge."+k,v)}catch(e){}}};
 const nav = (navigator.language||"en").slice(0,2);
-let lang = store.get("lang") || (["ca","es"].includes(nav) ? nav : "en");
-let range = store.get("range") || "month";
+const savedLang = store.get("lang"), savedRange = store.get("range");
+let lang = ["en","ca","es"].includes(savedLang) ? savedLang : (["ca","es"].includes(nav) ? nav : "en");
+let range = RANGES.includes(savedRange) ? savedRange : "month";
 let showCls = store.get("cls") === "1";
 let townSel = "";
 let all = [], updated = null, pinned = null;
@@ -376,6 +401,8 @@ function render() {
   $("#submit-town").options[0].textContent = t.submitChooseTown;
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   $("#ranges").innerHTML = RANGES.map(r => `<button type="button" data-r="${r}" aria-pressed="${r===range}">${t[r]}</button>`).join("");
+  $("#town").setAttribute("aria-label", t.submitTown);
+  $("#ranges").setAttribute("aria-label", t.submitDate);
   $("#q").placeholder = t.search; $("#q").setAttribute("aria-label", t.search);
   const towns = [...new Set(all.map(e => e.town).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   $("#town").innerHTML = `<option value="">${t.allTowns}</option>` + towns.map(x => `<option${x===townSel?" selected":""}>${esc(x)}</option>`).join("");
@@ -396,7 +423,7 @@ function render() {
     : `<p class="empty">${t.empty}</p>`;
   $("#status").textContent = t.events(list.length);
 
-  const og = all.filter(e => e.multi && (e.id === pinned || e.ek >= tk && e.sk <= to && match(e)));
+  const og = all.filter(e => e.multi && (e.id === pinned || e.ek >= from && e.sk <= to && match(e)));
   $("#ongoing").innerHTML = og.length ? og.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(ttl(e))}<span class="when">${t.until} ${esc(fmt(noon(e.ek),{day:"numeric",month:"long"}))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
 
   const ser = new Map();
