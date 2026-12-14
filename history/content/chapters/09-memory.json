@@ -443,6 +443,17 @@
         "ca": "text de l’entrada",
         "es": "texto de la entrada"
       }
+    },
+    "an": {
+      "source": "g3-prog2009",
+      "facts": [
+        "F-memory-tiles-2009-allegorical"
+      ],
+      "locator": {
+        "en": "programme, guided walk entry",
+        "ca": "programa, entrada de la passejada guiada",
+        "es": "programa, entrada del paseo guiado"
+      }
     }
   },
   "blocks": [
@@ -643,9 +654,9 @@
       "type": "ul",
       "items": [
         {
-          "en": "For the 70th anniversary, in January 2009, the bombed sites in the town centre were marked with tiles made by an artist, and the common grave in the la Doma cemetery, where the bodies of some victims of the bombing ended up, was marked and dignified {o}. A sapling of the Gernika tree was planted {p}.",
-          "ca": "Per al 70è aniversari, el gener de 2009, es van senyalitzar els llocs bombardejats del centre de la vila amb rajoles fetes per un artista, i es va senyalitzar i dignificar la fossa comuna del cementiri de la Doma, on van anar a parar els cossos d’algunes víctimes del bombardeig {o}. Es va plantar un plançó de l’arbre de Gernika {p}.",
-          "es": "Para el 70.º aniversario, en enero de 2009, se señalaron los lugares bombardeados del centro de la población con baldosas hechas por un artista, y se señalizó y dignificó la fosa común del cementerio de la Doma, donde acabaron los cuerpos de algunas víctimas del bombardeo {o}. Se plantó un retoño del árbol de Gernika {p}."
+          "en": "For the 70th anniversary, in January 2009, the bombed sites in the town centre were marked with tiles designed and made by the artist Fina Tuneu, and the common grave in the la Doma cemetery, where the bodies of some victims of the bombing ended up, was marked and dignified {o}. The programme had announced the tiles as allegorical, a lasting record of the bombing {an}. A sapling of the Gernika tree was planted {p}.",
+          "ca": "Per al 70è aniversari, el gener de 2009, es van senyalitzar els llocs bombardejats del centre de la vila amb rajoles dissenyades i fetes per l’artista Fina Tuneu, i es va senyalitzar i dignificar la fossa comuna del cementiri de la Doma, on van anar a parar els cossos d’algunes víctimes del bombardeig {o}. El programa havia anunciat les rajoles com a al·legòriques, una constància perenne del bombardeig {an}. Es va plantar un plançó de l’arbre de Gernika {p}.",
+          "es": "Para el 70.º aniversario, en enero de 2009, se señalaron los lugares bombardeados del centro de la población con baldosas diseñadas y hechas por Fina Tuneu, y se señalizó y dignificó la fosa común del cementerio de la Doma, donde acabaron los cuerpos de algunas víctimas del bombardeo {o}. El programa había anunciado las baldosas como alegóricas, una constancia perenne del bombardeo {an}. Se plantó un retoño del árbol de Gernika {p}."
         },
         {
           "en": "The 2010 commemoration included a floral offering at the war's common grave in the old cemetery of la Doma {q}.",

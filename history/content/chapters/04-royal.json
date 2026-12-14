@@ -561,6 +561,55 @@
         "ca": "PDF p. 2",
         "es": "PDF p. 2"
       }
+    },
+    "ba": {
+      "source": "g5-ajg-lg1716-2022",
+      "facts": [
+        "F-royal-lg1716-cadastre-basis",
+        "F-royal-lg1716-cadastre-contents",
+        "F-royal-lg1716-planned-signage"
+      ],
+      "locator": {
+        "en": "page text",
+        "ca": "text de la pàgina",
+        "es": "texto de la página"
+      }
+    },
+    "bb": {
+      "source": "g5-el9nou-lg1716-2022",
+      "facts": [
+        "F-royal-lg1716-llimargas-rooms",
+        "F-royal-lg1716-repressive-tax",
+        "F-royal-lg1716-old-images-casals"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "text de l’article",
+        "es": "texto del artículo"
+      }
+    },
+    "bc": {
+      "source": "g5-visita-lg1716",
+      "facts": [
+        "F-royal-lg1716-dates-unreal"
+      ],
+      "locator": {
+        "en": "page text",
+        "ca": "text de la pàgina",
+        "es": "texto de la página"
+      }
+    },
+    "bd": {
+      "source": "g5-visita-itinerari-lg1716",
+      "facts": [
+        "F-royal-lg1716-walk-banys",
+        "F-royal-lg1716-one-street"
+      ],
+      "locator": {
+        "en": "event page",
+        "ca": "pàgina de l’activitat",
+        "es": "página de la actividad"
+      }
     }
   },
   "blocks": [
@@ -772,6 +821,22 @@
         "en": "According to the town’s heritage leaflet, in the 18th century hemp was for a time a very profitable crop {aw}. The leaflet also says, without giving a date, that when the village had only two hundred houses, eleven of them made ropes and hemp sandals {ax}.",
         "ca": "Segons el fullet de patrimoni del municipi, al segle XVIII el cànem va ser durant un temps un conreu molt rendible {aw}. El fullet també diu, sense donar-ne la data, que quan el poble tenia només dues-centes cases, onze es dedicaven a fer cordes i espardenyes de cànem {ax}.",
         "es": "Según el folleto de patrimonio del municipio, en el siglo XVIII el cáñamo fue durante un tiempo un cultivo muy rentable {aw}. El folleto también dice, sin dar fecha, que cuando el pueblo tenía solo doscientas casas, once se dedicaban a fabricar cuerdas y alpargatas de cáñamo {ax}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "After winning the War of the Spanish Succession, the Bourbons had a cadastre drawn up for every village. The town council’s heritage area has used La Garriga’s to learn what each house was like, what it was worth, who lived in it and what they did, and what land they held and what was grown there {ba}. The historian Jordi Llimargas says the cadastre records how many rooms and floors each house had and what it brought in rent, and that it marked the start of very repressive taxation in Catalonia under the Bourbons {bb}. Using it and old images, the project La Garriga 1716 (#LG1716), led by the 3D reconstruction expert Josep Ramon Casals {bb}, rebuilt the town centre of 1716 in 3D with Unreal Engine between 2020 and 2022, and was presented on 29 April 2022 {bc}.",
+        "ca": "Després de guanyar la Guerra de Successió, els Borbons van fer redactar un cadastre de cada poble. L’àrea de Patrimoni de l’Ajuntament ha fet servir el de la Garriga per saber com era cada casa, quant valia, qui hi vivia i a què es dedicava, i quines terres tenien i què s’hi conreava {ba}. L’historiador Jordi Llimargas explica que el cadastre recull quantes cambres i quants pisos tenia cada casa i què se’n treia del lloguer, i que va ser l’inici d’una fiscalitat molt repressiva a Catalunya sota els Borbons {bb}. A partir del cadastre i d’imatges antigues, el projecte La Garriga 1716 (#LG1716), pilotat per l’expert en reconstrucció 3D Josep Ramon Casals {bb}, va reconstruir en 3D el nucli urbà del 1716 amb Unreal Engine entre el 2020 i el 2022, i es va presentar el 29 d’abril de 2022 {bc}.",
+        "es": "Tras ganar la Guerra de Sucesión, los Borbones hicieron redactar un catastro de cada pueblo. El área de Patrimonio del Ayuntamiento ha usado el de La Garriga para saber cómo era cada casa, cuánto valía, quién vivía en ella y a qué se dedicaba, y qué tierras tenían y qué se cultivaba en ellas {ba}. El historiador Jordi Llimargas explica que el catastro recoge cuántas habitaciones y cuántos pisos tenía cada casa y qué rendía de alquiler, y que supuso el inicio de una fiscalidad muy represiva en Cataluña bajo los Borbones {bb}. A partir del catastro y de imágenes antiguas, el proyecto La Garriga 1716 (#LG1716), dirigido por el experto en reconstrucción 3D Josep Ramon Casals {bb}, reconstruyó en 3D el núcleo urbano de 1716 con Unreal Engine entre 2020 y 2022, y se presentó el 29 de abril de 2022 {bc}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2022 the council said the images would soon allow visits in virtual reality, and that it planned new signs in the town and related visits and activities {ba}. A guided walk with virtual reality, ‘Tot un poble en un carrer’ (A whole village in one street), was scheduled for 27 September 2026, setting out from the corner of carrer dels Banys and the road to l’Ametlla; its description says the La Garriga of 1716 gathered all the diversity and inequality of the time in a single street {bd}.",
+        "ca": "El 2022 l’Ajuntament va dir que les imatges permetrien aviat fer immersions en realitat virtual i que preveia instal·lar noves senyalitzacions al municipi i proposar visites i activitats relacionades {ba}. Un itinerari guiat amb realitat virtual, ‘Tot un poble en un carrer’, estava programat per al 27 de setembre de 2026 amb sortida a la cruïlla del carrer dels Banys amb la carretera de l’Ametlla; la descripció diu que la Garriga del 1716 concentrava en un sol carrer totes les diversitats i desigualtats del moment {bd}.",
+        "es": "En 2022 el Ayuntamiento dijo que las imágenes permitirían pronto hacer inmersiones en realidad virtual y que preveía instalar nueva señalización en el municipio y proponer visitas y actividades relacionadas {ba}. Un itinerario guiado con realidad virtual, ‘Tot un poble en un carrer’ (Todo un pueblo en una calle), estaba programado para el 27 de septiembre de 2026 con salida en el cruce de la calle dels Banys con la carretera de l’Ametlla; la descripción dice que La Garriga de 1716 concentraba en una sola calle todas las diversidades y desigualdades del momento {bd}."
       }
     },
     {
