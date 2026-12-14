@@ -73,7 +73,6 @@ async function main() {
   const report = { today, window: [today, to], calendarEvents: existing.length, receiptsPruned: pruned.length, sources: [], candidates: 0, skippedKnown: 0, skippedBefore: 0, overCap: 0 };
   const cands = [];
   const seen = new Set(); // occurrence keys, across all sources: one occurrence may be in two feeds
-  const perPage = new Map(); // sourceKey -> occurrences taken this run
   for (const src of sources) {
     const row = { town: src.town, url: src.url, items: 0, upcoming: 0, error: null };
     report.sources.push(row);
@@ -97,9 +96,6 @@ async function main() {
         row.upcoming++;
         if (isOnCalendar(known, it.url, d)) { report.skippedKnown++; continue; }
         if (skips[key] || skips[`${sourceKey(it.url)}|${d.dateStart}`]) { report.skippedBefore++; continue; }
-        const n = (perPage.get(sourceKey(it.url)) || 0) + 1;
-        perPage.set(sourceKey(it.url), n);
-        if (n > PER_URL) continue;
         cands.push({
           id: `${d.dateStart}-${sha256(key).slice(0, 8)}`,
           key,
@@ -119,8 +115,17 @@ async function main() {
   }
 
   cands.sort((a, b) => (a.date.dateStart + (a.date.timeStart || "")).localeCompare(b.date.dateStart + (b.date.timeStart || "")));
-  report.overCap = Math.max(0, cands.length - maxCandidates);
-  const picked = cands.slice(0, maxCandidates);
+  // Different feeds and series can share one event page. Apply the page
+  // cap after sorting so a later series cannot crowd out an earlier date.
+  const perPage = new Map();
+  const eligible = cands.filter(item => {
+    const page = sourceKey(item.url);
+    const count = (perPage.get(page) || 0) + 1;
+    perPage.set(page, count);
+    return count <= PER_URL;
+  });
+  report.overCap = Math.max(0, eligible.length - maxCandidates);
+  const picked = eligible.slice(0, maxCandidates);
 
   // Fetch each candidate's page; a page that cannot be read is kept with its error so the drafter skips it.
   const pool = 4;

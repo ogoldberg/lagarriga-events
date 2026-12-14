@@ -436,7 +436,8 @@ END:VEVENT`]);
   const count = steps(Date.parse("2026-12-01T00:00Z"), 250000);
   assert.ok(count > 0 && count <= 250000);
   assert.equal(steps(NaN, 3), steps(undefined, 3));
-  assert.equal(steps(Infinity, 100000), 100000);
+  // The explicit DTSTART is visited separately from the 100,000 generated slots.
+  assert.equal(steps(Infinity, 100005), 100001);
 });
 
 test("a negative source duration does not shift the first venue date past the window", async () => {
@@ -521,4 +522,48 @@ END:VEVENT`]);
   const items = parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-31"});
   assert.equal(items.at(-1).dates[0].timeStart, "21:00");
   assert.equal(items.at(-1).dates[0].timeEnd, "23:00");
+});
+
+test("many consecutive exclusions leave the next slot and other venue events intact", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const skips = Array.from({length:503}, (_,i) => new Date(Date.UTC(2026,11,20,10,i)).toISOString().replace(/[-:]|\.\d{3}/g,""));
+  const input = feed([`BEGIN:VEVENT
+UID:dense
+DTSTART:20261220T100000Z
+RRULE:FREQ=MINUTELY;COUNT=504
+EXDATE:${skips.join(",")}
+SUMMARY:Remaining
+END:VEVENT`,single]);
+  const items = parseIcalFeed(input, {from:"2026-12-19", to:"2026-12-21"});
+  assert.deepEqual(items.map(i => i.title).sort(), ["Concert | Concert | Concierto","Remaining"]);
+  assert.deepEqual(parseIcs(input, new Date("2026-12-19T00:00Z")).map(e => e.start),
+    ["2026-12-19T19:00:00.000Z","2026-12-20T18:23:00.000Z"]);
+});
+
+test("explicit dates survive a rule reaching its limit and still respect exclusions", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:old
+DTSTART:20260101T100000
+RRULE:FREQ=MINUTELY;UNTIL=20260701T000000
+RDATE:20261220T100000,20261221T100000
+EXDATE:20261221T100000
+SUMMARY:Extra
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-20T00:00Z"));
+  assert.equal(events.length, 1);
+  assert.equal(new Date(events[0].start).getDate(), 20);
+});
+
+test("UTC periods retain both instants in Madrid’s repeated autumn hour", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:repeat
+DTSTART;TZID=Europe/Madrid:20261017T190000
+RDATE;VALUE=PERIOD:20261025T003000Z/PT15M,20261025T013000Z/PT25M
+SUMMARY:Show
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-10-25T00:00Z"));
+  assert.deepEqual(events.map(e => [e.start,e.end]), [
+    ["2026-10-25T00:30:00.000Z","2026-10-25T00:45:00.000Z"],
+    ["2026-10-25T01:30:00.000Z","2026-10-25T01:55:00.000Z"],
+  ]);
 });

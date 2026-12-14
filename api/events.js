@@ -141,24 +141,15 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   const extra = [master.startDate];
   for (const property of master.component.getAllProperties("rdate")) {
     for (const date of property.getValues()) {
-      // Range overrides shift wall times in the master's zone. UTC periods
-      // can represent the same instant as a local rule occurrence.
-      const start = date.start || date;
-      extra.push(!start.isDate && start.zone.tzid !== master.startDate.zone.tzid
-        ? start.convertToZone(master.startDate.zone) : start);
+      // Preserve the supplied instant, including both sides of a clock change.
+      extra.push(date.start || date);
       if (date.start) periods.set(stamp(date.start), date.getEnd());
     }
   }
   // ical.js compares RDATE periods as if they were dates. Merge them
   // separately so their individual end times survive, even without a rule.
   extra.sort((a,b) => b.compare(a));
-  const rule = master.component.hasProperty("rrule");
-  let iter;
-  if (rule) {
-    const component = new ICAL.Component(structuredClone(master.component.toJSON()));
-    component.removeAllProperties("rdate");
-    iter = ruleIterator(component, master, lookback, fromMs);
-  }
+  const iter = ruleDates(master, lookback, fromMs);
   // A range can move back past slots from the preceding segment. Hold
   // just the overlapping tail until we can merge it in effective order.
   const byStart = (a,b) => a.start.compare(b.start);
@@ -169,15 +160,11 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     deferred.length = 0;
     moved.sort(byStart);
   };
-  let next = iter?.next(), range;
-  // Allow extra historical steps for older rules, with a fixed ceiling
-  // even when a feed starts decades ago or no usable window was supplied.
-  const historyMs = Number.isFinite(fromMs) ? fromMs - master.startDate.toJSDate().getTime() : 0;
-  const budget = Math.min(200000, 100000 + Math.max(0, Math.ceil(historyMs / 3600000)));
-  for (let steps = 0; steps < budget; steps++) {
+  let next = iter.next().value, range;
+  while (true) {
     let start;
     if (extra.length && (!next || extra.at(-1).compare(next) <= 0)) start = extra.pop();
-    else if (next) { start = next; next = iter.next(); }
+    else if (next) { start = next; next = iter.next().value; }
     const earliest = start?.clone();
     if (advance && earliest) {
       // DATE values ignore sub-day adjustments in ical.js.
@@ -199,10 +186,15 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       yield* moved;
       return;
     }
-    if (exceptions.has(key) || seen.has(key) || excluded.has(key) ||
-        (hasExcludedDays && excluded.has(start.toString().slice(0, 10)))) continue;
+    if (exceptions.has(key) || seen.has(key) || excluded.has(key)) continue;
     seen.add(key);
-    const detail = master.getOccurrenceDetails(start);
+    // Compare days and calculate range shifts in the recurrence zone.
+    // Converting an unmodified UTC period to wall time loses its identity
+    // during the repeated hour, so that case must keep the original start.
+    const local = (range || hasExcludedDays) && !start.isDate && start.zone.tzid !== master.startDate.zone.tzid
+      ? start.convertToZone(master.startDate.zone) : start;
+    if (hasExcludedDays && excluded.has(local.toString().slice(0, 10))) continue;
+    const detail = master.getOccurrenceDetails(range ? local : start);
     const slot = {item: detail.item, start: detail.startDate,
       end: (detail.item === master && periods.get(key)) || detail.endDate};
     if (ranges.some(x => !cancelled(x) && x.startDate && x.startDate.compare(slot.start) < 0)) {
@@ -212,10 +204,32 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     while (moved.length && moved[0].start.compare(slot.start) <= 0) yield moved.shift();
     yield slot;
   }
-  // A dense series must not take down unrelated events or explicit changes.
+}
+
+// Only generated dates need a traversal bound. Explicit slots and other
+// series must survive a dense rule or an iterator that cannot advance.
+function* ruleDates(master, lookback, fromMs) {
+  if (!master.component.hasProperty("rrule")) return;
+  const historyMs = Number.isFinite(fromMs) ? fromMs - master.startDate.toJSDate().getTime() : 0;
+  const budget = Math.min(200000, 100000 + Math.max(0, Math.ceil(historyMs / 3600000)));
+  const component = new ICAL.Component(structuredClone(master.component.toJSON()));
+  component.removeAllProperties("rdate");
+  // The merged loop already handles exclusions. Passing them to ical.js
+  // as well makes it give up after a long run of excluded slots.
+  component.removeAllProperties("exdate");
+  try {
+    const iter = ruleIterator(component, master, lookback, fromMs);
+    if (!iter) return;
+    for (let steps = 0; steps < budget; steps++) {
+      const next = iter.next();
+      if (!next) return;
+      yield next;
+    }
+  } catch {
+    console.warn("Calendar recurrence iterator could not expand one rule");
+    return;
+  }
   console.warn("Calendar recurrence expansion stopped at the per-series limit");
-  mergeDeferred();
-  yield* moved;
 }
 
 function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = MAX_PER_SERIES }) {
