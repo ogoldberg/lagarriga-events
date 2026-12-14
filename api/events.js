@@ -158,23 +158,25 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   const seen = new Set();
   const ranges = [...exceptions.values()].filter(x => x.modifiesFuture())
     .sort((a,b) => a.recurrenceId.compare(b.recurrenceId));
-  // Bound both ends in the original schedule. A later start or longer
-  // duration can bring an old slot into view. An earlier start can bring
-  // a future one into view. Allow for offset changes across zones and DST.
-  // A short original slot can share a start with a longer shifted one.
-  // Reserve its ID even after only the longer occurrence overlaps the window.
-  let advance = 0, delay = 0, lookback = Math.max(0, master.duration.toSeconds());
-  for (const change of ranges) {
+  // Work backwards: a delayed slot may reserve the same ID as a longer
+  // occurrence in a later range. Ignore segments that ended too early to
+  // contribute even with that overlap. They still govern explicit dates.
+  let advance = 0, longest = 0, lookback = 0;
+  for (let i = ranges.length - 1; i >= -1; i--) {
+    const change = i < 0 ? master : ranges[i];
     if (cancelled(change) || !change.startDate) continue;
-    const shift = change.startDate.subtractDate(change.recurrenceId).toSeconds();
-    const margin = change.startDate.isDate ||
+    const shift = i < 0 ? 0 : change.startDate.subtractDate(change.recurrenceId).toSeconds();
+    const margin = i < 0 || change.startDate.isDate ||
       (change.startDate.zone.tzid === "UTC" && change.recurrenceId.zone.tzid === "UTC") ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
-    // Earlier slots can collide with this range if they were delayed.
-    // Consider delays up to this point only. A later delay cannot move
-    // a slot backwards to collide with an earlier, longer event.
-    delay = Math.max(delay, margin + shift);
-    lookback = Math.max(lookback, delay + Math.max(0, change.duration.toSeconds()));
+    // A segment starting after the lower bound cannot require a rewind.
+    if (i >= 0 && change.recurrenceId.toJSDate().getTime() >= fromMs && change.startDate.toJSDate().getTime() >= fromMs) continue;
+    const duration = Math.max(longest, change.duration.toSeconds());
+    const reach = Math.max(0, margin + shift) + duration;
+    const nextChange = ranges[i + 1];
+    if (nextChange && nextChange.recurrenceId.toJSDate().getTime() + reach * 1000 < fromMs) continue;
+    longest = duration;
+    lookback = Math.max(lookback, reach);
   }
   const periods = new Map();
   const extra = [master.startDate];

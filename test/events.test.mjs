@@ -832,3 +832,35 @@ END:VEVENT`]);
     e.title === "Long" && e.start === "2026-12-04T01:00:00.000Z").id;
   assert.equal(id("2026-12-05T00:00Z"), id("2026-12-05T03:00Z"));
 });
+
+test("expired delays do not consume the traversal limit before a live range", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:dense
+DTSTART:20261101T000000Z
+DURATION:PT1S
+RRULE:FREQ=SECONDLY
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:dense
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261102T000000Z
+DTSTART:20261104T000000Z
+DURATION:PT1S
+SUMMARY:Short
+END:VEVENT
+BEGIN:VEVENT
+UID:dense
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261106T000000Z
+DTSTART:20261106T000000Z
+DURATION:PT24H
+SUMMARY:Long
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-02T00:00Z"), {maxPerSeries:1});
+  assert.equal(events[0]?.end, "2026-12-01T00:00:00.000Z");
+});
+
+test("a future delay cannot exhaust the budget for dates already in view", () => {
+  const input = rangeFeed("20261101T000000Z","FREQ=SECONDLY","20261210T000000Z",":20261214T000000Z");
+  const events = parseIcs(input, new Date("2026-12-02T00:00Z"), {maxPerSeries:1});
+  assert.equal(events[0]?.start, "2026-12-01T00:00:00.000Z");
+});
