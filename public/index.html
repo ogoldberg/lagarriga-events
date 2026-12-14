@@ -28,7 +28,7 @@ posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
   // SDK defaults can include the full shared URL, referrer and campaign parameters.
   before_send(event) {
     const keep = ["token", "distinct_id", "$cookieless_mode", "$process_person_profile",
-      "$lib", "$lib_version", "language", "to", "range", "town", "event_town", "list",
+      "$host", "$raw_user_agent", "$lib", "$lib_version", "language", "to", "range", "town", "event_town", "list",
       "method", "series", "tag", "shown", "results", "found"];
     const properties = Object.fromEntries(Object.entries(event.properties || {}).filter(([key]) => keep.includes(key)));
     const {event: name, timestamp, uuid} = event;
@@ -464,7 +464,7 @@ $("#q").addEventListener("input", render);
 $("#town").addEventListener("change", ev => { townSel = ev.target.value; render(); });
 $("#cls").addEventListener("change", ev => { showCls = ev.target.checked; store.set("cls", showCls ? "1" : "0"); render(); });
 $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(FEED); $("#copy").textContent = T[lang].copied; setTimeout(() => $("#copy").textContent = T[lang].copy, 1800); } catch (e) {} });
-// Analytics: what visitors do (PostHog, cookieless). Event title is the English part.
+// Analytics: what visitors do (PostHog, cookieless).
 const track = (name, props) => { if (window.posthog && posthog.capture) posthog.capture(name, Object.assign({language: lang}, props)); };
 const submitDialog = $("#submit-dialog");
 const submitForm = $("#submit-form");
