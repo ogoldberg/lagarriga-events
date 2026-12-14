@@ -1142,3 +1142,37 @@ END:VTIMEZONE`);
     "2026-03-02T09:30:00.000Z", "2026-03-02T12:00:00.000Z", "2026-03-02T12:30:00.000Z",
   ]);
 });
+
+test("the incoming zone offset applies to display, cancellation order and resumed slots", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const event = (...lines) => ["BEGIN:VEVENT", "UID:sparse", ...lines, "END:VEVENT"];
+  const calendar = (...parts) => [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VTIMEZONE", "TZID:Europe/Madrid",
+    "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "DTSTART:20260329T020000",
+    "END:DAYLIGHT", "END:VTIMEZONE", ...parts, "END:VCALENDAR",
+  ].join("\r\n");
+  const weekly = calendar(...event("DTSTART;TZID=Europe/Madrid:20260302T110000",
+    "DTEND;TZID=Europe/Madrid:20260302T120000", "RRULE:FREQ=WEEKLY;COUNT=2", "SUMMARY:Class"));
+  const stopped = calendar(
+    ...event("DTSTART;TZID=Europe/Madrid:20260329T013000", "RRULE:FREQ=HOURLY;COUNT=4", "SUMMARY:Show"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20260329T031500", "STATUS:CANCELLED"));
+  const resumed = calendar(
+    ...event("DTSTART:20260302T000000Z", "RRULE:FREQ=MINUTELY;INTERVAL=30;COUNT=25", "SUMMARY:Orig"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE:20260302T003000Z", "STATUS:CANCELLED"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20260302T110000",
+      "DTSTART:20260302T100000Z", "SUMMARY:Resumed"));
+  const read = text => parseIcs(text, new Date("2026-03-01T00:00Z"));
+  const [first] = read(weekly);
+  const [venue] = parseIcalFeed(weekly, {from: "2026-03-01", to: "2026-03-10"});
+  assert.deepEqual({
+    listing: [first.start, first.end],
+    venue: [venue.dates[0].timeStart, venue.dates[0].timeEnd],
+    stopped: read(stopped).map(e => e.start),
+    resumed: read(resumed).map(e => e.start.slice(11, 16)),
+  }, {
+    listing: ["2026-03-02T10:00:00.000Z", "2026-03-02T11:00:00.000Z"],
+    venue: ["11:00", "12:00"],
+    stopped: ["2026-03-29T00:30:00.000Z"],
+    resumed: ["00:00", "10:00", "10:30", "11:00", "11:30", "12:00"],
+  });
+});

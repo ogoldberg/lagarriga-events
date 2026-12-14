@@ -24,11 +24,26 @@ export function withFeedZones(text, fn) {
   const before = new Map();
   try {
     for (const vtz of comp.getAllSubcomponents("vtimezone")) {
-      const tz = new ICAL.Timezone(vtz);
-      if (!tz.tzid) continue;
+      const id = vtz.getFirstPropertyValue("tzid");
+      if (!id || before.has(id)) continue;
+      // Use the calendar's own instance for both component and registry
+      // lookups. ical.js assumes zero before the first supplied transition.
+      // TZOFFSETFROM supplies the incoming offset for those wall times.
+      // Only adapt this feed's zone, never the library prototype.
+      const tz = comp.getTimeZoneByID(id) ?? new ICAL.Timezone(vtz);
+      const offset = tz.utcOffset.bind(tz);
+      tz.utcOffset = time => {
+        const value = offset(time); // expands transitions through time.year
+        const first = tz.changes?.[0];
+        if (!value && first?.prevUtcOffset &&
+            transitionTime(time) < transitionTime(first) + Math.min(first.prevUtcOffset, first.utcOffset) * 1000) {
+          return first.prevUtcOffset;
+        }
+        return value;
+      };
       // get, not has: has reports false before the registry's first use, while get fills it with the
       // built-ins (UTC, GMT, Z) first, so a feed's own UTC is put back to the built-in, not removed.
-      if (!before.has(tz.tzid)) before.set(tz.tzid, ICAL.TimezoneService.get(tz.tzid) ?? null);
+      before.set(id, ICAL.TimezoneService.get(id) ?? null);
       ICAL.TimezoneService.register(tz);
     }
     const out = fn(comp, new Set(before.keys()));
@@ -48,26 +63,8 @@ export function parseIcs(text, now = new Date(), options = {}) {
   return withFeedZones(text, (comp, feedZones) => expand(comp, feedZones, now, options));
 }
 
-function slotInstant(t) {
-  const instant = t.toJSDate();
-  const first = t.zone.changes?.[0];
-  // ical.js may assume UTC before the first supplied transition. Match
-  // the rule's local slot to a UTC RDATE using the incoming offset.
-  if (first?.prevUtcOffset && t.utcOffset() === 0) {
-    const prior = instant.getTime() - first.prevUtcOffset * 1000;
-    if (prior < transitionTime(first)) return new Date(prior);
-  }
-  return instant;
-}
 function stamp(t) {
-  return t.isDate ? t.toString() : slotInstant(t).toISOString();
-}
-function compareSlots(a, b) {
-  if (a.isDate || b.isDate || a.zone === b.zone ||
-      a.zone === ICAL.Timezone.localTimezone || b.zone === ICAL.Timezone.localTimezone) {
-    return a.compare(b);
-  }
-  return slotInstant(a) - slotInstant(b);
+  return t.isDate ? t.toString() : t.toJSDate().toISOString();
 }
 const cancelled = ev => ev.component.getFirstPropertyValue("status") === "CANCELLED";
 function dates(ev, name) {
@@ -118,7 +115,7 @@ function rangeTime(time, zone) {
   }
   // ical.js looks up the destination offset as if UTC were wall time.
   // At a transition use the offset in force at the actual instant.
-  const instant = ICAL.Time.fromJSDate(slotInstant(time), true);
+  const instant = time.convertToZone(ICAL.Timezone.utcTimezone);
   instant.adjust(0, 0, 0, offsetSeconds(instant, zone));
   instant.zone = zone;
   return instant;
@@ -203,7 +200,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   const hasExcludedDays = [...excluded].some(key => key.length === 10);
   const seen = new Set();
   const ranges = [...exceptions.values()].filter(x => x.modifiesFuture())
-    .sort((a,b) => compareSlots(a.recurrenceId, b.recurrenceId));
+    .sort((a,b) => a.recurrenceId.compare(b.recurrenceId));
   // Work backwards: a delayed slot may reserve the same ID as a longer
   // occurrence in a later range. Ignore segments that ended too early to
   // contribute even with that overlap. They still govern explicit dates.
@@ -283,7 +280,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       yield* moved;
       return;
     }
-    while (ranges.length && compareSlots(ranges[0].recurrenceId, start) <= 0) {
+    while (ranges.length && ranges[0].recurrenceId.compare(start) <= 0) {
       range = ranges.shift();
       mergeDeferred();
     }
@@ -367,11 +364,11 @@ function* ruleDates(master, lookback, fromMs, gaps) {
       if (!next) return;
       // Seeking restarts at a whole interval for COUNT. Do not replay
       // earlier minutes in that interval into an already advanced merger.
-      if (resumeBoundary && compareSlots(next, resumeBoundary) < 0) continue;
+      if (resumeBoundary && next.compare(resumeBoundary) < 0) continue;
       resumeBoundary = null;
-      if (gaps.length && compareSlots(next, gaps[0][0]) >= 0) {
+      if (gaps.length && next.compare(gaps[0][0]) >= 0) {
         const [, resumeAt] = gaps.shift();
-        if (compareSlots(next, resumeAt) < 0) {
+        if (next.compare(resumeAt) < 0) {
           const resumed = ruleIterator(fresh(), master, lookback, fromMs, resumeAt, next);
           if (resumed === null) return;
           if (resumed) {
