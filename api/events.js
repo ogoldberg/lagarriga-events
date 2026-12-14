@@ -123,16 +123,10 @@ function ruleIterator(component, master, lookback, fromMs, resumeAt) {
     // Wall-clock steps are independent of DST. Leave room for offset changes
     // between DTSTART and the window before filtering exact instants.
     const padding = dtstart.zone.tzid === "UTC" ? 0 : 86400;
-    // Recurrence IDs can be expressed in a different zone. Count elapsed
-    // wall time in the master's zone, including changes in its offset.
-    let seek = elapsed - lookback - padding;
-    if (resumeAt) {
-      seek = resumeAt.subtractDate(dtstart).toSeconds();
-      if (resumeAt.zone.tzid !== dtstart.zone.tzid) {
-        seek = (resumeAt.toJSDate() - dtstart.toJSDate()) / 1000 +
-          offsetSeconds(resumeAt, dtstart.zone) - offsetSeconds(dtstart, dtstart.zone);
-      }
-    }
+    // A cross-zone ID does not uniquely identify a wall-clock step in a
+    // repeated hour. Keep iterator order for these gaps, including floating IDs.
+    if (resumeAt && resumeAt.zone.tzid !== dtstart.zone.tzid) return undefined;
+    const seek = resumeAt ? resumeAt.subtractDate(dtstart).toSeconds() : elapsed - lookback - padding;
     const skip = Math.floor(seek / interval);
     if (skip > 0) {
       if (rule.count && skip * slots >= rule.count) return null;

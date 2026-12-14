@@ -976,3 +976,45 @@ test("resumption in another zone counts elapsed slots in the original zone", asy
   assert.deepEqual(publicTimes, ["13:00", "13:01", "13:04", "13:05", "13:06", "13:07"]);
   assert.deepEqual(venueTimes, ["14:00", "14:01", "14:04", "14:05", "14:06", "14:07"]);
 });
+
+test("mixed-zone resumptions keep folded, pre-transition and floating rule slots", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const event = (...props) => ["BEGIN:VEVENT", "UID:series", ...props, "END:VEVENT"].join("\n");
+  const feed = (...parts) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", ...parts, "END:VCALENDAR"].join("\n");
+  const cancel = (id) => event("RECURRENCE-ID;RANGE=THISANDFUTURE" + id, "STATUS:CANCELLED");
+  const resume = (id) => event("RECURRENCE-ID;RANGE=THISANDFUTURE" + id, "DTSTART" + id, "SUMMARY:Resumed");
+  const zone = (id, ...rules) => ["BEGIN:VTIMEZONE", "TZID:" + id, ...rules, "END:VTIMEZONE"].join("\n");
+  const transition = (kind, start, from, to) => [
+    "BEGIN:" + kind, "DTSTART:" + start, "TZOFFSETFROM:" + from, "TZOFFSETTO:" + to, "END:" + kind,
+  ].join("\n");
+  const madrid = zone("Europe/Madrid",
+    transition("DAYLIGHT", "20260329T020000", "+0100", "+0200"),
+    transition("STANDARD", "20261025T030000", "+0200", "+0100"));
+  const newYork = zone("America/New_York", transition("DAYLIGHT", "20260308T020000", "-0500", "-0400"));
+  const pacific = zone("Fixed/Pacific", transition("STANDARD", "19700101T000000", "-0800", "-0800"));
+
+  const folded = feed(madrid,
+    event("DTSTART;TZID=Europe/Madrid:20261025T010000", "RRULE:FREQ=MINUTELY;INTERVAL=20;COUNT=10",
+      "RDATE:20261025T004000Z", "SUMMARY:Original"),
+    cancel(";TZID=Europe/Madrid:20261025T014000"), resume(":20261025T004000Z"));
+  const sparse = feed(newYork, pacific,
+    event("DTSTART;TZID=America/New_York:20260308T003000", "RRULE:FREQ=MINUTELY;INTERVAL=30;COUNT=10",
+      "SUMMARY:Original"),
+    cancel(";TZID=America/New_York:20260308T010000"), resume(";TZID=Fixed/Pacific:20260307T233000"));
+  const floating = feed(
+    event("DTSTART:20261130T080000", "RRULE:FREQ=MINUTELY;COUNT=8", "SUMMARY:Original"),
+    cancel(":20261130T080200"), resume(":20261130T080400Z"));
+
+  const starts = (text, date) => parseIcs(text, new Date(date)).map(x => x.start);
+  const cases = [
+    [starts(folded, "2026-10-25T00:00Z"),
+      ["2026-10-25T01:00:00.000Z", "2026-10-25T01:20:00.000Z"]],
+    [starts(sparse, "2026-03-08T00:00Z"),
+      ["2026-03-08T08:00:00.000Z", "2026-03-08T08:30:00.000Z", "2026-03-08T09:00:00.000Z"]],
+    [parseIcalFeed(floating, { from: "2026-11-30", to: "2026-11-30" }).map(x => x.dates[0].timeStart),
+      ["08:05", "08:06", "08:07"]],
+  ];
+  for (const [actual, expected] of cases) {
+    for (const time of expected) assert.ok(actual.includes(time), time);
+  }
+});
