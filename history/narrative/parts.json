@@ -104,7 +104,7 @@
       {
         "type": "narration",
         "text": {
-          "en": "This page looks at who gains from that water, what the town has kept, and what we still cannot see."
+          "en": "This page looks at who gains from that water and what the town has kept."
         }
       },
       {
@@ -134,12 +134,6 @@
       {
         "type": "p",
         "text": {
-          "en": "The town history draws on the council’s March 1890 minutes to describe another public well, in plaça de Santa Isabel.{ar} A municipal commission blamed water conduits for a drop in flow there and asked for a notarial record.{ar} The account leaves the cause unproven.{ar}"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
           "en": "In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit.{as} The appeal had cost the town 4,991.40 pessetes.{bj} The town’s leaflet describes the outcome more broadly, saying the courts ruled that using the water in common was lawful.{v}"
         }
       },
@@ -164,7 +158,7 @@
       {
         "type": "p",
         "text": {
-          "en": "When the state approved a new well belonging to Tomás Nualart in 1891, a mining engineer judged that it could give 2,765 litres a day without affecting the springs already declared of public utility.{bm} The owners of those springs kept the right to claim compensation if more were drawn.{bm} In 1892 the authorities corrected the well’s flow to about 12,700 litres a day but kept the daily limit, judging that taking more would harm the older wells.{am}"
+          "en": "When the state approved a new well belonging to Tomás Nualart in 1891, it capped the well’s daily draw so as not to affect the springs already declared of public utility.{bm} The owners of those springs kept the right to claim compensation if more were taken.{bm}"
         }
       },
       {
@@ -189,7 +183,7 @@
       {
         "type": "p",
         "text": {
-          "en": "On the map, the nearest of the Termes wells lies about 12 metres from the edge of the Pou Calent site.{bb} Three of the six Termes wells, numbered 4 to 6, were recognised as mineral and thermal water only in 2021.{bn} The map can’t tell us who owns the water or whether pumping at one well leaves less for another.{bb}"
+          "en": "On the map, the nearest of the Termes wells lies about 12 metres from the edge of the Pou Calent site.{bb} The grant has grown: three of the six Termes wells, numbered 4 to 6, were recognised as mineral and thermal water only in 2021.{bn} The map can’t tell us who owns the water.{bb}"
         }
       },
       {
@@ -202,12 +196,6 @@
         "type": "p",
         "text": {
           "en": "Under Spain’s 1973 Mining Law, thermal water used for therapy or industry counts as mineral water.{bp} A grant gives its holder the exclusive right to use the water and to stop work inside the protection zone that could harm it.{bp}"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "en": "The Generalitat asks spas to report how much they draw every six months.{bc} The form asks for meter readings, the volume drawn and the water level in the wells, month by month.{bd} When we looked online on 13 December 2026, we couldn’t find a completed form for either spa or a series of dated water meter readings for the Pou Calent.{bf}"
         }
       },
       {
@@ -225,7 +213,7 @@
       {
         "type": "narration",
         "text": {
-          "en": "We found no other charge on the thermal water itself, and no published figure for what either spa pays."
+          "en": "We found no fee for the thermal water itself beyond that tax, which every water user pays, and no published figure for what either spa pays."
         }
       },
       {
@@ -273,7 +261,7 @@
       {
         "type": "p",
         "text": {
-          "en": "The baths have not paid their way. The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs.{e} In 2021, when the baths could not open until June, they took in €40,050 and cost €40,792, including €8,125 the council paid directly.{e} In 2020 that council money went on electricity and cleaning.{e}"
+          "en": "The baths have not paid their way. The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs.{e} In 2021, when the baths could not open until June, they took in €40,050 and cost €40,792, including €8,125 the council paid directly.{e}"
         }
       },
       {
@@ -285,13 +273,7 @@
       {
         "type": "p",
         "text": {
-          "en": "In 2023, a geologist writing in *Calderí* remembered a stronger stream of water at the Font del Lleó, and wrote that its flow had fallen sharply in the 1980s.{an} The fall was blamed on illegal wells, especially one very deep well dug by an industry that no longer exists.{bv} A protection zone slowed the problem, but the flow never recovered.{bv} The article notes that no record of thermal water flows is kept, and warns that the present shortage may have no solution because of climate change.{bv}"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "en": "In May 2026 the council announced an agreement with two spa groups to share the water from a common well.{d} Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna, and if the flow fell, every share would shrink in the same proportion.{d}"
+          "en": "In May 2026 the council announced an agreement with two spa groups to share the water from a common well.{d} Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna.{d}"
         }
       },
       {
@@ -411,19 +393,13 @@
       {
         "type": "narration",
         "text": {
-          "en": "The spas use the water lawfully, under grants from the state. We found no arrangement that gives the town a say in how much is drawn or a share of what the water earns."
+          "en": "The water rises under the town, but the right to use it belongs to whoever holds the state’s grant. We found no fee for the water itself, and no arrangement that gives the town a say in how it is used or a share of what it earns."
         }
       },
       {
         "type": "narration",
         "text": {
           "en": "That leaves a question the evidence can frame but not settle: whether a town should have a say in, or a return from, a natural asset that the state grants to private holders."
-        }
-      },
-      {
-        "type": "narration",
-        "text": {
-          "en": "Nobody outside the spas and the Generalitat knows how much of La Garriga’s thermal water is drawn each year, or how much is left. Until those figures are public, the question of a fair share cannot be answered."
         }
       }
     ],
@@ -460,8 +436,7 @@
         "source": "spring-caldes-well",
         "facts": [
           "F-valley-caldes-sharing",
-          "F-valley-caldes-fountains",
-          "F-valley-caldes-shortage"
+          "F-valley-caldes-fountains"
         ],
         "locator": {
           "en": "Antecedents and Repartiment del cabal"
@@ -472,8 +447,7 @@
         "facts": [
           "F-valley-caldes-cost",
           "F-valley-caldes-2021-result",
-          "F-valley-caldes-closed-2021",
-          "F-valley-caldes-council-costs"
+          "F-valley-caldes-closed-2021"
         ],
         "locator": {
           "en": "Section 3.10, PDF p. 24, operating results for 2018 and 2019, and table comparing 2021 and 2020"
@@ -617,25 +591,6 @@
           "en": "Spa businesses, panel 2"
         }
       },
-      "am": {
-        "source": "spring-well-order",
-        "facts": [
-          "F-valley-well-d-rate",
-          "F-valley-well-d-limit"
-        ],
-        "locator": {
-          "en": "PDF p. 19, left column, first order under Reales órdenes"
-        }
-      },
-      "an": {
-        "source": "spring-caldes-flow",
-        "facts": [
-          "F-valley-caldes-lleo"
-        ],
-        "locator": {
-          "en": "Repàs sobre el consum d’aigua termal, paragraphs 2–3"
-        }
-      },
       "ao": {
         "source": "g2-mauri1954",
         "facts": [
@@ -661,15 +616,6 @@
         ],
         "locator": {
           "en": "Vol. III, p. 322 (PDF p. 65), municipal meeting of 9 February 1889"
-        }
-      },
-      "ar": {
-        "source": "g2-mauri1954",
-        "facts": [
-          "F-valley-santa-isabel-flow"
-        ],
-        "locator": {
-          "en": "Vol. III, pp. 322–323 (PDF pp. 65–66), account of the minutes of 23 March 1890"
         }
       },
       "as": {
@@ -767,33 +713,6 @@
         ],
         "locator": {
           "en": "13 December 2026, MINES_MINEROMED.3, PATRIMONI_MONUMENTS_01.32559 and MINES_CAPTACIONS_BALNEARIS.50 (Pou 1). Distances measured in ETRS89 / UTM 31N."
-        }
-      },
-      "bc": {
-        "source": "water-spa-returns",
-        "facts": [
-          "F-valley-water-return-interval"
-        ],
-        "locator": {
-          "en": "Terminis and Altres informacions, DAMT for spas"
-        }
-      },
-      "bd": {
-        "source": "water-spa-meter",
-        "facts": [
-          "F-valley-water-return-fields"
-        ],
-        "locator": {
-          "en": "DAMT, blank form, p. 2, sections 6 and 7"
-        }
-      },
-      "bf": {
-        "source": "water-returns-search",
-        "facts": [
-          "F-valley-water-returns-search"
-        ],
-        "locator": {
-          "en": "“Search on 13 December 2026” and “What is online?”"
         }
       },
       "v": {
@@ -936,17 +855,6 @@
         ],
         "locator": {
           "en": "Prices answer"
-        }
-      },
-      "bv": {
-        "source": "spring-caldes-flow",
-        "facts": [
-          "F-valley-caldes-illegal-wells",
-          "F-valley-caldes-no-records",
-          "F-valley-caldes-climate"
-        ],
-        "locator": {
-          "en": "Repàs sobre el consum d’aigua termal and closing paragraphs"
         }
       },
       "bw": {
