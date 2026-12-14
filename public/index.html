@@ -15,17 +15,39 @@ const submitBotIdReady = import("/botid-client.js").then(({initBotId}) => {
 }).catch(() => false);
 </script>
 <script>
-!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
-posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
-  api_host: "https://us.i.posthog.com",
-  cookieless_mode: "always",
-  person_profiles: "identified_only",
-  autocapture: false,
-  disable_session_recording: true,
-  capture_pageview: true,
-  capture_pageleave: true
-});
+{
+  const url = new URL(location.href);
+  const me = url.searchParams.get("me");
+  const key = "lge.analytics-off";
+  let analyticsOff = me === "1";
+  try {
+    if (me === "1") localStorage.setItem(key, "1");
+    else if (me === "0") localStorage.removeItem(key);
+    else analyticsOff = localStorage.getItem(key) === "1";
+  } catch (e) {}
+  if (me === "1" || me === "0") {
+    url.searchParams.delete("me");
+    history.replaceState(history.state, "", url);
+  }
+
+  if (analyticsOff) {
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("analytics-off").hidden = false;
+    });
+  } else {
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    // Cookieless PostHog uses a daily server-side hash. Owners can switch it off with ?me=1 and back on with ?me=0.
+    posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+      api_host: "https://us.i.posthog.com",
+      cookieless_mode: "always",
+      person_profiles: "identified_only",
+      autocapture: false,
+      disable_session_recording: true,
+      capture_pageview: true,
+      capture_pageleave: true
+    });
+  }
+}
 </script>
 <meta name="claude:search" content="A local events listing for La Garriga and nearby towns in Catalonia, read from a shared Google calendar. Visitors filter by day range and town, search, expand an event for details, and add it to their own calendar. It opens with an illustrated mountain and bell-tower skyline over a list of days with large hanging times, and ends with the full calendar and subscribe links.">
 <meta name="description" content="What's on in La Garriga and nearby towns: concerts, family activities, talks, walks and classes.">
@@ -189,6 +211,7 @@ footer{font-size:14px;color:var(--mute)}
   <p data-i="foot">A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.</p>
   <button class="btn pri" type="button" id="submit-open" data-i="submitEvent">Submit an event</button>
   <p id="preview" hidden></p>
+  <p id="analytics-off" lang="en" hidden>Analytics off on this device · <a href="?me=0">turn on</a></p>
 </footer>
 
 <dialog id="submit-dialog" aria-labelledby="submit-title" aria-describedby="submit-note">
