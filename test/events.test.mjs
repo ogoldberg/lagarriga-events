@@ -365,7 +365,7 @@ test("years of hourly history do not consume the calendar or venue listing budge
   const {parseIcalFeed} = await import("../ingest/lib.mjs");
   const input = feed([single,`BEGIN:VEVENT
 UID:hour
-DTSTART:20100101T100000Z
+DTSTART:19900101T100000Z
 RRULE:FREQ=HOURLY
 SUMMARY:Slot
 END:VEVENT`]);
@@ -494,4 +494,31 @@ test("an all-day exclusion suppresses a timed additional date on that local day"
   const input = feed([single.replace("SUMMARY:", "RDATE;TZID=Europe/Madrid:20261220T003000,20261221T003000\nEXDATE;VALUE=DATE:20261220\nSUMMARY:")]);
   const events = parseIcs(input, new Date("2026-12-18T00:00Z"));
   assert.deepEqual(events.map(e => e.start), ["2026-12-19T19:00:00.000Z","2026-12-20T23:30:00.000Z"]);
+  assert.ok(events.every(e => e.series === null), "a timed export cannot encode the excluded day");
+});
+
+test("apply Madrid range changes to UTC periods sharing a rule slot", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:show
+DTSTART;TZID=Europe/Madrid:20261201T190000
+RRULE:FREQ=WEEKLY;COUNT=4
+RDATE;VALUE=PERIOD:20261201T180000Z/PT30M,20261222T180000Z/PT30M
+SUMMARY:Show
+END:VEVENT
+BEGIN:VEVENT
+UID:show
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261208T190000
+DTSTART;TZID=Europe/Madrid:20261209T210000
+DTEND;TZID=Europe/Madrid:20261209T230000
+SUMMARY:Show
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"));
+  assert.equal(events.length, 4);
+  assert.equal(events[0].end, "2026-12-01T18:30:00.000Z");
+  assert.equal(events.at(-1).start, "2026-12-23T20:00:00.000Z");
+  assert.equal(events.at(-1).end, "2026-12-23T22:00:00.000Z");
+  const items = parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-31"});
+  assert.equal(items.at(-1).dates[0].timeStart, "21:00");
+  assert.equal(items.at(-1).dates[0].timeEnd, "23:00");
 });

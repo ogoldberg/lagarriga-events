@@ -141,7 +141,11 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   const extra = [master.startDate];
   for (const property of master.component.getAllProperties("rdate")) {
     for (const date of property.getValues()) {
-      extra.push(date.start || date);
+      // Range overrides shift wall times in the master's zone. UTC periods
+      // can represent the same instant as a local rule occurrence.
+      const start = date.start || date;
+      extra.push(!start.isDate && start.zone.tzid !== master.startDate.zone.tzid
+        ? start.convertToZone(master.startDate.zone) : start);
       if (date.start) periods.set(stamp(date.start), date.getEnd());
     }
   }
@@ -242,6 +246,9 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
       if (!cancelled(x) || x.modifiesFuture()) return null;
       exdates.add(stamp(x.recurrenceId));
     }
+    // A date-only exclusion on a timed series means the whole local day.
+    // The client would turn it into one midnight timestamp and restore slots.
+    if ([...rdates, ...exdates].some(key => (key.length === 10) !== ev.startDate.isDate)) return null;
     return {
       rrule: rrule ? rrule.toString() : null,
       tzid,
