@@ -70,7 +70,7 @@ Add file:
 ```
 
 Times (La Garriga time, no offset):
-- Start date is `date.dateStart`. Start time is `date.timeStart`; if that is missing or `00:00`, use a
+- Start date is `date.dateStart`. Start time is `date.timeStart`; including `00:00`. If missing, use a
   start time the page states for that date; if there is none, make it an all-day event.
 - End: `date.timeEnd` when it is later than the start; otherwise an end time the page states; otherwise
   `endTime` equals `startTime`. Never guess a duration.

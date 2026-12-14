@@ -309,9 +309,11 @@ export function parseRss(xml) {
     for (const d of it.matchAll(/<events:date>([\s\S]*?)<\/events:date>/g)) {
       const dateStart = tag(d[1], "events:date_start");
       if (!dateStart) continue;
+      // This feed uses midnight as its missing-time placeholder.
+      const start = tag(d[1], "events:time_start").slice(0, 5);
       dates.push({
         dateStart,
-        timeStart: tag(d[1], "events:time_start").slice(0, 5) || null,
+        timeStart: start && start !== "00:00" ? start : null,
         dateEnd: tag(d[1], "events:date_end") || dateStart,
         timeEnd: tag(d[1], "events:time_end").slice(0, 5) || null,
       });
@@ -361,9 +363,8 @@ export async function readRssPages(get, startUrl, maxPages) {
 }
 
 // Identity of one occurrence of a source event: the page, the day, and the start time when the
-// feed gives one, so two sessions on one day are two occurrences. With no time (or 00:00, which
-// the feeds use for "no time") it is the day key, the same key older skip-ledger entries use.
-export const timeOf = (occ) => (occ.timeStart && occ.timeStart !== "00:00" ? occ.timeStart : null);
+// feed gives one, including an explicit midnight. Missing times retain the old day key.
+export const timeOf = occ => occ.timeStart || null;
 export function occurrenceKey(url, occ) {
   const t = timeOf(occ);
   return `${sourceKey(url)}|${occ.dateStart}${t ? `|${t}` : ""}`;
@@ -633,7 +634,9 @@ export function rssTextDate(text) {
   const month = GENCAT_MONTHS.indexOf(m[2].toLowerCase()) + 1;
   const dateStart = `${m[3]}-${pad(month)}-${pad(m[1])}`;
   if (!real(dateStart)) return null;
-  const t = String(text).slice(m.index + m[0].length).match(RSS_TEXT_TIME);
+  const after = String(text).slice(m.index + m[0].length)
+    .replace(/\b\d+(?:[.,]\d+)?\s*(?:€|euros?\b)/gi, " ");
+  const t = after.match(RSS_TEXT_TIME);
   const timeStart = t && Number(t[1]) <= 23 && Number(t[2]) <= 59 ? `${pad(t[1])}:${t[2]}` : null;
   return { dateStart, timeStart, dateEnd: dateStart, timeEnd: null };
 }
@@ -773,6 +776,23 @@ const real = (s) => {
   return !Number.isNaN(t) && new Date(t).toISOString().slice(0, s.length) === s;
 };
 
+// Modern Madrid is one or two hours ahead of UTC. Round-trip both
+// possibilities so the missing hour in March fails and either autumn
+// occurrence is accepted, regardless of the machine's local time zone.
+function madridInstant(local) {
+  const ms = Date.parse(local + "Z");
+  for (const hours of [2, 1]) {
+    const instant = new Date(ms - hours * 3600000);
+    if (madridClock(instant) === local) return instant;
+  }
+  return null;
+}
+function madridClock(instant) {
+  const p = Object.fromEntries(madridParts.formatToParts(instant).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00`;
+}
+export const validMadridTime = local => real(local) && !!madridInstant(local);
+
 // Returns a list of problems with a draft event, empty when it is fine.
 // cand is the collected candidate the draft was written from; today is YYYY-MM-DD.
 export function checkDraft(ev, cand, today) {
@@ -859,7 +879,7 @@ export function checkDraft(ev, cand, today) {
     if (!DATE.test(ev.startTime) || !DATE.test(ev.endTime)) p.push("allDay events take startTime and endTime as YYYY-MM-DD");
   } else if (!DATETIME.test(ev.startTime) || !DATETIME.test(ev.endTime)) p.push("timed events take startTime and endTime as YYYY-MM-DDTHH:MM:00 (La Garriga time, no offset)");
   if (!p.some((x) => x.includes("startTime")))
-    for (const k of ["startTime", "endTime"]) if (!real(ev[k])) p.push(`${k} ${ev[k]} is not a real date and time`);
+    for (const k of ["startTime", "endTime"]) if (!(ev.allDay ? real(ev[k]) : validMadridTime(ev[k]))) p.push(`${k} ${ev[k]} is not a real date and time`);
   if (!p.some((x) => x.includes("startTime") || x.includes("endTime"))) {
     if (ev.allDay ? ev.endTime <= ev.startTime : ev.endTime < ev.startTime) p.push("endTime is before startTime (all-day endTime is the day after the last day)");
     const d = cand?.date;
@@ -867,9 +887,11 @@ export function checkDraft(ev, cand, today) {
     const lastDay = ev.allDay ? addDays(ev.endTime, -1) : ev.endTime.slice(0, 10);
     if (cand) {
       if (sd !== d.dateStart) p.push(`start date must be ${d.dateStart}, the date the source publishes`);
-      const hasStart = d.timeStart && (submission || (!ev.allDay && d.timeStart !== "00:00"));
+      const hasStart = d.timeStart && (submission || !ev.allDay);
       if (hasStart && ev.startTime.slice(11, 16) !== d.timeStart)
         p.push(`start time must be ${d.timeStart}, the time the source provides`);
+      if (submission && d.timeEnd && !ev.allDay && ev.endTime.slice(11, 16) !== d.timeEnd)
+        p.push(`end time must be ${d.timeEnd}, the time the visitor submitted`);
       if (lastDay > d.dateEnd) p.push(`event runs past ${d.dateEnd}, the last date the source publishes`);
     }
     if (sd < today) {
@@ -928,7 +950,12 @@ export function createArgs(ev) {
   if (ev.allDay) Object.assign(a, { allDay: true, startTime: `${ev.startTime}T00:00:00`, endTime: `${ev.endTime}T00:00:00` });
   else {
     let end = ev.endTime;
-    if (end === ev.startTime) end = new Date(Date.parse(ev.startTime + "Z") + 60000).toISOString().slice(0, 19);
+    if (end === ev.startTime) {
+      // A wall-clock minute can land in the spring gap. Prefer the
+      // next wall minute in autumn so the end never precedes the start.
+      end = new Date(Date.parse(ev.startTime + "Z") + 60000).toISOString().slice(0, 19);
+      if (!validMadridTime(end)) end = madridClock(new Date(madridInstant(ev.startTime).getTime() + 60000));
+    }
     Object.assign(a, { startTime: ev.startTime, endTime: end });
   }
   return a;
