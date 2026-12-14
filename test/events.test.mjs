@@ -933,3 +933,46 @@ END:VEVENT`]);
     "2026-11-30T00:00:00.000Z","2026-11-30T04:00:00.000Z","2026-11-30T05:00:00.000Z",
   ]);
 });
+
+test("a second cancellation inside one hour does not replay earlier cancelled minutes", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const change = (minute, cancelled) => [
+    "BEGIN:VEVENT", "UID:hour",
+    "RECURRENCE-ID;RANGE=THISANDFUTURE:20261130T00" + minute + "00Z",
+    ...(cancelled ? ["STATUS:CANCELLED"] : ["DTSTART:20261130T00" + minute + "00Z", "SUMMARY:Resumed"]),
+    "END:VEVENT",
+  ];
+  const input = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test",
+    "BEGIN:VEVENT", "UID:hour", "DTSTART:20261130T000000Z",
+    "RRULE:FREQ=HOURLY;BYMINUTE=0,5,10,20,30,40,50;COUNT=7",
+    "SUMMARY:Original", "END:VEVENT",
+    ...change("05", true), ...change("20", false),
+    ...change("30", true), ...change("40", false),
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const publicTimes = parseIcs(input, new Date("2026-12-01T00:00Z")).map(ev => ev.start.slice(11, 16));
+  const venueTimes = parseIcalFeed(input, {from: "2026-11-30", to: "2026-11-30"}).map(item => item.dates[0].timeStart);
+  assert.deepEqual(publicTimes, ["00:00", "00:20", "00:40", "00:50"]);
+  assert.deepEqual(venueTimes, ["01:00", "01:20", "01:40", "01:50"]);
+});
+
+test("resumption in another zone counts elapsed slots in the original zone", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const zone = (name, offset) => ["BEGIN:VTIMEZONE", "TZID:" + name, "BEGIN:STANDARD",
+    "DTSTART:19700101T000000", "TZOFFSETFROM:" + offset, "TZOFFSETTO:" + offset, "END:STANDARD", "END:VTIMEZONE"];
+  const event = (...properties) => ["BEGIN:VEVENT", "UID:minute", ...properties, "END:VEVENT"];
+  const text = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test",
+    ...zone("Local-West", "-0500"), ...zone("Local-East", "+0100"),
+    ...event("DTSTART;TZID=Local-West:20261130T080000", "RRULE:FREQ=MINUTELY;COUNT=8", "SUMMARY:Original"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Local-West:20261130T080200", "STATUS:CANCELLED"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Local-East:20261130T140400",
+      "DTSTART;TZID=Local-East:20261130T140400", "SUMMARY:Resumed"),
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const publicTimes = parseIcs(text, new Date("2026-12-01T00:00Z")).map(ev => ev.start.slice(11, 16));
+  const venueTimes = parseIcalFeed(text, {from: "2026-11-30", to: "2026-11-30"}).map(item => item.dates[0].timeStart);
+  assert.deepEqual(publicTimes, ["13:00", "13:01", "13:04", "13:05", "13:06", "13:07"]);
+  assert.deepEqual(venueTimes, ["14:00", "14:01", "14:04", "14:05", "14:06", "14:07"]);
+});

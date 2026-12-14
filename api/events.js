@@ -123,8 +123,16 @@ function ruleIterator(component, master, lookback, fromMs, resumeAt) {
     // Wall-clock steps are independent of DST. Leave room for offset changes
     // between DTSTART and the window before filtering exact instants.
     const padding = dtstart.zone.tzid === "UTC" ? 0 : 86400;
-    // A resumption is already a recurrence ID in the series' wall time.
-    const seek = resumeAt ? resumeAt.subtractDate(dtstart).toSeconds() : elapsed - lookback - padding;
+    // Recurrence IDs can be expressed in a different zone. Count elapsed
+    // wall time in the master's zone, including changes in its offset.
+    let seek = elapsed - lookback - padding;
+    if (resumeAt) {
+      seek = resumeAt.subtractDate(dtstart).toSeconds();
+      if (resumeAt.zone.tzid !== dtstart.zone.tzid) {
+        seek = (resumeAt.toJSDate() - dtstart.toJSDate()) / 1000 +
+          offsetSeconds(resumeAt, dtstart.zone) - offsetSeconds(dtstart, dtstart.zone);
+      }
+    }
     const skip = Math.floor(seek / interval);
     if (skip > 0) {
       if (rule.count && skip * slots >= rule.count) return null;
@@ -315,15 +323,21 @@ function* ruleDates(master, lookback, fromMs, gaps) {
   try {
     let iter = ruleIterator(gaps.length ? fresh() : component, master, lookback, fromMs);
     if (!iter) return;
+    let resumeBoundary;
     for (let steps = 0; steps < budget; steps++) {
       const next = iter.next();
       if (!next) return;
+      // Seeking restarts at a whole interval for COUNT. Do not replay
+      // earlier minutes in that interval into an already advanced merger.
+      if (resumeBoundary && next.compare(resumeBoundary) < 0) continue;
+      resumeBoundary = null;
       if (gaps.length && next.compare(gaps[0][0]) >= 0) {
         const [, resumeAt] = gaps.shift();
         if (next.compare(resumeAt) < 0) {
           const resumed = ruleIterator(fresh(), master, lookback, fromMs, resumeAt);
           if (resumed === null) return;
           if (resumed) {
+            resumeBoundary = resumeAt;
             iter = resumed;
             continue;
           }
