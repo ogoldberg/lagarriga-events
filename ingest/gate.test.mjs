@@ -353,7 +353,7 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
     const recorded = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"))["a-first"];
     assert.equal(recorded.eventId, "created");
     assert.equal(recorded.fingerprint, draftFingerprint(sent));
-    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime });
+    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime, town: "L'Ametlla del Vallès" });
   } finally {
     await rm(path.dirname(dir), { recursive: true, force: true });
   }
