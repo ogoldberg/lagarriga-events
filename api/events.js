@@ -122,6 +122,7 @@ function rangeTime(time, zone) {
   return instant;
 }
 
+const earliestMs = t => Math.min(t.toJSDate().getTime(), t.toUnixTime() * 1000);
 const calendarDayMs = time => Date.UTC(time.year, time.month - 1, time.day);
 
 // A change of time is expressed on the new schedule's clock. Relabelling
@@ -275,7 +276,8 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   for (let i = ranges.length - 1; i >= -1; i--) {
     const change = i < 0 ? master : ranges[i];
     if (cancelled(change) || !change.startDate) continue;
-    const changesType = i >= 0 && change.startDate.isDate !== change.recurrenceId.isDate;
+    const changesType = i >= 0 && (change.startDate.isDate !== change.recurrenceId.isDate ||
+      change.startDate.isDate !== master.startDate.isDate);
     const shift = i < 0 ? 0 : changesType
       ? (calendarDayMs(change.startDate) - calendarDayMs(change.recurrenceId)) / 1000
       : rangeShift(change).toSeconds();
@@ -286,7 +288,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     const margin = exact ? 0 : 2 * 86400;
     advance = Math.max(advance, margin - shift);
     // A segment starting after the lower bound cannot require a rewind.
-    if (i >= 0 && change.recurrenceId.toJSDate().getTime() >= fromMs && change.startDate.toJSDate().getTime() >= fromMs) continue;
+    if (i >= 0 && earliestMs(change.recurrenceId) >= fromMs && earliestMs(change.startDate) >= fromMs) continue;
     const duration = Math.max(longest, change.duration.toSeconds());
     const reach = Math.max(0, margin + shift) + duration;
     const nextChange = ranges[i + 1];
@@ -303,6 +305,9 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       for (const zone of new Set([change.startDate.zone, longestZone])) {
         if (!zone) continue;
         const localEnd = rangeTime(zone === ICAL.Timezone.localTimezone ? boundary : instant, zone);
+        // A date-only boundary means midnight. Keep partial days when
+        // applying a duration, including across a host clock change.
+        if (localEnd.isDate) localEnd.isDate = false;
         localEnd.adjust(Math.floor(reach / 86400), 0, 0, reach % 86400);
         latestEnd = Math.max(latestEnd, localEnd.toJSDate().getTime());
       }

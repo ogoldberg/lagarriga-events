@@ -1502,3 +1502,37 @@ END:VEVENT`]);
   assert.deepEqual([day.start, day.end, timed.start, timed.end],
     ["2026-12-15", "2026-12-16", "2026-12-16T20:00:00.000Z", "2026-12-16T21:00:00.000Z"]);
 });
+
+test("west of UTC a day boundary keeps earlier shifted slots and sub-day overlap", async () => {
+  const {execFileSync} = await import("node:child_process");
+  const series = (start, duration, freq, change) => feed([`BEGIN:VEVENT
+UID:overlap
+DTSTART:${start}
+DURATION:${duration}
+RRULE:FREQ=${freq}
+SUMMARY:Orig
+END:VEVENT
+BEGIN:VEVENT
+UID:overlap
+RECURRENCE-ID;RANGE=THISANDFUTURE${change}
+END:VEVENT`]);
+  const floating = series("20261101T000000Z", "PT1H", "HOURLY",
+    ":20261205T000000\nDTSTART:20261205T033000Z\nDURATION:PT1H\nSUMMARY:Late");
+  const day = series("20261101T000000Z", "PT1H", "HOURLY",
+    ";VALUE=DATE:20261201\nDTSTART;VALUE=DATE:20261201\nDURATION:P1D\nSUMMARY:Day");
+  const cancelled = series("20261029T000000", "P3DT23H", "MINUTELY",
+    ";VALUE=DATE:20261101\nSTATUS:CANCELLED");
+  const program = `
+    import {parseIcs} from "${new URL("../api/events.js", import.meta.url).href}";
+    const second = parseIcs(${JSON.stringify(floating)}, new Date("2026-12-06T03:00Z"), {maxPerSeries:2})[1];
+    const ids = date => parseIcs(${JSON.stringify(day)}, new Date(date), {maxPerSeries:200})
+      .filter(e => e.start === "2026-12-05").map(e => e.id);
+    const active = parseIcs(${JSON.stringify(cancelled)}, new Date("2026-11-06T03:30Z"), {maxPerSeries:1});
+    const before = ids("2026-12-05T12:00Z"), after = ids("2026-12-07T01:00Z");
+    console.log(JSON.stringify([second?.start, after.length, before.join() === after.join(), active.length]));
+  `;
+  const out = execFileSync(process.execPath, ["--input-type=module", "-e", program], {
+    env: {...process.env, TZ:"America/New_York"}, encoding:"utf8",
+  });
+  assert.deepEqual(JSON.parse(out), ["2026-12-05T04:30:00.000Z", 24, true, 1]);
+});
