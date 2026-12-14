@@ -1014,10 +1014,13 @@ test("mixed-zone resumptions keep folded, pre-transition and floating rule slots
       ["2026-10-25T01:00:00.000Z", "2026-10-25T01:20:00.000Z"]],
     [starts(sparse, "2026-03-08T00:00Z"),
       ["2026-03-08T08:00:00.000Z", "2026-03-08T08:30:00.000Z", "2026-03-08T09:00:00.000Z"]],
-    [parseIcalFeed(floating, { from: "2026-11-30", to: "2026-11-30" }).map(x => x.dates[0].timeStart),
-      // The override explicitly restarts at 08:04 UTC, 09:04 in Madrid.
-      ["08:00", "08:01", "09:04", "09:05", "09:06", "09:07"]],
   ];
+  // The override explicitly restarts at 08:04 UTC, 09:04 in Madrid.
+  const resumed = parseIcalFeed(floating, { from: "2026-11-30", to: "2026-11-30" });
+  assert.deepEqual(resumed.map(x => x.dates[0].timeStart), ["08:00", "08:01", "09:04", "09:05", "09:06", "09:07"]);
+  assert.deepEqual(starts(floating, "2026-11-30T00:00Z").slice(-4), [
+    "2026-11-30T08:04:00.000Z", "2026-11-30T08:05:00.000Z", "2026-11-30T08:06:00.000Z", "2026-11-30T08:07:00.000Z",
+  ]);
   for (const [actual, expected] of cases) {
     for (const time of expected) assert.ok(actual.includes(time), time);
   }
@@ -1325,6 +1328,16 @@ SUMMARY:Updated
 END:VEVENT`]);
   const [,second] = parseIcs(text, new Date("2026-12-01T00:00Z"));
   assert.deepEqual([second.start, second.end], ["2026-12-08T17:00:00.000Z", "2026-12-08T17:30:00.000Z"]);
+  const east = text.replace(TZ, `BEGIN:VTIMEZONE
+TZID:Fixed/East
+BEGIN:STANDARD
+TZOFFSETFROM:+0500
+TZOFFSETTO:+0500
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE`).replace("TZID=Europe/Madrid:", "TZID=Fixed/East:");
+  const [,other] = parseIcs(east, new Date("2026-12-01T00:00Z"));
+  assert.deepEqual([other.start, other.end], ["2026-12-08T13:00:00.000Z", "2026-12-08T13:30:00.000Z"]);
 });
 
 test("a moved floating period keeps its own duration in the new zone", () => {
@@ -1345,4 +1358,26 @@ SUMMARY:Updated
 END:VEVENT`]);
   const third = parseIcs(text, new Date("2026-12-01T00:00Z"))[2];
   assert.deepEqual([third.start, third.end], ["2026-12-15T18:00:00.000Z", "2026-12-15T18:30:00.000Z"]);
+});
+
+test("switching from UTC to floating keeps later classes at the assigned wall time", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const text = feed([`BEGIN:VEVENT
+UID:float
+DTSTART:20261201T180000Z
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Class
+END:VEVENT
+BEGIN:VEVENT
+UID:float
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261208T180000Z
+DTSTART:20261208T200000
+DURATION:PT1H
+SUMMARY:Updated
+END:VEVENT`]);
+  const times = parseIcalFeed(text, {from:"2026-12-01", to:"2026-12-31"}).map(e => e.dates[0].timeStart);
+  assert.deepEqual(times, ["19:00", "20:00", "20:00"]);
+  const rows = parseIcs(text, new Date("2026-12-01T00:00Z"));
+  assert.deepEqual(rows.slice(1).map(e => e.start), [8, 15].map(day => new Date(2026, 11, day, 20).toISOString()));
 });

@@ -64,7 +64,8 @@ export function parseIcs(text, now = new Date(), options = {}) {
 }
 
 function stamp(t) {
-  return t.isDate ? t.toString() : t.toJSDate().toISOString();
+  // Match ical.js comparison keys even on a host outside UTC.
+  return t.isDate ? t.toString() : new Date(t.toUnixTime() * 1000).toISOString();
 }
 const cancelled = ev => ev.component.getFirstPropertyValue("status") === "CANCELLED";
 function dates(ev, name) {
@@ -132,10 +133,11 @@ function rangeShift(change) {
 // Preserve UTC identity through a folded hour while adding wall time.
 // Keep an offset correction only when the requested wall time exists.
 function addOnClock(start, duration, zone) {
-  const shifted = start.zone.tzid === "UTC" ? start.clone() : rangeTime(start, zone);
+  const keepInstant = start.zone.tzid === "UTC" && zone !== ICAL.Timezone.localTimezone;
+  const shifted = keepInstant ? start.clone() : rangeTime(start, zone);
   if (!duration.toSeconds()) return shifted;
   shifted.addDuration(duration);
-  if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
+  if (keepInstant && zone.tzid !== "UTC") {
     const after = offsetSeconds(shifted, zone);
     const correction = offsetSeconds(start, zone) - after;
     if (correction) {
