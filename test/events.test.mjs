@@ -410,3 +410,36 @@ END:VEVENT`;
   assert.match(events[0].series.rrule, /COUNT=27/);
   assert.deepEqual(parseIcs(feed([pattern.replace("COUNT=27", "UNTIL=20261129T180000Z")]), now), []);
 });
+
+test("historical traversal is bounded and non-finite window hints behave like an omitted hint", async () => {
+  const {feedGroups, occurrences, withFeedZones} = await import("../api/events.js");
+  const input = feed([`BEGIN:VEVENT
+UID:old
+DTSTART:19700101T100000
+RRULE:FREQ=MINUTELY
+SUMMARY:Slot
+END:VEVENT`]);
+  const steps = (from, stop) => withFeedZones(input, comp => {
+    const [{master, exceptions}] = feedGroups(comp);
+    let count = 0;
+    for (const _ of occurrences(master, exceptions, () => ++count > stop, from)) { /* count iterations */ }
+    return count;
+  });
+  const count = steps(Date.parse("2026-12-01T00:00Z"), 250000);
+  assert.ok(count > 0 && count <= 250000);
+  assert.equal(steps(NaN, 3), steps(undefined, 3));
+  assert.equal(steps(Infinity, 100000), 100000);
+});
+
+test("a negative source duration does not shift the first venue date past the window", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:backwards
+DTSTART:20261101T100000Z
+DTEND:20261029T100000Z
+RRULE:FREQ=HOURLY
+SUMMARY:Slot
+END:VEVENT`]);
+  const items = parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"});
+  assert.equal(items.length, 24);
+});

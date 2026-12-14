@@ -90,7 +90,8 @@ function ruleIterator(component, master, ranges, fromMs) {
     const interval = seconds * rule.interval;
     const elapsed = (fromMs - dtstart.toJSDate().getTime()) / 1000;
     // Include a slot starting before the window if its end is still visible.
-    const skip = Math.floor((elapsed - master.duration.toSeconds()) / interval);
+    const duration = Math.max(0, master.duration.toSeconds());
+    const skip = Math.floor((elapsed - duration) / interval);
     if (skip > 0) {
       if (rule.count && skip >= rule.count) return null;
       if (rule.count) {
@@ -145,9 +146,10 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     iter = ruleIterator(component, master, ranges, fromMs);
   }
   let next = iter?.next(), range;
-  // Allow hourly traversal of older calendar rules that cannot be jumped.
-  const historyMs = (fromMs ?? 0) - master.startDate.toJSDate().getTime();
-  const budget = 100000 + Math.max(0, Math.ceil(historyMs / 3600000));
+  // Allow extra historical steps for older rules, with a fixed ceiling
+  // even when a feed starts decades ago or no usable window was supplied.
+  const historyMs = Number.isFinite(fromMs) ? fromMs - master.startDate.toJSDate().getTime() : 0;
+  const budget = Math.min(200000, 100000 + Math.max(0, Math.ceil(historyMs / 3600000)));
   for (let steps = 0; steps < budget; steps++) {
     let start;
     if (extra.length && (!next || extra.at(-1).compare(next) <= 0)) start = extra.pop();
