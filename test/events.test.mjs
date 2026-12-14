@@ -1018,9 +1018,10 @@ test("mixed-zone resumptions keep folded, pre-transition and floating rule slots
   // The override explicitly restarts at 08:04 UTC, 09:04 in Madrid.
   const resumed = parseIcalFeed(floating, { from: "2026-11-30", to: "2026-11-30" });
   assert.deepEqual(resumed.map(x => x.dates[0].timeStart), ["08:00", "08:01", "09:04", "09:05", "09:06", "09:07"]);
-  assert.deepEqual(starts(floating, "2026-11-30T00:00Z").slice(-4), [
+  assert.deepEqual(starts(floating, "2026-11-30T00:00Z"), [
+    ...[0, 1].map(m => new Date(2026, 10, 30, 8, m).toISOString()),
     "2026-11-30T08:04:00.000Z", "2026-11-30T08:05:00.000Z", "2026-11-30T08:06:00.000Z", "2026-11-30T08:07:00.000Z",
-  ]);
+  ].sort());
   for (const [actual, expected] of cases) {
     for (const time of expected) assert.ok(actual.includes(time), time);
   }
@@ -1380,4 +1381,80 @@ END:VEVENT`]);
   assert.deepEqual(times, ["19:00", "20:00", "20:00"]);
   const rows = parseIcs(text, new Date("2026-12-01T00:00Z"));
   assert.deepEqual(rows.slice(1).map(e => e.start), [8, 15].map(day => new Date(2026, 11, day, 20).toISOString()));
+});
+
+test("floating cancellation uses the iterator boundary across the autumn clock change", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:dstf
+DTSTART;TZID=Europe/Madrid:20261023T000000
+DURATION:P3D
+RRULE:FREQ=MINUTELY
+SUMMARY:Orig
+END:VEVENT
+BEGIN:VEVENT
+UID:dstf
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261025T000000
+STATUS:CANCELLED
+END:VEVENT`]);
+  const out = parseIcs(input, new Date("2026-10-29T00:30Z"), {maxPerSeries:1});
+  assert.equal(out[0]?.end, "2026-10-28T00:30:00.000Z");
+});
+
+test("mixed dates keep in-window slots and unique resumptions east and west of UTC", async () => {
+  const {execFileSync} = await import("node:child_process");
+  const mixed = feed([`BEGIN:VEVENT
+UID:cutoff
+DTSTART:20261220T124500
+DURATION:PT1H
+RDATE:20261220T123000Z
+SUMMARY:Mixed
+END:VEVENT`]);
+  const restart = feed([`BEGIN:VEVENT
+UID:resume
+DTSTART:20261130T080000
+RRULE:FREQ=MINUTELY;COUNT=4
+SUMMARY:Class
+END:VEVENT
+BEGIN:VEVENT
+UID:resume
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261130T080200Z
+DTSTART:20261130T080200Z
+SUMMARY:Restart
+END:VEVENT`]);
+  const program = `
+    import {parseIcs} from "${new URL("../api/events.js", import.meta.url).href}";
+    const rows = parseIcs(${JSON.stringify(mixed)}, new Date("2026-12-20T12:00Z"), {daysAhead: 0});
+    const resumed = parseIcs(${JSON.stringify(restart)}, new Date("2026-11-30T00:00Z"));
+    console.log(JSON.stringify([rows.length, resumed.length]));
+  `;
+  for (const zone of ["Europe/Madrid", "America/New_York"]) {
+    const out = execFileSync(process.execPath, ["--input-type=module", "-e", program], {
+      env: {...process.env, TZ: zone}, encoding:"utf8",
+    });
+    assert.deepEqual(JSON.parse(out), [zone === "Europe/Madrid" ? 1 : 0, 4], zone);
+  }
+});
+
+test("later occurrences follow an all-day to timed change and the reverse", () => {
+  const allDay = ";VALUE=DATE:20261208";
+  const timed = ";TZID=Europe/Madrid:20261208T180000";
+  for (const [before, after] of [[allDay, timed], [timed, allDay]]) {
+    const input = feed([`BEGIN:VEVENT
+UID:kind
+DTSTART${before.replace("1208", "1201")}
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:Orig
+END:VEVENT
+BEGIN:VEVENT
+UID:kind
+RECURRENCE-ID;RANGE=THISANDFUTURE${before}
+DTSTART${after}
+DURATION:${after === timed ? "PT1H" : "P1D"}
+SUMMARY:New
+END:VEVENT`]);
+    const third = parseIcs(input, new Date("2026-12-01T00:00Z"))[2];
+    assert.deepEqual([third.allDay, third.start, third.end], after === timed
+      ? [false, "2026-12-15T17:00:00.000Z", "2026-12-15T18:00:00.000Z"]
+      : [true, "2026-12-15", "2026-12-16"]);
+  }
 });

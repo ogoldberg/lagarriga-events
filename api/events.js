@@ -151,7 +151,16 @@ function addOnClock(start, duration, zone) {
 // Use the same effective period for visibility and for the slot itself.
 function rangeSlot(master, range, start, period) {
   const zone = range.startDate.zone;
-  const shifted = addOnClock(start, rangeShift(range), zone);
+  let shifted;
+  if (range.startDate.isDate !== range.recurrenceId.isDate) {
+    // Anchor a type change on the replacement, preserving calendar days.
+    const day = time => Date.UTC(time.year, time.month - 1, time.day);
+    const original = rangeTime(start, range.recurrenceId.zone);
+    shifted = range.startDate.clone();
+    shifted.adjust((day(original) - day(range.recurrenceId)) / 864e5, 0, 0, 0);
+  } else {
+    shifted = addOnClock(start, rangeShift(range), zone);
+  }
   const sameDuration = range.duration.toSeconds() === master.duration.toSeconds();
   const end = sameDuration && period?.end
     ? addOnClock(shifted, period.end.subtractDate(start), shifted.zone)
@@ -278,12 +287,15 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       // Duration is in local calendar time. Across a fall-back transition
       // the last possible end can be later than adding seconds in UTC.
       const boundary = nextChange.recurrenceId;
-      let latestEnd = boundary.toJSDate().getTime() + reach * 1000;
+      // A floating identifier is ordered by its nominal UTC value. Include
+      // both that instant and its host-local interpretation in the bound.
+      const instant = ICAL.Time.fromJSDate(new Date(boundary.toUnixTime() * 1000), true);
+      let latestEnd = Math.max(boundary.toJSDate().getTime(), instant.toJSDate().getTime()) + reach * 1000;
       // The cancellation may be expressed in UTC while the duration is
       // measured in local days, possibly inherited from a later range.
       for (const zone of new Set([change.startDate.zone, longestZone])) {
         if (!zone) continue;
-        const localEnd = rangeTime(boundary, zone);
+        const localEnd = rangeTime(zone === ICAL.Timezone.localTimezone ? boundary : instant, zone);
         localEnd.adjust(Math.floor(reach / 86400), 0, 0, reach % 86400);
         latestEnd = Math.max(latestEnd, localEnd.toJSDate().getTime());
       }
@@ -479,12 +491,15 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
     });
   };
 
+  // Traversal follows nominal UTC ordering. A floating event can still be
+  // visible locally after a UTC slot exceeds the exact display cutoff.
+  const pastEnd = t => t.toUnixTime() * 1000 > to.getTime() + 864e5;
   for (const {master, exceptions} of feedGroups(comp)) {
     const recurring = master?.isRecurring();
     const series = recurring ? seriesOf(master, exceptions) : null;
     let n = 0;
     if (recurring && maxPerSeries <= 0) continue;
-    for (const {item, start, end, original} of occurrences(master, exceptions, t => t.toJSDate() > to, from.getTime())) {
+    for (const {item, start, end, original} of occurrences(master, exceptions, pastEnd, from.getTime())) {
       const before = out.length;
       push(item, start, end, recurring ? master.uid : null, series, original);
       if (out.length > before && ++n >= maxPerSeries) break;
