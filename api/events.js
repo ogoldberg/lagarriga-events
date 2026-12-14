@@ -129,6 +129,22 @@ function rangeShift(change) {
   return change.startDate.subtractDate(original);
 }
 
+// Preserve UTC identity through a folded hour while adding wall time.
+// Keep an offset correction only when the requested wall time exists.
+function addOnClock(start, duration, zone) {
+  const shifted = start.clone();
+  shifted.addDuration(duration);
+  if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
+    const after = offsetSeconds(shifted, zone);
+    const correction = offsetSeconds(start, zone) - after;
+    if (correction) {
+      shifted.adjust(0, 0, 0, correction);
+      if (offsetSeconds(shifted, zone) !== after) shifted.adjust(0, 0, 0, -correction);
+    }
+  }
+  return shifted;
+}
+
 // Jump by whole wall-clock intervals in the series' own zone.
 // Keep the original DTSTART for exports, RDATEs and exception matching.
 // Calendar filters and multiple rules need the full iterator.
@@ -140,7 +156,7 @@ function ruleIterator(component, master, lookback, fromMs, resumeAt, current) {
   // Minute/second lists repeat the same slots each interval. Only seek
   // when DTSTART begins the pattern, so a finite COUNT remains exact.
   const orderedFrom = (values, start) =>
-    values[0] === start && values.every((v, i) => i === 0 || v > values[i - 1]);
+    values[0] === start && values.every((v, i) => v < 60 && (i === 0 || v > values[i - 1]));
   const fixed = Object.entries(rule.parts).every(([field, values]) =>
     (field === "BYMINUTE" && rule.freq === "HOURLY" && orderedFrom(values, dtstart.minute)) ||
     (field === "BYSECOND" && rule.freq !== "SECONDLY" && orderedFrom(values, dtstart.second)));
@@ -207,6 +223,27 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // contribute even with that overlap. They still govern explicit dates.
   let advance = 0, longest = 0, lookback = 0;
   let longestZone;
+  const periods = new Map();
+  const extra = [master.startDate];
+  for (const property of master.component.getAllProperties("rdate")) {
+    for (const date of property.getValues()) {
+      // Preserve the supplied instant, including both sides of a clock change.
+      extra.push(date.start || date);
+      if (date.start) periods.set(stamp(date.start), {start: date.start, end: date.getEnd()});
+    }
+  }
+  // An active, explicitly extended slot can still share a link with an
+  // earlier delayed occurrence after the earlier occurrence has ended.
+  if (ranges.length) {
+    for (const {start, end} of periods.values()) {
+      if (end.toJSDate().getTime() < fromMs || start.toJSDate().getTime() >= fromMs) continue;
+      const duration = end.subtractDate(start).toSeconds();
+      if (duration > longest) {
+        longest = duration;
+        longestZone = start.zone;
+      }
+    }
+  }
   for (let i = ranges.length - 1; i >= -1; i--) {
     const change = i < 0 ? master : ranges[i];
     if (cancelled(change) || !change.startDate) continue;
@@ -237,15 +274,6 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     if (duration > longest) longestZone = change.startDate.zone;
     longest = duration;
     lookback = Math.max(lookback, reach);
-  }
-  const periods = new Map();
-  const extra = [master.startDate];
-  for (const property of master.component.getAllProperties("rdate")) {
-    for (const date of property.getValues()) {
-      // Preserve the supplied instant, including both sides of a clock change.
-      extra.push(date.start || date);
-      if (date.start) periods.set(stamp(date.start), {start: date.start, end: date.getEnd()});
-    }
   }
   // ical.js compares RDATE periods as if they were dates. Merge them
   // separately so their individual end times survive, even without a rule.
@@ -309,24 +337,13 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       // distinct through the repeated hour, even for a location-only edit.
       const zone = range.startDate.zone;
       const shift = rangeShift(range);
-      const shifted = start.zone.tzid === "UTC" || !shift.toSeconds()
-        ? start.clone() : rangeTime(start, zone);
-      shifted.addDuration(shift);
-      if (start.zone.tzid === "UTC" && zone.tzid !== "UTC") {
-        // Crossing the spring gap advances the clock by an extra hour.
-        // Keep a correction only if it represents the requested wall time.
-        const after = offsetSeconds(shifted, zone);
-        const correction = offsetSeconds(start, zone) - after;
-        if (correction) {
-          shifted.adjust(0, 0, 0, correction);
-          if (offsetSeconds(shifted, zone) !== after) shifted.adjust(0, 0, 0, -correction);
-        }
-      }
-      const duration = range.duration;
-      const end = shifted.clone();
-      const periodEnd = period?.end;
-      const sameDuration = duration.toSeconds() === master.duration.toSeconds();
-      end.addDuration(sameDuration && periodEnd ? periodEnd.subtractDate(start) : duration);
+      const original = start.zone.tzid === "UTC" || !shift.toSeconds()
+        ? start : rangeTime(start, zone);
+      const shifted = addOnClock(original, shift, zone);
+      const sameDuration = range.duration.toSeconds() === master.duration.toSeconds();
+      const end = sameDuration && period?.end
+        ? addOnClock(shifted, period.end.subtractDate(start), start.zone)
+        : addOnClock(shifted, range.duration, zone);
       slot = {item: range, start: shifted, end};
     } else {
       const detail = master.getOccurrenceDetails(start);
@@ -403,6 +420,7 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
   // The whole series, so a visitor can add every repeat, not one date. A timed series whose
   // zone is unknown has none: its exports could shift by an hour, so they add one date.
   const seriesOf = (ev, exceptions) => {
+    if (ev.component.getAllProperties("rrule").length > 1) return null;
     const rrule = ev.component.getFirstPropertyValue("rrule");
     if (ev.component.getAllProperties("rdate").some(p => p.type === "period")) return null;
     const rdates = dates(ev, "rdate");

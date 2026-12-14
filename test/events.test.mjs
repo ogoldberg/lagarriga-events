@@ -1192,3 +1192,79 @@ END:VEVENT`]);
     assert.deepEqual(parseIcs(text, now).map(event => event.start), [expected]);
   }
 });
+
+test("a local one-day override on a UTC period ends at midnight after the autumn change", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const text = feed([`BEGIN:VEVENT
+UID:festival
+DTSTART;TZID=Europe/Madrid:20261024T000000
+DURATION:PT1H
+RRULE:FREQ=DAILY;COUNT=3
+RDATE;VALUE=PERIOD:20261024T220000Z/PT1H
+SUMMARY:Slot
+END:VEVENT
+BEGIN:VEVENT
+UID:festival
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261024T000000
+DTSTART;TZID=Europe/Madrid:20261024T000000
+DURATION:P1D
+SUMMARY:Festival
+END:VEVENT`]);
+  const slot = parseIcs(text, new Date("2026-10-25T12:00Z")).find(e => e.start === "2026-10-24T22:00:00.000Z");
+  assert.equal(slot.end, "2026-10-25T23:00:00.000Z");
+  const day = parseIcalFeed(text, {from:"2026-10-25", to:"2026-10-25"}).map(e => e.dates[0])
+    .find(d => d.dateStart === "2026-10-25");
+  assert.deepEqual([day.dateEnd, day.timeEnd], ["2026-10-26", "00:00"]);
+});
+
+test("a leap-second filter does not consume an extra slot per minute", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:leap
+DTSTART:20261129T000000Z
+RRULE:FREQ=MINUTELY;BYSECOND=0,60;COUNT=10
+SUMMARY:Class
+END:VEVENT`]);
+  const events = parseIcs(text, new Date("2026-11-30T00:02Z"));
+  assert.equal(events.length, 8);
+});
+
+test("an active period keeps its share link after a delayed class ends", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:period
+DTSTART:20261201T000000Z
+DURATION:PT15M
+RRULE:FREQ=HOURLY;COUNT=200
+RDATE;VALUE=PERIOD:20261202T090000Z/P3D
+SUMMARY:Class
+END:VEVENT
+BEGIN:VEVENT
+UID:period
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261202T070000Z
+DTSTART:20261202T080000Z
+DURATION:PT15M
+SUMMARY:Delayed
+END:VEVENT
+BEGIN:VEVENT
+UID:period
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261202T083000Z
+DTSTART:20261202T083000Z
+DURATION:PT15M
+SUMMARY:Resumed
+END:VEVENT`]);
+  const id = date => parseIcs(text, new Date(date), {maxPerSeries: 200})
+    .find(e => e.title === "Resumed" && e.start === "2026-12-02T09:00:00.000Z").id;
+  assert.equal(id("2026-12-02T00:00Z"), id("2026-12-04T09:00Z"));
+});
+
+test("a feed with multiple recurrence rules offers only individual exports", () => {
+  const text = feed([`BEGIN:VEVENT
+UID:multi
+DTSTART:20261214T100000Z
+DTEND:20261214T110000Z
+RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=2
+RRULE:FREQ=WEEKLY;BYDAY=WE;COUNT=2
+SUMMARY:Class
+END:VEVENT`]);
+  const [first] = parseIcs(text, new Date("2026-12-13T00:00Z"));
+  assert.equal(first.series, null);
+});
