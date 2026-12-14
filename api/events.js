@@ -105,7 +105,7 @@ function offsetSeconds(instant, zone) {
 // Jump by whole wall-clock intervals in the series' own zone.
 // Keep the original DTSTART for exports, RDATEs and exception matching.
 // Calendar filters and multiple rules need the full iterator.
-function ruleIterator(component, master, lookback, fromMs) {
+function ruleIterator(component, master, lookback, fromMs, resumeAt) {
   let dtstart = master.startDate;
   const rules = component.getAllProperties("rrule");
   const rule = rules[0].getFirstValue();
@@ -116,14 +116,16 @@ function ruleIterator(component, master, lookback, fromMs) {
     (field === "BYMINUTE" && rule.freq === "HOURLY" && values[0] === dtstart.minute) ||
     (field === "BYSECOND" && rule.freq !== "SECONDLY" && values[0] === dtstart.second));
   const slots = (rule.parts.BYMINUTE?.length || 1) * (rule.parts.BYSECOND?.length || 1);
-  if (seconds && Number.isFinite(fromMs) && !dtstart.isDate && rules.length === 1 && fixed) {
+  if (seconds && (resumeAt || Number.isFinite(fromMs)) && !dtstart.isDate && rules.length === 1 && fixed) {
     const interval = seconds * rule.interval;
     const elapsed = (fromMs - dtstart.toJSDate().getTime()) / 1000;
     // Include a slot starting before the window if its end is still visible.
     // Wall-clock steps are independent of DST. Leave room for offset changes
     // between DTSTART and the window before filtering exact instants.
     const padding = dtstart.zone.tzid === "UTC" ? 0 : 86400;
-    const skip = Math.floor((elapsed - lookback - padding) / interval);
+    // A resumption is already a recurrence ID in the series' wall time.
+    const seek = resumeAt ? resumeAt.subtractDate(dtstart).toSeconds() : elapsed - lookback - padding;
+    const skip = Math.floor(seek / interval);
     if (skip > 0) {
       if (rule.count && skip * slots >= rule.count) return null;
       if (rule.count) {
@@ -133,7 +135,7 @@ function ruleIterator(component, master, lookback, fromMs) {
       dtstart = dtstart.clone();
       dtstart.adjust(0, 0, 0, skip * interval);
     }
-  }
+  } else if (resumeAt) return undefined; // filtered rules must continue in order
   return new ICAL.RecurExpansion({component, dtstart});
 }
 
@@ -198,7 +200,11 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // ical.js compares RDATE periods as if they were dates. Merge them
   // separately so their individual end times survive, even without a rule.
   extra.sort((a,b) => b.compare(a));
-  const iter = ruleDates(master, lookback, fromMs);
+  const gaps = [];
+  for (let i = 0; i + 1 < ranges.length; i++) {
+    if (cancelled(ranges[i])) gaps.push([ranges[i].recurrenceId, ranges[i+1].recurrenceId]);
+  }
+  const iter = ruleDates(master, lookback, fromMs, gaps);
   // A range can move back past slots from the preceding segment. Hold
   // just the overlapping tail until we can merge it in effective order.
   const byStart = (a,b) => a.start.compare(b.start);
@@ -295,7 +301,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
 
 // Only generated dates need a traversal bound. Explicit slots and other
 // series must survive a dense rule or an iterator that cannot advance.
-function* ruleDates(master, lookback, fromMs) {
+function* ruleDates(master, lookback, fromMs, gaps) {
   if (!master.component.hasProperty("rrule")) return;
   const historyMs = Number.isFinite(fromMs) ? fromMs - master.startDate.toJSDate().getTime() : 0;
   const budget = Math.min(200000, 100000 + Math.max(0, Math.ceil(historyMs / 3600000)));
@@ -304,12 +310,25 @@ function* ruleDates(master, lookback, fromMs) {
   // The merged loop already handles exclusions. Passing them to ical.js
   // as well makes it give up after a long run of excluded slots.
   component.removeAllProperties("exdate");
+  // Each jump has to count from the original DTSTART and original COUNT.
+  const fresh = () => new ICAL.Component(structuredClone(component.toJSON()));
   try {
-    const iter = ruleIterator(component, master, lookback, fromMs);
+    let iter = ruleIterator(gaps.length ? fresh() : component, master, lookback, fromMs);
     if (!iter) return;
     for (let steps = 0; steps < budget; steps++) {
       const next = iter.next();
       if (!next) return;
+      if (gaps.length && next.compare(gaps[0][0]) >= 0) {
+        const [, resumeAt] = gaps.shift();
+        if (next.compare(resumeAt) < 0) {
+          const resumed = ruleIterator(fresh(), master, lookback, fromMs, resumeAt);
+          if (resumed === null) return;
+          if (resumed) {
+            iter = resumed;
+            continue;
+          }
+        }
+      }
       yield next;
     }
   } catch {

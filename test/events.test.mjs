@@ -881,3 +881,55 @@ END:VEVENT`]);
   const events = parseIcs(input, new Date("2026-10-28T22:30Z"), {maxPerSeries:1});
   assert.deepEqual(events.map(e => [e.start,e.end]), [["2026-10-24T21:30:00.000Z","2026-10-27T22:30:00.000Z"]]);
 });
+
+test("a resumed schedule survives a long cancelled interval across the autumn clock change", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:dst
+DTSTART;TZID=Europe/Madrid:20261023T000000
+DURATION:P3D
+RRULE:FREQ=SECONDLY
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:dst
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261025T000000
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:dst
+RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Madrid:20261028T001000
+DTSTART;TZID=Europe/Madrid:20261028T001000
+SUMMARY:Resumed
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-10-28T22:59:59Z"), {maxPerSeries:4});
+  assert.deepEqual(events.map(e => e.start), [
+    "2026-10-24T21:59:59.000Z","2026-10-27T23:10:00.000Z",
+    "2026-10-27T23:10:01.000Z","2026-10-27T23:10:02.000Z",
+  ]);
+});
+
+test("seeking through a cancellation consumes the original finite count only once", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:finite-gap
+DTSTART:20261128T000000Z
+DURATION:PT5M
+RRULE:FREQ=HOURLY;COUNT=54
+SUMMARY:Original
+END:VEVENT
+BEGIN:VEVENT
+UID:finite-gap
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261130T010000Z
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:finite-gap
+RECURRENCE-ID;RANGE=THISANDFUTURE:20261130T040000Z
+DTSTART:20261130T040000Z
+DURATION:PT5M
+SUMMARY:Resumed
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-01T00:00Z"));
+  assert.deepEqual(events.map(e => e.start), [
+    "2026-11-30T00:00:00.000Z","2026-11-30T04:00:00.000Z","2026-11-30T05:00:00.000Z",
+  ]);
+});
