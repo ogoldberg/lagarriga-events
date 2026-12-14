@@ -358,5 +358,95 @@
     "url": "https://github.com/ogoldberg/lagarriga-events/blob/4cfefe901d7037099820dc9b8c2d0ba4f137aefb/docs/history/pou-calent-research.md#can-we-see-what-the-spas-actually-took",
     "lang": "en",
     "kind": "research"
+  },
+  {
+    "id": "visit-pou-calent",
+    "title": "Hot Well and thermal waters",
+    "author": null,
+    "publisher": "Visit La Garriga",
+    "year": 2026,
+    "url": "https://www.visitalagarriga.cat/en/points-interest/hot-well-and-thermal-waters",
+    "lang": "en",
+    "kind": "official"
+  },
+  {
+    "id": "mitjanas-2023",
+    "title": "The importance of structural complexity in the localization of geothermal systems: A case study along the Vallès-Penedès Fault in the Catalan Coastal Ranges (NE Spain)",
+    "author": "Gemma Mitjanas Colls et al.",
+    "publisher": "Geothermics, vol. 116 (accepted version, Dipòsit Digital UB)",
+    "year": 2023,
+    "url": "https://diposit.ub.edu/items/e8680cf7-f926-4af1-b4c8-a9b57622762f",
+    "lang": "en",
+    "kind": "scholarly"
+  },
+  {
+    "id": "water-nualart-1891",
+    "title": "Gaceta de Madrid, núm. 197 · Reales órdenes, pozo de Nualart en La Garriga",
+    "author": null,
+    "publisher": "Gaceta de Madrid",
+    "year": 1891,
+    "url": "https://www.boe.es/gazeta/dias/1891/07/16/pdfs/GMD-1891-197.pdf#page=7",
+    "lang": "es",
+    "kind": "official"
+  },
+  {
+    "id": "ley-minas-1973",
+    "title": "Ley 22/1973, de 21 de julio, de Minas",
+    "author": null,
+    "publisher": "Boletín Oficial del Estado",
+    "year": 1973,
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1973-1018",
+    "lang": "es",
+    "kind": "official"
+  },
+  {
+    "id": "trlac-2003",
+    "title": "Decret legislatiu 3/2003, pel qual s'aprova el text refós de la legislació en matèria d'aigües de Catalunya",
+    "author": null,
+    "publisher": "Diari Oficial de la Generalitat de Catalunya",
+    "year": 2003,
+    "url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/4015/2161467.pdf",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "aca-canon",
+    "title": "Cànon de l'aigua",
+    "author": null,
+    "publisher": "Agència Catalana de l'Aigua",
+    "year": 2026,
+    "url": "https://aca.gencat.cat/ca/laca/canon-i-altres-tributs/canon-de-laigua",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "water-wells-2021",
+    "title": "Anuncio sobre la ampliación del reconocimiento del agua de los pozos 4, 5 y 6, La Garriga",
+    "author": null,
+    "publisher": "Boletín Oficial del Estado, núm. 95",
+    "year": 2021,
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2021-19296",
+    "lang": "es",
+    "kind": "official"
+  },
+  {
+    "id": "water-espargaro-2006",
+    "title": "Anuncio sobre la declaración de mineromedicinal y termal del agua de los sondeos de Ca l'Espargaró, La Garriga",
+    "author": null,
+    "publisher": "Boletín Oficial del Estado, núm. 256",
+    "year": 2006,
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2006-256147",
+    "lang": "es",
+    "kind": "official"
+  },
+  {
+    "id": "safareig-prices",
+    "title": "Preguntes freqüents",
+    "author": null,
+    "publisher": "El Safareig, Caldes de Montbui",
+    "year": 2026,
+    "url": "https://safareigtermal.cat/preguntes",
+    "lang": "ca",
+    "kind": "official"
   }
 ]
