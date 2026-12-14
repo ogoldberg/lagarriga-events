@@ -94,23 +94,47 @@ export function* occurrences(master, exceptions, pastEnd) {
     return;
   }
   const seen = dates(master, "exdate");
-  const iter = master.iterator();
-  // ical.js can omit DTSTART for an RDATE-only event.
-  let first = master.component.hasProperty("rrule") ? null : master.startDate;
+  const ranges = [...exceptions.values()].filter(x => x.modifiesFuture())
+    .sort((a,b) => a.recurrenceId.compare(b.recurrenceId));
+  // Look far enough beyond the window to include dates shifted into it.
+  const advance = Math.max(0, ...ranges.filter(x => !cancelled(x) && x.startDate)
+    .map(x => x.recurrenceId.subtractDate(x.startDate).toSeconds()));
+  const periods = new Map();
+  const extra = [master.startDate];
+  for (const property of master.component.getAllProperties("rdate")) {
+    for (const date of property.getValues()) {
+      extra.push(date.start || date);
+      if (date.start) periods.set(stamp(date.start), date.getEnd());
+    }
+  }
+  // ical.js compares RDATE periods as if they were dates. Merge them
+  // separately so their individual end times survive, even without a rule.
+  extra.sort((a,b) => b.compare(a));
+  const rule = master.component.hasProperty("rrule");
+  let iter;
+  if (rule) {
+    const component = new ICAL.Component(structuredClone(master.component.toJSON()));
+    component.removeAllProperties("rdate");
+    iter = new ICAL.RecurExpansion({component, dtstart: master.startDate});
+  }
+  let next = iter?.next(), range;
   for (let steps = 0; steps < 100000; steps++) {
-    const start = first || iter.next();
-    if (!start || (!first && pastEnd(start))) {
+    let start;
+    if (extra.length && (!next || extra.at(-1).compare(next) <= 0)) start = extra.pop();
+    else if (next) { start = next; next = iter.next(); }
+    const earliest = start?.clone();
+    if (advance && earliest) earliest.adjust(0, 0, 0, -advance);
+    if (!start || pastEnd(earliest)) {
       yield* moved;
       return;
     }
-    first = null;
+    while (ranges.length && ranges[0].recurrenceId.compare(start) <= 0) range = ranges.shift();
     const key = stamp(start);
-    if (exceptions.has(key) || seen.has(key)) continue;
+    if ((range && cancelled(range)) || exceptions.has(key) || seen.has(key)) continue;
     seen.add(key);
     const detail = master.getOccurrenceDetails(start);
-    // Keep chronological order before applying the public listing cap.
     while (moved.length && moved[0].start.compare(detail.startDate) <= 0) yield moved.shift();
-    yield {item: detail.item, start: detail.startDate, end: detail.endDate};
+    yield {item: detail.item, start: detail.startDate, end: periods.get(key) || detail.endDate};
   }
   throw new Error("Too many occurrences in a calendar series");
 }
@@ -131,6 +155,7 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
   // zone is unknown has none: its exports could shift by an hour, so they add one date.
   const seriesOf = (ev, exceptions) => {
     const rrule = ev.component.getFirstPropertyValue("rrule");
+    if (ev.component.getAllProperties("rdate").some(p => p.type === "period")) return null;
     const rdates = dates(ev, "rdate");
     if (!rrule && !rdates.size) return null;
     const tzid = ev.startDate.isDate ? null : zoneOf(ev.startDate);
@@ -139,7 +164,7 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
     // Neither export format here carries overrides. Never offer the original,
     // now incorrect schedule as a whole series.
     for (const x of exceptions.values()) {
-      if (!cancelled(x)) return null;
+      if (!cancelled(x) || x.modifiesFuture()) return null;
       exdates.add(stamp(x.recurrenceId));
     }
     return {

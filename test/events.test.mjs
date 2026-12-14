@@ -260,3 +260,36 @@ test("changes from this class onward apply only to the same UID", () => {
     new Date("2026-12-28T12:00Z"), {daysAhead: 3});
   assert.deepEqual(events.map(e => [e.seriesId,e.location]).sort(), [["other@test",""],["yoga@test","New hall"]]);
 });
+
+test("cancelling this and future dates ends both listings and prevents a misleading series export", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([weekly.replace("RECURRENCE-ID;", "RECURRENCE-ID;RANGE=THISANDFUTURE;")]);
+  const events = parseIcs(input,new Date("2026-12-07T12:00Z"),{daysAhead:40});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-08T17:30:00.000Z"]);
+  assert.equal(events[0].series,null);
+  assert.deepEqual(parseIcalFeed(input,{from:"2026-12-07",to:"2027-01-15"}).map(i => i.dates[0].dateStart),["2026-12-08"]);
+});
+
+test("future dates moved earlier are filtered by their new date at the end of the window", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([weekly.replace("RECURRENCE-ID;","RECURRENCE-ID;RANGE=THISANDFUTURE;")
+    .replace("STATUS:CANCELLED","LOCATION:Hall")
+    .replace("DTSTART;TZID=Europe/Madrid:20261222","DTSTART;TZID=Europe/Madrid:20261220")
+    .replace("DTEND;TZID=Europe/Madrid:20261222","DTEND;TZID=Europe/Madrid:20261220")]);
+  const events = parseIcs(input,new Date("2026-12-25T12:00Z"),{daysAhead:3});
+  assert.deepEqual(events.map(e => e.start), ["2026-12-27T17:30:00.000Z"]);
+  assert.deepEqual(parseIcalFeed(input,{from:"2026-12-25",to:"2026-12-28"}).map(i => i.dates[0].dateStart),["2026-12-27"]);
+});
+
+test("an earlier RDATE precedes DTSTART under the listing cap", () => {
+  const input = feed([single.replace("SUMMARY:","RDATE;TZID=Europe/Madrid:20261212T200000\nSUMMARY:")]);
+  const events = parseIcs(input,new Date("2026-12-11T12:00Z"),{maxPerSeries:1});
+  assert.deepEqual(events.map(e => e.start),["2026-12-12T19:00:00.000Z"]);
+});
+
+test("a period RDATE keeps its own duration without offering a lossy whole-series export", () => {
+  const input = feed([single.replace("SUMMARY:","RDATE;VALUE=PERIOD:20261221T190000Z/PT30M\nSUMMARY:")]);
+  const events = parseIcs(input,new Date("2026-12-18T12:00Z"));
+  assert.deepEqual(events.map(e => e.end),["2026-12-19T21:00:00.000Z","2026-12-21T19:30:00.000Z"]);
+  assert.ok(events.every(e => !e.series));
+});
