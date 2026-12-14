@@ -1425,3 +1425,26 @@ test("pull keeps an expired record whose last receipt is within the hold, and de
   await pull(dir, 15, store, today);
   assert.deepEqual(deleted, [keyPath(fresh)]);
 });
+
+test("pull retries interrupted local cleanup after the replacement manifest is committed", async t => {
+  const dir = await runDir(t);
+  const a = {...submission(1),idempotencyId:"edit-key"};
+  const blobs = versionedStore([a]);
+  t.mock.method(globalThis,"fetch",async () => emptyFeed());
+  await pull(dir,15,store,today);
+  await approveIn(dir,a);
+  const b = {...a,id:"sub-20261211-0000000e",revises:[a.id]};
+  blobs.set(keyPath(a),{item:b,etag:"v2"});
+  const blocked = path.join(dir,"drafts",a.id+".json");
+  const stale = path.join(dir,"reviews",a.id+".json");
+  await rm(blocked);
+  await mkdir(blocked);
+  await assert.rejects(pull(dir,15,store,today), /directory/i);
+  assert.ok((await json(dir,"candidates.json")).candidates.some(c => c.id === b.id));
+  assert.equal(await exists(stale),true);
+  await rm(blocked,{recursive:true});
+  await pull(dir,15,store,today);
+  assert.equal(await exists(stale),false);
+  assert.equal(await exists(path.join(dir,"candidates",b.id+".json")),true);
+  assert.equal(blobs.get(keyPath(a)).item.id,b.id);
+});
