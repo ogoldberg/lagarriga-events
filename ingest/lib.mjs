@@ -874,7 +874,7 @@ export function checkDraft(ev, cand, today) {
   for (const e of submission && Array.isArray(cand.revisedOnCalendar) ? cand.revisedOnCalendar : [])
     p.push(`an earlier version or copy of this submission (${e.source}) is already on the calendar on ${e.day}`);
 
-  // Start date and time follow the source, including a submitted midnight.
+  // Keep explicit midnight starts and respect the submitted end time on timed events.
   if (ev.allDay) {
     if (!DATE.test(ev.startTime) || !DATE.test(ev.endTime)) p.push("allDay events take startTime and endTime as YYYY-MM-DD");
   } else if (!DATETIME.test(ev.startTime) || !DATETIME.test(ev.endTime)) p.push("timed events take startTime and endTime as YYYY-MM-DDTHH:MM:00 (La Garriga time, no offset)");
