@@ -1018,3 +1018,25 @@ test("mixed-zone resumptions keep folded, pre-transition and floating rule slots
     for (const time of expected) assert.ok(actual.includes(time), time);
   }
 });
+
+test("a long mixed-zone cancellation does not consume the traversal limit", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const event = (...lines) => ["BEGIN:VEVENT", "UID:gap", ...lines, "END:VEVENT"];
+  const text = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test",
+    "BEGIN:VTIMEZONE", "TZID:Fixed/East", "BEGIN:STANDARD",
+    "DTSTART:19700101T000000", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0100", "END:STANDARD", "END:VTIMEZONE",
+    ...event("DTSTART:20261130T000000Z", "RRULE:FREQ=SECONDLY;COUNT=259203", "SUMMARY:Original"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE:20261130T000001Z", "STATUS:CANCELLED"),
+    ...event("RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Fixed/East:20261203T010000",
+      "DTSTART;TZID=Fixed/East:20261203T010000", "SUMMARY:Resumed"),
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const listing = parseIcs(text, new Date("2026-12-01T00:00Z")).map(row => row.start);
+  const venue = parseIcalFeed(text, {from: "2026-11-30", to: "2026-12-03"});
+  assert.deepEqual(listing, [
+    "2026-11-30T00:00:00.000Z", "2026-12-03T00:00:00.000Z",
+    "2026-12-03T00:00:01.000Z", "2026-12-03T00:00:02.000Z",
+  ]);
+  assert.equal(venue.length, 4);
+});

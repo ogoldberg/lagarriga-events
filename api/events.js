@@ -105,7 +105,7 @@ function offsetSeconds(instant, zone) {
 // Jump by whole wall-clock intervals in the series' own zone.
 // Keep the original DTSTART for exports, RDATEs and exception matching.
 // Calendar filters and multiple rules need the full iterator.
-function ruleIterator(component, master, lookback, fromMs, resumeAt) {
+function ruleIterator(component, master, lookback, fromMs, resumeAt, current) {
   let dtstart = master.startDate;
   const rules = component.getAllProperties("rrule");
   const rule = rules[0].getFirstValue();
@@ -123,10 +123,22 @@ function ruleIterator(component, master, lookback, fromMs, resumeAt) {
     // Wall-clock steps are independent of DST. Leave room for offset changes
     // between DTSTART and the window before filtering exact instants.
     const padding = dtstart.zone.tzid === "UTC" ? 0 : 86400;
-    // A cross-zone ID does not uniquely identify a wall-clock step in a
-    // repeated hour. Keep iterator order for these gaps, including floating IDs.
-    if (resumeAt && resumeAt.zone.tzid !== dtstart.zone.tzid) return undefined;
-    const seek = resumeAt ? resumeAt.subtractDate(dtstart).toSeconds() : elapsed - lookback - padding;
+    let seek = elapsed - lookback - padding;
+    if (resumeAt) {
+      seek = resumeAt.subtractDate(dtstart).toSeconds();
+      if (resumeAt.zone.tzid !== dtstart.zone.tzid) {
+        // Start no later than the earliest possible wall time in the series
+        // zone. Include zero for floating IDs and gaps in the feed's coverage.
+        // The iterator compares the remaining slots across folds and gaps.
+        const zone = dtstart.zone;
+        let earliest = Math.min(0, zone.utcOffset(resumeAt));
+        for (const change of zone.changes || []) {
+          earliest = Math.min(earliest, change.utcOffset, change.prevUtcOffset);
+        }
+        seek = resumeAt.toUnixTime() + earliest - (dtstart.toUnixTime() + dtstart.utcOffset());
+        if (seek <= current.subtractDate(dtstart).toSeconds()) return undefined;
+      }
+    }
     const skip = Math.floor(seek / interval);
     if (skip > 0) {
       if (rule.count && skip * slots >= rule.count) return null;
@@ -328,7 +340,7 @@ function* ruleDates(master, lookback, fromMs, gaps) {
       if (gaps.length && next.compare(gaps[0][0]) >= 0) {
         const [, resumeAt] = gaps.shift();
         if (next.compare(resumeAt) < 0) {
-          const resumed = ruleIterator(fresh(), master, lookback, fromMs, resumeAt);
+          const resumed = ruleIterator(fresh(), master, lookback, fromMs, resumeAt, next);
           if (resumed === null) return;
           if (resumed) {
             resumeBoundary = resumeAt;
