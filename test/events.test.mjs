@@ -488,7 +488,9 @@ test("a range override on an old minutely series remains active after seeking", 
   const input = rangeFeed("20260701T120000Z", "FREQ=MINUTELY", "20261129T120000Z", ":20261129T120000Z");
   const events = parseIcs(input, new Date("2026-12-01T00:00Z"), {maxPerSeries:1});
   assert.deepEqual(events.map(e => [e.title,e.start]), [["Moved","2026-11-30T00:00:00.000Z"]]);
-  assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"}).length, 1440);
+  const venue = parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"});
+  assert.equal(venue.length, 1440);
+  assert.ok(venue.every(item => item.title === "Moved"));
 });
 
 test("an all-day exclusion suppresses a timed additional date on that local day", () => {
@@ -581,7 +583,7 @@ END:VEVENT`]);
   assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"}).length, 24);
 });
 
-test("a location-only change preserves both UTC instants across the autumn clock change", () => {
+test("a location-only change preserves both UTC instants across the autumn clock change", async () => {
   const input = feed([`BEGIN:VEVENT
 UID:repeat
 DTSTART;TZID=Europe/Madrid:20261017T190000
@@ -602,6 +604,13 @@ END:VEVENT`]);
     ["New hall","2026-10-25T00:30:00.000Z","2026-10-25T00:45:00.000Z"],
     ["New hall","2026-10-25T01:30:00.000Z","2026-10-25T01:55:00.000Z"],
   ]);
+  const shifted = input.replace("20261017T190000\nDTEND;TZID=Europe/Madrid:20261017T191500\nLOCATION",
+    "20261017T191500\nDTEND;TZID=Europe/Madrid:20261017T193000\nLOCATION");
+  const changed = parseIcs(shifted, new Date("2026-10-25T00:00Z"));
+  assert.deepEqual(changed.map(e => e.start), ["2026-10-25T00:45:00.000Z","2026-10-25T01:45:00.000Z"]);
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const items = parseIcalFeed(shifted, {from:"2026-10-25", to:"2026-10-25"});
+  assert.deepEqual(items.map(i => i.dates[0].timeStart), ["02:45","02:45"]);
 });
 
 test("UTC extras on the following Madrid day do not end a floating venue series early", async () => {
@@ -629,4 +638,22 @@ END:VEVENT`]);
     const [{master, exceptions}] = feedGroups(comp);
     assert.equal([...occurrences(master, exceptions, () => false, Infinity)].length, 3);
   });
+});
+
+test("seeking decades of repeated slots counts all minutes within each hour", async () => {
+  const {parseIcalFeed} = await import("../ingest/lib.mjs");
+  const input = feed([`BEGIN:VEVENT
+UID:filtered
+DTSTART:20100101T100000Z
+RRULE:FREQ=HOURLY;BYMINUTE=0,30
+SUMMARY:Slot
+END:VEVENT`]);
+  const now = new Date("2026-12-01T00:00Z");
+  const events = parseIcs(input, now);
+  assert.equal(events.length, 60);
+  assert.equal(events[0].start, "2026-11-30T00:00:00.000Z");
+  assert.equal(parseIcalFeed(input, {from:"2026-12-01", to:"2026-12-01"}).length, 48);
+  const finite = input.replace("20100101T100000Z","20261129T000000Z").replace("BYMINUTE=0,30","BYMINUTE=0,30;COUNT=51");
+  assert.deepEqual(parseIcs(finite, now).map(e => e.start),
+    ["2026-11-30T00:00:00.000Z","2026-11-30T00:30:00.000Z","2026-11-30T01:00:00.000Z"]);
 });

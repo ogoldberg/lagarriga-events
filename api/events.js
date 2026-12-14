@@ -85,12 +85,12 @@ function ruleIterator(component, master, lookback, fromMs) {
   const rules = component.getAllProperties("rrule");
   const rule = rules[0].getFirstValue();
   const seconds = {HOURLY: 3600, MINUTELY: 60, SECONDLY: 1}[rule.freq];
-  // Explicit minute/second defaults do not change the phase or slot count.
+  // Minute/second lists repeat the same slots each interval. Only seek
+  // when DTSTART begins the pattern, so a finite COUNT remains exact.
   const fixed = Object.entries(rule.parts).every(([field, values]) =>
-    values.length === 1 && (
-      (field === "BYMINUTE" && rule.freq === "HOURLY" && values[0] === dtstart.minute) ||
-      (field === "BYSECOND" && rule.freq !== "SECONDLY" && values[0] === dtstart.second)
-    ));
+    (field === "BYMINUTE" && rule.freq === "HOURLY" && values[0] === dtstart.minute) ||
+    (field === "BYSECOND" && rule.freq !== "SECONDLY" && values[0] === dtstart.second));
+  const slots = (rule.parts.BYMINUTE?.length || 1) * (rule.parts.BYSECOND?.length || 1);
   if (seconds && Number.isFinite(fromMs) && dtstart.zone.tzid === "UTC" &&
       rules.length === 1 && fixed) {
     const interval = seconds * rule.interval;
@@ -98,9 +98,9 @@ function ruleIterator(component, master, lookback, fromMs) {
     // Include a slot starting before the window if its end is still visible.
     const skip = Math.floor((elapsed - lookback) / interval);
     if (skip > 0) {
-      if (rule.count && skip >= rule.count) return null;
+      if (rule.count && skip * slots >= rule.count) return null;
       if (rule.count) {
-        rule.count -= skip;
+        rule.count -= skip * slots;
         rules[0].setValue(rule);
       }
       dtstart = dtstart.clone();
@@ -202,14 +202,17 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     if (hasExcludedDays && excluded.has(local.toString().slice(0, 10))) continue;
     let slot;
     if (range?.startDate && range.recurrenceId.zone.tzid === range.startDate.zone.tzid &&
-        range.recurrenceId.compare(range.startDate) === 0) {
-      // A metadata-only edit must not round-trip an instant through an
-      // ambiguous local hour or erase a period's individual duration.
+        (range.recurrenceId.compare(range.startDate) === 0 || start.zone.tzid === "UTC")) {
+      // Apply a range shift directly to explicit UTC instants. Converting
+      // through wall time would collapse the repeated hour into one slot.
+      const shifted = start.clone();
+      shifted.addDuration(range.startDate.subtractDate(range.recurrenceId));
       const duration = range.duration;
-      const end = start.clone();
-      end.addDuration(duration);
+      const end = shifted.clone();
+      const periodEnd = periods.get(key);
       const sameDuration = duration.toSeconds() === master.duration.toSeconds();
-      slot = {item: range, start, end: (sameDuration && periods.get(key)) || end};
+      end.addDuration(sameDuration && periodEnd ? periodEnd.subtractDate(start) : duration);
+      slot = {item: range, start: shifted, end};
     } else {
       const detail = master.getOccurrenceDetails(range ? local : start);
       slot = {item: detail.item, start: detail.startDate,
