@@ -193,5 +193,160 @@
   "reason": "Already on the calendar: \"The Shepherds’ Play of Cardedeu — Els Pastorets (19 Dec)\" at Teatre Auditori Cardedeu, same day (source teatreauditoricardedeu.cat Pastorets page, linked from this page).",
   "title": "TEATRE: ELS PASTORETS. G.C. DE LA PARRÒQUIA DE SANTA MARIA DE CARDEDEU",
   "at": "2026-12-13"
+ },
+ "https://montseny.cat/actualitat/agenda/sessio-extraordinaria-del-ple.html|2026-12-17|11:30": {
+  "reason": "Extraordinary plenary session of the town council (Ple): a council meeting, not a public event to attend.",
+  "title": "Sessió extraordinària del Ple",
+  "at": "2026-12-15"
+ },
+ "https://cardedeu.cat/actualitat/agenda/tio-de-lassociacio-de-vens-de-poble-sec.html|2026-12-19|16:00": {
+  "reason": "Already on the calendar: \"Come and make the Tió of Poble Sec poop\" at Escola Les Aigües, Cardedeu, same day (source cardedeu.cat vine-a-fer-cagar-el-tio-del-poble-sec).",
+  "title": "TIÓ DE L'ASSOCIACIÓ DE VEÏNS DE POBLE SEC",
+  "at": "2026-12-15"
+ },
+ "agenda.cultura.gencat.cat#2026111200002|2026-12-19|17:00": {
+  "reason": "Already on the calendar: \"The Shepherds’ Play of Cardedeu — Els Pastorets (19 Dec)\" at Teatre Auditori Cardedeu, source teatreauditoricardedeu.cat.",
+  "title": "Els Pastorets de Cardedeu",
+  "at": "2026-12-15"
+ },
+ "lagarriga.cat#21559|2026-12-20|10:00": {
+  "reason": "Same event as 'Christmas at Home Market | Mercat Nadal a Casa' already on the calendar at Espai Cultural Can Luna, La Garriga (source lagarriga.cat/actualitat/agenda/21489-nadal-a-casa); the page also could not be fetched.",
+  "title": "Nadal a casa",
+  "at": "2026-12-15"
+ },
+ "https://llicamunt.cat/actualitat/agenda/taller-familiar-enginy-i-creativitat-per-construir-un-automat-de-nadal.html|2026-12-20|10:00": {
+  "reason": "Registration by phone was required before 13 December and that deadline has passed, so the workshop is closed to new participants.",
+  "title": "Taller familiar \"Enginy i creativitat per construir un autòmat de Nadal!\"",
+  "at": "2026-12-15"
+ },
+ "cardedeu.cat#14770|2026-12-20|11:00": {
+  "reason": "Already on the calendar: 'Els Pastorets de Cardedeu (20 de desembre, matí)' at Teatre Auditori Cardedeu (source teatreauditoricardedeu.cat). Same show, same place; the 17:00 session is also listed.",
+  "title": "TEATRE: ELS PASTORETS. G.C. DE LA PARRÒQUIA DE SANTA MARIA DE CARDEDEU",
+  "at": "2026-12-15"
+ },
+ "agenda.cultura.gencat.cat#2026111200002|2026-12-20|11:00": {
+  "reason": "Already on the calendar: 'Els Pastorets de Cardedeu (20 de desembre, matí)' at Teatre Auditori Cardedeu (source teatreauditoricardedeu.cat). Same show and place; the 17:00 session is also listed.",
+  "title": "Els Pastorets de Cardedeu",
+  "at": "2026-12-15"
+ },
+ "agenda.cultura.gencat.cat#2026111200002|2026-12-20|17:00": {
+  "reason": "Already on the calendar: Els Pastorets de Cardedeu (20 Dec, afternoon) at Teatre Auditori Cardedeu, source teatreauditoricardedeu.cat.",
+  "title": "Els Pastorets de Cardedeu",
+  "at": "2026-12-15"
+ },
+ "lagarriga.cat#21664|2026-12-20|18:00": {
+  "reason": "Already on the calendar: Christmas Concert - Kantikune, Església de La Doma, La Garriga, same day (feed: church of La Doma, organised by KantiKune).",
+  "title": "Concert de Nadal",
+  "at": "2026-12-15"
+ },
+ "https://ametlla.cat/actualitat/agenda/concert-de-nadal-miqui-puig-.html|2026-12-20|19:00": {
+  "reason": "Already on the calendar: 'Miqui Puig — Los Sencillos: Colección de Favoritas (1999)' at La Sala, same day (the Christmas concert performing that album).",
+  "title": "Concert de Nadal Miqui Puig",
+  "at": "2026-12-15"
+ },
+ "agenda.cultura.gencat.cat#2026111600028|2026-12-20|19:00": {
+  "reason": "Already on the calendar: Miqui Puig at La Sala – Espai Cultural, L'Ametlla del Vallès, 20 Dec 19:00 ('Miqui Puig — Los Sencillos: Colección de Favoritas (1999)'); same artist, venue and slot as the town-hall listing.",
+  "title": "Miqui Puig",
+  "at": "2026-12-15"
+ },
+ "ser.cat#21890|2026-12-21": {
+  "reason": "Page only says 'Hivern' (winter) with a date; no event, time or place.",
+  "title": "Hivern",
+  "at": "2026-12-15"
+ },
+ "figaro-montmany.cat#5120|2026-12-21|13:15": {
+  "reason": "Mobile bank service visit (CaixaBank van) in a square; a commercial service, not a public event.",
+  "title": "Banca mòbil de la Generalitat - Caixabank",
+  "at": "2026-12-15"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/parc-de-jocs-magic-de-nadal.html|2026-12-21|17:00": {
+  "reason": "Same event already on the calendar: 'Christmas Play Park | Parc de Jocs de Nadal' at Plaça de l'Església, La Garriga, same day (source lagarriga.cat/actualitat/noticies/vine-a-jugar-al-parc-de-jocs-de-nadal).",
+  "title": "Parc de jocs màgic de Nadal",
+  "at": "2026-12-15"
+ },
+ "https://cardedeu.cat/actualitat/agenda/musica-tatati-verdcel.html|2026-12-21|17:30": {
+  "reason": "Same event already on the calendar: 'Tatatí — VerdCel' at Teatre Auditori Cardedeu, 21 Dec 17:30 (source teatreauditoricardedeu.cat).",
+  "title": "MÚSICA: TATATÍ - VERDCEL",
+  "at": "2026-12-15"
+ },
+ "agenda.cultura.gencat.cat#2026110200032|2026-12-21|17:30": {
+  "reason": "Same show, place and time (Tatatí, VerdCel, Teatre Auditori Cardedeu, 21 Dec 17:30) is already on the calendar from teatreauditoricardedeu.cat.",
+  "title": "Tatatí",
+  "at": "2026-12-15"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/llegir-el-teatre-amic-invisible-literari.html|2026-12-21|20:00": {
+  "reason": "Already on the calendar: 'Literary Secret Santa — Reading Theatre group' at Biblioteca Núria Albó, La Garriga, same day (source lagarriga.cat/actualitat/agenda/llegir-el-teatre-amic-invisible-literari).",
+  "title": "Llegir el Teatre: Amic invisible literari",
+  "at": "2026-12-15"
+ },
+ "https://ser.cat/actualitat/agenda/votacions-del-concurs-illuminem-santa-eulalia.html|2026-12-22": {
+  "reason": "Public voting period of a decoration contest (online/app voting, 22 Dec to 8 Jan), not an event someone can attend.",
+  "title": "Votacions del concurs \"Il·luminem Santa Eulàlia\"",
+  "at": "2026-12-15"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/parc-de-jocs-magic-de-nadal-.html|2026-12-22|17:00": {
+  "reason": "Same event already on the calendar: 'Christmas Play Park | Parc de Jocs de Nadal' at Plaça de l'Església, La Garriga, same day (source lagarriga.cat vine-a-jugar-al-parc-de-jocs-de-nadal).",
+  "title": "Parc de jocs màgic de Nadal",
+  "at": "2026-12-15"
+ },
+ "https://cardedeu.cat/actualitat/agenda/musica-nadales-amb-iban-beltran-carles-pedragosa-i-josep-pedrals.html|2026-12-22|19:30": {
+  "reason": "Already on the calendar: \"Nadales — Christmas songs with Iban Beltran, Carles Pedragosa & Josep Pedrals\", Teatre Auditori Cardedeu, source is the theatre page for the same show, same day and venue.",
+  "title": "MÚSICA: NADALES amb Iban Beltran, Carles Pedragosa i Josep Pedrals",
+  "at": "2026-12-15"
+ },
+ "lagarriga.cat#21575|2026-12-23|17:00": {
+  "reason": "Same event as \"Christmas Play Park | Parc de Jocs de Nadal\" already on the calendar at Plaça de l'Església, La Garriga (source lagarriga.cat/actualitat/noticies/vine-a-jugar-al-parc-de-jocs-de-nadal).",
+  "title": "Parc de jocs màgic de Nadal",
+  "at": "2026-12-15"
+ },
+ "https://llicamunt.cat/actualitat/agenda/cinema-de-nadal-aquella-navidad-exhaurit.html|2026-12-23|17:00": {
+  "reason": "Sold out (EXHAURIT) per the page title; places are full, so not listed.",
+  "title": "Cinema de Nadal - \"Aquella Navidad\" - EXHAURIT",
+  "at": "2026-12-15"
+ },
+ "lagarriga.cat#20396|2026-12-23|19:00": {
+  "reason": "Municipal council plenary session (Ple municipal), not an event to add; page also unreadable.",
+  "title": "Ple municipal",
+  "at": "2026-12-15"
+ },
+ "lesfranqueses.cat#20310|2026-12-23|19:00": {
+  "reason": "Municipal council plenary session (Ple municipal), a meeting rather than a public event to add.",
+  "title": "Ple municipal",
+  "at": "2026-12-15"
+ },
+ "ser.cat#21891|2026-12-24": {
+  "reason": "Library closure notice, not a public event.",
+  "title": "Biblioteca tancada",
+  "at": "2026-12-15"
+ },
+ "https://ser.cat/actualitat/agenda/ajuntament-tancat.html|2026-12-24": {
+  "reason": "Town hall closure notice, not a public event.",
+  "title": "Ajuntament tancat",
+  "at": "2026-12-15"
+ },
+ "ser.cat#23749|2026-12-24|08:00": {
+  "reason": "Special opening hours of a civic centre, not an event.",
+  "title": "Horari especial La Fàbrica",
+  "at": "2026-12-15"
+ },
+ "ser.cat#21893|2026-12-25": {
+  "reason": "Christmas Day closure notice for the town hall, La Fàbrica and the library; not a public event.",
+  "title": "Nadal",
+  "at": "2026-12-15"
+ },
+ "agenda.cultura.gencat.cat#2026111800036|2026-12-25|19:00": {
+  "reason": "Same event and place as 'Els Pastorets' at Teatre de la Garriga already on the calendar (source https://lagarriga.cat/actualitat/agenda/21260-els-pastorets-de-la-garriga).",
+  "title": "Els Pastorets de la Garriga",
+  "at": "2026-12-15"
+ },
+ "ser.cat#21895|2026-12-26": {
+  "reason": "Public holiday (Sant Esteve) entry with only closure notices for the library and La Fàbrica; not an event.",
+  "title": "Sant Esteve",
+  "at": "2026-12-15"
+ },
+ "ser.cat#23703|2026-12-26|08:00": {
+  "reason": "Notice that there is no weekly market; not an event.",
+  "title": "No hi ha mercat setmanal",
+  "at": "2026-12-15"
  }
 }
