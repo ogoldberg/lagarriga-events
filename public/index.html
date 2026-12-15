@@ -278,10 +278,12 @@ const townOf = location => {
   while (parts.length > 1 && /^(\d{5}|barcelona|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/.test(parts.at(-1))) {
     if (parts.pop() === "barcelona") barcelona = true;
   }
-  // Before a possible province, require a municipality field (with optional postcode).
+  const part = parts.at(-1) || "";
+  const fields = part.split(/\b\d{5}\b/);
+  const municipality = fields.length > 1 && fields.at(-1).trim();
+  // Without a municipality after a postcode, require an exact match before a possible province.
   // A street such as "Carrer de Granollers 12, Barcelona" is in the city.
-  const part = (parts.at(-1) || "").replace(/^\d{5}\s+/, "");
-  if (barcelona) {
+  if (barcelona && !municipality) {
     const entry = TOWNS.find(t => fold(t.split(":")[0]) === part);
     return entry ? entry.split(":").at(-1) : "Barcelona";
   }
@@ -298,7 +300,7 @@ const townOf = location => {
     }
     return town;
   };
-  return match(part);
+  return match(municipality || part);
 };
 // Titles: "English | Català | Español" (v2) or older "English | Català"
 const titlesOf = t => { const p = String(t||"").split(" | ").map(x => x.trim()).filter(Boolean); if (!p.length) return {en:"",ca:"",es:""}; return p.length >= 3 ? {en:p[0],ca:p[1],es:p[2]} : p.length === 2 ? {en:p[0],ca:p[1],es:p[0]} : {en:p[0],ca:p[0],es:p[0]}; };

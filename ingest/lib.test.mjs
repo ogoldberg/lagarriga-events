@@ -1030,6 +1030,25 @@ test("townIn picks the town a listing's location ends with, by alias and without
   assert.equal(townIn("", towns), null);
 });
 
+for (const [location, town] of [
+  ["Carrer de Granollers 12 08100 Mollet del Vallès", "Granollers"],
+  ["Carrer de la Garriga 5 08001 Barcelona", "La Garriga"],
+]) {
+  test(`townIn ignores the street name before the postcode in ${location}`, async () => {
+    const { townIn } = await import("./lib.mjs");
+    assert.equal(townIn(location, [town]), null);
+  });
+}
+
+test("townIn reads the municipality after the last postcode when present", async () => {
+  const { townIn } = await import("./lib.mjs");
+  const towns = ["La Garriga", "Granollers"];
+  assert.equal(townIn("Carrer Major 3 08530 La Garriga", towns), "La Garriga");
+  assert.equal(townIn("Plaça de l'Església 08100 Granollers", towns), "Granollers");
+  assert.equal(townIn("Sala, 08400 Granollers 08100 Mollet del Vallès, Barcelona, Spain", towns), null);
+  assert.equal(townIn("La Garriga 08530", towns), "La Garriga");
+});
+
 test("rssTextDate reads a Catalan date and the time written after it", async () => {
   const { rssTextDate } = await import("./lib.mjs");
   assert.deepEqual(rssTextDate("JAZZ\n11 de desembre de 2026 | 20.00h | Casino de Granollers Club de Ritme"),
