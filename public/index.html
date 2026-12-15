@@ -321,8 +321,11 @@ const noon = k => new Date(k+"T12:00:00Z");
 const loc = () => ({en:"en-GB",ca:"ca-ES",es:"es-ES"})[lang];
 const fmt = (d,o) => new Intl.DateTimeFormat(loc(),{timeZone:TZ,...o}).format(d);
 const hm = d => fmt(d,{hour:"2-digit",minute:"2-digit",hour12:false});
-// Read the municipality at the end of the address, as ingest/lib.mjs does.
-// Barcelona can be either a city or a province after a more specific town.
+// Read the town from the last field of the address, after dropping trailing
+// postcodes, provinces and country names. A municipality written after a postcode
+// wins; otherwise the last known town name anywhere in that field counts, so
+// "Ajuntament d'Abrera" is Abrera. Barcelona can be either a city or a province
+// after a more specific town.
 const townOf = location => {
   const parts = fold(location).split(",").map(s => s.trim().replace(/\s*\((?:provincia de )?barcelona\)[.;]*$/, "").replace(/[.;)]+$/, "")).filter(Boolean);
   let barcelona = false;
@@ -335,7 +338,8 @@ const townOf = location => {
   // Without a municipality after a postcode, require an exact match before a possible province.
   // A street such as "Carrer de Granollers 12, Barcelona" is in the city.
   if (barcelona && !municipality) {
-    const entry = TOWNS.find(t => fold(t.split(":")[0]) === part);
+    const name = part.replace(/\s*\b\d{5}$/, "");
+    const entry = TOWNS.find(t => fold(t.split(":")[0]) === name);
     return entry ? entry.split(":").at(-1) : "Barcelona";
   }
   const match = part => {

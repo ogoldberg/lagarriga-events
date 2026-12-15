@@ -1049,21 +1049,24 @@ test("may-send reads the lease and the ledger with a single fetch, and refuses w
   }
 });
 
-test("same title and time in another town survives a previous run's receipt", async () => {
+test("same title and time in another town survives a previous run's receipt unless it repeats the recorded source", async () => {
   const first = event();
   const url = "https://example.org/another-show";
-  const second = {...first, location:"Teatre, Granollers", description:first.description.replaceAll(URL_,url)};
+  const elsewhere = {...first, location:"Teatre, Granollers"};
+  const newSource = {...elsewhere, description:first.description.replaceAll(URL_,url)};
   const root = await mkdtemp(path.join(tmpdir(), "gate-test-"));
   try {
     const earlier = await runDir({a:approvedCase(first)},root,"first");
     const [sent] = publishList(earlier);
     execFileSync("node", [GATE, "record", earlier, "a", "created-a", sent.fingerprint]);
-    const later = await runDir({b:{...approvedCase(second),url}},root,"second");
+    // b (sorted first) repeats the source and start already recorded for a; c has a source of its own.
+    // b must be held by the source and start check, not by c, so it runs before c is accepted.
+    const later = await runDir({b:approvedCase(elsewhere), c:{...approvedCase(newSource),url}},root,"second");
     const file = path.join(later,"candidates.json");
     const input = JSON.parse(await readFile(file,"utf8"));
-    input.candidates[0].town = "Granollers";
+    for (const c of input.candidates) c.town = "Granollers";
     await writeFile(file,JSON.stringify(input));
     await carry(earlier,later);
-    assert.deepEqual(publishList(later).map(e => e.id), ["b"]);
+    assert.deepEqual(publishList(later).map(e => e.id), ["c"]);
   } finally { await rm(root,{recursive:true,force:true}); }
 });
