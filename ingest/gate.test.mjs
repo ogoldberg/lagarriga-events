@@ -29,8 +29,9 @@ async function runDir(cases, root, name = "run") {
   const dir = path.join(root ?? await mkdtemp(path.join(tmpdir(), "gate-test-")), name);
   await mkdir(path.join(dir, "drafts"), { recursive: true });
   await mkdir(path.join(dir, "reviews"));
-  // A case's url and date, when given, are its candidate's source page and date (default URL_ and cand's).
-  const candidates = Object.entries(cases).map(([id, c]) => ({ ...cand(id), ...c.url ? { url: c.url } : {}, ...c.date ? { date: c.date } : {} }));
+  // A case's url, date and town, when given, are its candidate's source page, date and town (default URL_ and cand's).
+  const candidates = Object.entries(cases).map(([id, c]) => ({ ...cand(id), ...c.url ? { url: c.url } : {}, ...c.date ? { date: c.date } : {},
+    ...c.town ? { town: c.town } : {} }));
   await writeFile(path.join(dir, "candidates.json"), JSON.stringify({ report: { today: TODAY }, candidates }));
   for (const [id, { draft, review }] of Object.entries(cases)) {
     if (draft) await writeFile(path.join(dir, "drafts", `${id}.json`), JSON.stringify({ id, decision: "add", event: draft }));
@@ -353,7 +354,7 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
     const recorded = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"))["a-first"];
     assert.equal(recorded.eventId, "created");
     assert.equal(recorded.fingerprint, draftFingerprint(sent));
-    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime });
+    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime, location: sent.location, town: "L'Ametlla del Vallès" });
   } finally {
     await rm(path.dirname(dir), { recursive: true, force: true });
   }
@@ -925,6 +926,8 @@ test("a recorded create stays on the shared ledger as a receipt, so the next run
     assert.equal(receipt.source, URL_);
     assert.equal(receipt.startTime, ok.startTime);
     assert.equal(receipt.summary, ok.summary);
+    assert.equal(receipt.location, ok.location);
+    assert.equal(receipt.town, "L'Ametlla del Vallès");
     assert.ok(Date.now() - Date.parse(receipt.createdAt) < 60e3, receipt.createdAt);
     // A receipt is not an unresolved create: nothing blocks the list, and nothing is listed.
     assert.deepEqual(JSON.parse(gate("unresolved", b).stdout), []);
@@ -1044,6 +1047,63 @@ test("may-send reads the lease and the ledger with a single fetch, and refuses w
     assert.match(refused.stderr, /cannot read the saved ledger/);
     assert.match(refused.stderr, /do not send/);
     assert.equal(gate("may-send", a, "x", entry.fingerprint).status, 0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a receipt from before towns were kept still holds a same-titled event in another town", async () => {
+  const ok = event();
+  const otherUrl = "https://www.lesfranqueses.cat/agenda/varietats-photocall.html";
+  const elsewhere = { ...ok, summary: "Variety Show: Photocall | Espectacle de varietats photocall | Espectáculo de variedades: photocall",
+    location: "Plaça de l'Espolsada, 08520 Les Franqueses del Vallès", description: ok.description.replaceAll(URL_, otherUrl) };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const dir = await runDir({ a: approved(ok) });
+  const root = path.dirname(dir);
+  try {
+    publishList(dir);
+    execFileSync("node", [GATE, "record", dir, "a", "cal-a", draftFingerprint(ok)], { encoding: "utf8" });
+    const later = await runDir({ b: { ...approved(elsewhere), url: otherUrl, town: "Les Franqueses del Vallès" } }, root, "later");
+    const ledger = await ledgerOf(dir);
+    // Strip what older runs never wrote.
+    for (const k of Object.keys(ledger)) { delete ledger[k].town; delete ledger[k].location; }
+    await writeFile(path.join(later, "issued.json"), JSON.stringify(ledger));
+    const result = spawnSync("node", [GATE, "publish-list", later], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), []);
+    assert.match(result.stderr, /b: duplicates run\/a/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a same-day event in another town is not held as a duplicate of a recorded one, in this run or a later one", async () => {
+  const ok = event();
+  // Same day and time; the Catalan title contains the recorded one, but the place is another town.
+  const otherUrl = "https://www.lesfranqueses.cat/agenda/varietats-photocall.html";
+  const elsewhere = { ...ok, summary: "Variety Show: Photocall | Espectacle de varietats photocall | Espectáculo de variedades: photocall",
+    location: "Plaça de l'Espolsada, 08520 Les Franqueses del Vallès", description: ok.description.replaceAll(URL_, otherUrl) };
+  const sameTown = { ...elsewhere, location: "L'Ametlla del Vallès" };
+  const approved = draft => ({ draft, review: { verdict: "APPROVE", fingerprint: draftFingerprint(draft) } });
+  const franqueses = { url: otherUrl, town: "Les Franqueses del Vallès" };
+  const dir = await runDir({ a: approved(ok), b: { ...approved(elsewhere), ...franqueses } });
+  const root = path.dirname(dir);
+  try {
+    assert.deepEqual(publishList(dir).map(o => o.id), ["a", "b"]);
+    execFileSync("node", [GATE, "record", dir, "a", "cal-a", draftFingerprint(ok)], { encoding: "utf8" });
+    execFileSync("node", [GATE, "record", dir, "b", "cal-b", draftFingerprint(elsewhere)], { encoding: "utf8" });
+    const published = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"));
+    assert.equal(published.a.event.location, ok.location);
+    assert.equal(published.b.event.town, "Les Franqueses del Vallès");
+    // A later run sees only the receipt for a: a different-town copy is listed, a same-town copy is held.
+    const later = await runDir({ c: { ...approved(elsewhere), ...franqueses }, d: { ...approved(sameTown), url: otherUrl } }, root, "later");
+    const ledger = await ledgerOf(dir);
+    for (const k of Object.keys(ledger)) if (ledger[k].id === "b") delete ledger[k];
+    await writeFile(path.join(later, "issued.json"), JSON.stringify(ledger));
+    const result = spawnSync("node", [GATE, "publish-list", later], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(o => o.id), ["c"]);
+    assert.match(result.stderr, /d: duplicates run\/a/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
