@@ -321,7 +321,42 @@ const noon = k => new Date(k+"T12:00:00Z");
 const loc = () => ({en:"en-GB",ca:"ca-ES",es:"es-ES"})[lang];
 const fmt = (d,o) => new Intl.DateTimeFormat(loc(),{timeZone:TZ,...o}).format(d);
 const hm = d => fmt(d,{hour:"2-digit",minute:"2-digit",hour12:false});
-const townOf = l => { const f = fold(l); for (const t of TOWNS) { const [m,n] = t.split(":"); if (f.includes(fold(m))) return n || m; } return ""; };
+// Read the town from the last field of the address, after dropping trailing
+// postcodes, provinces and country names. A municipality written after a postcode
+// wins; otherwise the last known town name anywhere in that field counts, so
+// "Ajuntament d'Abrera" is Abrera. Barcelona can be either a city or a province
+// after a more specific town.
+const townOf = location => {
+  const parts = fold(location).split(",").map(s => s.trim().replace(/\s*\((?:provincia de )?barcelona\)[.;]*$/, "").replace(/[.;)]+$/, "")).filter(Boolean);
+  let barcelona = false;
+  while (parts.length > 1 && /^(\d{5}|barcelona|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/.test(parts.at(-1))) {
+    if (parts.pop() === "barcelona") barcelona = true;
+  }
+  const part = parts.at(-1) || "";
+  const fields = part.split(/\b\d{5}\b/);
+  const municipality = fields.length > 1 && fields.at(-1).trim();
+  // Without a municipality after a postcode, require an exact match before a possible province.
+  // A street such as "Carrer de Granollers 12, Barcelona" is in the city.
+  if (barcelona && !municipality) {
+    const name = part.replace(/\s*\b\d{5}$/, "");
+    const entry = TOWNS.find(t => fold(t.split(":")[0]) === name);
+    return entry ? entry.split(":").at(-1) : "Barcelona";
+  }
+  const match = part => {
+    let last = -1, town = "";
+    for (const entry of TOWNS) {
+      const [alias, name = alias] = entry.split(":");
+      const key = fold(alias);
+      for (let i = part.indexOf(key); i !== -1; i = part.indexOf(key, i + 1)) {
+        if (i <= last || /[a-z0-9]/.test(part[i-1] || "") || /[a-z0-9]/.test(part[i+key.length] || "")) continue;
+        last = i;
+        town = name;
+      }
+    }
+    return town;
+  };
+  return match(municipality || part);
+};
 // Titles: "English | Català | Español" (v2) or older "English | Català"
 const titlesOf = t => { const p = String(t||"").split(" | ").map(x => x.trim()).filter(Boolean); if (!p.length) return {en:"",ca:"",es:""}; return p.length >= 3 ? {en:p[0],ca:p[1],es:p[2]} : p.length === 2 ? {en:p[0],ca:p[1],es:p[0]} : {en:p[0],ca:p[0],es:p[0]}; };
 const ttl = e => e.titles[lang] || e.titles.en;

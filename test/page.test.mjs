@@ -182,6 +182,30 @@ test("the submission dialog keeps input and id on retries, then resets them afte
   assert.deepEqual(sentIds, ["idempotency-id-1", "idempotency-id-1", "idempotency-id-1", "idempotency-id-2"]);
 });
 
+test("town filters put the municipality ahead of a street name, province or partial word", () => {
+  const townOf = vm.runInNewContext(code + ";townOf", {navigator:{language:"ca"}, URLSearchParams});
+  assert.equal(townOf("Carrer de la Garriga 7, 08400 Granollers, Barcelona, Spain"), "Granollers");
+  assert.equal(townOf("Centre, Corró d’Avall"), "Les Franqueses del Vallès");
+  assert.equal(townOf("Carrer de Granollers, Mollet del Vallès"), "");
+  assert.equal(townOf("Carrer de Granollers 12 08100 Mollet del Vallès"), "");
+  assert.equal(townOf("Carrer de la Garriga 5 08001 Barcelona"), "Barcelona");
+  assert.equal(townOf("Carrer Major 3 08530 La Garriga, Barcelona, Spain"), "La Garriga");
+  assert.equal(townOf("Carrer de Granollers 12 08100 Mollet del Vallès, Barcelona"), "");
+  assert.equal(townOf("La Garriga 08530"), "La Garriga");
+  assert.equal(townOf("Teatre, 08400 Granollers (Barcelona)"), "Granollers");
+  assert.equal(townOf("Teatre, La Garriga (Barcelona)"), "La Garriga");
+  assert.equal(townOf("Carrer de la Garriga 7, Barcelona"), "Barcelona");
+  assert.equal(townOf("Carrer de Granollers 12, Barcelona, Spain"), "Barcelona");
+  assert.equal(townOf("Ajuntament d'Abrera"), "Abrera");
+  assert.equal(townOf("Granollersa"), "");
+  assert.equal(townOf("Teatre, Barcelona"), "Barcelona");
+  assert.equal(townOf("Teatre, Granollers, Vallès Oriental, Barcelona, Spain"), "Granollers");
+  assert.equal(townOf("Teatre, La Garriga, 08530, Barcelona, Spain"), "La Garriga");
+  assert.equal(townOf("Granollers - Granollersa"), "Granollers");
+  assert.equal(townOf("Teatre, La Garriga 08530, Barcelona, Spain"), "La Garriga");
+  assert.equal(townOf("Teatre, 08530 La Garriga, Barcelona, Spain"), "La Garriga");
+});
+
 // The owner's analytics switch (?me=1 / ?me=0), run from the page's own head script.
 const optOut = (() => {
   const start = html.indexOf('const key = "lge.analytics-off"');

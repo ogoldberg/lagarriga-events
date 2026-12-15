@@ -1093,6 +1093,25 @@ test("townIn picks the town a listing's location ends with, by alias and without
   assert.equal(townIn("", towns), null);
 });
 
+for (const [location, town] of [
+  ["Carrer de Granollers 12 08100 Mollet del Vallès", "Granollers"],
+  ["Carrer de la Garriga 5 08001 Barcelona", "La Garriga"],
+]) {
+  test(`townIn ignores the street name before the postcode in ${location}`, async () => {
+    const { townIn } = await import("./lib.mjs");
+    assert.equal(townIn(location, [town]), null);
+  });
+}
+
+test("townIn reads the municipality after the last postcode when present", async () => {
+  const { townIn } = await import("./lib.mjs");
+  const towns = ["La Garriga", "Granollers"];
+  assert.equal(townIn("Carrer Major 3 08530 La Garriga", towns), "La Garriga");
+  assert.equal(townIn("Plaça de l'Església 08100 Granollers", towns), "Granollers");
+  assert.equal(townIn("Sala, 08400 Granollers 08100 Mollet del Vallès, Barcelona, Spain", towns), null);
+  assert.equal(townIn("La Garriga 08530", towns), "La Garriga");
+});
+
 test("rssTextDate reads a Catalan date and the time written after it", async () => {
   const { rssTextDate } = await import("./lib.mjs");
   assert.deepEqual(rssTextDate("JAZZ\n11 de desembre de 2026 | 20.00h | Casino de Granollers Club de Ritme"),
@@ -1155,4 +1174,21 @@ test("parseIcalFeed resolves description links against the feed's own site", asy
   const [it] = parseIcalFeed(feed, { from: "2026-12-13", to: "2027-01-27", baseUrl: "https://www.bcnswing.org/organitzador/x/?ical=1" });
   assert.equal(it.location, "Casino la Garriga, Passeig 99, La Garriga");
   assert.match(it.feedText, /https:\/\/www\.bcnswing\.org\/info/);
+});
+
+test("an off-town Unbrowser row cannot hide the later valid copy", async () => {
+  const event = {title:"Jam", url:"/e/jam", dateStart:"2026-12-27"};
+  const items = await readUnbrowser(async () => extracted([event,{...event,location:"Casino, La Garriga"}]),
+    {town:"Regional", url:"https://agenda.el9nou.cat/valles-oriental", maxPages:1, towns:["La Garriga"]}, unbrowserWindow);
+  assert.deepEqual(items.map(i => i.town), ["La Garriga"]);
+  assert.equal(items.dropped.offTown, 1);
+});
+
+test("Gencat treats an identical venue name at two addresses or in two towns as multi-venue", async () => {
+  const {readGencat} = await import("./lib.mjs");
+  const rows = [gencatRow("1"), gencatRow("1",{municipi:gencatSource.comarca+"/la-garriga"}),
+    gencatRow("2"),gencatRow("2",{adre_a:"Carrer Major, 4"})];
+  const items = await readGencat(async () => JSON.stringify(rows), gencatSource, gencatWindow);
+  assert.equal(items.length, 0);
+  assert.equal(items.dropped.multiVenue, 2);
 });
