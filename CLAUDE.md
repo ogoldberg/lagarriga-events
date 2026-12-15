@@ -60,4 +60,5 @@ adds town-hall events and approved visitor submissions to that calendar.
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.
 - localStorage prefix `lge.` and event UID suffix `@lagarriga-events` (changing them resets visitor settings / duplicates added events).
 - Analytics: PostHog, cookieless.
+  `?me=1` turns analytics off on that device (localStorage `lge.analytics-off`), `?me=0` turns it back on.
 - Commits on main need `[allow-commit-on-main: <reason>]` (loopkit guard); otherwise work on a branch.
