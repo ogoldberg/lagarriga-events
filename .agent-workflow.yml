@@ -1,0 +1,10 @@
+# Loopkit settings for this repository (see CLAUDE.md for the review and deploy rules).
+task_source:
+  backend: manual
+autonomy: high
+routing:
+  implementer:
+    default: codex-cli
+  workers:
+    allowed_runners: [codex-cloud, codex-cli, claude]
+    codex_cloud_env: 6b1c7233759c8191bbc1e21099bb2c22
