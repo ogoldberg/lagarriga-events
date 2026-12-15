@@ -72,3 +72,52 @@ the ingester design.
 - **Event text** follows `FORMAT.md`: title `English | Català | Español`, and the `[meta] source:`
   line is the dedupe key. A new source's town must be added to `TOWNS` in `public/index.html`.
 - **No secrets** in the repo, in PRs or in this file. Never edit `.env`.
+
+## Owner briefs (2026-12-15), to build in this order
+
+### 1. Say the event's own language when the source states it
+Oren: "Whenever we know the language of the event itself we should make sure to specify."
+- `FORMAT.md`: when the source says what language the event is held in (play, talk, film, storytime,
+  guided tour), every language block says it in one short sentence: "In Catalan." / "En català." /
+  "En catalán."; "Original version with Spanish subtitles." / "Versió original subtitulada en
+  castellà." / "Versión original subtitulada en castellano."; "Bilingual Catalan-Spanish." Omit it
+  when unknown; never write "language not published".
+- `ingest/DRAFTER.md`: "known" means the source says it ("en català", "en castellà", "VOSE", "VO",
+  "versió original", "bilingüe", "in English") or the title does ("Hora del conte en anglès"). The
+  page being in Catalan is NOT evidence; almost every source is. No language line for events without
+  spoken content (markets, exhibitions, instrumental concerts). Applies to visitor submissions too.
+- `ingest/REVIEWER.md`: the reviewer checks a stated language against the source text. It flags a
+  language claim the source doesn't support, and flags a draft that omits a language the source
+  clearly states.
+- Optional, `checkDraft`: if a language sentence is present, all three blocks have one.
+
+### 2. Daily repair pass for off-format calendar events (applies automatically)
+Events reach the calendar by several routes (by hand, other sessions), so not all follow `FORMAT.md`.
+Audit of the live feed on 2026-12-15: 282 events/series; 11 have no `[meta] source:` (Can Canturri
+ceramics classes, Espai Jove Can Luna events, an open mic), so the ingester can add them again; 12
+have missing or misplaced `[links]`/`[meta]` blocks; 42 have no `added:`. Oren decided that repairs
+apply automatically, like new events, with no per-run approval.
+1. **Find:** a new `ingest/repair.mjs` reads the calendar over the site's window and runs
+   `checkEvent()`: the structural rules of `checkDraft` without the candidate-specific parts (three
+   title parts, block order, link keys, one source line, `added:`, no emoji/HTML, location ending in
+   a town known to `TOWNS`). Factor it out of `checkDraft` so both share one rule set. It writes the
+   failing events and their current text to `RUN/repairs/`.
+2. **Back up first:** save each event's original summary, location and description (with event id
+   and series id) to the run folder and to `claude/ingest-state` (e.g. `repairs/<date>.json`) before
+   any update, so every repair can be undone.
+3. **Rewrite:** a repairer sub-agent (new `ingest/REPAIRER.md`) puts each event into the format.
+   It keeps the existing facts and invents nothing. It translates missing language parts, moves a
+   link found in the text to `[links]`, and sets `source:` to that link, or to `calendar:<eventId>`
+   when there is none. It keeps an existing source, sets `added:` to the run date and applies brief 1
+   when the original states the language. It keeps start/end/all-day and recurrence unchanged.
+4. **Review and gate:** a fresh reviewer compares each repair with the original text (same
+   fingerprint scheme as drafts: `reviews/repair-<id>.json`). A new `gate.mjs repair-list` emits
+   only repairs that pass `checkEvent` and whose approved fingerprint still matches. RUN.md updates
+   them with the Calendar connector's update_event (the series master for a repeating event, once).
+   An event whose text changed since it was read is left for the next run.
+5. **Report:** the run summary lists each repaired event (old title -> new title) and anything the
+   reviewer refused.
+6. **Tests:** unit tests for `checkEvent`, the repair gate and the backup file. Run it against the
+   real calendar (`node ingest/repair.mjs` with no updates) and confirm it finds the 11 + 12 series
+   above.
+The first live run fixes those series. The M5 session reviews the PR.
