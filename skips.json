@@ -348,5 +348,125 @@
   "reason": "Notice that there is no weekly market; not an event.",
   "title": "No hi ha mercat setmanal",
   "at": "2026-12-15"
+ },
+ "https://santantonidevilamajor.cat/actualitat/agenda/v-concurs-de-guio-de-microteatre-joan-cueto.html|2026-12-04": {
+  "reason": "Script-writing contest with a submission deadline (28 Feb 2027), not an event to attend; the only public performance is in Nov 2027.",
+  "title": "V Concurs de Guió de Microteatre Joan Cueto",
+  "at": "2026-12-16"
+ },
+ "santfeliudecodines.cat#15281|2026-12-16|16:00": {
+  "reason": "Registration session for Catalan courses (CPNL), a registration period rather than a public event.",
+  "title": "Inscripcions als cursos de català",
+  "at": "2026-12-16"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/cantem-nadales-a-la-residencia.html|2026-12-20|12:15": {
+  "reason": "Carol singalong for older people at the Residència Les Franqueses (a care home); nothing on the page says it is open to the public.",
+  "title": "Cantem nadales a la Residència",
+  "at": "2026-12-16"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/ballada-de-swing-salsa-i-rock.html|2026-12-20|12:30": {
+  "reason": "Already on the calendar: Swing, Salsa and Rock Dance, Carrer Centre at Carrer Doma, La Garriga, same day (source https://www.lagarriga.cat/actualitat/agenda/ballada-de-swing-salsa-i-rock)",
+  "title": "Ballada de swing, salsa i rock",
+  "at": "2026-12-16"
+ },
+ "https://cardedeu.cat/actualitat/agenda/tatati-verdcel-musica-i-teatre-dombres.html|2026-12-21|17:30": {
+  "reason": "Already on the calendar: \"Tatatí — VerdCel: family singer-songwriter show\" at Teatre Auditori Cardedeu on 2026-12-21 (source teatreauditoricardedeu.cat), same show and session.",
+  "title": "TATATÍ - VERDCEL - Música i teatre d'ombres",
+  "at": "2026-12-16"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/teatre-els-pastorets-de-marata.html|2026-12-26|19:00": {
+  "reason": "Already on the calendar: 'Els Pastorets de Marata' at Centre Cultural de Marata, same page (source lesfranqueses.cat ...teatre-els-pastorets-de-marata.html?lang=ca).",
+  "title": "Teatre: Els Pastorets de Marata",
+  "at": "2026-12-16"
+ },
+ "https://canovelles.cat/actualitat/agenda/pastorets-de-canovelles-2026.html|2026-12-26|19:00": {
+  "reason": "Already on the calendar: 'Angels, devils and... Pastorets?' at Teatre Auditori Can Palots, Canovelles (source agenda.cultura.gencat.cat 2026111100015).",
+  "title": "Pastorets de Canovelles 2026",
+  "at": "2026-12-16"
+ },
+ "ser.cat#23750|2026-12-27": {
+  "reason": "Closure notice (Centre Cívic i Cultural La Fàbrica closed for Christmas), not an event.",
+  "title": "La Fàbrica tancada",
+  "at": "2026-12-16"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/patge-reial-a-la-carretera-nova.html|2026-12-27|10:30": {
+  "reason": "Already on the calendar: 'Christmas in the Neighbourhoods: letters to the Royal Page' (Nadal als Barris, La Garriga, same day, source Nadal_laGarriga_26-27.pdf) covers the Patge reial neighbourhood visits; page could not be read to show otherwise.",
+  "title": "Patge reial a la Carretera Nova",
+  "at": "2026-12-16"
+ },
+ "https://cardedeu.cat/actualitat/agenda/els-altres-pastorets.html|2026-12-27|19:00": {
+  "reason": "Already on the calendar: 'Els Altres Pastorets — La Gata (27 Dec)' at Teatre Auditori Cardedeu (source cardedeu.cat news article) is the same show and venue.",
+  "title": "ELS ALTRES PASTORETS",
+  "at": "2026-12-16"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/festa-de-la-llufa.html|2026-12-28|17:30": {
+  "reason": "Already on the calendar: 'Llufa Party' / Festa de la Llufa at Torre del Fanal, Carrer Can Noguera 76, La Garriga (source https://www.lagarriga.cat/actualitat/agenda/festa-de-la-llufa), same day and place.",
+  "title": "Festa de la Llufa",
+  "at": "2026-12-16"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/concert-lesperit-de-nadal-en-la-veu-de-js-bach.html|2026-12-29|21:00": {
+  "reason": "Already on the calendar: 'The Spirit of Christmas in J. S. Bach's Voice' at Església de Santa Coloma de Marata, same page (?lang=ca).",
+  "title": "Concert: L'esperit de Nadal, en la veu de J.S Bach",
+  "at": "2026-12-16"
+ },
+ "ser.cat#21897|2026-12-31": {
+  "reason": "Town hall closed notice, not a public event.",
+  "title": "Ajuntament tancat",
+  "at": "2026-12-16"
+ },
+ "ser.cat#23751|2026-12-31|08:00": {
+  "reason": "Special opening hours of the civic centre La Fàbrica, not a public event.",
+  "title": "Horari especial La Fàbrica",
+  "at": "2026-12-16"
+ },
+ "https://ametlla.cat/actualitat/agenda/campanadetes-amb-lhome-dels-nassos.html|2026-12-31|11:30": {
+  "reason": "Already on the calendar: 'Little New Year's Bells with the Man of the Noses' at Plaça de l'Ajuntament, L'Ametlla del Vallès (source ametlla.cat .../acomiadem-el-2026-amb-una-doble-celebracio-de-cap-dany.html), same event and place.",
+  "title": "Campanadetes amb l'Home dels Nassos",
+  "at": "2026-12-16"
+ },
+ "montseny.cat#6310|2026-12-31|12:50": {
+  "reason": "Mobile bank service stop (Caixa Enginyers), not a public event to attend.",
+  "title": "Servei Banca Mòbil : Caixa Enginyers",
+  "at": "2026-12-16"
+ },
+ "https://ser.cat/actualitat/agenda/cap-dany.html|2027-01-01": {
+  "reason": "Notice that the town hall, La Fàbrica and library are closed on 1 January, not an event.",
+  "title": "Cap d'Any",
+  "at": "2026-12-16"
+ },
+ "https://ametlla.cat/actualitat/agenda/festa-de-cap-dany-rebobina-amb-dj-jolie.html|2027-01-01|01:00": {
+  "reason": "Already on the calendar: 'Rewind with DJ Jolie — New Year's Eve party' at Pavelló Poliesportiu Municipal, L'Ametlla del Vallès, same day (source ametlla.cat news page).",
+  "title": "Festa de Cap d'Any: \"Rebobina amb Dj Jolie\"",
+  "at": "2026-12-16"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/concert-de-cap-dany.html|2027-01-01|19:00": {
+  "reason": "Already on the calendar: 'New Year Concert — Orquestra Maravella' at Teatre Auditori de Bellavista, same day (source .../concert-de-cap-dany-de-lorquestra-maravella.html).",
+  "title": "Concert de cap d'any",
+  "at": "2026-12-16"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/taller-de-modelisme.html|2027-01-02|10:15": {
+  "reason": "Already on the calendar: 'Model-Making Workshop — autism-adapted' at Casal Cívic i Comunitari les Franqueses, same day (same source page, ?lang=ca).",
+  "title": "Taller de modelisme",
+  "at": "2026-12-16"
+ },
+ "https://cardedeu.cat/actualitat/agenda/fabrica-dels-somnis.html|2027-01-02|16:00": {
+  "reason": "Already on the calendar: 'Dream Factory — 16:00 session' at Tèxtil Rase, Cardedeu, 2 Jan (same page, ?lang=ca).",
+  "title": "\"FÀBRICA DELS SOMNIS\"",
+  "at": "2026-12-16"
+ },
+ "https://cardedeu.cat/actualitat/agenda/rebuda-de-ses-majestats-els-reis-dorient-i-inici-de-la-cavalcada-dels-reis.html|2027-01-05|16:45": {
+  "reason": "Already on the calendar: 'Three Kings' Reception and Parade | Rebuda i Cavalcada de Reis' at Estació de Cardedeu, same source page (?lang=ca).",
+  "title": "REBUDA DE SES MAJESTATS ELS REIS D'ORIENT I INICI DE LA CAVALCADA DELS REIS",
+  "at": "2026-12-16"
+ },
+ "https://ser.cat/actualitat/agenda/reis.html|2027-01-06": {
+  "reason": "Closure notice (town hall, La Fàbrica and library closed on Reis), not an event.",
+  "title": "Reis",
+  "at": "2026-12-16"
+ },
+ "cardedeu.cat#15143|2027-01-06|18:00": {
+  "reason": "Already on the calendar: 'Giant-Makers' Christmas Quinto' on 2027-01-06 at Sales polivalents Tèxtil Rase, Cardedeu (same Cardedeu agenda event).",
+  "title": "QUINTO DE NADAL DE LA COLLA GEGANTERA",
+  "at": "2026-12-16"
  }
 }
