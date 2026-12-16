@@ -257,6 +257,7 @@ export function validateHistory({
       const location = `parts.json part ${id ?? index}`;
       if (typeof id !== "string" || !SLUG.test(id)) errors.push(`${location}: id must be a slug`);
       else if (RESERVED_PART_IDS.has(id)) errors.push(`${location}: id is reserved`);
+      if (chapterPositions.has(id)) errors.push(`${location}: id is a chapter id`);
       if (partIds.has(id)) errors.push(`${location}: duplicate id`);
       partIds.add(id);
       checkTitle(part?.title, `${location} title`);

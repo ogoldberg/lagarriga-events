@@ -419,3 +419,182 @@ test("build refuses invalid content", (t) => {
   assert.equal(retry.status, 1);
   assert.equal(readFileSync(out, "utf8"), "existing output");
 });
+
+import * as renderer from "../history/lib/render.mjs";
+import { siteFixture, springOnly, citedOpening, translated } from "./history-fixture.mjs";
+
+const site = (content = siteFixture(), options) => renderer.renderSite(content, options);
+const welcome = "history.html";
+const spring = "history/spring.html";
+const taken = "history/taken-back.html";
+const sources = "history/sources.html";
+
+function checkSiteLinks(pages) {
+  for (const [path, html] of pages) {
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+    assert.equal(new Set(ids).size, ids.length, path);
+    for (const [, route, fragment] of html.matchAll(/href="(\/history[^"#]*)?(?:#([^"]+))?"/g)) {
+      const target = route ? route.slice(1) + ".html" : path;
+      assert.ok(pages.has(target), target);
+      if (fragment) assert.ok(pages.get(target).includes('id="' + fragment + '"'), target + "#" + fragment);
+    }
+  }
+}
+
+test("renderSite returns welcome, each part and sources with individual metadata", () => {
+  const pages = site();
+  assert.deepEqual([...pages.keys()], [welcome, spring, taken, sources]);
+  checkSiteLinks(pages);
+  assert.ok(pages.get(spring).includes("<title>The spring · History of La Garriga</title>"));
+  for (const [path, html] of pages) {
+    assert.ok(html.includes('data-page="' + path.slice(0, -5) + '"'));
+    assert.ok(/<meta name="description" content="[^"]+"[^>]+data-desc-ca="[^"]+"[^>]+data-desc-es=/.test(html));
+    assert.ok(html.includes('href="/history/sources"') || path === sources);
+  }
+  const content = siteFixture();
+  const expected = new Map([
+    [welcome, content.overview.description], [spring, content.parts[0].teaser], [taken, content.parts[1].teaser],
+  ]);
+  for (const [path, description] of expected) {
+    const meta = pages.get(path).match(/<meta name="description" content="([^"]*)" data-desc-en="([^"]*)" data-desc-ca="([^"]*)" data-desc-es="([^"]*)">/);
+    assert.ok(meta, path);
+    assert.deepEqual(meta.slice(1), [description.en, description.en, description.ca, description.es], path);
+  }
+});
+
+test("part page links chapter notes to the sources page", () => {
+  const valley = section(site().get(spring), "valley");
+  assert.match(valley, /href="#valley-n1"[\s\S]*id="valley-n1"[\s\S]*href="\/history\/sources#src-fixture"/);
+});
+
+test("welcome guide links every chapter into its part and shows teasers", () => {
+  const guide = site().get(welcome).match(/<nav[^>]*>[\s\S]*?<\/nav>/)[0];
+  for (const route of ["spring", "spring#valley", "spring#before", "taken-back", "taken-back#war"]) {
+    assert.ok(guide.includes('href="/history/' + route + '"'), route);
+  }
+  assert.match(guide, /Follow the spring\.[\s\S]*Look back\./);
+});
+
+test("timeline links into part pages after the guide", () => {
+  const after = site().get(welcome).split("</nav>")[1];
+  assert.match(after, /The long view[\s\S]*href="\/history\/spring#valley">1891[\s\S]*href="\/history\/taken-back#war">1936/);
+});
+
+test("part nav has only the available neighbours, welcome and sources", () => {
+  const pages = site();
+  for (const [path, other, rel, absent] of [[spring, taken, "next", "prev"], [taken, spring, "prev", "next"]]) {
+    const nav = pages.get(path).match(/<nav[^>]*>[\s\S]*?<\/nav>/)[0];
+    assert.ok(nav.includes('rel="' + rel + '"'));
+    assert.ok(!nav.includes('rel="' + absent + '"'));
+    for (const route of [other.slice(0, -5), "history", "history/sources"]) assert.ok(nav.includes('href="/' + route + '"'));
+  }
+});
+
+test("sources page lists exactly the cited sources sorted by title", () => {
+  const html = site(citedOpening()).get(sources).split('<section id="sources">')[1];
+  assert.deepEqual([...html.matchAll(/id="src-([^"]+)"/g)].map(([, id]) => id), ["crat2022", "costhuma2024", "fixture"]);
+});
+
+test("credits list exactly the used images, once each", () => {
+  const content = siteFixture();
+  content.images = fixture().images;
+  content.images.set("unused", { ...content.images.get("doma-tower"), author: "Unused author" });
+  for (const chapter of content.chapters) chapter.blocks.push({ type: "figure", image: "doma-tower" });
+  const html = site(content).get(sources).split('<section id="credits">')[1];
+  assert.equal(html.match(/Fixture author/g)?.length, 1);
+  assert.doesNotMatch(html, /Unused author/);
+});
+
+test("narration renders per language with class narration", () => {
+  const html = site().get(spring);
+  for (const lang of ["en", "ca", "es"]) assert.ok(html.includes('<p class="narration" data-lang="' + lang + '"'));
+  assert.ok(html.includes(".narration{font-style:italic;color:var(--mute)}"));
+});
+
+test("draft parts render only those pages", () => {
+  assert.deepEqual([...site(undefined, { parts: ["taken-back"] }).keys()], [welcome, taken, sources]);
+});
+
+test("renderSite refuses an unknown or duplicate part even when filtered", () => {
+  assert.throws(() => site(undefined, { parts: ["sprng"] }), /sprng/);
+  const content = siteFixture();
+  content.parts[1].id = "spring";
+  assert.throws(() => site(content, { parts: [] }), /spring/);
+});
+
+test("a spring-only draft links only to the pages it emits", () => {
+  const content = springOnly(siteFixture());
+  const options = { parts: ["spring"] };
+  assert.deepEqual(validateHistory(content, options), []);
+  const pages = site(content, options);
+  assert.deepEqual([...pages.keys()], [welcome, spring, sources]);
+  checkSiteLinks(pages);
+  const html = pages.get(welcome);
+  assert.ok(html.includes(">Taken back<"));
+  assert.ok(!/Look back|The Civil War/.test(html));
+  assert.ok(/<li [^>]+>1936 Civil War /.test(html));
+  assert.ok(!/rel="(?:next|prev)"/.test(pages.get(spring)));
+  assert.ok(!pages.get(sources).includes("src-costhuma2024"));
+});
+
+test("a partial translation build reads no untranslated text of an unrendered part", () => {
+  const content = siteFixture();
+  content.parts[1].teaser = { en: "Hidden teaser" };
+  content.chapters[2].blocks[0].text = { en: "Hidden paragraph {a}" };
+  content.chapters[2].title = { en: "Hidden title" };
+  const options = { parts: ["spring"] };
+  assert.deepEqual(validateHistory(content, options), []);
+  for (const html of site(content, options).values()) {
+    assert.ok(html.includes('data-langs="en ca es"'));
+    assert.ok(!html.includes("Hidden"));
+  }
+});
+
+test("every page keeps the no-JavaScript labels", () => {
+  for (const html of site().values()) {
+    assert.ok(!/<html[^>]+data-show/.test(html));
+    for (const lang of ["en", "ca", "es"]) assert.ok(html.includes("html:not([data-show]) [data-lang=" + lang + "]::before"));
+  }
+});
+
+test("welcome notes use welcome-n anchors", () => {
+  const html = site().get(welcome);
+  assert.ok(html.includes('id="overview"') && html.includes('id="welcome-n1"'));
+  assert.ok(!html.includes('id="overview-n1"'));
+});
+
+test("an English-only draft renders with langs en", () => {
+  const content = springOnly(siteFixture());
+  content.chapters[0].blocks[0].text = { en: "English only {a}" };
+  content.images = fixture().images;
+  content.chapters[0].blocks.push({ type: "figure", image: "doma-tower" });
+  const pages = site(content, { parts: ["spring"], langs: ["en"] });
+  assert.ok(pages.get(spring).includes("English only"));
+  for (const html of pages.values()) {
+    assert.ok(/<html [^>]*data-langs="en"/.test(html));
+    assert.ok(!/data-lang="(ca|es)"|data-(alt|desc)-(ca|es)=/.test(html));
+    assert.deepEqual(html.match(/data-l="[^"]+"/g), ['data-l="en"']);
+  }
+  const { alt } = content.images.get("doma-tower");
+  const img = pages.get(spring).match(/<img [^>]*alt="([^"]*)" data-alt-en="([^"]*)">/);
+  assert.ok(img);
+  assert.deepEqual(img.slice(1), [alt.en, alt.en]);
+});
+
+test("a factual part opening and bridge share numbers and list each note where first cited", () => {
+  const content = citedOpening();
+  const part = content.parts[0];
+  part.notes.b = content.chapters[0].notes.a;
+  part.bridge.push({ type: "p", text: translated("Again {a} and {b}") });
+  assert.deepEqual(validateHistory(content), []);
+  const pages = site(content);
+  const html = pages.get(spring);
+  const [opening, rest] = html.split('<section class="chapter" id="valley">');
+  assert.ok(opening.includes('<a href="#spring-n1">1</a>'));
+  assert.ok(/<li id="spring-n1">.*href="\/history\/sources#src-crat2022"/.test(opening));
+  assert.ok(!opening.includes('id="spring-n2"'));
+  assert.ok(rest.includes('href="#spring-n1"') && rest.includes('<li id="spring-n2">'));
+  assert.ok(rest.includes('start="2"'));
+  assert.ok(pages.get(sources).includes('id="src-crat2022"'));
+  checkSiteLinks(pages);
+});

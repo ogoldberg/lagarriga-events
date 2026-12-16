@@ -2,9 +2,11 @@ import { readFileSync } from "node:fs";
 import { LANGS, markers } from "./validate.mjs";
 
 const css = readFileSync(new URL("../page.css", import.meta.url), "utf8");
-const page = readFileSync(new URL("../page.js", import.meta.url), "utf8");
+const legacyScript = readFileSync(new URL("../page.js", import.meta.url), "utf8");
 
 const labels = {
+  history: { en: "History of La Garriga", ca: "Història de la Garriga", es: "Historia de La Garriga" },
+  timeline: { en: "The long view", ca: "Una mirada al passat", es: "Una mirada al pasado" },
   events: { en: "Events", ca: "Agenda", es: "Agenda" },
   chapters: { en: "Chapters", ca: "Capítols", es: "Capítulos" },
   sources: { en: "Sources", ca: "Fonts", es: "Fuentes" },
@@ -17,8 +19,8 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => entities[c
 const langAttrs = (lang) => `data-lang="${escape(lang)}" lang="${escape(lang)}"`;
 const link = (href, text) => `<a href="${escape(href)}">${text}</a>`;
 
-function translations(tag, text, format = inline) {
-  return LANGS.map((lang) => `<${tag} ${langAttrs(lang)}>${format(text[lang])}</${tag}>`).join("\n");
+function translations(langs, tag, text, format = inline, attrs = "") {
+  return langs.map((lang) => `<${tag}${attrs} ${langAttrs(lang)}>${format(text[lang])}</${tag}>`).join("\n");
 }
 
 function inline(text, noteRef) {
@@ -31,19 +33,19 @@ function inline(text, noteRef) {
   ).join("");
 }
 
-function imageCredit(image) {
-  const sourceLinks = LANGS.map((lang) =>
+function imageCredit(image, langs) {
+  const sourceLinks = langs.map((lang) =>
     `<a href="${escape(image.sourceUrl)}" ${langAttrs(lang)}>${escape(labels.source[lang])}</a>`
   ).join("");
   return `${escape(image.author)}, ${link(image.licenceUrl, escape(image.licence))}, ${sourceLinks}`;
 }
 
-function figure(image, caption, format) {
-  const alts = LANGS.map((lang) => `data-alt-${lang}="${escape(image.alt[lang])}"`).join(" ");
+function figure(image, caption, format, langs) {
+  const alts = langs.map((lang) => `data-alt-${lang}="${escape(image.alt[lang])}"`).join(" ");
   return `<figure>
 <img src="/history/img/${escape(encodeURIComponent(image.file))}" loading="lazy" width="${escape(image.width)}" height="${escape(image.height)}" alt="${escape(image.alt.en)}" ${alts}>
 <figcaption>
-${caption ? `${translations("span", caption, format)}\n` : ""}<div class="credit">${imageCredit(image)}</div>
+${caption ? `${translations(langs, "span", caption, format)}\n` : ""}<div class="credit">${imageCredit(image, langs)}</div>
 </figcaption>
 </figure>`;
 }
@@ -64,11 +66,12 @@ function noteNumbers(blocks, intro, timeline = []) {
   return numbers;
 }
 
-export function renderHistory({ overview, chapters, sources, images }) {
+// One renderer per build so the bibliography reflects only pages actually emitted.
+function renderer({ sources, images }, langs, sourcePath) {
   const citedSources = new Set();
   const usedImages = new Set();
 
-  function chapter(id, { title, intro, blocks, notes, timeline }) {
+  function section(id, { blocks, intro, timeline, notes }) {
     const numbers = noteNumbers(blocks, intro, timeline);
     const noteId = (number) => `${id}-n${number}`;
     const format = (text) => inline(text, (key) => {
@@ -76,45 +79,65 @@ export function renderHistory({ overview, chapters, sources, images }) {
       return `<sup class="nref">${link(`#${noteId(number)}`, number)}</sup>`;
     });
 
-    const body = blocks.map((block) => {
-      switch (block.type) {
-        case "p":
-        case "h3":
-          return translations(block.type, block.text, format);
-        case "ul":
-          return `<ul>\n${block.items.map((item) => translations("li", item, format)).join("\n")}\n</ul>`;
-        case "figure":
-          usedImages.add(block.image);
-          return figure(images.get(block.image), block.caption, format);
+    function prose(items) {
+      return items.map((block) => {
+        switch (block.type) {
+          case "narration":
+            return translations(langs, "p", block.text, inline, ' class="narration"');
+          case "p":
+          case "h3":
+            return translations(langs, block.type, block.text, format);
+          case "ul":
+            return `<ul>\n${block.items.map((item) => translations(langs, "li", item, format)).join("\n")}\n</ul>`;
+          case "figure":
+            usedImages.add(block.image);
+            return figure(images.get(block.image), block.caption, format, langs);
+        }
+      }).join("\n");
+    }
+
+    function noteList(first = 1, last = numbers.size) {
+      const entries = [];
+      for (const [key, number] of numbers) {
+        if (number < first || number > last) continue;
+        const { source, locator } = notes[key];
+        citedSources.add(source);
+        const locators = translations(langs, "span", locator).replaceAll("\n", " ");
+        const url = `${sourcePath}#src-${source}`;
+        entries.push(`<li id="${escape(noteId(number))}">${locators} ${link(url, inline(sources.get(source).title))}</li>`);
       }
-    }).join("\n");
+      const start = first > 1 ? ` start="${first}"` : "";
+      return `<ol class="notes"${start}>${entries.length ? `\n${entries.join("\n")}\n` : ""}</ol>`;
+    }
 
-    const timelineHtml = timeline?.map(({ year, chapter, text }) =>
-      LANGS.map((lang) =>
-        `<li ${langAttrs(lang)}>${link(`#${chapter}`, escape(year))} ${format(text[lang])}</li>`
-      ).join("\n")
-    ).join("\n");
+    function chronology(chapterUrl) {
+      const entries = timeline.map(({ year, chapter, text }) => {
+        const url = chapterUrl(chapter);
+        const date = url ? link(url, escape(year)) : escape(year);
+        return langs.map((lang) =>
+          `<li ${langAttrs(lang)}>${date} ${format(text[lang])}</li>`
+        ).join("\n");
+      }).join("\n");
+      return `<ol class="timeline">\n${entries}\n</ol>`;
+    }
 
-    const entries = Array.from(numbers, ([key, number]) => {
-      const { source, locator } = notes[key];
-      citedSources.add(source);
-      const locators = translations("span", locator).replaceAll("\n", " ");
-      return `<li id="${escape(noteId(number))}">${locators} ${link(`#src-${source}`, inline(sources.get(source).title))}</li>`;
-    }).join("\n");
+    return { prose, noteList, chronology, format, count: numbers.size };
+  }
 
+  function chapter(id, entry) {
+    const { title, intro, blocks, timeline } = entry;
+    const view = section(id, entry);
     return `<section class="chapter" id="${escape(id)}">
-${translations("h2", title)}
-${intro ? `${translations("p", intro, format)}\n` : ""}${body}
-${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="notes">${entries ? `\n${entries}\n` : ""}</ol>
+${translations(langs, "h2", title)}
+${intro ? `${translations(langs, "p", intro, view.format)}\n` : ""}${view.prose(blocks)}
+${timeline ? `${view.chronology((chapter) => `#${chapter}`)}\n` : ""}${view.noteList()}
 </section>`;
   }
 
-  const overviewHtml = chapter("overview", overview);
-  const chaptersHtml = chapters.map((entry) => chapter(entry.id, entry)).join("\n");
-  const contents = chapters.map(({ id, title }) =>
-    LANGS.map((lang) => `<li ${langAttrs(lang)}>${link(`#${id}`, inline(title[lang]))}</li>`).join("\n")
-  ).join("\n");
+  return { section, chapter, bibliography: () => bibliography(citedSources, usedImages, sources, images, langs) };
+}
 
+function bibliography(citedSources, usedImages, sources, images, langs) {
   const sourceList = Array.from(citedSources, (id) => sources.get(id))
     .sort((a, b) => a.title.localeCompare(b.title, "en"))
     .map(({ id, author, title, publisher, year, url }) => {
@@ -124,22 +147,46 @@ ${timeline ? `<ol class="timeline">\n${timelineHtml}\n</ol>\n` : ""}<ol class="n
 
   const credits = Array.from(usedImages, (id) => {
     const image = images.get(id);
-    return `<li>${translations("span", image.alt)} <span class="credit">${imageCredit(image)}</span></li>`;
+    return `<li>${translations(langs, "span", image.alt)} <span class="credit">${imageCredit(image, langs)}</span></li>`;
   }).join("\n");
 
-  const backLinks = LANGS.map((lang) =>
+  return `<section id="sources">
+${translations(langs, "h2", labels.sources)}
+<ol>
+${sourceList}
+</ol>
+</section>
+<section id="credits">
+${translations(langs, "h2", labels.credits)}
+<ul>
+${credits}
+</ul>
+</section>`;
+}
+
+function shell({ title, description, heading, body, page, langs, headScript, script }) {
+  const attrs = page ? ` data-langs="${langs.join(" ")}" data-page="${escape(page)}"` : "";
+  const descriptions = description && langs.map((lang) => `data-desc-${lang}="${escape(description[lang])}"`).join(" ");
+  const meta = description ? `\n<meta name="description" content="${escape(description.en)}" ${descriptions}>` : "";
+  const extraStyles = page ? `
+.narration{font-style:italic;color:var(--mute)}
+.guide>li{margin-block:1.5rem}
+.guide p{margin-block:.35rem}
+.part-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.part-nav a{padding-block:.6rem}` : "";
+  const backLinks = langs.map((lang) =>
     `<a class="subtop" href="/" ${langAttrs(lang)}>${escape(labels.events[lang])}</a>`
   ).join("\n");
-  const buttons = LANGS.map((lang) =>
+  const buttons = langs.map((lang) =>
     `<button type="button" data-l="${lang}" aria-pressed="${lang === "en"}">${lang.toUpperCase()}</button>`
   ).join("");
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${attrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(overview.title.en.replace(/\*([^*]+)\*/g, "$1"))}</title>
+<title>${escape(title.replace(/\*([^*]+)\*/g, "$1"))}</title>${meta}${headScript ? `\n<script>\n${headScript.trimEnd()}\n</script>` : ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -149,7 +196,7 @@ ${posthog}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=optional" rel="stylesheet">
 <style>
-${css.trimEnd()}
+${css.trimEnd()}${extraStyles}
 </style>
 </head>
 <body>
@@ -157,40 +204,119 @@ ${css.trimEnd()}
 ${scene}
   <div class="wrap">
     <div>
-${translations("h1", overview.title)}
+${translations(langs, "h1", heading)}
 ${backLinks}
     </div>
     <div class="langs" role="group" aria-label="Language" translate="no">${buttons}</div>
   </div>
 </header>
 <main class="band wrap history">
-${overviewHtml}
+${body}
+</main>${script ? `\n<script>\n${script.trimEnd()}\n</script>` : ""}
+</body>
+</html>
+`;
+}
+
+export function renderHistory(content) {
+  const { overview, chapters } = content;
+  const langs = LANGS;
+  const view = renderer(content, langs, "");
+  const overviewHtml = view.chapter("overview", overview);
+  const chaptersHtml = chapters.map((entry) => view.chapter(entry.id, entry)).join("\n");
+  const contents = chapters.map(({ id, title }) =>
+    langs.map((lang) => `<li ${langAttrs(lang)}>${link(`#${id}`, inline(title[lang]))}</li>`).join("\n")
+  ).join("\n");
+
+  const body = `${overviewHtml}
 <nav>
-${translations("h2", labels.chapters)}
+${translations(langs, "h2", labels.chapters)}
 <ul>
 ${contents}
 </ul>
 </nav>
 ${chaptersHtml}
-<section id="sources">
-${translations("h2", labels.sources)}
-<ol>
-${sourceList}
-</ol>
+${view.bibliography()}`;
+  return shell({ title: overview.title.en, heading: overview.title, body, langs, script: legacyScript });
+}
+
+function selectedParts(entries, parts) {
+  const ids = new Set();
+  for (const { id } of entries) {
+    if (ids.has(id)) throw new Error(`Duplicate part ${id}`);
+    ids.add(id);
+  }
+  if (!parts) return entries;
+  const selected = new Set();
+  for (const id of parts) {
+    if (!ids.has(id)) throw new Error(`Unknown part ${id}`);
+    if (selected.has(id)) throw new Error(`Duplicate part ${id}`);
+    selected.add(id);
+  }
+  return entries.filter(({ id }) => selected.has(id));
+}
+
+export function renderSite(content, { parts, langs = LANGS } = {}) {
+  const { overview, chapters } = content;
+  const selected = selectedParts(content.parts, parts);
+  const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]));
+  const chapterToPart = Object.fromEntries(selected.flatMap((part) => part.chapters.map((id) => [id, part.id])));
+  const chapterUrl = (id) => Object.hasOwn(chapterToPart, id) ? `/history/${chapterToPart[id]}#${id}` : null;
+  const view = renderer(content, langs, "/history/sources");
+  const pages = new Map();
+  function add(page, heading, description, body) {
+    const title = page === "history" ? heading.en : `${heading.en} · ${labels.history.en}`;
+    pages.set(`${page}.html`, shell({ page, title, description, heading, body, langs }));
+  }
+
+  function navLink(url, text, rel = "") {
+    const relation = rel ? ` rel="${rel}"` : "";
+    return langs.map((lang) => `<a href="${escape(url)}"${relation} ${langAttrs(lang)}>${inline(text[lang])}</a>`).join("\n");
+  }
+  const home = navLink("/history", overview.title);
+  const sources = navLink("/history/sources", labels.sources);
+  const guide = content.parts.map((part) => {
+    if (!selected.includes(part)) return `<li>${translations(langs, "span", part.title)}</li>`;
+    const list = part.chapters.map((id) => `<li>${navLink(chapterUrl(id), byId.get(id).title)}</li>`).join("\n");
+    return `<li>${navLink(`/history/${part.id}`, part.title)}
+${translations(langs, "p", part.teaser)}
+<ul>${list}</ul></li>`;
+  }).join("\n");
+
+  const intro = view.section("welcome", overview);
+  add("history", overview.title, overview.description, `<section id="overview">
+${translations(langs, "p", overview.intro, intro.format)}
+${intro.prose(overview.blocks)}
+${intro.noteList()}
 </section>
-<section id="credits">
-${translations("h2", labels.credits)}
-<ul>
-${credits}
-</ul>
-</section>
-</main>
-<script>
-${page.trimEnd()}
-</script>
-</body>
-</html>
-`;
+<nav>
+${translations(langs, "h2", labels.chapters)}
+<ol class="guide">${guide}</ol>
+${sources}
+</nav>
+${translations(langs, "h2", labels.timeline)}
+${intro.chronology(chapterUrl)}`);
+
+  for (const [i, part] of selected.entries()) {
+    const { id, title, teaser, opening, bridge, notes } = part;
+    const frame = view.section(id, { blocks: [...opening, ...bridge], notes });
+    const split = noteNumbers(opening).size;
+    const neighbour = (entry, rel) => entry ? navLink(`/history/${entry.id}`, entry.title, rel) : "";
+    add(`history/${id}`, title, teaser, `${frame.prose(opening)}
+${split ? frame.noteList(1, split) : ""}
+${part.chapters.map((key) => view.chapter(key, byId.get(key))).join("\n")}
+${frame.prose(bridge)}
+${split < frame.count ? frame.noteList(split + 1) : ""}
+<nav class="part-nav">
+${neighbour(selected[i - 1], "prev")}
+${home}
+${sources}
+${neighbour(selected[i + 1], "next")}
+</nav>`);
+  }
+  const description = Object.fromEntries(langs.map((lang) => [lang, `${labels.sources[lang]} · ${labels.credits[lang]}`]));
+  add("history/sources", labels.sources, description, `${view.bibliography()}\n<nav>${home}</nav>`);
+  return pages;
 }
 
 const posthog = `<script>
