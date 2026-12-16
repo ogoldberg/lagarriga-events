@@ -693,3 +693,15 @@ test("welcome calls location.replace for old links and leaves new fragments alon
   }
   assert.deepEqual(replacements, ["/history/taken-back#war", "/history/spring#valley", "/history/sources#sources"]);
 });
+
+test("the frozen v1 anchor table is read from disk and reaches the welcome page's redirects", (t) => {
+  const source = fileURLToPath(new URL("./fixtures/history-narrative/", import.meta.url));
+  const narrative = mkdtempSync(join(tmpdir(), "history-anchors-"));
+  t.after(() => rmSync(narrative, { recursive: true, force: true }));
+  cpSync(source, narrative, { recursive: true });
+  const anchors = { "valley-n1": { section: "valley", source: "fixture", facts: ["F-spring"] } };
+  writeFileSync(join(narrative, "v1-note-anchors.json"), JSON.stringify(anchors));
+  const content = loadHistory(narrative, join(narrative, "facts.json"));
+  assert.deepEqual(content.v1Anchors, anchors);
+  assert.equal(redirect("#valley-n1", mapsFor(content)), "/history/spring#valley-n1");
+});
