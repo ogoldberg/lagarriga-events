@@ -7046,5 +7046,105 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 1, record card, read from the rendered page."
+  },
+  {
+    "id": "F-royal-lg1716-cadastre-basis",
+    "chapter": "royal",
+    "claim": "The town council's heritage area studied La Garriga in 1716 through the cadastre the Bourbons had drawn up for every village after winning the War of the Spanish Succession.",
+    "source": "g5-ajg-lg1716-2022",
+    "passage": "S'ha realitzat una profunda investigació històrica que ha permès conèixer com era la Garriga del moment, a través del cadastre que els Borbons van fer redactar de cada poble, després de guanyar la Guerra de Successió.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page."
+  },
+  {
+    "id": "F-royal-lg1716-cadastre-contents",
+    "chapter": "royal",
+    "claim": "According to the council, the cadastre shows what each house was like, its value, who lived in it and what they did, what land they held and what was grown on it.",
+    "source": "g5-ajg-lg1716-2022",
+    "passage": "Gràcies a aquesta documentació, s'ha pogut saber com era cada casa, la seva valoració econòmica, qui hi vivia i a què es dedicava, quines terres posseïen i què s'hi cultivava, etc.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page. Passage from the earlier fetch of the same page, recorded in the session's notes; the 2026-12-14 excerpt did not show this sentence."
+  },
+  {
+    "id": "F-royal-lg1716-llimargas-rooms",
+    "chapter": "royal",
+    "claim": "The historian Jordi Llimargas says the cadastre records how many rooms and floors each house had and what it brought in rent.",
+    "source": "g5-el9nou-lg1716-2022",
+    "passage": "“Hem pogut fer una reconstrucció bastant fidel de les cases que hi havia en aquell moment. El cadastre diu quantes cambres i quants pisos tenia cada casa o què se’n treia del lloguer”, explica l’historiador Jordi Llimargas.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page."
+  },
+  {
+    "id": "F-royal-lg1716-repressive-tax",
+    "chapter": "royal",
+    "claim": "Llimargas adds that the cadastre began a very repressive taxation in Catalonia, a result of the Bourbons' rise after the War of the Spanish Succession.",
+    "source": "g5-el9nou-lg1716-2022",
+    "passage": "L’historiador afegeix que a través del cadastre es va començar a aplicar una fiscalitat molt repressiva a Catalunya, fruit de l’ascens dels Borbons després de la Guerra de Successió.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page."
+  },
+  {
+    "id": "F-royal-lg1716-old-images-casals",
+    "chapter": "royal",
+    "claim": "The reconstruction also drew on old images; the 3D reconstruction expert Josep Ramon Casals led the project.",
+    "source": "g5-el9nou-lg1716-2022",
+    "passage": "La recreació també s’ha fet a partir d’imatges antigues. [...] va explicar divendres Josep Ramon Casals, l’expert en reconstrucció 3D que ha pilotat el projecte.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page. Two sentences from the same article, joined with [...]."
+  },
+  {
+    "id": "F-royal-lg1716-dates-unreal",
+    "chapter": "royal",
+    "claim": "Between 2020 and 2022 a virtual reconstruction of the town centre of 1716, #LG1716, was made with Unreal Engine; it was presented on 29 April 2022.",
+    "source": "g5-visita-lg1716",
+    "passage": "Entre los años 2020 y 2022 se ha realizado un proyecto de reconstrucción virtual del núcleo urbano de la Garriga del año 1716, bajo el nombre de #LG1716. [...] Este vídeo es una muestra del resultado final de esa reconstrucción, realizada con tecnología Unreal Engine. El proyecto, presentado el día 29 de abril de 2022, es la base para ir desarrollando diversos productos (culturales, educativos, turísticos, de investigación...) en los próximos años.",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page."
+  },
+  {
+    "id": "F-royal-lg1716-planned-signage",
+    "chapter": "royal",
+    "claim": "In April 2022 the council said the images would soon allow virtual reality immersions and that it planned new signage in the town and related visits and activities.",
+    "source": "g5-ajg-lg1716-2022",
+    "passage": "Amb tecnologia Unreal Engine, s'han pogut crear imatges fixes i en vídeo que permetran, properament, fer immersions en realitat virtual. També es preveu instal·lar noves senyalitzacions al municipi i propostes de visites i activitats relacionades.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page."
+  },
+  {
+    "id": "F-royal-lg1716-walk-banys",
+    "chapter": "royal",
+    "claim": "A guided walk with virtual reality, 'Tot un poble en un carrer. LG1716', was scheduled for 27 September 2026, starting at the corner of carrer dels Banys and the road to l'Ametlla, in front of the Balneari Blancafort.",
+    "source": "g5-visita-itinerari-lg1716",
+    "passage": "ITINERARI GUIAT ACOMPANYAT DE REALITAT VIRTUAL: \"Tot un poble en un carrer. LG1716 \" [...] dg., 27/09/2026 - 10:30 - dg., 27/09/2026 - 12:30 Punt de sortida: Cruïlla entre c. Banys i Carretera de l'Ametlla, davant del Balneari Blancafort (carrer Banys, 64)",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page. Title, date and meeting point from the event page."
+  },
+  {
+    "id": "F-royal-lg1716-one-street",
+    "chapter": "royal",
+    "claim": "The walk's description says the village of 1716 gathered all the diversity and inequality of the time in a single street.",
+    "source": "g5-visita-itinerari-lg1716",
+    "passage": "I podrem veure com la Garriga del 1716 concentrava, en un sol carrer, totes les diversitats i desigualtats del moment.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), against the live page. Passage from the earlier fetch of the same page, recorded in the session's notes; the 2026-12-14 excerpt showed only the title, date and meeting point."
+  },
+  {
+    "id": "F-memory-tiles-2009-allegorical",
+    "chapter": "memory",
+    "claim": "The programme for the 70th anniversary announced that the bombed sites would be marked with allegorical tiles, as a lasting record of the event.",
+    "source": "g3-prog2009",
+    "passage": "Els indrets se senyalitzaran amb la instal·lació de rajoles al·legòriques, que deixaran constància perenne del tràgic succés.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 2026-12-14 by the session that wrote the text (not an independent verifier), from the PDF's text layer as returned by a web search; the scan's text layer has OCR errors ('instal-lacié', 'al-legdriques', 'constancia'), corrected here to the printed words."
   }
 ]

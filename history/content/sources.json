@@ -1178,5 +1178,55 @@
   "url": "https://www.amctaic.org/wp-content/uploads/2024/03/Patrimoni_Industrial_Les-tecnologies-i-el-seu-impacte-a-la-societat.pdf#page=85",
   "lang": "ca",
   "kind": "scholarly"
+ },
+ {
+  "id": "g5-ajg-lg1716-2022",
+  "title": "Com era la Garriga del 1716?",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2022",
+  "url": "https://www.lagarriga.cat/com-era-la-garriga-del-1716",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g5-visita-lg1716",
+  "title": "Com era la Garriga del 1716? (3D que recrea la Garriga rural del 1716)",
+  "author": null,
+  "publisher": "Visita la Garriga (Ajuntament de la Garriga)",
+  "year": null,
+  "url": "https://visitalagarriga.cat/es/com-era-la-garriga-del-1716",
+  "lang": "es",
+  "kind": "official"
+ },
+ {
+  "id": "g5-el9nou-lg1716-2022",
+  "title": "La Garriga prepara un viatge virtual al 1716 a través de la realitat virtual",
+  "author": "Pol Purgimon",
+  "publisher": "El 9 Nou",
+  "year": "2022",
+  "url": "https://el9nou.cat/valles-oriental/cultura-i-gent/la-garriga-prepara-un-viatge-virtual-al-1716-a-traves-de-la-realitat-virtual/",
+  "lang": "ca",
+  "kind": "news"
+ },
+ {
+  "id": "g5-visita-itinerari-lg1716",
+  "title": "Itinerari guiat acompanyat de realitat virtual: \"Tot un poble en un carrer. LG1716\"",
+  "author": null,
+  "publisher": "Visita la Garriga (Ajuntament de la Garriga)",
+  "year": "2026",
+  "url": "https://www.visitalagarriga.cat/ca/itinerari-guiat-acompanyat-de-realitat-virtual-tot-un-poble-en-un-carrer-lg1716-0",
+  "lang": "ca",
+  "kind": "official"
+ },
+ {
+  "id": "g3-prog2009",
+  "title": "Commemoració del 70è aniversari del bombardeig de la Garriga. Memòria per la pau (programa, del 27 de gener al 15 de febrer de 2009)",
+  "author": null,
+  "publisher": "Ajuntament de la Garriga",
+  "year": "2009",
+  "url": "https://lagarriga.cat/media/repository//documents/temes/patrimoni/bombardeig/3009130232_2009.pdf",
+  "lang": "ca",
+  "kind": "official"
  }
 ]
