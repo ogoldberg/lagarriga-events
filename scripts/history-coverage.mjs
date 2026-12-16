@@ -149,6 +149,15 @@ function claimInputs({ content, facts = content.facts }) {
       }
     }
   }
+  // Shared navigation: every part and companion page links home with the overview title, and each
+  // part in the sequence links to its neighbours by their titles.
+  const sequence = content.parts.filter((part) => !part.companionTo);
+  for (const part of content.parts) field(`history/${part.id} home title`, content.overview.title);
+  sequence.forEach((part, index) => {
+    for (const [rel, other] of [["prev", sequence[index - 1]], ["next", sequence[index + 1]]]) {
+      field(`history/${part.id} ${rel} title`, other ? [other.id, other.title] : null);
+    }
+  });
   for (const chapter of content.chapters) {
     const page = `history/${owners.get(chapter.id)}`;
     // A reorder within a part changes the rendered page without changing any text.
@@ -204,6 +213,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 export const OUTPUT_FILES = [
   "history/lib/", "history/page.css", "history/head.js", "history/redirect.js",
   "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/",
+  // The draft selection decides which pages, links and companions are rendered.
+  "history/narrative/progress.json",
 ];
 
 export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]

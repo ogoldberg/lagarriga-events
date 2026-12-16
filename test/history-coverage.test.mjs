@@ -343,6 +343,40 @@ test("the companion title and teaser affect the page that links to it", () => {
     line.startsWith("history/spring ") && line.endsWith("teaser en")));
 });
 
+test("the overview title is the home link on every part and companion page", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  content.parts.push({ id: "water", chapters: [], companionTo: "spring",
+    title: { en: "Water" }, teaser: { en: "Follow the water." }, blocks: [] });
+  const changed = structuredClone(content);
+  changed.overview.title.en = "History revised";
+  const lines = historyChecks.claimScope({ content }, { content: changed });
+  for (const page of ["spring", "owners", "water"]) {
+    assert.ok(lines.includes(`history/${page} home title en`), `${page}: ${lines.join(", ")}`);
+  }
+});
+
+test("a part title is the previous or next link on its neighbours' pages", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  const changed = structuredClone(content);
+  changed.parts[1].title.en = "Owners revised";
+  const lines = historyChecks.claimScope({ content }, { content: changed });
+  assert.ok(lines.includes("history/spring next title en"), lines.join(", "));
+  changed.parts[0].title.en = "Spring revised";
+  const both = historyChecks.claimScope({ content }, { content: changed });
+  assert.ok(both.includes("history/owners prev title en"), both.join(", "));
+});
+
+test("changing the draft selection in progress.json requires a full refresh", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  const progress = join(narrative, "progress.json");
+  writeFileSync(progress, JSON.stringify({ parts: ["spring", "water"], langs: ["en"] }));
+  const report = write("narrative-spring-en.md", "history/spring", "en", commit());
+  writeFileSync(progress, JSON.stringify({ parts: ["spring"], langs: ["en"] }));
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: history/narrative/progress.json\n");
+});
+
 const mapImage = {
   id: "pou-calent", file: "pou-calent.svg", width: 800, height: 600, alt: { en: "Map of the spring" },
   author: "Fixture author", sourceUrl: "https://example.org/map",
