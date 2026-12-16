@@ -22,3 +22,20 @@ test("vercel.json serves /history", () => {
     assert.ok(botIndex >= 0 && botIndex < index, "BotID rewrites must come before /history");
   }
 });
+
+test("vercel.json rewrites each part and sources after BotID and /history", () => {
+  const index = config.rewrites.findIndex(({ source }) => source === "/history");
+  for (const slug of ["spring", "owners", "resort", "taken-back", "town", "sources"]) {
+    const path = `/history/${slug}`;
+    const i = config.rewrites.findIndex(({ source }) => source === path);
+    assert.ok(i > index, path);
+    assert.equal(config.rewrites[i].destination, path + ".html");
+  }
+});
+
+test("no rewrite matches /history/img/x.jpg", () => {
+  for (const { source } of config.rewrites) {
+    const pattern = source.replaceAll(".", "\\.").replace(/:\w+\*/g, ".*").replace(/:\w+/g, "[^/]+");
+    assert.doesNotMatch("/history/img/x.jpg", new RegExp("^" + pattern + "$"), source);
+  }
+});

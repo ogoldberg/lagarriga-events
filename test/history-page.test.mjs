@@ -193,3 +193,253 @@ test("a missing note falls back to its chapter or the current part heading", () 
   assert.deepEqual(loadNarrative({ hash: "#spring-n9" }).scrolls, ["heading"]);
   for (const hash of ["#war-n9", "#valley-n1", "#unknown"]) assert.deepEqual(loadNarrative({ hash }).scrolls, []);
 });
+
+import { spawnSync } from "node:child_process";
+import { once } from "node:events";
+import {
+  cpSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync,
+} from "node:fs";
+import { get } from "node:http";
+import { tmpdir } from "node:os";
+import { createHash } from "node:crypto";
+
+const manifest = ".history-draft-output";
+const json = (file, value) => writeFileSync(file, JSON.stringify(value));
+const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
+
+function snapshot(dir, path = "") {
+  const full = join(dir, path);
+  const stat = lstatSync(full);
+  const value = stat.isSymbolicLink() ? readlinkSync(full)
+    : stat.isFile() ? createHash("sha256").update(readFileSync(full)).digest("hex") : null;
+  const rows = [[path, stat.size, stat.mtimeMs, value]];
+  if (stat.isDirectory()) {
+    for (const name of readdirSync(full).sort()) rows.push(...snapshot(dir, join(path, name)));
+  }
+  return rows;
+}
+
+function draftFixture(t, { image = true, scratchRepo = false } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "history-build-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const repo = scratchRepo ? join(dir, "repo") : root;
+  if (scratchRepo) {
+    for (const path of ["history", "scripts", "package.json"]) {
+      cpSync(join(root, path), join(repo, path), { recursive: true });
+    }
+    mkdirSync(join(repo, "public"));
+  }
+  const out = join(dir, "out");
+  const input = join(dir, "input");
+  const facts = join(input, "facts.json");
+  const progress = join(input, "progress.json");
+  const imgDir = join(input, "img");
+  mkdirSync(out);
+  mkdirSync(imgDir, { recursive: true });
+  mkdirSync(join(input, "chapters"));
+  const site = siteFixture();
+  site.chapters[0].blocks[0].text = { en: "English only {a}" };
+  if (image) {
+    cpSync(join(root, "test/fixtures/history/img"), imgDir, { recursive: true });
+    cpSync(join(root, "test/fixtures/history/images.json"), join(input, "images.json"));
+    site.chapters[0].blocks.push({ type: "figure", image: "doma-tower" });
+  } else json(join(input, "images.json"), []);
+  for (const chapter of site.chapters) {
+    json(join(input, "chapters", "0" + chapter.order + "-" + chapter.id + ".json"), chapter);
+  }
+  for (const key of ["parts", "progress", "overview"]) json(join(input, key + ".json"), site[key]);
+  for (const key of ["sources", "facts"]) json(join(input, key + ".json"), [...site[key].values()]);
+  const run = (dest = out, args = [], defaults = false) => spawnSync(process.execPath, [
+    "scripts/build-history.mjs", "--draft", "--out", dest,
+    ...defaults ? [] : ["--content", input, "--facts", facts], ...args,
+  ], { cwd: repo, encoding: "utf8" });
+  function build(...args) {
+    const result = run(...args);
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  }
+  function refused(dest, detail = "") {
+    const before = snapshot(dir);
+    const result = run(dest);
+    assert.equal(result.status, 1, result.stderr);
+    assert.ok(result.stderr.includes("refusing --out " + dest + detail), result.stderr);
+    assert.deepEqual(snapshot(dir), before);
+  }
+  return { dir, repo, input, out, imgDir, progress, run, build, refused };
+}
+
+test("--progress FILE overrides progress.json", (t) => {
+  const { dir, build, out } = draftFixture(t);
+  const override = join(dir, "override.json");
+  json(override, { parts: ["taken-back"], langs: ["en", "ca", "es"] });
+  build(out, ["--progress", override]);
+  assert.ok(!existsSync(join(out, "history/spring.html")));
+  assert.ok(readFileSync(join(out, "history/taken-back.html"), "utf8").includes('data-langs="en ca es"'));
+});
+
+test("draft build carries progress.langs and writes only to --out", (t) => {
+  const { build, out, imgDir } = draftFixture(t);
+  const before = snapshot(join(root, "public"));
+  assert.ok(build().includes(out));
+  assert.deepEqual(snapshot(join(root, "public")), before);
+  const files = ["history.html", "history/spring.html", "history/sources.html", "history/img/doma-tower.jpg"];
+  assert.deepEqual(readJson(join(out, manifest)).sort(), files.sort());
+  for (const file of files) assert.ok(existsSync(join(out, file)));
+  assert.deepEqual(readFileSync(join(out, files.find((path) => path.endsWith(".jpg")))), readFileSync(join(imgDir, "doma-tower.jpg")));
+  const html = readFileSync(join(out, "history/spring.html"), "utf8");
+  assert.ok(html.includes('data-langs="en"') && html.includes("English only"));
+  assert.ok(!html.includes('data-lang="ca"'));
+});
+
+test("draft build refuses a directory it does not own before validation", (t) => {
+  const { dir, repo, out, refused, progress } = draftFixture(t, { scratchRepo: true });
+  mkdirSync(join(out, "history"));
+  writeFileSync(join(out, "notes.txt"), "keep");
+  writeFileSync(join(out, "history/keep.json"), "keep");
+  symlinkSync(repo, join(dir, "alias"));
+  json(progress, { parts: ["sprng"], langs: ["en"] });
+  for (const path of [".", "public/x", out, join(dir, "alias"), join(dir, "alias/new/folder")]) refused(path);
+});
+
+test("a rebuild removes only what the last build wrote", (t) => {
+  const { dir, out, build } = draftFixture(t);
+  build();
+  const old = join(out, "history/old.html");
+  const keep = join(out, "history/keep.json");
+  const relative = join(dir, "outside.txt");
+  const absolute = join(dir, "absolute.txt");
+  for (const file of [old, keep, relative, absolute]) writeFileSync(file, "keep");
+  const file = join(out, manifest);
+  json(file, [...readJson(file), "history/old.html", "../outside.txt", absolute, "history"]);
+  const before = [keep, relative, absolute].map((path) => snapshot(path));
+  build();
+  assert.ok(!existsSync(old));
+  assert.deepEqual([keep, relative, absolute].map((path) => snapshot(path)), before);
+});
+
+for (const mode of ["cleanup", "new image", "manifest", "page"]) {
+  test("a rebuild refuses a symlink inside its output for " + mode, (t) => {
+    const { dir, imgDir, build, out, refused } = draftFixture(t, { image: false });
+    build();
+    const sibling = join(dir, "sibling");
+    mkdirSync(join(sibling, "img"), { recursive: true });
+    writeFileSync(join(sibling, "old.html"), "keep");
+    const file = join(out, manifest);
+    if (mode === "cleanup") {
+      json(file, [...readJson(file), "retired/old.html"]);
+      symlinkSync(sibling, join(out, "retired"));
+      refused(out, ": retired/old.html");
+    } else if (mode === "new image") {
+      writeFileSync(join(imgDir, "new.jpg"), "new");
+      assert.ok(!readJson(file).some((path) => path.startsWith("history/img/")));
+      rmSync(join(out, "history/img"), { recursive: true, force: true });
+      symlinkSync(join(sibling, "img"), join(out, "history/img"));
+      refused(out, ": history/img/new.jpg");
+    } else {
+      const path = mode === "manifest" ? manifest : "history/spring.html";
+      cpSync(join(out, path), join(sibling, "link-target"));
+      rmSync(join(out, path));
+      symlinkSync(join(sibling, "link-target"), join(out, path));
+      refused(out, ": " + path);
+    }
+  });
+}
+
+test("a rebuild refuses to overwrite a file it did not write", (t) => {
+  const { out, build, progress, refused } = draftFixture(t);
+  build();
+  writeFileSync(join(out, "history/taken-back.html"), "unrelated");
+  json(progress, { parts: ["spring", "taken-back"], langs: ["en"] });
+  refused(out, ": history/taken-back.html exists and the last build did not write it");
+});
+
+test("an English-only draft with a figure validates and a missing image writes nothing", (t) => {
+  const { dir, imgDir, build, out, run } = draftFixture(t);
+  build();
+  assert.ok(readFileSync(join(out, "history/spring.html"), "utf8").includes('<img src="/history/img/doma-tower.jpg"'));
+  rmSync(join(imgDir, "doma-tower.jpg"));
+  const empty = mkdtempSync(join(dir, "empty-"));
+  const result = run(empty);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /images.json image doma-tower: missing file doma-tower.jpg/);
+  assert.doesNotMatch(result.stderr, /refusing --out/);
+  assert.deepEqual(readdirSync(empty), []);
+});
+
+test("default draft requires the frozen table and uses public images and shared metadata", (t) => {
+  const { repo, input, out, run, build } = draftFixture(t, { scratchRepo: true });
+  const narrative = join(repo, "history/narrative");
+  const shared = join(repo, "history/content");
+  for (const file of ["images.json", "sources.json"]) cpSync(join(input, file), join(shared, file));
+  for (const file of ["parts.json", "overview.json", "progress.json", "chapters"]) {
+    cpSync(join(input, file), join(narrative, file), { recursive: true });
+  }
+  cpSync(join(input, "img"), join(repo, "public/history/img"), { recursive: true });
+  const args = ["--facts", join(input, "facts.json")];
+  build(out, args, true);
+  assert.ok(existsSync(join(out, "history/img/doma-tower.jpg")));
+  assert.ok(readFileSync(join(out, "history.html"), "utf8").includes('"overview-n1":'));
+  rmSync(join(narrative, "v1-note-anchors.json"));
+  const before = snapshot(out);
+  const result = run(out, args, true);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /v1-note-anchors.json/);
+  assert.doesNotMatch(result.stderr, /refusing --out/);
+  assert.deepEqual(snapshot(out), before);
+});
+
+test("invalid draft languages or parts fail before writing", (t) => {
+  const { out, run, progress } = draftFixture(t);
+  for (const selection of [{ langs: [] }, { langs: ["ca"] }, { langs: ["en", "de"] },
+    { parts: ["sprng"] }, { parts: ["spring", "spring"] }]) {
+    json(progress, { parts: ["spring"], langs: ["en"], ...selection });
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /langs|sprng|duplicate part/i);
+    assert.doesNotMatch(result.stderr, /refusing --out/);
+    assert.deepEqual(readdirSync(out), []);
+  }
+});
+
+test("preview serves pages, images and routes within the draft only", async (t) => {
+  const { dir, out, build, imgDir } = draftFixture(t);
+  build();
+  writeFileSync(join(dir, "outside.txt"), "outside");
+  symlinkSync(join(dir, "outside.txt"), join(out, "outside"));
+  writeFileSync(join(out, "package.json"), "must not resolve via ..");
+  const { serve } = await import("../scripts/serve-history.mjs");
+  const server = serve(out, 0);
+  t.after(() => server.close());
+  await once(server, "listening");
+  const request = (path) => new Promise((resolve, reject) => {
+    get({ host: "127.0.0.1", port: server.address().port, path }, (res) => {
+      const bytes = [];
+      res.on("data", (chunk) => bytes.push(chunk));
+      res.on("end", () => resolve({ status: res.statusCode, body: Buffer.concat(bytes) }));
+    }).on("error", reject);
+  });
+  for (const path of ["/history", "/history/spring", "/history/sources"]) {
+    const result = await request(path);
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.body, readFileSync(join(out, path + ".html")));
+  }
+  const image = await request("/history/img/doma-tower.jpg");
+  assert.equal(image.status, 200);
+  assert.deepEqual(image.body, readFileSync(join(imgDir, "doma-tower.jpg")));
+  for (const path of ["/", "/history/taken-back", "/history/../package.json", "/%2e%2e/outside.txt", "/outside"]) {
+    assert.equal((await request(path)).status, 404, path);
+  }
+});
+
+test("draft refuses a repository alias with different case on case-insensitive volumes", (t) => {
+  const { dir, repo, refused } = draftFixture(t, { scratchRepo: true });
+  const alias = join(dir, "REPO");
+  if (!existsSync(alias) || lstatSync(alias).ino !== lstatSync(repo).ino) return t.skip("case-sensitive volume");
+  refused(join(alias, "new-output"));
+});
+
+test("draft resolves symlinks before parent segments when checking the output directory", (t) => {
+  const { dir, repo, refused } = draftFixture(t, { scratchRepo: true });
+  symlinkSync(join(repo, "public"), join(dir, "into-public"));
+  refused(join(dir, "into-public") + "/../new-output");
+});
