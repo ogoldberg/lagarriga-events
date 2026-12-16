@@ -350,7 +350,7 @@ test("the overview title is the home link on every part and companion page", () 
   const changed = structuredClone(content);
   changed.overview.title.en = "History revised";
   const lines = historyChecks.claimScope({ content }, { content: changed });
-  for (const page of ["spring", "owners", "water"]) {
+  for (const page of ["spring", "owners", "water", "sources"]) {
     assert.ok(lines.includes(`history/${page} home title en`), `${page}: ${lines.join(", ")}`);
   }
 });
@@ -364,6 +364,25 @@ test("a part title is the previous or next link on its neighbours' pages", () =>
   changed.parts[0].title.en = "Spring revised";
   const both = historyChecks.claimScope({ content }, { content: changed });
   assert.ok(both.includes("history/owners prev title en"), both.join(", "));
+});
+
+test("a draft with gaps links each part to its neighbour in the selection", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  content.parts.push({ ...structuredClone(content.parts[1]), id: "resort", chapters: [], title: { en: "Resort" } });
+  content.progress = { parts: ["spring", "resort"], langs: ["en"] };
+  const changed = structuredClone(content);
+  changed.parts.at(-1).title.en = "Resort revised";
+  const lines = historyChecks.claimScope({ content }, { content: changed });
+  assert.ok(lines.includes("history/spring draft next title en"), lines.join(", "));
+});
+
+test("a report checked with a draft selection stays fresh when nothing changed", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  writeFileSync(join(narrative, "progress.json"), JSON.stringify({ parts: ["spring"], langs: ["en"] }));
+  const report = write("narrative-spring-en.md", "history/spring", "en", commit());
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "");
 });
 
 test("changing the draft selection in progress.json requires a full refresh", (t) => {

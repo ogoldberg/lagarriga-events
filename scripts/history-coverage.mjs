@@ -149,15 +149,23 @@ function claimInputs({ content, facts = content.facts }) {
       }
     }
   }
-  // Shared navigation: every part and companion page links home with the overview title, and each
-  // part in the sequence links to its neighbours by their titles.
-  const sequence = content.parts.filter((part) => !part.companionTo);
-  for (const part of content.parts) field(`history/${part.id} home title`, content.overview.title);
-  sequence.forEach((part, index) => {
-    for (const [rel, other] of [["prev", sequence[index - 1]], ["next", sequence[index + 1]]]) {
-      field(`history/${part.id} ${rel} title`, other ? [other.id, other.title] : null);
-    }
-  });
+  // Shared navigation: every part, companion and the sources page links home with the overview
+  // title, and each part in the sequence links to its neighbours by their titles. The full site
+  // uses every part; a draft uses only the parts progress.json selects, so its neighbours differ.
+  for (const page of [...content.parts.map(({ id }) => id), "sources"]) {
+    field(`history/${page} home title`, content.overview.title);
+  }
+  const sequences = [["", content.parts]];
+  const draft = content.progress?.parts;
+  if (Array.isArray(draft)) sequences.push(["draft ", content.parts.filter(({ id }) => draft.includes(id))]);
+  for (const [prefix, parts] of sequences) {
+    const sequence = parts.filter((part) => !part.companionTo);
+    sequence.forEach((part, index) => {
+      for (const [rel, other] of [["prev", sequence[index - 1]], ["next", sequence[index + 1]]]) {
+        field(`history/${part.id} ${prefix}${rel} title`, other ? [other.id, other.title] : null);
+      }
+    });
+  }
   for (const chapter of content.chapters) {
     const page = `history/${owners.get(chapter.id)}`;
     // A reorder within a part changes the rendered page without changing any text.
@@ -205,6 +213,7 @@ function atCommit(root, commit) {
     parts: read(`${dir}/parts.json`), overview: read(`${dir}/overview.json`),
     chapters: paths.filter((path) => path.startsWith(`${dir}/chapters/`) && /\/\d\d-[a-z0-9-]+\.json$/.test(path)).map(read),
     sources, images,
+    progress: paths.includes(`${dir}/progress.json`) ? read(`${dir}/progress.json`) : undefined,
     facts: new Map(read("docs/history/facts.json").map((row) => [row.id, row])),
   } };
 }
