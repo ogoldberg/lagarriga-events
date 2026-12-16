@@ -419,3 +419,46 @@ test("changing the map SVG requires a full refresh even with no metadata edits",
   assert.equal(stale.status, 0, stale.stderr);
   assert.equal(stale.stdout, "full refresh: " + path + "\n");
 });
+
+import { siteFixture } from "./history-fixture.mjs";
+import { claimScope } from "../scripts/history-coverage.mjs";
+import { validateHistory } from "../history/lib/validate.mjs";
+
+function citeInCatalan(chapter, facts) {
+  chapter.blocks[0].text.ca += " {z}";
+  chapter.notes.z = { ...chapter.notes.a, facts };
+}
+
+test("an excluded fact cited only in Catalan is flagged site-wide, whatever --parts selects", () => {
+  const content = siteFixture();
+  assert.ok(content.excludedFacts.has("F-x"));
+  citeInCatalan(content.chapters[2], ["F-x"]);
+  assert.deepEqual(coverage({ v1Cited: {}, content, parts: ["spring"] }).excludedCited, ["F-x"]);
+
+  const whole = siteFixture();
+  citeInCatalan(whole.chapters[0], ["F-x"]);
+  assert.ok(coverage({ v1Cited: new Set(), content: whole }).excludedCited.includes("F-x"));
+});
+
+test("added and dropped still read English only", () => {
+  const content = siteFixture();
+  const before = coverage({ v1Cited: new Set(), content });
+  citeInCatalan(content.chapters[0], ["F-z"]);
+  const after = coverage({ v1Cited: new Set(), content });
+  assert.ok(!after.added.includes("F-z"));
+  assert.deepEqual(after, before);
+});
+
+test("claimScope notices chapters reordered within their part", () => {
+  const a = siteFixture();
+  const b = structuredClone(a);
+  const [x, y] = b.chapters;
+  [x.order, y.order] = [y.order, x.order];
+  b.chapters.splice(0, 2, y, x);
+  b.parts[0].chapters.reverse();
+  assert.deepEqual(validateHistory(b), []);
+  assert.deepEqual(claimScope({ content: a }, { content: structuredClone(a) }), []);
+  const scope = claimScope({ content: a }, { content: b });
+  assert.ok(scope.some((line) => line.startsWith("history/spring chapter valley ")), scope.join("\n"));
+  assert.ok(scope.some((line) => line.startsWith("history/spring chapter before ")), scope.join("\n"));
+});

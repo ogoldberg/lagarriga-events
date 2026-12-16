@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const headers = { "User-Agent": "agendalagarriga-linkcheck" };
@@ -72,7 +72,9 @@ export function historyLinks(publicDir) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const urls = historyLinks(fileURLToPath(new URL("../public/", import.meta.url)));
+    // A draft build (npm run history:draft -- --out DIR) is checked by passing DIR.
+    const dir = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("../public/", import.meta.url));
+    const urls = historyLinks(dir);
     for (const { url, ok, status, error } of await checkLinks(urls)) {
       if (ok) continue;
       console.error(`${url}: ${status === null ? error : `HTTP ${status}`}`);
