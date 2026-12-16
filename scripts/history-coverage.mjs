@@ -203,7 +203,7 @@ function atCommit(root, commit) {
 const root = fileURLToPath(new URL("../", import.meta.url));
 export const OUTPUT_FILES = [
   "history/lib/", "history/page.css", "history/head.js", "history/redirect.js",
-  "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/pou-calent.svg",
+  "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/",
 ];
 
 export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]
