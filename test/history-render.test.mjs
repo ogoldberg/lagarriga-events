@@ -598,3 +598,123 @@ test("a factual part opening and bridge share numbers and list each note where f
   assert.ok(pages.get(sources).includes('id="src-crat2022"'));
   checkSiteLinks(pages);
 });
+
+const scriptText = (file) => readFileSync(new URL("../history/" + file, import.meta.url), "utf8").trimEnd();
+
+test("head script runs before body and only the welcome page inlines redirects", () => {
+  for (const [path, html] of site()) {
+    assert.ok(html.split("</head>")[0].includes(scriptText("head.js")));
+    assert.equal(html.includes(scriptText("redirect.js")), path === welcome);
+  }
+});
+
+test("new pages inline narrative-page.js and v1 still inlines page.js", () => {
+  for (const html of site().values()) assert.ok(html.includes(scriptText("narrative-page.js")));
+  const v1 = render();
+  assert.ok(v1.includes(scriptText("page.js")));
+  for (const file of ["head.js", "redirect.js", "narrative-page.js"]) assert.ok(!v1.includes(scriptText(file)));
+});
+
+function mapsFor(content, options) {
+  const html = site(content, options).get(welcome);
+  const match = html.match(/<script type="application\/json" id="history-links">([\s\S]*?)<\/script>/);
+  assert.ok(match, "expected the welcome page's legacy link maps");
+  return JSON.parse(match[1]);
+}
+
+function redirect(hash, maps) {
+  return runInNewContext(scriptText("redirect.js") + "\nhistoryRedirect(hash, maps)", { hash, maps });
+}
+
+test("historyRedirect maps every chapter id", () => {
+  const groups = {
+    spring: ["valley", "before"], owners: ["medieval", "royal"], resort: ["spa", "railway", "modernisme"],
+    "taken-back": ["war", "memory"], town: ["industry", "culture", "people", "growth"],
+  };
+  const maps = { chapterToPart: {}, legacyNotes: {}, citedSources: [] };
+  for (const [part, ids] of Object.entries(groups)) {
+    for (const id of ids) {
+      maps.chapterToPart[id] = part;
+      assert.equal(redirect("#" + id, maps), "/history/" + part + "#" + id);
+      assert.equal(redirect("#" + id + "-n999", maps), "/history/" + part + "#" + id);
+    }
+  }
+  for (const hash of ["", "#overview", "#welcome-n1", "#unknown", "#constructor"]) assert.equal(redirect(hash, maps), null);
+});
+
+test("a reused note number follows the same source and fact set, or its section", () => {
+  const content = siteFixture();
+  const original = { source: "fixture", facts: ["F-spring", "F-timeline"], locator: translated("original") };
+  const other = content.chapters[2].notes.a;
+  for (const [id, section, prefix, fallback] of [
+    ["war", content.chapters[2], "/history/taken-back#war-n", "/history/taken-back#war"],
+    ["overview", content.overview, "/history#welcome-n", "/history#overview"],
+  ]) {
+    const key = id + "-n1";
+    content.v1Anchors = { [key]: { section: id, source: "fixture", facts: ["F-spring", "F-timeline"] } };
+    section.notes = {
+      a: other, b: { ...original, facts: ["F-spring"] }, c: { ...original, source: other.source },
+      d: { ...original, facts: [...original.facts].reverse() }, e: original,
+    };
+    for (const [markers, expected] of [["{a}{b}{d}{e}", prefix + "3"], ["{a}{b}{c}{d}", prefix + "4"], ["{a}{b}{c}", fallback]]) {
+      if (id === "overview") section.intro = translated(markers);
+      else section.blocks[0].text = translated(markers);
+      assert.equal(redirect("#" + key, mapsFor(content)), expected);
+    }
+  }
+});
+
+test("historyRedirect sends sources and credits to the sources page and retired sources to its section", () => {
+  const content = citedOpening();
+  content.v1Anchors = { "war-n1": { section: "war", source: "g3-aig-refugi", facts: ["retired"] } };
+  const maps = mapsFor(content);
+  for (const key of ["sources", "credits", "src-crat2022", "src-costhuma2024", "src-fixture"]) {
+    assert.equal(redirect("#" + key, maps), "/history/sources#" + key);
+  }
+  assert.equal(redirect("#src-g3-aig-refugi", maps), "/history/sources#sources");
+});
+
+test("a spring-only draft never redirects to an unrendered part", () => {
+  const content = siteFixture();
+  content.v1Anchors = { "war-n1": { section: "war", source: "costhuma2024", facts: ["F-war-record"] } };
+  const maps = mapsFor(springOnly(content), { parts: ["spring"] });
+  assert.deepEqual(maps.chapterToPart, { valley: "spring", before: "spring" });
+  assert.deepEqual(maps.legacyNotes, {});
+  for (const hash of ["#war", "#war-n1"]) assert.equal(redirect(hash, maps), null);
+  assert.equal(redirect("#src-costhuma2024", maps), "/history/sources#sources");
+  assert.equal(redirect("#valley", maps), "/history/spring#valley");
+  assert.equal(redirect("#war", mapsFor(content)), "/history/taken-back#war");
+});
+
+test("welcome calls location.replace for old links and leaves new fragments alone", () => {
+  const html = site().get(welcome);
+  const links = html.match(/id="history-links">([\s\S]*?)<\/script>/)?.[1];
+  const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, js]) => js.includes("historyRedirect"));
+  assert.ok(code);
+  const replacements = [];
+  const location = { hash: "#war", replace: (target) => replacements.push(target) };
+  const handlers = {};
+  runInNewContext(code[1], {
+    document: { getElementById: () => ({ textContent: links }) },
+    location, addEventListener(type, listener) { handlers[type] = listener; },
+  });
+  assert.deepEqual(replacements, ["/history/taken-back#war"]);
+  assert.ok(handlers.hashchange, "an old link can be opened from the welcome page itself");
+  for (const hash of ["#welcome-n1", "#overview", "#valley", "#sources"]) {
+    location.hash = hash;
+    handlers.hashchange();
+  }
+  assert.deepEqual(replacements, ["/history/taken-back#war", "/history/spring#valley", "/history/sources#sources"]);
+});
+
+test("the frozen v1 anchor table is read from disk and reaches the welcome page's redirects", (t) => {
+  const source = fileURLToPath(new URL("./fixtures/history-narrative/", import.meta.url));
+  const narrative = mkdtempSync(join(tmpdir(), "history-anchors-"));
+  t.after(() => rmSync(narrative, { recursive: true, force: true }));
+  cpSync(source, narrative, { recursive: true });
+  const anchors = { "valley-n1": { section: "valley", source: "fixture", facts: ["F-spring"] } };
+  writeFileSync(join(narrative, "v1-note-anchors.json"), JSON.stringify(anchors));
+  const content = loadHistory(narrative, join(narrative, "facts.json"));
+  assert.deepEqual(content.v1Anchors, anchors);
+  assert.equal(redirect("#valley-n1", mapsFor(content)), "/history/spring#valley-n1");
+});

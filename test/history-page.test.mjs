@@ -106,3 +106,90 @@ test("switching language on the events page relabels the /history link", () => {
     assert.equal(page.historyLink.getAttribute("href"), "/history", `href after switching to ${lang}`);
   }
 });
+
+import * as renderer from "../history/lib/render.mjs";
+import { siteFixture, springOnly } from "./history-fixture.mjs";
+
+test("v1-note-anchors.json matches what history/content numbers", () => {
+  const expected = renderer.v1NoteAnchors(content());
+  const table = JSON.parse(readFileSync(join(root, "history/narrative/v1-note-anchors.json"), "utf8"));
+  assert.deepEqual(table, expected);
+  const ids = [...renderHistory(content()).matchAll(/<li id="([^"]+-n\d+)">/g)].map(([, id]) => id);
+  assert.deepEqual(Object.keys(table).sort(), ids.sort());
+});
+
+function loadNarrative({ stored, language, hash = "", langs = ["en", "ca", "es"] }) {
+  const fixture = springOnly(siteFixture());
+  if (langs.length === 1) fixture.chapters[0].blocks[0].text = { en: "English only {a}" };
+  const html = renderer.renderSite(fixture, { parts: ["spring"], langs }).get("history/spring.html");
+  const attr = (name) => html.match(new RegExp(name + '="([^"]+)"'))?.[1];
+  const dataset = { langs: attr("data-langs"), page: attr("data-page") };
+  const scrolls = [], writes = [], changes = [];
+  const target = (id) => ({ scrollIntoView: () => scrolls.push(id) });
+  const buttons = langs.map((l) => ({
+    dataset: { l }, setAttribute() {}, addEventListener(event, handler) { this[event] = handler; },
+  }));
+  const description = { getAttribute: attr };
+  const document = {
+    documentElement: { dataset, style: {} },
+    querySelectorAll: (s) => s === ".langs button" ? buttons : [],
+    querySelector(s) {
+      if (s.startsWith("meta")) return description;
+      const lang = s.match(/data-lang="(\w+)"/)[1];
+      return { ...target("heading"), textContent: fixture.parts[0].title[lang] };
+    },
+    getElementById: (id) => html.includes('id="' + id + '"') ? target(id) : null,
+  };
+  const context = vm.createContext({
+    document, navigator: { language }, location: { hash },
+    window: { posthog: { capture: (_, event) => changes.push(event) } },
+    localStorage: {
+      getItem(key) { assert.equal(key, "lge.lang"); if (stored instanceof Error) throw stored; return stored; },
+      setItem(key, value) { writes.push([key, value]); stored = value; },
+    },
+  });
+  const run = (file) => vm.runInContext(readFileSync(join(root, "history", file), "utf8"), context);
+  run("head.js");
+  const before = [dataset.show, document.documentElement.lang];
+  run("narrative-page.js");
+  return { before, dataset, document, buttons, description, changes, stored, writes, scrolls };
+}
+
+for (const [name, stored, language, expected] of [
+  ["picks the stored language", "es", "ca-ES", "es"],
+  ["ignores invalid stored language", "de", "ca-ES", "ca"],
+  ["survives throwing storage", new Error("blocked"), "es", "es"],
+  ["falls back to English", null, "de-DE", "en"],
+]) {
+  test("head script " + name, () => {
+    const page = loadNarrative({ stored, language });
+    assert.deepEqual(page.before, [expected, expected]);
+    assert.equal(page.dataset.show, expected);
+    assert.deepEqual(page.writes, []);
+  });
+}
+
+test("an English-only draft stays visible with stored Catalan", () => {
+  const page = loadNarrative({ stored: "ca", language: "ca-ES", langs: ["en"] });
+  assert.deepEqual(page.before, ["en", "en"]);
+  assert.equal(page.dataset.show, "en");
+  assert.equal(page.document.title, "The spring");
+  assert.equal(page.description.content, "Follow the spring.");
+  assert.equal(page.stored, "ca");
+  assert.deepEqual(page.writes, []);
+});
+
+test("switching updates the title, description, stored choice and analytics page", () => {
+  const page = loadNarrative({ stored: "en" });
+  page.buttons[1].click();
+  assert.equal(page.document.title, "La font");
+  assert.equal(page.description.content, "Seguiu la font.");
+  assert.deepEqual(page.writes, [["lge.lang", "ca"]]);
+  assert.equal(page.changes[0].page, "history/spring");
+});
+
+test("a missing note falls back to its chapter or the current part heading", () => {
+  assert.deepEqual(loadNarrative({ hash: "#valley-n9" }).scrolls, ["valley"]);
+  assert.deepEqual(loadNarrative({ hash: "#spring-n9" }).scrolls, ["heading"]);
+  for (const hash of ["#war-n9", "#valley-n1", "#unknown"]) assert.deepEqual(loadNarrative({ hash }).scrolls, []);
+});

@@ -61,6 +61,7 @@ export function loadHistory(dir, factsPath, { sharedDir = dir } = {}) {
     parts: parts ?? [],
     hasPartsFile: parts !== undefined,
     excludedFacts: new Map(Array.from(exclusions, ([id, { reason }]) => [id, reason])),
+    v1Anchors: readOptionalJson(join(dir, "v1-note-anchors.json"), {}),
     progress: readOptionalJson(join(dir, "progress.json")),
   };
   if (loadErrors.length) content.loadErrors = loadErrors;
