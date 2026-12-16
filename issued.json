@@ -1450,5 +1450,645 @@
     "issuedAt": "2026-12-15T05:16:51.783Z",
     "eventId": "iil0q8rmc2jebf5qchnv46pjbg",
     "createdAt": "2026-12-15T05:25:29.903Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-05-26118d2c|8f7507e5fbdb5e8fe4d6a83c3b6893859ac31ef66164851c786b4a28fadee431": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-05-26118d2c",
+    "fingerprint": "8f7507e5fbdb5e8fe4d6a83c3b6893859ac31ef66164851c786b4a28fadee431",
+    "summary": "Montseny Christmas festivities 2026 | Festes de Nadal de Montseny 2026 | Fiestas de Navidad de Montseny 2026",
+    "startTime": "2026-12-05",
+    "town": "Montseny",
+    "source": "https://www.montseny.cat/actualitat/agenda/calendari-festes-de-nadal-2026.html",
+    "issuedAt": "2026-12-16T05:14:52.176Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-18-bd29af0f|eedb376a40595b1bc6c37f8b22a7c8d9855e848b425ae739c715bd43d3efb3ff": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-18-bd29af0f",
+    "fingerprint": "eedb376a40595b1bc6c37f8b22a7c8d9855e848b425ae739c715bd43d3efb3ff",
+    "summary": "Opening of the new dog play area | Inauguració del nou espai d'esbarjo per a gossos | Inauguración del nuevo espacio de recreo para perros",
+    "startTime": "2026-12-18T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-del-nou-espai-desbarjo-per-a-gossos.html",
+    "issuedAt": "2026-12-16T05:14:52.181Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-20-0e963507|465183311ba5d1a9907afd8c6351b67b76b23bd1854465db061d9c347f393379": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-20-0e963507",
+    "fingerprint": "465183311ba5d1a9907afd8c6351b67b76b23bd1854465db061d9c347f393379",
+    "summary": "3-Hour TT Endurance Race of Moto Club Cingles de Bertí | 3h de resistència TT del Moto Club Cingles de Bertí | 3h de resistencia TT del Moto Club Cingles de Bertí",
+    "startTime": "2026-12-20T08:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/14529-3h-de-resistencia-tt-del-moto-club-cingles-de-berti.html",
+    "issuedAt": "2026-12-16T05:14:52.185Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-20-1dd205bb|eddd87e4229e430150f1fbc4cf301a6d3d9bf74ac625ed498ff9ca93d60af3d0": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-20-1dd205bb",
+    "fingerprint": "eddd87e4229e430150f1fbc4cf301a6d3d9bf74ac625ed498ff9ca93d60af3d0",
+    "summary": "Micropastorets | Micropastorets | Micropastorets",
+    "startTime": "2026-12-20T18:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/micropastorets.html",
+    "issuedAt": "2026-12-16T05:14:52.188Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-20-da114041|4dc2f8ac1dddfa182c0fb32222629f8f1d45efd123700d41bb053499fd1f4819": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-20-da114041",
+    "fingerprint": "4dc2f8ac1dddfa182c0fb32222629f8f1d45efd123700d41bb053499fd1f4819",
+    "summary": "Father Christmas at the weekly market | El Pare Noel al Mercat setmanal | Papá Noel en el mercado semanal",
+    "startTime": "2026-12-20T10:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16410-el-pare-noel-al-mercat-setmanal.html",
+    "issuedAt": "2026-12-16T05:14:52.191Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-20-ee480c8f|8626a32d74e9adb90d4e8491b7299b56685ba077588529f336a9f5d784a0569d": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-20-ee480c8f",
+    "fingerprint": "8626a32d74e9adb90d4e8491b7299b56685ba077588529f336a9f5d784a0569d",
+    "summary": "Christmas Fair | Fira de Nadal | Feria de Navidad",
+    "startTime": "2026-12-20T10:00:00",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17281-fira-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.192Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-21-b30e1ee7|0aaa6400872b7a397d6de64db8e91ade5ff124f25705e2f20b6976d63c63f8ea": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-21-b30e1ee7",
+    "fingerprint": "0aaa6400872b7a397d6de64db8e91ade5ff124f25705e2f20b6976d63c63f8ea",
+    "summary": "Christmas workshops | Tallers de Nadal | Talleres de Navidad",
+    "startTime": "2026-12-21T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/tallers-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.194Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-21-d31493df|22c4a6377d79c261894c8243e4fca84ab10d199718787e505ea9bc8dd978fdac": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-21-d31493df",
+    "fingerprint": "22c4a6377d79c261894c8243e4fca84ab10d199718787e505ea9bc8dd978fdac",
+    "summary": "Christmas dance for seniors | Ball de Nadal per a la gent gran | Baile de Navidad para personas mayores",
+    "startTime": "2026-12-21T17:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16411-ball-de-nadal-per-a-la-gent-gran.html",
+    "issuedAt": "2026-12-16T05:14:52.196Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-22-d4905e59|e9e0cd5b9dfbdc37e2501b6354b372d68f9b638f71e3fc6212ba744f66d81e22": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-22-d4905e59",
+    "fingerprint": "e9e0cd5b9dfbdc37e2501b6354b372d68f9b638f71e3fc6212ba744f66d81e22",
+    "summary": "Espai Zero: Christmas snack | Espai Zero. Berenar de Nadal | Espai Zero. Merienda de Navidad",
+    "startTime": "2026-12-22T17:30:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/espai-zero-berenar-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.198Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-23-af47c15c|68c9ef15f877c3264e41853c99102e4ccfc8e821021c4cebf30b8f4dfef1c421": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-23-af47c15c",
+    "fingerprint": "68c9ef15f877c3264e41853c99102e4ccfc8e821021c4cebf30b8f4dfef1c421",
+    "summary": "Children's show with Lali BeGood | Espectacle infantil amb Lali BeGood | Espectáculo infantil con Lali BeGood",
+    "startTime": "2026-12-23T17:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/espectacle-infantil-amb-lali-begood-.html",
+    "issuedAt": "2026-12-16T05:14:52.199Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-23-f8678625|4cd52112cd75d03fe24dbf7843c632fe821771763632a2a9a06848e7b3e71d3f": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-23-f8678625",
+    "fingerprint": "4cd52112cd75d03fe24dbf7843c632fe821771763632a2a9a06848e7b3e71d3f",
+    "summary": "\"Essence\" dance show | Espectacle de dansa \"Essence\" | Espectáculo de danza \"Essence\"",
+    "startTime": "2026-12-23T20:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/essence.html",
+    "issuedAt": "2026-12-16T05:14:52.200Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-25-eb3569da|66f28a84ec14f016b15df67281971984b02d1e63dab978a72c14122883ab1f69": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-25-eb3569da",
+    "fingerprint": "66f28a84ec14f016b15df67281971984b02d1e63dab978a72c14122883ab1f69",
+    "summary": "Special Christmas Quinto | Quinto especial de Nadal | Quinto especial de Navidad",
+    "startTime": "2026-12-25T18:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/quinto-especial-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.202Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-25-f7664bde|77a1486dbf0dad3da3ee4e69b5b5d34d93096077ef6bdb06fd496dfb2f205800": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-25-f7664bde",
+    "fingerprint": "77a1486dbf0dad3da3ee4e69b5b5d34d93096077ef6bdb06fd496dfb2f205800",
+    "summary": "Pastorets | Pastorets | Pastorets",
+    "startTime": "2026-12-25",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/21894-pastorets.html",
+    "issuedAt": "2026-12-16T05:14:52.205Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-26-23643378|592cf6e8f2b90e92f4c81b1d3f771d246f409ea9348d73923b90daa0dd2e59b7": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-26-23643378",
+    "fingerprint": "592cf6e8f2b90e92f4c81b1d3f771d246f409ea9348d73923b90daa0dd2e59b7",
+    "summary": "Christmas carol singing | Cantada de Nadales | Cantada de villancicos",
+    "startTime": "2026-12-26T12:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21522-cantada-de-nadales.html",
+    "issuedAt": "2026-12-16T05:14:52.206Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-26-305d4dcd|20c23c84753685839b7a4f1724535a156a932dc71086944ca460611c992756ab": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-26-305d4dcd",
+    "fingerprint": "20c23c84753685839b7a4f1724535a156a932dc71086944ca460611c992756ab",
+    "summary": "Christmas Quinto | Quinto de Nadal | Quinto de Navidad",
+    "startTime": "2026-12-26T22:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15269-quinto-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.207Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-26-5fd515b1|1ca1d0da58f969d1a71ce287fda3ac3146fda4cbffdf68dbcbb9b7533cc6668b": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-26-5fd515b1",
+    "fingerprint": "1ca1d0da58f969d1a71ce287fda3ac3146fda4cbffdf68dbcbb9b7533cc6668b",
+    "summary": "Festival Silenci: David Bowie: The Final Act | Festival Silenci: David Bowie: The Final Act | Festival Silenci: David Bowie: The Final Act",
+    "startTime": "2026-12-26T20:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/festival-silenci-david-bowie-the-final-act.html",
+    "issuedAt": "2026-12-16T05:14:52.207Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-26-88b1e098|d8f7dba75cfdca4bd8730c034a839707dd84ac7e5e94715be7bc10ea4ea1fcbe": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-26-88b1e098",
+    "fingerprint": "d8f7dba75cfdca4bd8730c034a839707dd84ac7e5e94715be7bc10ea4ea1fcbe",
+    "summary": "Motorbike ride up to Sant Bartomeu | Pujada amb moto a Sant Bartomeu | Subida en moto a Sant Bartomeu",
+    "startTime": "2026-12-26T09:00:00",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/pujada-amb-moto-a-sant-bartomeu.html",
+    "issuedAt": "2026-12-16T05:14:52.208Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-26-fc1ab2c5|dbd9191ee7b2b450c7d95fcd2d571509aeeadc30e505737a2c622ef59160e28e": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-26-fc1ab2c5",
+    "fingerprint": "dbd9191ee7b2b450c7d95fcd2d571509aeeadc30e505737a2c622ef59160e28e",
+    "summary": "Charity quinto | Quinto solidari | Quinto solidario",
+    "startTime": "2026-12-26T18:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/21896-quinto-solidari.html",
+    "issuedAt": "2026-12-16T05:14:52.209Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-26-ff202a70|932a07d3821bedfb60ec37ad5ef9f1825db84eea469ac276a62dc77a23560f2e": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-26-ff202a70",
+    "fingerprint": "932a07d3821bedfb60ec37ad5ef9f1825db84eea469ac276a62dc77a23560f2e",
+    "summary": "Els Pastorets | Els Pastorets | Els Pastorets",
+    "startTime": "2026-12-26T18:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15265-els-pastorets.html",
+    "issuedAt": "2026-12-16T05:14:52.209Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-330e62ac|91bfae9110d36513f6ac40492034e079d6145af5de129b9b6dfe7778fdd13a16": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-330e62ac",
+    "fingerprint": "91bfae9110d36513f6ac40492034e079d6145af5de129b9b6dfe7778fdd13a16",
+    "summary": "Youth Christmas: get your fill of good emotions | Nadal Jove, taca't de bones emocions | Navidad Joven, llénate de buenas emociones",
+    "startTime": "2026-12-27",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11499-nadal-jove-tacat-de-bones-emocions.html",
+    "issuedAt": "2026-12-16T05:14:52.210Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-58cc8fa1|e883ee316064cb6b998a2ae2e1404918786a9460957f7ba1dc1dbb73e8f456aa": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-58cc8fa1",
+    "fingerprint": "e883ee316064cb6b998a2ae2e1404918786a9460957f7ba1dc1dbb73e8f456aa",
+    "summary": "Roller disco | Roller disco | Roller disco",
+    "startTime": "2026-12-27T18:00:00",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/roller-disco-.html",
+    "issuedAt": "2026-12-16T05:14:52.211Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-9ddc1fa3|5d7174851f21ce5e582e27755ce989a3e838db0ebc6c1d3cf5770b5827a8c743": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-9ddc1fa3",
+    "fingerprint": "5d7174851f21ce5e582e27755ce989a3e838db0ebc6c1d3cf5770b5827a8c743",
+    "summary": "Musical vermouth | Vermut musical | Vermut musical",
+    "startTime": "2026-12-27T12:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11498-vermut-musical.html",
+    "issuedAt": "2026-12-16T05:14:52.212Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-b9d89ffa|3a92ecec68b7ddd808d2281c5b59bfb4d98ecca816257d30e6755d6bc0b5ae14": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-b9d89ffa",
+    "fingerprint": "3a92ecec68b7ddd808d2281c5b59bfb4d98ecca816257d30e6755d6bc0b5ae14",
+    "summary": "Festival Silenci: Remei de ca la fresca, Però abans d’això hi haurà set | Festival Silenci: Remei de ca la fresca, Però abans d’això hi haurà set | Festival Silenci: Remei de ca la fresca, Però abans d’això hi haurà set",
+    "startTime": "2026-12-27T20:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/festival-silenci-remei-de-ca-la-fresca-pero-abans-daixo-hi-haura-set.html",
+    "issuedAt": "2026-12-16T05:14:52.214Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-d185f9e8|d911bed7109876e16fdca35fef1960f1a9cc03c73587453977c8e46f402aa48b": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-d185f9e8",
+    "fingerprint": "d911bed7109876e16fdca35fef1960f1a9cc03c73587453977c8e46f402aa48b",
+    "summary": "Pastorets de Canovelles 2026 | Pastorets de Canovelles 2026 | Pastorets de Canovelles 2026",
+    "startTime": "2026-12-27T19:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/pastorets-de-canovelles-2026-.html",
+    "issuedAt": "2026-12-16T05:14:52.215Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-ddbf2a7e|f222237d1d0163fefdef84746938bd48bde04d6a9d40041c1e709b363582816d": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-ddbf2a7e",
+    "fingerprint": "f222237d1d0163fefdef84746938bd48bde04d6a9d40041c1e709b363582816d",
+    "summary": "CHV Christmas Quinto (bingo) | Quinto de Nadal del CHV | Quinto de Navidad del CHV",
+    "startTime": "2026-12-27T18:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/quinto-de-nadal-del-chv.html",
+    "issuedAt": "2026-12-16T05:14:52.216Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-27-efeef12c|269b4a9c8653354babc510eed24fd719b724c723f70d1b107de8c032399df662": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-27-efeef12c",
+    "fingerprint": "269b4a9c8653354babc510eed24fd719b724c723f70d1b107de8c032399df662",
+    "summary": "Royal Page in the Ca n'Illa neighbourhood | Patge reial al barri de Ca n'Illa | Paje real en el barrio de Ca n'Illa",
+    "startTime": "2026-12-27T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-ca-nilla-.html",
+    "issuedAt": "2026-12-16T05:14:52.217Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-2491a02d|f2666c2fb848de4aba0a2d06a712f811aa396386e39e654599589d5fd1866262": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-2491a02d",
+    "fingerprint": "f2666c2fb848de4aba0a2d06a712f811aa396386e39e654599589d5fd1866262",
+    "summary": "Innocent, find your llufa! | Innocent, troba la teva llufa! | Inocente, ¡encuentra tu llufa!",
+    "startTime": "2026-12-28T10:30:00",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/innocent-troba-la-teva-llufa-.html",
+    "issuedAt": "2026-12-16T05:14:52.218Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-30a309b7|b82762d0aeb823629c5579403df5fe979295cdabfb4bb0344c63f023fd229fa3": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-30a309b7",
+    "fingerprint": "b82762d0aeb823629c5579403df5fe979295cdabfb4bb0344c63f023fd229fa3",
+    "summary": "Children's workshop \"Snowman\" | Taller infantil \"Ninot de neu\" | Taller infantil \"Muñeco de nieve\"",
+    "startTime": "2026-12-28T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-ninot-de-neu.html",
+    "issuedAt": "2026-12-16T05:14:52.218Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-65863483|3ca6d2e4d1ce923d33a4d90cd63a35459529d5f0babb91e04b56bd4e26d0d5c2": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-65863483",
+    "fingerprint": "3ca6d2e4d1ce923d33a4d90cd63a35459529d5f0babb91e04b56bd4e26d0d5c2",
+    "summary": "Festival Silenci: \"Dusminguet i la patxanga jonda\" | Festival Silenci: \"Dusminguet i la patxanga jonda\" | Festival Silenci: \"Dusminguet i la patxanga jonda\"",
+    "startTime": "2026-12-28T19:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/festival-silenci-dusminguet-i-la-patxanga-jonda.html",
+    "issuedAt": "2026-12-16T05:14:52.219Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-908c4dae|cf3a45a91434846ab866c3edf15d91a1ff7f3cbafa38075d914d01a5ce91eee7": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-908c4dae",
+    "fingerprint": "cf3a45a91434846ab866c3edf15d91a1ff7f3cbafa38075d914d01a5ce91eee7",
+    "summary": "Royal Page in the Santa Rita neighbourhood | Patge reial al barri de Santa Rita | Paje real en el barrio de Santa Rita",
+    "startTime": "2026-12-28T10:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-santa-rita.html",
+    "issuedAt": "2026-12-16T05:14:52.220Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-a36289d0|630a03a3d0cbf39d16d4887a0d0bb74893ad82c486a5d61ffe0b80299be744a9": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-a36289d0",
+    "fingerprint": "630a03a3d0cbf39d16d4887a0d0bb74893ad82c486a5d61ffe0b80299be744a9",
+    "summary": "Christmas day camp for children and teenagers with ASD | Casal de Nadal per a infants i adolescents amb TEA | Casal de Navidad para niños y adolescentes con TEA",
+    "startTime": "2026-12-28T18:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20193-casal-de-nadal-per-a-infants-i-adolescents-amb-tea.html",
+    "issuedAt": "2026-12-16T05:14:52.221Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-c7ccf50e|bb3b7bae0db1485bb57f05252c7b5c8264548068a1288b060c27fb6396cc30e3": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-c7ccf50e",
+    "fingerprint": "bb3b7bae0db1485bb57f05252c7b5c8264548068a1288b060c27fb6396cc30e3",
+    "summary": "Christmas Park | Parc de Nadal | Parque de Navidad",
+    "startTime": "2026-12-28",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16412-parc-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.221Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-cd4f2212|cf81368a766bab98215fb3faeb8a9bcd609657f21180d452bca92c627e02f94f": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-cd4f2212",
+    "fingerprint": "cf81368a766bab98215fb3faeb8a9bcd609657f21180d452bca92c627e02f94f",
+    "summary": "Family workshop \"A magic lantern for Three Kings' Night!\" | Taller familiar \"Un fanalet màgic per la nit de Reis!\" | Taller familiar \"¡Un farolito mágico para la noche de Reyes!\"",
+    "startTime": "2026-12-28T17:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16317-taller-familiar-un-fanalet-magic-per-la-nit-de-reis.html",
+    "issuedAt": "2026-12-16T05:14:52.222Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-28-daaa7464|d78726752c1d0b7c9f4279fb662c8b4ce35a27881adba29a1f558c1e4bd0da61": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-28-daaa7464",
+    "fingerprint": "d78726752c1d0b7c9f4279fb662c8b4ce35a27881adba29a1f558c1e4bd0da61",
+    "summary": "First aid course for young people | Curs de primers auxilis per a joves | Curso de primeros auxilios para jóvenes",
+    "startTime": "2026-12-28T09:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/curs-de-primers-auxilis-per-a-joves.html",
+    "issuedAt": "2026-12-16T05:14:52.223Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-29-3f97e85d|bd444fb59ce97408a70419e44ba2bae0b60f294f7a1903ed77fd7e1f6f4f31f8": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-29-3f97e85d",
+    "fingerprint": "bd444fb59ce97408a70419e44ba2bae0b60f294f7a1903ed77fd7e1f6f4f31f8",
+    "summary": "Family workshop: A magic lantern for Three Kings' Night! | Taller familiar \"Un fanalet màgic per la nit de Reis!\" | Taller familiar: ¡Un farolillo mágico para la noche de Reyes!",
+    "startTime": "2026-12-29T17:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/taller-familiar-un-fanalet-magic-per-la-nit-de-reis-.html",
+    "issuedAt": "2026-12-16T05:14:52.224Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-29-62381636|f2c186fdefdb341b5c5ea7491f7eb48bab4d78b6f773791b329448c0db1d0d51": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-29-62381636",
+    "fingerprint": "f2c186fdefdb341b5c5ea7491f7eb48bab4d78b6f773791b329448c0db1d0d51",
+    "summary": "Christmas Day Camp for Children and Teenagers with ASD | Casal de Nadal per a infants i adolescents amb TEA | Casal de Navidad para niños y adolescentes con TEA",
+    "startTime": "2026-12-29T18:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20194-casal-de-nadal-per-a-infants-i-adolescents-amb-tea.html",
+    "issuedAt": "2026-12-16T05:14:52.225Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-29-b9b4cb35|0044223c7698ba81d6057f36cdf3c8db51737b4e2d2f4263ff66301c71cec364": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-29-b9b4cb35",
+    "fingerprint": "0044223c7698ba81d6057f36cdf3c8db51737b4e2d2f4263ff66301c71cec364",
+    "summary": "Children's workshop \"Snowball\" | Taller infantil \"Bola de neu\" | Taller infantil \"Bola de nieve\"",
+    "startTime": "2026-12-29T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-bola-de-neu.html",
+    "issuedAt": "2026-12-16T05:14:52.226Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-30-85988764|135777826a79290f82b2f11374cc4796f135066b27e682daf3e45ca5e219c0af": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-30-85988764",
+    "fingerprint": "135777826a79290f82b2f11374cc4796f135066b27e682daf3e45ca5e219c0af",
+    "summary": "Christmas Day Camp for Children and Teenagers with ASD | Casal de Nadal per a infants i adolescents amb TEA | Casal de Navidad para niños y adolescentes con TEA",
+    "startTime": "2026-12-30T18:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20195-casal-de-nadal-per-a-infants-i-adolescents-amb-tea.html",
+    "issuedAt": "2026-12-16T05:14:52.227Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-30-e4c8c98d|86037421b1f26081f5c462d93b56f12a6cb4f7ce2e7542631e3dfd38dc5d0ee7": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-30-e4c8c98d",
+    "fingerprint": "86037421b1f26081f5c462d93b56f12a6cb4f7ce2e7542631e3dfd38dc5d0ee7",
+    "summary": "Children's workshop \"Christmas Keyrings\" | Taller infantil \"Clauers de Nadal\" | Taller infantil \"Llaveros de Navidad\"",
+    "startTime": "2026-12-30T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-clauers-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.228Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-31-1dc538b3|b156976ff868025c72880fde94eacda575060b79d9e905535246c620c5976613": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-31-1dc538b3",
+    "fingerprint": "b156976ff868025c72880fde94eacda575060b79d9e905535246c620c5976613",
+    "summary": "Saint Sylvester Run (10 km) | Cursa Sant Silvestre (10 km) | Carrera San Silvestre (10 km)",
+    "startTime": "2026-12-31T10:30:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11501-cursa-sant-silvestre.html",
+    "issuedAt": "2026-12-16T05:14:52.228Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-31-68991510|b5eeca4160a4c0cdd119836d04e6f43c77900a390bdc14379274db4611ea8709": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-31-68991510",
+    "fingerprint": "b5eeca4160a4c0cdd119836d04e6f43c77900a390bdc14379274db4611ea8709",
+    "summary": "Little New Year's Eve | Cap d'Any Menut | Nochevieja Menuda",
+    "startTime": "2026-12-31T09:45:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20265-cap-dany-menut.html",
+    "issuedAt": "2026-12-16T05:14:52.229Z"
+  },
+  "2026-12-16-060738-0db54c4a|2026-12-31-edbc6ff6|fde649b592238312792d6be93b4bb28cd7ab188eab7503617c772a4c9034f3e6": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2026-12-31-edbc6ff6",
+    "fingerprint": "fde649b592238312792d6be93b4bb28cd7ab188eab7503617c772a4c9034f3e6",
+    "summary": "The Man of the Noses | L'Home dels Nassos | El Hombre de las Narices",
+    "startTime": "2026-12-31T09:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11502-lhome-dels-nassos.html",
+    "issuedAt": "2026-12-16T05:14:52.230Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-01-5a1a0bc6|d42b3124506ff0e61ee69ce55feb11dac4ff6e79d46f639c6864ad90da5767dc": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-01-5a1a0bc6",
+    "fingerprint": "d42b3124506ff0e61ee69ce55feb11dac4ff6e79d46f639c6864ad90da5767dc",
+    "summary": "New Year's Eve party | Revetlla de Cap d'Any | Fiesta de Fin de Año",
+    "startTime": "2027-01-01T01:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/revetlla-de-cap-dany.html",
+    "issuedAt": "2026-12-16T05:14:52.231Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-01-fa7e6d95|14879ed8e985e1078525274beb5089e8122a8cd5bc9c948059a5ddac6c021b56": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-01-fa7e6d95",
+    "fingerprint": "14879ed8e985e1078525274beb5089e8122a8cd5bc9c948059a5ddac6c021b56",
+    "summary": "Children's Pastorets | Pastorets infantils | Pastorets infantiles",
+    "startTime": "2027-01-01T18:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15263-pastorets-infantils.html",
+    "issuedAt": "2026-12-16T05:14:52.235Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-01-fdac5f6b|20bb875930dcfd0fae388974e4837d8634fa577dc71d11152c60dcb226d5eb22": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-01-fdac5f6b",
+    "fingerprint": "20bb875930dcfd0fae388974e4837d8634fa577dc71d11152c60dcb226d5eb22",
+    "summary": "Big New Year's Party | Gran revetlla de Cap d'Any | Gran fiesta de Fin de Año",
+    "startTime": "2027-01-01T00:30:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11503-gran-revetlla-de-cap-dany.html",
+    "issuedAt": "2026-12-16T05:14:52.236Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-01-fee117ee|2f322f61c9a052955ebaab0bdd0340ed4e8d20f41459d66cbeea620e0985d4ec": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-01-fee117ee",
+    "fingerprint": "2f322f61c9a052955ebaab0bdd0340ed4e8d20f41459d66cbeea620e0985d4ec",
+    "summary": "New Year's Party | Festa de Cap d'Any | Fiesta de Año Nuevo",
+    "startTime": "2027-01-01T00:30:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/festa-de-cap-dany-.html",
+    "issuedAt": "2026-12-16T05:14:52.236Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-02-7982eb40|be665216dfd67f7aedb7cf6c76b3e6723e3855d4859f31a1532f28c5380aef0a": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-02-7982eb40",
+    "fingerprint": "be665216dfd67f7aedb7cf6c76b3e6723e3855d4859f31a1532f28c5380aef0a",
+    "summary": "Nativity Scene Night | La Nit del Pessebre | La Noche del Belén",
+    "startTime": "2027-01-02T20:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/la-nit-del-pessebre.html",
+    "issuedAt": "2026-12-16T05:14:52.238Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-02-c679688b|78eb2b325252d6fb0002fdbf9479569c7fb1949d89ab1eb543aa92ed221abf3b": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-02-c679688b",
+    "fingerprint": "78eb2b325252d6fb0002fdbf9479569c7fb1949d89ab1eb543aa92ed221abf3b",
+    "summary": "Christmas Quinto | Quinto de Nadal | Quinto de Navidad",
+    "startTime": "2027-01-02T22:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15278-quinto-de-nadal.html",
+    "issuedAt": "2026-12-16T05:14:52.238Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-03-20c84d45|abd1d32883f00a435bc3024df4b8e56c19a19d952dac908497f9403e2edb3c1b": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-03-20c84d45",
+    "fingerprint": "abd1d32883f00a435bc3024df4b8e56c19a19d952dac908497f9403e2edb3c1b",
+    "summary": "Pastorets (Nativity play) | Pastorets | Pastorets",
+    "startTime": "2027-01-03T18:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23495-pastorets.html",
+    "issuedAt": "2026-12-16T05:14:52.239Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-03-4e685a12|a3e49505220898589b925b4ada79a581409365537d2c90b08501e50fbbff8f01": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-03-4e685a12",
+    "fingerprint": "a3e49505220898589b925b4ada79a581409365537d2c90b08501e50fbbff8f01",
+    "summary": "Royal Pages | Patges Reials | Pajes Reales",
+    "startTime": "2027-01-03T17:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/patges-reials.html",
+    "issuedAt": "2026-12-16T05:14:52.240Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-03-a7748ecc|11dc25e2a4b84e6f7588914f7067882e9e47f3cfd0e1f138097f7aa4aa90130a": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-03-a7748ecc",
+    "fingerprint": "11dc25e2a4b84e6f7588914f7067882e9e47f3cfd0e1f138097f7aa4aa90130a",
+    "summary": "Royal Camp | Campament reial | Campamento real",
+    "startTime": "2027-01-03",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17332-campament-reial.html",
+    "issuedAt": "2026-12-16T05:14:52.240Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-03-d57aedc7|d177208fd2865f9c03b1d2d23b8c523eda4093044ec004533980962b4ac81cfe": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-03-d57aedc7",
+    "fingerprint": "d177208fd2865f9c03b1d2d23b8c523eda4093044ec004533980962b4ac81cfe",
+    "summary": "Youth Pastorets | Pastorets joves | Pastorets juveniles",
+    "startTime": "2027-01-03T18:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/pastorets-joves.html",
+    "issuedAt": "2026-12-16T05:14:52.241Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-04-4c56418f|35c77db1c3f1b365cda4f62ec370d8f09b8f5fd93733b2c4b15f0f01e2eace92": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-04-4c56418f",
+    "fingerprint": "35c77db1c3f1b365cda4f62ec370d8f09b8f5fd93733b2c4b15f0f01e2eace92",
+    "summary": "Royal Camp | Campament reial | Campamento real",
+    "startTime": "2027-01-04T16:00:00",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/17333-campament-reial.html",
+    "issuedAt": "2026-12-16T05:14:52.243Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-04-936f3993|6a078e5ac200d3996f82018956f1ec6eea02bb189bc9f7ddc9781e597799588e": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-04-936f3993",
+    "fingerprint": "6a078e5ac200d3996f82018956f1ec6eea02bb189bc9f7ddc9781e597799588e",
+    "summary": "Children's workshop \"Fanalets\" | Taller infantil \"Fanalets\" | Taller infantil \"Fanalets\"",
+    "startTime": "2027-01-04T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-fanalets.html",
+    "issuedAt": "2026-12-16T05:14:52.244Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-1ad71a5a|9b55f67d2b9f02adcfbbe5a1e91f3a310aea8703e98cb0682eaf248e31ecb968": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-1ad71a5a",
+    "fingerprint": "9b55f67d2b9f02adcfbbe5a1e91f3a310aea8703e98cb0682eaf248e31ecb968",
+    "summary": "Three Kings' Parade | Cavalcada dels Reis d'Orient | Cabalgata de los Reyes de Oriente",
+    "startTime": "2027-01-05T18:00:00",
+    "town": "L'Ametlla del Vallès",
+    "source": "https://www.ametlla.cat/actualitat/agenda/cavalcada-dels-reis-dorient.html",
+    "issuedAt": "2026-12-16T05:14:52.244Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-1afa4151|446059e5bcdf34d02281f0df597ab3ff769bc35c3a1a8859cc6e12caf9fc1f07": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-1afa4151",
+    "fingerprint": "446059e5bcdf34d02281f0df597ab3ff769bc35c3a1a8859cc6e12caf9fc1f07",
+    "summary": "Visit of the Three Kings to Corró d'Avall | Visita de Ses Majestats els Reis d'Orient a Corró d'Avall | Visita de Sus Majestades los Reyes de Oriente a Corró d'Avall",
+    "startTime": "2027-01-05T16:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20273-visita-de-ses-majestats-els-reis-dorient-a-corro-davall.html",
+    "issuedAt": "2026-12-16T05:14:52.245Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-46263502|740ac741b73b8b78dabd310fda96c3ce26f501ce594df9adfc2b7e6a152aaa5d": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-46263502",
+    "fingerprint": "740ac741b73b8b78dabd310fda96c3ce26f501ce594df9adfc2b7e6a152aaa5d",
+    "summary": "Three Kings' Parade | Cavalcada de Reis | Cabalgata de Reyes",
+    "startTime": "2027-01-05T18:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23496-cavalcada-de-reis.html",
+    "issuedAt": "2026-12-16T05:14:52.246Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-46f4c5c2|30a37f2b33c55427fb8969eda3c8f66da75444fdb4b07c3e60ab494eadff6eee": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-46f4c5c2",
+    "fingerprint": "30a37f2b33c55427fb8969eda3c8f66da75444fdb4b07c3e60ab494eadff6eee",
+    "summary": "Visit of the Three Kings to Bellavista | Visita de Ses Majestats els Reis d'Orient a Bellavista | Visita de Sus Majestades los Reyes de Oriente a Bellavista",
+    "startTime": "2027-01-05T17:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20274-visita-de-ses-majestats-els-reis-dorient-a-bellavista.html",
+    "issuedAt": "2026-12-16T05:14:52.246Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-6c5e4327|5aaf4cc9922fe29aa085f7aad4b84135cf5c678eea85d37adde8ac9f2a17bd27": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-6c5e4327",
+    "fingerprint": "5aaf4cc9922fe29aa085f7aad4b84135cf5c678eea85d37adde8ac9f2a17bd27",
+    "summary": "Parade of the Three Kings | Cavalcada de Ses Majestats els Reis d'Orient | Cabalgata de Sus Majestades los Reyes de Oriente",
+    "startTime": "2027-01-05T17:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11504-cavalcada-de-ses-majestats-els-reis-dorient.html",
+    "issuedAt": "2026-12-16T05:14:52.247Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-c75bc3b6|95e110aff3bf1b6b9360f689852a4ec02bd673e299a87e4dd44aff83c695a958": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-c75bc3b6",
+    "fingerprint": "95e110aff3bf1b6b9360f689852a4ec02bd673e299a87e4dd44aff83c695a958",
+    "summary": "Visit of the Three Kings to Llerona | Visita de Ses Majestats els Reis d'Orient a Llerona | Visita de Sus Majestades los Reyes Magos a Llerona",
+    "startTime": "2027-01-05T17:30:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20275-visita-de-ses-majestats-els-reis-dorient-a-llerona.html",
+    "issuedAt": "2026-12-16T05:14:52.248Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-05-ea23ccf4|3bc80fa2ad8161a7dae8f35d7c0b7895ea729d3bc90d20fe4db46d6d3c66c09a": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-05-ea23ccf4",
+    "fingerprint": "3bc80fa2ad8161a7dae8f35d7c0b7895ea729d3bc90d20fe4db46d6d3c66c09a",
+    "summary": "Royal Camp | Campament reial | Campamento real",
+    "startTime": "2027-01-05T11:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11505-campament-reial.html",
+    "issuedAt": "2026-12-16T05:14:52.248Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-07-76ce4ad8|a3d58c0780c8b149e062e6a26429ab35a93200c158663531d51b01f7dd817a1a": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-07-76ce4ad8",
+    "fingerprint": "a3d58c0780c8b149e062e6a26429ab35a93200c158663531d51b01f7dd817a1a",
+    "summary": "Cinema: Blue Heron | Cinema: Blue Heron | Cine: Blue Heron",
+    "startTime": "2027-01-07T20:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-blue-heron.html",
+    "issuedAt": "2026-12-16T05:14:52.249Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-07-8b60167f|8100529bdf8a3272916c4c1989529fa126af978818983ca134d66410a7b987d4": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-07-8b60167f",
+    "fingerprint": "8100529bdf8a3272916c4c1989529fa126af978818983ca134d66410a7b987d4",
+    "summary": "Theatre: Neighbours' Meeting | Representació teatral: Reunió de veïns | Teatro: Reunión de vecinos",
+    "startTime": "2027-01-07T18:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/representacio-teatral-reunio-de-veins.html",
+    "issuedAt": "2026-12-16T05:14:52.250Z"
+  },
+  "2026-12-16-060738-0db54c4a|2027-01-07-d4f39a4f|7cfb06403e9620f04854d911984f701be17df0a6b5a298bdda99f20aba6a47a5": {
+    "run": "2026-12-16-060738-0db54c4a",
+    "id": "2027-01-07-d4f39a4f",
+    "fingerprint": "7cfb06403e9620f04854d911984f701be17df0a6b5a298bdda99f20aba6a47a5",
+    "summary": "Cinema: Olivia and the Invisible Earthquake | Cinema: L'Olivia i el terratrèmol invisible | Cine: Olivia y el terremoto invisible",
+    "startTime": "2027-01-07T11:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-lolivia-i-el-terratremol-invisible.html",
+    "issuedAt": "2026-12-16T05:14:52.250Z"
   }
 }
