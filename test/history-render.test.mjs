@@ -451,6 +451,15 @@ test("renderSite returns welcome, each part and sources with individual metadata
     assert.ok(/<meta name="description" content="[^"]+"[^>]+data-desc-ca="[^"]+"[^>]+data-desc-es=/.test(html));
     assert.ok(html.includes('href="/history/sources"') || path === sources);
   }
+  const content = siteFixture();
+  const expected = new Map([
+    [welcome, content.overview.description], [spring, content.parts[0].teaser], [taken, content.parts[1].teaser],
+  ]);
+  for (const [path, description] of expected) {
+    const meta = pages.get(path).match(/<meta name="description" content="([^"]*)" data-desc-en="([^"]*)" data-desc-ca="([^"]*)" data-desc-es="([^"]*)">/);
+    assert.ok(meta, path);
+    assert.deepEqual(meta.slice(1), [description.en, description.en, description.ca, description.es], path);
+  }
 });
 
 test("part page links chapter notes to the sources page", () => {
@@ -566,6 +575,10 @@ test("an English-only draft renders with langs en", () => {
     assert.ok(!/data-lang="(ca|es)"|data-(alt|desc)-(ca|es)=/.test(html));
     assert.deepEqual(html.match(/data-l="[^"]+"/g), ['data-l="en"']);
   }
+  const { alt } = content.images.get("doma-tower");
+  const img = pages.get(spring).match(/<img [^>]*alt="([^"]*)" data-alt-en="([^"]*)">/);
+  assert.ok(img);
+  assert.deepEqual(img.slice(1), [alt.en, alt.en]);
 });
 
 test("a factual part opening and bridge share numbers and list each note where first cited", () => {
