@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import * as checker from "../scripts/check-history-links.mjs";
 import { checkLinks } from "../scripts/check-history-links.mjs";
 
@@ -117,4 +119,21 @@ test("a HEAD timeout still gives GET a chance", async () => {
   });
   assert.deepEqual(methods, ["HEAD", "GET"]);
   assert.equal(result.ok, true);
+});
+
+test("the command checks the links of a draft directory given as its argument", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "history-links-cli-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const draftUrl = "https://example.invalid/draft-only";
+  mkdirSync(join(dir, "draft/history"), { recursive: true });
+  writeFileSync(join(dir, "draft/history.html"), `<a href="${draftUrl}">source</a>`);
+  writeFileSync(join(dir, "draft/history/spring.html"), `<a href="${draftUrl}?part">source</a>`);
+  // Answer every request with 404 offline, so each checked URL is reported.
+  const stub = join(dir, "stub.mjs");
+  writeFileSync(stub, "globalThis.fetch = async () => new Response(null, { status: 404 });\n");
+  const script = fileURLToPath(new URL("../scripts/check-history-links.mjs", import.meta.url));
+  const { status, stderr } = spawnSync(process.execPath, ["--import", pathToFileURL(stub).href, script, join(dir, "draft")],
+    { encoding: "utf8" });
+  assert.equal(status, 1);
+  assert.deepEqual(stderr.trim().split("\n").sort(), [`${draftUrl}: HTTP 404`, `${draftUrl}?part: HTTP 404`]);
 });

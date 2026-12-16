@@ -17,15 +17,18 @@ function blockTexts(block) {
   }
 }
 
-function citedFacts(sections) {
+// English is the reference for added and dropped facts while a draft still
+// carries v1 translations; the exclusion check reads every language.
+function citedFacts(sections, langs = ["en"]) {
   const cited = new Set();
   for (const section of sections) {
     const { intro, timeline = [], blocks = [], opening = [], bridge = [], notes = {} } = section;
     const texts = [intro, ...timeline.map(({ text }) => text), ...[...blocks, ...opening, ...bridge].flatMap(blockTexts)];
     const keys = new Set();
     for (const text of texts) {
-      // English is the reference while a draft still carries v1 translations.
-      if (text?.en) for (const key of markers(text.en)) keys.add(key);
+      for (const lang of langs) {
+        if (text?.[lang]) for (const key of markers(text[lang])) keys.add(key);
+      }
     }
     for (const key of keys) {
       for (const id of notes[key]?.facts ?? []) cited.add(id);
@@ -36,8 +39,9 @@ function citedFacts(sections) {
 
 export function coverage({ v1Cited, content, parts }) {
   const { overview, chapters, excludedFacts = new Map() } = content;
-  const all = citedFacts([overview, ...chapters, ...content.parts]);
-  let cited = all;
+  const sections = [overview, ...chapters, ...content.parts];
+  let cited = citedFacts(sections);
+  const everyLanguage = citedFacts(sections, LANGS);
   let previous = v1Cited instanceof Set ? v1Cited : new Set(Object.values(v1Cited).flat());
   if (parts) {
     const selected = parts.map((id) => {
@@ -52,7 +56,7 @@ export function coverage({ v1Cited, content, parts }) {
   return {
     dropped: [...previous].filter((id) => !cited.has(id)).sort(),
     added: [...cited].filter((id) => !previous.has(id)).sort(),
-    excludedCited: [...all].filter((id) => excludedFacts.has(id)).sort(),
+    excludedCited: [...everyLanguage].filter((id) => excludedFacts.has(id)).sort(),
   };
 }
 
@@ -93,6 +97,7 @@ function claimInputs({ content, facts = content.facts }) {
   const fields = new Map();
   const notes = new Map();
   const owners = new Map(content.parts.flatMap((part) => part.chapters.map((id) => [id, part.id])));
+  const positions = new Map(content.parts.flatMap((part) => part.chapters.map((id, index) => [id, index])));
   function field(name, value) {
     for (const lang of LANGS) fields.set(`${name} ${lang}`, project(value, lang));
   }
@@ -144,7 +149,12 @@ function claimInputs({ content, facts = content.facts }) {
       }
     }
   }
-  for (const chapter of content.chapters) section(`history/${owners.get(chapter.id)}`, `chapter ${chapter.id}`, chapter);
+  for (const chapter of content.chapters) {
+    const page = `history/${owners.get(chapter.id)}`;
+    // A reorder within a part changes the rendered page without changing any text.
+    field(`${page} chapter ${chapter.id} position`, { index: positions.get(chapter.id), order: chapter.order });
+    section(page, `chapter ${chapter.id}`, chapter);
+  }
   return { fields, notes };
 }
 
