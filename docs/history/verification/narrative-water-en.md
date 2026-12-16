@@ -1159,3 +1159,25 @@ A fresh reader checked the changed English passages and their cited records. Unc
 - Note 15 follows both linked clauses about public and private uses. It covers both in the same paragraph. The independent reader confirmed the supporting fact for the first clause. Note 16 concerns the same well works. The next sentence carries its own marker. Source descriptions identify the linked leaflet. The individual well owner’s name is omitted by design.
 
 The [English preview](narrative-water-en.png) was captured in Chrome with images loaded. The local fragment check found no missing targets. This review covers English only. The owner’s editorial decision and both translation checks remain open.
+
+## Recheck of the El Safareig fare
+
+Checked at: f060a1fda3419da977f314b432bda6da90dfd21c
+
+A fresh reader checked the one English field changed since `5146f7b167ce8f9685721bb6e972a56d5d9089a7` against the facts of notes `{b}` and `{bu}`. Block numbers start at zero.
+
+```
+history/water parts.json part water block 27 en
+```
+
+CLEAN. Each sentence is supported by a fact of its own note. The second sentence now gives the two prices without saying who qualifies for the reduced fare. It names no age group and no other category, so it does not imply that children can enter. “You can take a bath” addresses the reader in general and matches the fact’s “public bathing”. No sentence asserts anything beyond its cited facts. No citation markers changed.
+
+| scope | block | marker | fact id | stated | supporting English excerpt | supported |
+| --- | --- | --- | --- | --- | --- | --- |
+| water | 27 | b | `F-valley-caldes-washhouse` | yes | "Walk into the old thermal washhouse in Caldes de Montbui and you can take a bath." | yes |
+| water | 27 | bu | `F-valley-safareig-prices` | yes | "At El Safareig general entry costs €8 and reduced entry €5.25." *(the fact’s list of reduced-fare categories is left out on purpose)* | yes |
+| water | 27 | bu | `F-valley-safareig-no-resident` | yes | "The price list has no separate rate for residents of Caldes." | yes |
+
+| Field | Language | Exact wording | Verdict | Asserting words |
+|---|---|---|---|---|
+| `history/water parts.json part water block 27` | en | Walk into the old thermal washhouse in Caldes de Montbui and you can take a bath. At El Safareig general entry costs €8 and reduced entry €5.25. The price list has no separate rate for residents of Caldes. | supported | None beyond the cited facts. No eligibility for the reduced fare is stated or implied. |
