@@ -441,6 +441,17 @@ function checkSiteLinks(pages) {
   }
 }
 
+test("renderSite with welcome: false leaves out the welcome page and its sources only", () => {
+  const all = site();
+  const parts = site(siteFixture(), { welcome: false });
+  assert.ok(!parts.has(welcome));
+  for (const [path, html] of parts) if (path !== sources) assert.equal(html, all.get(path), path);
+  const listed = (html) => [...html.matchAll(/<li id="src-([^"]+)"/g)].map(([, id]) => id);
+  const cited = new Set([...parts].filter(([path]) => path !== sources)
+    .flatMap(([, html]) => [...html.matchAll(/#src-([^"]+)"/g)].map(([, id]) => id)));
+  assert.deepEqual(listed(parts.get(sources)).sort(), [...cited].sort());
+});
+
 test("renderSite returns welcome, each part and sources with individual metadata", () => {
   const pages = site();
   assert.deepEqual([...pages.keys()], [welcome, spring, taken, sources]);

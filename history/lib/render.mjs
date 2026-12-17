@@ -346,7 +346,9 @@ followOldLink();
 </script>`;
 }
 
-export function renderSite(content, { parts, langs = LANGS } = {}) {
+// welcome: false leaves out the welcome page (history.html), and with it the sources only it
+// cites, so a build that publishes parts without the welcome page lists only what it shows.
+export function renderSite(content, { parts, langs = LANGS, welcome = true } = {}) {
   const { overview, chapters } = content;
   const selected = selectedParts(content.parts, parts);
   const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]));
@@ -381,8 +383,9 @@ ${translations(langs, "p", part.teaser)}
 <ul>${list}</ul></li>`;
   }).join("\n");
 
-  const intro = view.section("welcome", overview);
-  add("history", overview.title, overview.description, `<section id="overview">
+  if (welcome) {
+    const intro = view.section("welcome", overview);
+    add("history", overview.title, overview.description, `<section id="overview">
 ${translations(langs, "p", overview.intro, intro.format)}
 ${intro.prose(overview.blocks)}
 ${intro.noteList()}
@@ -395,6 +398,7 @@ ${sources}
 </nav>
 ${translations(langs, "h2", labels.timeline)}
 ${intro.chronology(chapterUrl)}`);
+  }
 
   for (const [i, part] of sequence.entries()) {
     const { id, title, teaser, opening, bridge, notes } = part;

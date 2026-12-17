@@ -43,8 +43,8 @@ export function publishedPages(root) {
   const { v1, site, selection } = loadPublished(root);
   const newPages = site.parts.filter((part) => selection.parts.includes(part.id));
   const pages = new Map([["public/history.html", renderHistory(v1, { newPages })]]);
-  for (const [file, html] of renderSite(site, selection)) {
-    if (file !== "history.html") pages.set(`public/${file}`, html);
+  for (const [file, html] of renderSite(site, { ...selection, welcome: false })) {
+    pages.set(`public/${file}`, html);
   }
   return pages;
 }

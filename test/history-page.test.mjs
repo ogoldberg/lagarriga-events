@@ -532,6 +532,19 @@ test("v1 links to each published part in every language", async () => {
   }
 });
 
+test("the published sources page lists exactly the sources cited on published part pages", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const pages = publishedPages(root);
+  const cited = new Set();
+  for (const [file, html] of pages) {
+    if (file === "public/history.html" || file === "public/history/sources.html") continue;
+    for (const [, id] of html.matchAll(/href="\/history\/sources#src-([^"]+)"/g)) cited.add(id);
+  }
+  const listed = [...pages.get("public/history/sources.html").matchAll(/<li id="src-([^"]+)"/g)].map(([, id]) => id);
+  assert.ok(cited.size > 0);
+  assert.deepEqual([...new Set(listed)].sort(), [...cited].sort());
+});
+
 test("renderHistory without new pages has no new-pages block", () => {
   assert.doesNotMatch(renderHistory(content()), /new-pages/);
 });
