@@ -273,10 +273,11 @@ test("the analytics note is translated in every language", () => {
 });
 
 test("only a weekly repeat is a class; a daily run or a monthly date is listed day by day", () => {
-  assert.equal(page.isClass(ev(madrid)), true);
-  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=WEEKLY;INTERVAL=2;BYDAY=TU" })), true);
-  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=DAILY;COUNT=5" })), false);
-  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=MONTHLY;BYDAY=3SA" })), false);
-  assert.equal(page.isClass(ev({ ...madrid, rrule: null, rdates: ["2026-12-22T17:30:00.000Z"] })), false);
+  assert.equal(page.isClass(ev(madrid, { repeats: "WEEKLY" })), true);
+  // A class with one moved date has no exportable series, but it is still a weekly class.
+  assert.equal(page.isClass(ev(null, { seriesId: "x", repeats: "WEEKLY" })), true);
+  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=DAILY;COUNT=5" }, { repeats: "DAILY" })), false);
+  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=MONTHLY;BYDAY=3SA" }, { repeats: "MONTHLY" })), false);
+  assert.equal(page.isClass(ev({ ...madrid, rrule: null, rdates: ["2026-12-22T17:30:00.000Z"] }, { repeats: null })), false);
   assert.equal(page.isClass(ev(null)), false);
 });

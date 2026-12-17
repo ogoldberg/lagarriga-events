@@ -425,7 +425,7 @@ const span = e => {
 // Google's add link takes one rule and no extra or skipped dates; any other series adds this one date there.
 // A weekly class: a series that repeats by the week. Other repeats (a run of daily dates,
 // a monthly date, extra dates) are listed day by day like one-off events.
-const isClass = e => !!(e.seriesId && e.series && /(^|;)FREQ=WEEKLY(;|$)/.test(e.series.rrule || ""));
+const isClass = e => !!(e.seriesId && e.repeats === "WEEKLY");
 const wholeOnGoogle = e => !!(e.series && e.series.rrule && !e.series.rdates.length && !e.series.exdates.length);
 function gLink(e) {
   const whole = wholeOnGoogle(e);
