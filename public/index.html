@@ -423,6 +423,9 @@ const span = e => {
   return {start: z(r.start), end: z(r.end || r.start), rrule: r.rrule, rdates: r.rdates.map(z), exdates: r.exdates.map(z), tzid: r.tzid};
 };
 // Google's add link takes one rule and no extra or skipped dates; any other series adds this one date there.
+// A weekly class: a series that repeats by the week. Other repeats (a run of daily dates,
+// a monthly date, extra dates) are listed day by day like one-off events.
+const isClass = e => !!(e.seriesId && e.series && /(^|;)FREQ=WEEKLY(;|$)/.test(e.series.rrule || ""));
 const wholeOnGoogle = e => !!(e.series && e.series.rrule && !e.series.rdates.length && !e.series.exdates.length);
 function gLink(e) {
   const whole = wholeOnGoogle(e);
@@ -482,7 +485,7 @@ function render() {
 
   const now = new Date(), [from, to] = window_(), q = fold($("#q").value).split(/\s+/).filter(Boolean);
   const match = e => (!townSel || e.town === townSel) && q.every(w => e.hay.includes(w));
-  const list = all.filter(e => !e.multi && (e.id === pinned || (showCls || !e.seriesId) && e.sk >= from && e.sk <= to && e.en > now && match(e)));
+  const list = all.filter(e => !e.multi && (e.id === pinned || (showCls || !isClass(e)) && e.sk >= from && e.sk <= to && e.en > now && match(e)));
   const days = new Map();
   list.forEach(e => { if (!days.has(e.sk)) days.set(e.sk, []); days.get(e.sk).push(e); });
   const tk = keyOf(now);
@@ -497,7 +500,7 @@ function render() {
   $("#ongoing").innerHTML = og.length ? og.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(ttl(e))}<span class="when">${t.until} ${esc(fmt(noon(e.ek),{day:"numeric",month:"long"}))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
 
   const ser = new Map();
-  all.filter(e => e.seriesId && !e.multi && e.en > now && match(e)).forEach(e => { if (!ser.has(e.seriesId)) ser.set(e.seriesId, e); });
+  all.filter(e => isClass(e) && !e.multi && e.en > now && match(e)).forEach(e => { if (!ser.has(e.seriesId)) ser.set(e.seriesId, e); });
   const wk = [...ser.values()].sort((a,b) => ((a.s.getUTCDay()+6)%7 - (b.s.getUTCDay()+6)%7) || hm(a.s).localeCompare(hm(b.s)));
   $("#weekly").innerHTML = wk.length ? wk.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(ttl(e))}<span class="when">${esc(fmt(e.s,{weekday:"long"}))} ${e.allDay ? "" : esc(hm(e.s))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
 }
@@ -673,7 +676,7 @@ function openShared() {
   const id = new URLSearchParams(location.search).get("e"); if (!id) return;
   const e = all.find(x => x.id === id);
   if (!e) return track("shared_link_opened", {found: false});
-  range = "all"; townSel = ""; $("#q").value = ""; if (e.seriesId) showCls = true;
+  range = "all"; townSel = ""; $("#q").value = ""; if (isClass(e)) showCls = true;
   pinned = id; // stays listed even once its date has passed (a link opened after midnight)
   render();
   const host = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
