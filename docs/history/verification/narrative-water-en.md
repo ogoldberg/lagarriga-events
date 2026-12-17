@@ -1269,3 +1269,59 @@ Each row lists every chunk of text that ends in the note’s marker. A chunk run
 ### Rendered references
 
 The 79 superscripts in the built draft (`npm run history:draft`) follow the order of first use, 1 to 50, and match the markers above, including the figure caption (19). The guide and the spring page’s companion box show the title and the teaser “Who benefits from La Garriga’s hot springs?”.
+
+## Fix recheck (2026-12-17)
+
+Checked at: b55e7d6dc859d8df7a11b2423b5f80d5449c1382
+
+Commit `b55e7d6` reworded the fields the rewrite recheck flagged. A fresh reader, who did not write the text, checked every English field the freshness check listed since `7410099c3136f090221ee2f45afce3e7a0d6ad63` against the claims, quoted passages and verifier notes of the facts their notes cite in `facts.json`, and the source records in `additional-sources.json`, without reopening external sites. Narration blocks, which carry no notes, were judged against what the nearby cited blocks establish. Every problem item of the rewrite recheck is covered below, including block 13's alt text, which did not change. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 17 lines</summary>
+
+```
+history/water parts.json part water block 0 en
+history/water parts.json part water block 10 en
+history/water parts.json part water block 14 en
+history/water parts.json part water block 15 en
+history/water parts.json part water block 17 en
+history/water parts.json part water block 18 en
+history/water parts.json part water block 19 en
+history/water parts.json part water block 21 en
+history/water parts.json part water block 23 en
+history/water parts.json part water block 27 en
+history/water parts.json part water block 3 en
+history/water parts.json part water block 30 en
+history/water parts.json part water block 4 en
+history/water parts.json part water block 44 en
+history/water parts.json part water block 49 en
+history/water parts.json part water block 50 en
+history/water parts.json part water block 7 en
+```
+
+</details>
+
+**Verdict NOT CLEAN**
+
+Fourteen of the seventeen earlier problems are resolved. One narration (block 19) reintroduces in a conclusion the link the fix removed from block 18, and two smaller points remain (blocks 49 and 10).
+
+| Earlier problem | Field (block) | New text | Supported |
+|---|---|---|---|
+| 1 | narration (49) | The water rises under the town, but inside the protection zone the mining law gives the grant’s holder the exclusive right to use it. | no (minor). `F-valley-mining-exclusive` gives the holder the exclusive right to use the granted mineral water, and a separate right to stop harmful works inside the protection perimeter. It does not give an exclusive right to all water inside the zone, and blocks 22–23 show the council drawing and using Pou Calent water inside that zone. Suggest: “The water rises under the town, but the mining law gives a grant’s holder the exclusive right to use the granted water, and the right to stop work inside its protection zone that could harm it.” |
+| 2 | h2 (17) | Taxes on the water | yes. A neutral heading. |
+| 2 | narration (19) | So the sources we read place the spas’ thermal water under the same water tax as water drawn from any well. | no. This restates as a conclusion the link that earlier problem 14 found unsupported and the fix removed from block 18. `F-valley-trlac-exclusion` keeps title VI’s tax rules for mineral and thermal water, and `F-valley-canon-tax` and `F-valley-canon-wells` describe the cànon, but no passage says the cànon belongs to title VI or applies to the spas’ thermal water. “Any well” also widens “fonts pròpies com pous”. Suggest: cut the narration, or “Neither source we read says whether the cànon is among the tax rules that still apply to mineral and thermal water.” |
+| 3 | p (0) | Today the Generalitat’s mining register lists a protection zone around the town’s thermal water, dated 10 June 2003, for two spas, Termes la Garriga and Blancafort. | yes. `F-valley-water-zone-record`: the register lists the “Perímetre conjunt La Garriga” for the two spas with the date 2003-06-10. The sentence now reports the register’s date, not a grant date. |
+| 4 | p (10) | In 1891 a royal order on Tomás Nualart’s well recorded a mining engineer’s report that it could yield 2,765 litres a day without affecting the springs already declared of public utility. The owners of those springs kept the right to claim compensation for any harm. | no (minor). The report, the yield (“dos metros 765 litros cúbicos”), the royal order (source title and verifier note) and the compensation for “perjuicios” are supported by `F-valley-nualart-cap` and `F-valley-nualart-compensation`. The passages and the source title name only “Nualart”; the first name Tomás is not in them (it appears only in the 1910 list, `F-valley-pou-guard-owners`). Suggest: “a royal order on Nualart’s well”. |
+| 5 | p (21) | The spas’ use of the water rests on official acts. Blancafort’s spring was declared of public utility by royal order in 1860. The mining register dates the joint protection zone to 10 June 2003. | yes. `F-valley-blancafort-1860` and `F-valley-water-zone-record`; the lead only names what follows. |
+| 6 | p (15) | In 2006 the water of two boreholes at Ca l’Espargaró, in La Garriga, was declared mineral-medicinal and thermal. | yes. `F-valley-espargaro-2006`. |
+| 7 | p (7) | Others had a stake in the well too. A separate case … declared lapsed in 1896. … | yes. The lead is framing: `F-valley-mallol-lapsed` shows a case against the royal order on the well, and `F-valley-pou-guard-owners` the spa owners’ request to guard it. |
+| 8 | p (30) | A 2023 study describes La Garriga and Caldes de Montbui as two established geothermal systems on the same fault. | yes. `F-valley-two-systems`. |
+| 9 | p (44) | Maurí’s history records that no payment of the rent appears in the receipt books from 1571 to 1784, and that there was no memory or tradition of the hospital ever existing. | yes. `F-valley-baths-no-rent` and `F-valley-baths-no-hospital`; the source is Maurí’s *Història de la Garriga*. “The hospital” follows the passage (“l’hospital”), though the page still does not say which hospital is meant; that is a clarity point, not an unsupported claim. |
+| 10 | p (27) | In the years with published accounts, the baths ran at a loss. … | yes. `F-valley-caldes-cost` (2018, 2019) and `F-valley-caldes-2021-result` (2021). |
+| 11 | p (3) | The Pou Calent display says the spa businesses pressed for rules on how much residents could take and what for, and got them. | yes. `F-valley-spa-pressure`; no location is claimed. |
+| 12 | p (4) | In 1888 a communication from the provincial governor was taken by some as an attack on their right to use the Pou Calent. | yes. `F-valley-pou-governor` (“alguns creien”). |
+| 13 | p (14) | In 2021 the recognition as mineral and thermal water was extended to three of the six Termes wells, numbered 4 to 6. | yes. `F-valley-wells-2021`. |
+| 14 | p (18) | … The cànon de l’aigua is a tax on water use and pollution. It also applies to water people draw from their own sources, such as wells. | yes. `F-valley-canon-tax` and `F-valley-canon-wells`; the unsupported link to title VI is gone from this block. |
+| 15 | p (23) | In 2018 the fountain’s water was classified as unfit to drink because one chemical parameter exceeded the legal limit. | yes. `F-valley-pou-unfit`; source `spring-access` is dated 2018. |
+| 16 | narration (50) | … whether a town should have a say in, or a return from, a natural asset that the state lets private holders use. | yes. Matches block 16’s right to use. |
+| 17 | figure alt text (13), unchanged | … the nearest about 12 metres from the edge of the mapped heritage site … | yes. `F-valley-water-zone-distance` (11.9457 m), cited by note `bb` in the caption and block 14. May stay. |

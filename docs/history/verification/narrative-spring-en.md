@@ -1221,3 +1221,38 @@ Rows unchanged since the last recheck are repeated so the table describes the wh
 ### Rendered references
 
 The built draft (`npm run history:draft`) shows 110 superscripts on the spring page, numbered by first use within each chapter (valley 1–42, before 1–34), matching the markers above. The companion box links to `/history/water` with the new teaser.
+
+## Fix recheck (2026-12-17)
+
+Checked at: b55e7d6dc859d8df7a11b2423b5f80d5449c1382
+
+Commit `b55e7d6` reworded the fields the rewrite recheck flagged. A fresh reader, who did not write the text, checked every English field the freshness check listed since `7410099c3136f090221ee2f45afce3e7a0d6ad63` against the claims, quoted passages and verifier notes of the facts their notes cite in `facts.json`, and the source records in `additional-sources.json`, without reopening external sites. The narration in block 5 was judged against what the nearby cited blocks establish. Every problem item of the rewrite recheck is covered below. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 6 lines</summary>
+
+```
+history/spring chapter valley block 0 en
+history/spring chapter valley block 20 en
+history/spring chapter valley block 4 en
+history/spring chapter valley block 5 en
+history/spring chapter valley block 6 en
+history/spring chapter valley block 8 en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+All eight earlier problems are resolved, and the rest of each changed field is supported.
+
+| Earlier problem | Field (block) | New text | Supported |
+|---|---|---|---|
+| 1 | valley p (6) | In its article on La Garriga, the *Gran Enciclopèdia Catalana* says that every house in the sector around the spring has naturally hot water, and that some use it to heat their homes in winter. | yes. `F-valley-hot-water-houses`; present tense as in the passage. |
+| 2 | valley p (8) | … Asked about the loss of the water, one of them named the Blancafort and the Termes spas, the Blancafort above all. | yes. `F-valley-wells-blancafort`; the other three sentences are unchanged and supported by note `al`. |
+| 3 | valley narration (5) | What happened to the hot water in people’s homes? | yes. A question; its premise is established by blocks 6–7 (notes `t`, `u`, `ak`). |
+| 4 | valley p (0) | In 1903 the council authorised Ginés Mallol to close the square’s public well because of its poor condition. | yes. `F-valley-santa-isabel-closed-1903`. |
+| 5 | valley p (0) | … describes it as the one place in La Garriga where a spring rises of its own accord, its water drawn by a well from a small area. | yes. `F-valley-single-spring` (“brolli espontània”, present tense). |
+| 6 | valley p (0) | From there, walk to the Pou Calent, a separate public well. Its water is now pumped from 65 metres down. | yes. No street is named; depth from `F-valley-pou-depth`. |
+| 7 | valley p (4) | … its limit on the size of the vessels used at the well. | yes. `F-valley-pou-limit-lifted` and `F-valley-pou-revoked-limit`. |
+| 8 | valley p (20) | Heavy downpours in spring and autumn swell the river and sometimes cause floods. | yes. `F-valley-flood-1994` (“crescudes i, eventualment, inundacions”). |
