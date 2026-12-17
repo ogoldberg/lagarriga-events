@@ -51,7 +51,7 @@ const submitBotIdReady = import("/botid-client.js").then(({initBotId}) => {
       // SDK defaults can include the full shared URL, referrer and campaign parameters.
       before_send(event) {
         const keep = ["token", "distinct_id", "$cookieless_mode", "$process_person_profile",
-          "$host", "$raw_user_agent", "$lib", "$lib_version", "language", "to", "range", "town", "event_town", "list",
+          "$host", "$raw_user_agent", "$timezone", "$lib", "$lib_version", "language", "to", "range", "town", "event_town", "list",
           "method", "series", "tag", "shown", "results", "found"];
         const properties = Object.fromEntries(Object.entries(event.properties || {}).filter(([key]) => keep.includes(key)));
         const {event: name, timestamp, uuid} = event;

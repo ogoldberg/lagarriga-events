@@ -16,7 +16,7 @@ test("page views and clicks keep cookieless metrics without SDK URLs, campaigns 
   for (const event of ["$pageview", "$pageleave", "searched"]) {
     const properties = {
       $host: "agendalagarriga.org", $raw_user_agent: "browser", token: "project", distinct_id: "$posthog_cookieless", $cookieless_mode: true,
-      $process_person_profile: false, language: "ca", results: 3,
+      $process_person_profile: false, $timezone: "Europe/Madrid", language: "ca", results: 3,
       $current_url: "/?e=private", $referrer: "/private", $pathname: "/private",
       $initial_current_url: "/private", utm_source: "private", $set: { url: "private" }
     };
@@ -30,6 +30,7 @@ test("page views and clicks keep cookieless metrics without SDK URLs, campaigns 
     assert.equal(sent.properties.distinct_id, "$posthog_cookieless");
     assert.equal(sent.properties.$cookieless_mode, true);
     assert.equal(sent.properties.$process_person_profile, false);
+    assert.equal(sent.properties.$timezone, "Europe/Madrid");
     assert.doesNotMatch(JSON.stringify(sent), /private/);
   }
 });
