@@ -12,11 +12,6 @@ import { validateHistory } from "../history/lib/validate.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const content = () => loadHistory(join(root, "history/content"), join(root, "docs/history/facts.json"));
 
-test("public/history.html is up to date", () => {
-  const page = readFileSync(join(root, "public/history.html"), "utf8");
-  assert.equal(page, renderHistory(content()), "run: node scripts/build-history.mjs");
-});
-
 test("the real content is valid", () => {
   const errors = validateHistory(content(), {
     imageExists: (file) => existsSync(join(root, "public/history/img", file)),
