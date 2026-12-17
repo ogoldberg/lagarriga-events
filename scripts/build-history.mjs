@@ -132,7 +132,14 @@ function publish() {
 }
 
 function build({ draft, content, facts, out, progress }) {
-  if (!draft && content === undefined && out === undefined) return publish();
+  if (progress !== undefined && !draft) throw new Error("--progress works only with --draft");
+  if (!draft && out === undefined) {
+    // The default build publishes from the repository; it takes no other inputs.
+    if (content !== undefined) throw new Error("--content needs --out or --draft: the default build publishes");
+    if (facts !== undefined) throw new Error("--facts works only with --draft or --out");
+    return publish();
+  }
+  facts ??= join(root, "docs/history/facts.json");
   const output = draft && checkOutDir(out ?? "/tmp/history-draft");
   const dir = resolve(content ?? (draft ? narrative : shared));
   const isNarrative = draft && dir === narrative;
@@ -162,7 +169,7 @@ try {
       draft: { type: "boolean" },
       progress: { type: "string" },
       content: { type: "string" },
-      facts: { type: "string", default: join(root, "docs/history/facts.json") },
+      facts: { type: "string" },
       out: { type: "string" },
     },
   });

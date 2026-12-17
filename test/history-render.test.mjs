@@ -442,8 +442,17 @@ function checkSiteLinks(pages) {
 }
 
 test("renderSite with welcome: false leaves out the welcome page and its sources only", () => {
-  const all = site();
-  const parts = site(siteFixture(), { welcome: false });
+  // Give the welcome page a source that no part page cites.
+  const content = () => {
+    const data = siteFixture();
+    data.sources.set("welcome-only", { ...data.sources.get("fixture"), id: "welcome-only" });
+    data.overview.notes.b.source = "welcome-only";
+    return data;
+  };
+  const all = site(content());
+  const parts = site(content(), { welcome: false });
+  assert.match(all.get(sources), /<li id="src-welcome-only"/);
+  assert.doesNotMatch(parts.get(sources), /src-welcome-only/);
   assert.ok(!parts.has(welcome));
   for (const [path, html] of parts) if (path !== sources) assert.equal(html, all.get(path), path);
   const listed = (html) => [...html.matchAll(/<li id="src-([^"]+)"/g)].map(([, id]) => id);

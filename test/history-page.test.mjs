@@ -192,7 +192,7 @@ test("a missing note falls back to its chapter or the current part heading", () 
   for (const hash of ["#war-n9", "#valley-n1", "#unknown"]) assert.deepEqual(loadNarrative({ hash }).scrolls, []);
 });
 
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
   cpSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync,
@@ -538,6 +538,52 @@ test("the published sources page lists exactly the sources cited on published pa
   const listed = [...pages.get("public/history/sources.html").matchAll(/<li id="src-([^"]+)"/g)].map(([, id]) => id);
   assert.ok(cited.size > 0);
   assert.deepEqual([...new Set(listed)].sort(), [...cited].sort());
+});
+
+// The default build publishes only when every published page has a current report.
+test("the publish build refuses stale reports and writes nothing", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "history-publish-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const path of ["history", "scripts", "docs/history/facts.json", "docs/history/additional-sources.json",
+    "public/history.html", "public/history", "package.json"]) {
+    if (existsSync(join(root, path))) cpSync(join(root, path), join(dir, path), { recursive: true });
+  }
+  const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
+  const commit = () => {
+    git("add", ".");
+    git("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "snapshot");
+    return git("rev-parse", "HEAD");
+  };
+  git("init", "-q");
+  const base = commit();
+  mkdirSync(join(dir, "docs/history/verification"), { recursive: true });
+  for (const page of ["spring", "water", "sources"]) {
+    writeFileSync(join(dir, `docs/history/verification/narrative-${page}-en.md`),
+      `Checked at: ${base}\nPages: history/${page}\nLanguages: en\n`);
+  }
+  commit();
+  const build = () => spawnSync(process.execPath, ["scripts/build-history.mjs"], { cwd: dir, encoding: "utf8" });
+  const fresh = build();
+  assert.equal(fresh.status, 0, fresh.stderr);
+  assert.match(fresh.stdout, /public\/history\/water\.html/);
+  writeFileSync(join(dir, "history/lib/render.mjs"), "\n// changed\n", { flag: "a" });
+  rmSync(join(dir, "public/history/water.html"));
+  const before = snapshot(join(dir, "public"));
+  const stale = build();
+  assert.equal(stale.status, 1);
+  assert.match(stale.stderr, /verification reports are not current/);
+  assert.deepEqual(snapshot(join(dir, "public")), before, "a refused build wrote files");
+});
+
+test("the publish build refuses options it would ignore and writes nothing", () => {
+  const before = snapshot(join(root, "public"));
+  for (const args of [["--content", "history/content"], ["--facts", "docs/history/facts.json"],
+    ["--progress", "history/narrative/progress.json"], ["--progress", "x.json", "--out", join(tmpdir(), "v1.html")]]) {
+    const result = spawnSync(process.execPath, ["scripts/build-history.mjs", ...args], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1, args.join(" "));
+    assert.match(result.stderr, /only with --draft|needs --out/, args.join(" "));
+  }
+  assert.deepEqual(snapshot(join(root, "public")), before);
 });
 
 test("renderHistory without new pages has no new-pages block", () => {
