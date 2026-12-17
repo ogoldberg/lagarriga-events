@@ -1393,3 +1393,36 @@ Block 10 says more than its passages: the passage quoted for the 1891 order star
 | note bm | PDF p. 7, royal order on the Nualart well; facts `F-valley-nualart-cap`, `F-valley-nualart-compensation` | yes. Both facts are stated in block 10 (see block 10 for the wording beyond the passages). |
 | note bq | Articles 1.2 and 62.1; facts `F-valley-trlac-exclusion`, `F-valley-trlac-canon` | yes. Both facts are stated in block 18; the locator matches the two articles. |
 | note e | Section 3.10, PDF pp. 23–24, table comparing 2021 and 2020 and table of results since 2015; facts `F-valley-caldes-cost`, `F-valley-caldes-2021-result`, `F-valley-caldes-closed-2021`, `F-valley-caldes-council-costs` | yes. All four facts are stated in block 27; the pages match the verifier notes (pp. 23–24 and p. 23). |
+
+## Fourth fix recheck (2026-12-17)
+
+Checked at: dd48b9a6f7c0eaa9fae1c47bd484581a5d75a884
+
+Commit `dd48b9a` answered the third fix recheck. In block 9 it changed “shaft” to “adit”, and changed the claim of `F-valley-water-public-service` to match. In block 10 it changed “let his spa open” to “let the spa there open to the public” and “the springs already declared of public utility” to “the spas already declared of public utility in La Garriga”. It extended the passage of `F-valley-nualart-cap` to begin with the order’s declaring words, “declarar de utilidad pública, para todos los efectos del vigente reglamento de Baños”, and changed its claim. It also extended the passage of `F-valley-trlac-canon` to quote the heading of title VI and article 62 ahead of article 62.1. Block 18 kept its text. A fresh reader, who did not write the text, checked every English field the freshness check listed against the quoted passages of the facts each note cites in `facts.json` and the source records in `additional-sources.json`, without reopening external sites. Substantive statements had to be in a passage. Claims, verifier notes and source records were used only for where a passage sits (that it is the operative part of the 1891 royal order, which law an article belongs to). For each note, every listed fact was checked to be stated in the blocks that cite it, and the locator was checked to match. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 6 lines</summary>
+
+```
+history/water parts.json part water block 10 en
+history/water parts.json part water block 18 en
+history/water parts.json part water block 9 en
+history/water parts.json part water note at en
+history/water parts.json part water note bm en
+history/water parts.json part water note bq en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+The third recheck’s finding on block 10 is resolved: the passage now quotes the declaring words, and the text now says “spas”, which matches “establecimientos”. Its advisories are also resolved: block 9 now says “adit” for “socavón”, and block 18’s title VI placement is now in the quoted text.
+
+| Field | Text | Supported |
+|---|---|---|
+| p (9) | Spain’s 1879 water law let the mayor suspend work on an artesian well, adit or gallery that threatened water already used for a public service or under an established private right. Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request; otherwise those affected had to complain. The law applied the same distance rules to mineral and medicinal water. | yes. `F-valley-water-public-service` (“labores del pozo artesiano, socavón ó galería se distraigan ó mermen las aguas públicas ó privadas, destinadas á un servicio público ó á un aprovechamiento privado preexistente, con derechos legítimamente adquiridos, el Alcalde, de oficio ó excitación del Ayuntamiento en el primer caso, ó mediante denuncia de los interesados en el segundo”) with `F-valley-water-private-use` (“podrá suspender las obras”). `F-valley-water-mineral-distances` (“serán las mismas que se establecen para las aguas comunes”) covers the last sentence. “Adit” now renders “socavón”, so the third recheck’s advisory is resolved. |
+| p (10) | In 1891 a royal order declared the water of Tomás Nualart’s well of public utility and let the spa there open to the public, provided that no more than 2,765 litres were drawn in any 24 hours. The owners of the spas already declared of public utility in La Garriga kept the right to claim compensation if a larger draw harmed them. | yes. `F-valley-nualart-cap` now quotes the declaring words, so the third recheck’s finding (1) is resolved: “declarar de utilidad pública, para todos los efectos del vigente reglamento de Baños, las aguas … que, de propiedad de D. Tomás Nualart, emergen en La Garriga del pozo señalado con la letra D …: autorizando la apertura al servicio público de la casa balneario, en la que podrán ser explotadas las aguas”. The limit is “más de dos metros 765 litros cúbicos de agua cada veinticuatro horas”. The source record (“Reales órdenes, pozo de Nualart en La Garriga”, 1891) and the verifier note (operative part of the royal order) place the passage. “The spa there” fits “la casa balneario, en la que podrán ser explotadas las aguas”. The text no longer calls the spa Nualart’s. `F-valley-nualart-compensation`: “reservándose á los dueños de los establecimientos ya declarados de utilidad pública en La Garriga el derecho á pedir la correspondiente indemnización … en el caso de que resultaran perjudicados por la extracción de una cantidad mayor de agua”. “Spas” for “establecimientos” now matches, so finding (2) is resolved. |
+| p (18) | Catalonia’s water law leaves mineral and thermal water to its own legislation, except for the tax rules in the law’s title VI. That title creates the cànon de l’aigua, a tax on water use and pollution. The cànon also applies to water people draw from their own sources, such as wells. | yes. `F-valley-trlac-exclusion` (“llevat del règim fiscal establert pel títol VI, les aigües minerals i termals, que es regulen per llur legislació específica”). `F-valley-trlac-canon` now quotes the heading: “Títol VI Règim economicofinancer Article 62 Ingrés específic 62.1 Es crea el cànon de l’aigua … d’impost amb finalitat ecològica”. The title VI placement is now in the quoted text, so the third recheck’s advisory is resolved. `F-valley-canon-tax` (“sobre l’ús de l’aigua que grava el consum i la contaminació”) and `F-valley-canon-wells` (“fonts pròpies com pous”) support the rest. |
+| note at | Article 23, p. 800, first column (PDF p. 2); facts `F-valley-water-private-use`, `F-valley-water-public-service` | yes. Block 9 states both facts. The locator matches both facts’ verifier notes (article 23, p. 800, first column, PDF p. 2). |
+| note bm | PDF p. 7, royal order on the Nualart well; facts `F-valley-nualart-cap`, `F-valley-nualart-compensation` | yes. Block 10 states both facts: the declaration, the opening and the daily limit in its first sentence, and the conditional reservation in its second. The locator matches the source URL (`#page=7`) and the verifier notes (PDF p. 7). |
+| note bq | Articles 1.2 and 62.1; facts `F-valley-trlac-exclusion`, `F-valley-trlac-canon` | yes. Block 18 states both facts. The locator matches article 1.2 (verifier note) and article 62.1, which is now in the quoted passage. |
