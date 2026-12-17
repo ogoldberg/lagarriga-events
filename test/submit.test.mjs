@@ -556,6 +556,14 @@ test("server validation messages match the form language", async () => {
   assert.equal(body.error, "Escribe un nombre de 3 a 120 caracteres.");
 });
 
+test("the submission form rejects Madrid's missing spring hour for either endpoint", async t => {
+  t.mock.timers.enable({apis:["Date"], now:Date.parse("2027-03-20T12:00Z")});
+  const date = "2027-03-28";
+  assert.equal((await request({date, timeStart:"02:30", timeEnd:"03:30"})).status,400);
+  assert.equal((await request({date, timeStart:"01:30", timeEnd:"02:30"})).status,400);
+  assert.equal((await request({date, timeStart:"01:30", timeEnd:"03:30"})).status,200);
+});
+
 test("a full per-IP pending queue explains the hold and makes room after cleanup", async () => {
   const saved = memoryStore();
   for (let i=0;i<5;i++) assert.equal((await request({idempotencyId:"queued-id-"+i})).status,200);

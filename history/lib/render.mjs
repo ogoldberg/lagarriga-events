@@ -175,7 +175,8 @@ ${credits}
 }
 
 function shell({ title, description, heading, body, page, langs, headScript, script, styles = "" }) {
-  const attrs = page ? ` data-langs="${langs.join(" ")}" data-page="${escape(page)}"` : "";
+  // head.js reads data-langs, so every page that inlines it carries them.
+  const attrs = (headScript ? ` data-langs="${langs.join(" ")}"` : "") + (page ? ` data-page="${escape(page)}"` : "");
   const descriptions = description && langs.map((lang) => `data-desc-${lang}="${escape(description[lang])}"`).join(" ");
   const meta = description ? `\n<meta name="description" content="${escape(description.en)}" ${descriptions}>` : "";
   const extraStyles = page ? `
@@ -265,7 +266,7 @@ ${view.bibliography()}`;
 .new-pages p{margin:0 0 .4rem}
 .new-pages ul{margin:0}
 .new-pages a{font-weight:600}` : "";
-  return shell({ title: overview.title.en, heading: overview.title, body, langs, script: legacyScript, styles });
+  return shell({ title: overview.title.en, heading: overview.title, body, langs, headScript, script: legacyScript, styles });
 }
 
 function selectedParts(entries, parts) {
