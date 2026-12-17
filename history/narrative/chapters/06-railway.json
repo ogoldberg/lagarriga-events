@@ -1,0 +1,710 @@
+{
+  "id": "railway",
+  "order": 6,
+  "title": {
+    "en": "Railway and Summer Colony",
+    "ca": "Ferrocarril i colònia d’estiueig",
+    "es": "El ferrocarril y la colonia de veraneo"
+  },
+  "notes": {
+    "a": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-line-purpose-coal"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "b": {
+      "source": "g2-ipac-32625",
+      "facts": [
+        "F-railway-railway-1871-1875-ipac"
+      ],
+      "locator": {
+        "en": "card 32625, field 'noticieshist'",
+        "ca": "fitxa 32625, camp 'noticieshist'",
+        "es": "ficha 32625, campo 'noticieshist'"
+      }
+    },
+    "c": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-granollers-vic-8-july-1875"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "d": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-railway-1875-mauri"
+      ],
+      "locator": {
+        "en": "PDF p. 32, footnote",
+        "ca": "PDF p. 32, nota al peu",
+        "es": "PDF p. 32, nota al pie"
+      }
+    },
+    "e": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-railway-train-1875-gec"
+      ],
+      "locator": {
+        "en": "section 'El poble de la Garriga'",
+        "ca": "secció 'El poble de la Garriga'",
+        "es": "sección 'El poble de la Garriga'"
+      }
+    },
+    "f": {
+      "source": "g2-carner2013",
+      "facts": [
+        "F-railway-railway-1876-carner"
+      ],
+      "locator": {
+        "en": "PDF p. 21",
+        "ca": "PDF p. 21",
+        "es": "PDF p. 21"
+      }
+    },
+    "g": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-station-site-dispute-1864"
+      ],
+      "locator": {
+        "en": "PDF p. 32 (book p. 291)",
+        "ca": "PDF p. 32 (p. 291 del llibre)",
+        "es": "PDF p. 32 (p. 291 del libro)"
+      }
+    },
+    "h": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-passenger-station",
+        "F-railway-station-most-tickets-1924"
+      ],
+      "locator": {
+        "en": "PDF p. 33",
+        "ca": "PDF p. 33",
+        "es": "PDF p. 33"
+      }
+    },
+    "i": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-three-viaducts"
+      ],
+      "locator": {
+        "en": "PDF p. 32",
+        "ca": "PDF p. 32",
+        "es": "PDF p. 32"
+      }
+    },
+    "j": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-can-palau-first-bridge",
+        "F-railway-can-palau-1931"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "k": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-can-palau-heavier-locomotives"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "l": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-can-palau-length"
+      ],
+      "locator": {
+        "en": "PDF p. 1, data card",
+        "ca": "PDF p. 1, fitxa de dades",
+        "es": "PDF p. 1, ficha de datos"
+      }
+    },
+    "m": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-can-palau-eiffel-popular"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "n": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-can-palau-eiffel-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "o": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-railway-railway-1875-vinas"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "p": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-railway-brought-barcelonins"
+      ],
+      "locator": {
+        "en": "PDF p. 33",
+        "ca": "PDF p. 33",
+        "es": "PDF p. 33"
+      }
+    },
+    "q": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-bourgeoisie-towers-along-line"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "r": {
+      "source": "g2-ipac-28904",
+      "facts": [
+        "F-railway-ronda-carril-born-with-railway"
+      ],
+      "locator": {
+        "en": "card 28904, field 'noticieshist'",
+        "ca": "fitxa 28904, camp 'noticieshist'",
+        "es": "ficha 28904, campo 'noticieshist'"
+      }
+    },
+    "s": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-railway-ronda-llevant-unique-gec"
+      ],
+      "locator": {
+        "en": "section 'El poble de la Garriga'",
+        "ca": "secció 'El poble de la Garriga'",
+        "es": "sección 'El poble de la Garriga'"
+      }
+    },
+    "t": {
+      "source": "g2-carner2013",
+      "facts": [
+        "F-railway-first-houses-1876-carner"
+      ],
+      "locator": {
+        "en": "PDF p. 22",
+        "ca": "PDF p. 22",
+        "es": "PDF p. 22"
+      }
+    },
+    "u": {
+      "source": "g2-carner2013",
+      "facts": [
+        "F-railway-house-1877-ronda-carril"
+      ],
+      "locator": {
+        "en": "PDF p. 15 (printed p. 12), photo caption",
+        "ca": "PDF p. 15 (p. impresa 12), peu de foto",
+        "es": "PDF p. 15 (p. impresa 12), pie de foto"
+      }
+    },
+    "v": {
+      "source": "g2-carner2013",
+      "facts": [
+        "F-railway-second-home-1898-fear"
+      ],
+      "locator": {
+        "en": "PDF p. 22 (printed p. 19)",
+        "ca": "PDF p. 22 (p. impresa 19)",
+        "es": "PDF p. 22 (p. impresa 19)"
+      }
+    },
+    "w": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-villa-de-aguas-1883"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "x": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-colonia-reference-town"
+      ],
+      "locator": {
+        "en": "PDF p. 14",
+        "ca": "PDF p. 14",
+        "es": "PDF p. 14"
+      }
+    },
+    "y": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-railway-population-1900-agricultural"
+      ],
+      "locator": {
+        "en": "PDF pp. 1-2",
+        "ca": "PDF pp. 1-2",
+        "es": "PDF pp. 1-2"
+      }
+    },
+    "z": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-railway-population-1900-1930-gec"
+      ],
+      "locator": {
+        "en": "demography paragraph",
+        "ca": "paràgraf de demografia",
+        "es": "párrafo de demografía"
+      }
+    },
+    "aa": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-passeig-proposal-17-feb-1878",
+        "F-railway-passeig-accepted-24-feb-1878"
+      ],
+      "locator": {
+        "en": "PDF p. 40 (section 523)",
+        "ca": "PDF p. 40 (secció 523)",
+        "es": "PDF p. 40 (sección 523)"
+      }
+    },
+    "ab": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-passeig-1878-1000m",
+        "F-railway-passeig-plane-trees-girona"
+      ],
+      "locator": {
+        "en": "PDF p. 15",
+        "ca": "PDF p. 15",
+        "es": "PDF p. 15"
+      }
+    },
+    "ac": {
+      "source": "g2-cuadernos1975",
+      "facts": [
+        "F-railway-passeig-ronda-1878-1875"
+      ],
+      "locator": {
+        "en": "PDF p. 1 (Casa Barbey description)",
+        "ca": "PDF p. 1 (descripció de la Casa Barbey)",
+        "es": "PDF p. 1 (descripción de la Casa Barbey)"
+      }
+    },
+    "ad": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-eixample-plan-april-1878",
+        "F-railway-eixample-approved-1894"
+      ],
+      "locator": {
+        "en": "PDF p. 13",
+        "ca": "PDF p. 13",
+        "es": "PDF p. 13"
+      }
+    },
+    "ae": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-building-permits-1911-1912",
+        "F-railway-building-permits-1930s-decline"
+      ],
+      "locator": {
+        "en": "PDF p. 14",
+        "ca": "PDF p. 14",
+        "es": "PDF p. 14"
+      }
+    },
+    "af": {
+      "source": "g2-ipac-28878",
+      "facts": [
+        "F-railway-torre-sant-miquel-1916"
+      ],
+      "locator": {
+        "en": "card 28878, field 'noticieshist'",
+        "ca": "fitxa 28878, camp 'noticieshist'",
+        "es": "ficha 28878, campo 'noticieshist'"
+      }
+    },
+    "ag": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-telegraph-1880"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "ah": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-telephone-1908",
+        "F-spa-blancafort-phone-number-6"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "ai": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-railway-telephone-before-granollers"
+      ],
+      "locator": {
+        "en": "p. 2, 'Parada 2: Fàbrica del gas'",
+        "ca": "p. 2, 'Parada 2: Fàbrica del gas'",
+        "es": "p. 2, 'Parada 2: Fàbrica del gas'"
+      }
+    },
+    "aj": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-gas-lighting-1890-1900"
+      ],
+      "locator": {
+        "en": "PDF p. 14 (journal p. 112)",
+        "ca": "PDF p. 14 (p. 112 de la revista)",
+        "es": "PDF p. 14 (p. 112 de la revista)"
+      }
+    },
+    "ak": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-railway-gas-factory-summer-visitors"
+      ],
+      "locator": {
+        "en": "p. 2, 'Parada 2: Fàbrica del gas'",
+        "ca": "p. 2, 'Parada 2: Fàbrica del gas'",
+        "es": "p. 2, 'Parada 2: Fàbrica del gas'"
+      }
+    },
+    "al": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-electric-lighting-1901"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "am": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-tartanes-riells-1914"
+      ],
+      "locator": {
+        "en": "PDF p. 9",
+        "ca": "PDF p. 9",
+        "es": "PDF p. 9"
+      }
+    },
+    "an": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-casino-founded-1924"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    },
+    "ao": {
+      "source": "g2-ipac-49568",
+      "facts": [
+        "F-railway-casino-building-1924-1931"
+      ],
+      "locator": {
+        "en": "card 49568, field 'noticieshist'",
+        "ca": "fitxa 49568, camp 'noticieshist'",
+        "es": "ficha 49568, campo 'noticieshist'"
+      }
+    },
+    "ap": {
+      "source": "g2-ipac-49568-autors",
+      "facts": [
+        "F-railway-casino-architect-turull"
+      ],
+      "locator": {
+        "en": "card 49568, authorship data",
+        "ca": "fitxa 49568, dades d’autoria",
+        "es": "ficha 49568, datos de autoría"
+      }
+    },
+    "aq": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-boating-dam-1920"
+      ],
+      "locator": {
+        "en": "PDF p. 18",
+        "ca": "PDF p. 18",
+        "es": "PDF p. 18"
+      }
+    },
+    "ar": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-railway-forasters-1929"
+      ],
+      "locator": {
+        "en": "PDF p. 119",
+        "ca": "PDF p. 119",
+        "es": "PDF p. 119"
+      }
+    },
+    "cp": {
+      "source": "g2-cantarell2000",
+      "facts": [
+        "F-railway-can-palau-chronology-1871-1931"
+      ],
+      "locator": {
+        "en": "PDF p. 1, record card",
+        "ca": "PDF p. 1, fitxa",
+        "es": "PDF p. 1, ficha"
+      }
+    },
+    "as": {
+      "source": "g2-carner2013",
+      "facts": [
+        "F-railway-torre-rellotge-1887"
+      ],
+      "locator": {
+        "en": "PDF p. 23",
+        "ca": "PDF p. 23",
+        "es": "PDF p. 23"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": {
+        "en": "The Sant Joan de les Abadesses railway was planned to carry coal from that mining area to Barcelona {a}. The heritage inventory says the line was begun in 1871, reached Vic in 1875 and Sant Joan in 1880 {b}. The section from Granollers to Vic was practically finished by the end of 1873, but because of the Third Carlist War it did not enter service until 8 July 1875 {c}. Maurí also gives 1875 for the opening as far as Vic and 1880 for Sant Joan {d}, and the *Gran Enciclopèdia Catalana* says the train reached La Garriga in 1875 {e}. One source differs: Alfons Carner’s family history says the town has been well connected by rail with Barcelona since 1876 {f}.",
+        "ca": "El ferrocarril de Sant Joan de les Abadesses es va projectar per transportar carbó d’aquella zona minera fins a Barcelona {a}. L’inventari del patrimoni diu que la línia es va començar el 1871, va arribar a Vic el 1875 i a Sant Joan el 1880 {b}. El tram de Granollers a Vic estava pràcticament acabat a finals del 1873, però a causa de la Tercera Guerra Carlina no va entrar en servei fins al 8 de juliol de 1875 {c}. Maurí també dona el 1875 per a l’obertura fins a Vic i el 1880 per a Sant Joan {d}, i la *Gran Enciclopèdia Catalana* diu que el tren va arribar a la Garriga el 1875 {e}. Una font discrepa: la història familiar d’Alfons Carner diu que la vila està ben comunicada per ferrocarril amb Barcelona des del 1876 {f}.",
+        "es": "El ferrocarril de Sant Joan de les Abadesses se proyectó para llevar carbón de aquella zona minera a Barcelona {a}. El inventario del patrimonio dice que la línea se empezó en 1871, llegó a Vic en 1875 y a Sant Joan en 1880 {b}. El tramo de Granollers a Vic estaba prácticamente terminado a finales de 1873, pero a causa de la tercera guerra carlista no entró en servicio hasta el 8 de julio de 1875 {c}. Maurí también da 1875 para la apertura hasta Vic y 1880 para Sant Joan {d}, y la *Gran Enciclopèdia Catalana* dice que el tren llegó a La Garriga en 1875 {e}. Una fuente difiere: la historia familiar de Alfons Carner dice que la población está bien comunicada por tren con Barcelona desde 1876 {f}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On 24 April 1864 the mayor told the council that the railway engineers had placed La Garriga’s station far from the town centre, and that the council should press for a more central site {g}. Maurí wrote that the station never carried much freight but had heavy passenger traffic; in December 1924 the council described it as the station on the Sant Joan de les Abadesses line where the most passenger tickets were sold {h}.",
+        "ca": "El 24 d’abril de 1864 l’alcalde va comunicar al consistori que els enginyers del ferrocarril havien situat l’estació de la Garriga lluny del centre de la vila, i que l’Ajuntament havia de pressionar per obtenir un emplaçament més cèntric {g}. Maurí va escriure que l’estació mai no va moure gaires mercaderies però que tenia molt trànsit de viatgers; el desembre de 1924 l’Ajuntament la descrivia com l’estació de la línia de Sant Joan de les Abadesses on es venien més bitllets de viatgers {h}.",
+        "es": "El 24 de abril de 1864 el alcalde comunicó al consistorio que los ingenieros del ferrocarril habían situado la estación de La Garriga lejos del centro de la población, y que el Ayuntamiento debía presionar para conseguir un emplazamiento más céntrico {g}. Maurí escribió que la estación nunca movió muchas mercancías pero tenía un gran tráfico de pasajeros; en diciembre de 1924 el Ayuntamiento la describía como la estación de la línea de Sant Joan de les Abadesses donde se vendían más billetes de pasajeros {h}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "station",
+      "label": true,
+      "caption": {
+        "en": "La Garriga station",
+        "ca": "L’estació de la Garriga",
+        "es": "La estación de La Garriga"
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Can Palau bridge",
+        "ca": "El pont de Can Palau",
+        "es": "El puente de Can Palau"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Three significant viaducts were built in the north of the municipality, one of them of considerable length, the Can Palau bridge {i}. The first iron bridge there, built in 1871 {cp}, followed designs by Nicolau Tous and Josep M. Cornet; the bridge standing today is a replacement, built in 1931 by La Maquinista Terrestre y Marítima in place of the one the same company had built in the early 1870s {j}. The early bridges were replaced apparently because locomotives kept getting heavier and the first bridges could not bear the weight {k}. The present bridge is 153.5 metres long {l}.",
+        "ca": "Al nord del municipi es van construir tres viaductes importants, un d’ells de considerable llargada, el pont de Can Palau {i}. El primer pont de ferro que s’hi va fer, construït el 1871 {cp}, seguia projectes de Nicolau Tous i Josep M. Cornet; el pont que hi ha avui és un pont de substitució, construït el 1931 per La Maquinista Terrestre y Marítima en lloc del que la mateixa empresa havia construït a principis de la dècada de 1870 {j}. Els primers ponts es van substituir, pel que sembla, perquè les locomotores eren cada vegada més pesants i els primers ponts no en podien suportar el pes {k}. El pont actual fa 153,5 metres de llargada {l}.",
+        "es": "En el norte del municipio se construyeron tres viaductos importantes, uno de ellos de considerable longitud, el puente de Can Palau {i}. El primer puente de hierro que hubo allí, construido en 1871 {cp}, seguía proyectos de Nicolau Tous y Josep M. Cornet; el puente actual es un puente de sustitución, construido en 1931 por La Maquinista Terrestre y Marítima en lugar del que la misma empresa había construido a principios de la década de 1870 {j}. Los primeros puentes se sustituyeron, al parecer, porque las locomotoras eran cada vez más pesadas y los primeros puentes no podían soportar el peso {k}. El puente actual mide 153,5 metros de largo {l}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Local tradition links the bridge to Gustave Eiffel, and people remember a plaque with his name on it {m}; Molina Villar, citing Pere Blancafort (1975), also attributes it to Eiffel {n}. The study of the bridge by Cantarell and Planas instead names Tous and Cornet as the designers of the first bridge {j}.",
+        "ca": "La tradició local associa el pont a Gustave Eiffel, i la gent recorda una placa amb el seu nom {m}; Molina Villar, citant Pere Blancafort (1975), també l’atribueix a Eiffel {n}. En canvi, l’estudi del pont de Cantarell i Planas dona Tous i Cornet com a autors del primer pont {j}.",
+        "es": "La tradición local relaciona el puente con Gustave Eiffel, y la gente recuerda una placa con su nombre {m}; Molina Villar, citando a Pere Blancafort (1975), también lo atribuye a Eiffel {n}. En cambio, el estudio del puente de Cantarell y Planas da a Tous y Cornet como autores del primer puente {j}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "can-palau-bridge",
+      "caption": {
+        "en": "The present Can Palau bridge, built in 1931 to replace the first one {j}",
+        "ca": "El pont actual de Can Palau, construït el 1931 per substituir el primer {j}",
+        "es": "El puente actual de Can Palau, construido en 1931 para sustituir al primero {j}"
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The summer colony",
+        "ca": "La colònia d’estiueig",
+        "es": "La colonia de veraneo"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Viñas writes that although the Barcelona to Vic road existed from the mid-19th century, it was the opening of the railway in 1875 that most changed social customs in La Garriga {o}. Maurí says the railway brought Barcelona people in large numbers, above all to spend the summer {p}. According to Molina Villar, only the bourgeoisie could afford travel, cures and a summer stay, and their summer towers lined up along the railway {q}.",
+        "ca": "Viñas escriu que, tot i que la carretera de Barcelona a Vic existia des de mitjan segle XIX, va ser l’obertura del ferrocarril el 1875 el que més va canviar els costums socials a la Garriga {o}. Maurí diu que el ferrocarril va portar barcelonins en gran nombre, sobretot per passar-hi l’estiu {p}. Segons Molina Villar, només la burgesia es podia permetre viatges, cures i una estada d’estiu, i les seves torres d’estiueig es van alinear al llarg del ferrocarril {q}.",
+        "es": "Viñas escribe que, aunque la carretera de Barcelona a Vic existía desde mediados del siglo XIX, fue la apertura del ferrocarril en 1875 lo que más cambió las costumbres sociales de La Garriga {o}. Maurí dice que el ferrocarril trajo a barceloneses en gran número, sobre todo para veranear {p}. Según Molina Villar, solo la burguesía podía permitirse viajes, curas y una estancia de verano, y sus torres de veraneo se alineaban a lo largo del ferrocarril {q}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Ronda del Carril was laid out when the railway came through, designed to be lined with summer towers for the urban bourgeoisie {r}. The *Gran Enciclopèdia Catalana* says the large towers built on both sides of the line formed, on the ronda de Llevant (now the Ronda del Carril), an ensemble it calls unique in Catalonia {s}. Carner writes that the first buildings of the new La Garriga around the railway began to go up in 1876 {t}; a house at Ronda del Carril 60, built in 1877, was one of the first {u}. Among the reasons families wanted a second home inland, Carner gives the fear, during the Cuban crisis, that an American fleet might bombard Barcelona {v}.",
+        "ca": "La Ronda del Carril es va traçar quan va passar el ferrocarril, pensada per ser flanquejada de torres d’estiueig per a la burgesia urbana {r}. La *Gran Enciclopèdia Catalana* diu que les grans torres construïdes a banda i banda de la via formaven, a la ronda de Llevant (avui la Ronda del Carril), un conjunt que qualifica d’únic a Catalunya {s}. Carner escriu que els primers edificis de la nova Garriga al voltant del ferrocarril es van començar a aixecar el 1876 {t}; una casa al número 60 de la Ronda del Carril, construïda el 1877, va ser una de les primeres {u}. Entre els motius pels quals les famílies volien una segona residència a l’interior, Carner esmenta la por, durant la crisi de Cuba, que una flota nord-americana bombardegés Barcelona {v}.",
+        "es": "La Ronda del Carril se trazó cuando pasó el ferrocarril, pensada para llenarse de torres de veraneo para la burguesía urbana {r}. La *Gran Enciclopèdia Catalana* dice que las grandes torres construidas a ambos lados de la vía formaron, en la ronda de Llevant (hoy la Ronda del Carril), un conjunto que califica de único en Cataluña {s}. Carner escribe que los primeros edificios de la nueva Garriga en torno al ferrocarril empezaron a levantarse en 1876 {t}; una casa en el número 60 de la Ronda del Carril, construida en 1877, fue una de las primeras {u}. Entre los motivos por los que las familias querían una segunda residencia en el interior, Carner menciona el temor, durante la crisis de Cuba, de que una flota norteamericana bombardeara Barcelona {v}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Carner writes that construction of the summer house some call the Torre del Rellotge began in 1887 at the southern end of the block bounded by carrer de la Mina, the Passeig, carrer Caselles and the Ronda del Carril, on a steep plot of olive trees and pines measuring 60 × 45 metres; its owner was a relator (court official) of the Audiència de Barcelona {as}.",
+        "ca": "Carner escriu que la construcció de la casa d’estiu que alguns anomenen la Torre del Rellotge va començar el 1887 a l’extrem sud de l’illa que limiten el carrer de la Mina, el Passeig, el carrer Caselles i la Ronda del Carril, en un terreny d’oliveres i pins de fort pendent, de 60 × 45 metres; el propietari era un relator de l’Audiència de Barcelona {as}.",
+        "es": "Carner escribe que la construcción de la casa de veraneo que algunos llaman la Torre del Rellotge comenzó en 1887 en el extremo sur de la manzana que delimitan el carrer de la Mina, el Passeig, el carrer Caselles y la Ronda del Carril, en un terreno de olivos y pinos con mucha pendiente, de 60 × 45 metros; el propietario era un relator (funcionario judicial) de la Audiència de Barcelona {as}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1883 the spa doctor Manuel Manzaneque contrasted the rural old village with the new quarter built around the railway, which he said had all the features of a ‘Villa de Aguas’ {w}. Molina Villar calls La Garriga the Catalan reference town for the turn-of-the-century summer colony {x}. In 1900 La Garriga had 1,767 inhabitants and was a mainly agricultural village {y}; by 1930 it had 3,115 {z}.",
+        "ca": "El 1883 el metge del balneari Manuel Manzaneque contraposava el vell poble rural al nou barri construït al voltant del ferrocarril, que segons ell tenia tots els trets d’una ‘Villa de Aguas’ {w}. Molina Villar qualifica la Garriga de vila catalana de referència de la colònia d’estiueig del tombant de segle {x}. El 1900 la Garriga tenia 1.767 habitants i era un poble principalment agrícola {y}; el 1930 en tenia 3.115 {z}.",
+        "es": "En 1883 el médico del balneario Manuel Manzaneque contraponía el viejo pueblo rural al nuevo barrio construido en torno al ferrocarril, que según él tenía todas las características de una ‘Villa de Aguas’ {w}. Molina Villar considera La Garriga la población catalana de referencia de la colonia de veraneo del cambio de siglo {x}. En 1900 La Garriga tenía 1.767 habitantes y era un pueblo principalmente agrícola {y}; en 1930 tenía 3.115 {z}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Passeig and the extension",
+        "ca": "El Passeig i l’eixample",
+        "es": "El Passeig y el ensanche"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On 17 February 1878 the council discussed a proposal by two property owners for a promenade from the Caselles stream to their woods, on land they would give, and it accepted the proposal at its next session, on 24 February {aa}. The Passeig opened in 1878, about 1,000 metres long, with a central walk about 10 metres wide and two 5-metre side sections, and the council planted two rows of plane trees brought from the Devesa park in Girona {ab}. The 1975 COAC study says the Passeig and the railway-side Ronda were opened in 1878 and 1875 respectively {ac}.",
+        "ca": "El 17 de febrer de 1878 l’Ajuntament va debatre una proposta de dos propietaris per fer un passeig des del torrent d’en Caselles fins als seus boscos, en terrenys que ells cedirien, i la va acceptar a la sessió següent, el 24 de febrer {aa}. El Passeig es va obrir el 1878, amb uns 1.000 metres de llargada, un andador central d’uns 10 metres d’amplada i dos laterals de 5 metres, i l’Ajuntament hi va plantar dues fileres de plàtans portats de la Devesa de Girona {ab}. L’estudi del COAC de 1975 diu que el Passeig i la Ronda del costat del ferrocarril es van obrir el 1878 i el 1875 respectivament {ac}.",
+        "es": "El 17 de febrero de 1878 el Ayuntamiento debatió la propuesta de dos propietarios de hacer un paseo desde la riera de Caselles hasta sus bosques, en terrenos que ellos cederían, y la aceptó en la sesión siguiente, el 24 de febrero {aa}. El Passeig se abrió en 1878, con unos 1.000 metros de largo, un paseo central de unos 10 metros de ancho y dos laterales de 5 metros, y el Ayuntamiento plantó dos hileras de plátanos traídos del parque de la Devesa de Girona {ab}. El estudio del COAC de 1975 dice que el Passeig y la Ronda junto al ferrocarril se abrieron en 1878 y 1875 respectivamente {ac}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "From April 1878 one of the two men who had proposed the Passeig drew up the programme for the town’s eixample (extension) projects; on 21 June 1894 the Sagasta government, through the Minister of Development, notified the signing of the file for the eixample plan {ad} {aa}.",
+        "ca": "A partir de l’abril de 1878 un dels dos homes que havien proposat el Passeig va redactar el programa dels projectes d’eixample de la vila; el 21 de juny de 1894 el govern de Sagasta, a través del ministre de Foment, va notificar la signatura de l’expedient del pla d’eixample {ad} {aa}.",
+        "es": "A partir de abril de 1878 uno de los dos hombres que habían propuesto el Passeig redactó el programa de los proyectos de eixample (ensanche) de la población; el 21 de junio de 1894 el gobierno de Sagasta, a través del ministro de Fomento, notificó la firma del expediente del plan de eixample {ad} {aa}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Building permits stood out in 1911, with 19, and rose to 26 in 1912, among them those for La Bombonera and Torre Iris; in the 1930s they fell, to 16 in 1930, 13 in 1934 and only 2 in 1936 {ae}. The Torre Sant Miquel on the Ronda del Carril had a second floor added in 1916 to a design by the architect M. Coquillat {af}.",
+        "ca": "Els permisos d’obres van destacar el 1911, amb 19, i van pujar a 26 el 1912, entre ells els de La Bombonera i la Torre Iris; a la dècada de 1930 van baixar, a 16 el 1930, 13 el 1934 i només 2 el 1936 {ae}. A la Torre Sant Miquel de la Ronda del Carril s’hi va afegir un segon pis el 1916 segons un projecte de l’arquitecte M. Coquillat {af}.",
+        "es": "Los permisos de obras destacaron en 1911, con 19, y subieron a 26 en 1912, entre ellos los de La Bombonera y la Torre Iris; en la década de 1930 bajaron, a 16 en 1930, 13 en 1934 y solo 2 en 1936 {ae}. A la Torre Sant Miquel, en la Ronda del Carril, se le añadió un segundo piso en 1916 según un proyecto del arquitecto M. Coquillat {af}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Telegraph, telephone and light",
+        "ca": "Telègraf, telèfon i llum",
+        "es": "Telégrafo, teléfono y luz"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "On 18 July 1880 the council arranged for a telegraph station to be installed {ag}. Around 1908 it gave the Companyia Telefònica del Vallès space on the ground floor of the town hall for a small telephone exchange; the Balneari Blancafort had telephone number 6, later number 27 {ah}. The council’s *La Garriga Secreta* leaflet says the telephone reached La Garriga even before Granollers {ai}.",
+        "ca": "El 18 de juliol de 1880 l’Ajuntament va disposar la instal·lació d’una estació de telègraf {ag}. Cap al 1908 va cedir a la Companyia Telefònica del Vallès un espai a la planta baixa de l’ajuntament per a una petita central telefònica; el Balneari Blancafort tenia el telèfon número 6, més tard el número 27 {ah}. El fullet *La Garriga Secreta* de l’Ajuntament diu que el telèfon va arribar a la Garriga fins i tot abans que a Granollers {ai}.",
+        "es": "El 18 de julio de 1880 el Ayuntamiento dispuso la instalación de una estación telegráfica {ag}. Hacia 1908 cedió a la Companyia Telefònica del Vallès espacio en la planta baja del ayuntamiento para una pequeña central telefónica; el Balneari Blancafort tenía el número de teléfono 6, y más tarde el 27 {ah}. El folleto municipal *La Garriga Secreta* dice que el teléfono llegó a La Garriga incluso antes que a Granollers {ai}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Gas street lighting was awarded in 1890 to the firm Sucesores de José Piñol y Compañía; fifty streetlamps were installed and the system was inaugurated on 24 June 1900 {aj}. The gas works beside the camí de la Doma was built to consolidate the arrival of bourgeois summer visitors, who wanted conditions like those in Barcelona {ak}. Early in 1901 an application was made for permission to install electric lighting {al}. In 1914 a tartana service between La Garriga and Riells del Fai was licensed {am}.",
+        "ca": "L’enllumenat públic de gas es va adjudicar el 1890 a l’empresa Sucesores de José Piñol y Compañía; es van instal·lar cinquanta fanals i el sistema es va inaugurar el 24 de juny de 1900 {aj}. La fàbrica del gas, al costat del camí de la Doma, es va construir per consolidar l’arribada dels estiuejants burgesos, que volien unes condicions com les de Barcelona {ak}. A principis del 1901 es va sol·licitar permís per instal·lar enllumenat elèctric {al}. El 1914 es va autoritzar un servei de tartana entre la Garriga i Riells del Fai {am}.",
+        "es": "El alumbrado público de gas se adjudicó en 1890 a la empresa Sucesores de José Piñol y Compañía; se instalaron cincuenta farolas y el sistema se inauguró el 24 de junio de 1900 {aj}. La fábrica de gas junto al camí de la Doma se construyó para consolidar la llegada de veraneantes burgueses, que querían condiciones como las de Barcelona {ak}. A principios de 1901 se solicitó permiso para instalar alumbrado eléctrico {al}. En 1914 se autorizó un servicio de tartana entre La Garriga y Riells del Fai {am}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Leisure",
+        "ca": "Lleure",
+        "es": "El ocio"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Casino society took shape at a meeting held at 6.30 pm on 14 March 1924 in a hall of the Ateneu Barcelonès in Barcelona {an}. The group of friends from the Ateneu decided that year to build the Casino on the Passeig, but the works were not finished until 1931 {ao}; the heritage inventory names Xavier Turull Ventosa as its architect {ap}.",
+        "ca": "La societat del Casino va començar a prendre cos en una reunió feta a les 6.30 de la tarda del 14 de març de 1924 en una sala de l’Ateneu Barcelonès, a Barcelona {an}. El grup d’amics de l’Ateneu va decidir aquell any construir el Casino al Passeig, però les obres no es van acabar fins al 1931 {ao}; l’inventari del patrimoni n’esmenta com a arquitecte Xavier Turull Ventosa {ap}.",
+        "es": "La sociedad del Casino se constituyó en una reunión celebrada a las 6.30 de la tarde del 14 de marzo de 1924 en una sala del Ateneu Barcelonès, en Barcelona {an}. El grupo de amigos del Ateneu decidió ese año construir el Casino en el Passeig, pero las obras no terminaron hasta 1931 {ao}; el inventario del patrimonio indica que su arquitecto fue Xavier Turull Ventosa {ap}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1920 a small irrigation dam under the Doma bridge raised the Congost enough to allow boat rides, and the landing became a place for dances {aq}. The Sociedad de Atracción de Forasteros de La Garriga, a society to attract visitors, was founded under statutes signed on 4 January 1929 {ar}.",
+        "ca": "El 1920 una petita resclosa de reg sota el pont de la Doma va fer pujar prou el nivell del Congost per permetre passejos amb barca, i l’embarcador es va convertir en un lloc de balls {aq}. La Sociedad de Atracción de Forasteros de La Garriga, una societat per atreure visitants, es va fundar amb uns estatuts signats el 4 de gener de 1929 {ar}.",
+        "es": "En 1920 una pequeña presa de riego bajo el puente de la Doma elevó el Congost lo suficiente para permitir paseos en barca, y el embarcadero se convirtió en un lugar de bailes {aq}. La Sociedad de Atracción de Forasteros de La Garriga, una sociedad para atraer visitantes, se fundó con unos estatutos firmados el 4 de enero de 1929 {ar}."
+      }
+    }
+  ]
+}

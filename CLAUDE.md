@@ -31,6 +31,11 @@ adds town-hall events and approved visitor submissions to that calendar.
 - `api/submit.js` takes anonymous event suggestions, checks BotID and rate limits, and writes to private
   Vercel Blob. Its deployment needs `BLOB_READ_WRITE_TOKEN` and `SUBMIT_SALT`. The ingester needs the
   same Blob token.
+- History: `node scripts/build-history.mjs` writes the production pages: v1 `public/history.html` (from
+  `history/content`, all three languages) plus the narrative parts listed in `history/narrative/progress.json`
+  (`public/history/<part>.html`, `public/history/sources.html`) in that file's languages. v1 links to them.
+  It refuses unless `node scripts/history-coverage.mjs --check-reports` is current for those pages.
+  `--draft --out <dir>` builds the full narrative preview.
 - `ingest/`: daily ingester, run as a cloud scheduled Claude task that follows `ingest/RUN.md`.
   `collect.mjs` reads `sources.json` (Diputació de Barcelona agenda RSS `/rss/12`, one iCal), drops events
   already on the calendar (by `sourceKey`: host + DIBA numeric page id) or in the skip ledger, fetches pages.
@@ -60,4 +65,9 @@ adds town-hall events and approved visitor submissions to that calendar.
 - Calendar ID is hard-coded in `api/events.js` and `ingest/lib.mjs`.
 - localStorage prefix `lge.` and event UID suffix `@lagarriga-events` (changing them resets visitor settings / duplicates added events).
 - Analytics: PostHog, cookieless.
+  `?me=1` turns analytics off on that device (localStorage `lge.analytics-off`), `?me=0` turns it back on.
 - Commits on main need `[allow-commit-on-main: <reason>]` (loopkit guard); otherwise work on a branch.
+
+## Pull request review
+
+Use [Loopkit review](docs/review.md) for changes to this repository. A fresh reviewer checks the proposed commit. An author’s test run alone cannot clear review. Event approval in the daily ingester remains a separate process.

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-langs="en" data-page="history/water">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose water is it? · History of La Garriga</title>
+<meta name="description" content="Who benefits from La Garriga’s thermal water?" data-desc-en="Who benefits from La Garriga’s thermal water?">
+<script>
+(() => {
+  const root = document.documentElement;
+  const langs = root.dataset.langs.split(" ");
+  let stored;
+  try {
+    stored = localStorage.getItem("lge.lang");
+  } catch {}
+  const browser = navigator.language?.split("-")[0].toLowerCase();
+  const choice = [stored, browser, langs[0]].find((lang) => langs.includes(lang));
+  root.dataset.show = choice;
+  root.lang = choice;
+})();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#13392f">
+<script>
+// The owner turns analytics off on a device with ?me=1 on the agenda page (localStorage lge.analytics-off).
+let analyticsOff = false;
+try { analyticsOff = localStorage.getItem("lge.analytics-off") === "1"; } catch (e) {}
+if (!analyticsOff) {
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
+posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+  api_host: "https://us.i.posthog.com",
+  cookieless_mode: "always",
+  person_profiles: "identified_only",
+  autocapture: false,
+  disable_session_recording: true,
+  capture_pageview: true,
+  capture_pageleave: true
+});
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=optional" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#14211d,#eef3ef);--mute:light-dark(#56655f,#a7b6af);--line:light-dark(#e2e8e4,#24342e);--card:light-dark(#f4f7f5,#14221e);--chip:light-dark(#e9f0ec,#1b2b26);--pine:#13392f;--sun:#f2b632;--tag:light-dark(#d9eef4,#1c3a44);--tagink:light-dark(#13485a,#bfe4ee);--link:light-dark(#0f6b55,#7fd6b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;background:#1d4b3f;color:#fff;overflow:hidden;min-height:clamp(230px,30vw,330px)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font:700 clamp(36px,6vw,58px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.subtop{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sun);color:#13392f;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.subtop:hover,.subtop:focus-visible{background:#fff}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.langs{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.langs button{font:600 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-width:44px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--sun);color:#13392f}
+@media(prefers-reduced-motion:no-preference){#history-svg_sun{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+
+html[data-show=en] [data-lang]:not([data-lang=en]),
+html[data-show=ca] [data-lang]:not([data-lang=ca]),
+html[data-show=es] [data-lang]:not([data-lang=es]){display:none}
+html:not([data-show]) .langs{display:none}
+html:not([data-show]) [data-lang]::before{display:inline-block;vertical-align:middle;margin-inline-end:.5em;padding:.2em .45em;border-radius:4px;background:var(--tag);color:var(--tagink);font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em}
+html:not([data-show]) [data-lang=en]::before{content:"EN"}
+html:not([data-show]) [data-lang=ca]::before{content:"CA"}
+html:not([data-show]) [data-lang=es]::before{content:"ES"}
+
+.history{max-width:820px;overflow-wrap:anywhere}
+.history section,.history nav{margin-block:0 40px}
+.history h2,.history h3{font-family:Outfit,system-ui,sans-serif;line-height:1.2}
+.history h2{font-size:clamp(26px,4vw,36px);margin:0 0 16px}
+.history h3{font-size:22px;margin:24px 0 12px}
+.chapter+.chapter{border-top:1px solid var(--line);padding-top:32px}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+.timeline li{padding:12px 16px;background:var(--card);border-top:3px solid var(--sun);border-radius:4px}
+.timeline li>a:first-child{display:block;font:700 22px Outfit,system-ui,sans-serif}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:8px}
+.credit,.notes{color:var(--mute);font-size:14px}
+.notes{padding-left:24px}
+.notes:empty{display:none}
+.notes li:target{background:var(--chip)}
+.nref{margin-inline:2px}
+.narration{font-style:italic;color:var(--mute)}
+.guide>li{margin-block:1.5rem}
+.companion{margin:2rem 0;padding:1.2rem 1.4rem;background:var(--card);border-left:4px solid var(--sun)}
+.companion>a{font:700 1.35rem Outfit,system-ui,sans-serif}
+.companion p{margin:.4rem 0 0}
+.history article h2{margin-top:2rem}
+.guide p{margin-block:.35rem}
+.part-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.part-nav a{padding-block:.6rem}
+</style>
+</head>
+<body>
+<header class="band">
+<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 330">
+  <defs><linearGradient id="history-svg_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
+  <rect width="1440" height="330" fill="url(#history-svg_sky)"/>
+  <g id="history-svg_sun"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
+  <path d="M0 330 L0 190 L0 124.4 L40 101.1 L80 114.2 L120 112.7 L160 127.8 L200 132.5 L240 136.9 L280 130.8 L320 151.1 L360 134.8 L400 142.0 L440 146.7 L480 158.1 L520 176.5 L560 178.2 L600 157.2 L640 183.4 L680 168.4 L720 163.1 L760 188.7 L800 162.4 L840 161.2 L880 154.7 L920 152.4 L960 154.1 L1000 159.9 L1040 160.2 L1080 140.7 L1120 130.8 L1160 140.2 L1200 140.2 L1240 130.6 L1280 112.2 L1320 118.7 L1360 122.3 L1400 112.4 L1440 108.1 L1440 330Z" fill="#5f9a7c" opacity=".55"/>
+  <path d="M0 330 L0 225 L0 215.9 L30 205.9 L60 211.1 L90 214.2 L120 209.5 L150 191.9 L180 189.1 L210 194.5 L240 186.3 L270 182.3 L300 195.5 L330 182.6 L360 191.3 L390 180.5 L420 176.7 L450 169.6 L480 163.7 L510 172.4 L540 177.7 L570 170.9 L600 176.5 L630 165.1 L660 168.4 L690 168.0 L720 170.1 L750 165.7 L780 176.1 L810 169.2 L840 187.7 L870 183.9 L900 181.1 L930 191.4 L960 182.6 L990 195.2 L1020 199.4 L1050 192.8 L1080 200.8 L1110 211.4 L1140 198.2 L1170 199.3 L1200 199.3 L1230 201.1 L1260 207.6 L1290 202.4 L1320 224.1 L1350 207.8 L1380 211.4 L1410 208.2 L1440 203.4 L1440 330Z" fill="#2f6b55"/>
+  <path d="M0 330 L0 262 L0 260.8 L24 259.9 L48 260.9 L72 260.6 L96 260.8 L120 261.6 L144 253.5 L168 248.6 L192 257.8 L216 257.9 L240 256.1 L264 249.0 L288 253.6 L312 249.7 L336 241.5 L360 247.7 L384 243.1 L408 240.5 L432 244.0 L456 242.4 L480 245.7 L504 242.2 L528 233.4 L552 230.0 L576 239.6 L600 228.4 L624 232.9 L648 237.0 L672 235.1 L696 229.4 L720 234.5 L744 235.3 L768 232.6 L792 227.6 L816 228.8 L840 230.0 L864 223.6 L888 236.0 L912 232.2 L936 234.2 L960 239.1 L984 240.0 L1008 235.7 L1032 241.0 L1056 240.4 L1080 232.7 L1104 235.9 L1128 237.4 L1152 243.0 L1176 238.9 L1200 238.8 L1224 242.3 L1248 245.3 L1272 247.7 L1296 251.8 L1320 252.1 L1344 251.9 L1368 252.9 L1392 252.7 L1416 251.3 L1440 252.6 L1440 330Z" fill="#1f5242"/>
+  <g fill="#0f2c24"><rect x="-20" y="251" width="30" height="89"/><path d="M-23 251 l18 -12 l18 12Z"/><rect x="20" y="264" width="56" height="76"/><path d="M17 264 l31 -12 l31 12Z"/><rect x="77" y="264" width="57" height="76"/><path d="M74 264 l32 -12 l32 12Z"/><rect x="97" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="130" y="274" width="59" height="66"/><path d="M127 274 l33 -12 l33 12Z"/><rect x="185" y="280" width="55" height="60"/><path d="M182 280 l31 -12 l31 12Z"/><rect x="204" y="290" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="233" y="255" width="63" height="85"/><path d="M230 255 l35 -12 l35 12Z"/><rect x="283" y="259" width="63" height="81"/><path d="M280 259 l35 -12 l35 12Z"/><rect x="305" y="269" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="334" y="251" width="63" height="89"/><path d="M331 251 l34 -12 l34 12Z"/><rect x="378" y="271" width="60" height="69"/><path d="M375 271 l33 -12 l33 12Z"/><rect x="421" y="272" width="45" height="68"/><path d="M418 272 l26 -12 l26 12Z"/><rect x="437" y="282" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="472" y="252" width="56" height="88"/><path d="M469 252 l31 -12 l31 12Z"/><rect x="514" y="265" width="50" height="75"/><path d="M511 265 l28 -12 l28 12Z"/><rect x="554" y="280" width="63" height="60"/><path d="M551 280 l34 -12 l34 12Z"/><rect x="598" y="251" width="54" height="89"/><path d="M595 251 l30 -12 l30 12Z"/><rect x="617" y="261" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="637" y="272" width="45" height="68"/><path d="M634 272 l25 -12 l25 12Z"/><rect x="684" y="264" width="42" height="76"/><path d="M681 264 l24 -12 l24 12Z"/><rect x="698" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="725" y="266" width="63" height="74"/><path d="M722 266 l34 -12 l34 12Z"/><rect x="747" y="276" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="778" y="264" width="53" height="76"/><path d="M775 264 l29 -12 l29 12Z"/><rect x="796" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="832" y="269" width="64" height="71"/><path d="M829 269 l35 -12 l35 12Z"/><rect x="855" y="279" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="874" y="270" width="51" height="70"/><path d="M871 270 l29 -12 l29 12Z"/><rect x="920" y="252" width="59" height="88"/><path d="M917 252 l32 -12 l32 12Z"/><rect x="978" y="268" width="33" height="72"/><path d="M975 268 l19 -12 l19 12Z"/><rect x="1015" y="275" width="66" height="65"/><path d="M1012 275 l36 -12 l36 12Z"/><rect x="1038" y="285" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1053" y="262" width="46" height="78"/><path d="M1050 262 l26 -12 l26 12Z"/><rect x="1115" y="252" width="62" height="88"/><path d="M1112 252 l34 -12 l34 12Z"/><rect x="1136" y="262" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1176" y="273" width="57" height="67"/><path d="M1173 273 l32 -12 l32 12Z"/><rect x="1217" y="282" width="33" height="58"/><path d="M1214 282 l19 -12 l19 12Z"/><rect x="1229" y="292" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1258" y="265" width="57" height="75"/><path d="M1255 265 l31 -12 l31 12Z"/><rect x="1278" y="275" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1299" y="274" width="62" height="66"/><path d="M1296 274 l34 -12 l34 12Z"/><rect x="1360" y="265" width="34" height="75"/><path d="M1357 265 l20 -12 l20 12Z"/><rect x="1422" y="251" width="53" height="89"/><path d="M1419 251 l29 -12 l29 12Z"/>
+    <rect x="300" y="196" width="26" height="110"/><path d="M296 198 l17 -30 l17 30Z"/><rect x="308" y="214" width="10" height="16" fill="#1d4b3f"/>
+    <rect x="262" y="250" width="70" height="60"/><path d="M258 252 l39 -22 l39 22Z"/></g>
+  <rect y="306" width="1440" height="24" fill="#0f2c24"/></svg>
+  <div class="wrap">
+    <div>
+<h1 data-lang="en" lang="en">Whose water is it?</h1>
+<a class="subtop" href="/" data-lang="en" lang="en">Events</a>
+    </div>
+    <div class="langs" role="group" aria-label="Language" translate="no"><button type="button" data-l="en" aria-pressed="true">EN</button></div>
+  </div>
+</header>
+<main class="band wrap history">
+<article>
+<p data-lang="en" lang="en">In La Garriga you could once have hot spring water brought to your door to do the washing.<sup class="nref"><a href="#water-n1">1</a></sup> In 1931–32 the council decided to build a municipal washhouse and bring the water there from the Pou Calent.<sup class="nref"><a href="#water-n2">2</a></sup> Since 2011 that building has housed the visitor centre.<sup class="nref"><a href="#water-n2">2</a></sup></p>
+<p class="narration" data-lang="en" lang="en">What else could a town do with a washhouse?</p>
+<h2 data-lang="en" lang="en">At the Pou Calent well</h2>
+<p data-lang="en" lang="en">The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.<sup class="nref"><a href="#water-n3">3</a></sup> The town’s heritage leaflet says private interests that wanted the water to themselves often challenged public access.<sup class="nref"><a href="#water-n4">4</a></sup> The Pou Calent display attributes the rules on how much water residents could take, and for what purposes, to pressure from the spa businesses.<sup class="nref"><a href="#water-n5">5</a></sup></p>
+<p data-lang="en" lang="en">In 1888 some thought a communication from the provincial governor infringed the right to use the Pou Calent.<sup class="nref"><a href="#water-n6">6</a></sup> The mayor said the council would defend the residents’ rights, but not the ‘supposed rights of the speculators in the common water’.<sup class="nref"><a href="#water-n6">6</a></sup></p>
+<p data-lang="en" lang="en">In September 1888, 293 heads of household met at the municipal schools to discuss the well.<sup class="nref"><a href="#water-n7">7</a></sup> The council appealed against the governor, and a royal order of 31 December 1888 decided the appeal in a way the council called harmful to the town’s rights.<sup class="nref"><a href="#water-n8">8</a></sup> The order limited each vessel used at the well to ten litres.<sup class="nref"><a href="#water-n9">9</a></sup> In February 1889 the town decided to appeal again and pay for it through a levy on residents.<sup class="nref"><a href="#water-n10">10</a></sup></p>
+<p data-lang="en" lang="en">In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit.<sup class="nref"><a href="#water-n11">11</a></sup> Maurí records that the town’s costs for the Pou Calent lawsuits came to 4,991.40 pessetes in all.<sup class="nref"><a href="#water-n12">12</a></sup> The town’s leaflet says that in 1891 the courts ruled that using the water in common was lawful.<sup class="nref"><a href="#water-n4">4</a></sup></p>
+<p data-lang="en" lang="en">A separate case against the same royal order lapsed in 1896.<sup class="nref"><a href="#water-n13">13</a></sup> In 1910 the council refused a request from four spa owners to post a guard at the Pou Calent at their own expense.<sup class="nref"><a href="#water-n14">14</a></sup></p>
+<h2 data-lang="en" lang="en">The law and the private wells</h2>
+<p data-lang="en" lang="en">Spain’s 1879 water law let the mayor suspend work on an artesian well, adit or gallery that threatened water already used for a public service or under an established private right.<sup class="nref"><a href="#water-n15">15</a></sup> Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request; otherwise those affected had to complain.<sup class="nref"><a href="#water-n15">15</a></sup> The law applied the same distance rules to mineral and medicinal water.<sup class="nref"><a href="#water-n16">16</a></sup></p>
+<p data-lang="en" lang="en">In 1891 a royal order declared the water of Tomás Nualart’s well of public utility and let the spa there open to the public, provided that no more than 2,765 litres were drawn in any 24 hours.<sup class="nref"><a href="#water-n17">17</a></sup> The owners of the spas already declared of public utility in La Garriga kept the right to claim compensation if a larger draw harmed them.<sup class="nref"><a href="#water-n17">17</a></sup></p>
+<h2 data-lang="en" lang="en">Where the wells lie</h2>
+<p data-lang="en" lang="en">In 2000 Spain’s official gazette published notice of a request from Balneari Blancafort and Termes la Garriga for a joint protection zone for their water.<sup class="nref"><a href="#water-n18">18</a></sup> The Generalitat’s mining register lists the joint zone as granted and gives the date 10 June 2003.<sup class="nref"><a href="#water-n19">19</a></sup></p>
+<figure>
+<img src="/history/img/pou-calent.svg" loading="lazy" width="820" height="450" alt="The map marks the Pou Calent in red and the protection zone in green. The detail labels the Termes la Garriga wells and the Blancafort borehole." data-alt-en="The map marks the Pou Calent in red and the protection zone in green. The detail labels the Termes la Garriga wells and the Blancafort borehole.">
+<figcaption>
+<span data-lang="en" lang="en">The green zone includes the entire mapped Pou Calent heritage site (in red), six wells at Termes la Garriga and a borehole at Blancafort.<sup class="nref"><a href="#water-n20">20</a></sup></span>
+<div class="credit">Agenda La Garriga · Generalitat de Catalunya, 13-12-2026, <a href="https://web.gencat.cat/ca/avis-legal">Llicència oberta d’ús d’informació – Catalunya</a>, <a href="https://github.com/ogoldberg/lagarriga-events/blob/68939e7ecbec73137073d1f0a7c4e326d19ee535/docs/history/research/pou-calent.geojson" data-lang="en" lang="en">source</a></div>
+</figcaption>
+</figure>
+<p data-lang="en" lang="en">On the map, the nearest Termes well lies about 12 metres from the edge of the Pou Calent site.<sup class="nref"><a href="#water-n20">20</a></sup> In 2021 the recognition of mineral and thermal water was extended to Termes wells 4, 5 and 6 inside the zone.<sup class="nref"><a href="#water-n21">21</a></sup> The map alone cannot tell us who owns the water or whether pumping at one well affects another.<sup class="nref"><a href="#water-n20">20</a></sup></p>
+<p data-lang="en" lang="en">In 2006 the water from two other boreholes in La Garriga, at Ca l’Espargaró, was declared mineral-medicinal and thermal.<sup class="nref"><a href="#water-n22">22</a></sup></p>
+<p data-lang="en" lang="en">Under Spain’s 1973 Mining Law, thermal water used for therapy or industry counts as mineral water.<sup class="nref"><a href="#water-n23">23</a></sup> A grant gives its holder the exclusive right to use the water and to stop work inside the protection zone that could harm it.<sup class="nref"><a href="#water-n23">23</a></sup></p>
+<h2 data-lang="en" lang="en">What can we tell from the records?</h2>
+<p data-lang="en" lang="en">Catalonia’s water law leaves mineral and thermal water to its own legislation, except for the tax rules in the law’s title VI.<sup class="nref"><a href="#water-n24">24</a></sup> That title creates the cànon de l’aigua, a tax on water use and pollution.<sup class="nref"><a href="#water-n24">24</a></sup><sup class="nref"><a href="#water-n25">25</a></sup> The cànon also applies to water people draw from their own sources, such as wells.<sup class="nref"><a href="#water-n25">25</a></sup></p>
+<p class="narration" data-lang="en" lang="en">How much water, if any, does each spa draw, and on what terms?</p>
+<p data-lang="en" lang="en">In a written reply to the Parlament de Catalunya in 2001 on the use of mineral water in Catalonia, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga.<sup class="nref"><a href="#water-n26">26</a></sup> It said that every six months operators reported how much water they drew and how high the water stood.<sup class="nref"><a href="#water-n26">26</a></sup> The reply gave no extraction figures for either spa.<sup class="nref"><a href="#water-n26">26</a></sup></p>
+<p data-lang="en" lang="en">On 13 December 2026 we looked online for any completed declarations for either spa and for a dated series of meter readings for the Pou Calent, without finding either.<sup class="nref"><a href="#water-n27">27</a></sup></p>
+<h2 data-lang="en" lang="en">From the spa to the fountain</h2>
+<p data-lang="en" lang="en">Blancafort’s spring was declared of public utility by royal order in 1860.<sup class="nref"><a href="#water-n28">28</a></sup></p>
+<p data-lang="en" lang="en">La Garriga’s council reopened the Pou Calent in June 2026 after replacing the pump.<sup class="nref"><a href="#water-n29">29</a></sup> It said the water ran from 9 am to 9 pm every day and could reach 57 °C at the spout.<sup class="nref"><a href="#water-n29">29</a></sup></p>
+<p data-lang="en" lang="en">In 2018 Revista del Vallès reported that the water was classed as unfit to drink because one chemical parameter exceeded the legal limit.<sup class="nref"><a href="#water-n30">30</a></sup> During the drought in October 2023, La Garriga resumed washing its streets with water from the Pou Calent.<sup class="nref"><a href="#water-n31">31</a></sup></p>
+<h2 data-lang="en" lang="en">The other washhouse</h2>
+<p data-lang="en" lang="en">Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.<sup class="nref"><a href="#water-n32">32</a></sup> General entry costs €8, or €5.25 at the reduced rate.<sup class="nref"><a href="#water-n33">33</a></sup> The price list has no lower rate for residents of Caldes.<sup class="nref"><a href="#water-n33">33</a></sup></p>
+<p data-lang="en" lang="en">In 1997 the town council bought a spa, Termas La Salud.<sup class="nref"><a href="#water-n34">34</a></sup> With it came the rights to its thermal water.<sup class="nref"><a href="#water-n34">34</a></sup> The council says the purchase made projects such as the thermal baths at El Safareig possible, drawing on the public right to use the water.<sup class="nref"><a href="#water-n34">34</a></sup></p>
+<p data-lang="en" lang="en">From 2018, when the accounts began to include indirect costs, the baths ran at a loss. The auditors’ table shows operating losses of €18,118 in 2018 and €23,378 in 2019.<sup class="nref"><a href="#water-n35">35</a></sup> In 2021, when the baths could not open until June, they took in €40,050 and made an operating loss of €32,667.<sup class="nref"><a href="#water-n35">35</a></sup> Adding about €8,125 of electricity and cleaning paid by the council, estimated from the 2020 figure, the auditors put the loss at €40,792.<sup class="nref"><a href="#water-n35">35</a></sup></p>
+<p data-lang="en" lang="en">The municipal operator’s accounts show €165,148.78 in bath revenue for 2024 and €186,078.83 for 2025.<sup class="nref"><a href="#water-n36">36</a></sup> The revenue table doesn’t tell us whether the baths covered their costs.<sup class="nref"><a href="#water-n36">36</a></sup></p>
+<p data-lang="en" lang="en">When El Safareig turned ten in 2025, Vallès Oriental Televisió reported that more than 35% of the bathers came from Caldes itself.<sup class="nref"><a href="#water-n37">37</a></sup></p>
+<p data-lang="en" lang="en">In May 2026 the council announced an agreement with two spa groups to share the water from a common well.<sup class="nref"><a href="#water-n38">38</a></sup> Each of the three would put in an equal amount for the public fountains and the Fundació Residència Santa Susanna.<sup class="nref"><a href="#water-n38">38</a></sup></p>
+<p data-lang="en" lang="en">A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.<sup class="nref"><a href="#water-n39">39</a></sup></p>
+<h2 data-lang="en" lang="en">A vote in La Garriga</h2>
+<p data-lang="en" lang="en">On 27 June 2018, the CUP brought a motion with six proposals before La Garriga’s town council.<sup class="nref"><a href="#water-n40">40</a></sup><sup class="nref"><a href="#water-n41">41</a></sup> The first asked to examine the original deeds to clarify the rights of the operators and of the town.<sup class="nref"><a href="#water-n41">41</a></sup></p>
+<p data-lang="en" lang="en">The second asked the council to negotiate temporary access to the spas at a price residents could afford.<sup class="nref"><a href="#water-n40">40</a></sup><sup class="nref"><a href="#water-n42">42</a></sup> It set no price, assigned no payment to the council and proposed no stake for the town in a spa.<sup class="nref"><a href="#water-n42">42</a></sup></p>
+<p data-lang="en" lang="en">The third and fourth asked whether there should be a fee for using the water, with meters to measure the flow, and how much water the operators were allowed to use.<sup class="nref"><a href="#water-n43">43</a></sup> The fifth and sixth asked for studies of public thermal baths on council land and of using the water’s heat in municipal buildings.<sup class="nref"><a href="#water-n44">44</a></sup><sup class="nref"><a href="#water-n45">45</a></sup></p>
+<p data-lang="en" lang="en">One speaker opposed the motion on the grounds that the proposals went beyond the council’s powers.<sup class="nref"><a href="#water-n46">46</a></sup> The same speaker was open to discussing the feasibility studies separately.<sup class="nref"><a href="#water-n46">46</a></sup></p>
+<p data-lang="en" lang="en">During the debate the CUP speaker suggested that the council might help pay for residents’ visits and said the details were open.<sup class="nref"><a href="#water-n47">47</a></sup> The speaker also pointed to Caldes de Montbui, where the town had turned its washhouse into thermal baths.<sup class="nref"><a href="#water-n48">48</a></sup></p>
+<p data-lang="en" lang="en">The council voted on all six proposals together.<sup class="nref"><a href="#water-n49">49</a></sup> The motion failed by eleven votes to five, with one abstention.<sup class="nref"><a href="#water-n49">49</a></sup> Announcing the result, the chair said there would be discussions about whether to commission the studies.<sup class="nref"><a href="#water-n50">50</a></sup></p>
+<h2 data-lang="en" lang="en">A different vote</h2>
+<p data-lang="en" lang="en">On 26 January 2022, all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.<sup class="nref"><a href="#water-n51">51</a></sup></p>
+<p data-lang="en" lang="en">During the debate on membership, one group asked for future working groups to look at how everyone in La Garriga could use the thermal water.<sup class="nref"><a href="#water-n52">52</a></sup><sup class="nref"><a href="#water-n51">51</a></sup> Another speaker pointed to what Caldes was already doing.<sup class="nref"><a href="#water-n53">53</a></sup></p>
+<h2 data-lang="en" lang="en">Did La Garriga commission either study?</h2>
+<p data-lang="en" lang="en">On 13 December 2026 we searched Catalonia’s public contract register and procurement platform without finding a record of La Garriga commissioning either study.<sup class="nref"><a href="#water-n54">54</a></sup><sup class="nref"><a href="#water-n55">55</a></sup></p>
+<p data-lang="en" lang="en">For La Garriga, the register lists just seven entries with award dates in 2018, seven in 2019 and none in 2020.<sup class="nref"><a href="#water-n54">54</a></sup> That leaves the question open.<sup class="nref"><a href="#water-n54">54</a></sup><sup class="nref"><a href="#water-n55">55</a></sup></p>
+<h2 data-lang="en" lang="en">Bathing and poverty</h2>
+<p data-lang="en" lang="en">In 1466 a citizen of Barcelona granted two houses with baths in La Garriga to a smith from Granollers on a perpetual lease.<sup class="nref"><a href="#water-n56">56</a></sup><sup class="nref"><a href="#water-n57">57</a></sup> The deed describes a common bath for all who needed it.<sup class="nref"><a href="#water-n56">56</a></sup> It required the smith to clean the tubs weekly and lodge up to twenty poor people who came for treatment.<sup class="nref"><a href="#water-n57">57</a></sup></p>
+<p data-lang="en" lang="en">No payment of the rent was found in the receipt books for 1571–1784.<sup class="nref"><a href="#water-n56">56</a></sup> Nor was there any memory or tradition of the hospital having existed.<sup class="nref"><a href="#water-n56">56</a></sup></p>
+<p data-lang="en" lang="en">Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to patients who documented their poverty.<sup class="nref"><a href="#water-n58">58</a></sup> Patients needed a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters.<sup class="nref"><a href="#water-n58">58</a></sup></p>
+<p data-lang="en" lang="en">The 1893 season’s attendance figures listed 11 of 711 bathers in La Garriga as poor, and 78 of 2,511 in Caldes de Montbui.<sup class="nref"><a href="#water-n59">59</a></sup> The table doesn’t say where they lived or who paid.<sup class="nref"><a href="#water-n59">59</a></sup></p>
+<h2 data-lang="en" lang="en">A share for the town?</h2>
+<p data-lang="en" lang="en">In the public workshops for La Garriga’s Agenda 21 plan, one wish kept coming up: that the whole town should benefit more directly from the thermal springs.<sup class="nref"><a href="#water-n60">60</a></sup></p>
+<p class="narration" data-lang="en" lang="en">Who should pay for a resident’s bath? The resident, the council, or the business that draws the water?</p>
+<p class="narration" data-lang="en" lang="en">What share of the water and the baths should the town own? And what could it offer everyone without drawing more than the spring can spare?</p>
+<ol class="notes">
+<li id="water-n1"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="water-n2"><span data-lang="en" lang="en">Opening three paragraphs, from El Centre de Visitants to carrer Banys</span> <a href="/history/sources#src-garriga-washhouse">Senyalització del patrimoni · El Centre de Visitants de la Garriga</a></li>
+<li id="water-n3"><span data-lang="en" lang="en">Pou Calent entries</span> <a href="/history/sources#src-spring-archive">Aigües. Fons Arxiu Històric Municipal de la Garriga</a></li>
+<li id="water-n4"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="water-n5"><span data-lang="en" lang="en">Spa businesses, panel 2</span> <a href="/history/sources#src-spring-panels">Pou Calent · La Garriga. Plafons del Pou Calent</a></li>
+<li id="water-n6"><span data-lang="en" lang="en">Vol. III, p. 321 (PDF p. 64), 1888</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n7"><span data-lang="en" lang="en">Vol. III, p. 321 (PDF p. 64), September 1888 meeting</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n8"><span data-lang="en" lang="en">Vol. III, pp. 321–322 (PDF pp. 64–65), appeal of 27 September 1888</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n9"><span data-lang="en" lang="en">Vol. III, p. 322 (PDF p. 65), royal order of 31 December 1888</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n10"><span data-lang="en" lang="en">Vol. III, p. 322 (PDF p. 65), municipal meeting of 9 February 1889</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n11"><span data-lang="en" lang="en">Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n12"><span data-lang="en" lang="en">Vol. III, council session of 29 November 1891</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n13"><span data-lang="en" lang="en">Vol. III, 1896</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n14"><span data-lang="en" lang="en">Vol. III, p. 325 (PDF p. 68), council decision of 5 June 1910</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n15"><span data-lang="en" lang="en">Article 23, p. 800, first column (PDF p. 2)</span> <a href="/history/sources#src-water-law-1879">Gaceta de Madrid, núm. 170 · Ley de Aguas</a></li>
+<li id="water-n16"><span data-lang="en" lang="en">Article 16 (PDF p. 2)</span> <a href="/history/sources#src-water-law-1879">Gaceta de Madrid, núm. 170 · Ley de Aguas</a></li>
+<li id="water-n17"><span data-lang="en" lang="en">PDF p. 7, royal order on the Nualart well</span> <a href="/history/sources#src-water-nualart-1891">Gaceta de Madrid, núm. 197 · Reales órdenes, pozo de Nualart en La Garriga</a></li>
+<li id="water-n18"><span data-lang="en" lang="en">18 February 2000, p. 2136, centre column, heading and first paragraph</span> <a href="/history/sources#src-water-zone-notice">Solicitud de perímetro de protección conjunto para el Balneari Blancafort y las Termes la Garriga</a></li>
+<li id="water-n19"><span data-lang="en" lang="en">Section B, MINES_MINEROMED.3, La Garriga, SITUACIO and DATPROF, viewed 13 December 2026</span> <a href="/history/sources#src-water-zone-register">Cadastre Miner de Catalunya · Perímetre conjunt la Garriga</a></li>
+<li id="water-n20"><span data-lang="en" lang="en">13 December 2026, MINES_MINEROMED.3, PATRIMONI_MONUMENTS_01.32559 and MINES_CAPTACIONS_BALNEARIS.50 (Pou 1). Distances measured in ETRS89 / UTM 31N.</span> <a href="/history/sources#src-water-zone-map">Cadastre Miner de Catalunya i Inventari del Patrimoni Arquitectònic · La Garriga (GeoJSON)</a></li>
+<li id="water-n21"><span data-lang="en" lang="en">Announcement text</span> <a href="/history/sources#src-water-wells-2021">Anuncio sobre la ampliación del reconocimiento del agua de los pozos 4, 5 y 6, La Garriga</a></li>
+<li id="water-n22"><span data-lang="en" lang="en">Announcement text</span> <a href="/history/sources#src-water-espargaro-2006">Anuncio sobre la declaración de mineromedicinal y termal del agua de los sondeos de Ca l&#39;Espargaró, La Garriga</a></li>
+<li id="water-n23"><span data-lang="en" lang="en">Articles 28 and 30</span> <a href="/history/sources#src-ley-minas-1973">Ley 22/1973, de 21 de julio, de Minas</a></li>
+<li id="water-n24"><span data-lang="en" lang="en">Articles 1.2 and 62.1</span> <a href="/history/sources#src-trlac-2003">Decret legislatiu 3/2003, pel qual s&#39;aprova el text refós de la legislació en matèria d&#39;aigües de Catalunya</a></li>
+<li id="water-n25"><span data-lang="en" lang="en">Opening paragraph and section on who pays</span> <a href="/history/sources#src-aca-canon">Cànon de l&#39;aigua</a></li>
+<li id="water-n26"><span data-lang="en" lang="en">BOPC 199, 20 June 2001, file 314-05850/06, pp. 32–33, points 1 and 5</span> <a href="/history/sources#src-water-spa-reply">Resposta del Govern sobre l’aprofitament d’aigües minerals a Catalunya · BOPC 199</a></li>
+<li id="water-n27"><span data-lang="en" lang="en">“Search on 13 December 2026” and “What is online?”</span> <a href="/history/sources#src-water-returns-search">Can we see what the spas actually took? · Search for extraction records</a></li>
+<li id="water-n28"><span data-lang="en" lang="en">Vol. III, royal order of 12 September 1860</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="water-n29"><span data-lang="en" lang="en">9 June 2026, lead and paragraphs 1–4</span> <a href="/history/sources#src-water-pou-reopening">El Pou Calent torna a brollar</a></li>
+<li id="water-n30"><span data-lang="en" lang="en">Paragraph on water quality</span> <a href="/history/sources#src-spring-access">La Garriga reabre al público una fuente de agua termal pese a que no es potable</a></li>
+<li id="water-n31"><span data-lang="en" lang="en">November–December 2023, PDF p. 15, Neteja viària amb aigua termal no potable</span> <a href="/history/sources#src-water-street-washing">El Garric, núm. 212 · Neteja viària amb aigua termal no potable</a></li>
+<li id="water-n32"><span data-lang="en" lang="en">Opening paragraphs on the washhouse</span> <a href="/history/sources#src-spring-caldes-baths">Banys Termals “El Safareig”</a></li>
+<li id="water-n33"><span data-lang="en" lang="en">Prices answer</span> <a href="/history/sources#src-safareig-prices">Preguntes freqüents</a></li>
+<li id="water-n34"><span data-lang="en" lang="en">The purchase in 1997 and the public use of the water</span> <a href="/history/sources#src-spring-caldes-rights">On i quan va existir l&#39;antic balneari Termes La Salud?</a></li>
+<li id="water-n35"><span data-lang="en" lang="en">Section 3.10, PDF pp. 23–24, table comparing 2021 and 2020 and table of results since 2015</span> <a href="/history/sources#src-spring-caldes-accounts">Gestió Municipal de Serveis, S.A. · Informe complementari de l’exercici 2021</a></li>
+<li id="water-n36"><span data-lang="en" lang="en">§11.1, PDF p. 25, Banys Termals, 2025 and 2024 columns</span> <a href="/history/sources#src-caldes-accounts-2025">Gestió Municipal de Serveis, S.A. · Comptes anuals de 2025</a></li>
+<li id="water-n37"><span data-lang="en" lang="en">2 April 2025, subheading and opening paragraph</span> <a href="/history/sources#src-spring-caldes-local">El Safareig Termal de Caldes ha registrat més de 125.000 en els primers 10 anys de vida</a></li>
+<li id="water-n38"><span data-lang="en" lang="en">Antecedents and Repartiment del cabal</span> <a href="/history/sources#src-spring-caldes-well">Ajuntament i balnearis signen un conveni per a la gestió i repartiment de l&#39;aigua termal a Caldes de Montbui</a></li>
+<li id="water-n39"><span data-lang="en" lang="en">Abstract</span> <a href="/history/sources#src-mitjanas-2023">The importance of structural complexity in the localization of geothermal systems: A case study along the Vallès-Penedès Fault in the Catalan Coastal Ranges (NE Spain)</a></li>
+<li id="water-n40"><span data-lang="en" lang="en">Item 11, PDF pp. 50–52, especially the second proposal</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n41"><span data-lang="en" lang="en">Item 11, PDF pp. 50 and 52, proposer and first proposal</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n42"><span data-lang="en" lang="en">Item 11, PDF p. 52, full text of the second proposal</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n43"><span data-lang="en" lang="en">Item 11, PDF p. 52, third and fourth proposals</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n44"><span data-lang="en" lang="en">Item 11, PDF p. 52, fifth proposal</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n45"><span data-lang="en" lang="en">Item 11, PDF p. 52, sixth proposal</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n46"><span data-lang="en" lang="en">Item 11, recording at 1:26:44–1:26:53 and 1:28:17–1:28:25</span> <a href="/history/sources#src-water-motion-response">Ple del 27 de juny de 2018 · Resposta a la moció sobre les aigües termals</a></li>
+<li id="water-n47"><span data-lang="en" lang="en">Item 11, recording at 1:41:55–1:42:02 and 1:42:20–1:42:27</span> <a href="/history/sources#src-water-motion-compensation">Ple del 27 de juny de 2018 · Rèplica sobre l’accés a preu popular</a></li>
+<li id="water-n48"><span data-lang="en" lang="en">Item 11, recording at 1:43:05–1:43:13</span> <a href="/history/sources#src-spring-thermal-debate">Ple del 27 de juny de 2018 · Utilització pública de les aigües termals al municipi</a></li>
+<li id="water-n49"><span data-lang="en" lang="en">Item 11, PDF pp. 52–53, vote on the motion</span> <a href="/history/sources#src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018</a></li>
+<li id="water-n50"><span data-lang="en" lang="en">Item 11, recording at 1:44:59–1:45:15</span> <a href="/history/sources#src-spring-thermal-debate">Ple del 27 de juny de 2018 · Utilització pública de les aigües termals al municipi</a></li>
+<li id="water-n51"><span data-lang="en" lang="en">Item 6, PDF pp. 18–19, resolutions and vote</span> <a href="/history/sources#src-water-2022-vote">Acta de la sessió ordinària del ple de l’Ajuntament del dia 26 de gener de 2022</a></li>
+<li id="water-n52"><span data-lang="en" lang="en">Item 6, recording at 19:47–20:20</span> <a href="/history/sources#src-water-2022-debate">Ple del 26 de gener de 2022 · Associació de Viles Termals de Catalunya</a></li>
+<li id="water-n53"><span data-lang="en" lang="en">Item 6, recording at 21:05–21:50</span> <a href="/history/sources#src-water-2022-debate">Ple del 26 de gener de 2022 · Associació de Viles Termals de Catalunya</a></li>
+<li id="water-n54"><span data-lang="en" lang="en">La Garriga, 0808850006 · 383 rows checked on 13 December 2026</span> <a href="/history/sources#src-water-register">Contractació pública a Catalunya · Inscripcions al Registre públic de contractes</a></li>
+<li id="water-n55"><span data-lang="en" lang="en">La Garriga, 0808850006 · 331 rows checked on 13 December 2026</span> <a href="/history/sources#src-water-platform">Contractació pública a Catalunya · Publicacions a la Plataforma de serveis de contractació pública</a></li>
+<li id="water-n56"><span data-lang="en" lang="en">Vol. I, §192, pp. 395–396 (PDF pp. 150–151)</span> <a href="/history/sources#src-g1-mauri-v1r3">Història de la Garriga, volum I (part 3 of the digitised copy)</a></li>
+<li id="water-n57"><span data-lang="en" lang="en">Vol. I, §192, pp. 395–396 (PDF pp. 150–151), grant of 10 May 1466</span> <a href="/history/sources#src-g1-mauri-v1r3">Història de la Garriga, volum I (part 3 of the digitised copy)</a></li>
+<li id="water-n58"><span data-lang="en" lang="en">Articles 50 and 69, pp. 416–417 (PDF pp. 4–5)</span> <a href="/history/sources#src-water-baths-1874">Gaceta de Madrid, núm. 135 · Reglamento para el régimen de los establecimientos balnearios y aguas minerales</a></li>
+<li id="water-n59"><span data-lang="en" lang="en">25 February 1894, p. 122 (PDF p. 10), 1893 season, Barcelona rows</span> <a href="/history/sources#src-water-attendance-1893">El Siglo Médico, núm. 2096 · Concurrencia á los establecimientos balnearios. Temporada oficial de 1893</a></li>
+<li id="water-n60"><span data-lang="en" lang="en">Fitxa 118, action 9.1.3, description (PDF p. 214)</span> <a href="/history/sources#src-water-agenda-21">Agenda 21 de la Garriga · Pla d’Acció i Pla de Seguiment</a></li>
+</ol>
+</article>
+<nav class="part-nav">
+<a href="/history/spring" data-lang="en" lang="en">The spring</a>
+<a href="/history" data-lang="en" lang="en">History of La Garriga</a>
+<a href="/history/sources" data-lang="en" lang="en">Sources</a>
+</nav>
+</main>
+<script>
+(() => {
+  const key = "lge.lang";
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll(".langs button");
+  const page = root.dataset.page;
+  const description = document.querySelector('meta[name="description"]');
+  const images = document.querySelectorAll("img[data-alt-en]");
+  const heading = () => document.querySelector(`h1[data-lang="${root.dataset.show}"]`);
+
+  function show(lang) {
+    root.dataset.show = lang;
+    root.lang = lang;
+    document.title = heading().textContent;
+    description.content = description.getAttribute(`data-desc-${lang}`);
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.l === lang));
+    }
+    for (const image of images) {
+      image.alt = image.getAttribute(`data-alt-${lang}`);
+    }
+  }
+
+  show(root.dataset.show);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const to = button.dataset.l;
+      show(to);
+      try {
+        localStorage.setItem(key, to);
+      } catch {}
+      window.posthog?.capture?.("language_changed", { to, page });
+    });
+  }
+
+  // A deep link (/history#war) lands where the browser jumped before the web fonts settled the
+  // layout, and the smooth scrolling the page uses for its own links animates that jump towards a
+  // stale position. Jump there instantly, and again once the fonts are ready, unless the visitor has
+  // already scrolled or acted, or the fragment has changed since (an in-page link followed by a click
+  // with no pointer or key event before it); then give the page its smooth scrolling back.
+  let target = null;
+  const hash = location.hash;
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    target = id && document.getElementById(id);
+    const missing = !target && id.match(/^([a-z0-9-]+)-n\d+$/);
+    if (missing && page.startsWith("history/") && page !== "history/sources") {
+      target = page === `history/${missing[1]}` ? heading() : document.getElementById(missing[1]);
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  } catch {}
+  if (target && document.fonts) {
+    let acted = false;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "hashchange"]) {
+      addEventListener(type, () => { acted = true; }, { once: true, passive: true });
+    }
+    root.style.scrollBehavior = "auto";
+    document.fonts.ready.then(() => {
+      if (!acted && location.hash === hash) target.scrollIntoView({ block: "start", behavior: "instant" });
+      root.style.scrollBehavior = "";
+    });
+  }
+})();
+</script>
+</body>
+</html>

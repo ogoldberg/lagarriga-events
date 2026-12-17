@@ -1,0 +1,686 @@
+{
+  "id": "memory",
+  "order": 9,
+  "title": {
+    "en": "Dictatorship and memory",
+    "ca": "Dictadura i memòria",
+    "es": "Dictadura y memoria"
+  },
+  "notes": {
+    "a": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-memory-repression-prolonged",
+        "F-memory-revival-after-1950s"
+      ],
+      "locator": {
+        "en": "history section",
+        "ca": "secció d’història",
+        "es": "sección de historia"
+      }
+    },
+    "b": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-memory-postwar-food-mass",
+        "F-memory-postwar-book-burning",
+        "F-memory-postwar-catalan-banned"
+      ],
+      "locator": {
+        "en": "PDF p. 35",
+        "ca": "PDF p. 35",
+        "es": "PDF p. 35"
+      }
+    },
+    "c": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-francoist-repression-7"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "d": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-camp-de-la-bota",
+        "F-memory-camp-de-la-bota-march"
+      ],
+      "locator": {
+        "en": "list",
+        "ca": "llista",
+        "es": "lista"
+      }
+    },
+    "e": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-courts-martial-72",
+        "F-memory-nullity-declaration-2023"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "f": {
+      "source": "g3-gesali2008",
+      "facts": [
+        "F-memory-airfield-land-returned"
+      ],
+      "locator": {
+        "en": "PDF p. 23",
+        "ca": "PDF p. 23",
+        "es": "PDF p. 23"
+      }
+    },
+    "h": {
+      "source": "g3-cuspinera1996",
+      "facts": [
+        "F-memory-fernandez-house-1940s"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "i": {
+      "source": "g3-prog2022",
+      "facts": [
+        "F-memory-nazi-camps-four",
+        "F-memory-nazi-camps-homage-2022"
+      ],
+      "locator": {
+        "en": "PDF pp. 1-2",
+        "ca": "PDF pp. 1-2",
+        "es": "PDF pp. 1-2"
+      }
+    },
+    "j": {
+      "source": "g3-nacio-mauthausen2022",
+      "facts": [
+        "F-memory-azuaga-identified",
+        "F-memory-azuaga-residence",
+        "F-memory-azuaga-fate"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "text de l’article",
+        "es": "texto del artículo"
+      }
+    },
+    "k": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-garcia-navarro-list"
+      ],
+      "locator": {
+        "en": "list p. 2",
+        "ca": "llista, p. 2",
+        "es": "lista, p. 2"
+      }
+    },
+    "l": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-silence-common-graves"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "m": {
+      "source": "g3-costhuma2022",
+      "facts": [
+        "F-memory-list-presented-1986"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "n": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-memory-list-team-2024"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "o": {
+      "source": "g3-aig-bombardeig",
+      "facts": [
+        "F-memory-fossa-bombing-victims",
+        "F-memory-bombed-sites-tiles-2009"
+      ],
+      "locator": {
+        "en": "archived page text",
+        "ca": "text de la pàgina arxivada",
+        "es": "texto de la página archivada"
+      }
+    },
+    "p": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-memory-guernica-tree-2009"
+      ],
+      "locator": {
+        "en": "PDF p. 55",
+        "ca": "PDF p. 55",
+        "es": "PDF p. 55"
+      }
+    },
+    "q": {
+      "source": "g3-prog2010",
+      "facts": [
+        "F-memory-fossa-offering-2010"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "text del programa",
+        "es": "texto del programa"
+      }
+    },
+    "r": {
+      "source": "g3-triptic2024",
+      "facts": [
+        "F-memory-trees-for-victims",
+        "F-memory-commemoration-since-2005"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "s": {
+      "source": "g3-prog2014",
+      "facts": [
+        "F-memory-act-1445"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "text del programa",
+        "es": "texto del programa"
+      }
+    },
+    "t": {
+      "source": "g3-prog2019",
+      "facts": [
+        "F-memory-plaque-2019",
+        "F-memory-fossa-signage-2019"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "text del programa",
+        "es": "texto del programa"
+      }
+    },
+    "u": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-fossa-act-2023",
+        "F-memory-families-2023-act"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "v": {
+      "source": "g3-xirau2010",
+      "facts": [
+        "F-memory-first-commemoration-2006",
+        "F-memory-memory-work-2002-2004"
+      ],
+      "locator": {
+        "en": "PDF p. 47",
+        "ca": "PDF p. 47",
+        "es": "PDF p. 47"
+      }
+    },
+    "w": {
+      "source": "g3-refugi-hernandez",
+      "facts": [
+        "F-memory-project-2004"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "x": {
+      "source": "g3-prog2008",
+      "facts": [
+        "F-memory-oral-history-70",
+        "F-memory-cdh-2006",
+        "F-memory-rosanes-study-2006-2007"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "y": {
+      "source": "g3-comacosta2008",
+      "facts": [
+        "F-memory-shelter-mushrooms",
+        "F-memory-shelter-sealed-1980s",
+        "F-memory-shelter-found-2005"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "z": {
+      "source": "g3-comacosta2008",
+      "facts": [
+        "F-memory-monument-14-april-2007"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "aa": {
+      "source": "g3-refugi-hernandez",
+      "facts": [
+        "F-memory-shelter-museum-2006",
+        "F-memory-shelter-corpus-2006"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ab": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-memory-shelter-new-museum-2018"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
+      }
+    },
+    "ac": {
+      "source": "g3-prog2019",
+      "facts": [
+        "F-memory-shelter-schools"
+      ],
+      "locator": {
+        "en": "section 'La commemoració del bombardeig als centres educatius'",
+        "ca": "secció ’La commemoració del bombardeig als centres educatius’",
+        "es": "sección 'La commemoració del bombardeig als centres educatius'"
+      }
+    },
+    "ad": {
+      "source": "g3-rosanes-diba",
+      "facts": [
+        "F-memory-rosanes-route"
+      ],
+      "locator": {
+        "en": "section 'Descripció'",
+        "ca": "secció ’Descripció’",
+        "es": "sección 'Descripció'"
+      }
+    },
+    "ae": {
+      "source": "g3-prog2015",
+      "facts": [
+        "F-memory-mayors-for-peace"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "af": {
+      "source": "g3-nacio-adn2016",
+      "facts": [
+        "F-memory-dna-2016"
+      ],
+      "locator": {
+        "en": "article text",
+        "ca": "text de l’article",
+        "es": "texto del artículo"
+      }
+    },
+    "ag": {
+      "source": "g3-prog2022",
+      "facts": [
+        "F-memory-act-2022-dead-1936-1941"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "text del programa",
+        "es": "texto del programa"
+      }
+    },
+    "ah": {
+      "source": "g3-prog2023",
+      "facts": [
+        "F-memory-brigades-mural-2023"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ai": {
+      "source": "g3-aig-bombardeig",
+      "facts": [
+        "F-war-bombing-aerial-photos"
+      ],
+      "locator": {
+        "en": "archived page text",
+        "ca": "text de la pàgina arxivada",
+        "es": "texto de la página archivada"
+      }
+    },
+    "aj": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-memory-termes-reopen-1941"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "ak": {
+      "source": "g3-prog2010",
+      "facts": [
+        "F-memory-bosc-memoria"
+      ],
+      "locator": {
+        "en": "programme text",
+        "ca": "text del programa",
+        "es": "texto del programa"
+      }
+    },
+    "al": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-born",
+        "F-people-dameson-fill-predilecte"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
+      }
+    },
+    "am": {
+      "source": "g4-gec-dameson",
+      "facts": [
+        "F-people-dameson-exile"
+      ],
+      "locator": {
+        "en": "entry text",
+        "ca": "text de l’entrada",
+        "es": "texto de la entrada"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": {
+        "en": "When the conflict ended, the victors' repression prolonged the deaths of the previous period, and cultural and political activity was practically directed by the Falange and the town council until the end of the 1950s. From then on, outside official channels, there was a significant revival of collective life {a}.",
+        "ca": "Quan es va acabar el conflicte, la repressió dels vencedors va prolongar les morts del període anterior, i l’activitat cultural i política va estar pràcticament dirigida per la Falange i l’Ajuntament fins a finals de la dècada de 1950. A partir d’aleshores, al marge dels canals oficials, hi va haver una revifada important de la vida col·lectiva {a}.",
+        "es": "Cuando terminó el conflicto, la represión de los vencedores prolongó las muertes del periodo anterior, y la actividad cultural y política estuvo prácticamente dirigida por la Falange y el Ayuntamiento hasta finales de la década de 1950. A partir de entonces, al margen de los cauces oficiales, hubo un notable resurgimiento de la vida colectiva {a}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The first years of the regime",
+        "ca": "Els primers anys del règim",
+        "es": "Los primeros años del régimen"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In the days after the occupation free food such as bread, lentils, chickpeas and rice was handed out, and Catholic worship was restored, with the Cèntric Club serving as a church until work began on repairing the parish church. After Franco's troops entered in the first days of February 1939, the pamphlets and posters that Bulbena calls Marxist, in the library of the Cèntric Club (then renamed Hogar del Soldado), were burned; Bulbena rescued more than a dozen documents from the pile. The new regime brought a total ban on the use of the Catalan language, on Catalan identity symbols and on any attempt at self-government {b}.",
+        "ca": "Els dies posteriors a l’ocupació es van repartir gratuïtament aliments com pa, llenties, cigrons i arròs, i es va restablir el culte catòlic, amb el Cèntric Club fent d’església fins que van començar les obres de reparació de l’església parroquial. Després de l’entrada de les tropes franquistes, els primers dies de febrer de 1939, es van cremar els fullets i cartells que Bulbena qualifica de marxistes, de la biblioteca del Cèntric Club (aleshores rebatejat Hogar del Soldado); Bulbena va rescatar de la pila més d’una dotzena de documents. El nou règim va imposar una prohibició total de l’ús de la llengua catalana, dels símbols d’identitat catalana i de qualsevol intent d’autogovern {b}.",
+        "es": "En los días posteriores a la ocupación se repartieron gratuitamente alimentos como pan, lentejas, garbanzos y arroz, y se restableció el culto católico, con el Cèntric Club haciendo de iglesia hasta que empezaron las obras de reparación de la iglesia parroquial. Tras la entrada de las tropas franquistas, en los primeros días de febrero de 1939, se quemaron los folletos y carteles que Bulbena califica de marxistas, de la biblioteca del Cèntric Club (entonces rebautizado como Hogar del Soldado); Bulbena rescató de la pila más de una docena de documentos. El nuevo régimen trajo consigo una prohibición total del uso de la lengua catalana, de los símbolos de identidad catalana y de cualquier intento de autogobierno {b}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "After the war the mayors of the towns affected by the airfields sought the return of the land; La Garriga's was returned during 1940 {f}. In the 1940s the Fernández house was enlarged in a way that seriously altered its original appearance {h}. The Termes Victòria reopened in 1941 after a temporary closure and changed their name to Termes La Garriga {aj}.",
+        "ca": "Després de la guerra els alcaldes dels pobles afectats pels camps d’aviació van reclamar la devolució dels terrenys; els de la Garriga es van retornar durant el 1940 {f}. A la dècada de 1940 la casa Fernández es va ampliar d’una manera que en va alterar greument l’aspecte original {h}. Les Termes Victòria van reobrir el 1941 després d’un tancament temporal i van canviar el nom pel de Termes La Garriga {aj}.",
+        "es": "Después de la guerra los alcaldes de las poblaciones afectadas por los aeródromos reclamaron la devolución de las tierras; las de La Garriga se devolvieron a lo largo de 1940 {f}. En la década de 1940 la casa Fernández se amplió de una manera que alteró gravemente su aspecto original {h}. Las Termes Victòria reabrieron en 1941 tras un cierre temporal y cambiaron su nombre por el de Termes La Garriga {aj}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Repression after the war",
+        "ca": "La repressió de la postguerra",
+        "es": "La represión de la posguerra"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Seven garriguencs died as a result of Francoist repression, according to the 2024 list of the war dead {c}. The list records a death from Francoist repression at the Camp de la Bota dated 2 February 1939 and another dated 12 March 1939 {d}. A town programme of 2023 counted up to 72 people in La Garriga punished by Francoist courts martial, all held in preventive detention awaiting trial {e}:",
+        "ca": "Set garriguencs van morir a conseqüència de la repressió franquista, segons la llista del 2024 de morts de la guerra {c}. La llista recull una mort per la repressió franquista al Camp de la Bota datada el 2 de febrer de 1939 i una altra datada el 12 de març de 1939 {d}. Un programa municipal de 2023 comptava fins a 72 persones de la Garriga castigades per consells de guerra franquistes, totes en presó preventiva a l’espera de judici {e}:",
+        "es": "Siete garriguenses murieron a consecuencia de la represión franquista, según la lista de 2024 de los muertos de la guerra {c}. La lista registra una muerte por la represión franquista en el Camp de la Bota fechada el 2 de febrero de 1939 y otra fechada el 12 de marzo de 1939 {d}. Un programa municipal de 2023 contaba hasta 72 personas de La Garriga castigadas por consejos de guerra franquistas, todas ellas en prisión preventiva a la espera de juicio {e}:"
+      }
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "en": "6 sentenced to death {e};",
+          "ca": "6 condemnades a mort {e};",
+          "es": "6 condenadas a muerte {e};"
+        },
+        {
+          "en": "38 imprisoned for terms from 6 years to life {e};",
+          "ca": "38 empresonades amb penes que anaven de 6 anys a cadena perpètua {e};",
+          "es": "38 encarceladas con penas de 6 años a cadena perpetua {e};"
+        },
+        {
+          "en": "5 given disqualification, lesser penalties or fines {e};",
+          "ca": "5 condemnades a inhabilitació, penes menors o multes {e};",
+          "es": "5 condenadas a inhabilitación, penas menores o multas {e};"
+        },
+        {
+          "en": "23 acquitted {e}.",
+          "ca": "23 absoltes {e}.",
+          "es": "23 absueltas {e}."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2023 the town announced that, following the Democratic Memory law, its full council would condemn the courts martial and make itself available to inform victims' families about requests to annul the sentences {e}.",
+        "ca": "El 2023 el municipi va anunciar que, d’acord amb la llei de Memòria Democràtica, el seu ple condemnaria els consells de guerra i es posaria a disposició de les famílies de les víctimes per informar-les sobre les sol·licituds d’anul·lació de les sentències {e}.",
+        "es": "En 2023 el municipio anunció que, de acuerdo con la ley de Memoria Democrática, su pleno condenaría los consejos de guerra y se pondría a disposición de las familias de las víctimas para informarles sobre las solicitudes de anulación de las sentencias {e}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Exile and the Nazi camps",
+        "ca": "L’exili i els camps nazis",
+        "es": "El exilio y los campos nazis"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Four garriguencs were deported to Nazi camps, and only one of them survived; the town's 2022 programme announced an act to remember and honour them {i}. Two of them, brothers, were identified by the research of a history teacher, helped by the municipal heritage officer and the municipal archivist. The municipal register showed they had lived in La Garriga between 1933 and 1940. They volunteered for the Republican army in 1936, went into exile in France, were arrested by the Gestapo at the end of 1940 and deported to Mauthausen; one died of illness on 22 October 1942 and the other was gassed on 31 January 1943 {j}. The 2024 list records a third deportee as dying in the Gusen camp on 10 September 1941 {i}{k}.",
+        "ca": "Quatre garriguencs van ser deportats a camps nazis, i només un d’ells va sobreviure; el programa municipal de 2022 anunciava un acte per recordar-los i homenatjar-los {i}. Dos d’ells, germans, van ser identificats gràcies a la recerca d’un professor d’història, amb l’ajuda del tècnic municipal de patrimoni i de l’arxiver municipal. El padró municipal mostrava que havien viscut a la Garriga entre 1933 i 1940. Es van allistar voluntaris a l’exèrcit republicà el 1936, es van exiliar a França, van ser detinguts per la Gestapo a finals del 1940 i deportats a Mauthausen; un va morir de malaltia el 22 d’octubre de 1942 i l’altre va ser gasejat el 31 de gener de 1943 {j}. La llista de 2024 recull que un tercer deportat va morir al camp de Gusen el 10 de setembre de 1941 {i}{k}.",
+        "es": "Cuatro garriguenses fueron deportados a campos nazis, y solo uno de ellos sobrevivió; el programa municipal de 2022 anunció un acto para recordarlos y homenajearlos {i}. Dos de ellos, hermanos, fueron identificados gracias a la investigación de un profesor de historia, con la ayuda del técnico municipal de patrimonio y del archivero municipal. El padrón municipal mostraba que habían vivido en La Garriga entre 1933 y 1940. Se alistaron voluntarios en el ejército republicano en 1936, se exiliaron en Francia, fueron detenidos por la Gestapo a finales de 1940 y deportados a Mauthausen; uno murió de enfermedad el 22 de octubre de 1942 y el otro fue gaseado el 31 de enero de 1943 {j}. La lista de 2024 registra que un tercer deportado murió en el campo de Gusen el 10 de septiembre de 1941 {i}{k}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The cartoonist Andreu Dameson i Aspa, born in La Garriga, had returned to Catalonia in 1931 and was declared favourite son of his home town the following year {al}; he went into exile, first in France and then in Argentina, where he settled {am}.",
+        "ca": "El caricaturista Andreu Dameson i Aspa, nascut a la Garriga, havia tornat a Catalunya el 1931 i l’any següent va ser declarat fill predilecte de la seva vila natal {al}; es va exiliar, primer a França i després a l’Argentina, on es va establir {am}.",
+        "es": "El caricaturista Andreu Dameson i Aspa, nacido en La Garriga, había vuelto a Cataluña en 1931 y al año siguiente fue declarado hijo predilecto de su villa natal {al}; se exilió, primero en Francia y después en Argentina, donde se estableció {am}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Recovering memory",
+        "ca": "Recuperar la memòria",
+        "es": "La recuperación de la memoria"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The list of the town's war dead was first presented publicly in 1986 and has been revised as new reliable data appear {m}. It aims to break the silence imposed by Francoism about people who died, disappeared or were buried in common graves such as the one at la Doma {l}. Its 2024 revision was made by a team of the La Garriga Secreta association led by a doctor in history {n}.",
+        "ca": "La llista de morts de la guerra de la vila es va presentar públicament per primera vegada el 1986 i s’ha anat revisant a mesura que apareixen noves dades fiables {m}. Pretén trencar el silenci imposat pel franquisme sobre les persones que van morir, van desaparèixer o van ser enterrades en fosses comunes com la de la Doma {l}. La revisió de 2024 la va fer un equip de l’associació La Garriga Secreta encapçalat per un doctor en història {n}.",
+        "es": "La lista de los muertos de la guerra de la población se presentó públicamente por primera vez en 1986 y se ha ido revisando a medida que aparecen nuevos datos fiables {m}. Pretende romper el silencio impuesto por el franquismo sobre las personas que murieron, desaparecieron o fueron enterradas en fosas comunes como la de la Doma {l}. Su revisión de 2024 la hizo un equipo de la asociación La Garriga Secreta dirigido por un doctor en historia {n}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2002 the full town council approved starting “historical memory tasks”, and the Heritage Department created in 2004 began recovering the local history and heritage of the Civil War {v}, in a project focused on studying, documenting and spreading knowledge of that heritage {w}. Between 2004 and 2006 the department recorded and transcribed some seventy in-depth interviews with local people about the period 1931-1980; work to create the Centre de Documentació Històrica de la Garriga began in 2006; and in 2006 and 2007 the historian David Gesalí studied the Rosanes aerodrome for the council {x}. Research by Gesalí and David Íñiguez located aerial photographs of the bombing of La Garriga in the Ufficio Storico in Rome {ai}.",
+        "ca": "El 2002 el ple municipal va aprovar iniciar “tasques de memòria històrica”, i l’Àrea de Patrimoni creada el 2004 va començar a recuperar la història local i el patrimoni de la Guerra Civil {v}, en un projecte centrat a estudiar, documentar i difondre aquest patrimoni {w}. Entre 2004 i 2006 l’àrea va enregistrar i transcriure una setantena d’entrevistes en profunditat a gent de la vila sobre el període 1931-1980; el 2006 es va començar a treballar per crear el Centre de Documentació Històrica de la Garriga; i el 2006 i el 2007 l’historiador David Gesalí va estudiar l’aeròdrom de Rosanes per encàrrec de l’Ajuntament {x}. La recerca de Gesalí i David Íñiguez va localitzar fotografies aèries del bombardeig de la Garriga a l’Ufficio Storico de Roma {ai}.",
+        "es": "En 2002 el pleno municipal aprobó iniciar “tareas de memoria histórica”, y el Àrea de Patrimoni creada en 2004 empezó a recuperar la historia local y el patrimonio de la Guerra Civil {v}, en un proyecto centrado en estudiar, documentar y difundir el conocimiento de ese patrimonio {w}. Entre 2004 y 2006 el Àrea grabó y transcribió unas setenta entrevistas en profundidad a vecinos sobre el periodo 1931-1980; en 2006 empezaron los trabajos para crear el Centre de Documentació Històrica de la Garriga; y en 2006 y 2007 el historiador David Gesalí estudió el aeródromo de Rosanes para el Ayuntamiento {x}. La investigación de Gesalí y David Íñiguez localizó fotografías aéreas del bombardeo de La Garriga en el Ufficio Storico de Roma {ai}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 2016 five La Garriga families took part in free DNA sampling to find relatives who disappeared in the Civil War, the council being the first in Catalonia to pay for the analysis {af}. According to the town’s 2015 programme, La Garriga has belonged to Mayors for Peace since 2005 {ae}.",
+        "ca": "El 2016 cinc famílies de la Garriga van participar en una presa gratuïta de mostres d’ADN per trobar familiars desapareguts a la Guerra Civil, i l’Ajuntament va ser el primer de Catalunya a pagar les anàlisis {af}. Segons el programa municipal del 2015, la Garriga forma part d’Alcaldes per la Pau des del 2005 {ae}.",
+        "es": "En 2016 cinco familias de La Garriga participaron en una toma gratuita de muestras de ADN para encontrar a familiares desaparecidos en la Guerra Civil, y el Ayuntamiento fue el primero de Cataluña en pagar los análisis {af}. Según el programa municipal de 2015, La Garriga pertenece a Alcaldes por la Paz desde 2005 {ae}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Memory sites",
+        "ca": "Espais de memòria",
+        "es": "Espacios de memoria"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Like many others, the station shelter was used to grow mushrooms in the 1960s and 1970s and was then left abandoned and open. At the end of the 1980s the council landscaped the area, and the only remaining open entrance was sealed. In June 2005 the Heritage Department dug test pits, found the entrance and confirmed the shelter was in very good condition {y}. It opened as a museum on 22 July 2006, the first element of its kind turned into a museum in Catalonia, and during Corpus 2006 more than 1,000 people visited it on an open day {aa}. With Memorial Democràtic grants in 2005 and 2006 the council adapted the area in front of the shelter, where on 14 April 2007 a monument was installed to those who fought to recover democratic freedoms {z}. A new museum installation opened in 2018 {ab}. According to the 2019 programme, since the memory project began in 2004 every school in the town works on the 1939 bombing, and all its pupils visit the shelter on guided tours {ac}.",
+        "ca": "Com molts altres, el refugi de l’estació es va fer servir per conrear bolets a les dècades de 1960 i 1970 i després va quedar abandonat i obert. A finals de la dècada de 1980 l’Ajuntament va enjardinar la zona, i es va tapiar l’única entrada que quedava oberta. El juny de 2005 l’Àrea de Patrimoni va fer cales, va trobar l’entrada i va confirmar que el refugi estava en molt bon estat {y}. Es va obrir com a museu el 22 de juliol de 2006, el primer element d’aquest tipus museïtzat a Catalunya, i durant el Corpus de 2006 més de 1.000 persones el van visitar en una jornada de portes obertes {aa}. Amb subvencions del Memorial Democràtic el 2005 i el 2006, l’Ajuntament va condicionar l’espai davant del refugi, on el 14 d’abril de 2007 es va instal·lar un monument als qui van lluitar per recuperar les llibertats democràtiques {z}. El 2018 es va inaugurar una nova museïtzació {ab}. Segons el programa de 2019, des que va començar el projecte de memòria el 2004 totes les escoles de la vila treballen el bombardeig de 1939, i tots els seus alumnes fan visites guiades al refugi {ac}.",
+        "es": "Como muchos otros, el refugio de la estación se utilizó para cultivar champiñones en las décadas de 1960 y 1970 y después quedó abandonado y abierto. A finales de la década de 1980 el Ayuntamiento ajardinó la zona y se tapió la única entrada que seguía abierta. En junio de 2005 el Àrea de Patrimoni hizo catas, encontró la entrada y confirmó que el refugio estaba en muy buen estado {y}. Se abrió como museo el 22 de julio de 2006, el primer elemento de este tipo musealizado en Cataluña, y durante el Corpus de 2006 más de 1.000 personas lo visitaron en una jornada de puertas abiertas {aa}. Con subvenciones del Memorial Democràtic en 2005 y 2006, el Ayuntamiento adecuó el espacio situado delante del refugio, donde el 14 de abril de 2007 se instaló un monumento a quienes lucharon por recuperar las libertades democráticas {z}. En 2018 se inauguró una nueva museización {ab}. Según el programa de 2019, desde que empezó el proyecto de memoria en 2004 todas las escuelas de la población trabajan el bombardeo de 1939, y todo su alumnado visita el refugio en visitas guiadas {ac}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "station-shelter-entrance",
+      "label": true,
+      "caption": {
+        "en": "The entrance to the station air-raid shelter",
+        "ca": "L’entrada del refugi antiaeri de l’estació",
+        "es": "La entrada del refugio antiaéreo de la estación"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The Rosanes airfield can be visited on a signposted route promoted by the councils of La Garriga, les Franqueses and l'Ametlla del Vallès with the Memorial Democràtic {ad}.",
+        "ca": "El camp d’aviació de Rosanes es pot visitar seguint una ruta senyalitzada impulsada pels ajuntaments de la Garriga, les Franqueses i l’Ametlla del Vallès amb el Memorial Democràtic {ad}.",
+        "es": "El aeródromo de Rosanes se puede visitar en una ruta señalizada impulsada por los ayuntamientos de La Garriga, les Franqueses y l'Ametlla del Vallès con el Memorial Democràtic {ad}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Commemorations",
+        "ca": "Commemoracions",
+        "es": "Conmemoraciones"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to the town, it has commemorated the anniversary of the bombing of 29 January 1939 every year since 2005 {r}. A 2010 study instead calls the 67th anniversary the first commemorative act and homage to the victims held by the council {v}.",
+        "ca": "Segons el municipi, des del 2005 commemora cada any l’aniversari del bombardeig del 29 de gener de 1939 {r}. En canvi, un estudi de 2010 considera el 67è aniversari el primer acte commemoratiu i d’homenatge a les víctimes organitzat per l’Ajuntament {v}.",
+        "es": "Según el municipio, el aniversario del bombardeo del 29 de enero de 1939 se conmemora cada año desde 2005 {r}. Un estudio de 2010, en cambio, califica el 67.º aniversario como el primer acto conmemorativo y de homenaje a las víctimas organizado por el Ayuntamiento {v}."
+      }
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "en": "For the 70th anniversary, in January 2009, the bombed sites in the town centre were marked with tiles made by an artist, and the common grave in the la Doma cemetery, where the bodies of some victims of the bombing ended up, was marked and dignified {o}. A sapling of the Gernika tree was planted {p}.",
+          "ca": "Per al 70è aniversari, el gener de 2009, es van senyalitzar els llocs bombardejats del centre de la vila amb rajoles fetes per un artista, i es va senyalitzar i dignificar la fossa comuna del cementiri de la Doma, on van anar a parar els cossos d’algunes víctimes del bombardeig {o}. Es va plantar un plançó de l’arbre de Gernika {p}.",
+          "es": "Para el 70.º aniversario, en enero de 2009, se señalaron los lugares bombardeados del centro de la población con baldosas hechas por un artista, y se señalizó y dignificó la fosa común del cementerio de la Doma, donde acabaron los cuerpos de algunas víctimas del bombardeo {o}. Se plantó un retoño del árbol de Gernika {p}."
+        },
+        {
+          "en": "The 2010 commemoration included a floral offering at the war's common grave in the old cemetery of la Doma {q}.",
+          "ca": "La commemoració de 2010 va incloure una ofrena floral a la fossa comuna de la guerra de l’antic cementiri de la Doma {q}.",
+          "es": "La conmemoración de 2010 incluyó una ofrenda floral en la fosa común de la guerra del antiguo cementerio de la Doma {q}."
+        },
+        {
+          "en": "The 2014 programme set the act for the 75th anniversary for 29 January at 14:45 in front of the station shelter, the same day and hour as the bombing, with a floral offering at the monument {s}.",
+          "ca": "El programa de 2014 fixava l’acte del 75è aniversari el 29 de gener a les 14:45 davant del refugi de l’estació, el mateix dia i a la mateixa hora que el bombardeig, amb una ofrena floral al monument {s}.",
+          "es": "El programa de 2014 fijó el acto del 75.º aniversario para el 29 de enero a las 14:45 delante del refugio de la estación, el mismo día y a la misma hora que el bombardeo, con una ofrenda floral en el monumento {s}."
+        },
+        {
+          "en": "The 2019 programme announced a plaque in memory of the people killed in the bombing, which left fifteen dead, and new memorial signage at the la Doma common grave {t}.",
+          "ca": "El programa de 2019 anunciava una placa en record de les persones mortes en el bombardeig, que va deixar quinze morts, i una nova senyalització memorial a la fossa comuna de la Doma {t}.",
+          "es": "El programa de 2019 anunció una placa en memoria de las personas muertas en el bombardeo, que dejó quince muertos, y una nueva señalización memorial en la fosa común de la Doma {t}."
+        },
+        {
+          "en": "The 2022 programme included an act in memory of the people of La Garriga who died between 1936 and 1941 in the war and the Francoist repression, and of the boys of the Lleva del Biberó {ag}.",
+          "ca": "El programa de 2022 incloïa un acte en record de les persones de la Garriga que van morir entre 1936 i 1941 a la guerra i a la repressió franquista, i dels nois de la Lleva del Biberó {ag}.",
+          "es": "El programa de 2022 incluyó un acto en memoria de los garriguenses que murieron entre 1936 y 1941 en la guerra y la represión franquista, y de los chicos de la Lleva del Biberó {ag}."
+        },
+        {
+          "en": "The 2023 programme placed the institutional act in memory of the bombing victims at the la Doma common grave, with a floral offering and the participation of La Garriga families who were victims of Francoism {u}. The programme also announced a mural to remember the International Brigades' episode in La Garriga {ah}.",
+          "ca": "El programa de 2023 situava l’acte institucional en record de les víctimes del bombardeig a la fossa comuna de la Doma, amb una ofrena floral i la participació de famílies de la Garriga víctimes del franquisme {u}. El programa també anunciava un mural per recordar l’episodi de les Brigades Internacionals a la Garriga {ah}.",
+          "es": "El programa de 2023 situó el acto institucional en memoria de las víctimas del bombardeo en la fosa común de la Doma, con una ofrenda floral y la participación de familias de La Garriga víctimas del franquismo {u}. El programa anunció también un mural para recordar el episodio de las Brigadas Internacionales en La Garriga {ah}."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Among the traces of the war that the town lists are trees that remember the victims of the bombing, and a common grave {r}. The town also has a Bosc de la Memòria (Memory Wood) on carrer Vulcà, beside the bridge of the Carretera de l'Ametlla {ak}.",
+        "ca": "Entre les petjades de la guerra que enumera el municipi hi ha arbres que recorden les víctimes del bombardeig i una fossa comuna {r}. La vila també té un Bosc de la Memòria al carrer Vulcà, al costat del pont de la Carretera de l’Ametlla {ak}.",
+        "es": "Entre las huellas de la guerra que enumera el municipio figuran árboles que recuerdan a las víctimas del bombardeo y una fosa común {r}. La población también tiene un Bosc de la Memòria (Bosque de la Memoria) en el carrer Vulcà, junto al puente de la Carretera de l'Ametlla {ak}."
+      }
+    }
+  ]
+}

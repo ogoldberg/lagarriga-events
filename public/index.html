@@ -15,17 +15,42 @@ const submitBotIdReady = import("/botid-client.js").then(({initBotId}) => {
 }).catch(() => false);
 </script>
 <script>
-!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
-posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
-  api_host: "https://us.i.posthog.com",
-  cookieless_mode: "always",
-  person_profiles: "identified_only",
-  autocapture: false,
-  disable_session_recording: true,
-  capture_pageview: true,
-  capture_pageleave: true
-});
+{
+  const url = new URL(location.href);
+  const me = url.searchParams.get("me");
+  const key = "lge.analytics-off";
+  let analyticsOff = me === "1";
+  try {
+    if (me === "1") localStorage.setItem(key, "1");
+    else if (me === "0") localStorage.removeItem(key);
+    else analyticsOff = localStorage.getItem(key) === "1";
+  } catch (e) {}
+  if (me === "1" || me === "0") {
+    url.searchParams.delete("me");
+    history.replaceState(history.state, "", url);
+  }
+
+  if (analyticsOff) {
+    document.addEventListener("DOMContentLoaded", () => {
+      const on = new URL(location.href);
+      on.searchParams.set("me", "0");
+      document.querySelector("#analytics-off a").href = on.href;
+      document.getElementById("analytics-off").hidden = false;
+    });
+  } else {
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    // Cookieless PostHog uses a daily server-side hash. Owners can switch it off with ?me=1 and back on with ?me=0.
+    posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+      api_host: "https://us.i.posthog.com",
+      cookieless_mode: "always",
+      person_profiles: "identified_only",
+      autocapture: false,
+      disable_session_recording: true,
+      capture_pageview: true,
+      capture_pageleave: true
+    });
+  }
+}
 </script>
 <meta name="claude:search" content="A local events listing for La Garriga and nearby towns in Catalonia, read from a shared Google calendar. Visitors filter by day range and town, search, expand an event for details, and add it to their own calendar. It opens with an illustrated mountain and bell-tower skyline over a list of days with large hanging times, and ends with the full calendar and subscribe links.">
 <meta name="description" content="What's on in La Garriga and nearby towns: concerts, family activities, talks, walks and classes.">
@@ -138,6 +163,13 @@ footer{font-size:14px;color:var(--mute)}
 @media(max-width:600px){details.ev>summary{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.t{font-size:18px}.body,.quick,.shareurl{padding-left:calc(3.6em + 14px)}}
 @media(prefers-reduced-motion:no-preference){#sunG{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
 </style>
+<noscript>
+<style>
+header .tagline, header .subtop, header .langs, main .controls, main .status, main .grid, #calendar, footer { display: none; }
+main section[lang] { margin: 2rem auto; max-width: 42rem; }
+main section[lang] a { text-decoration: underline; }
+</style>
+</noscript>
 </head>
 <body>
 <header class="band">
@@ -156,6 +188,23 @@ footer{font-size:14px;color:var(--mute)}
 </header>
 
 <main class="band wrap">
+  <noscript>
+    <section lang="ca">
+      <h2>Català</h2>
+      <p>Per consultar els actes sense JavaScript, <a href="https://calendar.google.com/calendar/ical/2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e%40group.calendar.google.com/public/basic.ics">obre l’agenda al teu calendari (.ics)</a>. Les hores són les de la Garriga. Confirma els detalls amb qui organitza l’acte.</p>
+      <p><a href="/history">Història de la Garriga</a></p>
+    </section>
+    <section lang="es">
+      <h2>Español</h2>
+      <p>Para consultar los actos sin JavaScript, <a href="https://calendar.google.com/calendar/ical/2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e%40group.calendar.google.com/public/basic.ics">abre la agenda en tu calendario (.ics)</a>. Las horas son las de La Garriga. Confirma los detalles con quien organiza el acto.</p>
+      <p><a href="/history">Historia de La Garriga</a></p>
+    </section>
+    <section lang="en">
+      <h2>English</h2>
+      <p>To view events without JavaScript, <a href="https://calendar.google.com/calendar/ical/2893ab1c2e1a4f96ce0747753991efe39185e47440da779679bfe4f0b218e11e%40group.calendar.google.com/public/basic.ics">open the listings in your calendar (.ics)</a>. Times are local to La Garriga. Check with the organiser before you go.</p>
+      <p><a href="/history">History of La Garriga</a></p>
+    </section>
+  </noscript>
   <div class="controls">
     <div class="chips" id="ranges" role="group"></div>
     <input type="search" id="q" autocomplete="off">
@@ -189,6 +238,7 @@ footer{font-size:14px;color:var(--mute)}
   <p data-i="foot">A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.</p>
   <button class="btn pri" type="button" id="submit-open" data-i="submitEvent">Submit an event</button>
   <p id="preview" hidden></p>
+  <p id="analytics-off" hidden><span data-i="analyticsOff">Analytics off on this device</span> · <a href="?me=0" data-i="analyticsOn">turn on</a></p>
 </footer>
 
 <dialog id="submit-dialog" aria-labelledby="submit-title" aria-describedby="submit-note">
@@ -227,7 +277,7 @@ const TZ = "Europe/Madrid";
 const FEED = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(CAL_ID) + "/public/basic.ics";
 const T = {
   en:{
-    submitEvent:"Submit an event",submitNote:"We check every submission. If accepted, it appears within about a day. The event must be open to the public and take place in one of the towns listed.",
+    submitEvent:"Submit an event",analyticsOff:"Analytics off on this device",analyticsOn:"turn on",submitNote:"We check every submission. If accepted, it appears within about a day. The event must be open to the public and take place in one of the towns listed.",
     submitName:"Event name",submitDate:"Date",submitStart:"Start time (optional)",submitEnd:"End time (optional)",
     submitTown:"Town",submitChooseTown:"Choose a town",submitVenue:"Venue or address",submitDescription:"Description",
     submitHelp:"Say what it is, who it is for, what it costs, and how to book.",submitLink:"Event link (optional)",submitWebsite:"Website",
@@ -235,7 +285,7 @@ const T = {
     submitFailed:"We couldn’t send your proposal. Try again in a moment.",submitUnconfigured:"Event submissions are temporarily unavailable.",
     subTop:"Subscribe to the calendar",historyLink:"History of La Garriga",tagline:"What's on in La Garriga and the towns nearby",today:"Today",tomorrow:"Tomorrow",weekend:"This weekend",week:"Next 7 days",month:"Next 30 days",all:"Everything",search:"Search events and places",allTowns:"All towns",showClasses:"Show weekly classes",events:n=>n+(n===1?" event":" events"),allDay:"All day",ongoing:"On now and this season",until:"until",weekly:"Weekly classes",addG:"Add to Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Share",shared:"Link copied",every:"Adds every date",everyIcs:"Apple / Outlook adds every date",shareLink:"Link to this event",map:"Map",empty:"Nothing matches. Try a longer date range or another town.",calTitle:"The whole calendar",calText:"Prefer Google's own view? It's below. Subscribe and new events show up in your own calendar by themselves.",subG:"Subscribe in Google Calendar",subA:"Subscribe in Apple or Outlook",copy:"Copy calendar link",copied:"Copied",foot:"A community listing of public events. Times are La Garriga time. Details can change, so check the organiser's page before you go.",loading:"Loading events…",error:"The events couldn't load just now. The full calendar below still works.",none:"Nothing right now.",links:{web:"Website",tickets:"Tickets",info:"Info"},preview:d=>"Preview built from a copy of the calendar taken on "+d+". The live site reads the calendar itself.",phIframe:"Google's calendar view appears here on the live site."},
   ca:{
-    submitEvent:"Proposa un acte",submitNote:"Revisem totes les propostes. Si s’accepta, l’acte es publica en aproximadament un dia. Ha de ser obert al públic i tenir lloc en un dels municipis de la llista.",
+    submitEvent:"Proposa un acte",analyticsOff:"Analítica desactivada en aquest dispositiu",analyticsOn:"activa-la",submitNote:"Revisem totes les propostes. Si s’accepta, l’acte es publica en aproximadament un dia. Ha de ser obert al públic i tenir lloc en un dels municipis de la llista.",
     submitName:"Nom de l’acte",submitDate:"Data",submitStart:"Hora d’inici (opcional)",submitEnd:"Hora de fi (opcional)",
     submitTown:"Municipi",submitChooseTown:"Tria un municipi",submitVenue:"Lloc o adreça",submitDescription:"Descripció",
     submitHelp:"Explica què és, a qui s’adreça, quant costa i com s’hi pot reservar plaça.",submitLink:"Enllaç de l’acte (opcional)",submitWebsite:"Lloc web",
@@ -243,7 +293,7 @@ const T = {
     submitFailed:"No s’ha pogut enviar la proposta. Torna-ho a provar d’aquí a un moment.",submitUnconfigured:"Ara mateix no es poden enviar propostes.",
     subTop:"Subscriu-te al calendari",historyLink:"Història de la Garriga",tagline:"Què es fa a la Garriga i als pobles del voltant",today:"Avui",tomorrow:"Demà",weekend:"Aquest cap de setmana",week:"Propers 7 dies",month:"Propers 30 dies",all:"Tot",search:"Cerca activitats i llocs",allTowns:"Tots els pobles",showClasses:"Mostra les classes setmanals",events:n=>n+(n===1?" activitat":" activitats"),allDay:"Tot el dia",ongoing:"En marxa ara i aquesta temporada",until:"fins al",weekly:"Classes setmanals",addG:"Afegeix a Google Calendar",ics:"Apple / Outlook",gShort:"Google Calendar",share:"Comparteix",shared:"Enllaç copiat",every:"Afegeix totes les dates",everyIcs:"Apple / Outlook afegeix totes les dates",shareLink:"Enllaç a aquesta activitat",map:"Mapa",empty:"No hi ha res. Prova un període més llarg o un altre poble.",calTitle:"Tot el calendari",calText:"Prefereixes la vista de Google? És aquí sota. Si t'hi subscrius, les noves activitats apareixen soles al teu calendari.",subG:"Subscriu-t'hi a Google Calendar",subA:"Subscriu-t'hi a Apple o Outlook",copy:"Copia l'enllaç del calendari",copied:"Copiat",foot:"Un recull d'activitats públiques. Les hores són de la Garriga. Els detalls poden canviar: consulta la pàgina de l'organitzador abans d'anar-hi.",loading:"Carregant activitats…",error:"Ara mateix no s'han pogut carregar les activitats. El calendari de sota funciona igualment.",none:"Ara mateix no hi ha res.",links:{web:"Web",tickets:"Entrades",info:"Informació"},preview:d=>"Previsualització feta amb una còpia del calendari del "+d+". La web real llegeix el calendari directament.",phIframe:"Aquí hi anirà la vista del calendari de Google a la web real."},
   es:{
-    submitEvent:"Propón un evento",submitNote:"Revisamos todas las propuestas. Si se acepta, el evento se publica en aproximadamente un día. Debe estar abierto al público y celebrarse en uno de los municipios de la lista.",
+    submitEvent:"Propón un evento",analyticsOff:"Analítica desactivada en este dispositivo",analyticsOn:"activarla",submitNote:"Revisamos todas las propuestas. Si se acepta, el evento se publica en aproximadamente un día. Debe estar abierto al público y celebrarse en uno de los municipios de la lista.",
     submitName:"Nombre del evento",submitDate:"Fecha",submitStart:"Hora de inicio (opcional)",submitEnd:"Hora de fin (opcional)",
     submitTown:"Municipio",submitChooseTown:"Elige un municipio",submitVenue:"Lugar o dirección",submitDescription:"Descripción",
     submitHelp:"Explica qué es, a quién va dirigido, cuánto cuesta y cómo reservar.",submitLink:"Enlace del evento (opcional)",submitWebsite:"Sitio web",
@@ -256,8 +306,9 @@ const submissionTowns = [...new Set(TOWNS.map(t => t.split(":").at(-1)))];
 const RANGES = ["today","weekend","week","month","all"];
 const store = {get:k=>{try{return localStorage.getItem("lge."+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("lge."+k,v)}catch(e){}}};
 const nav = (navigator.language||"en").slice(0,2);
-let lang = store.get("lang") || (["ca","es"].includes(nav) ? nav : "en");
-let range = store.get("range") || "month";
+const savedLang = store.get("lang"), savedRange = store.get("range");
+let lang = ["en","ca","es"].includes(savedLang) ? savedLang : (["ca","es"].includes(nav) ? nav : "en");
+let range = RANGES.includes(savedRange) ? savedRange : "month";
 let showCls = store.get("cls") === "1";
 let townSel = "";
 let all = [], updated = null, pinned = null;
@@ -270,7 +321,42 @@ const noon = k => new Date(k+"T12:00:00Z");
 const loc = () => ({en:"en-GB",ca:"ca-ES",es:"es-ES"})[lang];
 const fmt = (d,o) => new Intl.DateTimeFormat(loc(),{timeZone:TZ,...o}).format(d);
 const hm = d => fmt(d,{hour:"2-digit",minute:"2-digit",hour12:false});
-const townOf = l => { const f = fold(l); for (const t of TOWNS) { const [m,n] = t.split(":"); if (f.includes(fold(m))) return n || m; } return ""; };
+// Read the town from the last field of the address, after dropping trailing
+// postcodes, provinces and country names. A municipality written after a postcode
+// wins; otherwise the last known town name anywhere in that field counts, so
+// "Ajuntament d'Abrera" is Abrera. Barcelona can be either a city or a province
+// after a more specific town.
+const townOf = location => {
+  const parts = fold(location).split(",").map(s => s.trim().replace(/\s*\((?:provincia de )?barcelona\)[.;]*$/, "").replace(/[.;)]+$/, "")).filter(Boolean);
+  let barcelona = false;
+  while (parts.length > 1 && /^(\d{5}|barcelona|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/.test(parts.at(-1))) {
+    if (parts.pop() === "barcelona") barcelona = true;
+  }
+  const part = parts.at(-1) || "";
+  const fields = part.split(/\b\d{5}\b/);
+  const municipality = fields.length > 1 && fields.at(-1).trim();
+  // Without a municipality after a postcode, require an exact match before a possible province.
+  // A street such as "Carrer de Granollers 12, Barcelona" is in the city.
+  if (barcelona && !municipality) {
+    const name = part.replace(/\s*\b\d{5}$/, "");
+    const entry = TOWNS.find(t => fold(t.split(":")[0]) === name);
+    return entry ? entry.split(":").at(-1) : "Barcelona";
+  }
+  const match = part => {
+    let last = -1, town = "";
+    for (const entry of TOWNS) {
+      const [alias, name = alias] = entry.split(":");
+      const key = fold(alias);
+      for (let i = part.indexOf(key); i !== -1; i = part.indexOf(key, i + 1)) {
+        if (i <= last || /[a-z0-9]/.test(part[i-1] || "") || /[a-z0-9]/.test(part[i+key.length] || "")) continue;
+        last = i;
+        town = name;
+      }
+    }
+    return town;
+  };
+  return match(municipality || part);
+};
 // Titles: "English | Català | Español" (v2) or older "English | Català"
 const titlesOf = t => { const p = String(t||"").split(" | ").map(x => x.trim()).filter(Boolean); if (!p.length) return {en:"",ca:"",es:""}; return p.length >= 3 ? {en:p[0],ca:p[1],es:p[2]} : p.length === 2 ? {en:p[0],ca:p[1],es:p[0]} : {en:p[0],ca:p[0],es:p[0]}; };
 const ttl = e => e.titles[lang] || e.titles.en;
@@ -376,6 +462,8 @@ function render() {
   $("#submit-town").options[0].textContent = t.submitChooseTown;
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   $("#ranges").innerHTML = RANGES.map(r => `<button type="button" data-r="${r}" aria-pressed="${r===range}">${t[r]}</button>`).join("");
+  $("#town").setAttribute("aria-label", t.submitTown);
+  $("#ranges").setAttribute("aria-label", t.submitDate);
   $("#q").placeholder = t.search; $("#q").setAttribute("aria-label", t.search);
   const towns = [...new Set(all.map(e => e.town).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   $("#town").innerHTML = `<option value="">${t.allTowns}</option>` + towns.map(x => `<option${x===townSel?" selected":""}>${esc(x)}</option>`).join("");
@@ -396,7 +484,7 @@ function render() {
     : `<p class="empty">${t.empty}</p>`;
   $("#status").textContent = t.events(list.length);
 
-  const og = all.filter(e => e.multi && (e.id === pinned || e.ek >= tk && e.sk <= to && match(e)));
+  const og = all.filter(e => e.multi && (e.id === pinned || e.ek >= from && e.sk <= to && match(e)));
   $("#ongoing").innerHTML = og.length ? og.map(e => `<details data-id="${esc(e.id)}"><summary>${esc(ttl(e))}<span class="when">${t.until} ${esc(fmt(noon(e.ek),{day:"numeric",month:"long"}))}${e.town ? " · " + esc(e.town) : ""}</span></summary></details>`).join("") : `<p class="empty">${t.none}</p>`;
 
   const ser = new Map();
