@@ -284,3 +284,201 @@ test("validation accumulates errors without changing the content", () => {
   assert.match(errors, /images.*licence/);
   assert.deepEqual(content, before);
 });
+
+const narrativeDir = fileURLToPath(new URL("./fixtures/history-narrative/", import.meta.url));
+const narrativeFixture = (options) => loadHistory(narrativeDir, join(narrativeDir, "facts.json"), options);
+const validateNarrative = (content, options) => validateHistory(content, { imageExists, ...options });
+
+test("loadHistory returns narrative parts, exclusions and progress", () => {
+  const { parts, excludedFacts, progress } = narrativeFixture();
+  assert.deepEqual(parts.map(({ id }) => id), ["spring", "owners"]);
+  assert.deepEqual(excludedFacts, new Map([["F-x", "Wikipedia-only"]]));
+  assert.deepEqual(progress, { parts: ["spring"], langs: ["en"] });
+
+  const legacy = fixture();
+  assert.deepEqual(legacy.parts, []);
+  assert.deepEqual(legacy.excludedFacts, new Map());
+  assert.equal(legacy.progress, undefined);
+});
+
+test("sharedDir supplies sources, images and their files", () => {
+  const content = narrativeFixture({ sharedDir: dir });
+  const shared = fixture();
+  assert.deepEqual(content.sources, shared.sources);
+  assert.deepEqual(content.images, shared.images);
+  assert.equal(content.imageDir, join(dir, "img"));
+  assert.deepEqual(validateHistory(shared), []);
+});
+
+function narrationFixture() {
+  const content = fixture();
+  const chapter = content.chapters[1];
+  chapter.id = "x";
+  chapter.blocks = [{
+    type: "narration",
+    text: { en: "Follow the water.", ca: "Seguiu l’aigua.", es: "Seguid el agua." },
+  }];
+  delete chapter.notes;
+  return content;
+}
+
+test("narration may have no notes", () => {
+  assert.deepEqual(validate(narrationFixture()), []);
+});
+
+test("narration refuses a note marker", () => {
+  const content = narrationFixture();
+  content.chapters[1].blocks[0].text.ca = "Hold on to that {a}";
+  assert.deepEqual(validate(content), ["chapter x block 0 ca: narration may not cite a note"]);
+});
+
+test("narration refuses a digit", () => {
+  const content = narrationFixture();
+  for (const text of ["in 1891", "in ١٨٩١"]) {
+    content.chapters[1].blocks[0].text.en = text;
+    assert.deepEqual(validate(content), ["chapter x block 0 en: narration contains a digit"]);
+  }
+});
+
+test("every chapter is in exactly one part", () => {
+  const content = narrativeFixture();
+  content.parts[1].chapters = [];
+  assert.ok(validateNarrative(content).includes("parts.json: chapter before is in no part"));
+
+  content.parts[1].chapters = ["valley", "before"];
+  assert.ok(validateNarrative(content).includes("parts.json: chapter valley is in more than one part"));
+});
+
+test("parts keep chapter order", () => {
+  const content = narrativeFixture();
+  const [spring, owners] = content.parts;
+  [spring.chapters, owners.chapters] = [owners.chapters, spring.chapters];
+  assert.deepEqual(validateNarrative(content), ["parts.json: chapters out of order"]);
+});
+
+test("part ids are slugs and titles have no digit or note", () => {
+  const content = narrativeFixture();
+  content.parts[0].id = "Spring";
+  assert.deepEqual(validateNarrative(content), ["parts.json part Spring: id must be a slug"]);
+
+  content.parts[0].id = "spring";
+  content.parts[0].title.en = "The spring of 1891";
+  content.parts[0].title.ca += " {a}";
+  assert.deepEqual(validateNarrative(content), [
+    "parts.json part spring title en: contains a digit",
+    "parts.json part spring title ca: a title may not cite a note",
+  ]);
+});
+
+test("a part slug may not be img or sources", () => {
+  const content = narrativeFixture();
+  for (const id of ["img", "sources", "credits", "legends"]) {
+    content.parts[0].id = id;
+    assert.deepEqual(validateNarrative(content), [`parts.json part ${id}: id is reserved`]);
+  }
+});
+
+test("a cited excluded fact fails", () => {
+  const content = narrativeFixture();
+  content.chapters[0].notes.a.facts = ["F-x"];
+  assert.deepEqual(validateNarrative(content), ["chapter valley note a: fact F-x is excluded (Wikipedia-only)"]);
+});
+
+test("langs limits the languages checked", () => {
+  const content = narrativeFixture();
+  const { text } = content.chapters[0].blocks[0];
+  delete text.ca;
+  delete text.es;
+  assert.deepEqual(validateNarrative(content, { langs: ["en"] }), []);
+  assert.deepEqual(validateNarrative(content), [
+    "chapter valley block 0 ca: missing text",
+    "chapter valley block 0 es: missing text",
+  ]);
+});
+
+test("parts limits the parts checked", () => {
+  const content = narrativeFixture();
+  delete content.chapters[1].blocks[0].text.en;
+  assert.deepEqual(validateNarrative(content, { parts: ["spring"] }), []);
+  assert.deepEqual(validateNarrative(content), ["chapter before block 0 en: missing text"]);
+});
+
+test("a translation with a different marker set fails", () => {
+  const content = fixture();
+  const chapter = content.chapters[1];
+  chapter.notes.b = structuredClone(chapter.notes.a);
+  chapter.blocks[0].text.es += " {b}";
+  assert.deepEqual(validate(content), ["chapter war block 0 es: different notes across languages"]);
+});
+
+test("unselected parts still need valid titles and chapter assignments", () => {
+  const content = narrativeFixture();
+  const part = content.parts[1];
+  delete part.teaser;
+  delete part.opening;
+  delete part.bridge;
+  assert.deepEqual(validateNarrative(content, { parts: ["spring"] }), []);
+  assert.deepEqual(validateNarrative(content), [
+    ...LANGS.map((lang) => `parts.json part owners teaser ${lang}: missing text`),
+    "parts.json part owners opening: expected an array",
+    "parts.json part owners bridge: expected an array",
+  ]);
+
+  part.title.en += " 1891";
+  part.chapters = [];
+  assert.deepEqual(validateNarrative(content, { parts: ["spring"] }), [
+    "parts.json part owners title en: contains a digit",
+    "parts.json: chapter before is in no part",
+  ]);
+});
+
+test("part opening and bridge blocks may include cited paragraphs", () => {
+  const content = narrativeFixture();
+  const [chapter] = content.chapters;
+  const [part] = content.parts;
+  part.notes = structuredClone(chapter.notes);
+  part.bridge.push(structuredClone(chapter.blocks[0]));
+  assert.deepEqual(validateNarrative(content), []);
+
+  part.bridge[1].text.es = "Sin nota.";
+  assert.deepEqual(validateNarrative(content), ["parts.json part spring bridge block 1 es: no note"]);
+});
+
+test("overview description follows narration rules", () => {
+  const content = narrativeFixture();
+  content.overview.description.en += " 1891";
+  content.overview.description.es += " {a}";
+  assert.deepEqual(validateNarrative(content), [
+    "overview.json description en: narration contains a digit",
+    "overview.json description es: narration may not cite a note",
+  ]);
+});
+
+test("timeline years still need a cited fact when English is skipped", () => {
+  const content = narrativeFixture();
+  content.overview.timeline[0].year = "1892";
+  assert.deepEqual(validateNarrative(content, { langs: ["ca"] }), [
+    "overview.json timeline 0: year 1892 appears in no cited fact",
+  ]);
+});
+
+import { citedOpening } from "./history-fixture.mjs";
+
+test("part citations use their own notes and locate errors in the opening and bridge", () => {
+  const content = citedOpening();
+  const part = content.parts[0];
+  assert.deepEqual(validateHistory(content), []);
+  part.opening[0].text = { en: "Missing {b}" };
+  part.bridge.push({ type: "p", text: { en: "Missing {b}" } });
+  assert.deepEqual(validateHistory(content, { langs: ["en"] }), [
+    "parts.json part spring opening block 0 en: unknown note b",
+    "parts.json part spring bridge block 1 en: unknown note b",
+    "parts.json part spring note a: never cited",
+  ]);
+});
+
+test("a part id cannot collide with a chapter id", () => {
+  const content = narrativeFixture();
+  content.parts[0].id = "valley";
+  assert.deepEqual(validateHistory(content), ["parts.json part valley: id is a chapter id"]);
+});

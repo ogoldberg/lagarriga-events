@@ -1,0 +1,24 @@
+[
+  {
+    "id": "spring",
+    "title": { "en": "The spring", "ca": "La font", "es": "El manantial" },
+    "chapters": ["valley"],
+    "teaser": { "en": "Follow the spring.", "ca": "Seguiu la font.", "es": "Seguid el manantial." },
+    "opening": [
+      { "type": "narration", "text": { "en": "Start with the water.", "ca": "Comenceu per l’aigua.", "es": "Empezad por el agua." } }
+    ],
+    "bridge": [
+      { "type": "narration", "text": { "en": "Keep going.", "ca": "Continueu.", "es": "Seguid adelante." } }
+    ]
+  },
+  {
+    "id": "owners",
+    "title": { "en": "Who owns the town", "ca": "De qui és el poble", "es": "De quién es el pueblo" },
+    "chapters": ["before"],
+    "teaser": { "en": "Look back.", "ca": "Mireu enrere.", "es": "Mirad atrás." },
+    "opening": [
+      { "type": "narration", "text": { "en": "Return to the valley.", "ca": "Torneu a la vall.", "es": "Volved al valle." } }
+    ],
+    "bridge": []
+  }
+]

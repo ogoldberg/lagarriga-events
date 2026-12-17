@@ -1,0 +1,349 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "MINES_MINEROMED.3",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                2.28392856,
+                41.68634982
+              ],
+              [
+                2.28404178,
+                41.67612745
+              ],
+              [
+                2.30416953,
+                41.68129499
+              ],
+              [
+                2.3075928,
+                41.6869901
+              ],
+              [
+                2.29596168,
+                41.68475779
+              ],
+              [
+                2.28392856,
+                41.68634982
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 3,
+        "NOM": "PERÍMETRE CONJUNT LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA i BLANCAFORT RESORT",
+        "CLASSIF": "Mineromedicinal i termal",
+        "SITUACIO": "ATORGAT",
+        "DATPROF": "2003-06-10T00:00:00+02:00",
+        "DATACAD": null,
+        "SECCIO": "B",
+        "CARACT": "Clorurades, Bicarbonatades  sòdiques, fluorades",
+        "source_layer": "MINES_MINEROMED"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_MINEROMED.5",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                2.28392856,
+                41.68634982
+              ],
+              [
+                2.28404178,
+                41.67612745
+              ],
+              [
+                2.30416953,
+                41.68129499
+              ],
+              [
+                2.3075928,
+                41.6869901
+              ],
+              [
+                2.29596168,
+                41.68475779
+              ],
+              [
+                2.28392856,
+                41.68634982
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 5,
+        "NOM": "BALNEARI BLANCAFORT",
+        "TITULAR": "BLANCAFORT RESORT, SL",
+        "CLASSIF": "Mineromedicinal i termal",
+        "SITUACIO": "ATORGAT",
+        "DATPROF": "2003-06-10T00:00:00+02:00",
+        "DATACAD": null,
+        "SECCIO": "B",
+        "CARACT": "Cloruradas, Bicarbonatado-sòdiques, Fluorades",
+        "source_layer": "MINES_MINEROMED"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PATRIMONI_MONUMENTS_01.32559",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                2.28594567,
+                41.68353594
+              ],
+              [
+                2.2859545,
+                41.68349685
+              ],
+              [
+                2.28604014,
+                41.68350552
+              ],
+              [
+                2.28616877,
+                41.68351704
+              ],
+              [
+                2.28614867,
+                41.68360986
+              ],
+              [
+                2.2859359,
+                41.68358947
+              ],
+              [
+                2.28594567,
+                41.68353594
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "CODI": 32559,
+        "NOM_ACTUAL": "POU CALENT",
+        "MUNICIPIS_COMARQUES": "Garriga, la (Vallès Oriental)",
+        "ALTRES_NOMS": null,
+        "PROTECCIO": "BCIL",
+        "CLASSIFICACIO": null,
+        "source_layer": "PATRIMONI_MONUMENTS_01"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.3",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.28685838,
+            41.6821797
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 3,
+        "CAPTACIO": "Sondeig",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "POU BLANCAFORT",
+        "NOMBAL": "BLANCAFORT",
+        "TITULAR": "BLANCAFORT SA",
+        "DATAPROF": "2008-05-06T00:00:00+02:00",
+        "D_DUPUBL": "1860-09-12T00:00:00+01:00",
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440646,
+        "Y_ETRS89": 4614736,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.50",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.28621078,
+            41.68370685
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 50,
+        "CAPTACIO": "Pou 1",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "TERMES LA GARRIGA",
+        "NOMBAL": "BALNEARI TERMES LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA, SA",
+        "DATAPROF": null,
+        "D_DUPUBL": "1879-02-23T00:00:00+01:00",
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440594,
+        "Y_ETRS89": 4614906,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.49",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.28630803,
+            41.68371421
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 49,
+        "CAPTACIO": "Pou 2",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "TERMES LA GARRIGA",
+        "NOMBAL": "BALNEARI TERMES LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA, SA",
+        "DATAPROF": null,
+        "D_DUPUBL": "1879-02-23T00:00:00+01:00",
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440602,
+        "Y_ETRS89": 4614906,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.4",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.2863594,
+            41.68384292
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 4,
+        "CAPTACIO": "Pou 3",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "TERMES LA GARRIGA",
+        "NOMBAL": "BALNEARI TERMES LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA, SA",
+        "DATAPROF": "1928-04-25T00:00:00+01:00",
+        "D_DUPUBL": "1879-02-23T00:00:00+01:00",
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440606,
+        "Y_ETRS89": 4614921,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.47",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.28670091,
+            41.68386824
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 47,
+        "CAPTACIO": "Pou 5",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "TERMES LA GARRIGA",
+        "NOMBAL": "BALNEARI TERMES LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA, SA",
+        "DATAPROF": "2021-02-24T00:00:00+01:00",
+        "D_DUPUBL": null,
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440635,
+        "Y_ETRS89": 4614923,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.48",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.2864951,
+            41.68389939
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 48,
+        "CAPTACIO": "Pou 6",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "TERMES LA GARRIGA",
+        "NOMBAL": "BALNEARI TERMES LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA, SA",
+        "DATAPROF": "2021-02-24T00:00:00+01:00",
+        "D_DUPUBL": null,
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440618,
+        "Y_ETRS89": 4614927,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MINES_CAPTACIONS_BALNEARIS.46",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            2.28654046,
+            41.68392669
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 46,
+        "CAPTACIO": "Pou 4",
+        "CLASSIF": "Mineromedicinal i termal",
+        "NOMAIG": "TERMES LA GARRIGA",
+        "NOMBAL": "BALNEARI TERMES LA GARRIGA",
+        "TITULAR": "TERMES VICTÒRIA DE LA GARRIGA, SA",
+        "DATAPROF": "2021-02-24T00:00:00+01:00",
+        "D_DUPUBL": null,
+        "TM": "la Garriga",
+        "FUS": "31",
+        "X_ETRS89": 440621,
+        "Y_ETRS89": 4614930,
+        "source_layer": "MINES_CAPTACIONS_BALNEARIS"
+      }
+    }
+  ]
+}

@@ -1,26 +1,12 @@
-import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const fallbackStatuses = new Set([403, 405, 501]);
 const headers = { "User-Agent": "agendalagarriga-linkcheck" };
 
-async function checkLink(url, fetch, timeoutMs) {
+async function request(url, method, fetch, timeoutMs) {
   const controller = new AbortController();
   const { signal } = controller;
-
-  async function request(method) {
-    signal.throwIfAborted();
-    const response = await fetch(url, { method, headers, signal });
-    // The response status is enough, even when GET returns a large file.
-    response.body?.cancel().catch(() => {});
-    return response;
-  }
-
-  async function probe() {
-    const head = await request("HEAD").catch(() => null);
-    const { status } = !head || fallbackStatuses.has(head.status) ? await request("GET") : head;
-    return { url, ok: status >= 200 && status < 300, status };
-  }
 
   let timer;
   const deadline = new Promise((_, reject) => {
@@ -32,7 +18,10 @@ async function checkLink(url, fetch, timeoutMs) {
   });
 
   try {
-    return await Promise.race([probe(), deadline]);
+    const response = await Promise.race([fetch(url, { method, headers, signal }), deadline]);
+    response.body?.cancel().catch(() => {});
+    const { status } = response;
+    return { url, ok: status >= 200 && status < 300, status };
   } catch (error) {
     return { url, ok: false, status: null, error: error?.message ?? String(error) };
   } finally {
@@ -50,7 +39,8 @@ export async function checkLinks(urls, { fetch = globalThis.fetch, timeoutMs = 1
   async function worker() {
     while (next < urls.length) {
       const index = next++;
-      results[index] = await checkLink(urls[index], fetch, timeoutMs);
+      const head = await request(urls[index], "HEAD", fetch, timeoutMs);
+      results[index] = head.ok ? head : await request(urls[index], "GET", fetch, timeoutMs);
     }
   }
 
@@ -58,14 +48,33 @@ export async function checkLinks(urls, { fetch = globalThis.fetch, timeoutMs = 1
   return results;
 }
 
-function readContent(file) {
-  return JSON.parse(readFileSync(new URL(`../history/content/${file}`, import.meta.url), "utf8"));
+export function historyLinks(publicDir) {
+  const links = new Set();
+  function collect(file) {
+    const html = readFileSync(file, "utf8");
+    for (const [, href] of html.matchAll(/<a\b[^>]*?\shref=["'](https?:\/\/[^"']+)["']/gi)) {
+      links.add(href.replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">").replaceAll("&amp;", "&"));
+    }
+  }
+  function visit(dir) {
+    for (const item of readdirSync(dir, { withFileTypes: true })) {
+      const file = join(dir, item.name);
+      if (item.isDirectory()) visit(file);
+      else if (item.isFile() && item.name.endsWith(".html")) collect(file);
+    }
+  }
+  collect(join(publicDir, "history.html"));
+  const history = join(publicDir, "history");
+  if (existsSync(history)) visit(history);
+  return [...links];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const urls = readContent("sources.json").map(({ url }) => url);
-    urls.push(...readContent("images.json").flatMap(({ sourceUrl, licenceUrl }) => [sourceUrl, licenceUrl]));
+    // A draft build (npm run history:draft -- --out DIR) is checked by passing DIR.
+    const dir = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("../public/", import.meta.url));
+    const urls = historyLinks(dir);
     for (const { url, ok, status, error } of await checkLinks(urls)) {
       if (ok) continue;
       console.error(`${url}: ${status === null ? error : `HTTP ${status}`}`);
