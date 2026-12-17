@@ -7870,7 +7870,7 @@
   {
     "id": "F-valley-water-public-service",
     "chapter": "valley",
-    "claim": "Under the 1879 water law the mayor could suspend the works of an artesian well, shaft or gallery threatening water used for a public service, on the mayor's own initiative or at the council's request, or threatening an existing private use, on complaint from those affected.",
+    "claim": "Under the 1879 water law the mayor could suspend the works of an artesian well, adit or gallery threatening water used for a public service, on the mayor's own initiative or at the council's request, or threatening an existing private use, on complaint from those affected.",
     "source": "water-law-1879",
     "passage": "Cuando amenazare peligro de que por consecuencia de las labores del pozo artesiano, socavón ó galería se distraigan ó mermen las aguas públicas ó privadas, destinadas á un servicio público ó á un aprovechamiento privado preexistente, con derechos legítimamente adquiridos, el Alcalde, de oficio ó excitación del Ayuntamiento en el primer caso, ó mediante denuncia de los interesados en el segundo",
     "passageLang": "es",
@@ -7890,9 +7890,9 @@
   {
     "id": "F-valley-nualart-cap",
     "chapter": "valley",
-    "claim": "In 1891 a royal order declared the water of Tomás Nualart's well in La Garriga of public utility and authorised his spa to open, provided no more than 2,765 litres were drawn in any 24 hours.",
+    "claim": "In 1891 a royal order declared the water of Tomás Nualart's well in La Garriga of public utility and authorised the spa there to open, provided no more than 2,765 litres were drawn in any 24 hours.",
     "source": "water-nualart-1891",
-    "passage": "las aguas cloruradas sódicas termales que, de propiedad de D. Tomás Nualart, emergen en La Garriga del pozo señalado con la letra D en el plano del Ingeniero que figura en el expediente: autorizando la apertura al servicio público de la casa balneario, en la que podrán ser explotadas las aguas anualmente en los períodos de 10 de Mayo á 15 de Julio, y de 20 de Agosto á 20 de Octubre, siempre que, ni en estas épocas ni en el resto del año, pueda extraerse más de dos metros 765 litros cúbicos de agua cada veinticuatro horas",
+    "passage": "declarar de utilidad pública, para todos los efectos del vigente reglamento de Baños, las aguas cloruradas sódicas termales que, de propiedad de D. Tomás Nualart, emergen en La Garriga del pozo señalado con la letra D en el plano del Ingeniero que figura en el expediente: autorizando la apertura al servicio público de la casa balneario, en la que podrán ser explotadas las aguas anualmente en los períodos de 10 de Mayo á 15 de Julio, y de 20 de Agosto á 20 de Octubre, siempre que, ni en estas épocas ni en el resto del año, pueda extraerse más de dos metros 765 litros cúbicos de agua cada veinticuatro horas",
     "passageLang": "es",
     "verified": true,
     "verifierNote": "Checked against the operative part of the royal order of 15 July 1891, Gaceta de Madrid 16 July 1891, p. 177 (PDF p. 7), for the PR #35 round-1 review. The engineer's report earlier in the order gives the same figure."
@@ -7962,7 +7962,7 @@
     "chapter": "valley",
     "claim": "Article 62.1, in title VI of Catalonia's water law, creates the cànon de l'aigua as a tax with an ecological purpose.",
     "source": "trlac-2003",
-    "passage": "Es crea el cànon de l'aigua com a ingrés específic del règim economicofinancer de l'Agència Catalana de l'Aigua, la naturalesa jurídica del qual és la d'impost amb finalitat ecològica.",
+    "passage": "Títol VI Règim economicofinancer Article 62 Ingrés específic 62.1 Es crea el cànon de l'aigua com a ingrés específic del règim economicofinancer de l'Agència Catalana de l'Aigua, la naturalesa jurídica del qual és la d'impost amb finalitat ecològica.",
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Checked for the PR #35 round-1 review against the consolidated DOGC text (source URL), Títol VI 'Règim economicofinancer', article 62.1, verbatim; the BOE consolidated Spanish text (DOGC-f-2003-90016#a62) agrees."
