@@ -1191,6 +1191,10 @@ test("venue times skip prices and never treat a euro amount as an hour", async (
   const prefix = "14 de desembre de 2026 | 12.50 €";
   assert.equal(rssTextDate(prefix+" | 19.00 h").timeStart,"19:00");
   assert.equal(rssTextDate(prefix).timeStart,null);
+  for (const price of ["€12.50", "€ 12,50", "EUR 12.50", "12.50 EUR"]) {
+    assert.equal(rssTextDate(`14 de desembre de 2026 | ${price}`).timeStart, null, price);
+    assert.equal(rssTextDate(`14 de desembre de 2026 | ${price} | 19.00 h`).timeStart, "19:00", price);
+  }
 });
 
 test("drafts and one-minute calendar exports respect the Madrid clock change", () => {

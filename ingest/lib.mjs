@@ -647,7 +647,7 @@ export function rssTextDate(text) {
   const dateStart = `${m[3]}-${pad(month)}-${pad(m[1])}`;
   if (!real(dateStart)) return null;
   const after = String(text).slice(m.index + m[0].length)
-    .replace(/\b\d+(?:[.,]\d+)?\s*(?:€|euros?\b)/gi, " ");
+    .replace(/\d+(?:[.,]\d+)?\s*(?:€|eur(?:os?)?\b)|(?:€|\beur(?:os?)?\b)\s*\d+(?:[.,]\d+)?/gi, " ");
   const t = after.match(RSS_TEXT_TIME);
   const timeStart = t && Number(t[1]) <= 23 && Number(t[2]) <= 59 ? `${pad(t[1])}:${t[2]}` : null;
   return { dateStart, timeStart, dateEnd: dateStart, timeEnd: null };
