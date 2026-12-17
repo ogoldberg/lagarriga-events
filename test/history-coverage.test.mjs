@@ -396,6 +396,17 @@ test("changing the draft selection in progress.json requires a full refresh", (t
   assert.equal(stale.stdout, "full refresh: history/narrative/progress.json\n");
 });
 
+test("changing the old note anchors requires a full refresh", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  const anchors = join(narrative, "v1-note-anchors.json");
+  writeFileSync(anchors, JSON.stringify({ "valley-n1": "spring#valley-n20" }));
+  const report = write("narrative-welcome-en.md", "history", "en", commit());
+  writeFileSync(anchors, JSON.stringify({}));
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: history/narrative/v1-note-anchors.json\n");
+});
+
 const mapImage = {
   id: "pou-calent", file: "pou-calent.svg", width: 800, height: 600, alt: { en: "Map of the spring" },
   author: "Fixture author", sourceUrl: "https://example.org/map",

@@ -742,6 +742,10 @@ test("partial builds link companions and their parent only when present", () => 
     checkSiteLinks(pages);
     assert.equal(pages.get(welcome).includes('href="/history/water"'), parts.includes("water"));
     assert.equal(pages.has("history/water.html"), parts.includes("water"));
+    if (parts.includes("water")) {
+      const nav = pages.get("history/water.html").split('<nav class="part-nav">')[1];
+      assert.equal(nav.includes('href="/history/spring"'), parts.includes("spring"), parts.join(","));
+    }
     if (parts.includes("spring")) assert.doesNotMatch(pages.get(spring), /rel="next"/);
   }
 });

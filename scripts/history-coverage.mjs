@@ -224,6 +224,8 @@ export const OUTPUT_FILES = [
   "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/",
   // The draft selection decides which pages, links and companions are rendered.
   "history/narrative/progress.json",
+  // Old note anchors become redirects on the welcome page.
+  "history/narrative/v1-note-anchors.json",
 ];
 
 export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]
