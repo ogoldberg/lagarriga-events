@@ -152,13 +152,13 @@
       {
         "type": "p",
         "text": {
-          "en": "Spain’s 1879 water law let the mayor suspend work on a new well that threatened water already used for a public service or under an established private right.{at} Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request; otherwise those affected had to complain.{at} The law applied the same distance rules to mineral and medicinal water.{bl}"
+          "en": "Spain’s 1879 water law let the mayor suspend work on a new artesian well, shaft or gallery that threatened water already used for a public service or under an established private right.{at} Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request; otherwise those affected had to complain.{at} The law applied the same distance rules to mineral and medicinal water.{bl}"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "In 1891 a royal order on Nualart’s well recorded a mining engineer’s report that it could yield 2,765 litres a day without affecting the springs already declared of public utility.{bm} The owners of those springs kept the right to claim compensation for any harm.{bm}"
+          "en": "In 1891 a royal order on Nualart’s well recorded a mining engineer’s report that it could yield 2,765 litres a day without affecting the springs already declared of public utility.{bm} The order kept for the owners of those springs the right to claim compensation if drawing more water than the order allowed harmed them.{bm}"
         }
       },
       {
@@ -211,9 +211,9 @@
         }
       },
       {
-        "type": "narration",
+        "type": "p",
         "text": {
-          "en": "Neither source we read says whether the cànon is among the tax rules that still apply to mineral and thermal water."
+          "en": "Title VI, the part of the law whose tax rules still apply to mineral and thermal water, is where the law creates the cànon de l’aigua.{bq}"
         }
       },
       {
@@ -249,7 +249,7 @@
       {
         "type": "p",
         "text": {
-          "en": "Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.{b} General entry costs €8, or €5.25 for under-16s, students, pensioners and the unemployed.{bu} The price list has no lower rate for residents of Caldes.{bu}"
+          "en": "Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.{b} General entry costs €8, with a reduced price of €5.25 for some groups.{bu} The price list has no lower rate for residents of Caldes.{bu}"
         }
       },
       {
@@ -261,7 +261,7 @@
       {
         "type": "p",
         "text": {
-          "en": "In the years with published accounts, the baths ran at a loss. The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs.{e} In 2021, when the baths could not open until June, they took in €40,050 and cost €40,792, including €8,125 the council paid directly.{e}"
+          "en": "The accounts for El Safareig show an operating loss in both 2018 and 2019, including indirect costs.{e} In 2021, when the baths could not open until June, they took in €40,050 and lost €32,667.{e} Counting €8,125 in costs that the council took on, the loss was €40,792.{e}"
         }
       },
       {
@@ -813,10 +813,11 @@
       "bq": {
         "source": "trlac-2003",
         "facts": [
-          "F-valley-trlac-exclusion"
+          "F-valley-trlac-exclusion",
+          "F-valley-trlac-canon-title-vi"
         ],
         "locator": {
-          "en": "Article 1.2"
+          "en": "Articles 1.2 and 62.1"
         }
       },
       "br": {

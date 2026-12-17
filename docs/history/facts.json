@@ -7225,7 +7225,7 @@
     "passage": "el compte de pèrdues i guanys del servei de banys públics",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Independently verified. Audit for 2021, section 3.10, PDF p. 24 (printed p. 22), operating result row and following paragraph. The losses were €18,118.11 in 2018 and €23,377.96 in 2019, including indirect costs. The audit was signed on 24 February 2023 (PDF p. 35)."
+    "verifierNote": "Independently verified. Audit for 2021, section 3.10, PDF p. 24 (printed p. 22), operating result row and following paragraph. The losses were €18,118.11 in 2018 and €23,377.96 in 2019, including indirect costs. The audit was signed on 24 February 2023 (PDF p. 35). Rechecked 17 December 2026: the historical table gives sales and direct and indirect costs from which these results follow; 2017 shows a positive result of €11,077.77 on that year's basis, before indirect costs were included."
   },
   {
     "id": "F-valley-caldes-neighbours",
@@ -7870,7 +7870,7 @@
   {
     "id": "F-valley-water-public-service",
     "chapter": "valley",
-    "claim": "Under the 1879 water law the mayor could suspend well works threatening water used for a public service, on the mayor's own initiative or at the council's request, or works threatening an existing private use, on complaint from those affected.",
+    "claim": "Under the 1879 water law the mayor could suspend work on an artesian well, shaft or gallery threatening water used for a public service, on the mayor's own initiative or at the council's request, or threatening an existing private use, on complaint from those affected.",
     "source": "water-law-1879",
     "passage": "Cuando amenazare peligro de que por consecuencia de las labores del pozo artesiano, socavón ó galería se distraigan ó mermen las aguas públicas ó privadas, destinadas á un servicio público ó á un aprovechamiento privado preexistente, con derechos legítimamente adquiridos, el Alcalde, de oficio ó excitación del Ayuntamiento en el primer caso, ó mediante denuncia de los interesados en el segundo",
     "passageLang": "es",
@@ -7900,12 +7900,12 @@
   {
     "id": "F-valley-nualart-compensation",
     "chapter": "valley",
-    "claim": "The owners of the spas already declared of public utility kept the right to claim compensation if a larger draw harmed them.",
+    "claim": "The order kept for the owners of the spas already declared of public utility the right to claim compensation if drawing more water than the order allowed harmed them.",
     "source": "water-nualart-1891",
-    "passage": "reservándose á los dueños de los establecimientos ya declarados de utilidad pública en La Garriga el derecho á pedir la correspondiente indemnización de perjuicios",
+    "passage": "reservándose á los dueños de los establecimientos ya declarados de utilidad pública en La Garriga el derecho á pedir la correspondiente indemnización de perjuicios en la forma que proceda, en el caso de que resultaran perjudicados por la extracción de una cantidad mayor de agua de la que se consigna en la presente autorización",
     "passageLang": "es",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. PDF p. 7, royal order on the Nualart well."
+    "verifierNote": "Checked against the source text for the December 2026 rewrite and again on 17 December 2026 after review. PDF p. 7, operative part of the royal order on the Nualart well, signed 15 July 1891."
   },
   {
     "id": "F-valley-wells-2021",
@@ -7958,6 +7958,16 @@
     "verifierNote": "Checked against the source text for the December 2026 rewrite. Article 1.2."
   },
   {
+    "id": "F-valley-trlac-canon-title-vi",
+    "chapter": "valley",
+    "claim": "Article 62.1, in Title VI of Catalonia's water law, creates the cànon de l'aigua as a tax with an ecological purpose.",
+    "source": "trlac-2003",
+    "passage": "Títol VI Règim economicofinancer Article 62 Ingrés específic 62.1 Es crea el cànon de l'aigua com a ingrés específic del règim economicofinancer de l'Agència Catalana de l'Aigua, la naturalesa jurídica del qual és la d'impost amb finalitat ecològica.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked against the consolidated text on 17 December 2026 after review. Title VI heading and article 62.1."
+  },
+  {
     "id": "F-valley-canon-tax",
     "chapter": "valley",
     "claim": "The cànon de l'aigua is a tax on water use and pollution.",
@@ -7990,7 +8000,7 @@
   {
     "id": "F-valley-safareig-prices",
     "chapter": "valley",
-    "claim": "General entry to El Safareig costs €8, and reduced entry €5.25 for under-16s, students, pensioners and the unemployed.",
+    "claim": "General entry to El Safareig costs €8, and reduced entry €5.25 for under-16s, Carnet Jove holders, students, retired people, pensioners and the unemployed.",
     "source": "safareig-prices",
     "passage": "Entrada general: 8,00 € Entrada reduïda: 5,25 € (menors de 16 anys, amb carnet jove, estudiants, jubilats, pensionistes i aturats) Abonament especial de 10 serveis: 60,00 €",
     "passageLang": "ca",
@@ -8010,12 +8020,12 @@
   {
     "id": "F-valley-caldes-2021-result",
     "chapter": "valley",
-    "claim": "In 2021 the public baths took in €40,050.11 against costs of €40,792.01, which included €8,125.04 paid by the council.",
+    "claim": "In 2021 the public baths took in €40,050.11 and showed a loss of €32,666.97; after €8,125.04 in costs taken on by the council, the adjusted loss was €40,792.01.",
     "source": "spring-caldes-accounts",
-    "passage": "Ingressos Vendes 40.050,11 24.546,75 ... (-)32.666,97 (-)27.007,55 ... Despeses asumides per l'Ajuntament (-)8.125,04 (-)8.125,04 ... (-)40.792,01 (-)35.132,59",
+    "passage": "Ingressos Vendes 40.050,11 24.546,75 ... Directes (-)54.174,08 ... Indirectes (-)18.543,00 ... (-)32.666,97 (-)27.007,55 ... Despeses asumides per l'Ajuntament (-)8.125,04 (-)8.125,04 ... (-)40.792,01 (-)35.132,59 ... Resultats ajustat",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. Section 3.10, table comparing 2021 and 2020."
+    "verifierNote": "Checked again on 17 December 2026 after review. Section 3.10, table comparing 2021 and 2020: 40,050.11 − 54,174.08 − 18,543.00 = −32,666.97, then −8,125.04 = −40,792.01, the adjusted result. The earlier reading of −40,792.01 as total costs was wrong."
   },
   {
     "id": "F-valley-caldes-closed-2021",
