@@ -20,7 +20,7 @@ test("page views and clicks keep cookieless metrics without SDK URLs, campaigns 
       $current_url: "/?e=private", $referrer: "/private", $pathname: "/private",
       $initial_current_url: "/private", utm_source: "private", $set: { url: "private" }
     };
-    const sent = config.before_send({event, properties, $set_once: { page: "private" }});
+    const sent = config.before_send({event, properties, $set: { url: "private" }, $set_once: { page: "private" }});
     assert.equal(sent.event, event);
     assert.equal(sent.properties.results, 3);
     assert.equal(sent.properties.language, "ca");
