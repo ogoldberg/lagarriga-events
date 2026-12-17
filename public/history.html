@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-langs="en ca es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>History of La Garriga</title>
+<script>
+(() => {
+  const root = document.documentElement;
+  const langs = root.dataset.langs.split(" ");
+  let stored;
+  try {
+    stored = localStorage.getItem("lge.lang");
+  } catch {}
+  const browser = navigator.language?.split("-")[0].toLowerCase();
+  const choice = [stored, browser, langs[0]].find((lang) => langs.includes(lang));
+  root.dataset.show = choice;
+  root.lang = choice;
+})();
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

@@ -2212,3 +2212,42 @@ docs/history/verification/narrative-sources-en.md: stale, full refresh, scripts/
 | published `history/water.html` at `165cce6` vs committed `public/history/water.html` | byte-identical |
 | differing lines | none |
 | reader-visible changes to check against `facts.json` | none |
+
+## Publish build recheck after v1 head language script (2026-12-17)
+
+Checked at: 5929d8bb0ab1166183e5fb8768974c0ac20d45f9
+Pages: history/water
+Languages: en
+
+Commit `5929d8b` merges `origin/main` into this branch. `git diff 165cce6 5929d8b --stat -- history/ scripts/` shows one changed file, `history/lib/render.mjs` (3 lines in, 2 out). In `shell()`, the `data-langs` attribute on `<html>` is now written whenever the page inlines `history/head.js` (before, only when the page had a `page` name); `data-page` is still written only for named pages, in the same order after `data-langs`. `renderHistory()` (the v1 page, `public/history.html`) now passes `headScript` to `shell()`, so the v1 page gets the inlined head script and `data-langs`. Narrative pages already passed both `page` and `headScript`, so their output should not change. A fresh reader, who did not write the text or the code, checked whether this changed any published page.
+
+How it was checked:
+
+- `node scripts/history-coverage.mjs --check-reports --pages history/spring,history/water,history/sources --langs en` at `5929d8b` reported all three reports stale (exit 1; output below).
+- `git diff 165cce6 5929d8b --stat -- history/ scripts/` and `git diff 165cce6 5929d8b -- history/lib/render.mjs` were read.
+- `publishedPages(root)` from `history/lib/publish.mjs` was run at `5929d8b` (this worktree) and written to a scratch folder.
+- The same was run at `165cce6`, the commit of the previous recheck, in a detached worktree that was removed afterwards.
+- `cmp` compared the HEAD render with the `165cce6` render and with the committed `public/history/spring.html`, `public/history/water.html` and `public/history/sources.html`.
+- `diff` compared the `165cce6` and HEAD renders of `public/history.html`, and the inlined script was compared with `history/head.js`.
+
+`history/water.html`, like the other two narrative pages, is byte-identical in all three places (HEAD render, `165cce6` render, committed file). The v1 render differs in exactly two places: `<html lang="en">` became `<html lang="en" data-langs="en ca es">`, and a `<script>` block was added in `<head>` after the `<title>`/meta lines whose body is identical to `history/head.js`. Nothing else in the v1 page changed. The committed `public/history.html` at `5929d8b` is still byte-identical to the `165cce6` render (it has not been rebuilt); that concerns the v1 page only, not this page. So every check recorded in the earlier sections of this report, as reconfirmed in the "Publish build recheck after --out directory guard (2026-12-17)" section, still holds on the water page as published.
+
+<details>
+<summary>Freshness check before this recheck (exit 1)</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, history/lib/render.mjs changed
+docs/history/verification/narrative-water-en.md: stale, full refresh, history/lib/render.mjs changed
+docs/history/verification/narrative-sources-en.md: stale, full refresh, history/lib/render.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Compared | Result |
+|---|---|
+| published `history/water.html` at `5929d8b` vs at `165cce6` | byte-identical |
+| published `history/water.html` at `5929d8b` vs committed `public/history/water.html` | byte-identical |
+| other published narrative pages | byte-identical |
+| reader-visible changes to check against `facts.json` | none |

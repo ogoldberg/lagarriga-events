@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { loadHistory } from "../history/lib/load.mjs";
 import { renderHistory } from "../history/lib/render.mjs";
-import { validateHistory } from "../history/lib/validate.mjs";
+import { LANGS, validateHistory } from "../history/lib/validate.mjs";
 
 const dir = fileURLToPath(new URL("./fixtures/history/", import.meta.url));
 const build = fileURLToPath(new URL("../scripts/build-history.mjs", import.meta.url));
@@ -420,6 +420,55 @@ test("build refuses invalid content", (t) => {
   assert.equal(readFileSync(out, "utf8"), "existing output");
 });
 
+// Issue #12: page.js runs at the end of the body, so on a slow load all three languages would show
+// until it ran. A small script in <head> picks the language before the body is drawn.
+function runHeadScript(html, stored, browserLanguage) {
+  const head = html.slice(0, html.indexOf("</head>"));
+  const scripts = Array.from(head.matchAll(/<script>([\s\S]*?)<\/script>/g), (match) => match[1]);
+  const code = scripts.find((script) => script.includes("lge.lang"));
+  assert.ok(code, "no language script in <head>");
+  const langs = html.match(/<html [^>]*data-langs="([^"]+)"/)[1];
+  const root = { dataset: { langs }, lang: "en" };
+  runInNewContext(code, {
+    document: { documentElement: root },
+    navigator: { language: browserLanguage },
+    localStorage: {
+      getItem(key) {
+        assert.equal(key, "lge.lang");
+        if (stored instanceof Error) throw stored;
+        return stored;
+      },
+    },
+  });
+  return root;
+}
+
+test("a script in <head> sets data-show before the body is drawn, as page.js would", () => {
+  const html = render();
+  const head = html.slice(0, html.indexOf("</head>"));
+  assert.ok(head.indexOf("lge.lang") < head.indexOf("<style>"), "the language script should come before the styles");
+  for (const [stored, browser] of [
+    ["ca", "es-ES"],
+    [null, "es-ES"],
+    ["fr", "es-ES"],
+    [new Error("storage blocked"), "de"],
+    [null, undefined],
+    ["ca", "en-US"],
+    ["en", "ca-ES"],
+    [null, "CA"],
+    [null, ""],
+  ]) {
+    const early = runHeadScript(html, stored, browser);
+    const late = runPage(stored, browser).root;
+    assert.equal(early.dataset.show, late.dataset.show, `stored ${stored}, browser ${browser}`);
+    assert.equal(early.lang, late.lang, `stored ${stored}, browser ${browser}`);
+  }
+});
+
+test("the head script knows the same languages the page renders", () => {
+  assert.deepEqual(render().match(/<html [^>]*data-langs="([^"]+)"/)[1].split(" "), [...LANGS]);
+});
+
 import * as renderer from "../history/lib/render.mjs";
 import { siteFixture, springOnly, citedOpening, translated } from "./history-fixture.mjs";
 
@@ -632,7 +681,9 @@ test("new pages inline narrative-page.js and v1 still inlines page.js", () => {
   for (const html of site().values()) assert.ok(html.includes(scriptText("narrative-page.js")));
   const v1 = render();
   assert.ok(v1.includes(scriptText("page.js")));
-  for (const file of ["head.js", "redirect.js", "narrative-page.js"]) assert.ok(!v1.includes(scriptText(file)));
+  // v1 also picks the language in <head> (issue #12), but has no redirects or narrative script.
+  assert.ok(v1.split("</head>")[0].includes(scriptText("head.js")));
+  for (const file of ["redirect.js", "narrative-page.js"]) assert.ok(!v1.includes(scriptText(file)));
 });
 
 function mapsFor(content, options) {
