@@ -116,7 +116,7 @@
       {
         "type": "p",
         "text": {
-          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s heritage leaflet says private interests that wanted the water to themselves often challenged public access.{v} The display beside the well attributes the rules on how much water residents could take, and for what purposes, to pressure from the spa businesses.{aj}"
+          "en": "The municipal archive lists an agreement over the Pou Calent in 1863 and a lawsuit over its water in 1888–89.{ai} The town’s heritage leaflet says private interests that wanted the water to themselves often challenged public access.{v} The Pou Calent display attributes the rules on how much water residents could take, and for what purposes, to pressure from the spa businesses.{aj}"
         }
       },
       {
@@ -134,7 +134,7 @@
       {
         "type": "p",
         "text": {
-          "en": "In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit.{as} The appeal had cost the town 4,991.40 pessetes.{bj} The town’s leaflet says that in 1891 the courts ruled that using the water in common was lawful.{v}"
+          "en": "In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit.{as} Maurí records that the town’s costs for the Pou Calent lawsuits came to 4,991.40 pessetes in all.{bj} The town’s leaflet says that in 1891 the courts ruled that using the water in common was lawful.{v}"
         }
       },
       {
@@ -219,7 +219,7 @@
       {
         "type": "p",
         "text": {
-          "en": "In a written reply to the Parlament de Catalunya in 2001, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga among the operators authorised to draw mineral water.{be} It said that every six months operators reported how much water they drew and how high the water stood.{be} The reply gave no extraction figures for either spa.{be}"
+          "en": "In a written reply to the Parlament de Catalunya in 2001 on the use of mineral water in Catalonia, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga.{be} It said that every six months operators reported how much water they drew and how high the water stood.{be} The reply gave no extraction figures for either spa.{be}"
         }
       },
       {
@@ -267,7 +267,7 @@
       {
         "type": "p",
         "text": {
-          "en": "In 1997 the town council bought a spa, Termas La Salud.{c} With it came the rights to its thermal water.{c} The council says those rights made the public baths at El Safareig possible.{c}"
+          "en": "In 1997 the town council bought a spa, Termas La Salud.{c} With it came the rights to its thermal water.{c} The council says the purchase made projects such as the thermal baths at El Safareig possible, drawing on the public right to use the water.{c}"
         }
       },
       {
@@ -357,7 +357,7 @@
       {
         "type": "p",
         "text": {
-          "en": "During the debate on membership, the CUP asked for future working groups to look at how everyone in La Garriga could use the thermal water.{n}{p} A speaker for the PSC welcomed the idea of public access and mentioned Caldes.{o}"
+          "en": "During the debate on membership, one group asked for future working groups to look at how everyone in La Garriga could use the thermal water.{n}{p} Another speaker pointed to what Caldes was already doing.{o}"
         }
       },
       {
@@ -672,7 +672,8 @@
       "au": {
         "source": "g2-mauri1954",
         "facts": [
-          "F-valley-pou-guard"
+          "F-valley-pou-guard",
+          "F-valley-pou-guard-owners"
         ],
         "locator": {
           "en": "Vol. III, p. 325 (PDF p. 68), council decision of 5 June 1910"
