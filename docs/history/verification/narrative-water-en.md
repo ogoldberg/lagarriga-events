@@ -1950,3 +1950,28 @@ Advisories:
 6. Block 50: chapter V covers “dueños, administradores ó arrendatarios”; “spa owners” narrows it to owners. Minor; “spa owners and operators” would match.
 7. Note `as`: the extended passage of `F-valley-pou-limit-lifted` now opens with the account of the 1888 royal order, which its verifier note places on p. 322, while the locator gives only p. 324. Adding p. 322 to the locator would make it cover the whole passage.
 8. Block 24: unchanged from the merge recheck, “every day” rests on the verifier note (the lead).
+
+## Note as recheck (2026-12-17)
+
+Checked at: 615220893b9edd6d04cb98cfdd2656b61453b55f
+
+Commit `6152208` answered advisory 7 of the merge fix recheck: note `as`’s locator, which named only p. 324, now reads “Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891”. Block 6’s text did not change; it is listed because it carries the note. A fresh reader, who did not write the text, checked both fields the freshness check listed by the merge fix recheck’s method, as strict: block English text against the verbatim `passage` of each cited fact in `docs/history/facts.json`, with claims and verifier notes used only to locate a passage (page, part) or for a reading the verifier records. For the note, every fact it names had to be stated in a block citing it, and the locator had to fit the passages and verifier notes. The page-to-PDF mapping was checked against the other Maurí vol. III locators in `history/narrative/parts.json` (p. 322 is PDF p. 65 in three other notes; p. 324 is PDF p. 67, the same offset). No external sites were opened.
+
+<details>
+<summary>Freshness check: 2 lines</summary>
+
+```
+history/water parts.json part water block 6 en
+history/water parts.json part water note as en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+Advisory 7 is answered: the locator now covers both parts of the extended passage of `F-valley-pou-limit-lifted`. Block 6 is unchanged and still supported.
+
+| Field | Text | Supported |
+|---|---|---|
+| p (6) | In September 1891 the council heard the judgment, which revoked the royal order only as to the vessel limit. Maurí records that the town’s costs for the Pou Calent lawsuits came to 4,991.40 pessetes in all. The town’s leaflet says that in 1891 the courts ruled that using the water in common was lawful. | yes. Unchanged text. First sentence: `F-valley-pou-revoked-limit` (“A 13 de setembre de 1891 es llegí la sentencia ... en cuya sentencia se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) and `F-valley-pou-limit-lifted` (“perquè limitava la extracción en vasijas que no excedan de diez litros”), which names the limit. Second: `F-valley-pou-appeal-cost` (“resum de les despeses fetes per raó dels litigis del pou calent ... total 4.991'40”); “pessetes” still rests on the verifier note (merge fix recheck advisory 1). Third: `F-valley-ruling-1891` (“l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte”). |
+| note as | Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891; facts `F-valley-pou-limit-lifted`, `F-valley-pou-revoked-limit` | yes. Block 6 states both facts (the judgment heard in September 1891; its revocation of the order only as to the vessel limit). The locator fits: the first part of the `F-valley-pou-limit-lifted` passage (“Per reial ordre de 31 de desembre de 1888 ... diez litros”) is the account its verifier note places on p. 322, and the reading of the judgment (“A 13 de setembre de 1891 es llegí la sentencia”), in both passages, is on p. 324, PDF p. 67, in both verifier notes. PDF p. 65 for p. 322 matches the other vol. III notes in `parts.json`. |
