@@ -335,13 +335,16 @@ export function parseRss(xml) {
 // publication date, not event date, so a page of past events can come before upcoming ones:
 // keep going until there is no next link, a link repeats, or the page limit. Some feeds name
 // another host in their next link (La Garriga's points at a host whose feed 404s), so the next
-// page is always asked of the host the feed started on. When a later page fails, the earlier
-// pages are kept and items.pageError says why.
+// page is always asked of the host the feed started on. A failed later page with a numeric
+// page parameter is skipped by incrementing it, within the same page limit; stop after two
+// consecutive failures or a failure without a numeric page parameter. Successful pages are
+// kept and items.pageError records the last later-page failure. A first-page failure throws.
 export async function readRssPages(get, startUrl, maxPages) {
   const items = [];
   const base = new URL(startUrl);
   const asked = new Set();
   let url = startUrl;
+  let failures = 0;
   for (let page = 0; url && page < maxPages && !asked.has(url); page++) {
     asked.add(url);
     let got, nextUrl;
@@ -350,8 +353,14 @@ export async function readRssPages(get, startUrl, maxPages) {
     } catch (err) {
       if (page === 0) throw err;
       items.pageError = String(err.message || err);
-      break;
+      const next = new URL(url);
+      const n = next.searchParams.get("page");
+      if (++failures >= 2 || !/^\d+$/.test(n)) break;
+      next.searchParams.set("page", String(Number(n) + 1));
+      url = next.href;
+      continue;
     }
+    failures = 0;
     items.push(...got);
     if (!nextUrl) break;
     const n = new URL(nextUrl, startUrl);
@@ -501,7 +510,8 @@ export async function readGencat(get, src, { from, to }) {
     const slug = row.municipi?.split("/").at(-1);
     const town = Object.hasOwn(src.towns, slug) ? src.towns[slug] : null;
     const reasons = {
-      multiVenue: new Set(rows.map(r => r.espai).filter(Boolean)).size > 1,
+      multiVenue: ["municipi", "espai", "adre_a"].some(field =>
+        new Set(rows.map(r => foldText(r[field])).filter(Boolean)).size > 1),
       permanent: row.permanent === "Sí",
       nonPresencial: !row.modalitat?.includes("Presencial"),
       unmappedTown: !town,
@@ -604,6 +614,8 @@ export function townIn(location, towns) {
     while (parts.length > 1 && PLACE_TAIL.test(parts.at(-1))) parts.pop();
     loc = parts.at(-1);
   }
+  // Without a comma, the last postcode separates the street from the municipality.
+  loc = loc.split(/\b\d{5}\b/).at(-1).trim() || loc;
   let best = null;
   for (const entry of towns) {
     const [alias, name = alias] = String(entry).split(":");
@@ -704,13 +716,13 @@ export async function readUnbrowser(post, src, { from, to, today }) {
       if (!inCollectWindow(date, from, to)) continue;
       const key = `${normUrl(url.href)}|${dateStart}|${timeStart ?? ""}`;
       if (seen.has(key)) continue;
-      seen.add(key);
 
       const venue = typeof event.location === "string" ? event.location.trim().replace(/\s+/g, " ") : "";
       // A listing that covers several towns (src.towns) names each event's town in its location;
       // an event in a town outside that list is dropped.
       const town = towns ? townIn(venue, towns) : src.town;
       if (!town) { dropped.offTown++; continue; }
+      seen.add(key);
       const location = venue.endsWith(town) ? venue : [venue, town].filter(Boolean).join(", ");
       const start = [dateStart, timeStart].filter(Boolean).join(" ");
       const end = [dateEnd !== dateStart ? dateEnd : null, timeEnd].filter(Boolean).join(" ");
@@ -887,6 +899,8 @@ export function checkDraft(ev, cand, today) {
 // ("Concert" in "Concert de Nadal") is not enough. Two timed events with different explicit start
 // times are different sessions, whatever their titles; an all-day start (a bare date) has no time.
 export function sameEvent(a, b) {
+  // Older receipts carry no municipality. Keep their conservative title check.
+  if (a.town && b.town && foldText(a.town) !== foldText(b.town)) return false;
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
   if (a.startTime.length > 10 && b.startTime.length > 10 && a.startTime.slice(11, 16) !== b.startTime.slice(11, 16)) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")
