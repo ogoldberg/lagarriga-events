@@ -8,7 +8,8 @@ const section = (start, end) => html.slice(html.indexOf(start), html.indexOf(end
 
 test("page views and clicks keep cookieless metrics without SDK URLs, campaigns or profile fields", () => {
   let config;
-  vm.runInNewContext(section("posthog.init(", "</script>"), { posthog: { init(_, options) { config = options; } } });
+  // The init call sits inside the ?me opt-out wrapper; run just the call.
+  vm.runInNewContext(section("posthog.init(", "});") + "});", { posthog: { init(_, options) { config = options; } } });
   assert.equal(config.cookieless_mode, "always");
   assert.equal(config.autocapture, false);
   assert.equal(config.disable_session_recording, true);

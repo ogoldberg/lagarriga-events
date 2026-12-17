@@ -1,0 +1,1221 @@
+{
+  "id": "spa",
+  "order": 5,
+  "title": {
+    "en": "The Spa Town",
+    "ca": "La vila termal",
+    "es": "La villa balnearia"
+  },
+  "notes": {
+    "a": {
+      "source": "g2-aj-jornades2023",
+      "facts": [
+        "F-spa-spa-tradition-1850-1950"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "b": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-cure-to-leisure-1930"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "c": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-spa-blancafort-1840-six-baths"
+      ],
+      "locator": {
+        "en": "PDF p. 3 (printed p. 101), section 'Historia'",
+        "ca": "PDF p. 3 (p. impresa 101), secció 'Historia'",
+        "es": "PDF p. 3 (p. impresa 101), sección 'Historia'"
+      }
+    },
+    "d": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-spa-blancafort-1840-gec"
+      ],
+      "locator": {
+        "en": "entry text, economy paragraph",
+        "ca": "text de l’entrada, paràgraf d’economia",
+        "es": "texto de la entrada, párrafo de economía"
+      }
+    },
+    "e": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-c1840-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 4 (journal p. 100)",
+        "ca": "PDF p. 4 (p. 100 de la revista)",
+        "es": "PDF p. 4 (p. 100 de la revista)"
+      }
+    },
+    "f": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-1875-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 14",
+        "ca": "PDF p. 14",
+        "es": "PDF p. 14"
+      }
+    },
+    "g": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-spa-blancafort-1876-enlarged"
+      ],
+      "locator": {
+        "en": "PDF p. 3 (printed p. 101), section 'Historia'",
+        "ca": "PDF p. 3 (p. impresa 101), secció 'Historia'",
+        "es": "PDF p. 3 (p. impresa 101), sección 'Historia'"
+      }
+    },
+    "h": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-spa-blancafort-u-plan-1840-wing"
+      ],
+      "locator": {
+        "en": "PDF p. 4 (printed p. 103)",
+        "ca": "PDF p. 4 (p. impresa 103)",
+        "es": "PDF p. 4 (p. impresa 103)"
+      }
+    },
+    "i": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-first-gallery"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "j": {
+      "source": "g2-ipac-28826-autors",
+      "facts": [
+        "F-spa-blancafort-raspall-1908"
+      ],
+      "locator": {
+        "en": "card 28826, authorship data",
+        "ca": "fitxa 28826, dades d’autoria",
+        "es": "ficha 28826, datos de autoría"
+      }
+    },
+    "k": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-100-rooms-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "l": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-spa-blancafort-1954-size"
+      ],
+      "locator": {
+        "en": "PDF p. 117",
+        "ca": "PDF p. 117",
+        "es": "PDF p. 117"
+      }
+    },
+    "m": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-royal-decrees-1860-1881"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "n": {
+      "source": "g2-ipac-28826",
+      "facts": [
+        "F-spa-blancafort-1860-ipac"
+      ],
+      "locator": {
+        "en": "card 28826, field 'noticieshist'",
+        "ca": "fitxa 28826, camp 'noticieshist'",
+        "es": "ficha 28826, campo 'noticieshist'"
+      }
+    },
+    "o": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-spa-manzaneque-director-1877"
+      ],
+      "locator": {
+        "en": "PDF p. 38",
+        "ca": "PDF p. 38",
+        "es": "PDF p. 38"
+      }
+    },
+    "p": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-season-1875-guide"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "q": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-marti-1874-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "r": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-spa-termes-1874-gec"
+      ],
+      "locator": {
+        "en": "entry text, economy paragraph",
+        "ca": "text de l’entrada, paràgraf d’economia",
+        "es": "texto de la entrada, párrafo de economía"
+      }
+    },
+    "s": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-termes-victoria-1941-molina"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "t": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-spa-termes-victoria-mauri"
+      ],
+      "locator": {
+        "en": "PDF p. 118",
+        "ca": "PDF p. 118",
+        "es": "PDF p. 118"
+      }
+    },
+    "u": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-other-bathhouses"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "v": {
+      "source": "g2-ipac-32559",
+      "facts": [
+        "F-spa-pou-calent-1863"
+      ],
+      "locator": {
+        "en": "card 32559, field 'noticieshist'",
+        "ca": "fitxa 32559, camp 'noticieshist'",
+        "es": "ficha 32559, campo 'noticieshist'"
+      }
+    },
+    "w": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-spa-pou-calent-1891-ruling",
+        "F-valley-ruling-1891"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "x": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-water-sent-to-vic"
+      ],
+      "locator": {
+        "en": "PDF p. 3 (journal p. 101)",
+        "ca": "PDF p. 3 (p. 101 de la revista)",
+        "es": "PDF p. 3 (p. 101 de la revista)"
+      }
+    },
+    "y": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-francisquets-home-delivery"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "z": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-fournier-bottling-1930"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "aa": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-tartanes-before-railway"
+      ],
+      "locator": {
+        "en": "PDF p. 7 (journal p. 105)",
+        "ca": "PDF p. 7 (p. 105 de la revista)",
+        "es": "PDF p. 7 (p. 105 de la revista)"
+      }
+    },
+    "ab": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-clients-trias-sanllehy"
+      ],
+      "locator": {
+        "en": "PDF p. 7 (journal p. 105)",
+        "ca": "PDF p. 7 (p. 105 de la revista)",
+        "es": "PDF p. 7 (p. 105 de la revista)"
+      }
+    },
+    "ac": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-tertulies-liceu-ateneu"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "ad": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-clinica-plato-1922"
+      ],
+      "locator": {
+        "en": "PDF p. 7",
+        "ca": "PDF p. 7",
+        "es": "PDF p. 7"
+      }
+    },
+    "ae": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-spa-visitors-coac1977"
+      ],
+      "locator": {
+        "en": "PDF p. 3 (printed p. 101), section 'Historia'",
+        "ca": "PDF p. 3 (p. impresa 101), secció 'Historia'",
+        "es": "PDF p. 3 (p. impresa 101), sección 'Historia'"
+      }
+    },
+    "af": {
+      "source": "g2-ipac-28826",
+      "facts": [
+        "F-spa-visitors-ipac"
+      ],
+      "locator": {
+        "en": "card 28826, field 'noticieshist'",
+        "ca": "fitxa 28826, camp 'noticieshist'",
+        "es": "ficha 28826, campo 'noticieshist'"
+      }
+    },
+    "ag": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-spa-visitors-vinas-modernistes"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "ah": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-spa-consell-generalitat"
+      ],
+      "locator": {
+        "en": "PDF p. 3 (printed p. 101), end of section 'Historia'",
+        "ca": "PDF p. 3 (p. impresa 101), final de la secció 'Historia'",
+        "es": "PDF p. 3 (p. impresa 101), final de la sección 'Historia'"
+      }
+    },
+    "ai": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-spa-rusinol-auca-1907"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "aj": {
+      "source": "g2-vinas1997",
+      "facts": [
+        "F-spa-dors-vall-de-tedi"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "ak": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-pianola-perfume"
+      ],
+      "locator": {
+        "en": "PDF p. 3",
+        "ca": "PDF p. 3",
+        "es": "PDF p. 3"
+      }
+    },
+    "al": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-spa-angelus-pianola-1905"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "am": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-spa-roll-workshop-basement",
+        "F-industry-solfa-cellar-workshop"
+      ],
+      "locator": {
+        "en": "PDF p. 10",
+        "ca": "PDF p. 10",
+        "es": "PDF p. 10"
+      }
+    },
+    "an": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-spa-la-solfa-factory-1912",
+        "F-spa-la-solfa-name",
+        "F-industry-solfa-1912-building",
+        "F-industry-solfa-name"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "ao": {
+      "source": "g2-gec-mblancafort",
+      "facts": [
+        "F-spa-mblancafort-born-1897",
+        "F-spa-mblancafort-rollos-victoria",
+        "F-spa-mblancafort-mompou-1914",
+        "F-people-blancafort-1897",
+        "F-people-blancafort-rolls"
+      ],
+      "locator": {
+        "en": "entry text, opening lines and section 'Primers anys'",
+        "ca": "text de l’entrada, línies inicials i secció 'Primers anys'",
+        "es": "texto de la entrada, líneas iniciales y sección 'Primers anys'"
+      }
+    },
+    "ap": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-spa-la-solfa-1933-blavi",
+        "F-industry-solfa-end-roquer"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    },
+    "aq": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-end-mauri"
+      ],
+      "locator": {
+        "en": "PDF p. 115",
+        "ca": "PDF p. 115",
+        "es": "PDF p. 115"
+      }
+    },
+    "ar": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-spa-la-solfa-fire-1965",
+        "F-industry-solfa-fire-1965"
+      ],
+      "locator": {
+        "en": "PDF p. 17",
+        "ca": "PDF p. 17",
+        "es": "PDF p. 17"
+      }
+    },
+    "as": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-spa-blancafort-sale-threat-1977"
+      ],
+      "locator": {
+        "en": "PDF p. 2 (printed p. 100), section 'Justificación de la propuesta'",
+        "ca": "PDF p. 2 (p. impresa 100), secció 'Justificación de la propuesta'",
+        "es": "PDF p. 2 (p. impresa 100), sección 'Justificación de la propuesta'"
+      }
+    },
+    "at": {
+      "source": "g2-ipac-28826-proteccions",
+      "facts": [
+        "F-spa-blancafort-bcil-2007"
+      ],
+      "locator": {
+        "en": "card 28826, protection data",
+        "ca": "fitxa 28826, dades de protecció",
+        "es": "ficha 28826, datos de protección"
+      }
+    },
+    "au": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-single-spring"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entrada 'la Garriga', secció de geografia",
+        "es": "entrada 'la Garriga', sección de geografía"
+      }
+    },
+    "av": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-spring-over-60",
+        "F-valley-water-classification"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entrada 'la Garriga', secció de geografia",
+        "es": "entrada 'la Garriga', sección de geografía"
+      }
+    },
+    "aw": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-valley-spring-60-doma"
+      ],
+      "locator": {
+        "en": "PDF p. 4",
+        "ca": "PDF p. 4",
+        "es": "PDF p. 4"
+      }
+    },
+    "ax": {
+      "source": "g1-geot1988",
+      "facts": [
+        "F-valley-geothermal-forced-convection",
+        "F-valley-geothermal-little-mixing",
+        "F-valley-geothermal-not-magma"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ay": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-common-origin-caldes"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entrada 'la Garriga', secció de geografia",
+        "es": "entrada 'la Garriga', sección de geografía"
+      }
+    },
+    "az": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-thermal-water-determining"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entrada 'la Garriga', secció de geografia",
+        "es": "entrada 'la Garriga', sección de geografía"
+      }
+    },
+    "ba": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-valley-hot-water-houses"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', geography section",
+        "ca": "entrada 'la Garriga', secció de geografia",
+        "es": "entrada 'la Garriga', sección de geografía"
+      }
+    },
+    "bb": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-hot-water-privilege-lost"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "bc": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-bronze-spring-1975",
+        "F-before-roman-tile-spring"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "bd": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-before-placeta-roman-baths",
+        "F-before-romanisation-intense"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "be": {
+      "source": "g1-doma2008",
+      "facts": [
+        "F-before-no-proof-roman-use"
+      ],
+      "locator": {
+        "en": "PDF p. 6",
+        "ca": "PDF p. 6",
+        "es": "PDF p. 6"
+      }
+    },
+    "bf": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-nucleus-around-spring"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "bg": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-medieval-nucleus-14th"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "bh": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-baths-1326"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "bi": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-baths-pia-almoina",
+        "F-medieval-baths-hospital-1347"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "bj": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-royal-stay-1400-dates",
+        "F-royal-stay-1400-purpose"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "bk": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-king-barcelona-26-april",
+        "F-royal-king-left-27-april"
+      ],
+      "locator": {
+        "en": "PDF p. 55",
+        "ca": "PDF p. 55",
+        "es": "PDF p. 55"
+      }
+    },
+    "bl": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-king-letter-bath"
+      ],
+      "locator": {
+        "en": "PDF p. 54",
+        "ca": "PDF p. 54",
+        "es": "PDF p. 54"
+      }
+    },
+    "bm": {
+      "source": "g1-mauri-v1r2",
+      "facts": [
+        "F-royal-mayol-licence",
+        "F-royal-mayol-licence-reason"
+      ],
+      "locator": {
+        "en": "PDF p. 118",
+        "ca": "PDF p. 118",
+        "es": "PDF p. 118"
+      }
+    },
+    "bn": {
+      "source": "g1-blanc1977",
+      "facts": [
+        "F-royal-blancafort-tradition",
+        "F-royal-blancafort-tradition-spring"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "bo": {
+      "source": "g1-gec-garriga",
+      "facts": [
+        "F-medieval-sant-macari-chapel",
+        "F-royal-old-bath-building-1881"
+      ],
+      "locator": {
+        "en": "entry 'la Garriga', history section",
+        "ca": "entrada 'la Garriga', secció d’història",
+        "es": "entrada 'la Garriga', sección de historia"
+      }
+    },
+    "bp": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-spa-blancafort-phone-number-6"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "br": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-access-disputes"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "bs": {
+      "source": "g1-secreta",
+      "facts": [
+        "F-valley-thermal-water-laundry",
+        "F-valley-maria-baths"
+      ],
+      "locator": {
+        "en": "p. 1",
+        "ca": "p. 1",
+        "es": "p. 1"
+      }
+    },
+    "bt": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-bourgeoisie-towers-along-line"
+      ],
+      "locator": {
+        "en": "PDF p. 8",
+        "ca": "PDF p. 8",
+        "es": "PDF p. 8"
+      }
+    },
+    "bu": {
+      "source": "g2-molina2001",
+      "facts": [
+        "F-railway-villa-de-aguas-1883"
+      ],
+      "locator": {
+        "en": "PDF p. 11",
+        "ca": "PDF p. 11",
+        "es": "PDF p. 11"
+      }
+    },
+    "bv": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-industry-solfa-only-own-rolls"
+      ],
+      "locator": {
+        "en": "PDF p. 5",
+        "ca": "PDF p. 5",
+        "es": "PDF p. 5"
+      }
+    },
+    "bw": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-1905",
+        "F-industry-solfa-first-spain"
+      ],
+      "locator": {
+        "en": "PDF p. 115",
+        "ca": "PDF p. 115",
+        "es": "PDF p. 115"
+      }
+    },
+    "bx": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-35-workers"
+      ],
+      "locator": {
+        "en": "PDF p. 115",
+        "ca": "PDF p. 115",
+        "es": "PDF p. 115"
+      }
+    },
+    "by": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-industry-solfa-catalogue-4000"
+      ],
+      "locator": {
+        "en": "PDF p. 114",
+        "ca": "PDF p. 114",
+        "es": "PDF p. 114"
+      }
+    },
+    "bz": {
+      "source": "g2-roquer2018",
+      "facts": [
+        "F-industry-solfa-catalogue-8000"
+      ],
+      "locator": {
+        "en": "PDF p. 31",
+        "ca": "PDF p. 31",
+        "es": "PDF p. 31"
+      }
+    },
+    "ce": {
+      "source": "g3-triptic2024",
+      "facts": [
+        "F-war-summer-1936-break"
+      ],
+      "locator": {
+        "en": "PDF p. 2",
+        "ca": "PDF p. 2",
+        "es": "PDF p. 2"
+      }
+    },
+    "cf": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-hospitals",
+        "F-war-ebro-wounded-600"
+      ],
+      "locator": {
+        "en": "PDF pp. 32-34",
+        "ca": "PDF pp. 32-34",
+        "es": "PDF pp. 32-34"
+      }
+    },
+    "cg": {
+      "source": "g3-costhuma2024",
+      "facts": [
+        "F-war-hospital-45-soldiers"
+      ],
+      "locator": {
+        "en": "PDF p. 1",
+        "ca": "PDF p. 1",
+        "es": "PDF p. 1"
+      }
+    },
+    "ch": {
+      "source": "g3-bulbena-dietari",
+      "facts": [
+        "F-war-signals-unit"
+      ],
+      "locator": {
+        "en": "PDF p. 32",
+        "ca": "PDF p. 32",
+        "es": "PDF p. 32"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": {
+        "en": "The town council’s 2023 Jornades Modernistes programme says La Garriga’s spa tradition consolidated it as one of Catalonia’s main summer resorts between 1850 and 1950 {a}. In the 19th century people went to the spa mainly for a cure, but by around 1930 it had become a place of leisure {b}.",
+        "ca": "El programa de les Jornades Modernistes del 2023 de l’Ajuntament diu que la tradició termal de la Garriga la va consolidar com una de les principals viles d’estiueig de Catalunya entre el 1850 i el 1950 {a}. Al segle XIX la gent anava al balneari sobretot per guarir-se, però cap al 1930 s’havia convertit en un lloc d’oci {b}.",
+        "es": "El programa de las Jornades Modernistes de 2023 del Ayuntamiento dice que la tradición termal de La Garriga la consolidó como una de las principales villas de veraneo de Cataluña entre 1850 y 1950 {a}. En el siglo XIX la gente iba al balneario sobre todo para curarse, pero hacia 1930 se había convertido en un lugar de ocio {b}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The hot spring",
+        "ca": "La font calenta",
+        "es": "La fuente caliente"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Only one thermal spring flows naturally to the surface, at the placeta de Santa Isabel, and the waters are drawn through a well in a limited area {au}. According to the *Gran Enciclopèdia Catalana*, the water comes out at more than 60 °C and is classed as oligometallic, hyperthermal and radioactive {av}; the 2008 Doma report gives the spring’s temperature as 60 °C {aw}. A 1988 geological study concluded that the water most probably recharges in the Montseny massif, circulates through Palaeozoic rock and rises along the plane of the Vallès fault; that to reach outlet temperatures of about 60 °C the proportion of cold water mixed in on the way up must be relatively small; and that friction on the fault and magmatic intrusion are unlikely causes of the geothermal anomaly {ax}. Because the springs rise in granite with the same temperature and composition, some author has suggested that these waters share a common origin with those of Caldes de Montbui and Caldes d’Estrac {ay}.",
+        "ca": "Només una deu termal brolla espontàniament a l’exterior, a la placeta de Santa Isabel, i les aigües es capten mitjançant un pou en una zona limitada {au}. Segons la *Gran Enciclopèdia Catalana*, l’aigua surt a més de 60 °C i es classifica com a oligometàl·lica, hipertermal i radioactiva {av}; l’informe de la Doma del 2008 dona a la deu una temperatura de 60 °C {aw}. Un estudi geològic del 1988 va concloure que l’aigua molt probablement es recarrega al massís del Montseny, circula per roques paleozoiques i puja pel pla de la falla del Vallès; que, per arribar a temperatures de sortida d’uns 60 °C, la proporció d’aigua freda barrejada durant l’ascens ha de ser relativament petita; i que la fricció a la falla i la intrusió magmàtica són causes poc probables de l’anomalia geotèrmica {ax}. Com que les deus brollen en granit amb la mateixa temperatura i composició, algun autor ha suggerit que aquestes aigües tenen un origen comú amb les de Caldes de Montbui i Caldes d’Estrac {ay}.",
+        "es": "Solo una fuente termal brota espontáneamente al exterior, en la placeta de Santa Isabel, y las aguas se captan mediante un pozo en una zona delimitada {au}. Según la *Gran Enciclopèdia Catalana*, el agua sale a más de 60 °C y se clasifica como oligometálica, hipertermal y radiactiva {av}; el informe de la Doma de 2008 da a la fuente una temperatura de 60 °C {aw}. Un estudio geológico de 1988 concluyó que el agua muy probablemente se recarga en el macizo del Montseny, circula por rocas paleozoicas y asciende por el plano de la falla del Vallès; que, para alcanzar temperaturas de salida de unos 60 °C, la proporción de agua fría mezclada durante el ascenso debe ser relativamente pequeña; y que la fricción en la falla y la intrusión magmática son causas poco probables de la anomalía geotérmica {ax}. Como las fuentes brotan en granito con la misma temperatura y composición, algún autor ha sugerido que estas aguas tienen un origen común con las de Caldes de Montbui y Caldes d’Estrac {ay}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The *Gran Enciclopèdia Catalana* calls the thermal waters one of the determining factors of La Garriga and possibly the one that has contributed most to its development {az}. It says that all the houses in the spring’s area have natural hot water and that some even use it to heat their homes in winter {ba}; the town council’s leaflet *La Garriga Secreta*, by contrast, says that most houses in the town centre that once had free hot water have lost that privilege as exploitation of the thermal water increased {bb}.",
+        "ca": "La *Gran Enciclopèdia Catalana* considera les aigües termals un dels factors determinants de la Garriga i possiblement el que més ha contribuït a la seva evolució {az}. Diu que totes les cases del sector de la deu disposen d’aigua calenta natural i que algunes fins i tot l’usen per a calefacció a l’hivern {ba}; el fullet municipal *La Garriga Secreta*, en canvi, diu que la major part de les cases del centre del poble que tenien aigua calenta sense pagar han perdut aquest privilegi amb l’augment de l’explotació de l’aigua termal {bb}.",
+        "es": "La *Gran Enciclopèdia Catalana* considera las aguas termales uno de los factores determinantes de La Garriga y posiblemente el que más ha contribuido a su desarrollo {az}. Afirma que todas las casas del sector de la fuente disponen de agua caliente natural y que algunas incluso la usan como calefacción en invierno {ba}; el folleto municipal *La Garriga Secreta*, en cambio, dice que la mayor parte de las casas del centro del pueblo que tenían agua caliente sin pagar han perdido ese privilegio con el aumento de la explotación del agua termal {bb}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The old baths",
+        "ca": "Els banys antics",
+        "es": "Los baños antiguos"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In July 1975 works within the enclosure of the thermal spring itself turned up a large quantity of pottery fragments, some dated to the Late Bronze Age (1100 BC). Josep Maurí i Serra also found two fragments of Roman roof tile inside the enclosure {bc}. The *Gran Enciclopèdia Catalana* suggests that the rectangular shape of the placeta de Santa Isabel may follow older buildings, possibly ancient Roman baths, and adds that, whether or not the thermal waters were used in Roman times, Romanisation of the area was very intense {bd}. The 2008 Doma report, however, says that the archaeological remains do not yet prove that the waters were used in Roman times, and that written evidence of their use only appears in the Middle Ages {be}.",
+        "ca": "El juliol del 1975, unes obres dins el mateix clos de la deu termal van treure a la llum una gran quantitat de fragments ceràmics, alguns datats del bronze final (1100 aC). Josep Maurí i Serra també va trobar dos fragments de teula romana dins el clos {bc}. La *Gran Enciclopèdia Catalana* suggereix que la forma rectangular de la placeta de Santa Isabel pot seguir construccions anteriors, potser unes antigues termes romanes, i afegeix que, tant si les aigües termals es van fer servir en època romana com si no, la romanització de la zona va ser molt intensa {bd}. L’informe de la Doma del 2008, però, diu que les restes arqueològiques encara no permeten acreditar que les aigües s’utilitzessin en època romana, i que els documents no en parlen fins a l’època medieval {be}.",
+        "es": "En julio de 1975, unas obras dentro del mismo recinto de la fuente termal sacaron a la luz una gran cantidad de fragmentos cerámicos, algunos datados en el bronce final (1100 a. C.). Josep Maurí i Serra también encontró dos fragmentos de teja romana dentro del recinto {bc}. La *Gran Enciclopèdia Catalana* sugiere que la forma rectangular de la placeta de Santa Isabel podría seguir edificios anteriores, quizá unas antiguas termas romanas, y añade que, se usaran o no las aguas termales en época romana, la romanización de la zona fue muy intensa {bd}. El informe de la Doma de 2008, sin embargo, dice que los restos arqueológicos aún no permiten acreditar que las aguas se utilizaran en época romana, y que los documentos no hablan de su utilización hasta la época medieval {be}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The original town centre formed around the thermal spring {bf}; the town’s leaflet dates the early centre, around the plaça de Santa Isabel, to the 14th century {bg}. The first written reference to the baths is a land grant made in 1326 {bh}. The site belonged to the Pia Almoina, which in May 1329 granted land with irrigation water at the place called Banys, and which in January 1347 approved the sale of the land holding the hot water of the baths on condition that a hospital and some houses were built there {bi}.",
+        "ca": "El nucli urbà originari es va formar entorn de la deu termal {bf}; el fullet del municipi situa al segle XIV el primer nucli, al voltant de la plaça de Santa Isabel {bg}. La primera al·lusió escrita als banys és un establiment de terra fet el 1326 {bh}. El lloc era propietat de la Pia Almoina, que el maig del 1329 va establir una peça de terra amb aigua de reg al lloc dit Banys, i que el gener del 1347 va aprovar la venda de la terra on hi havia l’aigua calenta dels banys amb la condició que s’hi construïssin un hospital i algunes cases {bi}.",
+        "es": "El núcleo urbano original se formó alrededor de la fuente termal {bf}; el folleto del municipio sitúa en el siglo XIV el primitivo núcleo urbano, alrededor de la plaça de Santa Isabel {bg}. La primera alusión escrita a los baños es una concesión de tierras de 1326 {bh}. El lugar era propiedad de la Pia Almoina, que en mayo de 1329 concedió una pieza de tierra con agua de riego en el lugar llamado Banys, y que en enero de 1347 aprobó la venta de la tierra donde estaba el agua caliente de los baños con la obligación de construir allí un hospital y algunas casas {bi}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1400 King Martí and Queen Maria de Luna, with their whole court, stayed in La Garriga from 28 April to 28 May to take the thermal baths and cure some ailments {bj}. The Barcelona council’s *Manual dels Novells Ardits* records that the king entered the city on 26 April on his way to the baths of La Garriga and left for them on 27 April {bk}, and in a letter quoted by Maurí he wrote that he would go straight to the bath of La Garriga {bl}. A royal document from the stay is a licence to build baths; it explains that many sick and weak people came to the baths of La Garriga to recover their health, but the existing baths were too small {bm}. The 1977 heritage report calls the royal visit a tradition, says the couple were drawn by the fame of the waters, and says there are signs that they used the spring that in 1977 belonged to the Balneari Blancafort {bn}.",
+        "ca": "El 1400 el rei Martí i la reina Maria de Luna, amb tota la seva cort, es van estar a la Garriga del 28 d’abril al 28 de maig per prendre banys termals i guarir-se d’algunes dolències {bj}. El *Manual dels Novells Ardits* del consell de Barcelona anota que el rei va entrar a la ciutat el 26 d’abril camí dels banys de la Garriga i que en va sortir cap als banys el 27 d’abril {bk}, i en una carta que cita Maurí va escriure que aniria dret al bany de la Garriga {bl}. Un document reial de l’estada és una llicència per construir banys; explica que molts malalts i dèbils venien als banys de la Garriga per recuperar la salut, però que els banys existents eren massa petits {bm}. L’informe patrimonial del 1977 qualifica la visita reial de tradició, diu que els reis hi van anar atrets per la fama de les aigües i que hi ha indicis que van utilitzar la deu que el 1977 era propietat del Balneari Blancafort {bn}.",
+        "es": "En 1400 el rey Martí y la reina Maria de Luna, con toda su corte, residieron en La Garriga del 28 de abril al 28 de mayo para tomar baños termales y curarse de algunas dolencias {bj}. El *Manual dels Novells Ardits* del consejo municipal de Barcelona anota que el rey entró en la ciudad el 26 de abril camino de los baños de La Garriga y que partió hacia ellos el 27 de abril {bk}, y en una carta que cita Maurí escribió que iría derecho al baño de La Garriga {bl}. Un documento real de la estancia es una licencia para construir baños; explica que muchos enfermos y débiles acudían a los baños de La Garriga para recuperar la salud, pero que los baños existentes eran demasiado pequeños {bm}. El informe patrimonial de 1977 califica la visita real de tradición, dice que los reyes acudieron atraídos por la fama de las aguas y que hay indicios de que usaron la fuente que en 1977 era propiedad del Balneari Blancafort {bn}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The old bath building, with its 14th-century chapel of Sant Macari, was painted by Santiago Rusiñol; it lasted until 1881, when it was demolished to build a modern spa that was never built {bo}.",
+        "ca": "L’antic edifici dels banys, amb la seva capella del segle XIV dedicada a sant Macari, va ser pintat per Santiago Rusiñol; es va mantenir fins al 1881, quan es va enderrocar per construir-hi un balneari modern que no es va arribar a fer {bo}.",
+        "es": "El antiguo edificio de los baños, con su capilla de Sant Macari, del siglo XIV, fue pintado por Santiago Rusiñol; se mantuvo hasta 1881, cuando fue derribado para construir un balneario moderno que nunca se llegó a hacer {bo}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The Balneari Blancafort",
+        "ca": "El Balneari Blancafort",
+        "es": "El Balneari Blancafort"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The sources do not agree on when the Balneari Blancafort began. A heritage report published in 1977 by the architects’ college (COAC) says that Joan Blancafort i Llavina set up the original baths in 1840, as a very modest installation with six bathtubs and a still more modest guesthouse {c}. The *Gran Enciclopèdia Catalana* also dates the spa to 1840 {d}. Molina Villar calls it the oldest bathhouse or spa in La Garriga, which also offered lodging, and dates the start of its activity to around 1840 {e}, but in another passage, citing Pere Blancafort (1976), he says the establishment was created in 1875 {f}.",
+        "ca": "Les fonts documentals no coincideixen sobre quan va començar el Balneari Blancafort. Un informe patrimonial publicat el 1977 pel Col·legi d’Arquitectes (COAC) diu que Joan Blancafort i Llavina va establir els banys originals el 1840, com una instal·lació molt modesta amb sis banyeres i una casa d’hostes encara més modesta {c}. La *Gran Enciclopèdia Catalana* també situa el balneari el 1840 {d}. Molina Villar el considera la casa de banys o balneari més antic de la Garriga, que també oferia allotjament, i situa l’inici de la seva activitat cap al 1840 {e}, però en un altre passatge, citant Pere Blancafort (1976), diu que l’establiment es va crear el 1875 {f}.",
+        "es": "Las fuentes no coinciden sobre cuándo empezó el Balneari Blancafort. Un informe patrimonial publicado en 1977 por el Col·legi d’Arquitectes (COAC) afirma que Joan Blancafort i Llavina instaló los baños originales en 1840, como una instalación muy modesta con seis bañeras y una casa de huéspedes aún más modesta {c}. La *Gran Enciclopèdia Catalana* también fecha el balneario en 1840 {d}. Molina Villar lo considera la casa de baños o balneario más antiguo de La Garriga, que además ofrecía alojamiento, y fecha el inicio de su actividad hacia 1840 {e}, pero en otro pasaje, citando a Pere Blancafort (1976), dice que el establecimiento se creó en 1875 {f}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "According to the 1977 report, the founder’s son Antonio Blancafort enlarged the establishment from 1876, and the founder’s grandson, Juan Bautista Blancafort i Carbonell, later renewed it {g}. The report describes a U-shaped building whose western wing is the original 1840 building, with the rest built from 1876 {h}. Molina Villar says the baths started with an early gallery of twelve cabins with marble bathtubs and showers, plus another gallery for hydrotherapy {i}, while the 1977 report describes the original baths as having six bathtubs {c}. The heritage inventory credits the architect Manuel Joaquim Raspall with work on the building ending in 1908 {j}. Molina Villar says the Blancafort became the largest spa in the town, with up to a hundred rooms {k}; in 1954 Maurí described it as having about a hundred bedrooms and some forty bathrooms, with large gardens and tennis courts {l}. The Balneari Blancafort had telephone number 6 in La Garriga, later number 27 {bp}.",
+        "ca": "Segons l’informe de 1977, el fill del fundador, Antonio Blancafort, va ampliar l’establiment a partir del 1876, i el nét del fundador, Juan Bautista Blancafort i Carbonell, el va renovar més tard {g}. L’informe descriu un edifici en forma d’U, l’ala occidental del qual és l’edifici original de 1840, i la resta es va construir a partir del 1876 {h}. Molina Villar diu que els banys van començar amb una primera galeria de dotze cabines amb banyeres de marbre i dutxes, i una altra galeria per a la hidroteràpia {i}, mentre que l’informe de 1977 descriu els banys originals amb sis banyeres {c}. L’inventari del patrimoni atribueix a l’arquitecte Manuel Joaquim Raspall obres a l’edifici acabades el 1908 {j}. Molina Villar diu que el Blancafort va arribar a ser el balneari més gran de la vila, amb fins a un centenar d’habitacions {k}; el 1954 Maurí el descrivia amb un centenar de dormitoris i una quarantena de cambres de bany, amb grans jardins i pistes de tennis {l}. El Balneari Blancafort va tenir el número 6 dels telèfons de la Garriga, que més endavant va passar a ser el 27 {bp}.",
+        "es": "Según el informe de 1977, el hijo del fundador, Antonio Blancafort, amplió el establecimiento a partir de 1876, y el nieto del fundador, Juan Bautista Blancafort i Carbonell, lo renovó más tarde {g}. El informe describe un edificio en forma de U cuya ala oeste es el edificio original de 1840, y el resto se construyó a partir de 1876 {h}. Molina Villar dice que los baños empezaron con una primera galería de doce cabinas con bañeras de mármol y duchas, además de otra galería para hidroterapia {i}, mientras que el informe de 1977 describe los baños originales con seis bañeras {c}. El inventario del patrimonio atribuye al arquitecto Manuel Joaquim Raspall obras en el edificio que terminaron en 1908 {j}. Molina Villar dice que el Blancafort llegó a ser el balneario más grande de la población, con hasta un centenar de habitaciones {k}; en 1954 Maurí lo describía con unos cien dormitorios y unos cuarenta cuartos de baño, con grandes jardines y pistas de tenis {l}. El Balneari Blancafort tuvo el número 6 de los teléfonos de La Garriga, que más adelante pasó a ser el 27 {bp}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "blancafort-banys",
+      "label": true,
+      "caption": {
+        "en": "The Balneari Blancafort",
+        "ca": "El Balneari Blancafort",
+        "es": "El Balneari Blancafort"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The state declared La Garriga’s thermal waters of public utility by three royal decrees: of 12 September 1860, 23 September 1879 and 8 November 1881, for the waters owned by J. Blancafort, J. Martí and J. Roselló respectively {m}. The *Gran Enciclopèdia Catalana* and the heritage inventory both give 12 September 1860 for the Blancafort waters {d} {n}. In 1877 Manuel Manzaneque Montes was appointed medical director of the La Garriga baths {o}. According to the 1875 *Guía del Bañista*, the bathing season ran from 15 May to 15 October {p}.",
+        "ca": "L’Estat va declarar d’utilitat pública les aigües termals de la Garriga per tres reials decrets: del 12 de setembre de 1860, del 23 de setembre de 1879 i del 8 de novembre de 1881, per a les aigües propietat de J. Blancafort, J. Martí i J. Roselló respectivament {m}. La *Gran Enciclopèdia Catalana* i l’inventari del patrimoni donen tots dos el 12 de setembre de 1860 per a les aigües del Blancafort {d} {n}. El 1877 Manuel Manzaneque Montes va ser nomenat director mèdic dels banys de la Garriga {o}. Segons la *Guía del Bañista* de 1875, la temporada de banys anava del 15 de maig al 15 d’octubre {p}.",
+        "es": "El Estado declaró de utilidad pública las aguas termales de La Garriga mediante tres reales decretos: de 12 de septiembre de 1860, de 23 de septiembre de 1879 y de 8 de noviembre de 1881, para las aguas propiedad de J. Blancafort, J. Martí y J. Roselló respectivamente {m}. La *Gran Enciclopèdia Catalana* y el inventario del patrimonio dan ambos el 12 de septiembre de 1860 para las aguas del Blancafort {d} {n}. En 1877 Manuel Manzaneque Montes fue nombrado director médico de los baños de La Garriga {o}. Según la *Guía del Bañista* de 1875, la temporada de baños iba del 15 de mayo al 15 de octubre {p}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Other baths and the hot water",
+        "ca": "Altres banys i l’aigua calenta",
+        "es": "Otros baños y el agua caliente"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Molina Villar dates to 1874 the appearance of the Can Martí installations, which became the Balneari Martí {q}; the *Gran Enciclopèdia Catalana* dates the Termes la Garriga to 1874 {r}. Two accounts of what followed differ. Molina Villar says the Martí installations became the Termes Victoria and, after a temporary closure, reopened in 1941 as the Termes La Garriga {s}. Maurí, writing in 1954, says the old Can Martí passed to a new owner after the war, was renamed Termes Victòria, was greatly reformed and enlarged, and in 1954 had thirty-six rooms {t}.",
+        "ca": "Molina Villar situa el 1874 l’aparició de les instal·lacions de Can Martí, que es van convertir en el Balneari Martí {q}; la *Gran Enciclopèdia Catalana* situa les Termes la Garriga el 1874 {r}. Dos relats del que va venir després difereixen. Molina Villar diu que les instal·lacions Martí es van convertir en les Termes Victoria i, després d’un tancament temporal, van reobrir el 1941 com a Termes La Garriga {s}. Maurí, que escrivia el 1954, diu que l’antic Can Martí va passar a un nou propietari després de la guerra, es va rebatejar com a Termes Victòria, es va reformar i ampliar molt, i el 1954 tenia trenta-sis habitacions {t}.",
+        "es": "Molina Villar fecha en 1874 la aparición de las instalaciones de Can Martí, que se convirtieron en el Balneari Martí {q}; la *Gran Enciclopèdia Catalana* fecha las Termes la Garriga en 1874 {r}. Hay dos versiones distintas de lo que sucedió después. Molina Villar dice que las instalaciones Martí se convirtieron en las Termes Victoria y, tras un cierre temporal, reabrieron en 1941 como Termes La Garriga {s}. Maurí, que escribía en 1954, dice que el antiguo Can Martí pasó a un nuevo propietario después de la guerra, fue rebautizado como Termes Victòria, se reformó y amplió mucho, y en 1954 tenía treinta y seis habitaciones {t}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "There were other bathing establishments too: the Balneari Mallol (known as the Banys de Can Macari Mallol), the Balneari Nualart, the Banys d’en Poy and Ca la Bàrbara {u}.",
+        "ca": "També hi havia altres establiments de banys: el Balneari Mallol (conegut com els Banys de Can Macari Mallol), el Balneari Nualart, els Banys d’en Poy i Ca la Bàrbara {u}.",
+        "es": "Había también otros establecimientos de baños: el Balneari Mallol (conocido como los Banys de Can Macari Mallol), el Balneari Nualart, los Banys d’en Poy y Ca la Bàrbara {u}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The thermal water was also a matter of public use. The Pou Calent well on carrer dels Banys bears the date 1863 on its lintel but is older: in January 1863 municipal sessions began proceedings and lawsuits to decide whether residents’ use of it constituted a communal servitude {v}. In 1891 the courts ruled that communal use of the thermal water was lawful {w}.",
+        "ca": "L’aigua termal també era una qüestió d’ús públic. El Pou Calent del carrer dels Banys porta la data de 1863 a la llinda, però és més antic: el gener de 1863 les sessions municipals van iniciar tràmits i plets per decidir si l’ús que en feien els veïns constituïa una servitud comunal {v}. El 1891 els tribunals van dictaminar que l’ús comunal de l’aigua termal era lícit {w}.",
+        "es": "El agua termal era también una cuestión de uso público. El pozo del Pou Calent, en el carrer dels Banys, lleva la fecha 1863 en el dintel, pero es más antiguo: en enero de 1863 las sesiones municipales iniciaron expedientes y pleitos para decidir si el uso que hacían de él los vecinos constituía una servidumbre comunal {v}. En 1891 los tribunales sentenciaron que el uso comunal del agua termal era lícito {w}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The same leaflet says that public access to the thermal water was often contested by private economic interests that wanted it for themselves {br}. It adds that thermal water was even delivered to houses for doing the laundry, and that until not many years ago there were public baths “de la Maria” next to the Pou Calent {bs}.",
+        "ca": "El mateix fullet diu que l’accés públic a l’aigua termal sovint va ser qüestionat per interessos econòmics particulars que en volien l’exclusivitat {br}. Afegeix que fins i tot es repartia aigua termal a les cases per fer la bugada, i que fins fa no gaires anys hi havia, al costat del Pou Calent, els banys públics “de la Maria” {bs}.",
+        "es": "El mismo folleto dice que el acceso público al agua termal fue a menudo disputado por intereses económicos particulares que querían su exclusividad {br}. Añade que incluso se repartía agua termal a las casas para hacer la colada, y que hasta hace no muchos años había, junto al Pou Calent, los baños públicos “de la Maria” {bs}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The water also left the town. Water from the Blancafort spring was sent by rail to Vic in esparto-covered barrels to keep it warm {x}. The Vinyes brothers, known as the Francisquets, carried thermal water by cart in casks to the homes of people who could not go to a spa {y}. Mineral water from the Founier spring, in the north of La Garriga, was bottled and sold; the spring was declared of public utility by royal order of 1 March 1930 {z}.",
+        "ca": "L’aigua també sortia de la vila. L’aigua de la font del Blancafort s’enviava en tren a Vic en barrils folrats d’espart perquè es mantingués calenta {x}. Els germans Vinyes, coneguts com els Francisquets, portaven aigua termal amb carro, en bótes, a les cases de la gent que no podia anar a un balneari {y}. L’aigua mineral de la font Founier, al nord de la Garriga, s’embotellava i es venia; la font va ser declarada d’utilitat pública per reial ordre de l’1 de març de 1930 {z}.",
+        "es": "El agua también salía de la población. El agua del manantial del Blancafort se enviaba por tren a Vic en barriles forrados de esparto para mantenerla caliente {x}. Los hermanos Vinyes, conocidos como los Francisquets, llevaban agua termal en carro, en toneles, a las casas de personas que no podían ir a un balneario {y}. El agua mineral del manantial Founier, en el norte de La Garriga, se embotellaba y vendía; el manantial fue declarado de utilidad pública por real orden de 1 de marzo de 1930 {z}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Visitors",
+        "ca": "Visitants",
+        "es": "Los visitantes"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Molina Villar writes that only the Catalan bourgeoisie could afford the travel, the medical treatment and a summer stay, and that their summer towers lined up beside the railway {bt}. In 1883 the spa doctor Manuel Manzaneque contrasted the rural old village with the new quarter built around the railway, which he said had all the features of a ‘Villa de Aguas’ {bu}.",
+        "ca": "Molina Villar escriu que només la burgesia catalana es podia permetre els desplaçaments, els tractaments mèdics i una temporada d’estiu, i que les seves torres d’estiueig es van alinear al costat de la via del tren {bt}. El 1883 el metge dels banys Manuel Manzaneque contraposava el poble vell, rural, al barri nou construït al voltant del ferrocarril, que segons ell tenia totes les característiques d’una ‘Villa de Aguas’ {bu}.",
+        "es": "Molina Villar escribe que solo la burguesía catalana podía asumir los desplazamientos, los tratamientos médicos y una temporada de verano, y que sus torres de veraneo se alinearon junto a la vía del tren {bt}. En 1883 el médico de los baños Manuel Manzaneque contraponía el pueblo viejo, rural, al barrio nuevo construido alrededor del ferrocarril, que según él tenía todas las características de una ‘Villa de Aguas’ {bu}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Even before the railway arrived, a tartana (covered cart) service ran twice a week from Barcelona to the Balneari Blancafort, advertised in the newspaper *El Brusi* {aa}. Well-known clients included Dr Lluís Trias de Bes and the mayor of Barcelona, J. Sanllehy, who was a regular {ab}. Members of the Cercle del Liceu and the Ateneu Barcelonès, and summer residents of the town’s colony, organised gatherings in the spa’s café gallery {ac}. Around 1922 the doctors Joan Puig Sureda, Francesc Gallart, Jacint Raventós, Emili Roviralta and Joan Codina met at the spa in the gathering that later led to Barcelona’s Clínica Plató {ad}.",
+        "ca": "Fins i tot abans que arribés el ferrocarril, un servei de tartana (carro cobert) anava dues vegades per setmana de Barcelona al Balneari Blancafort, anunciat al diari *El Brusi* {aa}. Entre els clients coneguts hi havia el doctor Lluís Trias de Bes i l’alcalde de Barcelona J. Sanllehy, que n’era un habitual {ab}. Socis del Cercle del Liceu i de l’Ateneu Barcelonès, i estiuejants de la colònia de la vila, organitzaven tertúlies a la galeria del cafè del balneari {ac}. Cap al 1922 els doctors Joan Puig Sureda, Francesc Gallart, Jacint Raventós, Emili Roviralta i Joan Codina es reunien al balneari en la tertúlia que més tard va donar lloc a la Clínica Plató de Barcelona {ad}.",
+        "es": "Incluso antes de que llegara el ferrocarril, un servicio de tartana (carro cubierto) circulaba dos veces por semana desde Barcelona hasta el Balneari Blancafort, anunciado en el diario *El Brusi* {aa}. Entre los clientes conocidos figuraban el doctor Lluís Trias de Bes y el alcalde de Barcelona, J. Sanllehy, que era asiduo {ab}. Socios del Cercle del Liceu y del Ateneu Barcelonès, y veraneantes de la colonia de la población, organizaban tertulias en la galería del café del balneario {ac}. Hacia 1922 los médicos Joan Puig Sureda, Francesc Gallart, Jacint Raventós, Emili Roviralta y Joan Codina se reunían en el balneario en la tertulia que más tarde dio lugar a la Clínica Plató de Barcelona {ad}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Lists of famous visitors vary from source to source. The 1977 report names, among many others, Jaume Balmes, Jacint Verdaguer, Eugeni d’Ors, Enrique Granados, Francesc Cambó, Enric Prat de la Riba and General Primo de Rivera {ae}. The heritage inventory lists Jaume Balmes, Bishop Torras i Bages, Verdaguer, Canon Collell, Santiago Rusiñol, Adrià Gual and Cambó {af}. Viñas writes that Rusiñol, Joan Maragall and Apel·les Mestres came to the Balneari Blancafort, as Canon Collell and Verdaguer had done before them {ag}. The 1977 report also states that a meeting of the Consell of the Generalitat was held in the spa’s rooms {ah}.",
+        "ca": "Les llistes de visitants famosos varien d’una font a una altra. L’informe de 1977 esmenta, entre molts altres, Jaume Balmes, Jacint Verdaguer, Eugeni d’Ors, Enrique Granados, Francesc Cambó, Enric Prat de la Riba i el general Primo de Rivera {ae}. L’inventari del patrimoni esmenta Jaume Balmes, el bisbe Torras i Bages, Verdaguer, el canonge Collell, Santiago Rusiñol, Adrià Gual i Cambó {af}. Viñas escriu que Rusiñol, Joan Maragall i Apel·les Mestres van venir al Balneari Blancafort, com abans d’ells havien fet el canonge Collell i Verdaguer {ag}. L’informe de 1977 també afirma que a les sales del balneari es va celebrar una reunió del Consell de la Generalitat {ah}.",
+        "es": "Las listas de visitantes famosos varían de una fuente a otra. El informe de 1977 menciona, entre muchos otros, a Jaume Balmes, Jacint Verdaguer, Eugeni d’Ors, Enrique Granados, Francesc Cambó, Enric Prat de la Riba y el general Primo de Rivera {ae}. El inventario del patrimonio enumera a Jaume Balmes, el obispo Torras i Bages, Verdaguer, el canónigo Collell, Santiago Rusiñol, Adrià Gual y Cambó {af}. Viñas escribe que Rusiñol, Joan Maragall y Apel·les Mestres acudieron al Balneari Blancafort, como antes que ellos habían hecho el canónigo Collell y Verdaguer {ag}. El informe de 1977 afirma también que en las estancias del balneario se celebró una reunión del Consell de la Generalitat {ah}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The spa appears in literature. In Rusiñol’s *L’auca del senyor Esteve* (1907) a character describes going to La Garriga hoping for a cure and finding the water there naturally boiling {ai}. Eugeni d’Ors wrote *La vall de tedi en el parc* from the Balneari Blancafort, saying the town smelled of straw {aj}.",
+        "ca": "El balneari apareix a la literatura. A *L’auca del senyor Esteve* (1907) de Rusiñol, un personatge explica que va anar a la Garriga amb l’esperança de guarir-se i que hi va trobar l’aigua bullint de manera natural {ai}. Eugeni d’Ors va escriure *La vall de tedi en el parc* des del Balneari Blancafort, i hi deia que la vila feia olor de palla {aj}.",
+        "es": "El balneario aparece en la literatura. En *L’auca del senyor Esteve* (1907), de Rusiñol, un personaje cuenta que fue a La Garriga con la esperanza de curarse y encontró allí el agua hirviendo de forma natural {ai}. Eugeni d’Ors escribió *La vall de tedi en el parc* desde el Balneari Blancafort, y dijo que la población olía a paja {aj}."
+      }
+    },
+    {
+      "type": "figure",
+      "image": "blancafort-garden",
+      "label": true,
+      "caption": {
+        "en": "The galleries of the Balneari Blancafort seen from the garden",
+        "ca": "Les galeries del Balneari Blancafort vistes des del jardí",
+        "es": "Las galerías del Balneari Blancafort vistas desde el jardín"
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "From baths to piano rolls",
+        "ca": "Dels banys als rotlles de pianola",
+        "es": "De los baños a los rollos de pianola"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The owners of the spa also became owners and managers of a pianola business and a perfume business {ak}. In 1905 Joan Baptista Blancafort bought an Angelus pianola for the spa and soon afterwards took on the brand’s representation in Catalonia {al}. After a while he had a small workshop installed in the spa’s basement producing piano rolls commercially {am}. The great success of this first phase of production required a new factory building, commissioned from Raspall and finished in 1912; because locals spoke of ‘picar solfa’ for perforating the rolls, the Victoria factory was popularly known as La Solfa {an}.",
+        "ca": "Els propietaris del balneari també van esdevenir propietaris i gestors d’un negoci de pianoles i d’un negoci de perfums {ak}. El 1905 Joan Baptista Blancafort va comprar una pianola Angelus per al balneari i poc després va assumir la representació de la marca a Catalunya {al}. Al cap d’un temps va fer instal·lar un petit taller al soterrani del balneari que produïa rotlles de pianola comercialment {am}. L’enorme èxit d’aquesta primera fase de la producció va obligar a construir un nou edifici de fàbrica, encarregat a Raspall i acabat el 1912; com que la gent del poble parlava de ‘picar solfa’ per referir-se a perforar els rotlles, la fàbrica Victoria era coneguda popularment com La Solfa {an}.",
+        "es": "Los propietarios del balneario pasaron también a ser propietarios y gestores de un negocio de pianolas y de otro de perfumes {ak}. En 1905 Joan Baptista Blancafort compró una pianola Angelus para el balneario y poco después asumió la representación de la marca en Cataluña {al}. Al cabo de un tiempo hizo instalar en el sótano del balneario un pequeño taller que producía rollos de pianola para la venta {am}. El gran éxito de esta primera fase de la producción obligó a construir un nuevo edificio fabril, encargado a Raspall y terminado en 1912; como los vecinos decían ‘picar solfa’ para referirse a perforar los rollos, la fábrica Victoria era conocida popularmente como La Solfa {an}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Roquer describes Victoria as the only Catalan pianola business that produced its own rolls {bv}. Maurí dates the setting up of a pianola-roll factory in La Garriga to around 1905 and says that the factory, popularly called la Solfa, was the first and the most important in Spain {bw}; it employed up to about 35 workers, with its peak from 1920 to 1925 {bx}. The size of its 1929 catalogue is given differently: Maurí writes that the general catalogue of Rollos musicales Victoria held about four thousand items {by}, while Roquer counts more than 8,000 reference numbers in it {bz}.",
+        "ca": "Roquer descriu Victoria com l’única empresa catalana de pianoles que produïa rotlles propis {bv}. Maurí situa cap al 1905 l’establiment d’una fàbrica de rotlles de pianola a la Garriga i diu que la fàbrica, anomenada popularment la Solfa, va ser la primera i la més important d’Espanya {bw}; va arribar a ocupar uns 35 treballadors, amb el moment àlgid del 1920 al 1925 {bx}. La mida del seu catàleg del 1929 varia segons la font: Maurí escriu que el catàleg general dels Rollos musicales Victoria comprenia uns quatre mil exemplars {by}, mentre que Roquer hi compta més de 8.000 números de referència {bz}.",
+        "es": "Roquer describe Victoria como la única empresa catalana de pianolas que producía sus propios rollos {bv}. Maurí sitúa hacia 1905 el establecimiento de una fábrica de rollos de pianola en La Garriga y dice que la fábrica, llamada popularmente la Solfa, fue la primera y la más importante de España {bw}; llegó a emplear a unos 35 trabajadores, con su momento álgido entre 1920 y 1925 {bx}. El tamaño de su catálogo de 1929 varía según la fuente: Maurí escribe que el catálogo general de los Rollos musicales Victoria comprendía unos cuatro mil ejemplares {by}, mientras que Roquer cuenta en él más de 8.000 números de referencia {bz}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The composer Manuel Blancafort i de Rosselló, born in La Garriga on 12 August 1897 and died in Barcelona on 8 January 1987, had to work at his father’s piano-roll factory, Rollos Victoria, which put him in contact with leading Catalan musicians; in 1914 he met Frederic Mompou at the La Garriga spa {ao}.",
+        "ca": "El compositor Manuel Blancafort i de Rosselló, nascut a la Garriga el 12 d’agost de 1897 i mort a Barcelona el 8 de gener de 1987, va haver de treballar a la fàbrica de rotlles de pianola del seu pare, Rollos Victoria, cosa que el va posar en contacte amb músics catalans destacats; el 1914 va conèixer Frederic Mompou al balneari de la Garriga {ao}.",
+        "es": "El compositor Manuel Blancafort i de Rosselló, nacido en La Garriga el 12 de agosto de 1897 y fallecido en Barcelona el 8 de enero de 1987, tuvo que trabajar en la fábrica de rollos de pianola de su padre, Rollos Victoria, lo que lo puso en contacto con destacados músicos catalanes; en 1914 conoció a Frederic Mompou en el balneario de La Garriga {ao}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The sources date the end of roll making differently. Roquer (2018) says the factory switched to colognes and soaps under the trade name Blavi SL in 1933 {ap}. Maurí says roll making stopped around 1932 and that a Blancafort perfumery was installed in the same building around 1931 {aq}. In 1965 an accidental fire completely destroyed the 1912 factory, which still held a very large amount of documentation {ar}.",
+        "ca": "Les fonts documentals daten de manera diferent la fi de la fabricació de rotlles. Roquer (2018) diu que la fàbrica va passar a fer colònies i sabons amb el nom comercial Blavi SL el 1933 {ap}. Maurí diu que la fabricació de rotlles es va aturar cap al 1932 i que cap al 1931 es va instal·lar una perfumeria Blancafort al mateix edifici {aq}. El 1965 un incendi accidental va destruir completament la fàbrica de 1912, que encara conservava una quantitat importantíssima de documentació {ar}.",
+        "es": "Las fuentes fechan de manera distinta el fin de la fabricación de rollos. Roquer (2018) dice que la fábrica pasó a producir colonias y jabones con el nombre comercial Blavi SL en 1933 {ap}. Maurí dice que la fabricación de rollos se detuvo hacia 1932 y que hacia 1931 se instaló una perfumería Blancafort en el mismo edificio {aq}. En 1965 un incendio accidental destruyó por completo la fábrica de 1912, que todavía conservaba una cantidad importantísima de documentación {ar}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "The spa in wartime",
+        "ca": "El balneari durant la guerra",
+        "es": "El balneario durante la guerra"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "Resort life broke off abruptly in summer 1936, and the grand summering spaces were taken over by soldiers, refugees, hospitals, unions, political parties and war industries {ce}. The Balneari Blancafort became a hospital for rheumatic patients and convalescents, and about 600 wounded from the Battle of the Ebro were installed there, in the spa converted into a military hospital {cf}. According to the 2024 list of the war dead, 45 soldiers from outside the town died at the Military Hospital in the Balneari Blancafort {cg}. From spring 1938 a signals unit of the Republican People’s Army, based in La Garriga and Samalús, had a barracks at the Banys Martí {ch}.",
+        "ca": "La vida d’estiueig es va trencar en sec l’estiu de 1936, i els grans espais de l’estiueig van ser ocupats per soldats, refugiats, hospitals, sindicats, partits polítics i indústries de guerra {ce}. El Balneari Blancafort es va convertir en hospital per a reumàtics i convalescents, i uns 600 ferits de la batalla de l’Ebre hi van ser instal·lats, en el balneari reconvertit en hospital militar {cf}. Segons la llista del 2024 de morts de la guerra, 45 soldats forasters van morir a l’Hospital Militar del Balneari Blancafort {cg}. Des de la primavera del 1938, una unitat de transmissions de l’Exèrcit Popular de la República, establerta a la Garriga i a Samalús, tenia una caserna als Banys Martí {ch}.",
+        "es": "La vida de veraneo se interrumpió en seco en el verano de 1936, y los grandes espacios del veraneo fueron ocupados por soldados, refugiados, hospitales, sindicatos, partidos políticos e industrias de guerra {ce}. El Balneari Blancafort se convirtió en hospital para reumáticos y de convalecencia, y unos 600 heridos de la batalla del Ebro se instalaron allí, en el balneario reconvertido en hospital militar {cf}. Según la lista de 2024 de los muertos de la guerra, 45 soldados forasteros murieron en el Hospital Militar del Balneari Blancafort {cg}. Desde la primavera de 1938, una unidad de transmisiones del Ejército Popular de la República, establecida en La Garriga y Samalús, tenía un cuartel en los Banys Martí {ch}."
+      }
+    },
+    {
+      "type": "h3",
+      "label": true,
+      "text": {
+        "en": "Protection",
+        "ca": "Protecció",
+        "es": "La protección"
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "In 1977 the COAC heritage commission sought protection for the Balneari Blancafort, because its zoning and an imminent sale threatened its existence {as}. It is now protected as a Bé Cultural d’Interès Local, approved on 19 July 2007 and published on 18 January 2008 {at}.",
+        "ca": "El 1977 la comissió de patrimoni del COAC va demanar la protecció del Balneari Blancafort, perquè la qualificació urbanística i una venda imminent n’amenaçaven l’existència {as}. Actualment està protegit com a Bé Cultural d’Interès Local, aprovat el 19 de juliol de 2007 i publicat el 18 de gener de 2008 {at}.",
+        "es": "En 1977 la comisión de patrimonio del COAC pidió la protección del Balneari Blancafort, porque su calificación urbanística y una venta inminente amenazaban su existencia {as}. Hoy está protegido como Bé Cultural d’Interès Local, aprobado el 19 de julio de 2007 y publicado el 18 de enero de 2008 {at}."
+      }
+    }
+  ]
+}

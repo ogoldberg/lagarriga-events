@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs ingest/*.test.mjs",
     "history": "node scripts/build-history.mjs",
+    "history:draft": "node scripts/build-history.mjs --draft",
+    "history:preview": "npm run history:draft && node scripts/serve-history.mjs /tmp/history-draft",
     "build": "mkdir -p dist && cp -R public/. dist && echo 'export {initBotId} from \"botid/client/core\"' | esbuild --bundle --platform=browser --format=esm --outfile=dist/botid-client.js"
   },
   "dependencies": {
