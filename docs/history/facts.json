@@ -8038,6 +8038,16 @@
     "verifierNote": "Independently rechecked 14 December 2026, §3.10, PDF p. 24, paragraph below the operating results."
   },
   {
+    "id": "F-valley-caldes-opened-june-2021",
+    "chapter": "valley",
+    "claim": "In 2021 the baths could not open to the public until June.",
+    "source": "spring-caldes-accounts",
+    "passage": "el servei públic de banys termals no s’ha pogut obrir al públic fins el juny de 2021",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked 17 December 2026 against §3.10, PDF p. 24, paragraph beginning “Atès a les restriccions vigents”, for the PR #44 round-3 review. Narrower than F-valley-caldes-closed-2021, whose March 2020 closure the page does not state."
+  },
+  {
     "id": "F-valley-caldes-council-costs",
     "chapter": "valley",
     "claim": "The council's costs for the baths were not provided for 2021; the operator considered them not significantly different from 2020, when the council paid €8,125.04 for electricity and cleaning.",
