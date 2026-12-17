@@ -152,13 +152,13 @@
       {
         "type": "p",
         "text": {
-          "en": "Spain’s 1879 water law let the mayor suspend work on an artesian well that threatened water already used for a public service or under an established private right.{at} Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request. For a private right, the people affected had to complain.{at} The law applied the same distance rules to mineral and medicinal water.{bl}"
+          "en": "Spain’s 1879 water law let the mayor suspend work on an artesian well, adit or gallery that threatened water already used for a public service or under an established private right.{at} Where a public service was at stake the mayor could act on the mayor’s own initiative or at the council’s request; otherwise those affected had to complain.{at} The law applied the same distance rules to mineral and medicinal water.{bl}"
         }
       },
       {
         "type": "p",
         "text": {
-          "en": "In 1891 a mining engineer reported that a well could yield 2,765 litres a day without affecting the springs already declared of public utility.{bm} The owners of spas already declared of public utility kept the right to claim compensation if a larger draw harmed them.{bm}"
+          "en": "In 1891 a royal order declared the water of Tomás Nualart’s well of public utility and let the spa there open to the public, provided that no more than 2,765 litres were drawn in any 24 hours.{bm} The owners of the spas already declared of public utility in La Garriga kept the right to claim compensation if a larger draw harmed them.{bm}"
         }
       },
       {
@@ -207,7 +207,7 @@
       {
         "type": "p",
         "text": {
-          "en": "Catalonia’s water law leaves mineral and thermal water to its own legislation, except for the law’s tax rules.{bq} The cànon de l’aigua is a tax on water use and pollution.{br} It also applies to water people draw from their own sources, such as wells.{br}"
+          "en": "Catalonia’s water law leaves mineral and thermal water to its own legislation, except for the tax rules in the law’s title VI.{bq} That title creates the cànon de l’aigua, a tax on water use and pollution.{bq}{br} The cànon also applies to water people draw from their own sources, such as wells.{br}"
         }
       },
       {
@@ -261,7 +261,7 @@
       {
         "type": "p",
         "text": {
-          "en": "Walk into the old thermal washhouse in Caldes de Montbui and you can take a bath.{b} At El Safareig general entry costs €8 and reduced entry €5.25.{bu} The price list has no separate rate for residents of Caldes.{bu}"
+          "en": "Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath.{b} General entry costs €8, or €5.25 at the reduced rate.{bu} The price list has no lower rate for residents of Caldes.{bu}"
         }
       },
       {
@@ -273,7 +273,7 @@
       {
         "type": "p",
         "text": {
-          "en": "What did it cost to keep the doors open? The operating accounts, which include indirect costs, show losses in 2018 and 2019.{e} The baths closed in March 2020 because of COVID and reopened in June 2021.{e} That year the baths took in €40,050.11 and lost €32,666.97.{e} The auditors put the loss at €40,792.01 after allowing for the council’s expenses.{e} They used the previous year’s €8,125.04 because they lacked the figure for 2021.{e}"
+          "en": "From 2018, when the accounts began to include indirect costs, the baths ran at a loss. The auditors’ table shows operating losses of €18,118 in 2018 and €23,378 in 2019.{e} In 2021, when the baths could not open until June, they took in €40,050 and made an operating loss of €32,667.{e} Adding about €8,125 of electricity and cleaning paid by the council, estimated from the 2020 figure, the auditors put the loss at €40,792.{e}"
         }
       },
       {
@@ -477,10 +477,11 @@
         "facts": [
           "F-valley-caldes-cost",
           "F-valley-caldes-2021-result",
-          "F-valley-caldes-closed-2021"
+          "F-valley-caldes-closed-2021",
+          "F-valley-caldes-council-costs"
         ],
         "locator": {
-          "en": "§3.10, PDF pp. 23–24 (printed pp. 21–22), 2021 adjustment and historical operating results"
+          "en": "Section 3.10, PDF pp. 23–24, table comparing 2021 and 2020 and table of results since 2015"
         }
       },
       "f": {
@@ -842,10 +843,11 @@
       "bq": {
         "source": "trlac-2003",
         "facts": [
-          "F-valley-trlac-exclusion"
+          "F-valley-trlac-exclusion",
+          "F-valley-trlac-canon"
         ],
         "locator": {
-          "en": "Article 1.2"
+          "en": "Articles 1.2 and 62.1"
         }
       },
       "br": {

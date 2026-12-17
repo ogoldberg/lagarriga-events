@@ -149,6 +149,23 @@ function claimInputs({ content, facts = content.facts }) {
       }
     }
   }
+  // Shared navigation: every part, companion and the sources page links home with the overview
+  // title, and each part in the sequence links to its neighbours by their titles. The full site
+  // uses every part; a draft uses only the parts progress.json selects, so its neighbours differ.
+  for (const page of [...content.parts.map(({ id }) => id), "sources"]) {
+    field(`history/${page} home title`, content.overview.title);
+  }
+  const sequences = [["", content.parts]];
+  const draft = content.progress?.parts;
+  if (Array.isArray(draft)) sequences.push(["draft ", content.parts.filter(({ id }) => draft.includes(id))]);
+  for (const [prefix, parts] of sequences) {
+    const sequence = parts.filter((part) => !part.companionTo);
+    sequence.forEach((part, index) => {
+      for (const [rel, other] of [["prev", sequence[index - 1]], ["next", sequence[index + 1]]]) {
+        field(`history/${part.id} ${prefix}${rel} title`, other ? [other.id, other.title] : null);
+      }
+    });
+  }
   for (const chapter of content.chapters) {
     const page = `history/${owners.get(chapter.id)}`;
     // A reorder within a part changes the rendered page without changing any text.
@@ -196,6 +213,7 @@ function atCommit(root, commit) {
     parts: read(`${dir}/parts.json`), overview: read(`${dir}/overview.json`),
     chapters: paths.filter((path) => path.startsWith(`${dir}/chapters/`) && /\/\d\d-[a-z0-9-]+\.json$/.test(path)).map(read),
     sources, images,
+    progress: paths.includes(`${dir}/progress.json`) ? read(`${dir}/progress.json`) : undefined,
     facts: new Map(read("docs/history/facts.json").map((row) => [row.id, row])),
   } };
 }
@@ -203,7 +221,11 @@ function atCommit(root, commit) {
 const root = fileURLToPath(new URL("../", import.meta.url));
 export const OUTPUT_FILES = [
   "history/lib/", "history/page.css", "history/head.js", "history/redirect.js",
-  "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/pou-calent.svg",
+  "history/narrative-page.js", "scripts/build-history.mjs", "public/history/img/",
+  // The draft selection decides which pages, links and companions are rendered.
+  "history/narrative/progress.json",
+  // Old note anchors become redirects on the welcome page.
+  "history/narrative/v1-note-anchors.json",
 ];
 
 export const REQUIRED_REPORTS = ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]
