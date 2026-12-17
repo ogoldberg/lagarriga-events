@@ -129,17 +129,6 @@
         "es": "texto del artículo"
       }
     },
-    "l": {
-      "source": "g1-doma2008",
-      "facts": [
-        "F-valley-spring-60-doma"
-      ],
-      "locator": {
-        "en": "PDF p. 4",
-        "ca": "PDF p. 4",
-        "es": "PDF p. 4"
-      }
-    },
     "m": {
       "source": "g1-geot1988",
       "facts": [
@@ -377,7 +366,8 @@
       "source": "spring-access",
       "facts": [
         "F-valley-access-passage",
-        "F-valley-access-move"
+        "F-valley-access-move",
+        "F-valley-pou-lintel"
       ],
       "locator": {
         "en": "Last two paragraphs"
@@ -397,10 +387,75 @@
       "facts": [
         "F-valley-more-wells",
         "F-valley-water-heating",
-        "F-valley-warm-water"
+        "F-valley-warm-water",
+        "F-valley-wells-blancafort"
       ],
       "locator": {
         "en": "Closing exchange on wells and heating"
+      }
+    },
+    "am": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-valley-santa-isabel-closed-1903"
+      ],
+      "locator": {
+        "en": "Vol. III, council decision of 24 May 1903"
+      }
+    },
+    "an": {
+      "source": "visit-pou-calent",
+      "facts": [
+        "F-valley-pou-depth"
+      ],
+      "locator": {
+        "en": "Main text of the page"
+      }
+    },
+    "ao": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-valley-pou-arms-1872"
+      ],
+      "locator": {
+        "en": "Vol. III, account of the 1872 decision on the Pou Calent"
+      }
+    },
+    "ap": {
+      "source": "g2-mauri1954",
+      "facts": [
+        "F-valley-pou-limit-lifted",
+        "F-valley-pou-revoked-limit"
+      ],
+      "locator": {
+        "en": "Vol. III, p. 324 (PDF p. 67), judgment read on 13 September 1891"
+      }
+    },
+    "aq": {
+      "source": "water-pou-reopening",
+      "facts": [
+        "F-valley-pou-temperature"
+      ],
+      "locator": {
+        "en": "9 June 2026, lead and paragraphs 1–4"
+      }
+    },
+    "ar": {
+      "source": "mitjanas-2023",
+      "facts": [
+        "F-valley-two-systems"
+      ],
+      "locator": {
+        "en": "Abstract"
+      }
+    },
+    "as": {
+      "source": "g1-riu2006",
+      "facts": [
+        "F-valley-otter-return"
+      ],
+      "locator": {
+        "en": "Section on the otter"
       }
     }
   },
@@ -408,9 +463,9 @@
     {
       "type": "p",
       "text": {
-        "en": "Start at the placeta de Santa Isabel. This is the one place in La Garriga where hot spring water comes to the surface of its own accord.{j} A well draws the water from a small area here.{j}",
-        "ca": "Només una font termal brolla de manera natural a la superfície, a la placeta de Santa Isabel; les aigües s’extreuen per mitjà d’un pou en una àrea limitada {j}. Els documents en donen la temperatura en termes lleugerament diferents. La Gran Enciclopèdia Catalana diu que l’aigua surt a més de 60 °C {k}, l’informe arqueològic del 2008 sobre la Doma dona 60 °C {l}, i un estudi geològic del 1988 parla de temperatures de sortida d’uns 60 °C {m}. L’enciclopèdia classifica l’aigua com a oligometàl·lica, hipertermal i radioactiva {n}.",
-        "es": "Solo una fuente termal brota de forma natural en la superficie, en la placeta de Santa Isabel; las aguas se extraen mediante un pozo en una zona limitada {j}. Las obras consultadas dan su temperatura en términos ligeramente distintos. La Gran Enciclopèdia Catalana dice que el agua sale a más de 60 °C {k}, el informe arqueológico de 2008 sobre la Doma da 60 °C {l} y un estudio geológico de 1988 habla de temperaturas de salida de unos 60 °C {m}. La enciclopedia clasifica el agua como oligometálica, hipertermal y radiactiva {n}."
+        "en": "Start at the placeta de Santa Isabel. The *Gran Enciclopèdia Catalana* describes it as the one place in La Garriga where a spring rises of its own accord, its water drawn by a well from a small area.{j} In 1903 the council authorised Ginés Mallol to close the square’s public well because of its poor condition.{am} From there, walk to the Pou Calent, a separate public well. Its water is now pumped from 65 metres down.{an}",
+        "ca": "Només una font termal brolla de manera natural a la superfície, a la placeta de Santa Isabel; les aigües s’extreuen per mitjà d’un pou en una àrea limitada {j}. Els documents en donen la temperatura en termes lleugerament diferents. La Gran Enciclopèdia Catalana diu que l’aigua surt a més de 60 °C {k}, i un estudi geològic del 1988 parla de temperatures de sortida d’uns 60 °C {m}. L’enciclopèdia classifica l’aigua com a oligometàl·lica, hipertermal i radioactiva {n}.",
+        "es": "Solo una fuente termal brota de forma natural en la superficie, en la placeta de Santa Isabel; las aguas se extraen mediante un pozo en una zona limitada {j}. Las obras consultadas dan su temperatura en términos ligeramente distintos. La Gran Enciclopèdia Catalana dice que el agua sale a más de 60 °C {k} y un estudio geológico de 1988 habla de temperaturas de salida de unos 60 °C {m}. La enciclopedia clasifica el agua como oligometálica, hipertermal y radiactiva {n}."
       }
     },
     {
@@ -425,7 +480,7 @@
     {
       "type": "p",
       "text": {
-        "en": "Look for the coat of arms on the public fountain of the Pou Calent. It’s the oldest known representation of La Garriga’s arms.{w} When the town put together its heritage leaflet, the public baths next door were still a recent memory.{x} The leaflet also tells us about hot spring water delivered to people’s homes for the washing.{x}",
+        "en": "Look for the coat of arms on the public fountain of the Pou Calent. The town’s heritage leaflet calls it the oldest known representation of La Garriga’s arms.{w} When the town put together that leaflet, the public baths next door were still a recent memory.{x} The leaflet also tells us about hot spring water delivered to people’s homes for the washing.{x}",
         "ca": "L’accés públic a l’aigua termal va ser sovint disputat per interessos econòmics privats que la volien per a ells, i el 1891 els tribunals van declarar legal l’ús comunal de l’aigua {v}. La font pública del Pou Calent té la representació més antiga de l’escut de la Garriga {w}. Segons el fullet, fins no fa gaires anys hi havia uns banys públics al costat del Pou Calent, i fins i tot es portava aigua termal a les cases per fer la bugada {x}.",
         "es": "El acceso público al agua termal fue a menudo disputado por intereses económicos privados que la querían para sí, y en 1891 los tribunales declararon lícito el uso comunal del agua {v}. La fuente pública del Pou Calent lleva la representación más antigua del escudo de La Garriga {w}. Según el folleto, hasta hace no muchos años había baños públicos junto al Pou Calent, e incluso se llevaba agua termal a las casas para hacer la colada {x}."
       }
@@ -433,25 +488,25 @@
     {
       "type": "p",
       "text": {
-        "en": "The well stood on private ground, and people reached it through a small passage.{ah} The owner asked to move the well to the street so the passage could be closed.{ah} The council agreed.{ah} The well by the street was built in 1872.{ah}"
+        "en": "The well stood on private ground, and people reached it through a small passage.{ah} The owner asked to move the well to the street so the passage could be closed.{ah} The council agreed, on condition that the town’s arms were carved in the stone above the new well.{ao} The well by the street was built in 1872, but it carries the date 1863, when its public use was confirmed.{ah}"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v}"
+        "en": "The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment itself revoked a royal order only as to its limit on the size of the vessels used at the well.{ap}"
       }
     },
     {
       "type": "narration",
       "text": {
-        "en": "What if you had a well of your own?"
+        "en": "What happened to the hot water in people’s homes?"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The *Gran Enciclopèdia Catalana* says that every house around the spring has naturally hot water and some households use it to heat their homes in winter.{t}",
+        "en": "In its article on La Garriga, the *Gran Enciclopèdia Catalana* says that every house in the sector around the spring has naturally hot water, and that some use it to heat their homes in winter.{t}",
         "ca": "Sobre l’aigua calenta a les cases, els dos documents no coincideixen. L’enciclopèdia diu que totes les cases de la zona de la font tenen aigua calenta natural, i que fins i tot algunes la fan servir per escalfar la casa a l’hivern {t}. El fullet diu que la majoria de cases del centre de la vila que antigament tenien aigua calenta gratuïta han perdut aquest privilegi a mesura que ha augmentat l’explotació de l’aigua termal {u}.",
         "es": "Sobre el agua caliente en las casas, las dos obras discrepan. La enciclopedia dice que todas las casas de la zona de la fuente tienen agua caliente natural, y que algunas incluso la usan para calentar sus viviendas en invierno {t}. El folleto dice que la mayoría de las casas del centro que antes tenían agua caliente gratuita han perdido ese privilegio a medida que ha aumentado la explotación del agua termal {u}."
       }
@@ -459,13 +514,13 @@
     {
       "type": "p",
       "text": {
-        "en": "The town’s leaflet says that as the use of thermal water grew, most houses in the centre that had once had hot water for free lost that privilege.{u} The Pou Calent display says that in recent decades most homes with thermal wells lost their hot water because large projects drew too much of it.{ak}"
+        "en": "The town’s leaflet says that as exploitation of the thermal water increased, most houses in the centre that had once had hot water for free lost that privilege.{u} The Pou Calent display says that in recent decades most homes with thermal wells lost their hot water because large projects drew too much of it.{ak}"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little water still came through, that resident recalled, but it was only lukewarm.{al}"
+        "en": "In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little water still came through, that resident recalled, but it was only lukewarm.{al} Asked about the loss of the water, one of them named the Blancafort and the Termes spas, the Blancafort above all.{al}"
       }
     },
     {
@@ -480,13 +535,13 @@
     {
       "type": "p",
       "text": {
-        "en": "How hot is the water when it comes out? The *Gran Enciclopèdia Catalana* says more than 60 °C.{k} The 2008 archaeological report on la Doma gives the temperature at the placeta as 60 °C.{l} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n}"
+        "en": "How hot is the water? The *Gran Enciclopèdia Catalana* gives more than 60 °C at the spring.{k} At the Pou Calent it comes out cooler. According to the town’s tourism site, it is drawn at about 59 °C and reaches the surface below 50 °C.{an} After the pump was replaced in 2026, the council said the water could reach 57 °C at the spout.{aq} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n}"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "To follow the water any further back, we have to leave the square. A geological study in 1988 traced its most likely route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.{o}",
+        "en": "To follow the water any further back, we have to leave the square. A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.{o}",
         "ca": "L’estudi del 1988 va concloure que l’aigua molt probablement es recarrega al massís del Montseny, circula per roques paleozoiques i puja pel pla de la falla del Vallès {o}. Per arribar tan calenta a la superfície, segons l’estudi, l’aigua només es pot barrejar lleugerament amb aigua freda durant la pujada {m}. L’estudi va considerar poc probable que la fricció a la falla o una intrusió magmàtica fossin les causes de l’anomalia geotèrmica {p}. Com que les fonts brollen en granit amb la mateixa temperatura i composició, també s’ha suggerit que aquestes aigües comparteixen un origen comú amb les de Caldes de Montbui i Caldes d’Estrac {q}.",
         "es": "El estudio de 1988 concluyó que el agua se recarga muy probablemente en el macizo del Montseny, circula por roca paleozoica y asciende por el plano de la falla del Vallès {o}. Para llegar a la superficie tan caliente, según constató, el agua solo puede mezclarse ligeramente con agua fría en su ascenso {m}. El estudio consideró poco probables como causas de la anomalía geotérmica la fricción en la falla y la intrusión magmática {p}. Como los manantiales surgen en granito con la misma temperatura y composición, también se ha sugerido que estas aguas comparten un origen común con las de Caldes de Montbui y Caldes d'Estrac {q}."
       }
@@ -494,13 +549,13 @@
     {
       "type": "p",
       "text": {
-        "en": "For the water to reach the surface at about 60 °C, the study found, very little cold water could mix with it on the way up.{m} It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat.{p}"
+        "en": "For the water to reach the surface at about 60 °C, the study found, only a relatively small amount of cold water could mix with it on the way up.{m} It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat.{p}"
       }
     },
     {
       "type": "p",
       "text": {
-        "en": "The *Gran Enciclopèdia Catalana* mentions the possibility that the water here and the waters of Caldes de Montbui and Caldes d’Estrac all have the same origin.{q} The clue, according to the encyclopaedia, is that all three rise in granite at the same temperature and with the same composition.{q}"
+        "en": "The *Gran Enciclopèdia Catalana* notes that the town’s springs rise in granite at the same temperature and with the same composition, and that this led one author to suggest a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study treats La Garriga and Caldes de Montbui as two established geothermal systems on the same fault.{ar}"
       }
     },
     {
@@ -555,7 +610,7 @@
     {
       "type": "p",
       "text": {
-        "en": "La Garriga gets about 600 mm of rain a year.{g} Heavy downpours in spring and autumn bring floods.{h} Across the river basins of the Vallès, the floods of 1962 killed about 700 people.{i} For La Garriga itself, a local study singled out the flood of autumn 1994 as the worst in recent years at the time of writing.{h}",
+        "en": "La Garriga gets about 600 mm of rain a year.{g} Heavy downpours in spring and autumn swell the river and sometimes cause floods.{h} According to a local study, the floods of 1962 killed about 700 people across the river basins of the Vallès.{i} For La Garriga itself, the same study singled out the flood of autumn 1994 as the worst in recent years at the time of writing.{h}",
         "ca": "La pluviometria anual a la Garriga és d’uns 600 mm {g}. Els forts xàfecs de tardor i primavera provoquen riuades, i la pitjor riuada a la Garriga dels darrers anys va ser la de la tardor del 1994 {h}. Les riuades del 1962 a les conques fluvials del Vallès van causar unes 700 morts {i}.",
         "es": "La pluviosidad anual en La Garriga ronda los 600 mm {g}. Los fuertes aguaceros de otoño y primavera provocan riadas, y la peor riada de los últimos años en La Garriga llegó en otoño de 1994 {h}. Las riadas de 1962 en las cuencas fluviales del Vallès causaron unas 700 muertes {i}."
       }
@@ -606,6 +661,12 @@
         "en": "The Consorci per a la Defensa del Besòs was set up in 1988.{ae} By 1998 the water in the Congost was considerably cleaner.{af} In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network.{ag}",
         "ca": "El Consorci per a la Defensa del Besòs es va crear el 1988 {ae}. El 1998 la qualitat de l’aigua del Congost era considerablement millor {af}. El setembre del 2006 es va proposar part de la conca, inclòs el Congost, com a Lloc d’Importància Comunitària, cosa que la incorporaria a la xarxa europea Natura 2000 {ag}.",
         "es": "El Consorci per a la Defensa del Besòs se creó en 1988 {ae}. En 1998 la calidad del agua del Congost era considerablemente mejor {af}. En septiembre de 2006 una parte de la cuenca, incluido el Congost, se propuso como Lugar de Importancia Comunitaria, lo que la incorporaría a la red europea Natura 2000 {ag}."
+      }
+    },
+    {
+      "type": "p",
+      "text": {
+        "en": "The otter came back. In January 2005, ten of its droppings were found in the stretch of river studied, more than forty years after it had disappeared.{as}"
       }
     },
     {
