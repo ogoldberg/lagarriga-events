@@ -2218,5 +2218,535 @@
     "issuedAt": "2026-12-16T05:14:52.250Z",
     "eventId": "l3od8bie2lte6eoafm1055p7c8",
     "createdAt": "2026-12-16T05:27:49.306Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2026-12-16-34732763|5ade5b65cae5e329c20d7371a27eb3331bef94f2433b66b7ceb8c43ab8f3e530": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2026-12-16-34732763",
+    "fingerprint": "5ade5b65cae5e329c20d7371a27eb3331bef94f2433b66b7ceb8c43ab8f3e530",
+    "summary": "Santa Llúcia Charity Fair | Fira solidària de Santa Llúcia | Feria solidaria de Santa Lucía",
+    "startTime": "2026-12-16",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21509-fira-solidaria-de-santa-llucia.html",
+    "issuedAt": "2026-12-17T05:18:08.639Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2026-12-19-eb518a4c|854f1cddbffa9d00660c9334e348bb6251cac4459eda92f4c4d5b79efc88e788": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2026-12-19-eb518a4c",
+    "fingerprint": "854f1cddbffa9d00660c9334e348bb6251cac4459eda92f4c4d5b79efc88e788",
+    "summary": "Unveiling of the Pilarín Bayés mural | Inauguració del mural de Pilarín Bayés | Inauguración del mural de Pilarín Bayés",
+    "startTime": "2026-12-19T12:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-del-mural-de-pilarin-bayes.html",
+    "issuedAt": "2026-12-17T05:18:08.643Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2026-12-28-e0f75ff5|0874c54b61143752b3cb99e5e4406d2b1e4e4ae374f7184a3cf8180ae92f2e02": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2026-12-28-e0f75ff5",
+    "fingerprint": "0874c54b61143752b3cb99e5e4406d2b1e4e4ae374f7184a3cf8180ae92f2e02",
+    "summary": "Royal Page in the Can Noguera neighbourhood | Patge reial al barri de Can Noguera | Paje real en el barrio de Can Noguera",
+    "startTime": "2026-12-28T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-can-noguera.html",
+    "issuedAt": "2026-12-17T05:18:08.645Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2026-12-29-5a43b9d2|68bce9f56d402e6939c9b6dc4c818594a2be8c28f937ba6577f3f6a8c9a275d0": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2026-12-29-5a43b9d2",
+    "fingerprint": "68bce9f56d402e6939c9b6dc4c818594a2be8c28f937ba6577f3f6a8c9a275d0",
+    "summary": "Royal Page in the Barri de Dalt neighbourhood | Patge reial al barri de Dalt | Paje real en el barrio de Dalt",
+    "startTime": "2026-12-29T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-dalt.html",
+    "issuedAt": "2026-12-17T05:18:08.646Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2026-12-29-6d8bd641|499d5c012483ecd39f085afb6730bcc96212f00081c47de1b7e089161d739320": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2026-12-29-6d8bd641",
+    "fingerprint": "499d5c012483ecd39f085afb6730bcc96212f00081c47de1b7e089161d739320",
+    "summary": "Royal Page in the Montserrat neighbourhood | Patge reial al barri de Montserrat | Paje real en el barrio de Montserrat",
+    "startTime": "2026-12-29T10:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-montserrat.html",
+    "issuedAt": "2026-12-17T05:18:08.647Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2026-12-29-a00d67e2|fdccd1f32aa94dc8f797c730b3313d5eb4f8d23002f55ff37d10aa3eb94f2077": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2026-12-29-a00d67e2",
+    "fingerprint": "fdccd1f32aa94dc8f797c730b3313d5eb4f8d23002f55ff37d10aa3eb94f2077",
+    "summary": "Christmas Park | Parc de Nadal | Parque de Navidad",
+    "startTime": "2026-12-29",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/11500-parc-de-nadal.html",
+    "issuedAt": "2026-12-17T05:18:08.648Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-08-dc1f0fa1|ee4aec912bb52ab0e47345f6707a210bed62414f58bbd45007b1a95feb0d9150": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-08-dc1f0fa1",
+    "fingerprint": "ee4aec912bb52ab0e47345f6707a210bed62414f58bbd45007b1a95feb0d9150",
+    "summary": "ImaginaMons: \"Ottolina i la gata groga\" children's reading club | ImaginaMons - \"Ottolina i la gata groga\", club de lectura infantil | ImaginaMons: \"Ottolina i la gata groga\", club de lectura infantil",
+    "startTime": "2027-01-08T18:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/imaginamons-ottolina-i-la-gata-groga.html",
+    "issuedAt": "2026-12-17T05:18:08.650Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-09-08525249|cce575266573ab96e19485b5154e7ab4406a818ba9bcd2af4a98c25c1afafd5a": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-09-08525249",
+    "fingerprint": "cce575266573ab96e19485b5154e7ab4406a818ba9bcd2af4a98c25c1afafd5a",
+    "summary": "Hora menuda (little ones' hour) | Hora menuda | Hora menuda",
+    "startTime": "2027-01-09T10:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23716-hora-menuda.html",
+    "issuedAt": "2026-12-17T05:18:08.652Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-09-3bf2dbd0|3bdc605856c2b538f3d24b8f17336aa8a8ab432896af169015883729a73586ba": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-09-3bf2dbd0",
+    "fingerprint": "3bdc605856c2b538f3d24b8f17336aa8a8ab432896af169015883729a73586ba",
+    "summary": "Mon Petit Cirque — family circus show | Mon Petit Cirque — espectacle familiar de circ | Mon Petit Cirque — espectáculo familiar de circo",
+    "startTime": "2027-01-09T18:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23500-espectacle-familiar.html",
+    "issuedAt": "2026-12-17T05:18:08.653Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-09-94fddfb3|e723816f2cac198dcb5afc9d55d8bb607a72116053b137ba0ea7c786c2406789": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-09-94fddfb3",
+    "fingerprint": "e723816f2cac198dcb5afc9d55d8bb607a72116053b137ba0ea7c786c2406789",
+    "summary": "Morning Sun | Morning Sun | Morning Sun",
+    "startTime": "2027-01-09T20:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112500007",
+    "issuedAt": "2026-12-17T05:18:08.654Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-09-aa10fbb6|3ccb10b25cb72f612cd6fdcdb667b57795a3a5f2ba741fd2d5ab5888fdad594c": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-09-aa10fbb6",
+    "fingerprint": "3ccb10b25cb72f612cd6fdcdb667b57795a3a5f2ba741fd2d5ab5888fdad594c",
+    "summary": "Three Kings basket raffle | Sorteig de la panera de Reis | Sorteo de la cesta de Reyes",
+    "startTime": "2027-01-09T12:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23702-sorteig-panera-de-reis.html",
+    "issuedAt": "2026-12-17T05:18:08.654Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-10-403ac691|b6e085d9d91a736f52e235592aec6946b17d5d7f301a347b2e830e2ea03dddf5": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-10-403ac691",
+    "fingerprint": "b6e085d9d91a736f52e235592aec6946b17d5d7f301a347b2e830e2ea03dddf5",
+    "summary": "Gong bath | Bany de gong | Baño de gong",
+    "startTime": "2027-01-10T11:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23754-bany-de-gong.html",
+    "issuedAt": "2026-12-17T05:18:08.655Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-10-b78695ba|3f4bc674a187bd5d359c51d2528a680ad3e5c171566b4796ce4ee8b21926c95d": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-10-b78695ba",
+    "fingerprint": "3f4bc674a187bd5d359c51d2528a680ad3e5c171566b4796ce4ee8b21926c95d",
+    "summary": "Closing event of the Vilamajor Nativity Scene Makers' Christmas campaign | Acte de cloenda de la Campanya de Nadal dels Pessebristes de Vilamajor | Acto de clausura de la Campaña de Navidad de los Pesebristas de Vilamajor",
+    "startTime": "2027-01-10T11:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/acte-de-cloenda-de-la-campanya-de-nadal-dels-pessebristes-de-vilamajor.html",
+    "issuedAt": "2026-12-17T05:18:08.656Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-10-e49cc1f3|7e7f1be0cd852be9006337c5d6c746281ff2c5450c3e7bcc18d5d0e02c089d56": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-10-e49cc1f3",
+    "fingerprint": "7e7f1be0cd852be9006337c5d6c746281ff2c5450c3e7bcc18d5d0e02c089d56",
+    "summary": "Tumbalafusta | Tumbalafusta | Tumbalafusta",
+    "startTime": "2027-01-10T18:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112500037",
+    "issuedAt": "2026-12-17T05:18:08.656Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-11-247644db|1de5cdbbc4a57923073b3fd8d2725143d186f3940c7920e0a33abbb1fc8b83d7": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-11-247644db",
+    "fingerprint": "1de5cdbbc4a57923073b3fd8d2725143d186f3940c7920e0a33abbb1fc8b83d7",
+    "summary": "Active Pregnancy programme | Programa Embaràs actiu | Programa Embarazo activo",
+    "startTime": "2027-01-11T15:30:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/programa-embaras-actiu-.html",
+    "issuedAt": "2026-12-17T05:18:08.657Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-11-5d6e391f|e87a993fa745b04177ff0cb0bafc6c6ffebc25472bfd28cbd53b8c31544851a0": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-11-5d6e391f",
+    "fingerprint": "e87a993fa745b04177ff0cb0bafc6c6ffebc25472bfd28cbd53b8c31544851a0",
+    "summary": "Arnella's Songs series | Cicle les Cançons de l'Arnella | Ciclo las Canciones de l'Arnella",
+    "startTime": "2027-01-11T19:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23717-cicle-les-cancons-de-larnella.html",
+    "issuedAt": "2026-12-17T05:18:08.658Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-12-25c4bd8d|b27aaad1e7e2787cf259ea62eb560ce4b8d87bd82c71dfafa88ed33793ce3886": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-12-25c4bd8d",
+    "fingerprint": "b27aaad1e7e2787cf259ea62eb560ce4b8d87bd82c71dfafa88ed33793ce3886",
+    "summary": "SAV Book Club: \"Naturalistes morts\" with Anna Aguilar-Amat | Club de lectura SAV: \"Naturalistes morts\" amb Anna Aguilar-Amat | Club de lectura SAV: \"Naturalistes morts\" con Anna Aguilar-Amat",
+    "startTime": "2027-01-12T19:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/club-de-lectura-sav-naturalistes-morts-amb-anna-aguilar-amat.html",
+    "issuedAt": "2026-12-17T05:18:08.658Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-12-3a03a778|c5892169516bcd6421ece88e785129dde3b21d6353e250667d196f612180b563": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-12-3a03a778",
+    "fingerprint": "c5892169516bcd6421ece88e785129dde3b21d6353e250667d196f612180b563",
+    "summary": "Come and sing with Sí, Senyor! | Vine a cantar amb Sí, Senyor! | ¡Ven a cantar con Sí, Senyor!",
+    "startTime": "2027-01-12T20:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23718-vine-a-cantar-amb-si-senyor.html",
+    "issuedAt": "2026-12-17T05:18:08.659Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-13-70ccec35|82407ea88593216fe3fe8d7b0a94f52fe4432e38b08e95bdff1eb5e86c33dff0": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-13-70ccec35",
+    "fingerprint": "82407ea88593216fe3fe8d7b0a94f52fe4432e38b08e95bdff1eb5e86c33dff0",
+    "summary": "Start of the Memory Workshop | Inici del Taller de memòria | Inicio del Taller de memoria",
+    "startTime": "2027-01-13T11:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23704-inici-del-taller-de-memoria.html",
+    "issuedAt": "2026-12-17T05:18:08.660Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-14-4b814123|89f66ec092cf6028efd93453738ac9a0c0d2a282d4d537484dd42686eb778ebe": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-14-4b814123",
+    "fingerprint": "89f66ec092cf6028efd93453738ac9a0c0d2a282d4d537484dd42686eb778ebe",
+    "summary": "Cinema: The Beloved (El ser querido) | Cinema: El ser querido | Cine: El ser querido",
+    "startTime": "2027-01-14T20:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-el-ser-querido.html",
+    "issuedAt": "2026-12-17T05:18:08.661Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-14-dfbe6f4b|f2a3ae665d67655bb8f7859c0442c3cd2f686fce03527c312d9f73bd181fcf8f": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-14-dfbe6f4b",
+    "fingerprint": "f2a3ae665d67655bb8f7859c0442c3cd2f686fce03527c312d9f73bd181fcf8f",
+    "summary": "Against the Single Story: \"Feminism, Interrupted\" by Lola Olufemi | Contra la història única: \"Feminisme interromput\" de Lola Olufemi | Contra la historia única: \"Feminismo interrumpido\" de Lola Olufemi",
+    "startTime": "2027-01-14T19:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/contra-la-historia-unica-feminisme-interromput-de-lola-olufemi.html",
+    "issuedAt": "2026-12-17T05:18:08.662Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-15-81036659|89e428ec48a503436b4eba22c2f9e27955ff8009f267b3f30cbcd593d32da298": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-15-81036659",
+    "fingerprint": "89e428ec48a503436b4eba22c2f9e27955ff8009f267b3f30cbcd593d32da298",
+    "summary": "Vilamajor Film Club: \"Frontera\" | Cinefòrum Vilamajor: \"Frontera\" | Cineforum Vilamajor: \"Frontera\"",
+    "startTime": "2027-01-15T19:30:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/cineforum-vilamajor-frontera.html",
+    "issuedAt": "2026-12-17T05:18:08.663Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-16-36256abe|6cefab312436bc74c671948d91d17f69b7d9696b2569ffc894d008f59283b806": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-16-36256abe",
+    "fingerprint": "6cefab312436bc74c671948d91d17f69b7d9696b2569ffc894d008f59283b806",
+    "summary": "Family music and dance: Tip Tap Top by Teatre al Detall | Música i ball familiar: Tip Tap Top, de Teatre al Detall | Música y baile familiar: Tip Tap Top, de Teatre al Detall",
+    "startTime": "2027-01-16T18:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/musica-i-ball-familiar-tip-tap-top-de-teatre-al-detall.html",
+    "issuedAt": "2026-12-17T05:18:08.664Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-16-4c0b57c3|07646a392612d63f263f2fd3b8bb031c483e0c6af1bab77a08afc6047a3c6319": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-16-4c0b57c3",
+    "fingerprint": "07646a392612d63f263f2fd3b8bb031c483e0c6af1bab77a08afc6047a3c6319",
+    "summary": "Parenting Group and Play Space | Grup de criança i espai de joc | Grupo de crianza y espacio de juego",
+    "startTime": "2027-01-16T10:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23742-grup-de-crianca-i-espai-de-joc.html",
+    "issuedAt": "2026-12-17T05:18:08.664Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-16-769c95f3|a71116763048597d0733ccc447172a5b1ac0497ea5d2c8a9e8e3527b7eaee168": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-16-769c95f3",
+    "fingerprint": "a71116763048597d0733ccc447172a5b1ac0497ea5d2c8a9e8e3527b7eaee168",
+    "summary": "Family workshop: bird calls and nest boxes | Taller familiar de reclams d'aus i caixes-niu | Taller familiar de reclamos de aves y cajas nido",
+    "startTime": "2027-01-16T11:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23720-taller-familiar.html",
+    "issuedAt": "2026-12-17T05:18:08.665Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-16-b188630c|931a75e0e6da84cc9c851ba1e6a1efecb8b82f496915912b982f9232c17849b6": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-16-b188630c",
+    "fingerprint": "931a75e0e6da84cc9c851ba1e6a1efecb8b82f496915912b982f9232c17849b6",
+    "summary": "Cinema Cicle Gaudí: \"Viatge al país dels blancs\" | Cinema Cicle Gaudí: \"Viatge al país dels blancs\" | Cine Cicle Gaudí: \"Viatge al país dels blancs\"",
+    "startTime": "2027-01-16T19:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/cinema-cicle-gaudi-viatge-al-pais-dels-blancs.html",
+    "issuedAt": "2026-12-17T05:18:08.665Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-19-4bd49ab3|53b536cfe98115faaf448c7546edac9485504ab2c1b622f21b0a6b579d85ed0c": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-19-4bd49ab3",
+    "fingerprint": "53b536cfe98115faaf448c7546edac9485504ab2c1b622f21b0a6b579d85ed0c",
+    "summary": "ACTIC intermediate level course, Tuesdays | Curs ACTIC nivell mitjà, dimarts | Curso ACTIC nivel medio, martes",
+    "startTime": "2027-01-19T18:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16336-curs-actic-nivell-mitja-dimarts.html",
+    "issuedAt": "2026-12-17T05:18:08.668Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-20-bd277dba|3756f26f11a8655767230e48adbdc190d2baf15276edeb9ad98b4b875eb38db8": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-20-bd277dba",
+    "fingerprint": "3756f26f11a8655767230e48adbdc190d2baf15276edeb9ad98b4b875eb38db8",
+    "summary": "Vision Board | Vision Board | Vision Board",
+    "startTime": "2027-01-20T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/vision-board.html",
+    "issuedAt": "2026-12-17T05:18:08.669Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-21-2b7091e9|900233ded67ae97aac505a69cbae0cd1dd1befa9552f24c07998722b3bfc198d": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-21-2b7091e9",
+    "fingerprint": "900233ded67ae97aac505a69cbae0cd1dd1befa9552f24c07998722b3bfc198d",
+    "summary": "Talk: Fair local trade, the day-to-day of two local producers | Xerrada: Fem comerç local just, el dia a dia de dos productors de proximitat | Charla: Hacemos comercio local justo, el día a día de dos productores de proximidad",
+    "startTime": "2027-01-21T18:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23721-xerrada.html",
+    "issuedAt": "2026-12-17T05:18:08.669Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-21-801df0ca|7bc44d4b31db377ebc43702619f133f0f67a30c556eccf5f39e1434a0c2418d4": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-21-801df0ca",
+    "fingerprint": "7bc44d4b31db377ebc43702619f133f0f67a30c556eccf5f39e1434a0c2418d4",
+    "summary": "Talk: English conversation for adults | Talk: Conversa en anglès per a adults | Talk: Conversación en inglés para adultos",
+    "startTime": "2027-01-21T19:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21634-talk-conversa-en-angles-per-a-adults.html",
+    "issuedAt": "2026-12-17T05:18:08.670Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-21-a686813b|fea0cec38c00969e1328522335d3b6c8a2bbc44c470c578c50a6f135d6ef517b": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-21-a686813b",
+    "fingerprint": "fea0cec38c00969e1328522335d3b6c8a2bbc44c470c578c50a6f135d6ef517b",
+    "summary": "Reading club: A woman's gaze | Club de lectura: Una mirada de dona | Club de lectura: Una mirada de mujer",
+    "startTime": "2027-01-21T19:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21635-club-de-lectura-una-mirada-de-dona.html",
+    "issuedAt": "2026-12-17T05:18:08.671Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-21-c2d405bb|ce7eb718df837be7c8c295b0935352bbad5343fbb793e8f93b8fe0654ca4b63c": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-21-c2d405bb",
+    "fingerprint": "ce7eb718df837be7c8c295b0935352bbad5343fbb793e8f93b8fe0654ca4b63c",
+    "summary": "Cinema: Viaje al país de los blancos (Gaudí Cycle) | Cinema: Viaje al país de los blancos (Cicle Gaudí) | Cine: Viaje al país de los blancos (Ciclo Gaudí)",
+    "startTime": "2027-01-21T20:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/cinema-viaje-al-pais-de-los-blancos-cicle-gaudi.html",
+    "issuedAt": "2026-12-17T05:18:08.671Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-21-fd2ee161|df06321997e097c74209de5ee808243c6c2f88899c194323f445dc09a48b99df": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-21-fd2ee161",
+    "fingerprint": "df06321997e097c74209de5ee808243c6c2f88899c194323f445dc09a48b99df",
+    "summary": "Story Time: storytelling in English | Story Time: Hora del conte en anglès | Story Time: Cuentacuentos en inglés",
+    "startTime": "2027-01-21T18:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21633-story-time-hora-del-conte-en-angles.html",
+    "issuedAt": "2026-12-17T05:18:08.672Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-22-b30b4f3f|dfae3a076b7f1c2852fe64b6c792519c36ac4e06d3cfbf9ee020b9fff51af2d4": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-22-b30b4f3f",
+    "fingerprint": "dfae3a076b7f1c2852fe64b6c792519c36ac4e06d3cfbf9ee020b9fff51af2d4",
+    "summary": "Circus: El petit circ by Cia. Fadunito | Circ: El petit circ de la Cia. Fadunito | Circo: El petit circ de la Cia. Fadunito",
+    "startTime": "2027-01-22T17:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/circ-el-petit-circ-cia-fadunito.html",
+    "issuedAt": "2026-12-17T05:18:08.673Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-22-f014c94b|924fbed5765903f34a4b0e65824846228f1cbcb6aeb4fef2ce699fcef0b785f2": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-22-f014c94b",
+    "fingerprint": "924fbed5765903f34a4b0e65824846228f1cbcb6aeb4fef2ce699fcef0b785f2",
+    "summary": "Monument by Àngel Duran | Monument d'Àngel Duran | Monument de Àngel Duran",
+    "startTime": "2027-01-22T20:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112500051",
+    "issuedAt": "2026-12-17T05:18:08.673Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-23-08d6077f|140c3cc4e03ebe3d87aa32e446ec89dc07a145ecfedb5cdd4675827adec06304": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-23-08d6077f",
+    "fingerprint": "140c3cc4e03ebe3d87aa32e446ec89dc07a145ecfedb5cdd4675827adec06304",
+    "summary": "Clara Peya: Nuca | Clara Peya: Nuca | Clara Peya: Nuca",
+    "startTime": "2027-01-23T20:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112600001",
+    "issuedAt": "2026-12-17T05:18:08.674Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-23-3965349b|825b97a1248e693a620e60456af67bb0f7865ad09af90f5ac1cb019c8e92b477": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-23-3965349b",
+    "fingerprint": "825b97a1248e693a620e60456af67bb0f7865ad09af90f5ac1cb019c8e92b477",
+    "summary": "A Certain Caesar, by Marcel Tomàs and Cascai Testre | Un tal Cèsar, de Marcel Tomàs i Cascai Testre | Un tal César, de Marcel Tomàs y Cascai Testre",
+    "startTime": "2027-01-23T20:00:00",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/teatre-un-tal-cesar-de-marcel-tomas-i-cascai-testre.html",
+    "issuedAt": "2026-12-17T05:18:08.675Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-23-c03879e8|9f4a4542f02a12168de91b9a8abaec18b3d01abff8bbc2a23cc8acb456fa6d87": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-23-c03879e8",
+    "fingerprint": "9f4a4542f02a12168de91b9a8abaec18b3d01abff8bbc2a23cc8acb456fa6d87",
+    "summary": "Family cinema: Nina and the Hedgehog's Secret | Cinema familiar: Nina i el secret de l'eriçó | Cine familiar: Nina y el secreto del erizo",
+    "startTime": "2027-01-23T17:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/cinema-familiar-nina-i-el-secret-de-lerico.html",
+    "issuedAt": "2026-12-17T05:18:08.676Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-23-c3a77bd5|ec0af71430f8bc0fd92df2a8b155c2cd0d081653819ad21b879ab6e3be6fc16e": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-23-c3a77bd5",
+    "fingerprint": "ec0af71430f8bc0fd92df2a8b155c2cd0d081653819ad21b879ab6e3be6fc16e",
+    "summary": "14th Accordion Festival | 14a Festa de l'Acordió | 14.ª Fiesta del Acordeón",
+    "startTime": "2027-01-23T19:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/14a-festa-de-lacordio.html",
+    "issuedAt": "2026-12-17T05:18:08.676Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-24-161594b0|3d103deafa150df46a6b9f548e5a6566908abb09ac9bbcee5bcfb1bcebde67df": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-24-161594b0",
+    "fingerprint": "3d103deafa150df46a6b9f548e5a6566908abb09ac9bbcee5bcfb1bcebde67df",
+    "summary": "41st Granollers – La Garriga – Granollers Half Marathon | 41a Mitja Marató Granollers – La Garriga – Granollers | 41.ª Media Maratón Granollers – La Garriga – Granollers",
+    "startTime": "2027-01-24T09:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/41a-mitja-marato-granollers--la-garriga-granollers.html",
+    "issuedAt": "2026-12-17T05:18:08.677Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-24-24fe22f9|107de6849cbb40d297ecffea7a539eafcad73fd51360ebebfa812a56a44298b4": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-24-24fe22f9",
+    "fingerprint": "107de6849cbb40d297ecffea7a539eafcad73fd51360ebebfa812a56a44298b4",
+    "summary": "Sardana dancing | Ballada de sardanes | Baile de sardanas",
+    "startTime": "2027-01-24T12:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23504-ballada-de-sardanes.html",
+    "issuedAt": "2026-12-17T05:18:08.677Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-24-7173b98e|7dbed72de4b4c98f71c25d81fe7598f0b2819282220e5d908ebd35996399496c": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-24-7173b98e",
+    "fingerprint": "7dbed72de4b4c98f71c25d81fe7598f0b2819282220e5d908ebd35996399496c",
+    "summary": "Theatre and music: Tumbalafusta | Teatre i música: Tumbalafusta | Teatro y música: Tumbalafusta",
+    "startTime": "2027-01-24T17:30:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/teatre-i-musica-tumbalafusta.html",
+    "issuedAt": "2026-12-17T05:18:08.678Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-24-7f53546d|4b37ebc204877cfd1007f8994c6d8ecc90e1ae2f8bf584b95b0aac213caab669": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-24-7f53546d",
+    "fingerprint": "4b37ebc204877cfd1007f8994c6d8ecc90e1ae2f8bf584b95b0aac213caab669",
+    "summary": "La truita | La truita | La truita",
+    "startTime": "2027-01-24T17:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112600002",
+    "issuedAt": "2026-12-17T05:18:08.678Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-24-ebb9efe1|825ea5bae6bcb37adb74dfa2d25b823b76f2708c4c91cdf74cedc18162559d8b": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-24-ebb9efe1",
+    "fingerprint": "825ea5bae6bcb37adb74dfa2d25b823b76f2708c4c91cdf74cedc18162559d8b",
+    "summary": "La truita | La truita | La truita",
+    "startTime": "2027-01-24T20:30:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112600002",
+    "issuedAt": "2026-12-17T05:18:08.678Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-26-e2ca5880|93612b17a5a7fe873a42e9e89138c0af118ce51b4347c9e4daf319d836cd6738": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-26-e2ca5880",
+    "fingerprint": "93612b17a5a7fe873a42e9e89138c0af118ce51b4347c9e4daf319d836cd6738",
+    "summary": "Parenting group and play space | Grup de criança i espai de joc | Grupo de crianza y espacio de juego",
+    "startTime": "2027-01-26T10:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23743-grup-de-crianca-i-espai-de-joc.html",
+    "issuedAt": "2026-12-17T05:18:08.679Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-29-2d8014c2|49293d9aa4a03938e4a7408058b2767f19493e0864defaa41fd0f655f9618b6f": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-29-2d8014c2",
+    "fingerprint": "49293d9aa4a03938e4a7408058b2767f19493e0864defaa41fd0f655f9618b6f",
+    "summary": "The flute and the nymph Syrinx | La flauta i la ninfa Syrinx | La flauta y la ninfa Siringe",
+    "startTime": "2027-01-29T19:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112600006",
+    "issuedAt": "2026-12-17T05:18:08.680Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-29-5907a550|3fc1a8997b1475bf401831513b66dcb61400502beeaacef363d111f82e0106ef": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-29-5907a550",
+    "fingerprint": "3fc1a8997b1475bf401831513b66dcb61400502beeaacef363d111f82e0106ef",
+    "summary": "Music: Obeses - Tastautors 2027 | Música: Obeses - Tastautors 2027 | Música: Obeses - Tastautors 2027",
+    "startTime": "2027-01-29T21:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/musica-obeses-tastautors-2027.html",
+    "issuedAt": "2026-12-17T05:18:08.680Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-29-d47c938f|2a512ec2ce4d4bf533f1ba87ecc2a2f24e3e6c04daf968d327d75bedc5e90feb": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-29-d47c938f",
+    "fingerprint": "2a512ec2ce4d4bf533f1ba87ecc2a2f24e3e6c04daf968d327d75bedc5e90feb",
+    "summary": "Random K-POP | Random K-POP | Random K-POP",
+    "startTime": "2027-01-29T18:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/random-k-pop.html",
+    "issuedAt": "2026-12-17T05:18:08.680Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-29-fe503a00|d6e51c9d8df56a43b5963a7a9fd77f1497aa00d78201d1d4f89b7a08981a0706": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-29-fe503a00",
+    "fingerprint": "d6e51c9d8df56a43b5963a7a9fd77f1497aa00d78201d1d4f89b7a08981a0706",
+    "summary": "Júlia Gállego: Solo flute | Júlia Gállego: Una flauta sola | Júlia Gállego: Una flauta sola",
+    "startTime": "2027-01-29T20:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112600009",
+    "issuedAt": "2026-12-17T05:18:08.681Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-30-1b65eb5d|50397955a480f6cdf2a4d1fa31c718667e9239f2e03c9924d1b5dda16971d4a5": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-30-1b65eb5d",
+    "fingerprint": "50397955a480f6cdf2a4d1fa31c718667e9239f2e03c9924d1b5dda16971d4a5",
+    "summary": "Dangerous Liaisons | Amistades peligrosas | Amistades peligrosas",
+    "startTime": "2027-01-30T20:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112600012",
+    "issuedAt": "2026-12-17T05:18:08.681Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-30-3e8a39cf|3fbd50c53253e8a3ddbea8ef1420ea2d4776bd4801ef530856fafef779126eeb": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-30-3e8a39cf",
+    "fingerprint": "3fbd50c53253e8a3ddbea8ef1420ea2d4776bd4801ef530856fafef779126eeb",
+    "summary": "Ballroom dance | Ball de saló | Baile de salón",
+    "startTime": "2027-01-30T22:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23507-ball-de-salo.html",
+    "issuedAt": "2026-12-17T05:18:08.682Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-31-3066922d|764332a059f7ab72619d5722fc2f84fc46a64bd3109793ff906b678ea26c2f11": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-31-3066922d",
+    "fingerprint": "764332a059f7ab72619d5722fc2f84fc46a64bd3109793ff906b678ea26c2f11",
+    "summary": "Walk along the PR-C33 trail | Resseguiment del PR-C33 | Recorrido del PR-C33",
+    "startTime": "2027-01-31T07:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21551-resseguiment-del-pr-c33.html",
+    "issuedAt": "2026-12-17T05:18:08.682Z"
+  },
+  "2026-12-17-060729-b9ef40ce|2027-01-31-3c4c4f0a|0e41632b5d0a1736834fabab43887f7357380cd562e7785adbd964797c7dead9": {
+    "run": "2026-12-17-060729-b9ef40ce",
+    "id": "2027-01-31-3c4c4f0a",
+    "fingerprint": "0e41632b5d0a1736834fabab43887f7357380cd562e7785adbd964797c7dead9",
+    "summary": "13th Winter Sardana Gathering | 13è Aplec d'hivern de la sardana | 13.º Aplec de invierno de la sardana",
+    "startTime": "2027-01-31T16:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/13e-aplec-dhivern-de-la-sardana.html",
+    "issuedAt": "2026-12-17T05:18:08.683Z"
   }
 }
