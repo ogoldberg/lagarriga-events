@@ -16,6 +16,11 @@ const labels = {
   sources: { en: "Sources", ca: "Fonts", es: "Fuentes" },
   credits: { en: "Image credits", ca: "Crèdits de les imatges", es: "Créditos de las imágenes" },
   source: { en: "source", ca: "font", es: "fuente" },
+  newPages: {
+    en: "New: parts of this history retold as a story (in English for now):",
+    ca: "Nou: parts d’aquesta història explicades com un relat (de moment, en anglès):",
+    es: "Nuevo: partes de esta historia contadas como un relato (por ahora, en inglés):",
+  },
 };
 
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -169,7 +174,7 @@ ${credits}
 </section>`;
 }
 
-function shell({ title, description, heading, body, page, langs, headScript, script }) {
+function shell({ title, description, heading, body, page, langs, headScript, script, styles = "" }) {
   const attrs = page ? ` data-langs="${langs.join(" ")}" data-page="${escape(page)}"` : "";
   const descriptions = description && langs.map((lang) => `data-desc-${lang}="${escape(description[lang])}"`).join(" ");
   const meta = description ? `\n<meta name="description" content="${escape(description.en)}" ${descriptions}>` : "";
@@ -182,7 +187,7 @@ function shell({ title, description, heading, body, page, langs, headScript, scr
 .history article h2{margin-top:2rem}
 .guide p{margin-block:.35rem}
 .part-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
-.part-nav a{padding-block:.6rem}` : "";
+.part-nav a{padding-block:.6rem}` : styles;
   const backLinks = langs.map((lang) =>
     `<a class="subtop" href="/" ${langAttrs(lang)}>${escape(labels.events[lang])}</a>`
   ).join("\n");
@@ -227,7 +232,8 @@ ${body}
 `;
 }
 
-export function renderHistory(content) {
+// newPages: narrative parts published alongside v1 (English only for now), linked from the top.
+export function renderHistory(content, { newPages = [] } = {}) {
   const { overview, chapters } = content;
   const langs = LANGS;
   const view = renderer(content, langs, "");
@@ -237,7 +243,15 @@ export function renderHistory(content) {
     langs.map((lang) => `<li ${langAttrs(lang)}>${link(`#${id}`, inline(title[lang]))}</li>`).join("\n")
   ).join("\n");
 
-  const body = `${overviewHtml}
+  const newBlock = newPages.length ? `<aside class="new-pages">
+${translations(langs, "p", labels.newPages)}
+<ul>
+${newPages.map(({ id, title }) => `<li>${langs.map((lang) =>
+    `<a href="/history/${escape(id)}" ${langAttrs(lang)}>${inline(title[lang])}</a>`).join("\n")}</li>`).join("\n")}
+</ul>
+</aside>
+` : "";
+  const body = `${newBlock}${overviewHtml}
 <nav>
 ${translations(langs, "h2", labels.chapters)}
 <ul>
@@ -246,7 +260,12 @@ ${contents}
 </nav>
 ${chaptersHtml}
 ${view.bibliography()}`;
-  return shell({ title: overview.title.en, heading: overview.title, body, langs, script: legacyScript });
+  const styles = newPages.length ? `
+.new-pages{margin:2rem 0;padding:1.2rem 1.4rem;background:var(--card);border-left:4px solid var(--sun)}
+.new-pages p{margin:0 0 .4rem}
+.new-pages ul{margin:0}
+.new-pages a{font-weight:600}` : "";
+  return shell({ title: overview.title.en, heading: overview.title, body, langs, script: legacyScript, styles });
 }
 
 function selectedParts(entries, parts) {

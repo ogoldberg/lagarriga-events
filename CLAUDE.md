@@ -31,6 +31,11 @@ adds town-hall events and approved visitor submissions to that calendar.
 - `api/submit.js` takes anonymous event suggestions, checks BotID and rate limits, and writes to private
   Vercel Blob. Its deployment needs `BLOB_READ_WRITE_TOKEN` and `SUBMIT_SALT`. The ingester needs the
   same Blob token.
+- History: `node scripts/build-history.mjs` writes the production pages: v1 `public/history.html` (from
+  `history/content`, all three languages) plus the narrative parts listed in `history/narrative/progress.json`
+  (`public/history/<part>.html`, `public/history/sources.html`) in that file's languages. v1 links to them.
+  It refuses unless `node scripts/history-coverage.mjs --check-reports` is current for those pages.
+  `--draft --out <dir>` builds the full narrative preview.
 - `ingest/`: daily ingester, run as a cloud scheduled Claude task that follows `ingest/RUN.md`.
   `collect.mjs` reads `sources.json` (Diputació de Barcelona agenda RSS `/rss/12`, one iCal), drops events
   already on the calendar (by `sourceKey`: host + DIBA numeric page id) or in the skip ledger, fetches pages.

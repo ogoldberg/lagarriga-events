@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import {
   existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync,
   rmdirSync, unlinkSync, writeFileSync,
@@ -7,7 +8,8 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { fileURLToPath } from "node:url";
 import { loadHistory } from "../history/lib/load.mjs";
 import { renderHistory, renderSite } from "../history/lib/render.mjs";
-import { LANGS, validateHistory } from "../history/lib/validate.mjs";
+import { validateHistory } from "../history/lib/validate.mjs";
+import { progressSelection as draftSelection, publishedPages, publishedReportPages, loadPublished } from "../history/lib/publish.mjs";
 
 const root = realpathSync.native(fileURLToPath(new URL("../", import.meta.url)));
 const shared = join(root, "history/content");
@@ -113,17 +115,24 @@ function writeDraft(output, pages, imageDir) {
   }
 }
 
-function draftSelection(progress) {
-  const { parts, langs } = progress ?? {};
-  if (!Array.isArray(parts)) throw new Error("progress.parts must be an array");
-  if (!Array.isArray(langs) || !langs.includes("en") || new Set(langs).size !== langs.length ||
-      langs.some((lang) => !LANGS.includes(lang))) {
-    throw new Error("progress.langs must include en and contain only distinct supported languages");
+// Production: refuse unless every published page has a current verification report.
+function publish() {
+  const { selection } = loadPublished(root);
+  const check = spawnSync(process.execPath, [join(root, "scripts/history-coverage.mjs"), "--check-reports",
+    "--pages", publishedReportPages(selection).join(","), "--langs", selection.langs.join(",")],
+  { cwd: root, encoding: "utf8" });
+  if (check.status !== 0) {
+    throw new Error(`verification reports are not current; refresh them before publishing:\n${check.stdout}${check.stderr}`);
   }
-  return { parts, langs };
+  for (const [file, html] of publishedPages(root)) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), html);
+    console.log(file);
+  }
 }
 
 function build({ draft, content, facts, out, progress }) {
+  if (!draft && content === undefined && out === undefined) return publish();
   const output = draft && checkOutDir(out ?? "/tmp/history-draft");
   const dir = resolve(content ?? (draft ? narrative : shared));
   const isNarrative = draft && dir === narrative;

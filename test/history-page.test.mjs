@@ -481,3 +481,57 @@ test("without scripting each language offers the public feed and the history lin
     assert.ok(urls.includes("https://calendar.google.com/calendar/ical/"+encodeURIComponent(CALENDAR_ID)+"/public/basic.ics"),lang);
   }
 });
+
+// Published narrative pages (owner 2026-12-17): English part pages go live alongside v1,
+// which stays at /history and links to them. The narrative welcome page is not published.
+test("published history files are up to date", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const pages = publishedPages(root);
+  assert.ok(pages.size > 1, "expected v1 plus narrative pages");
+  for (const [file, html] of pages) {
+    assert.ok(existsSync(join(root, file)), `${file} missing; run: node scripts/build-history.mjs`);
+    assert.equal(readFileSync(join(root, file), "utf8"), html, `${file} stale; run: node scripts/build-history.mjs`);
+  }
+  const { readdirSync } = await import("node:fs");
+  const onDisk = readdirSync(join(root, "public/history")).filter((name) => name.endsWith(".html"))
+    .map((name) => `public/history/${name}`);
+  assert.deepEqual(onDisk.sort(), [...pages.keys()].filter((file) => file !== "public/history.html").sort(),
+    "a page in public/history that the build does not write");
+});
+
+test("published narrative pages follow progress.json and never replace v1", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const progress = JSON.parse(readFileSync(join(root, "history/narrative/progress.json"), "utf8"));
+  const pages = publishedPages(root);
+  const expected = ["public/history.html", "public/history/sources.html",
+    ...progress.parts.map((id) => `public/history/${id}.html`)];
+  assert.deepEqual([...pages.keys()].sort(), expected.sort());
+  for (const id of [...progress.parts, "sources"]) {
+    const html = pages.get(`public/history/${id}.html`);
+    assert.match(html, new RegExp(`data-langs="${progress.langs.join(" ")}"`));
+    for (const lang of ["en", "ca", "es"].filter((l) => !progress.langs.includes(l))) {
+      assert.doesNotMatch(html, new RegExp(`data-l="${lang}"`), `${id} has a ${lang} button`);
+    }
+  }
+  // v1 stays the page at /history: rendered from history/content, all three languages.
+  const v1 = pages.get("public/history.html");
+  assert.ok(v1.startsWith(renderHistory(content()).slice(0, 200)));
+  assert.match(v1, /data-l="ca"/);
+});
+
+test("v1 links to each published part in every language", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const progress = JSON.parse(readFileSync(join(root, "history/narrative/progress.json"), "utf8"));
+  const v1 = publishedPages(root).get("public/history.html");
+  const block = v1.match(/<aside class="new-pages">[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(block, "v1 has no new-pages block");
+  for (const id of progress.parts) {
+    for (const lang of ["en", "ca", "es"]) {
+      assert.match(block, new RegExp(`<a href="/history/${id}" data-lang="${lang}"`), `${id} ${lang}`);
+    }
+  }
+});
+
+test("renderHistory without new pages has no new-pages block", () => {
+  assert.doesNotMatch(renderHistory(content()), /new-pages/);
+});
