@@ -4,3 +4,5 @@ preview.html
 ingest/work/
 .env*
 dist
+
+.claude/markers/

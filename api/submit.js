@@ -15,7 +15,7 @@ export const submissionTowns = [
   "La Garriga", "Granollers", "Cardedeu", "Les Franqueses del Vallès", "L'Ametlla del Vallès",
   "Figaró-Montmany", "Canovelles", "Lliçà d'Amunt", "Sant Feliu de Codines", "Sant Antoni de Vilamajor",
   "Santa Eulàlia de Ronçana", "Tagamanent", "Fogars de Montclús", "Viladrau", "Espinelves", "Arbúcies",
-  "Abrera", "L'Hospitalet de Llobregat", "Barcelona", "Montseny",
+  "Abrera", "L'Hospitalet de Llobregat", "Barcelona", "Montseny", "Cànoves i Samalús", "Bigues i Riells del Fai",
 ];
 
 const MAX_BYTES = 8192;
@@ -41,7 +41,7 @@ const errors = {
   description: [400, "Enter a description of 20 to 1500 characters with up to 3 links.", "Escriu una descripció de 20 a 1500 caràcters amb un màxim de 3 enllaços.", "Escribe una descripción de 20 a 1500 caracteres con un máximo de 3 enlaces."],
   html: [400, "Use plain text without HTML tags.", "Fes servir text sense etiquetes HTML.", "Usa texto sin etiquetas HTML."],
   link: [400, "Enter a single HTTP or HTTPS link.", "Introdueix un sol enllaç HTTP o HTTPS.", "Introduce un único enlace HTTP o HTTPS."],
-  ipCap: [429, "Daily submission limit reached. Try tomorrow.", "Has arribat al límit diari de propostes. Torna-ho a provar demà.", "Has alcanzado el límite diario de propuestas. Vuelve a intentarlo mañana."],
+  ipCap: [429, "Too many proposals from this network are pending today. Try again later.", "Avui hi ha massa propostes pendents d’aquesta xarxa. Torna-ho a provar més tard.", "Hoy hay demasiadas propuestas pendientes de esta red. Vuelve a intentarlo más tarde."],
   pending: [503, "too many pending submissions, try later", "Hi ha massa propostes pendents. Torna-ho a provar més tard.", "Hay demasiadas propuestas pendientes. Vuelve a intentarlo más tarde."],
   config: [500, "submissions are not configured", "submissions are not configured", "submissions are not configured"],
   conflict: [409, "This form was sent twice at the same moment with different details. Reload the page and check your event before sending again.", "Aquest formulari s’ha enviat dues vegades al mateix moment amb dades diferents. Torna a carregar la pàgina i revisa l’activitat abans de tornar-la a enviar.", "Este formulario se ha enviado dos veces en el mismo momento con datos distintos. Vuelve a cargar la página y revisa la actividad antes de enviarla de nuevo."],
@@ -91,6 +91,8 @@ function eventFields(body, today) {
   return { values };
 }
 
+// A snapshot of pending records. Cleanup frees space, and simultaneous
+// requests can see the same counts before either write is visible.
 async function queueStatus(pathname, ipHash, today, token) {
   const legacyPrefix = `${SUBMISSIONS_PREFIX}${today}/${ipHash}-`;
   const ipPrefix = `${SUBMISSIONS_PREFIX}${ipHash}/`;

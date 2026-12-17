@@ -335,13 +335,16 @@ export function parseRss(xml) {
 // publication date, not event date, so a page of past events can come before upcoming ones:
 // keep going until there is no next link, a link repeats, or the page limit. Some feeds name
 // another host in their next link (La Garriga's points at a host whose feed 404s), so the next
-// page is always asked of the host the feed started on. When a later page fails, the earlier
-// pages are kept and items.pageError says why.
+// page is always asked of the host the feed started on. A failed later page with a numeric
+// page parameter is skipped by incrementing it, within the same page limit; stop after two
+// consecutive failures or a failure without a numeric page parameter. Successful pages are
+// kept and items.pageError records the last later-page failure. A first-page failure throws.
 export async function readRssPages(get, startUrl, maxPages) {
   const items = [];
   const base = new URL(startUrl);
   const asked = new Set();
   let url = startUrl;
+  let failures = 0;
   for (let page = 0; url && page < maxPages && !asked.has(url); page++) {
     asked.add(url);
     let got, nextUrl;
@@ -350,8 +353,14 @@ export async function readRssPages(get, startUrl, maxPages) {
     } catch (err) {
       if (page === 0) throw err;
       items.pageError = String(err.message || err);
-      break;
+      const next = new URL(url);
+      const n = next.searchParams.get("page");
+      if (++failures >= 2 || !/^\d+$/.test(n)) break;
+      next.searchParams.set("page", String(Number(n) + 1));
+      url = next.href;
+      continue;
     }
+    failures = 0;
     items.push(...got);
     if (!nextUrl) break;
     const n = new URL(nextUrl, startUrl);
@@ -501,7 +510,8 @@ export async function readGencat(get, src, { from, to }) {
     const slug = row.municipi?.split("/").at(-1);
     const town = Object.hasOwn(src.towns, slug) ? src.towns[slug] : null;
     const reasons = {
-      multiVenue: new Set(rows.map(r => r.espai).filter(Boolean)).size > 1,
+      multiVenue: ["municipi", "espai", "adre_a"].some(field =>
+        new Set(rows.map(r => foldText(r[field])).filter(Boolean)).size > 1),
       permanent: row.permanent === "Sí",
       nonPresencial: !row.modalitat?.includes("Presencial"),
       unmappedTown: !town,
@@ -524,6 +534,206 @@ export async function readGencat(get, src, { from, to }) {
   return items;
 }
 
+const UNBROWSER_ENDPOINT = "https://api.unbrowser.ai/v1/browse";
+const unbrowserError = error => [error?.code, error?.message].filter(Boolean).join(": ");
+
+export async function unbrowserPost(url, body) {
+  const key = process.env.UNBROWSER_API_KEY;
+  if (!key) throw new Error("UNBROWSER_API_KEY is not set");
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!response.ok) {
+    const text = await response.text().catch(() => "");
+    let reason = text.trim();
+    try { reason = unbrowserError(JSON.parse(text)?.error); } catch { /* The error body may be plain text. */ }
+    throw new Error(`HTTP ${response.status}: ${reason || response.statusText || "Unbrowser request failed"}`);
+  }
+  return response.json();
+}
+
+const unbrowserSchema = (today, withTown = false) => ({
+  type: "object",
+  properties: {
+    events: {
+      type: "array",
+      description: "Every event listed on this agenda page, in page order",
+      items: {
+        type: "object",
+        properties: {
+          title: { type: "string" },
+          url: { type: "string", description: "Link to the event's own page, as written in the page" },
+          dateStart: { type: "string", description: `First day, YYYY-MM-DD (the listing shows upcoming events; today is ${today})` },
+          timeStart: { type: "string", description: "Start time HH:MM in 24h, if shown" },
+          dateEnd: { type: "string", description: "Last day YYYY-MM-DD, if it spans days" },
+          timeEnd: { type: "string", description: "End time HH:MM, if shown" },
+          location: { type: "string", description: withTown ? "Venue or address, then the town, as shown" : "Venue or address, if shown" },
+        },
+        required: ["title", "url", "dateStart"],
+      },
+    },
+  },
+  required: ["events"],
+});
+
+function unbrowserEvents(json) {
+  if (json?.success === false) throw new Error(unbrowserError(json.error) || "Unbrowser returned success: false");
+  const contents = [json?.data?.content, json?.content];
+  for (const content of contents) {
+    if (Array.isArray(content?.extracted?.events)) return content.extracted.events;
+  }
+  const meta = contents.map(content => content?.extractedMeta).find(meta => meta?.reason || meta?.fieldsMissing?.length);
+  const missing = Array.isArray(meta?.fieldsMissing) ? meta.fieldsMissing.join(", ") : meta?.fieldsMissing;
+  const reason = [meta?.reason, missing && `fields missing: ${missing}`].filter(Boolean).join("; ");
+  throw new Error(`Unbrowser response has no extracted.events array${reason ? `: ${reason}` : ""}`);
+}
+
+const unbrowserDate = date => typeof date === "string" && DATE.test(date) && real(date);
+function unbrowserTime(time) {
+  if (typeof time !== "string" || !/^(?:\d{1,2}:|\d{2}\.)\d{2}$/.test(time)) return null;
+  const [hour, minute] = time.split(/[.:]/);
+  return Number(hour) <= 23 && Number(minute) <= 59 ? `${pad(hour)}:${minute}` : null;
+}
+
+// Town of a listing's location: the entry of towns ("Name" or "Alias:Name", as TOWNS in
+// public/index.html) whose name or alias ends the location, compared without accents or case; failing
+// that, the one named last anywhere in it. null when none is named.
+const foldText = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").toLowerCase().trim();
+// When the location is a comma list ("Venue, Street 5, 08400 Town, Barcelona"), only its last part
+// that isn't a province, region, country or bare postcode is read, so a street or venue named after one
+// of our towns doesn't place an event that is in another municipality.
+const PLACE_TAIL = /^(\d{5}|barcelona|provincia de barcelona|catalunya|catalonia|cataluna|spain|espanya|espana|valles oriental|el valles oriental|valles occidental)$/;
+export function townIn(location, towns) {
+  let loc = foldText(location).replace(/[\s.,;)]+$/, "");
+  if (!loc) return null;
+  if (loc.includes(",")) {
+    const parts = loc.split(",").map(p => p.trim()).filter(Boolean);
+    while (parts.length > 1 && PLACE_TAIL.test(parts.at(-1))) parts.pop();
+    loc = parts.at(-1);
+  }
+  // Without a comma, the last postcode separates the street from the municipality.
+  loc = loc.split(/\b\d{5}\b/).at(-1).trim() || loc;
+  let best = null;
+  for (const entry of towns) {
+    const [alias, name = alias] = String(entry).split(":");
+    const a = foldText(alias);
+    const re = new RegExp(`(^|[^a-z0-9'])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`, "g");
+    let m, at = -1;
+    while ((m = re.exec(loc))) at = m.index + m[1].length;
+    if (at < 0) continue;
+    const end = at + a.length === loc.length;
+    // Prefer a name that ends the location, then the one named last, then the longer name.
+    const rank = [end ? 1 : 0, at, a.length];
+    if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && (rank[1] > best.rank[1] || (rank[1] === best.rank[1] && rank[2] > best.rank[2])))) best = { name, rank };
+  }
+  return best ? best.name : null;
+}
+
+// RSS of a venue's WordPress blog where each post announces one event and gives its date only in
+// the post text, in Catalan ("11 de desembre de 2026 | 20.00h"; pubDate is when it was posted).
+// The first such date in the title, description or content is the event's day; a time written
+// right after it ("20.00h", "a les 18:30 h") is its start. A post with no such date is dropped
+// (items.dropped.noDate). Every event is at src.venue in src.town.
+const RSS_TEXT_DATE = new RegExp(`(\\d{1,2})\\s+d(?:e\\s+|['’]\\s*)(${GENCAT_MONTHS.join("|")})(?:\\s+de)?\\s+(\\d{4})`, "i");
+const RSS_TEXT_TIME = /^[^\d]{0,24}?(\d{1,2})[.:](\d{2})\s*h?/i;
+export function rssTextDate(text) {
+  const m = String(text).match(RSS_TEXT_DATE);
+  if (!m) return null;
+  const month = GENCAT_MONTHS.indexOf(m[2].toLowerCase()) + 1;
+  const dateStart = `${m[3]}-${pad(month)}-${pad(m[1])}`;
+  if (!real(dateStart)) return null;
+  const t = String(text).slice(m.index + m[0].length).match(RSS_TEXT_TIME);
+  const timeStart = t && Number(t[1]) <= 23 && Number(t[2]) <= 59 ? `${pad(t[1])}:${t[2]}` : null;
+  return { dateStart, timeStart, dateEnd: dateStart, timeEnd: null };
+}
+export function parseTextDatedRss(xml, src) {
+  const items = [];
+  const dropped = { noDate: 0 };
+  items.dropped = dropped;
+  const location = [src.venue, src.town].filter(Boolean).join(", ");
+  for (const m of String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const title = tag(it, "title").replace(/\s+/g, " ");
+    const url = fixScheme(tag(it, "link"));
+    const body = htmlToText(`<body>${tag(it, "content:encoded") || tag(it, "description")}</body>`, src.url);
+    const date = rssTextDate(`${title}\n${body}`);
+    if (!date) { dropped.noDate++; continue; }
+    items.push({ title, url, town: src.town, location, feedText: body.slice(0, 2000), dates: [date] });
+  }
+  return items;
+}
+
+// Keep earlier items after a later page fails. Only stop for dates when the entire page's valid
+// events start beyond the window, since an older event may still be ongoing.
+export async function readUnbrowser(post, src, { from, to, today }) {
+  const options = { outputSchema: unbrowserSchema(today, Boolean(src.towns?.length)), extractionMode: "llm", maxChars: src.maxChars ?? 100_000 };
+  const hostOf = url => url.host.replace(/^www\./, "");
+  const host = hostOf(new URL(src.url));
+  const maxPages = src.pageUrl?.includes("{page}") && src.maxPages > 1 ? src.maxPages : 1;
+  const firstPage = src.firstPage ?? 1;
+  const items = [];
+  const towns = Array.isArray(src.towns) && src.towns.length ? src.towns : null;
+  const dropped = { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0, ...(towns ? { offTown: 0 } : {}) };
+  items.dropped = dropped;
+  const seen = new Set();
+  for (let page = 0; page < maxPages; page++) {
+    const pageUrl = page === 0 ? src.url : src.pageUrl.replaceAll("{page}", firstPage + page - 1);
+    let events;
+    try {
+      events = unbrowserEvents(await post(UNBROWSER_ENDPOINT, { url: pageUrl, options }));
+    } catch (err) {
+      const message = `${pageUrl}: ${err?.message || err}`;
+      if (page === 0) throw new Error(message, { cause: err });
+      items.pageError = message;
+      break;
+    }
+    if (!events.length) break;
+
+    let valid = 0;
+    let afterWindow = 0;
+    for (const event of events) {
+      const link = typeof event?.url === "string" ? event.url.trim() : "";
+      if (!link) { dropped.noUrl++; continue; }
+      let url;
+      try { url = new URL(link, pageUrl); } catch { dropped.offHost++; continue; }
+      if (!/^https?:$/.test(url.protocol) || hostOf(url) !== host) { dropped.offHost++; continue; }
+
+      const dateStart = event.dateStart;
+      const dateEnd = (typeof event.dateEnd === "string" && !event.dateEnd.trim() ? dateStart : event.dateEnd) ?? dateStart;
+      if (!unbrowserDate(dateStart) || !unbrowserDate(dateEnd) || dateEnd < dateStart) { dropped.badDate++; continue; }
+
+      const title = typeof event.title === "string" ? event.title.trim().replace(/\s+/g, " ") : "";
+      if (!title) { dropped.noTitle++; continue; }
+      valid++;
+      if (dateStart > to) afterWindow++;
+
+      const timeStart = unbrowserTime(event.timeStart);
+      const timeEnd = unbrowserTime(event.timeEnd);
+      const date = { dateStart, timeStart, dateEnd, timeEnd };
+      if (!inCollectWindow(date, from, to)) continue;
+      const key = `${normUrl(url.href)}|${dateStart}|${timeStart ?? ""}`;
+      if (seen.has(key)) continue;
+
+      const venue = typeof event.location === "string" ? event.location.trim().replace(/\s+/g, " ") : "";
+      // A listing that covers several towns (src.towns) names each event's town in its location;
+      // an event in a town outside that list is dropped.
+      const town = towns ? townIn(venue, towns) : src.town;
+      if (!town) { dropped.offTown++; continue; }
+      seen.add(key);
+      const location = venue.endsWith(town) ? venue : [venue, town].filter(Boolean).join(", ");
+      const start = [dateStart, timeStart].filter(Boolean).join(" ");
+      const end = [dateEnd !== dateStart ? dateEnd : null, timeEnd].filter(Boolean).join(" ");
+      const feedText = `Listing: ${title} — ${start}${end ? ` to ${end}` : ""} — ${location}`;
+      items.push({ title, url: url.href, town, location, feedText, dates: [date] });
+    }
+    if (valid && afterWindow === valid) break;
+  }
+  return items;
+}
+
 // iCal feed (Tagamanent's WordPress Events Calendar). Times are converted to La Garriga time: a UTC
 // time, or one in a zone the feed itself defines (withFeedZones), is an instant, shown as the wall time
 // Europe/Madrid has then (Intl, not a VTIMEZONE, so it never depends on a zone another feed left in
@@ -532,7 +742,7 @@ export async function readGencat(get, src, { from, to }) {
 const madridParts = new Intl.DateTimeFormat("en-CA", {
   timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
-export function parseIcalFeed(text, { from, to }) {
+export function parseIcalFeed(text, { from, to, baseUrl = "https://tagamanent.cat/" }) {
   return withFeedZones(text, (comp, feedZones) => {
     const local = (t) => {
       const id = t.zone && t.zone.tzid;
@@ -554,7 +764,7 @@ export function parseIcalFeed(text, { from, to }) {
       items.push({
         title: decodeEntities(ev.summary || ""),
         url: fixScheme(ve.getFirstPropertyValue("url") || ""),
-        feedText: htmlToText(`<body>${ev.description || ""}</body>`, "https://tagamanent.cat/"),
+        feedText: htmlToText(`<body>${ev.description || ""}</body>`, baseUrl),
         location: decodeEntities(ev.location || ""),
         dates: [date],
       });
@@ -689,6 +899,8 @@ export function checkDraft(ev, cand, today) {
 // ("Concert" in "Concert de Nadal") is not enough. Two timed events with different explicit start
 // times are different sessions, whatever their titles; an all-day start (a bare date) has no time.
 export function sameEvent(a, b) {
+  // Older receipts carry no municipality. Keep their conservative title check.
+  if (a.town && b.town && foldText(a.town) !== foldText(b.town)) return false;
   if (a.startTime.slice(0, 10) !== b.startTime.slice(0, 10)) return false;
   if (a.startTime.length > 10 && b.startTime.length > 10 && a.startTime.slice(11, 16) !== b.startTime.slice(11, 16)) return false;
   const parts = summary => summary.split("|").map(title => title.toLowerCase().normalize("NFD")

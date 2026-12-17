@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, sameEvent, formKeyOf, occurrenceOf, pruneReceipts, addReceiptsToKnown, RECEIPT_DAYS } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, readUnbrowser, unbrowserPost, sameEvent, formKeyOf, occurrenceOf, pruneReceipts, addReceiptsToKnown, RECEIPT_DAYS } from "./lib.mjs";
 
 test("duplicate drafts compare normalized titles on the same start date", () => {
   const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
@@ -321,6 +321,218 @@ test("readGencat throws on malformed JSON and non-array responses", async () => 
   await assert.rejects(readGencat(async url => new URL(url).searchParams.get("$offset") === "0" ? full : "{}", gencatSource, gencatWindow), /array/);
 });
 
+const unbrowserSource = {
+  town: "Granollers", url: "https://www.granollers.cat/agenda",
+  pageUrl: "https://www.granollers.cat/pages/{page}/agenda", firstPage: 3, maxPages: 4,
+};
+const unbrowserWindow = { from: "2026-12-12", to: "2027-01-26", today: "2026-12-12" };
+const unbrowserEndpoint = "https://api.unbrowser.ai/v1/browse";
+const listedEvent = (fields = {}) => ({ title: "Concert", url: "/agenda/concert", dateStart: "2026-12-25", ...fields });
+const extracted = events => ({ success: true, data: { content: { extracted: { events } } } });
+
+test("readUnbrowser posts the schema for each listing and stops on an empty page", async () => {
+  const asked = [];
+  const items = await readUnbrowser(async (endpoint, body) => {
+    assert.equal(endpoint, unbrowserEndpoint);
+    asked.push(body);
+    if (asked.length === 1) return extracted([listedEvent()]);
+    if (asked.length === 2) {
+      return { success: true, data: { content: {} }, content: {
+        extracted: { events: [listedEvent({ title: "Market", url: "market" })] },
+      } };
+    }
+    return extracted([]);
+  }, { ...unbrowserSource, maxChars: 50_000 }, unbrowserWindow);
+  assert.deepEqual(asked.map(body => body.url), [
+    unbrowserSource.url, "https://www.granollers.cat/pages/3/agenda", "https://www.granollers.cat/pages/4/agenda",
+  ]);
+  for (const { options } of asked) {
+    assert.equal(options.extractionMode, "llm");
+    assert.equal(options.maxChars, 50_000);
+    const schema = options.outputSchema;
+    assert.equal(schema.type, "object");
+    assert.deepEqual(schema.required, ["events"]);
+    const events = schema.properties.events;
+    assert.equal(events.type, "array");
+    assert.equal(events.description, "Every event listed on this agenda page, in page order");
+    assert.equal(events.items.type, "object");
+    assert.deepEqual(events.items.required, ["title", "url", "dateStart"]);
+    assert.deepEqual(Object.keys(events.items.properties), ["title", "url", "dateStart", "timeStart", "dateEnd", "timeEnd", "location"]);
+    assert.ok(Object.values(events.items.properties).every(field => field.type === "string"));
+    assert.match(events.items.properties.dateStart.description, /the listing shows upcoming events; today is 2026-12-12/);
+  }
+  assert.deepEqual(items.map(item => item.url), [
+    "https://www.granollers.cat/agenda/concert", "https://www.granollers.cat/pages/3/market",
+  ]);
+  assert.deepEqual(items.dropped, { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0 });
+});
+
+test("readUnbrowser normalises event fields and counts invalid links, dates and titles", async () => {
+  const events = [
+    listedEvent({ title: "  Concert\n de   Nadal  ", timeStart: "9:05", dateEnd: "2026-12-26", timeEnd: "10.30", location: " Teatre Auditori " }),
+    listedEvent({ url: "http://granollers.cat/agenda/market", timeStart: "24:00", timeEnd: "12:60", location: "La Porxada, Granollers" }),
+    listedEvent({ url: "/agenda/fair", timeStart: "9.05", timeEnd: "10:30:00" }),
+    listedEvent({ url: "/agenda/night", timeStart: "00:00", timeEnd: "23:59" }),
+    listedEvent({ url: "  " }),
+    listedEvent({ url: "https://other.granollers.cat/agenda/concert" }),
+    listedEvent({ url: "ftp://www.granollers.cat/agenda/concert" }),
+    listedEvent({ url: "http://[" }),
+    listedEvent({ dateStart: "2026-02-29" }),
+    listedEvent({ dateStart: "2026-12-25T00:00:00" }),
+    listedEvent({ dateEnd: "2026-12-32" }),
+    listedEvent({ dateEnd: "2026-12-24" }),
+    listedEvent({ title: " \n " }),
+  ];
+  const items = await readUnbrowser(async () => extracted(events), { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+  assert.deepEqual(items[0], {
+    title: "Concert de Nadal", url: "https://www.granollers.cat/agenda/concert", town: "Granollers",
+    location: "Teatre Auditori, Granollers",
+    feedText: "Listing: Concert de Nadal — 2026-12-25 09:05 to 2026-12-26 10:30 — Teatre Auditori, Granollers",
+    dates: [{ dateStart: "2026-12-25", timeStart: "09:05", dateEnd: "2026-12-26", timeEnd: "10:30" }],
+  });
+  assert.equal(items[1].url, "http://granollers.cat/agenda/market");
+  assert.equal(items[1].location, "La Porxada, Granollers");
+  assert.equal(items[2].location, unbrowserSource.town);
+  assert.deepEqual(items.slice(1).map(item => item.dates[0]), [
+    session("2026-12-25"), session("2026-12-25"),
+    { dateStart: "2026-12-25", timeStart: "00:00", dateEnd: "2026-12-25", timeEnd: "23:59" },
+  ]);
+  assert.deepEqual(items.dropped, { noUrl: 1, offHost: 3, badDate: 4, noTitle: 1 });
+});
+
+test("readUnbrowser keeps single-day events with an absent or blank end date", async () => {
+  for (const dateEnd of [undefined, null, "", " \t\n "]) {
+    const items = await readUnbrowser(async () => extracted([listedEvent({ dateEnd })]),
+      { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+    assert.equal(items.length, 1, `dateEnd: ${JSON.stringify(dateEnd)}`);
+    assert.deepEqual(items[0].dates, [session("2026-12-25")]);
+    assert.equal(items.dropped.badDate, 0);
+  }
+});
+
+test("readUnbrowser keeps events with blank times as untimed events", async () => {
+  for (const time of ["", " \t\n "]) {
+    const items = await readUnbrowser(async () => extracted([listedEvent({ timeStart: time, timeEnd: time })]),
+      { ...unbrowserSource, maxPages: 1 }, unbrowserWindow);
+    assert.equal(items.length, 1);
+    assert.deepEqual(items[0].dates, [session("2026-12-25")]);
+    assert.equal(items.dropped.badDate, 0);
+  }
+});
+
+test("readUnbrowser keeps ongoing events and stops on a page wholly beyond the window", async () => {
+  const ongoing = listedEvent({ dateStart: "2026-12-01", dateEnd: unbrowserWindow.from });
+  const future = listedEvent({ dateStart: "2027-01-27" });
+  const pages = [
+    [listedEvent({ dateStart: "2026-12-01" })],
+    [future, ongoing],
+    [future, listedEvent({ dateStart: "2027-02-01" }), listedEvent({ title: "" })],
+  ];
+  const asked = [];
+  const items = await readUnbrowser(async (endpoint, { url }) => {
+    asked.push(url);
+    return extracted(pages[asked.length - 1]);
+  }, unbrowserSource, unbrowserWindow);
+  assert.equal(asked.length, 3);
+  assert.deepEqual(items.map(item => item.dates[0]), [session("2026-12-01", null, unbrowserWindow.from)]);
+  assert.equal(items.dropped.noTitle, 1);
+});
+
+test("readUnbrowser caps paging and dedupes normalised occurrences across pages", async () => {
+  const event = listedEvent({ timeStart: "9:05" });
+  const asked = [];
+  const items = await readUnbrowser(async (endpoint, { url, options }) => {
+    assert.equal(options.maxChars, 100_000);
+    asked.push(url);
+    return extracted(asked.length === 1 ? [event] : [
+      { ...event, url: "http://granollers.cat/agenda/concert/#listing", timeStart: "09.05" },
+      { ...event, timeStart: "00:00" },
+      { ...event, timeStart: null },
+      { ...event, dateStart: "2026-12-26" },
+    ]);
+  }, { ...unbrowserSource, firstPage: undefined, maxPages: 2 }, unbrowserWindow);
+  assert.deepEqual(asked, [unbrowserSource.url, "https://www.granollers.cat/pages/1/agenda"]);
+  assert.deepEqual(items.map(item => item.dates[0]), [
+    session("2026-12-25", "09:05"), session("2026-12-25", "00:00"), session("2026-12-25"), session("2026-12-26", "09:05"),
+  ]);
+});
+
+test("readUnbrowser defaults to one request with no page template or page limit", async () => {
+  for (const src of [
+    { ...unbrowserSource, pageUrl: undefined },
+    { ...unbrowserSource, maxPages: undefined },
+  ]) {
+    const asked = [];
+    await readUnbrowser(async (endpoint, { url }) => {
+      asked.push(url);
+      return extracted([listedEvent()]);
+    }, src, unbrowserWindow);
+    assert.deepEqual(asked, [src.url]);
+  }
+});
+
+test("readUnbrowser reports request failures with the listing URL and retains earlier pages", async () => {
+  const fail = () => { throw new Error("HTTP 503: unavailable"); };
+  await assert.rejects(readUnbrowser(fail, unbrowserSource, unbrowserWindow),
+    { message: `${unbrowserSource.url}: HTTP 503: unavailable` });
+  const items = await readUnbrowser(async (endpoint, { url }) => url === unbrowserSource.url ? extracted([listedEvent()]) : fail(),
+    unbrowserSource, unbrowserWindow);
+  assert.equal(items.length, 1);
+  assert.equal(items.pageError, "https://www.granollers.cat/pages/3/agenda: HTTP 503: unavailable");
+});
+
+test("readUnbrowser reports API errors and missing extraction diagnostics", async () => {
+  const failed = { success: false, error: { code: "BLOCKED", message: "listing denied" } };
+  const missing = { success: true, data: { content: {
+    extracted: { events: {} }, extractedMeta: { reason: "no listing content", fieldsMissing: ["events"] },
+  } } };
+  await assert.rejects(readUnbrowser(async () => failed, unbrowserSource, unbrowserWindow),
+    { message: `${unbrowserSource.url}: BLOCKED: listing denied` });
+  await assert.rejects(readUnbrowser(async () => missing, unbrowserSource, unbrowserWindow),
+    { message: `${unbrowserSource.url}: Unbrowser response has no extracted.events array: no listing content; fields missing: events` });
+  const items = await readUnbrowser(async (endpoint, { url }) => url === unbrowserSource.url ? extracted([listedEvent()]) : missing,
+    unbrowserSource, unbrowserWindow);
+  assert.equal(items.length, 1);
+  assert.match(items.pageError, /pages\/3\/agenda: .*no listing content/);
+});
+
+test("unbrowserPost requires a key before calling fetch", async t => {
+  const original = process.env.UNBROWSER_API_KEY;
+  t.after(() => {
+    if (original !== undefined) process.env.UNBROWSER_API_KEY = original;
+  });
+  delete process.env.UNBROWSER_API_KEY;
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw new Error("unexpected fetch"); });
+  await assert.rejects(unbrowserPost(unbrowserEndpoint, {}), { message: "UNBROWSER_API_KEY is not set" });
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("unbrowserPost sends a bearer-authenticated JSON request and reads HTTP errors", async t => {
+  const original = process.env.UNBROWSER_API_KEY;
+  t.after(() => {
+    if (original === undefined) delete process.env.UNBROWSER_API_KEY;
+    else process.env.UNBROWSER_API_KEY = original;
+  });
+  process.env.UNBROWSER_API_KEY = "test-key";
+  const responses = [
+    Response.json(extracted([])),
+    Response.json({ error: { code: "QUOTA", message: "quota exceeded" } }, { status: 429 }),
+    new Response("service unavailable", { status: 503 }),
+  ];
+  const body = { url: unbrowserSource.url, options: { extractionMode: "llm" } };
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, unbrowserEndpoint);
+    assert.equal(options.method, "POST");
+    assert.deepEqual(options.headers, { Authorization: "Bearer test-key", "Content-Type": "application/json" });
+    assert.deepEqual(JSON.parse(options.body), body);
+    assert.ok(options.signal instanceof AbortSignal);
+    return responses.shift();
+  });
+  assert.deepEqual(await unbrowserPost(unbrowserEndpoint, body), extracted([]));
+  await assert.rejects(unbrowserPost(unbrowserEndpoint, body), /HTTP 429: QUOTA: quota exceeded/);
+  await assert.rejects(unbrowserPost(unbrowserEndpoint, body), /HTTP 503: service unavailable/);
+});
+
 test("decodeEntities handles numeric and accented named entities", () => {
   assert.equal(decodeEntities("Variet&eacute;s &#101;&#64;x &amp; Pla&ccedil;a"), "Varietés e@x & Plaça");
   // Out of Unicode's range: left as written instead of throwing.
@@ -481,12 +693,75 @@ test("readRssPages follows next links past a page of past events, onto the start
 });
 
 test("readRssPages keeps earlier pages when a later one fails, and stops at the page limit", async () => {
-  const items = await readRssPages(async (u) => { if (u.endsWith("page=2")) throw new Error("boom"); return page(1, "https://x.cat/rss/12?page=2", "2026-12-20"); }, "https://x.cat/rss/12", 8);
+  const asked = [];
+  const items = await readRssPages(async (u) => { asked.push(u); if (u.endsWith("page=2")) throw new Error("boom"); return page(1, "https://x.cat/rss/12?page=2", "2026-12-20"); }, "https://x.cat/rss/12", 2);
   assert.equal(items.length, 1);
   assert.match(items.pageError, /boom/);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", "https://x.cat/rss/12?page=2"]);
   let n = 0;
   const capped = await readRssPages(async () => page(++n, `https://x.cat/rss/12?page=${n + 1}`, "2026-12-20"), "https://x.cat/rss/12", 3);
   assert.equal(capped.length, 3);
+});
+
+test("readRssPages skips a failed page=3 and keeps items from page=4", async () => {
+  const pages = {
+    "https://x.cat/rss/12": page(1, "https://x.cat/rss/12?lang=ca&page=2", "2026-12-20"),
+    "https://x.cat/rss/12?lang=ca&page=2": page(2, "https://x.cat/rss/12?lang=ca&page=3", "2026-12-21"),
+    "https://x.cat/rss/12?lang=ca&page=4": page(4, null, "2026-12-22"),
+  };
+  const asked = [];
+  const items = await readRssPages(async (u) => {
+    asked.push(u);
+    if (!pages[u]) throw new Error(`500 ${u}`);
+    return pages[u];
+  }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1", "E2", "E4"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", ...[2, 3, 4].map(n => `https://x.cat/rss/12?lang=ca&page=${n}`)]);
+  assert.match(items.pageError, /500 .*page=3/);
+});
+
+test("readRssPages stops after two consecutive failed pages", async () => {
+  const asked = [];
+  const items = await readRssPages(async (u) => {
+    asked.push(u);
+    if (u.includes("?")) throw new Error(`500 ${u}`);
+    return page(1, "https://x.cat/rss/12?page=2", "2026-12-20");
+  }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", "https://x.cat/rss/12?page=2", "https://x.cat/rss/12?page=3"]);
+  assert.match(items.pageError, /500 .*page=3/);
+});
+
+test("readRssPages resets the failure count after a successful page", async () => {
+  const pages = {
+    "https://x.cat/rss/12": page(1, "https://x.cat/rss/12?page=2", "2026-12-20"),
+    "https://x.cat/rss/12?page=2": page(2, "https://x.cat/rss/12?page=3", "2026-12-21"),
+    "https://x.cat/rss/12?page=4": page(4, "https://x.cat/rss/12?page=5", "2026-12-22"),
+    "https://x.cat/rss/12?page=6": page(6, null, "2026-12-23"),
+  };
+  const asked = [];
+  const items = await readRssPages(async (u) => {
+    asked.push(u);
+    if (!pages[u]) throw new Error(`500 ${u}`);
+    return pages[u];
+  }, "https://x.cat/rss/12", 8);
+  assert.deepEqual(items.map((i) => i.title), ["E1", "E2", "E4", "E6"]);
+  assert.deepEqual(asked, ["https://x.cat/rss/12", ...[2, 3, 4, 5, 6].map(n => `https://x.cat/rss/12?page=${n}`)]);
+  assert.match(items.pageError, /page=5/);
+});
+
+test("readRssPages stops when a failed later page has no numeric page parameter", async () => {
+  for (const next of ["https://x.cat/rss/next", "https://x.cat/rss/12?page=next"]) {
+    const asked = [];
+    const items = await readRssPages(async (u) => {
+      asked.push(u);
+      if (u === next) throw new Error("boom");
+      return page(1, next, "2026-12-20");
+    }, "https://x.cat/rss/12", 8);
+    assert.deepEqual(items.map((i) => i.title), ["E1"]);
+    assert.deepEqual(asked, ["https://x.cat/rss/12", next]);
+    assert.match(items.pageError, /boom/);
+  }
 });
 
 test("addDays crosses month ends", () => {
@@ -798,4 +1073,122 @@ test("parseIcalFeed reads a later feed's TZID=UTC time as UTC after a feed that 
   };
   assert.deepEqual(times("fresh"), ["19:30"]);
   assert.deepEqual(times("warm"), ["19:30"], "a feed's own UTC zone must not remove the built-in alias");
+});
+
+test("townIn picks the town a listing's location ends with, by alias and without accents", async () => {
+  const { townIn } = await import("./lib.mjs");
+  const towns = ["La Garriga", "Granollers", "Les Franqueses del Vallès", "Corró d'Avall:Les Franqueses del Vallès", "Lliçà d'Amunt", "Montseny"];
+  assert.equal(townIn("Casino la Garriga, Passeig 99, La Garriga, Barcelona, Spain", towns), "La Garriga");
+  assert.equal(townIn("Teatre Auditori de Granollers", towns), "Granollers");
+  assert.equal(townIn("Plaça de l'Espolsada, Corró d'Avall", towns), "Les Franqueses del Vallès");
+  assert.equal(townIn("Ateneu L'Aliança, Llica d'Amunt.", towns), "Lliçà d'Amunt");
+  // A town named at the end wins over one named earlier in the venue's name.
+  assert.equal(townIn("Sala Granollers, La Garriga", towns), "La Garriga");
+  // A street or venue named after one of our towns doesn't count when the address ends in another town.
+  assert.equal(townIn("Carrer de Granollers, Mollet del Vallès", towns), null);
+  assert.equal(townIn("Casino, Passeig 99, 08530 La Garriga, Barcelona, Spain", towns), "La Garriga");
+  // Outside the list, or only part of a word.
+  assert.equal(townIn("Museu Abelló, Mollet del Vallès", towns), null);
+  assert.equal(townIn("Granollersa", towns), null);
+  assert.equal(townIn("", towns), null);
+});
+
+for (const [location, town] of [
+  ["Carrer de Granollers 12 08100 Mollet del Vallès", "Granollers"],
+  ["Carrer de la Garriga 5 08001 Barcelona", "La Garriga"],
+]) {
+  test(`townIn ignores the street name before the postcode in ${location}`, async () => {
+    const { townIn } = await import("./lib.mjs");
+    assert.equal(townIn(location, [town]), null);
+  });
+}
+
+test("townIn reads the municipality after the last postcode when present", async () => {
+  const { townIn } = await import("./lib.mjs");
+  const towns = ["La Garriga", "Granollers"];
+  assert.equal(townIn("Carrer Major 3 08530 La Garriga", towns), "La Garriga");
+  assert.equal(townIn("Plaça de l'Església 08100 Granollers", towns), "Granollers");
+  assert.equal(townIn("Sala, 08400 Granollers 08100 Mollet del Vallès, Barcelona, Spain", towns), null);
+  assert.equal(townIn("La Garriga 08530", towns), "La Garriga");
+});
+
+test("rssTextDate reads a Catalan date and the time written after it", async () => {
+  const { rssTextDate } = await import("./lib.mjs");
+  assert.deepEqual(rssTextDate("JAZZ\n11 de desembre de 2026 | 20.00h | Casino de Granollers Club de Ritme"),
+    { dateStart: "2026-12-11", timeStart: "20:00", dateEnd: "2026-12-11", timeEnd: null });
+  assert.deepEqual(rssTextDate("Divendres 30 d’octubre de 2026, a les 9:30 h"),
+    { dateStart: "2026-10-30", timeStart: "09:30", dateEnd: "2026-10-30", timeEnd: null });
+  assert.deepEqual(rssTextDate("Dimarts 6 d'octubre 2026"), { dateStart: "2026-10-06", timeStart: null, dateEnd: "2026-10-06", timeEnd: null });
+  assert.equal(rssTextDate("31 de febrer de 2027 | 20.00h"), null);
+  assert.equal(rssTextDate("Concert de Nadal, entrada lliure"), null);
+});
+
+test("parseTextDatedRss takes each post's event date from its text and places it at the venue", async () => {
+  const { parseTextDatedRss } = await import("./lib.mjs");
+  const xml = `<rss><channel>
+    <item><title>JAZZGRANOLLERS ALL STARS</title><link>https://jazzgranollers.com/jazzgranollers-all-stars-3/</link>
+      <pubDate>Mon, 07 Dec 2026 11:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p>11 de desembre de 2026 | 20.00h | Casino de Granollers Club de Ritme</p><p>Entrada 10&nbsp;€</p>]]></content:encoded></item>
+    <item><title>Fotos del concert</title><link>https://jazzgranollers.com/fotos/</link><description>Gràcies a tothom!</description></item>
+  </channel></rss>`;
+  const items = parseTextDatedRss(xml, { town: "Granollers", url: "https://jazzgranollers.com/feed/", venue: "Casino de Granollers Club de Ritme" });
+  assert.equal(items.length, 1);
+  assert.deepEqual(items.dropped, { noDate: 1 });
+  const [it] = items;
+  assert.equal(it.title, "JAZZGRANOLLERS ALL STARS");
+  assert.equal(it.url, "https://jazzgranollers.com/jazzgranollers-all-stars-3/");
+  assert.equal(it.town, "Granollers");
+  assert.equal(it.location, "Casino de Granollers Club de Ritme, Granollers");
+  assert.deepEqual(it.dates, [{ dateStart: "2026-12-11", timeStart: "20:00", dateEnd: "2026-12-11", timeEnd: null }]);
+  assert.match(it.feedText, /Entrada 10/);
+});
+
+test("readUnbrowser with towns takes each event's town from its location and drops other towns", async () => {
+  const src = {
+    town: "El 9 Nou agenda", url: "https://agenda.el9nou.cat/valles-oriental", maxPages: 1,
+    towns: ["La Garriga", "Granollers", "Bellavista:Les Franqueses del Vallès"],
+  };
+  let schema;
+  const items = await readUnbrowser(async (endpoint, { options }) => {
+    schema = options.outputSchema;
+    return extracted([
+      { title: "Jam", url: "/e/jam", dateStart: "2026-12-27", location: "Casino, La Garriga" },
+      { title: "Concert", url: "/e/concert", dateStart: "2026-12-20", location: "Sala Bellavista" },
+      { title: "Expo", url: "/e/expo", dateStart: "2026-12-20", location: "Museu Abelló, Mollet del Vallès" },
+      { title: "Fira", url: "/e/fira", dateStart: "2026-12-20" },
+    ]);
+  }, src, unbrowserWindow);
+  assert.deepEqual(items.map(it => [it.title, it.town, it.location]), [
+    ["Jam", "La Garriga", "Casino, La Garriga"],
+    ["Concert", "Les Franqueses del Vallès", "Sala Bellavista, Les Franqueses del Vallès"],
+  ]);
+  assert.deepEqual(items.dropped, { noUrl: 0, offHost: 0, badDate: 0, noTitle: 0, offTown: 2 });
+  assert.match(schema.properties.events.items.properties.location.description, /then the town/);
+});
+
+test("parseIcalFeed resolves description links against the feed's own site", async () => {
+  const { parseIcalFeed } = await import("./lib.mjs");
+  const feed = ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:1", "DTSTART;VALUE=DATE:20261227", "DTEND;VALUE=DATE:20261228",
+    "SUMMARY:Jam", "URL:https://www.bcnswing.org/moguda/jam/2026-12-27/", "LOCATION:Casino la Garriga\\, Passeig 99\\, La Garriga",
+    "DESCRIPTION:<a href=\"/info\">Info</a>", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const [it] = parseIcalFeed(feed, { from: "2026-12-13", to: "2027-01-27", baseUrl: "https://www.bcnswing.org/organitzador/x/?ical=1" });
+  assert.equal(it.location, "Casino la Garriga, Passeig 99, La Garriga");
+  assert.match(it.feedText, /https:\/\/www\.bcnswing\.org\/info/);
+});
+
+test("an off-town Unbrowser row cannot hide the later valid copy", async () => {
+  const event = {title:"Jam", url:"/e/jam", dateStart:"2026-12-27"};
+  const items = await readUnbrowser(async () => extracted([event,{...event,location:"Casino, La Garriga"}]),
+    {town:"Regional", url:"https://agenda.el9nou.cat/valles-oriental", maxPages:1, towns:["La Garriga"]}, unbrowserWindow);
+  assert.deepEqual(items.map(i => i.town), ["La Garriga"]);
+  assert.equal(items.dropped.offTown, 1);
+});
+
+test("Gencat treats an identical venue name at two addresses or in two towns as multi-venue", async () => {
+  const {readGencat} = await import("./lib.mjs");
+  const rows = [gencatRow("1"), gencatRow("1",{municipi:gencatSource.comarca+"/la-garriga"}),
+    gencatRow("2"),gencatRow("2",{adre_a:"Carrer Major, 4"})];
+  const items = await readGencat(async () => JSON.stringify(rows), gencatSource, gencatWindow);
+  assert.equal(items.length, 0);
+  assert.equal(items.dropped.multiVenue, 2);
 });
