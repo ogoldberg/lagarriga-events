@@ -1725,3 +1725,79 @@ docs/history/verification/narrative-sources-en.md: stale, full refresh, scripts/
 | published `history/spring.html` at `8d15805` vs committed `public/history/spring.html` | byte-identical |
 | differing lines | none |
 | reader-visible changes to check against `facts.json` | none |
+
+## Publish build recheck after --out guard (2026-12-17)
+
+Checked at: f0269048a0e42b9d6aae6637cc83042b8b843015
+Pages: history/spring
+Languages: en
+
+Commit `f026904` changes only the non-draft `--out FILE` path in `scripts/build-history.mjs` (plus a test in `test/history-page.test.mjs`): the output file is now resolved through the filesystem and refused inside the repository, using the same resolver the `--draft` output folder already used. The default build still returns early into `publish()`, which is unchanged: it runs the report freshness check and writes `publishedPages(root)`. `git diff f026904~1 f026904 -- scripts/ history/` shows no change outside `scripts/build-history.mjs`, so the renderer and content are untouched. A fresh reader, who did not write the text or the code, checked whether this changed any published page.
+
+How it was checked:
+
+- `node scripts/build-history.mjs` at `f026904` refused to build because the reports were stale (exit 1), and `git status` showed no file changed.
+- `node scripts/build-history.mjs --out public/history.html` at `f026904` was refused ("inside repository", exit 1), and `git status` showed no file changed.
+- `publishedPages(root)` from `history/lib/publish.mjs` was run at `f026904` (this worktree) and written to a scratch folder.
+- The same was run at `8d15805`, the commit of the previous recheck, in a detached worktree that was removed afterwards.
+- `cmp` compared the HEAD render with the `8d15805` render and with the committed `public/history.html`, `public/history/spring.html`, `public/history/water.html` and `public/history/sources.html`.
+
+All four files are byte-identical in all three places (HEAD render, `8d15805` render, committed file). So every check recorded in the "Publish build recheck after sources fix (2026-12-17)" section and the sections it relied on still holds on the spring page as published.
+
+<details>
+<summary>Freshness check before this recheck (exit 1)</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, scripts/build-history.mjs changed
+docs/history/verification/narrative-water-en.md: stale, full refresh, scripts/build-history.mjs changed
+docs/history/verification/narrative-sources-en.md: stale, full refresh, scripts/build-history.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Compared | Result |
+|---|---|
+| published `history/spring.html` at `f026904` vs at `8d15805` | byte-identical |
+| published `history/spring.html` at `f026904` vs committed `public/history/spring.html` | byte-identical |
+| differing lines | none |
+| reader-visible changes to check against `facts.json` | none |
+
+## Publish build recheck after --out directory guard (2026-12-17)
+
+Checked at: 165cce6b9f9e6715db9ed00c82ff2fb97a034cb1
+Pages: history/spring
+Languages: en
+
+Commit `165cce6` changes only the non-draft `--out FILE` path in `scripts/build-history.mjs` (plus a test in `test/history-page.test.mjs` and a plan doc): a new `resolveOutFile()` refuses an `--out` that ends in "/", "/." or "/.." or names an existing directory ("names a directory"), then resolves the file as before. The default build still returns early into `publish()`, which is unchanged: it runs the report freshness check and writes `publishedPages(root)`. `git diff f026904 165cce6 -- history/ scripts/` shows no change outside `scripts/build-history.mjs`, so the renderer and content are untouched. A fresh reader, who did not write the text or the code, checked whether this changed any published page.
+
+How it was checked:
+
+- `node scripts/build-history.mjs` at `165cce6` refused to build because the reports were stale (exit 1), and `git status` showed no file changed.
+- `node scripts/build-history.mjs --out public/history.html` at `165cce6` was refused ("inside repository", exit 1), and `--out <scratch>/missing/` was refused ("names a directory", exit 1); nothing was written.
+- `publishedPages(root)` from `history/lib/publish.mjs` was run at `165cce6` (this worktree) and written to a scratch folder.
+- The same was run at `f026904`, the commit of the previous recheck, in a detached worktree that was removed afterwards.
+- `cmp` compared the HEAD render with the `f026904` render and with the committed `public/history.html`, `public/history/spring.html`, `public/history/water.html` and `public/history/sources.html`.
+
+All four files are byte-identical in all three places (HEAD render, `f026904` render, committed file). So every check recorded in the "Publish build recheck after sources fix (2026-12-17)" section and the sections it relied on, as reconfirmed in the "Publish build recheck after --out guard (2026-12-17)" section, still holds on the spring page as published.
+
+<details>
+<summary>Freshness check before this recheck (exit 1)</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, scripts/build-history.mjs changed
+docs/history/verification/narrative-water-en.md: stale, full refresh, scripts/build-history.mjs changed
+docs/history/verification/narrative-sources-en.md: stale, full refresh, scripts/build-history.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Compared | Result |
+|---|---|
+| published `history/spring.html` at `165cce6` vs at `f026904` | byte-identical |
+| published `history/spring.html` at `165cce6` vs committed `public/history/spring.html` | byte-identical |
+| differing lines | none |
+| reader-visible changes to check against `facts.json` | none |

@@ -586,6 +586,32 @@ test("the publish build refuses options it would ignore and writes nothing", () 
   assert.deepEqual(snapshot(join(root, "public")), before);
 });
 
+test("the v1 --out build refuses a file inside the repository and writes nothing", (t) => {
+  const link = mkdtempSync(join(tmpdir(), "v1-out-link-"));
+  t.after(() => rmSync(link, { recursive: true, force: true }));
+  symlinkSync(join(root, "public"), join(link, "pub"));
+  const before = snapshot(join(root, "public"));
+  for (const out of ["public/history.html", join(root, "public/history.html"),
+    join(root, "new-dir/history.html"), join(link, "pub/history.html")]) {
+    const result = spawnSync(process.execPath, ["scripts/build-history.mjs", "--out", out], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1, out);
+    assert.ok(result.stderr.includes("refusing --out " + out + ": inside repository"), result.stderr);
+  }
+  assert.deepEqual(snapshot(join(root, "public")), before);
+  assert.equal(existsSync(join(root, "new-dir")), false);
+});
+
+test("the v1 --out build refuses a directory spelling and creates nothing", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "v1-out-dir-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const out of [dir + "/missing/", dir + "/missing/.", dir + "/missing/..", dir]) {
+    const result = spawnSync(process.execPath, ["scripts/build-history.mjs", "--out", out], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1, out);
+    assert.ok(result.stderr.includes("refusing --out " + out + ": names a directory"), result.stderr);
+  }
+  assert.deepEqual(readdirSync(dir), []);
+});
+
 test("renderHistory without new pages has no new-pages block", () => {
   assert.doesNotMatch(renderHistory(content()), /new-pages/);
 });
