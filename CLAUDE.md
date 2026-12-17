@@ -67,3 +67,7 @@ adds town-hall events and approved visitor submissions to that calendar.
 - Analytics: PostHog, cookieless.
   `?me=1` turns analytics off on that device (localStorage `lge.analytics-off`), `?me=0` turns it back on.
 - Commits on main need `[allow-commit-on-main: <reason>]` (loopkit guard); otherwise work on a branch.
+
+## Pull request review
+
+Use [Loopkit review](docs/review.md) for changes to this repository. A fresh reviewer checks the proposed commit. An author’s test run alone cannot clear review. Event approval in the daily ingester remains a separate process.
