@@ -7,7 +7,7 @@ import { checkBotId } from "botid/server";
 import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
 import {
   addDays, IDEMPOTENCY_ID, sameSubmittedEvent, sha256, SUBMISSION_EVENT_FIELDS as EVENT_FIELDS, submissionPath,
-  SUBMISSIONS_PREFIX, SUBMIT_DEADLINE_MS, todayMadrid,
+  SUBMISSIONS_PREFIX, SUBMIT_DEADLINE_MS, todayMadrid, validMadridTime,
 } from "../ingest/lib.mjs";
 
 // Keep in sync with the canonical names in public/index.html (covered by the page test).
@@ -77,7 +77,7 @@ function eventFields(body, today) {
   if (title.length < 3 || title.length > 120) return { error: "title" };
   if (!DATE.test(date) || date < today || date > addDays(today, 365) ||
       new Date(date + "T00:00:00Z").toJSON()?.slice(0, 10) !== date) return { error: "date" };
-  if ((timeStart && !TIME.test(timeStart)) || (timeEnd && !TIME.test(timeEnd)) ||
+  if ([timeStart, timeEnd].some(t => t && (!TIME.test(t) || !validMadridTime(`${date}T${t}:00`))) ||
       (timeStart && timeEnd && timeEnd <= timeStart)) return { error: "time" };
   if (!submissionTowns.includes(town)) return { error: "town" };
   if (venue.length < 3 || venue.length > 160) return { error: "venue" };
