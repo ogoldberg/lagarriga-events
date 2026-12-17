@@ -1688,3 +1688,40 @@ docs/history/verification/narrative-sources-en.md: stale, full refresh, history/
 | published `history/spring.html` at `ad7c5c3` vs published at `4d8aafd` | byte-identical |
 | differing lines | none |
 | reader-visible changes to check against `facts.json` | none |
+
+## Publish build recheck after build script change (2026-12-17)
+
+Checked at: 8d158054423396b2e8f112fedff082d95001f0c6
+Pages: history/spring
+Languages: en
+
+Commit `8d15805` changes only argument handling in `scripts/build-history.mjs`: the default build now refuses `--content`, `--facts` and `--progress`, and the `facts` default moved from the option parser to the `--draft`/`--out` path. The publish path (`publish()`) is unchanged: it still runs the report freshness check and writes `publishedPages(root)`, which reads `docs/history/facts.json` by its own fixed path. `git diff ad7c5c3 8d15805 -- scripts/ history/` shows no other change, so the renderer and content are untouched. A fresh reader, who did not write the text or the code, checked whether this changed any published page.
+
+How it was checked:
+
+- `node scripts/build-history.mjs` at `8d15805` refused to build because the reports were stale (exit 1), and `git status` showed no file changed.
+- `publishedPages(root)` from `history/lib/publish.mjs` was run at `8d15805` (this worktree) and written to a scratch folder.
+- The same was run at `ad7c5c3`, the commit of the previous recheck, in a detached worktree that was removed afterwards.
+- `cmp` compared the HEAD render with the `ad7c5c3` render and with the committed `public/history.html`, `public/history/spring.html`, `public/history/water.html` and `public/history/sources.html`.
+
+All four files are byte-identical in all three places (HEAD render, `ad7c5c3` render, committed file). So every check recorded in the "Publish build recheck after sources fix (2026-12-17)" section and the sections it relied on still holds on the spring page as published.
+
+<details>
+<summary>Freshness check before this recheck (exit 1)</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, scripts/build-history.mjs changed
+docs/history/verification/narrative-water-en.md: stale, full refresh, scripts/build-history.mjs changed
+docs/history/verification/narrative-sources-en.md: stale, full refresh, scripts/build-history.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Compared | Result |
+|---|---|
+| published `history/spring.html` at `8d15805` vs at `ad7c5c3` | byte-identical |
+| published `history/spring.html` at `8d15805` vs committed `public/history/spring.html` | byte-identical |
+| differing lines | none |
+| reader-visible changes to check against `facts.json` | none |
