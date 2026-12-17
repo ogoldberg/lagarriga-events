@@ -1426,3 +1426,28 @@ The third recheck’s finding on block 10 is resolved: the passage now quotes th
 | note at | Article 23, p. 800, first column (PDF p. 2); facts `F-valley-water-private-use`, `F-valley-water-public-service` | yes. Block 9 states both facts. The locator matches both facts’ verifier notes (article 23, p. 800, first column, PDF p. 2). |
 | note bm | PDF p. 7, royal order on the Nualart well; facts `F-valley-nualart-cap`, `F-valley-nualart-compensation` | yes. Block 10 states both facts: the declaration, the opening and the daily limit in its first sentence, and the conditional reservation in its second. The locator matches the source URL (`#page=7`) and the verifier notes (PDF p. 7). |
 | note bq | Articles 1.2 and 62.1; facts `F-valley-trlac-exclusion`, `F-valley-trlac-canon` | yes. Block 18 states both facts. The locator matches article 1.2 (verifier note) and article 62.1, which is now in the quoted passage. |
+
+## Fifth fix recheck (2026-12-17)
+
+Checked at: 8967456366ac2d65143480e840957bd44a8b7db6
+
+Commit `8967456` changed only the claim of `F-valley-safareig-prices`: it now names every group the price list gives for the reduced rate, adding Carnet Jove holders and retired people. Its passage, source and verifier note are unchanged, and so is the English text of block 25. A fresh reader, who did not write the text, checked block 25 against the quoted passages of the facts its notes cite (`b`, `bu`) in `facts.json` and the source records in `additional-sources.json`, without reopening external sites, checked that every fact note `bu` lists is stated in the block that cites it and that its locator fits, and checked the new claim against its own passage. Substantive statements had to be in a passage; claims, verifier notes and source records were used only for where a passage sits. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 2 lines</summary>
+
+```
+history/water parts.json part water block 25 en
+history/water parts.json part water note bu en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+Block 25 and note `bu` are supported, and the new claim of `F-valley-safareig-prices` matches its passage group for group; block 25 has one advisory note.
+
+| Field | Text | Supported |
+|---|---|---|
+| p (25) | Today you can go to El Safareig, the old washhouse in Caldes de Montbui, for a bath. General entry costs €8, or €5.25 at the reduced rate. The price list has no lower rate for residents of Caldes. | yes. First sentence: `F-valley-caldes-washhouse` (“l’estructura d’un safareig d’aigua termal”), from the source record “Banys Termals ‘El Safareig’” (Ajuntament de Caldes de Montbui). Second sentence: `F-valley-safareig-prices` (“Entrada general: 8,00 € Entrada reduïda: 5,25 €”). Third sentence: `F-valley-safareig-no-resident`, read from the same full list (“(menors de 16 anys, amb carnet jove, estudiants, jubilats, pensionistes i aturats) Abonament especial de 10 serveis: 60,00 €”), which has no residents’ rate. The new claim of `F-valley-safareig-prices` matches its passage: €8 general, €5.25 reduced for under-16s (“menors de 16 anys”), Carnet Jove holders (“amb carnet jove”), students (“estudiants”), retired people (“jubilats”), pensioners (“pensionistes”) and the unemployed (“aturats”); it leaves out only the 10-visit pass, which the block does not mention. Advisory: “for a bath” rests on the source title (“Banys Termals”) and the entry prices rather than on the quoted washhouse passage, and “old” on the verifier note (a washhouse built for laundry); quoting the service description’s sentence on bathing would make the first sentence self-standing. |
+| note bu | Prices answer; facts `F-valley-safareig-prices`, `F-valley-safareig-no-resident` | yes. Block 25, the only block citing `bu`, states both facts: the two prices in its second sentence and the missing residents’ rate in its third. The locator matches both facts’ verifier notes (“Prices answer”) and the source record (“Preguntes freqüents”, El Safareig). |
