@@ -659,7 +659,7 @@ test("occurrenceKey tells sessions on one day apart, and keeps the day key when 
   const at = (t) => occurrenceKey(u, { dateStart: "2026-12-12", timeStart: t });
   assert.notEqual(at("10:00"), at("15:00"));
   assert.equal(at(null), "x.cat#21560|2026-12-12");
-  assert.equal(at("00:00"), "x.cat#21560|2026-12-12");
+  assert.equal(at("00:00"), "x.cat#21560|2026-12-12|00:00");
   assert.equal(at("10:00"), "x.cat#21560|2026-12-12|10:00");
 });
 
@@ -670,6 +670,7 @@ test("isOnCalendar matches a session by its time, and an untimed occurrence by i
   assert.equal(isOnCalendar(known, u, occ("2026-12-12", "10:00")), true);
   assert.equal(isOnCalendar(known, u, occ("2026-12-12", "15:00")), false);
   assert.equal(isOnCalendar(known, u, occ("2026-12-12", null)), true);
+  assert.equal(isOnCalendar(known, u, occ("2026-12-12", "00:00")), false);
   assert.equal(isOnCalendar(known, u, occ("2026-12-13", "18:00")), true);
   assert.equal(isOnCalendar(known, u, occ("2026-12-14", null)), false);
 });
@@ -791,6 +792,9 @@ test("checkDraft enforces the submission id, optional link, town, date and midni
   };
   const problems = (draft, candidate = c) => checkDraft(draft, candidate, today).join("\n");
   assert.equal(problems(d), "");
+  const untilTwo = {...c, date:{...c.date,timeEnd:"02:00"}};
+  assert.match(problems({...d,endTime:today+"T00:01:00"},untilTwo), /end time/);
+  assert.equal(problems({...d,endTime:today+"T02:00:00"},untilTwo),"");
   assert.match(problems({ ...d, location: "Auditori Municipal, Barcelona" }), /location/);
   assert.match(problems({ ...d, allDay: true, startTime: today, endTime: addDays(today, 1) }), /start time/);
   assert.match(problems({ ...d, startTime: "2026-12-12T00:00:00", endTime: "2026-12-12T00:00:00" }), /start date/);
@@ -1226,6 +1230,31 @@ END:VCALENDAR`;
   const items = parseIcalFeed(feed, {from:"2026-12-11", to:"2026-12-25"});
   assert.deepEqual(items.map(i => [i.dates[0].dateStart,i.dates[0].dateEnd]),
     [["2026-12-10","2026-12-11"], ["2026-12-24","2026-12-25"]]);
+});
+
+test("Diputació placeholder midnight stays untimed while other midnight sessions keep their start", () => {
+  const occurrence = parseRss(RSS.replaceAll("17:00:00","00:00:00")).items[0].dates[0];
+  assert.equal(occurrence.timeStart,null);
+  assert.match(checkDraft(good(), {...cand,date:{...cand.date,timeStart:"00:00"}}, TODAY).join(" "),/start time/);
+});
+
+test("venue times skip prices and never treat a euro amount as an hour", async () => {
+  const {rssTextDate} = await import("./lib.mjs");
+  const prefix = "14 de desembre de 2026 | 12.50 €";
+  assert.equal(rssTextDate(prefix+" | 19.00 h").timeStart,"19:00");
+  assert.equal(rssTextDate(prefix).timeStart,null);
+  for (const price of ["€12.50", "€ 12,50", "EUR 12.50", "12.50 EUR"]) {
+    assert.equal(rssTextDate(`14 de desembre de 2026 | ${price}`).timeStart, null, price);
+    assert.equal(rssTextDate(`14 de desembre de 2026 | ${price} | 19.00 h`).timeStart, "19:00", price);
+  }
+});
+
+test("drafts and one-minute calendar exports respect the Madrid clock change", () => {
+  const event = {...good(), startTime:"2027-03-28T02:30:00", endTime:"2027-03-28T03:30:00"};
+  const candidate = {...cand,date:{dateStart:"2027-03-28",dateEnd:"2027-03-28",timeStart:"02:30"}};
+  assert.match(checkDraft(event,candidate,TODAY).join(" "),/not a real/);
+  const start = "2027-03-28T01:59:00";
+  assert.equal(createArgs({...good(),startTime:start,endTime:start}).endTime,"2027-03-28T03:00:00");
 });
 
 test("an off-town Unbrowser row cannot hide the later valid copy", async () => {
