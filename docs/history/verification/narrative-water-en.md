@@ -2000,3 +2000,27 @@ The round-3 P3 is answered: every fact note `e` names is now stated in block 29,
 |---|---|---|
 | p (29) | From 2018, when the accounts began to include indirect costs, the baths ran at a loss. The auditors’ table shows operating losses of €18,118 in 2018 and €23,378 in 2019. In 2021, when the baths could not open until June, they took in €40,050 and made an operating loss of €32,667. Adding about €8,125 of electricity and cleaning paid by the council, estimated from the 2020 figure, the auditors put the loss at €40,792. | yes. Unchanged text. First and second sentences: `F-valley-caldes-cost` (“RESULTAT D'EXPLOTACIÓ (-)32.666,97 (-)27.007,55 (-)23.377,96 (-)18.118,11 11.077,77 ...” and “a partir de l’exercici 2018, inclou tant els costos directes del servei com d’altres costos indirectes”); every year from 2018 to 2021 in that row is negative, and the figures round correctly. Third: `F-valley-caldes-opened-june-2021` (“no s’ha pogut obrir al públic fins el juny de 2021”) for the June opening; `F-valley-caldes-2021-result` (“Vendes 40.050,11 ... Resultats (-)32.666,97”) for the income and the loss. Fourth: `F-valley-caldes-council-costs` (“no ens ha estat facilitada aquesta dada per a l’exercici 2021 ... no varia significativament respecte l’exercici 2020 ... 8.125,04 euros, de les quals 1.637,37 euros corresponen de despeses d’electricitat i 6.487,67 euros a despeses de neteja”) for “about”, “estimated from the 2020 figure” and “electricity and cleaning”; `F-valley-caldes-2021-result` (“Despeses asumides per l'Ajuntament (-)8.125,04 ... Resultats ajustat (-)40.792,01”) for the adjusted loss. |
 | note e | Section 3.10, PDF pp. 23–24, table comparing 2021 and 2020 and table of results since 2015; facts `F-valley-caldes-cost`, `F-valley-caldes-2021-result`, `F-valley-caldes-opened-june-2021`, `F-valley-caldes-council-costs` | yes. Block 29 states all four facts. The locator fits the downloaded PDF: both tables and all four passages are within section 3.10 on PDF pp. 23–24 (the 2021–2020 table and the council-costs paragraph on p. 23; the 2015–2021 table, the indirect-costs paragraph and the June 2021 sentence on p. 24). The locator names the two tables but not the paragraph holding the new fact’s passage; the page range covers it, and the fact’s verifier note names the paragraph. |
+
+## Renderer merge recheck (main into history/narrative)
+
+Checked at: 76d91b89f5bfa1f34ea6eadbc8e6395913a18682
+Pages: history/water
+Languages: en
+
+Commit `76d91b8` merges origin/main into history/narrative. A fresh reader, who did not write the text or the merge, checked it. In `history/` and `scripts/`, the only change between `e87d31d` (history/narrative before the merge) and `76d91b8` is five added lines in `history/lib/render.mjs`. They wrap the PostHog snippet in a check of `localStorage` key `lge.analytics-off`, so analytics does not load on a device where the owner has turned it off. Draft builds before the merge (`e87d31d`) and after it (`node scripts/build-history.mjs --draft` at `76d91b8`) were compared with `diff -r`. Exactly four files differ: `history.html`, `history/spring.html`, `history/water.html` and `history/sources.html`. In each one, the only differing lines are the same five lines inside the head `<script>` that loads PostHog. No text, notes, citations, links, images, headings or language-switch markup changed. The language switcher calls `window.posthog?.capture?.(...)` with optional chaining, so it still works when PostHog is not loaded. No other script on these pages declares `analyticsOff`.
+
+<details>
+<summary>Freshness check: 1 line</summary>
+
+```
+docs/history/verification/narrative-water-en.md: stale, full refresh, history/lib/render.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Differing lines (each of the four pages) | Reader-visible |
+|---|---|
+| Added before the PostHog loader: comment, `let analyticsOff = false;`, `try { analyticsOff = localStorage.getItem("lge.analytics-off") === "1"; } catch (e) {}`, `if (!analyticsOff) {` | no. Head script; it only decides whether analytics loads |
+| Added `}` after `posthog.init(...)` | no. Closes the same block |

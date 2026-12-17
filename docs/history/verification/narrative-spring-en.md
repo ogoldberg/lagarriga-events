@@ -1589,3 +1589,27 @@ Both fields are supported. The new locator of note `ap` names p. 322 for the roy
 |---|---|---|
 | valley p (4) | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.{ap} | yes. `F-valley-access-disputes` (“sovint ha estat en entredit pels interessos econòmics particulars, que n’han volgut l’exclusivitat”). `F-valley-ruling-1891` (“l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte”). `F-valley-pou-limit-lifted` (“perquè limitava la extracción en vasijas que no excedan de diez litros · A 13 de setembre de 1891 es llegí la sentencia … se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) and `F-valley-pou-revoked-limit` (“se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) carry the September 1891 reading, the revocation and its limit to the vessel restriction. Text unchanged since the merge fix recheck; advisory 1 there (“to the council” rests on the setting of Maurí's council chronicle; the passage says only “es llegí”) still applies. |
 | note ap | Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891; facts `F-valley-pou-limit-lifted`, `F-valley-pou-revoked-limit` | yes. Block 4, the only block citing `ap`, states both facts. The verifier notes place the judgment on p. 324 (PDF p. 67) and the account of the ten-litre limit in the royal order on p. 322; `parts.json` maps p. 322 to PDF p. 65 for the same royal order. Both parts of the extended passage are now covered by the locator. |
+
+## Renderer merge recheck (main into history/narrative)
+
+Checked at: 76d91b89f5bfa1f34ea6eadbc8e6395913a18682
+Pages: history/spring
+Languages: en
+
+Commit `76d91b8` merges origin/main into history/narrative. A fresh reader, who did not write the text or the merge, checked it. In `history/` and `scripts/`, the only change between `e87d31d` (history/narrative before the merge) and `76d91b8` is five added lines in `history/lib/render.mjs`. They wrap the PostHog snippet in a check of `localStorage` key `lge.analytics-off`, so analytics does not load on a device where the owner has turned it off. Draft builds before the merge (`e87d31d`) and after it (`node scripts/build-history.mjs --draft` at `76d91b8`) were compared with `diff -r`. Exactly four files differ: `history.html`, `history/spring.html`, `history/water.html` and `history/sources.html`. In each one, the only differing lines are the same five lines inside the head `<script>` that loads PostHog. No text, notes, citations, links, images, headings or language-switch markup changed. The language switcher calls `window.posthog?.capture?.(...)` with optional chaining, so it still works when PostHog is not loaded. No other script on these pages declares `analyticsOff`.
+
+<details>
+<summary>Freshness check: 1 line</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, history/lib/render.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Differing lines (each of the four pages) | Reader-visible |
+|---|---|
+| Added before the PostHog loader: comment, `let analyticsOff = false;`, `try { analyticsOff = localStorage.getItem("lge.analytics-off") === "1"; } catch (e) {}`, `if (!analyticsOff) {` | no. Head script; it only decides whether analytics loads |
+| Added `}` after `posthog.init(...)` | no. Closes the same block |
