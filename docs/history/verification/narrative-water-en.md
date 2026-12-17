@@ -1325,3 +1325,30 @@ Fourteen of the seventeen earlier problems are resolved. One narration (block 19
 | 15 | p (23) | In 2018 the fountain’s water was classified as unfit to drink because one chemical parameter exceeded the legal limit. | yes. `F-valley-pou-unfit`; source `spring-access` is dated 2018. |
 | 16 | narration (50) | … whether a town should have a say in, or a return from, a natural asset that the state lets private holders use. | yes. Matches block 16’s right to use. |
 | 17 | figure alt text (13), unchanged | … the nearest about 12 metres from the edge of the mapped heritage site … | yes. `F-valley-water-zone-distance` (11.9457 m), cited by note `bb` in the caption and block 14. May stay. |
+
+## Second fix recheck (2026-12-17)
+
+Checked at: 700b5fe37609fdef9a0057479be70ebee5380c0c
+
+Commit `700b5fe` reworded the three fields the fix recheck marked “no”. The same fresh reader checked the English fields the freshness check listed since `b55e7d6dc859d8df7a11b2423b5f80d5449c1382` against the claims, quoted passages and verifier notes in `facts.json` and the source records in `additional-sources.json`, without reopening external sites. Narrations were judged against what the nearby cited blocks establish. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 3 lines</summary>
+
+```
+history/water parts.json part water block 10 en
+history/water parts.json part water block 19 en
+history/water parts.json part water block 49 en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+All three remaining problems are resolved, and no new statement goes beyond the passages.
+
+| Earlier problem (fix recheck) | Field (block) | New text | Supported |
+|---|---|---|---|
+| 4 | p (10) | In 1891 a royal order on Nualart’s well recorded a mining engineer’s report that it could yield 2,765 litres a day without affecting the springs already declared of public utility. The owners of those springs kept the right to claim compensation for any harm. | yes. `F-valley-nualart-cap` and `F-valley-nualart-compensation`; the name now matches the passage (“pozo de Nualart”). |
+| 2 | narration (19) | Neither source we read says whether the cànon is among the tax rules that still apply to mineral and thermal water. | yes. The two sources cited in block 18 are `trlac-2003` and `aca-canon`. The `trlac-2003` passage keeps the title VI tax rules without naming the cànon, and the `aca-canon` passages describe the cànon without mentioning mineral or thermal water. The narration reports that gap and asserts nothing more. Its scope is the readings in the ledger; no fact records a full-text search of either source. |
+| 1 | narration (49) | The water rises under the town, but the mining law gives a grant’s holder the exclusive right to use the granted water, and the right to stop work inside its protection zone that could harm it. | yes. Matches `F-valley-mining-exclusive` (article 28), as stated in block 16. It no longer claims exclusive use of all water inside the zone. |
