@@ -1613,3 +1613,43 @@ docs/history/verification/narrative-spring-en.md: stale, full refresh, history/l
 |---|---|
 | Added before the PostHog loader: comment, `let analyticsOff = false;`, `try { analyticsOff = localStorage.getItem("lge.analytics-off") === "1"; } catch (e) {}`, `if (!analyticsOff) {` | no. Head script; it only decides whether analytics loads |
 | Added `}` after `posthog.init(...)` | no. Closes the same block |
+
+## Publish build recheck (2026-12-17)
+
+Checked at: 4d8aafdafa1b09c871ff55e70c76e84e90ea12f8
+Pages: history/spring
+Languages: en
+
+Commit `4d8aafd` adds `history/lib/publish.mjs` and changes `history/lib/render.mjs`, so this report needed a full refresh. A fresh reader, who did not write the text or the code, checked it.
+
+What was compared:
+
+- The published page, rendered with `publishedPages(root)` from `history/lib/publish.mjs` at `4d8aafd` and written to a scratch folder.
+- The draft page, built with `node scripts/build-history.mjs --draft` at `4d8aafd`.
+- The draft page built the same way at `6717046` (main before this change), in a detached worktree that was removed afterwards. Its tree is the same as `3a41167`, the commit of the last recheck (both trees are `48078ca`).
+
+`cmp` finds `history/spring.html` byte-identical in all three builds. No line differs. The renderer change only adds a `newPages` option to `renderHistory` (v1) and a `styles` argument to the shared page shell, which the narrative pages do not pass. So every claim already checked in this report still holds on the page as published.
+
+The page's links stay inside the published set: the part navigation links to /history/water, /history (v1, whose English title is the same "History of La Garriga") and /history/sources. `vercel.json` already rewrites /history/spring, /history/water and /history/sources to their files.
+
+The new block at the top of v1 (`public/history.html`) links to this page with the title from `history/narrative/parts.json`. It makes no factual claim. Its text says only that parts of the history are retold as a story, in English for now. Apart from that block and its four CSS lines, the v1 page is byte-identical to `renderHistory` without `newPages` and to the committed `public/history.html` at `6717046`.
+
+<details>
+<summary>Freshness check before this recheck (exit 1)</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, history/lib/publish.mjs changed
+docs/history/verification/narrative-water-en.md: stale, full refresh, history/lib/publish.mjs changed
+docs/history/verification/narrative-sources-en.md: missing
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Compared | Result |
+|---|---|
+| published `history/spring.html` vs draft at `4d8aafd` | byte-identical |
+| draft at `4d8aafd` vs draft at `6717046` (tree of `3a41167`) | byte-identical |
+| differing lines | none |
+| reader-visible changes to check against `facts.json` | none |
