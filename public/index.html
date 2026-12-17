@@ -422,10 +422,10 @@ const span = e => {
   const z = x => r.tzid === "UTC" ? zUTC(new Date(x)) : zIn(new Date(x), r.tzid);
   return {start: z(r.start), end: z(r.end || r.start), rrule: r.rrule, rdates: r.rdates.map(z), exdates: r.exdates.map(z), tzid: r.tzid};
 };
-// Google's add link takes one rule and no extra or skipped dates; any other series adds this one date there.
 // A weekly class: a series that repeats by the week. Other repeats (a run of daily dates,
 // a monthly date, extra dates) are listed day by day like one-off events.
 const isClass = e => !!(e.seriesId && e.repeats === "WEEKLY");
+// Google's add link takes one rule and no extra or skipped dates; any other series adds this one date there.
 const wholeOnGoogle = e => !!(e.series && e.series.rrule && !e.series.rdates.length && !e.series.exdates.length);
 function gLink(e) {
   const whole = wholeOnGoogle(e);
