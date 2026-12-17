@@ -89,6 +89,7 @@ function renderer({ sources, images }, langs, sourcePath) {
           case "narration":
             return translations(langs, "p", block.text, inline, ' class="narration"');
           case "p":
+          case "h2":
           case "h3":
             return translations(langs, block.type, block.text, format);
           case "ul":
@@ -175,6 +176,10 @@ function shell({ title, description, heading, body, page, langs, headScript, scr
   const extraStyles = page ? `
 .narration{font-style:italic;color:var(--mute)}
 .guide>li{margin-block:1.5rem}
+.companion{margin:2rem 0;padding:1.2rem 1.4rem;background:var(--card);border-left:4px solid var(--sun)}
+.companion>a{font:700 1.35rem Outfit,system-ui,sans-serif}
+.companion p{margin:.4rem 0 0}
+.history article h2{margin-top:2rem}
 .guide p{margin-block:.35rem}
 .part-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 .part-nav a{padding-block:.6rem}` : "";
@@ -296,7 +301,7 @@ export function resolveLegacyAnchors({ overview, chapters, parts }, v1Anchors = 
   const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]));
   for (const part of parts) {
     for (const id of part.chapters) index(byId.get(id), id, `/history/${part.id}`, id);
-    for (const key of noteNumbers([...part.opening, ...part.bridge]).keys()) sources.add(part.notes[key].source);
+    for (const key of noteNumbers(part.companionTo ? part.blocks : [...part.opening, ...part.bridge]).keys()) sources.add(part.notes[key].source);
   }
   const notes = {};
   for (const [fragment, old] of Object.entries(v1Anchors)) {
@@ -342,7 +347,14 @@ export function renderSite(content, { parts, langs = LANGS } = {}) {
   }
   const home = navLink("/history", overview.title);
   const sources = navLink("/history/sources", labels.sources);
-  const guide = content.parts.map((part) => {
+  // Companion essays are optional reading, outside the previous/next sequence.
+  const sequence = selected.filter((part) => !part.companionTo);
+  const companions = selected.filter((part) => part.companionTo);
+  const companionLink = (part) => `<aside class="companion">
+${navLink(`/history/${part.id}`, part.title)}
+${translations(langs, "p", part.teaser)}
+</aside>`;
+  const guide = content.parts.filter((part) => !part.companionTo).map((part) => {
     if (!selected.includes(part)) return `<li>${translations(langs, "span", part.title)}</li>`;
     const list = part.chapters.map((id) => `<li>${navLink(chapterUrl(id), byId.get(id).title)}</li>`).join("\n");
     return `<li>${navLink(`/history/${part.id}`, part.title)}
@@ -359,12 +371,13 @@ ${intro.noteList()}
 <nav>
 ${translations(langs, "h2", labels.chapters)}
 <ol class="guide">${guide}</ol>
+${companions.map(companionLink).join("\n")}
 ${sources}
 </nav>
 ${translations(langs, "h2", labels.timeline)}
 ${intro.chronology(chapterUrl)}`);
 
-  for (const [i, part] of selected.entries()) {
+  for (const [i, part] of sequence.entries()) {
     const { id, title, teaser, opening, bridge, notes } = part;
     const frame = view.section(id, { blocks: [...opening, ...bridge], notes });
     const split = noteNumbers(opening).size;
@@ -374,11 +387,25 @@ ${split ? frame.noteList(1, split) : ""}
 ${part.chapters.map((key) => view.chapter(key, byId.get(key))).join("\n")}
 ${frame.prose(bridge)}
 ${split < frame.count ? frame.noteList(split + 1) : ""}
+${companions.filter((page) => page.companionTo === id).map(companionLink).join("\n")}
 <nav class="part-nav">
-${neighbour(selected[i - 1], "prev")}
+${neighbour(sequence[i - 1], "prev")}
 ${home}
 ${sources}
-${neighbour(selected[i + 1], "next")}
+${neighbour(sequence[i + 1], "next")}
+</nav>`);
+  }
+  for (const page of companions) {
+    const body = view.section(page.id, page);
+    const parent = sequence.find((part) => part.id === page.companionTo);
+    add(`history/${page.id}`, page.title, page.teaser, `<article>
+${body.prose(page.blocks)}
+${body.noteList()}
+</article>
+<nav class="part-nav">
+${parent ? navLink(`/history/${parent.id}`, parent.title) : ""}
+${home}
+${sources}
 </nav>`);
   }
   const description = Object.fromEntries(langs.map((lang) => [lang, `${labels.sources[lang]} · ${labels.credits[lang]}`]));

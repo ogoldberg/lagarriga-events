@@ -707,6 +707,64 @@ test("welcome calls location.replace for old links and leaves new fragments alon
   assert.deepEqual(replacements, ["/history/taken-back#war", "/history/spring#valley", "/history/sources#sources"]);
 });
 
+function withCompanion() {
+  const content = siteFixture();
+  const { opening, notes } = citedOpening().parts[0];
+  content.parts.push({
+    id: "water", companionTo: "spring", chapters: [],
+    title: translated("Whose water is it?"), teaser: translated("Visit the washhouse."),
+    blocks: [{ type: "h2", text: translated("The washhouse") }, ...opening], notes,
+  });
+  return content;
+}
+
+test("a companion has its own citations and links without joining the numbered history", () => {
+  const content = withCompanion();
+  const pages = site(content);
+  checkSiteLinks(pages);
+  const water = pages.get("history/water.html");
+  assert.match(water, /<h2 [^>]+>The washhouse<\/h2>/);
+  assert.match(water, /href="#water-n1"[\s\S]*id="water-n1"[\s\S]*#src-crat2022/);
+  assert.match(water, /href="\/history\/spring"/);
+  assert.doesNotMatch(water, /rel="(?:next|prev)"/);
+  for (const page of [welcome, spring]) {
+    assert.match(pages.get(page), /href="\/history\/water"[^>]*>Whose water is it\?<\/a>[\s\S]*Visit the washhouse/);
+  }
+  assert.doesNotMatch(pages.get(welcome).split('<ol class="guide">')[1].split('</ol>')[0], /history\/water/);
+  assert.match(pages.get(spring), /href="\/history\/taken-back" rel="next"/);
+  assert.doesNotMatch(pages.get(taken), /history\/water|rel="next"/);
+});
+
+test("partial builds link companions and their parent only when present", () => {
+  const content = withCompanion();
+  for (const parts of [["spring"], ["water"], ["spring", "water"]]) {
+    const pages = site(content, { parts, langs: ["en"] });
+    checkSiteLinks(pages);
+    assert.equal(pages.get(welcome).includes('href="/history/water"'), parts.includes("water"));
+    assert.equal(pages.has("history/water.html"), parts.includes("water"));
+    if (parts.includes("water")) {
+      const nav = pages.get("history/water.html").split('<nav class="part-nav">')[1];
+      assert.equal(nav.includes('href="/history/spring"'), parts.includes("spring"), parts.join(","));
+    }
+    if (parts.includes("spring")) assert.doesNotMatch(pages.get(spring), /rel="next"/);
+  }
+});
+
+test("companion validation checks the parent, headings, teaser and citations", () => {
+  const content = withCompanion();
+  const page = content.parts.at(-1);
+  content.parts[1].bridge = [];
+  assert.deepEqual(validateHistory(content), []);
+  page.companionTo = "water";
+  page.chapters = ["valley"];
+  page.teaser.en = "In 2018";
+  page.blocks[0].text.en = "The vote {a}";
+  page.blocks[1].text.es = "Sin nota";
+  const issues = validateHistory(content).join("\n");
+  for (const reason of [/water.*companionTo/, /water.*chapters/, /water.*teaser en.*digit/,
+    /water.*block 0.*en.*note/, /water.*block 1.*es.*no note/]) assert.match(issues, reason);
+});
+
 test("the frozen v1 anchor table is read from disk and reaches the welcome page's redirects", (t) => {
   const source = fileURLToPath(new URL("./fixtures/history-narrative/", import.meta.url));
   const narrative = mkdtempSync(join(tmpdir(), "history-anchors-"));

@@ -7046,5 +7046,685 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Verified 2026-12-12 by the coordinating session (not the researcher) from the downloaded PDF; PDF p. 1, record card, read from the rendered page."
+  },
+  {
+    "id": "F-valley-access-passage",
+    "chapter": "valley",
+    "claim": "The well stood on private ground and people reached it through a small passage.",
+    "source": "spring-access",
+    "passage": "de propiedad particular, y se accedía a él a través de un pequeño pasillo",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Penultimate paragraph. The subject is the well within the privately owned plot."
+  },
+  {
+    "id": "F-valley-access-move",
+    "chapter": "valley",
+    "claim": "The council allowed the owner to move the well to the street so the passage could be closed. The well by the street was built in 1872.",
+    "source": "spring-access",
+    "passage": "El Ayuntamiento lo permitió, y este es el Pou Calent",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Final paragraph, including the two preceding sentences and the date following the quoted words. The owner wanted to close the passage and requested a move to the street. The council agreed and the well at the street was built in 1872."
+  },
+  {
+    "id": "F-valley-pou-files",
+    "chapter": "valley",
+    "claim": "The municipal archive lists an 1863 agreement over the Pou Calent and a lawsuit over its water dated 1888–89.",
+    "source": "spring-archive",
+    "passage": "Conveni entre l´Ajuntament i Joan Blancafort i Llavina sobre el Pou Calent. 1863. - Plet per l´aigua del Pou Calent 1888-1889.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. The Pou Calent entries list the dates of the agreement and lawsuit. The catalogue does not give the verdict."
+  },
+  {
+    "id": "F-valley-spa-pressure",
+    "chapter": "valley",
+    "claim": "The display by the well credits pressure from spa businesses with bringing about rules on how much water residents could use and for what purposes.",
+    "source": "spring-panels",
+    "passage": "van forçar que es regulés la quantitat i l’ús de l’aigua",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Historical display, panel 2 on the spa business. Read the final paragraph about the businesses seeking to end communal uses, including the rest of the sentence specifying residents."
+  },
+  {
+    "id": "F-valley-wells-loss",
+    "chapter": "valley",
+    "claim": "The display attributes the loss of hot water in most houses with thermal wells in recent decades to overextraction for large projects.",
+    "source": "spring-panels",
+    "passage": "per la sobreexplotació que se n’ha fet en grans projectes",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Historical display, panel 3, opening paragraph. In the same sentence the display specifies most homes with thermal wells, hot water lost over recent decades and the attributed cause."
+  },
+  {
+    "id": "F-valley-more-wells",
+    "chapter": "valley",
+    "claim": "In a 2008 interview one resident linked the loss of water with the digging of more wells.",
+    "source": "spring-memory",
+    "passage": "han anat fent més pous i l’aigua s’ha anat perdent",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Closing exchange, first speaker on the decline."
+  },
+  {
+    "id": "F-valley-water-heating",
+    "chapter": "valley",
+    "claim": "In that interview another resident recalled heating the house with hot water.",
+    "source": "spring-memory",
+    "passage": "la calefacció i tot que ens anava amb aigua calenta",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Closing exchange, response to the comment about new wells."
+  },
+  {
+    "id": "F-valley-warm-water",
+    "chapter": "valley",
+    "claim": "The same resident recalled still having a little lukewarm water.",
+    "source": "spring-memory",
+    "passage": "aigua tèbia fins a última hora",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Located verbatim and independently verified in context. Same response, immediately followed by the speaker saying a little remained."
+  },
+  {
+    "id": "F-valley-well-d-rate",
+    "chapter": "valley",
+    "claim": "In 1892 the authorities corrected the recorded flow of a privately owned well in La Garriga to about 12,700 litres a day.",
+    "source": "spring-well-order",
+    "passage": "529 litros 20 centilitros por hora",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Gaceta, PDF p. 19, printed p. 413, first order under Reales órdenes, paragraphs 1–3. The order gives the private well’s corrected flow as 529.20 litres per hour and rounds the daily figure to 12.700 cubic metres."
+  },
+  {
+    "id": "F-valley-well-d-limit",
+    "chapter": "valley",
+    "claim": "They kept the daily withdrawal limit at 2,765 litres because they judged that taking more would harm older wells.",
+    "source": "spring-well-order",
+    "passage": "el perjuicio que se ocasionaría á otros pozos",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Same order, paragraphs 2–3. The scan gives a daily limit of 2.765 cubic metres and explains the risk to existing wells. The printed word following the excerpt is prexistentes, split across two lines."
+  },
+  {
+    "id": "F-valley-caldes-purchase",
+    "chapter": "valley",
+    "claim": "In 1997 the council of Caldes de Montbui bought the spa Termas La Salud, acquiring its thermal water rights.",
+    "source": "spring-caldes-rights",
+    "passage": "drets de l'aigua termal",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Council notice of 20 February 2026, opening three paragraphs. The deeds date the purchase to 1997. The body uses Termas La Salud and includes the rights among the assets transferred."
+  },
+  {
+    "id": "F-valley-caldes-public-use",
+    "chapter": "valley",
+    "claim": "The council credits that purchase with making the baths at El Safareig possible through public rights to use thermal water.",
+    "source": "spring-caldes-rights",
+    "passage": "va fer possibles projectes com els banys termals El Safareig",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Same notice, paragraph beginning “Aquesta adquisició”. The council explicitly connects El Safareig to the public right to use the water."
+  },
+  {
+    "id": "F-valley-caldes-sharing",
+    "chapter": "valley",
+    "claim": "In May 2026 Caldes de Montbui announced an agreement between the council and two spa groups to share the water of a common well.",
+    "source": "spring-caldes-well",
+    "passage": "l'Ajuntament i els dos grups balnearis",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Council notice of 13 May 2026, opening and last paragraph of Antecedents. The date is that of the announcement. The three operators share a common well."
+  },
+  {
+    "id": "F-valley-caldes-fountains",
+    "chapter": "valley",
+    "claim": "Under the agreement all three were to contribute equal shares for the public fountains and the Fundació Residència Santa Susanna.",
+    "source": "spring-caldes-well",
+    "passage": "contribuiran en parts iguals al subministrament social",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Repartiment del cabal, second paragraph. Each contributes one cubic metre per hour at the reference flow. The allocations for the fountains and residence are distinct from the municipal baths."
+  },
+  {
+    "id": "F-valley-caldes-shortage",
+    "chapter": "valley",
+    "claim": "If the flow fell the agreement provided for the agreed percentages to apply to the reduced supply.",
+    "source": "spring-caldes-well",
+    "passage": "s'aplicaran els percentatges anteriors",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Repartiment del cabal, paragraph immediately below the table. The percentages apply when available flow falls."
+  },
+  {
+    "id": "F-valley-caldes-washhouse",
+    "chapter": "valley",
+    "claim": "El Safareig in Caldes de Montbui is a place for public bathing in a former thermal washhouse built for washing clothes.",
+    "source": "spring-caldes-baths",
+    "passage": "l'estructura d'un safareig d'aigua termal",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Municipal service description, first two paragraphs. The public baths use the structure of a thermal washhouse built for laundry."
+  },
+  {
+    "id": "F-valley-caldes-lleo",
+    "chapter": "valley",
+    "claim": "A geologist writing in Calderí in 2023 remembered a stronger flow at the Font del Lleó in Caldes de Montbui and described a sharp decline there in the 1980s.",
+    "source": "spring-caldes-flow",
+    "passage": "una important davallada en el cabal de la Font del Lleó",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. In the 4 April 2023 article, see the byline and paragraphs 2–3 of Repàs sobre el consum d’aigua termal. The author remembers the fountain running more strongly and places a marked decline in the 1980s. This is a recollection about the fountain."
+  },
+  {
+    "id": "F-valley-caldes-cost",
+    "chapter": "valley",
+    "claim": "The accounts for the public thermal baths in Caldes de Montbui showed operating losses in 2018 and 2019, including indirect costs.",
+    "source": "spring-caldes-accounts",
+    "passage": "el compte de pèrdues i guanys del servei de banys públics",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Audit for 2021, section 3.10, PDF p. 24 (printed p. 22), operating result row and following paragraph. The losses were €18,118.11 in 2018 and €23,377.96 in 2019, including indirect costs. The audit was signed on 24 February 2023 (PDF p. 35)."
+  },
+  {
+    "id": "F-valley-caldes-neighbours",
+    "chapter": "valley",
+    "claim": "Reporting on El Safareig’s tenth anniversary in 2025, Vallès Oriental Televisió said more than 35% of users were from Caldes de Montbui.",
+    "source": "spring-caldes-local",
+    "passage": "Més d'un 35% dels usuaris són del poble",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Report of 2 April 2025, subheading and first paragraph. The percentage concerns users of El Safareig, not the percentage of town residents who used it."
+  },
+  {
+    "id": "F-valley-caldes-low-flow",
+    "chapter": "valley",
+    "claim": "Under the Caldes common well agreement, if the flow fell below half its reference level, extraordinary measures would require unanimous agreement among the parties.",
+    "source": "spring-caldes-terms",
+    "passage": "mesures extraordinàries que es considerin oportunes, adoptades per unanimitat de les parts",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Council record, item 4, PDF pp. 22–23, sections 7.1 and 7.2. The reference flow is 14.34 cubic metres per hour. Below 7.17, extraordinary measures require unanimity. The correction leaves section 7 unchanged."
+  },
+  {
+    "id": "F-valley-motion-access",
+    "chapter": "valley",
+    "claim": "On 27 June 2018 La Garriga’s council considered a six-part motion that called for negotiations on temporary, affordable spa access for residents.",
+    "source": "spring-thermal-motion",
+    "passage": "una utilització temporal i a preu popular",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF pp. 50–52. The second proposal sought an interim arrangement for residents at the local thermal facilities while rights were examined. The six points appear together on p. 52."
+  },
+  {
+    "id": "F-valley-motion-baths",
+    "chapter": "valley",
+    "claim": "The fifth proposal called for a study of the feasibility of public thermal baths and the best location on municipal land.",
+    "source": "spring-thermal-motion",
+    "passage": "fer uns banys termals públics",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52, fifth proposal. The requested study covered both feasibility and location."
+  },
+  {
+    "id": "F-valley-motion-caldes",
+    "chapter": "valley",
+    "claim": "During the debate the proposer cited Caldes de Montbui’s conversion of its municipal washhouse into thermal baths.",
+    "source": "spring-thermal-debate",
+    "passage": "ha reconvertit el safareig municipal en uns banys termals",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording around 1:43:05–1:43:13. The comparison occurs in the reply before the vote. The written motion does not name this example."
+  },
+  {
+    "id": "F-valley-motion-vote",
+    "chapter": "valley",
+    "claim": "La Garriga’s council rejected the six proposals in a single vote, with eleven against, five in favour and one abstention.",
+    "source": "spring-thermal-motion",
+    "passage": "desestima la moció",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF pp. 52–53. One result covers the full motion. There was no separate vote on the baths."
+  },
+  {
+    "id": "F-valley-motion-discussion",
+    "chapter": "valley",
+    "claim": "Announcing the result, the chair said there would be discussions about whether to commission feasibility studies.",
+    "source": "spring-thermal-debate",
+    "passage": "amb el compromís d’obrir aquests espais de debat",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording around 1:44:59–1:45:15. The chair described a commitment to discuss whether to commission studies. This does not establish that a study took place."
+  },
+  {
+    "id": "F-valley-motion-heat",
+    "chapter": "valley",
+    "claim": "The sixth proposal sought a study of using the thermal water’s geothermal energy for municipal buildings and other purposes.",
+    "source": "spring-thermal-motion",
+    "passage": "Encarregar un estudi per a l’aprofitament de l’energia geotèrmica de les aigües termals",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Clause six covers municipal premises and other uses. The fifth clause concerns the feasibility and siting of public baths."
+  },
+  {
+    "id": "F-valley-water-access-2022",
+    "chapter": "valley",
+    "claim": "On 26 January 2022 the CUP asked for future working groups to consider making the thermal water available to everyone in La Garriga.",
+    "source": "water-2022-debate",
+    "passage": "posar a l’abast de tot el poble de la Garriga",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The request at 20:09–20:16 concerns future working groups. The municipal news report confirms the speaker’s group and the request for public access."
+  },
+  {
+    "id": "F-valley-water-caldes-2022",
+    "chapter": "valley",
+    "claim": "In the same debate a PSC speaker spoke favourably of the idea of public access and cited Caldes.",
+    "source": "water-2022-debate",
+    "passage": "com ja estan fent a Caldes",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Handoff at 21:05, comparison at 21:43–21:49. The speaker says only Caldes. The 2018 intervention explicitly names Caldes de Montbui."
+  },
+  {
+    "id": "F-valley-water-vote-2022",
+    "chapter": "valley",
+    "claim": "On 26 January 2022 all seventeen councillors voted to join the Associació de Viles Termals de Catalunya and approve its statutes.",
+    "source": "water-2022-vote",
+    "passage": "S’adopta l’acord per unanimitat.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Page 18 identifies membership and the statutes. Page 19 records seventeen votes in favour. Public bathing was discussed but was not the subject of this vote."
+  },
+  {
+    "id": "F-valley-water-register-search",
+    "chapter": "valley",
+    "claim": "On 13 December 2026 no entry identified either study in the La Garriga public contract register search. Only seven rows had award dates in 2018, seven in 2019 and none in 2020.",
+    "source": "water-register",
+    "passage": "dos mòduls frigorífics per a la màquina de geotèrmia de CanRaspall",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Filter id_organisme_contractant = 0808850006, 383 rows, 359 distinct file codes. Counts by data_adjudicacio. Search of titles and descriptions where available, ignoring accents and case, including termal, balneari, banys, Pou Calent, geotèrmia and viabilitat. The passage identifies the sole geothermal hit, equipment installation under 11685/2023. The datasets overlap and cannot exclude internal work or an award under a broader heading."
+  },
+  {
+    "id": "F-valley-water-platform-search",
+    "chapter": "valley",
+    "claim": "On 13 December 2026 no La Garriga publication identified a commission for either study on the public procurement platform.",
+    "source": "water-platform",
+    "passage": "dos mòduls frigorífics per a la màquina de geotèrmia de Can Raspall",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Filter codi_ine10 = 0808850006, 331 rows, 324 distinct file codes. Search of titles and descriptions where available, ignoring accents and case, including termal, balneari, banys, Pou Calent, geotèrmia and viabilitat. The passage identifies the sole geothermal hit, equipment installation under 11685/2023. The datasets overlap and cannot exclude internal work or an award under a broader heading."
+  },
+  {
+    "id": "F-valley-motion-deeds",
+    "chapter": "valley",
+    "claim": "The CUP brought the motion. Its first proposal called for reviewing the original deeds to clarify the rights of the operators and the municipality.",
+    "source": "spring-thermal-motion",
+    "passage": "estudiï els originals de les escriptures",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Page 50 identifies the group as CUP-PA. The introduction on p. 52 uses CUP. Clause one concerns the rights of both the operators and the municipality."
+  },
+  {
+    "id": "F-valley-motion-fee",
+    "chapter": "valley",
+    "claim": "The third proposal asked the council to consider a fee for using thermal water, with meters to measure the flow.",
+    "source": "spring-thermal-motion",
+    "passage": "si s’escau, implantar una taxa d’aprofitament d’aigües termals",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Clause three makes the fee conditional and includes the installation of meters."
+  },
+  {
+    "id": "F-valley-motion-allowance",
+    "chapter": "valley",
+    "claim": "The fourth proposal sought clarity on how much thermal water the operators were allowed to use.",
+    "source": "spring-thermal-motion",
+    "passage": "Aclarir definitivament la quantitat d’aigua termal que poden utilitzar les empreses explotadores",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Clause four concerns permitted use. It gives no figure for withdrawals."
+  },
+  {
+    "id": "F-valley-motion-objection",
+    "chapter": "valley",
+    "claim": "One speaker opposing the motion argued that the proposals went beyond the council’s powers.",
+    "source": "water-motion-response",
+    "passage": "les competències municipals en aquesta matèria",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording at 1:26:44–1:26:53. The speaker explicitly withholds support and argues the proposals exceed municipal powers. This is the speaker’s assessment. The vote does not tell us the reasons of everyone who voted against."
+  },
+  {
+    "id": "F-valley-motion-separate-debate",
+    "chapter": "valley",
+    "claim": "The same speaker was open to discussing the feasibility studies separately from the motion.",
+    "source": "water-motion-response",
+    "passage": "estem oberts a parlar-ne",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording at 1:28:17–1:28:25. The speaker explicitly refers to the requested feasibility studies and excludes discussion within the present motion. This does not establish a commitment to order either study."
+  },
+  {
+    "id": "F-valley-motion-access-terms",
+    "chapter": "valley",
+    "claim": "The second clause set no price, assigned no payment to the council and proposed no ownership stake in a spa for the town.",
+    "source": "spring-thermal-motion",
+    "passage": "Negociar immediatament",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, PDF p. 52. Read the full second clause, from SEGON to TERCER. It calls for negotiations over temporary access at an affordable price while the deeds are reviewed. It leaves out any amount, payer, division of cost or acquisition of an ownership interest. This describes the scope of that clause only. The first clause asks for clarification of existing rights."
+  },
+  {
+    "id": "F-valley-motion-compensation",
+    "chapter": "valley",
+    "claim": "In the debate, the CUP proposer raised the possibility of the council helping to cover the cost of affordable spa access for residents and said the arrangement was still open.",
+    "source": "water-motion-compensation",
+    "passage": "fins i tot compensant-ho per part de l’Ajuntament, està per definir",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Item 11, recording at 1:41:55–1:42:02 and 1:42:20–1:42:27. Local transcription of the official video. The speaker explains affordable access for residents and mentions possible municipal compensation. No amount, payee, share of the price or commitment to pay is specified. The essay paraphrases the reply."
+  },
+  {
+    "id": "F-valley-pou-reopening",
+    "chapter": "valley",
+    "claim": "In June 2026 La Garriga’s council reopened the Pou Calent public fountain on carrer Banys after replacing the pump.",
+    "source": "water-pou-reopening",
+    "passage": "després de substituir la bomba",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 9 June 2026, paragraphs 1–3. The council identifies the public fountain and street, dates the reopening to the previous Thursday and describes the pump replacement."
+  },
+  {
+    "id": "F-valley-pou-hours",
+    "chapter": "valley",
+    "claim": "The council reported that the fountain ran continuously from 9 am to 9 pm every day.",
+    "source": "water-pou-reopening",
+    "passage": "raja entre les 9 i les 21 hores, de manera ininterrompuda",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 9 June 2026, lead and paragraph 2. The lead specifies daily operation."
+  },
+  {
+    "id": "F-valley-pou-temperature",
+    "chapter": "valley",
+    "claim": "According to the council, water at the spout could reach 57°C.",
+    "source": "water-pou-reopening",
+    "passage": "arriba a sortir a 57 graus",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 9 June 2026, paragraph 4. The temperature is for the water as it comes out."
+  },
+  {
+    "id": "F-valley-pou-grate",
+    "chapter": "valley",
+    "claim": "The 2017 plans for carrer Banys called for cleaning the bronze spout and drain grate of the Pou Calent fountain.",
+    "source": "water-banys-plans",
+    "passage": "neteja del broc de bronze, neteja de la reixeta de desguàs",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. February 2017, PDF p. 68. Item IPOCA001 provides for cleaning both parts of the fountain."
+  },
+  {
+    "id": "F-valley-pou-drainage",
+    "chapter": "valley",
+    "claim": "The 2017 plans proposed a combined sewer for carrer Banys. We could not trace the route from the fountain drain in the drawings.",
+    "source": "water-banys-plans",
+    "passage": "El sistema és unitari",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. February 2017, PDF p. 6, Sanejament. The drainage drawings on PDF pp. 348–350 do not establish where the fountain water goes. The proposal alone cannot confirm a connection."
+  },
+  {
+    "id": "F-valley-pou-street-washing",
+    "chapter": "valley",
+    "claim": "During the drought in October 2023 La Garriga resumed washing its streets using water drawn from the Pou Calent well. El Garric did not say whether it was collected after passing through the spout.",
+    "source": "water-street-washing",
+    "passage": "utilitzant-ne de termal i no potable, extreta del Pou Calent",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. El Garric 212, PDF p. 15, opening paragraphs and Servei ordinari. The account identifies the source of the water and leaves the collection point unspecified."
+  },
+  {
+    "id": "F-valley-caldes-irrigation",
+    "chapter": "valley",
+    "claim": "In Caldes de Montbui the irrigation system for the Hortes de Baix collected surplus thermal water from spas and washhouses.",
+    "source": "water-caldes-irrigation",
+    "passage": "la millora de l'eficiència de la recollida d'aigües termals sobrants de balnearis i safareigs",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. 3 July 2015, opening paragraphs and section on thermal water and rainwater. The council describes the irrigation project for the growers of the Hortes de Baix."
+  },
+  {
+    "id": "F-valley-pou-households",
+    "chapter": "valley",
+    "claim": "In September 1888, 293 heads of household met at the municipal schools to discuss use of the Pou Calent.",
+    "source": "g2-mauri1954",
+    "passage": "293 caps de casa",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 321 (PDF p. 64), September 1888 meeting. The account gives the venue in the call for the assembly, then records attendance and the discussion of the communal well."
+  },
+  {
+    "id": "F-valley-pou-vessels",
+    "chapter": "valley",
+    "claim": "A royal order of 31 December 1888 limited the capacity of each vessel used to draw water at the Pou Calent to ten litres.",
+    "source": "g2-mauri1954",
+    "passage": "en vasijas que no excedan de diez litros",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 322 (PDF p. 65), royal order of 31 December 1888. The wording quoted in the town history specifies vessel size. It gives no daily allowance."
+  },
+  {
+    "id": "F-valley-pou-appeal",
+    "chapter": "valley",
+    "claim": "In February 1889 the town decided to appeal the royal order and cover the costs through a levy on residents.",
+    "source": "g2-mauri1954",
+    "passage": "por medio de un repartimiento vecinal",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 322 (PDF p. 65), municipal meeting of 9 February 1889. The account records the decision to appeal and the proposed way of paying the expenses. It does not establish that the levy was collected."
+  },
+  {
+    "id": "F-valley-santa-isabel-flow",
+    "chapter": "valley",
+    "claim": "The town history reports that, according to the March 1890 council minutes, a municipal commission attributed reduced flow at another public well, in plaça de Santa Isabel, to water conduits and requested a notarial record. The account does not establish the cause.",
+    "source": "g2-mauri1954",
+    "passage": "conductes d’absorció d’aigua",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, pp. 322–323 (PDF pp. 65–66), account of the minutes of 23 March 1890. The list on p. 322 identifies the municipal wells. Page 323 gives the commission’s view of the drop in water at plaça de Santa Isabel and its request for a notarial record. The author expressly attributes this version to the municipal minutes."
+  },
+  {
+    "id": "F-valley-pou-limit-lifted",
+    "chapter": "valley",
+    "claim": "The judgment read to the council in September 1891 lifted the restriction on the size of vessels used at the Pou Calent.",
+    "source": "g2-mauri1954",
+    "passage": "en cuanto a la limitación expresada",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 324 (PDF p. 67), judgment read on 13 September 1891. The judgment revoked the order of 31 December 1888 as to the stated restriction. The account on p. 322 identifies that restriction as the ten-litre vessel limit. The September date is the reading of the judgment."
+  },
+  {
+    "id": "F-valley-water-private-use",
+    "chapter": "valley",
+    "claim": "Under Spain’s 1879 water law, if work on an artesian well threatened to divert or reduce water for an existing private use with lawfully acquired rights, the mayor could suspend the work on a complaint from those affected.",
+    "source": "water-law-1879",
+    "passage": "mediante denuncia de los interesados en el segundo, podrá suspender las obras",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Article 23, p. 800, first column (PDF p. 2). The second case in article 23 concerns an existing private use. The household in the question illustrates that case. The power was discretionary. No local application of the law is asserted."
+  },
+  {
+    "id": "F-valley-pou-guard",
+    "chapter": "valley",
+    "claim": "In 1910 La Garriga’s council refused a request from four spa owners to post a guard at the Pou Calent at their own expense.",
+    "source": "g2-mauri1954",
+    "passage": "de posar un guarda al pou, pagat per ells",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. III, p. 325 (PDF p. 68), council decision of 5 June 1910. The entry records the refusal, lists four proprietors and specifies who offered to pay the guard."
+  },
+  {
+    "id": "F-valley-baths-cleaning",
+    "chapter": "valley",
+    "claim": "A 1466 grant of two houses with baths in La Garriga required the recipient to clean the tubs every week.",
+    "source": "g1-mauri-v1r3",
+    "passage": "netejar cada setmana les banyeres",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. I, §192, pp. 395–396 (PDF pp. 150–151), grant of 10 May 1466. The account describes the two houses and the terms of the grant. Weekly cleaning applied to the tubs."
+  },
+  {
+    "id": "F-valley-baths-lodging",
+    "chapter": "valley",
+    "claim": "The grant required the recipient to lodge up to twenty poor people who came to the baths for treatment.",
+    "source": "g1-mauri-v1r3",
+    "passage": "fins el nombre de vint pobres",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Vol. I, §192, pp. 395–396 (PDF pp. 150–151), grant of 10 May 1466. The lodging clause specified a maximum of twenty. It records an obligation, with no count of people actually housed."
+  },
+  {
+    "id": "F-valley-baths-free-services",
+    "chapter": "valley",
+    "claim": "Spain’s 1874 bath regulations required spa owners to provide water, baths and an attendant’s services free to patients who documented their poverty.",
+    "source": "water-baths-1874",
+    "passage": "Facilitarán gratuitamente las aguas, baños y el servicio de bañero",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Articles 50 and 69, pp. 416–417 (PDF pp. 4–5). Article 69 spans the page break and refers to article 50 for eligibility. The rule concerns the services listed."
+  },
+  {
+    "id": "F-valley-baths-certificates",
+    "chapter": "valley",
+    "claim": "Patients had to present a mayor’s certificate of poverty and a doctor’s certificate prescribing the waters.",
+    "source": "water-baths-1874",
+    "passage": "justificando estos su pobreza con certificado del Alcalde",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. Articles 50 and 69, pp. 416–417 (PDF pp. 4–5). Article 50 also specifies the certificate from the doctor who prescribed the waters."
+  },
+  {
+    "id": "F-valley-baths-attendance",
+    "chapter": "valley",
+    "claim": "The attendance table for the 1893 season listed 11 of 711 bathers in La Garriga and 78 of 2,511 in Caldes de Montbui as poor. It gives neither their place of residence nor who paid.",
+    "source": "water-attendance-1893",
+    "passage": "Acomodados. Pobres. Tropa. Total.",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. 25 February 1894, p. 122 (PDF p. 10), 1893 season, Barcelona rows. The La Garriga row reads 700 / 11 / » / 711. The Caldas de Montbuy row reads 2.308 / 78 / 125 / 2.511. The figures come from the Pobres and Total columns. The categories do not establish that particular services were provided free."
+  },
+  {
+    "id": "F-valley-water-workshops",
+    "chapter": "valley",
+    "claim": "La Garriga’s Agenda 21 plan records that participants in public workshops repeatedly expressed a wish for the whole town to benefit more directly from the thermal springs.",
+    "source": "water-agenda-21",
+    "passage": "pugui ser aprofitat col·lectivament i de manera més directa pel conjunt de garriguencs i garriguenques.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Fitxa 118, action 9.1.3, description (PDF p. 214). The phrase “s’ha repetit en diverses ocasions” refers to the wish expressed in the workshops. The plan records no agreement on a specific remedy."
+  },
+  {
+    "id": "F-valley-water-zone-request",
+    "chapter": "valley",
+    "claim": "In 2000 the Spanish official gazette published notice of a request from Balneari Blancafort and Termes la Garriga for a joint protection zone for their mineral water.",
+    "source": "water-zone-notice",
+    "passage": "solicitud de perímetro de protección conjunto del agua minero medicinal para el «Balneari Blancafort» y para las «Termes la Garriga»",
+    "passageLang": "es",
+    "verified": true,
+    "verifierNote": "Independently verified. BOE 42, p. 2136, centre column. This notice records the application only."
+  },
+  {
+    "id": "F-valley-water-zone-record",
+    "chapter": "valley",
+    "claim": "The Generalitat’s mining cadastre lists the joint protection zone for Termes Victòria de la Garriga and Blancafort Resort as granted and gives the date 10 June 2003.",
+    "source": "water-zone-register",
+    "passage": "PERÍMETRE CONJUNT LA GARRIGA · TERMES VICTÒRIA DE LA GARRIGA i BLANCAFORT RESORT · ATORGAT · 2003-06-10T00:00:00+02:00",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Fields NOM, TITULAR, SITUACIO and DATPROF of MINES_MINEROMED.3. The date is reported as recorded. The legal instrument was not available for comparison."
+  },
+  {
+    "id": "F-valley-water-zone-sites",
+    "chapter": "valley",
+    "claim": "The joint perimeter contains the entire mapped Pou Calent heritage site, six wells of Termes la Garriga and one Blancafort borehole.",
+    "source": "water-zone-map",
+    "passage": "PERÍMETRE CONJUNT LA GARRIGA · POU CALENT · TERMES LA GARRIGA · POU BLANCAFORT",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The official projected geometries show all six distinct heritage vertices inside the boundary with no edge crossings. The spa points are 50, 49, 4, 46, 47, 48 (wells 1 to 6) and 3 (borehole). The snapshot preserves all ten features, including the duplicate perimeter."
+  },
+  {
+    "id": "F-valley-water-zone-distance",
+    "chapter": "valley",
+    "claim": "The closest mapped Termes well point lies about 12 metres from the edge of the mapped Pou Calent site.",
+    "source": "water-zone-map",
+    "passage": "Pou 1 · POU CALENT",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Independently calculated from EPSG 25831 features 50 and 32559. The distance from (440593.66, 4614905.62) to (440588.401, 4614894.8942) is 11.9457 m. The next closest point lies 17.6 m away. This measures a gap on the surface only."
+  },
+  {
+    "id": "F-valley-water-zone-scope",
+    "chapter": "valley",
+    "claim": "The mapped positions alone cannot establish ownership of the water or whether pumping from one well affects another.",
+    "source": "water-zone-map",
+    "passage": "TITULAR · CAPTACIO · NOM_ACTUAL",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The data identify holders, locations and a protection zone. They include no deeds or hydraulic observations from which to draw either conclusion."
+  },
+  {
+    "id": "F-valley-water-return-interval",
+    "chapter": "valley",
+    "claim": "The Generalitat asks spas to report on the water they draw every six months.",
+    "source": "water-spa-returns",
+    "passage": "Aquest tràmit s’ha de realitzar cada sis mesos.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. The DAMT procedure for spas covers the volume of water extracted. The guidance allows a common meter where individual meters are missing."
+  },
+  {
+    "id": "F-valley-water-return-fields",
+    "chapter": "valley",
+    "claim": "The blank form asks for monthly meter readings, volumes drawn and well levels. It gives no actual readings or authorised pumping limits for La Garriga.",
+    "source": "water-spa-meter",
+    "passage": "Lectura del comptador (m3) · Volum extret (m3) · Nivell dels pous",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. Sections 6 and 7 ask for monthly totals and maximum, minimum and mean levels. The blank form supplies no local results or limits."
+  },
+  {
+    "id": "F-valley-water-reply-operators",
+    "chapter": "valley",
+    "claim": "In a written reply to the Parlament de Catalunya in 2001, the Generalitat listed Balneari Blancafort and Balneari Termes Victòria de La Garriga among the operators authorised to draw mineral water.",
+    "source": "water-spa-reply",
+    "passage": "Balneari Blancafort · Balneari Termes Victòria de La Garriga, SA",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. BOPC 199, 20 June 2001, file 314-05850/06, pp. 32–33, point 1. The entry for Termes Victòria de La Garriga is distinct from the one that follows it."
+  },
+  {
+    "id": "F-valley-water-reply-reports",
+    "chapter": "valley",
+    "claim": "The Generalitat’s 2001 reply said mineral water operators reported the flow they extracted and the water levels every six months. It gave no extraction figures for either spa in La Garriga.",
+    "source": "water-spa-reply",
+    "passage": "semestralment, els explotadors d’aigües minerals presenten un informe · el cabal extret, els nivells",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Independently verified. BOPC 199, 20 June 2001, file 314-05850/06, pp. 32–33, point 5. The reply describes reporting in general. It does not establish whether either spa filed reports or whether any survive."
+  },
+  {
+    "id": "F-valley-water-returns-search",
+    "chapter": "valley",
+    "claim": "On 13 December 2026, Agenda La Garriga’s online search found no completed declaration for either spa or dated series of water meter readings for the Pou Calent.",
+    "source": "water-returns-search",
+    "passage": "I could not locate a completed declaration for either spa or a dated series of water meter readings for the Pou Calent.",
+    "passageLang": "en",
+    "verified": true,
+    "verifierNote": "Independently replicated the checks of the data catalogue, information request subjects, groundwater data, plenary records and mayoral lists. The search leaves open whether the spas filed reports and whether records exist."
   }
 ]

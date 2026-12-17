@@ -178,6 +178,327 @@ test("--claim-scope expands a changed part note to its opening and bridge in eve
   assert.equal(run("--claim-scope", "missing").status, 1);
 });
 
+import * as historyChecks from "../scripts/history-coverage.mjs";
+
+function reportFixture(t) {
+  const { dir, run, narrative } = cliFixture(t);
+  const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
+  const commit = () => {
+    git("add", ".");
+    git("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "snapshot");
+    return git("rev-parse", "HEAD");
+  };
+  const path = join(dir, "docs/history/verification");
+  mkdirSync(path);
+  const render = join(dir, "history/lib/render.mjs");
+  const chapter = join(narrative, "chapters/01-valley.json");
+  git("init", "-q");
+  const base = commit();
+  const write = (file, page, lang, sha = base) => {
+    const report = join(path, file);
+    writeFileSync(report, "Checked at: " + sha + "\nPages: " + page + "\nLanguages: " + lang + "\n");
+    return report;
+  };
+  return { dir, run, narrative, write, base, render, chapter, commit };
+}
+
+test("a late English edit makes the same translated field stale until checked again", (t) => {
+  const { write, chapter, run, commit } = reportFixture(t);
+  const report = write("narrative-spring-ca.md", "history/spring", "ca");
+  const content = JSON.parse(readFileSync(chapter));
+  content.blocks[0].text.en += " Changed.";
+  writeFileSync(chapter, JSON.stringify(content));
+  const sha = commit();
+  const result = run("--stale", report);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "history/spring chapter valley block 0 ca");
+  writeFileSync(report, "\nChecked at: " + sha + "\n", { flag: "a" });
+  const checked = run("--stale", report);
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.equal(checked.stdout, "");
+});
+
+test("Checked at must pin a commit even when HEAD would give a clean comparison", (t) => {
+  const { write, run, dir } = reportFixture(t);
+  const branch = execFileSync("git", ["branch", "--show-current"], { cwd: dir, encoding: "utf8" }).trim();
+  for (const ref of ["HEAD", branch]) {
+    const report = write("narrative-spring-en.md", "history/spring", "en", ref);
+    const result = run("--stale", report);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Checked at.*SHA/);
+    const check = run("--check-reports", "--pages", "history/spring", "--langs", "en");
+    assert.equal(check.status, 1);
+    assert.match(check.stdout, /Checked at.*SHA/);
+  }
+});
+
+test("wrong, missing and misspelled report headers and failed comparisons never count as fresh", (t) => {
+  const { write, run, narrative, commit } = reportFixture(t);
+  for (const [file, page, lang, problem] of [
+    ["narrative-spring-en.md", "history/taken-back", "en", /history\/spring/],
+    ["narrative-spring-en.md", "history/spring", "es", /Languages/],
+    ["custom.md", "history/sprng", "en", /sprng/],
+    ["custom.md", "history", "de", /de/],
+    ["custom.md", "", "en", /Pages/],
+    ["custom.md", "history", "", /Languages/],
+  ]) {
+    const result = run("--stale", write(file, page, lang));
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, problem);
+    assert.equal(result.stdout, "");
+  }
+  const file = join(narrative, "parts.json");
+  const original = readFileSync(file);
+  writeFileSync(file, "{");
+  const bad = commit();
+  writeFileSync(file, original);
+  for (const sha of [bad, "missing"]) {
+    const result = run("--stale", write("custom.md", "history", "en", sha));
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, "");
+    assert.ok(result.stderr);
+  }
+});
+
+test("report manifest fixes all 24 scopes and detects a missing or misbound report", (t) => {
+  const { run, write } = reportFixture(t);
+  const expected = [];
+  for (const name of ["welcome", "spring", "owners", "resort", "taken-back", "town", "water", "sources"]) {
+    for (const lang of ["en", "ca", "es"]) {
+      const file = "narrative-" + name + "-" + lang + ".md";
+      const page = name === "welcome" ? "history" : "history/" + name;
+      expected.push({ file: "docs/history/verification/" + file, page, lang });
+      write(file, page, lang);
+    }
+  }
+  assert.deepEqual(historyChecks.REQUIRED_REPORTS, expected);
+  const fresh = run("--check-reports");
+  assert.equal(fresh.status, 0, fresh.stderr);
+  assert.equal(fresh.stdout, "");
+  rmSync(write("narrative-sources-ca.md", "history/sources", "ca"));
+  write("narrative-spring-en.md", "history/town", "en");
+  const failed = run("--check-reports");
+  assert.equal(failed.status, 1);
+  assert.match(failed.stdout, /narrative-sources-ca.md.*missing/);
+  assert.match(failed.stdout, /narrative-spring-en.md.*wrong header/);
+  assert.equal(run("--check-reports", "--pages", "history/spring", "--langs", "es").status, 0);
+  assert.equal(run("--check-reports", "--pages", "history/sprng").status, 1);
+});
+
+test("a renderer or untracked page file requires a full refresh even with no prose changes", (t) => {
+  const { dir, render, write, run, base, commit } = reportFixture(t);
+  const report = write("narrative-spring-en.md", "history/spring", "en");
+  writeFileSync(render, "// change");
+  commit();
+  writeFileSync(join(dir, "history/page.css"), "p{}");
+  const changed = run("--output-changes", base);
+  assert.equal(changed.status, 0, changed.stderr);
+  assert.equal(changed.stdout, "history/lib/render.mjs\nhistory/page.css\n");
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: history/lib/render.mjs\nfull refresh: history/page.css\n");
+  const check = run("--check-reports", "--pages", "history/spring", "--langs", "en");
+  assert.equal(check.status, 1);
+  assert.match(check.stdout, /stale, full refresh, history\/lib\/render.mjs/);
+});
+
+test("additional sources beside facts cannot replace a v1 source", (t) => {
+  const { dir, narrative } = cliFixture(t);
+  const docs = join(dir, "docs/history");
+  const sharedDir = join(dir, "history/content");
+  const extra = { id: "archive", title: "Archive", url: "https://example.org/archive" };
+  writeFileSync(join(docs, "additional-sources.json"), JSON.stringify([extra, { ...extra, id: "fixture" }]));
+  const content = loadHistory(narrative, join(docs, "facts.json"), { sharedDir });
+  assert.deepEqual(content.sources.get("archive"), extra);
+  assert.equal(content.sources.get("fixture").title, "Fixture record");
+  assert.match(content.loadErrors.join(" "), /additional-sources.json.*duplicate id fixture/);
+});
+
+test("a report accounts for additional sources at both revisions", (t) => {
+  const { dir, run, chapter, write, commit } = reportFixture(t);
+  const file = join(dir, "docs/history/additional-sources.json");
+  const extra = { id: "archive", title: "Archive", url: "https://example.org/archive" };
+  const entry = JSON.parse(readFileSync(chapter));
+  entry.notes.a.source = extra.id;
+  writeFileSync(chapter, JSON.stringify(entry));
+  writeFileSync(file, JSON.stringify([extra]));
+  const report = write("narrative-spring-en.md", "history/spring", "en", commit());
+  const clean = run("--stale", report);
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.equal(clean.stdout, "");
+  writeFileSync(file, JSON.stringify([{ ...extra, title: "Revised" }]));
+  const edited = run("--stale", report);
+  assert.equal(edited.status, 0, edited.stderr);
+  assert.match(edited.stdout, /history\/spring chapter valley block 0 en/);
+  assert.match(edited.stdout, /history\/spring chapter valley note a en/);
+});
+
+test("the companion title and teaser affect the page that links to it", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  content.parts.push({ id: "water", chapters: [], companionTo: "spring",
+    title: { en: "Water" }, teaser: { en: "Follow the water." }, blocks: [] });
+  const changed = structuredClone(content);
+  changed.parts.at(-1).teaser.en = "Who decides?";
+  assert.ok(historyChecks.claimScope({ content }, { content: changed }).some(line =>
+    line.startsWith("history/spring ") && line.endsWith("teaser en")));
+});
+
+test("the overview title is the home link on every part and companion page", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  content.parts.push({ id: "water", chapters: [], companionTo: "spring",
+    title: { en: "Water" }, teaser: { en: "Follow the water." }, blocks: [] });
+  const changed = structuredClone(content);
+  changed.overview.title.en = "History revised";
+  const lines = historyChecks.claimScope({ content }, { content: changed });
+  for (const page of ["spring", "owners", "water", "sources"]) {
+    assert.ok(lines.includes(`history/${page} home title en`), `${page}: ${lines.join(", ")}`);
+  }
+});
+
+test("a part title is the previous or next link on its neighbours' pages", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  const changed = structuredClone(content);
+  changed.parts[1].title.en = "Owners revised";
+  const lines = historyChecks.claimScope({ content }, { content: changed });
+  assert.ok(lines.includes("history/spring next title en"), lines.join(", "));
+  changed.parts[0].title.en = "Spring revised";
+  const both = historyChecks.claimScope({ content }, { content: changed });
+  assert.ok(both.includes("history/owners prev title en"), both.join(", "));
+});
+
+test("a draft with gaps links each part to its neighbour in the selection", () => {
+  const content = loadHistory(fixtureDir, join(fixtureDir, "facts.json"));
+  content.parts.push({ ...structuredClone(content.parts[1]), id: "resort", chapters: [], title: { en: "Resort" } });
+  content.progress = { parts: ["spring", "resort"], langs: ["en"] };
+  const changed = structuredClone(content);
+  changed.parts.at(-1).title.en = "Resort revised";
+  const lines = historyChecks.claimScope({ content }, { content: changed });
+  assert.ok(lines.includes("history/spring draft next title en"), lines.join(", "));
+});
+
+test("a report checked with a draft selection stays fresh when nothing changed", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  writeFileSync(join(narrative, "progress.json"), JSON.stringify({ parts: ["spring"], langs: ["en"] }));
+  const report = write("narrative-spring-en.md", "history/spring", "en", commit());
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "");
+});
+
+test("changing the draft selection in progress.json requires a full refresh", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  const progress = join(narrative, "progress.json");
+  writeFileSync(progress, JSON.stringify({ parts: ["spring", "water"], langs: ["en"] }));
+  const report = write("narrative-spring-en.md", "history/spring", "en", commit());
+  writeFileSync(progress, JSON.stringify({ parts: ["spring"], langs: ["en"] }));
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: history/narrative/progress.json\n");
+});
+
+test("changing the old note anchors requires a full refresh", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  const anchors = join(narrative, "v1-note-anchors.json");
+  writeFileSync(anchors, JSON.stringify({ "valley-n1": "spring#valley-n20" }));
+  const report = write("narrative-welcome-en.md", "history", "en", commit());
+  writeFileSync(anchors, JSON.stringify({}));
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: history/narrative/v1-note-anchors.json\n");
+});
+
+const mapImage = {
+  id: "pou-calent", file: "pou-calent.svg", width: 800, height: 600, alt: { en: "Map of the spring" },
+  author: "Fixture author", sourceUrl: "https://example.org/map",
+  licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+};
+
+test("additional images are scoped to the selected content and cannot replace shared images", (t) => {
+  const { dir, narrative, run } = cliFixture(t);
+  const sharedDir = join(dir, "history/content");
+  const shared = { ...mapImage, id: "tower", file: "tower.jpg" };
+  writeFileSync(join(sharedDir, "images.json"), JSON.stringify([shared]));
+  writeFileSync(join(narrative, "additional-images.json"), JSON.stringify([
+    mapImage, { ...mapImage, id: "tower" }, { ...mapImage, id: "" },
+  ]));
+  const content = loadHistory(narrative, join(dir, "docs/history/facts.json"), { sharedDir });
+  assert.deepEqual(content.images.get("tower"), shared);
+  assert.deepEqual(content.images.get("pou-calent"), mapImage);
+  assert.equal(content.images.size, 2);
+  assert.match(content.loadErrors.join(" "), /additional-images\.json.*duplicate id tower/);
+  assert.match(content.loadErrors.join(" "), /additional-images\.json.*non-empty/);
+  assert.equal(run("--parts", "spring").status, 1);
+});
+
+test("--claim-scope refuses a checked commit with conflicting image ids", (t) => {
+  const { dir, narrative, run, commit } = reportFixture(t);
+  const file = join(narrative, "additional-images.json");
+  writeFileSync(join(dir, "history/content/images.json"), JSON.stringify([mapImage]));
+  writeFileSync(file, JSON.stringify([mapImage]));
+  const bad = commit();
+  rmSync(file);
+  const result = run("--claim-scope", bad);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /additional-images\.json.*duplicate id pou-calent/);
+});
+
+test("additional image edits affect the companion figure and its sources credit at both revisions", (t) => {
+  const { narrative, run, write, commit } = reportFixture(t);
+  const file = join(narrative, "additional-images.json");
+  const partFile = join(narrative, "parts.json");
+  const parts = JSON.parse(readFileSync(partFile));
+  parts.push({ id: "water", chapters: [], companionTo: "spring",
+    title: { en: "Water" }, teaser: { en: "Follow the water." },
+    blocks: [{ type: "figure", image: mapImage.id, label: true }] });
+  writeFileSync(partFile, JSON.stringify(parts));
+  writeFileSync(file, JSON.stringify([mapImage]));
+  const sha = commit();
+  const report = write("map.md", "history/water history/sources", "en", sha);
+  const check = (...args) => {
+    const result = run(...args);
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim().split("\n").filter(Boolean);
+  };
+  assert.deepEqual(check("--claim-scope", sha), []);
+  assert.deepEqual(check("--stale", report), []);
+  const fields = ["history/sources images.json image pou-calent", "history/water parts.json part water block 0"];
+  for (const [change, langs] of [
+    [{ alt: { en: "Revised map" } }, ["en"]],
+    [{ author: "Revised credit" }, ["ca", "en", "es"]],
+  ]) {
+    writeFileSync(file, JSON.stringify([{ ...mapImage, ...change }]));
+    assert.deepEqual(check("--claim-scope", sha), fields.flatMap(field => langs.map(lang => field + " " + lang)));
+    assert.deepEqual(check("--stale", report), fields.map(field => field + " en"));
+  }
+});
+
+test("changing the map SVG requires a full refresh even with no metadata edits", (t) => {
+  const { dir, run, write, commit } = reportFixture(t);
+  const path = "public/history/img/pou-calent.svg";
+  mkdirSync(join(dir, "public/history/img"), { recursive: true });
+  writeFileSync(join(dir, path), "<svg/>");
+  const report = write("narrative-water-en.md", "history/water", "en", commit());
+  writeFileSync(join(dir, path), "<svg><circle/></svg>");
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: " + path + "\n");
+});
+
+test("changing a photograph's bytes requires a full refresh even with no metadata edits", (t) => {
+  const { dir, run, write, commit } = reportFixture(t);
+  const path = "public/history/img/well.jpg";
+  mkdirSync(join(dir, "public/history/img"), { recursive: true });
+  writeFileSync(join(dir, path), "old photo");
+  const report = write("narrative-water-en.md", "history/water", "en", commit());
+  writeFileSync(join(dir, path), "new photo");
+  const stale = run("--stale", report);
+  assert.equal(stale.status, 0, stale.stderr);
+  assert.equal(stale.stdout, "full refresh: " + path + "\n");
+  const check = run("--check-reports", "--pages", "history/water", "--langs", "en");
+  assert.equal(check.status, 1);
+  assert.match(check.stdout, /stale, full refresh, public\/history\/img\/well.jpg/);
+});
+
 import { siteFixture } from "./history-fixture.mjs";
 import { claimScope } from "../scripts/history-coverage.mjs";
 import { validateHistory } from "../history/lib/validate.mjs";

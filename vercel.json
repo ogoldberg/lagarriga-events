@@ -23,6 +23,7 @@
     { "source": "/history/resort", "destination": "/history/resort.html" },
     { "source": "/history/taken-back", "destination": "/history/taken-back.html" },
     { "source": "/history/town", "destination": "/history/town.html" },
+    { "source": "/history/water", "destination": "/history/water.html" },
     { "source": "/history/sources", "destination": "/history/sources.html" }
   ],
   "headers": [

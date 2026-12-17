@@ -225,7 +225,12 @@ function draftFixture(t, { image = true, scratchRepo = false } = {}) {
   const repo = scratchRepo ? join(dir, "repo") : root;
   if (scratchRepo) {
     for (const path of ["history", "scripts", "package.json"]) {
-      cpSync(join(root, path), join(repo, path), { recursive: true });
+      cpSync(join(root, path), join(repo, path), {
+        recursive: true,
+        // The small test site supplies its own chapters and images alongside the frozen tables.
+        filter: (src) => src !== join(root, "history/narrative/chapters")
+          && src !== join(root, "history/narrative/additional-images.json"),
+      });
     }
     mkdirSync(join(repo, "public"));
   }

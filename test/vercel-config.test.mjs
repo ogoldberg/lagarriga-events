@@ -25,7 +25,7 @@ test("vercel.json serves /history", () => {
 
 test("vercel.json rewrites each part and sources after BotID and /history", () => {
   const index = config.rewrites.findIndex(({ source }) => source === "/history");
-  for (const slug of ["spring", "owners", "resort", "taken-back", "town", "sources"]) {
+  for (const slug of ["spring", "owners", "resort", "taken-back", "town", "water", "sources"]) {
     const path = `/history/${slug}`;
     const i = config.rewrites.findIndex(({ source }) => source === path);
     assert.ok(i > index, path);
