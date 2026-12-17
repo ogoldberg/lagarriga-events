@@ -1653,3 +1653,38 @@ docs/history/verification/narrative-sources-en.md: missing
 | draft at `4d8aafd` vs draft at `6717046` (tree of `3a41167`) | byte-identical |
 | differing lines | none |
 | reader-visible changes to check against `facts.json` | none |
+
+## Publish build recheck after sources fix (2026-12-17)
+
+Checked at: ad7c5c3b7e48ddb6f29aa8d6cf14e308191f1d26
+Pages: history/spring
+Languages: en
+
+Commit `ad7c5c3` changes `history/lib/render.mjs` and `history/lib/publish.mjs`: `renderSite` now takes `welcome: false`, which `publishedPages` passes, so the unpublished welcome page is not rendered and its citations no longer reach the sources list. A fresh reader, who did not write the text or the code, checked whether this changed the spring page.
+
+How it was checked:
+
+- `publishedPages(root)` from `history/lib/publish.mjs` was run at `ad7c5c3` (this worktree) and written to a scratch folder.
+- The same was run at `4d8aafd`, the commit of the previous publish build recheck, in a detached worktree that was removed afterwards.
+- `cmp` compared the two outputs.
+
+`public/history/spring.html` is byte-identical in both builds. `public/history.html` (v1) and the other part page are also byte-identical; only `public/history/sources.html` differs (24 source lines removed, see the sources report). So every check recorded in the "Publish build recheck (2026-12-17)" section and the sections it relied on still holds on the page as published.
+
+<details>
+<summary>Freshness check before this recheck (exit 1)</summary>
+
+```
+docs/history/verification/narrative-spring-en.md: stale, full refresh, history/lib/publish.mjs changed
+docs/history/verification/narrative-water-en.md: stale, full refresh, history/lib/publish.mjs changed
+docs/history/verification/narrative-sources-en.md: stale, full refresh, history/lib/publish.mjs changed
+```
+
+</details>
+
+**Verdict CLEAN**
+
+| Compared | Result |
+|---|---|
+| published `history/spring.html` at `ad7c5c3` vs published at `4d8aafd` | byte-identical |
+| differing lines | none |
+| reader-visible changes to check against `facts.json` | none |
