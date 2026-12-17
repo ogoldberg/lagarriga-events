@@ -1001,6 +1001,200 @@ The following timeline links to this part were also checked against the correspo
 - `welcome-n57` · 1961 First excavation of the Roman baths at Can Terrers · `F-before-can-terrers-dig-1961`
 - `welcome-n62` · 2001 Can Terrers is declared a Bé Cultural d’Interès Nacional · `F-before-can-terrers-bcin-2001`
 
+## Independent English check · 14 December 2026
+
+Checked at: ba405fc95062a3aceadb25b5e52b853997f59c89
+Pages: history/spring
+Languages: en
+
+Gemini through Antigravity read the rendered guide, part, English source text and fact records. The tables record the full check before the final corrections. The follow-up below supersedes the affected rows.
+
+The first review of 38a4420 prompted changes to the dates and attribution of pump and temperature statements, the distinction between authorising and completing a closure, the leaflet and household accounts, and the wording of the geological and archaeological evidence. The second reader found the English text expressed all 96 facts in 76 notes. We checked every marker and fact ID against the chapter files.
+
+The second review prompted three changes to match the leaflet’s time reference, avoid treating the carving as the sole condition, and describe a common origin as something an author considered. Two lead-ins are now questions. The inherited photo description remains. The [photographer’s description](https://commons.wikimedia.org/wiki/File:La_Garriga_(Sant_Esteve_2007)_021.jpg) explicitly identifies the view from la Doma. This is image metadata, independently checked against the credited image page.
+
+The coverage comparison with v1 still omits F-valley-spring-60-doma, which refers to the spring at the placeta de Santa Isabel. The owner needs to decide whether to retain that separate reading. See the [research notes](../pou-calent-research.md) for the two additions omitted from the earlier draft.
+
+### Cited text and reverse check
+
+| Scope | Marker | Fact ID | Stated | Exact supporting English excerpt | Supported |
+|---|---|---|---|---|---|
+| valley | `{j}` (`n1`) | `F-valley-single-spring` | yes | The *Gran Enciclopèdia Catalana* puts La Garriga’s only naturally flowing thermal spring here, with the water drawn through a well in a small area. | yes |
+| valley | `{am}` (`n2`) | `F-valley-santa-isabel-closed-1903` | yes | On 24 May 1903 the council gave permission to close the square’s public well because it was in poor condition. | yes |
+| valley | `{an}` (`n3`) | `F-valley-pou-depth` | yes | At the Pou Calent, the town’s tourism site says, the water is drawn from 65 metres down. *(also `n3` in para 10: about 59 °C at depth, below 50 °C at the surface, unfit to drink)* | yes |
+| valley | `{w}` (`n4`) | `F-valley-pou-calent-coat-of-arms` | yes | Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms. | yes |
+| valley | `{x}` (`n5`) | `F-valley-maria-baths` | yes | The leaflet recalls the public baths next door, the baths *de la Maria*, still there until shortly before the account was written. | **no** (`"shortly before"` narrows `"not many years ago"`) |
+| valley | `{x}` (`n5`) | `F-valley-thermal-water-laundry` | yes | It tells us that hot spring water was even delivered to people’s homes for the washing. | yes |
+| valley | `{ah}` (`n6`) | `F-valley-access-passage` | yes | The well stood on private ground, and people reached it through a small passage. | yes |
+| valley | `{ah}` (`n6`) | `F-valley-access-move` | yes | In 1872 the council agreed to let the owner move the well to the street so the passage could be closed. *(with `{ao}` for 1872)* | yes |
+| valley | `{ah}` (`n6`) | `F-valley-pou-lintel` | yes | The street well was built that year, but the date it carries is 1863, when its public use was confirmed. | yes |
+| valley | `{ao}` (`n7`) | `F-valley-pou-arms-1872` | yes | The condition was that the town’s arms be carved in the stone above the new well. | **no** (`"The condition"` implies sole condition; passage adds another proviso) |
+| valley | `{v}` (`n8`) | `F-valley-access-disputes` | yes | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves. | yes |
+| valley | `{v}` (`n8`) | `F-valley-ruling-1891` | yes | In 1891, according to the leaflet, the courts ruled that using the water in common was lawful. | yes |
+| valley | `{ap}` (`n9`) | `F-valley-pou-limit-lifted` | yes | The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well. | yes |
+| valley | `{ap}` (`n9`) | `F-valley-pou-revoked-limit` | yes | The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well. | yes |
+| valley | `{t}` (`n10`) | `F-valley-hot-water-houses` | yes | The *Gran Enciclopèdia Catalana* says that every house in the sector around the spring had naturally hot water, and that some households used it to heat their homes in winter. | yes |
+| valley | `{u}` (`n11`) | `F-valley-hot-water-privilege-lost` | yes | The town’s leaflet says that as exploitation of the thermal water increased, most houses in the centre that had once had hot water for free lost that privilege. | yes |
+| valley | `{ak}` (`n12`) | `F-valley-wells-loss` | yes | The Pou Calent display says that in recent decades most homes with thermal wells lost their hot water because large projects drew too much of it. | yes |
+| valley | `{al}` (`n13`) | `F-valley-more-wells` | yes | In a 2008 interview, one resident recalled how the water dwindled as people dug more wells. | yes |
+| valley | `{al}` (`n13`) | `F-valley-water-heating` | yes | Another remembered heating the house with it. | yes |
+| valley | `{al}` (`n13`) | `F-valley-warm-water` | yes | A little water still came through, that resident recalled, but it was only lukewarm. | yes |
+| valley | `{k}` (`n14`) | `F-valley-spring-over-60` | yes | The *Gran Enciclopèdia Catalana* gives more than 60 °C at the spring. | yes |
+| valley | `{aq}` (`n15`) | `F-valley-pou-temperature` | yes | It said the water could reach 57 °C at the spout. | yes |
+| valley | `{aq}` (`n15`) | `F-valley-pou-reopening` | yes | In June 2026 the council reopened the fountain on carrer Banys after replacing the pump. | yes |
+| valley | `{n}` (`n16`) | `F-valley-water-classification` | yes | The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive. | yes |
+| valley | `{o}` (`n17`) | `F-valley-geothermal-forced-convection` | yes | A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault. | yes |
+| valley | `{m}` (`n18`) | `F-valley-geothermal-little-mixing` | yes | For the water to reach the surface at about 60 °C, the study found, only a relatively small amount of cold water could mix with it on the way up. | yes |
+| valley | `{p}` (`n19`) | `F-valley-geothermal-not-magma` | yes | It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat. | yes |
+| valley | `{q}` (`n20`) | `F-valley-common-origin-caldes` | yes | The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to suggest a common origin with the waters of Caldes de Montbui and Caldes d’Estrac. | **no** (`"suggest"` slightly stronger than `"consider"`) |
+| valley | `{ar}` (`n21`) | `F-valley-two-systems` | yes | A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault. | yes |
+| valley | `{r}` (`n22`) | `F-valley-thermal-water-determining` | yes | The encyclopaedia singles out the hot water as a decisive influence on La Garriga, perhaps the greatest of all. | yes |
+| valley | `{s}` (`n23`) | `F-valley-water-shaped-history` | yes | The town’s own heritage leaflet says that water *in all its forms* shaped the town and its history. | yes |
+| valley | `{f}` (`n24`) | `F-valley-la-riera` | yes | Here in La Garriga, the Congost is better known as *la riera*, a name that catches the way a torrential river’s flow varies through the year. | yes |
+| valley | `{a}` (`n25`) | `F-valley-municipality-congost-terrace` | yes | La Garriga, in the Vallès Oriental, sits on the highest terrace above the river, where the Congost valley meets the beginning of the Vallès plain. | yes |
+| valley | `{b}` (`n26`) | `F-valley-area-19-72` | yes | From the mouth of the gorge in the north down to the gentle slopes of the plain in the south, the municipality covers 19.72 km². | yes |
+| valley | `{c}` (`n27`) | `F-valley-montseny-meets-valles` | yes | In the north, the Palaeozoic rocks of the Montseny meet the Tertiary and Quaternary ground of the Vallès. | yes |
+| valley | `{d}` (`n28`) | `F-valley-congost-natural-passage` | yes | Follow the Congost from north to south through the municipality and you’re following a natural passage between the Plana de Vic and the Vallès. | yes |
+| valley | `{e}` (`n29`) | `F-valley-congost-torrential` | yes | It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn. | yes |
+| valley | `{e}` (`n29`) | `F-valley-congost-peak-flow` | yes | It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn. | yes |
+| valley | `{g}` (`n30`) | `F-valley-rainfall-600` | yes | La Garriga gets about 600 mm of rain a year. | yes |
+| valley | `{h}` (`n31`) | `F-valley-flood-1994` | yes | Heavy downpours in spring and autumn bring floods. ... For La Garriga itself, the same study singled out the flood of autumn 1994 as the worst in recent years at the time of writing. | yes |
+| valley | `{i}` (`n32`) | `F-valley-flood-1962` | yes | According to a local study, the floods of 1962 killed about 700 people across the river basins of the Vallès. | yes |
+| valley | `{y}` (`n33`) | `F-valley-blancafort-mill-13th` | yes | The Congost once turned the wheels of several flour mills. One of them, the molí de Blancafort, turns up in records as early as the 13th century. | yes |
+| valley | `{z}` (`n34`) | `F-valley-rec-monar-13th` | yes | So does the Rec Monar. | yes |
+| valley | `{aa}` (`n35`) | `F-valley-rec-monar-mills` | yes | A *rec monar* was a channel with one mill after another along it. La Garriga’s grew out of the molí de Palau and then the molí de Blancafort, which took its place. | yes |
+| valley | `{ab}` (`n36`) | `F-valley-rec-monar-weir-figaro` | yes | Viquipèdia puts the start of the channel at a weir near the Figaró bridges. | yes |
+| valley | `{ad}` (`n37`) | `F-valley-otter-absent` | yes | From the 1960s on, aquatic predators such as the otter were entirely absent from the Congost. | yes |
+| valley | `{ac}` (`n38`) | `F-valley-besos-polluted` | yes | In the second half of the 20th century the Besòs basin, to which the Congost belongs, earned a reputation as one of the most polluted in the world. | yes |
+| valley | `{ae}` (`n39`) | `F-valley-consorci-1988` | yes | The Consorci per a la Defensa del Besòs was set up in 1988. | yes |
+| valley | `{af}` (`n40`) | `F-valley-quality-1998` | yes | By 1998 the water quality of the Congost was considerably better. | yes |
+| valley | `{ag}` (`n41`) | `F-valley-natura-2000` | yes | In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network. | yes |
+| valley | `{as}` (`n42`) | `F-valley-otter-return` | yes | In January 2005, more than forty years after the otter had disappeared, ten otter droppings were found in the stretch of river studied. | yes |
+| before | `{a}` (`n1`) | `F-before-congost-terraces-palaeolithic` | yes | Some of the pebbles found on the terraces of the Congost had been worked. They point to open-air camps here in the Lower to Middle Palaeolithic. | yes |
+| before | `{b}` (`n2`) | `F-before-aurignacian-scraper` | yes | One find at the bòbila d’en Font, at Malhivern, was a scraper from the Aurignacian period, dated to 30,000 BC. | yes |
+| before | `{c}` (`n3`) | `F-before-turon-five-periods` | yes | One study makes the case that nomadic hunter-gatherers visited Can Terrers in five distinct periods of prehistory. | yes |
+| before | `{d}` (`n4`) | `F-before-turon-surface` | yes | The stone tools it examined had all been collected on the surface, without excavation, over the course of thirty years. | yes |
+| before | `{e}` (`n5`) | `F-before-neolithic-doma` | yes | The 2008 report on la Doma suggests that anyone travelling between Osona and the Vallès could hardly avoid coming this way, and that this was why people settled here from the Neolithic onwards. It points to Can Poi and the bòbila Dasquens. | yes |
+| before | `{f}` (`n6`) | `F-before-neolithic-can-poi` | yes | At Can Poi, building work in the vineyards uncovered the floors of Neolithic huts, with plenty of pottery and stone tools. The people who lived there belonged to the pit-grave culture. | yes |
+| before | `{f}` (`n6`) | `F-before-neolithic-dasquens` | yes | In the 1940s a burial ground of that same culture came to light at the bòbila Dasquens. Pieces of a bell beaker were also found there. | yes |
+| before | `{g}` (`n7`) | `F-before-bronze-spring-1975` | yes | The *Gran Enciclopèdia Catalana* reports that in July 1975, work inside the enclosure of the hot spring turned up a great many pieces of pottery. Some of it, the encyclopaedia says, went back to the Late Bronze Age, to 1100 BC. | yes |
+| before | `{h}` (`n8`) | `F-before-bronze-spring-offerings` | yes | The *Gran Enciclopèdia Catalana* takes their sheer number as a sign that people attributed magical or religious powers to the spring and threw in offerings as part of a ritual. | yes |
+| before | `{i}` (`n9`) | `F-before-hallstatt-ovens` | yes | At la Tallada, the remains of two square ovens from the Hallstatt period are recorded together with a bronze awl and abundant pottery. | yes |
+| before | `{j}` (`n10`) | `F-before-olivero-finds` | yes | In the fields and woods of Ca l’Oliveró, people have found Late Bronze Age, Roman and medieval pottery. | yes |
+| before | `{k}` (`n11`) | `F-before-iberian-pottery` | yes | The vineyards of Can Poi and Can Morull yielded quantities of Iberian pottery. | yes |
+| before | `{l}` (`n12`) | `F-before-laietani` | yes | Across the Vallès, the remains of Iberian villages and fields of storage pits show that the region became part of the territory of the Laietani. | yes |
+| before | `{p}` (`n13`) | `F-before-roman-tile-spring` | yes | Two pieces of Roman roof tile were found inside the spring enclosure. | yes |
+| before | `{p}` (`n13`) | `F-before-placeta-roman-baths` | yes | The *Gran Enciclopèdia Catalana* wonders whether the rectangular shape of the square might follow the lines of earlier buildings, perhaps Roman baths. | yes |
+| before | `{o}` (`n14`) | `F-before-no-proof-roman-use` | yes | The 2008 report on la Doma says the archaeological evidence so far cannot establish that the Romans used the spring, and the first written evidence for the use of its waters comes from the Middle Ages. | yes |
+| before | `{n}` (`n15`) | `F-before-romanisation-intense` | yes | Whether anyone used the spring or not, the *Gran Enciclopèdia Catalana* describes the Romanisation of the area as very intense. | yes |
+| before | `{m}` (`n16`) | `F-before-roman-road-barcino-ausa` | yes | A Roman road linked Barcino and Ausa, the cities we know as Barcelona and Vic. | yes |
+| before | `{r}` (`n17`) | `F-before-doma-ipac-roman` | yes | The Generalitat’s archaeological inventory lists la Doma both as a burial ground and as the site of a Roman villa, with dates running from 218 BC to AD 715. | yes |
+| before | `{q}` (`n18`) | `F-before-villas-became-farms` | yes | Can Poi, Can Queló, Can Busquets de Pagès and Ca l’Illa were all Roman villas that continued as farmhouses. | yes |
+| before | `{s}` (`n19`) | `F-before-can-terrers-location` | yes | We can be much more certain about the baths south of town, at Can Terrers. The villa stands on the highest part of a terrace on the left bank of the Congost. | yes |
+| before | `{s}` (`n19`) | `F-before-can-terrers-roman-road` | yes | Like other Roman settlements here, it lay along the Roman road that ran parallel to the river. | yes |
+| before | `{z}` (`n20`) | `F-before-can-terrers-dig-1961` | yes | The first excavation, in 1961, identified the remains in the bathing area as the private baths of a Roman villa. | yes |
+| before | `{y}` (`n21`) | `F-before-can-terrers-19th-ruins` | yes | In the 19th century, excursion societies described the substantial remains of a monumental building half hidden in the woods here. | yes |
+| before | `{y}` (`n21`) | `F-before-can-terrers-demolished-1940s` | yes | In the 1940s, when the holm oaks came down to make more room for farming, those structures were demolished too. | yes |
+| before | `{aa}` (`n22`) | `F-before-can-terrers-1971-1977` | yes | From 1971 to 1977, teams from the Diputació Provincial de Barcelona uncovered the entire bath complex. | yes |
+| before | `{aa}` (`n22`) | `F-before-can-terrers-rooms` | yes | There was a changing room, a warm room, a hot room, a sauna and a cold pool. The excavators even found the furnace that supplied the underfloor heating. | yes |
+| before | `{ab}` (`n23`) | `F-before-can-terrers-area-13300` | yes | The 2022 conservation report estimates that buildings covered 5,600 m² of a site measuring 13,300 m². | yes |
+| before | `{ab}` (`n23`) | `F-before-can-terrers-excavated-part` | yes | For all those rooms, the baths and their annexes took up just 200 m² of the small area excavated. The other building excavated, with its buttresses, covered at least 529 m². | yes |
+| before | `{ad}` (`n24`) | `F-before-buttress-building-2nd-ad` | yes | It may date from the end of the 2nd century AD. | yes |
+| before | `{ac}` (`n25`) | `F-before-can-terrers-area-3500` | yes | The *Gran Enciclopèdia Catalana* gives the villa an area of more than 3,500 m². | yes |
+| before | `{w}` (`n26`) | `F-before-can-terrers-gec-phases` | yes | The encyclopaedia dates the building of the villa and its baths together to the middle of the 1st century BC. ... The encyclopaedia describes a second phase, an enlargement at the end of the 3rd century AD, which lasted beyond the 5th. | yes |
+| before | `{x}` (`n27`) | `F-before-baths-built-1st-ad` | yes | The conservation report dates the bath building to the 1st century AD and says it was in use until at least the 4th century AD. | yes |
+| before | `{t}` (`n28`) | `F-before-can-terrers-1st-bc` | yes | Like most Roman settlements in the Vallès, Can Terrers dated from the 1st century BC, according to the conservation report. | yes |
+| before | `{t}` (`n28`) | `F-before-can-terrers-until-5th` | yes | It describes a large farming estate that stayed active until the 5th century AD. | yes |
+| before | `{v}` (`n29`) | `F-before-can-terrers-doma-dating` | yes | The report on la Doma also puts its beginnings in the 1st century BC and suggests it was probably abandoned around the 5th century AD. | yes |
+| before | `{u}` (`n30`) | `F-before-can-terrers-1983-chronology` | yes | Surveys in 1983 had put the settlement between the 1st century BC and the 4th century AD, but later studies extended that span to the middle of the 6th century AD. | yes |
+| before | `{ae}` (`n31`) | `F-before-can-terrers-neglect-1989` | yes | After the excavations of 1971–1977, the remains went unprotected for almost twenty years. | yes |
+| before | `{ae}` (`n31`) | `F-before-can-terrers-restoration-1993` | yes | Restoration campaigns followed between 1993 and 1996. | yes |
+| before | `{af}` (`n32`) | `F-before-can-terrers-bcin-2001` | yes | On 3 April 2001 the Generalitat de Catalunya declared the villa a *Bé Cultural d’Interès Nacional* in the archaeological zone category. | yes |
+| before | `{ag}` (`n33`) | `F-before-can-terrers-mosaic-vic` | yes | The Museu d’Art Medieval (Museu Episcopal de Vic) keeps it under the number MEV 17149, a fragment of mosaic from the villa it records as Can Tarrés. *(also cited caption: `A fragment of the Can Terrers mosaic in Vic`)* | yes |
+| before | `{ag}` (`n33`) | `F-before-can-terrers-mosaic-severan` | yes | The museum dates it to the Severan period, at the beginning of the 3rd century AD. | yes |
+| before | `{ag}` (`n33`) | `F-before-can-terrers-mosaic-winter` | yes | The museum thinks the female figure was probably part of a larger composition showing the four seasons. Her covered head suggests winter. | yes |
+| before | `{ah}` (`n34`) | `F-before-visigothic-chancel` | yes | At Santa Maria del Camí, a Visigothic relief from the second half of the 7th century was put to use again in the 10th, for an epitaph. | yes |
+| before | `{ah}` (`n34`) | `F-before-remains-5th-8th` | yes | Other remains nearby date from the 5th to the 8th centuries. | yes |
+
+---
+
+#### Uncited fields
+
+| Uncited field | Language | Text | Verdict | Asserting wording |
+|---|---|---|---|---|
+| Part title (`parts.json` `title`, `history.html` guide, `spring.html` `h1`) | en | `The spring` | no assertion | — |
+| Page `<title>` (`spring.html`) | en | `The spring · History of La Garriga` | no assertion | — |
+| Part teaser (`parts.json` `teaser`, `history.html` guide) | en | `Follow the water from the square to the river.` | no assertion | — *(imperative reading cue)* |
+| Meta `description` & `data-desc-en` (`spring.html`) | en | `Follow the water from the square to the river.` | no assertion | — *(imperative reading cue)* |
+| Part opening narration (`parts.json` `opening`, `spring.html`) | en | `How far back can we follow a spring?` | no assertion | — *(question)* |
+| Part bridge narration (`parts.json` `bridge`, `spring.html`) | en | `Who could call La Garriga theirs?` | no assertion | — *(question)* |
+| Chapter 1 title (`01-valley.json`, `history.html` guide, `spring.html` `h2`) | en | `The valley and its waters` | no assertion | — |
+| `valley` uncited lead-in (para 1) | en | `Start at the placeta de Santa Isabel.` | no assertion | — *(imperative cue)* |
+| `valley` `h3` (`label: true`) | en | `A house with hot water` | no assertion | — *(topic label)* |
+| `valley` narration block | en | `And at home?` | no assertion | — *(question)* |
+| `valley` `h3` (`label: true`) | en | `The way up` | no assertion | — *(topic label)* |
+| `valley` uncited lead-in (para 8) | en | `How hot is the water?` | no assertion | — *(question)* |
+| `valley` uncited lead-in (para 9) | en | `To follow the water any further back, we have to leave the square.` | asserts | `"we have to leave the square"` *(hidden/implicit assertion that the water's origin lies outside the square; covered by `{o}` in the next sentence)* |
+| `valley` `h3` (`label: true`) | en | `La riera` | no assertion | — *(topic label)* |
+| `valley` figure caption (`label: true`, `town-view-2007`) | en | `A view over La Garriga` | no assertion | — *(labelled caption)* |
+| `valley` figure `alt` / `data-alt-en` (`town-view-2007`, `spring.html`) | en | `View over the rooftops of La Garriga towards the surrounding hills, seen from la Doma` | asserts | `"seen from la Doma"` *(vantage point not verified in `facts.json`)* |
+| `valley` `h3` (`label: true`) | en | `The mill channel` | no assertion | — *(topic label)* |
+| `valley` `h3` (`label: true`) | en | `The river and the otter` | no assertion | — *(topic label)* |
+| `valley` narration block | en | `Let’s stay by the river a little longer. Look down at the pebbles.` | no assertion | — *(imperative transition)* |
+| Chapter 2 title (`02-before.json`, `history.html` guide, `spring.html` `h2`) | en | `Before La Garriga` | no assertion | — |
+| `before` `h3` (`label: true`) | en | `A handful of stones` | no assertion | — *(topic label)* |
+| `before` uncited lead-in (para 3) | en | `Remember the route through the valley?` | no assertion | — *(question)* |
+| `before` `h3` (`label: true`) | en | `Pottery at the spring` | no assertion | — *(topic label)* |
+| `before` uncited lead-in (para 6) | en | `Why so many in that particular spot?` | no assertion | — *(question)* |
+| `before` `h3` (`label: true`) | en | `The question of the Roman baths` | no assertion | — *(topic label)* |
+| `before` uncited lead-in (para 9) | en | `Did the Romans bathe in the hot water at the placeta de Santa Isabel?` | no assertion | — *(question)* |
+| `before` `h3` (`label: true`) | en | `The baths at Can Terrers` | no assertion | — *(topic label)* |
+| `before` figure caption (`label: true`, `can-terrers-villa`) | en | `Remains of the Roman villa of Can Terrers` | no assertion | — *(labelled caption)* |
+| `before` figure `alt` / `data-alt-en` (`can-terrers-villa`, `spring.html`) | en | `Low excavated stone walls of the Can Terrers Roman villa beside a lawn, with a road behind` | no assertion | — *(visual image description)* |
+| `before` uncited lead-in (para 18) | en | `To get a sense of the whole estate, we have to go beyond the excavated rooms.` | asserts | `"we have to go beyond the excavated rooms"` *(implicit assertion that the estate exceeds the excavated rooms; already covered by `{ab}` and `{ac}` adjacent)* |
+| `before` uncited lead-in (para 19) | en | `When were the baths built?` | no assertion | — *(question)* |
+| `before` uncited lead-in (para 20) | en | `And how long did the farm last?` | no assertion | — *(question)* |
+| `before` uncited lead-in (para 23) | en | `There’s one more thing I’d like you to see.` | no assertion | — *(narrator cue)* |
+| `before` figure `alt` / `data-alt-en` (`can-terrers-mosaic`, `spring.html`) | en | `A diamond-shaped Roman mosaic of a woman's face displayed on a museum wall` | no assertion | — *(visual image description; Roman attribution cited adjacent in `{ag}`)* |
+| `before` `h3` (`label: true`) | en | `At Santa Maria del Camí` | no assertion | — *(topic label)* |
+| Companion aside link (`spring.html`, `history.html`) | en | `Whose water is it?` | no assertion | — *(question)* |
+| Companion aside teaser (`spring.html`, `history.html`) | en | `Who benefits from La Garriga’s thermal water?` | no assertion | — *(question)* |
+| Page navigation links (`spring.html`) | en | `Events`; `History of La Garriga`; `Sources` | no assertion | — *(UI navigation labels)* |
+
+## Follow-up on revised English text · 14 December 2026
+
+Checked at: 5146f7b167ce8f9685721bb6e972a56d5d9089a7
+Pages: history/spring
+Languages: en
+
+A fresh reader checked the changed English passages and their cited records. Unchanged rows above still apply.
+
+| scope | block | marker | fact id | stated | supporting English excerpt | supported |
+| --- | --- | --- | --- | --- | --- | --- |
+| valley | 2 | w | `F-valley-pou-calent-coat-of-arms` | yes | "Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms." | yes |
+| valley | 2 | x | `F-valley-maria-baths` | yes | "The leaflet recalls the public baths next door, the baths *de la Maria*, which it says were still there until not many years before it was written." | yes |
+| valley | 2 | x | `F-valley-thermal-water-laundry` | yes | "It tells us that hot spring water was even delivered to people’s homes for the washing." | yes |
+| valley | 3 | ah | `F-valley-access-passage` | yes | "The well stood on private ground, and people reached it through a small passage." | yes |
+| valley | 3 | ah | `F-valley-access-move` | yes | "In 1872 the council agreed to let the owner move the well to the street so the passage could be closed. ... The street well was built that year" | yes |
+| valley | 3 | ah | `F-valley-pou-lintel` | yes | "The street well was built that year, but the date it carries is 1863, when its public use was confirmed." | yes |
+| valley | 3 | ao | `F-valley-pou-arms-1872` | yes | "In 1872 the council agreed to let the owner move the well ... One condition was that the town’s arms be carved in the stone above the new well." | yes |
+| valley | 11 | — | *(uncited question)* | yes | "How far has the water travelled to reach the square?" | yes |
+| valley | 11 | o | `F-valley-geothermal-forced-convection` | yes | "A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault." | yes |
+| valley | 13 | q | `F-valley-common-origin-caldes` | yes | "The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to consider a common origin with the waters of Caldes de Montbui and Caldes d’Estrac." | yes |
+| valley | 13 | ar | `F-valley-two-systems` | yes | "A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault." | yes |
+| before | 22 | — | *(uncited question)* | yes | "How big was the estate?" | yes |
+| before | 22 | ac | `F-before-can-terrers-area-3500` | yes | "The *Gran Enciclopèdia Catalana* gives the villa an area of more than 3,500 m²." | yes |
+| before | 22 | ab | `F-before-can-terrers-area-13300` | yes | "The 2022 conservation report estimates that buildings covered 5,600 m² of a site measuring 13,300 m²." | yes |
+| before | 22 | ab | `F-before-can-terrers-excavated-part` | no | — | n/a |
+
+### Resolution of follow-up flags
+
+- The excerpt for block 22 did not include the earlier paragraph using the same note. The complete chapter states the excavated areas of 200 m² and at least 529 m² immediately before this passage. The full check for note 23 above and the rendered page confirm that the fact remains expressed.
+- The follow-up packet included the wrong rendered excerpt for valley block 13. The reader checked the correct chapter text. A direct check of the regenerated HTML confirmed that “led one author to consider” ends at note 20 and the two systems on the Vallès-Penedès Fault at note 21.
+- The source labels identify the linked documents. Omitting individual names follows the agreed naming policy.
+
+The [English preview](narrative-spring-en.png) was captured in Chrome with images loaded. The local fragment check found no missing targets. This review covers English only. The owner’s editorial decision and both translation checks remain open.
+
 ## Rewrite recheck (2026-12-17)
 
 Checked at: 7410099c3136f090221ee2f45afce3e7a0d6ad63
@@ -1256,3 +1450,142 @@ All eight earlier problems are resolved, and the rest of each changed field is s
 | 6 | valley p (0) | From there, walk to the Pou Calent, a separate public well. Its water is now pumped from 65 metres down. | yes. No street is named; depth from `F-valley-pou-depth`. |
 | 7 | valley p (4) | … its limit on the size of the vessels used at the well. | yes. `F-valley-pou-limit-lifted` and `F-valley-pou-revoked-limit`. |
 | 8 | valley p (20) | Heavy downpours in spring and autumn swell the river and sometimes cause floods. | yes. `F-valley-flood-1994` (“crescudes i, eventualment, inundacions”). |
+
+## Merge recheck (2026-12-17)
+
+Checked at: 8ce8f3456ed7ccc23e4395489543c499cc674c6f
+
+Commit `4485c8c` merged the final #35 branch into #44, and the merged text of *The valley and its waters*, *Before La Garriga* and the companion teaser differs from the text the fix recheck passed. A fresh reader, who did not write the text, checked every English field the freshness check lists against the quoted passages of the facts its notes cite in `facts.json`, and the source records in `additional-sources.json`, without reopening external sites. Substantive statements had to be in a passage; claims, verifier notes, locators and source records were used only to find where a passage sits. The heading, the narration in valley block 5 and the teaser were judged against what the nearby cited blocks establish; narration has no note and no digits. For notes `al` and `aq`, every fact the note names had to be stated in a block that cites it, and the locator had to fit. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 21 lines</summary>
+
+```
+history/spring chapter before block 13 en
+history/spring chapter before block 22 en
+history/spring chapter before block 24 en
+history/spring chapter before block 29 en
+history/spring chapter before block 5 en
+history/spring chapter before block 8 en
+history/spring chapter valley block 0 en
+history/spring chapter valley block 10 en
+history/spring chapter valley block 11 en
+history/spring chapter valley block 13 en
+history/spring chapter valley block 2 en
+history/spring chapter valley block 26 en
+history/spring chapter valley block 27 en
+history/spring chapter valley block 3 en
+history/spring chapter valley block 4 en
+history/spring chapter valley block 5 en
+history/spring chapter valley block 6 en
+history/spring chapter valley block 8 en
+history/spring chapter valley note al en
+history/spring chapter valley note aq en
+history/spring companion water teaser en
+```
+
+</details>
+
+**Verdict NOT CLEAN**
+
+Fourteen of the 21 fields are supported. Seven rows are marked “no”. The merge brought back the past tense in valley block 6 that the fix recheck had removed. Before block 29 names a “female figure” that no passage mentions. Valley block 10 says the fountain was reopened on carrer Banys, which only the verifier note says. In valley blocks 3, 4, 8 and 13 the wording matches the claim or verifier note but goes beyond the quoted passage; these can be fixed by quoting more of the source rather than by changing the text.
+
+| Field | Text | Supported |
+|---|---|---|
+| before h3 (5) | Pottery at the spring | yes. A heading with no assertion beyond block 6, which cites `F-before-bronze-spring-1975` for pottery found in the spring enclosure. |
+| before p (8) | At la Tallada, the remains of two square ovens from the Hallstatt period are recorded together with a bronze awl and abundant pottery.{i} In the fields and woods of Ca l’Oliveró, people have found Late Bronze Age, Roman and medieval pottery.{j} | yes. `F-before-hallstatt-ovens` (“D’època hallsttàtica, hi ha documentades les restes de dos forns de planta quadrada amb abundant material de ceràmica i un punxó de bronze dins la zona de la Tallada”). `F-before-olivero-finds` (“en uns camp de conreu i en el bosc s’han trobat fragments de ceràmica del bronze final, ceràmica romana (Terra Sigil.lata) i ceràmica medieval”); the passage’s “aquesta finca” is Ca l’Oliveró, as the claim and PDF p. 8 locate it. |
+| before p (13) | Whether anyone used the spring or not, the *Gran Enciclopèdia Catalana* describes the Romanisation of the area as very intense.{n} A Roman road linked Barcino and Ausa, the cities we know as Barcelona and Vic.{m} | yes. `F-before-romanisation-intense` (“Al marge de si foren usades o no les aigües termals en època romana, la romanització fou molt intensa”); “very intense” now renders “molt intensa” exactly. `F-before-roman-road-barcino-ausa` (“la que conectava Barcino (Barcelona) amb Ausa (Vic)”). |
+| before p (22) | How big was the estate? The *Gran Enciclopèdia Catalana* gives the villa an area of more than 3,500 m².{ac} The 2022 conservation report estimates that buildings covered 5,600 m² of a site measuring 13,300 m².{ab} | yes. `F-before-can-terrers-area-3500` (“la de Can Terrers amb una extensió de més de 3 500 m2”). `F-before-can-terrers-area-13300` (“El jaciment tindria una superfície total de 13.300 m², dels quals 5.600 m² correspondrien a la superfície construïda”); “estimates” matches the conditional “tindria … correspondrien”. The other fact of `ab`, `F-before-can-terrers-excavated-part`, is stated in block 21. |
+| before p (24) | And how long did the farm last? Like most Roman settlements in the Vallès, Can Terrers dated from the 1st century BC, according to the conservation report.{t} It describes a large farming estate that stayed active until the 5th century AD.{t} The report on la Doma also puts its beginnings in the 1st century BC and suggests it was probably abandoned around the 5th century AD.{v} | yes. `F-before-can-terrers-1st-bc` (“la majoria corresponen al segle I aC com és el cas de la vil·la de Can Terrers”). `F-before-can-terrers-until-5th` (“Aquesta gran explotació agrària es va mantenir activa fins al segle V dC”); “stayed active until” now matches “es va mantenir activa fins al”. `F-before-can-terrers-doma-dating` (“s’ha datat del segle I a.C. i que s’hauria abandonat entorn del segle V d.C.”); “suggests … probably” renders the conditional “s’hauria”. |
+| before p (29) | The museum thinks the female figure was probably part of a larger composition showing the four seasons.{ag} Her covered head suggests winter.{ag} | no. `F-before-can-terrers-mosaic-winter` quotes “which would have been part of a larger composition developing the theme of the four seasons with figures in the corners. The veiled head suggests the iconography of winter”. No passage says the fragment shows a female figure; “female” is only in the claim (“a veiled female figure”). The English text also never introduces a figure: block 27 calls it “a fragment of mosaic” and the English caption of block 28 is “A fragment of the Can Terrers mosaic in Vic”, so “the female figure” and “Her” have no antecedent. Suggested: “The museum thinks the fragment was probably part of a larger composition on the theme of the four seasons, with figures in the corners.{ag} The veiled head, it says, suggests winter.{ag}” Or quote the catalogue’s description of the figure in the passage. The second sentence alone is supported (“The veiled head suggests the iconography of winter”). |
+| valley p (0) | Start at the placeta de Santa Isabel. The *Gran Enciclopèdia Catalana* puts La Garriga’s only naturally flowing thermal spring here, with the water drawn through a well in a small area.{j} On 24 May 1903 the council gave permission to close the square’s public well because it was in poor condition.{am} At the Pou Calent, the town’s tourism site says, the water is drawn from 65 metres down.{an} | yes. `F-valley-single-spring` (“amb una única deu que brolli espontània a l’exterior, a la placeta de Santa Isabel … son captades mitjançant un pou en una zona ben limitada”). `F-valley-santa-isabel-closed-1903` (“A 24 de maig de 1903 s'acordà autoritzar a Don Ginés Mallol para cerrar el pozo público de la plaza de Santa Isabel, atendidas las malas condiciones en que se encuentra”); “gave permission to close” keeps it an authorisation, not a closure. `F-valley-pou-depth` (“extracted at a depth of 65 meters”), from the source record “Hot Well and thermal waters” (Visit La Garriga). Advisory: the merge dropped “a separate public well”, so a reader may take the Pou Calent for the square’s well closed in 1903. |
+| valley p (2) | Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms.{w} The leaflet recalls the public baths next door, the baths *de la Maria*, which it says were still there until not many years before it was written.{x} It tells us that hot spring water was even delivered to people’s homes for the washing.{x} | yes. `F-valley-pou-calent-coat-of-arms` (“la font pública que conté la representació més antiga de l’escut de la Garriga”). `F-valley-maria-baths` (“fins fa no massa anys encara hi havia, aquí al costat, els banys públics “de la Maria””). `F-valley-thermal-water-laundry` (“i fins i tot es feia repartiment d’aigua termal a les cases, per fer la bugada”); “even” renders “fins i tot”. |
+| valley p (3) | The well stood on private ground, and people reached it through a small passage.{ah} In 1872 the council agreed to let the owner move the well to the street so the passage could be closed.{ah}{ao} One condition was that the town’s arms be carved in the stone above the new well.{ao} The street well was built that year, but the date it carries is 1863, when its public use was confirmed.{ah} | no (passage gap). First sentence: `F-valley-access-passage` (“de propiedad particular, y se accedía a él a través de un pequeño pasillo”). Third: `F-valley-pou-arms-1872` (“amb l'obligació de deixar esculpido el escudo de este ayuntamiento o las armas de esta población en la piedra superior del nou pou”). Fourth: `F-valley-pou-lintel` (“construido en 1872, pero con la fecha de 1863, cuando se confirmó su uso público”). The second sentence goes beyond every passage: `F-valley-access-move` quotes only “El Ayuntamiento lo permitió, y este es el Pou Calent”, and `F-valley-pou-arms-1872` only “acordà admetre la sol·licitud d'En Mas”. That the owner asked to move the well “to the street” “so the passage could be closed” is in the verifier note of `F-valley-access-move` alone, and nothing quoted says En Mas was the owner. Suggested: extend the passage of `F-valley-access-move` to the two preceding sentences the verifier note describes. Or reword: “In 1872 the council granted a request for a new well, and the passage was no longer needed.” That still needs the passage to say so; the minimal supported wording is “In 1872 the council granted the request of En Mas for a new well.{ao}” |
+| valley p (4) | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.{ap} | no (passage gap). `F-valley-access-disputes` (“L’accés públic a l’aigua termal sovint ha estat en entredit pels interessos econòmics particulars, que n’han volgut l’exclusivitat”). `F-valley-ruling-1891` (“l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte”). `F-valley-pou-revoked-limit` (“en cuya sentencia se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) supports a partial revocation of the royal order. But no passage says what “la limitación expresada” was: “its limit on the size of vessels” comes only from the verifier note of `F-valley-pou-limit-lifted` (“The account on p. 322 identifies that restriction as the ten-litre vessel limit”), and “September” only from the locator. Suggested: add the p. 322 words naming the ten-litre limit, and the date of the reading on p. 324, to the passage of `F-valley-pou-limit-lifted`. Or reword: “The judgment revoked the royal order only as to the limitation it had set.{ap}” |
+| valley narration (5) | And at home? | yes. No note, no digits; a question whose premise (houses with hot water) blocks 6–8 establish with notes `t`, `u`, `ak` and `al`. |
+| valley p (6) | The *Gran Enciclopèdia Catalana* says that every house in the sector around the spring had naturally hot water, and that some households used it to heat their homes in winter.{t} | no. `F-valley-hot-water-houses` quotes the present tense (“Això fa que totes les cases d’aquest sector disposin d’aigua calenta natural. Fins i tot algunes l’usen per a calefacció als mesos d’hivern.”). “says that … had … used” places the state of affairs in the past, which the passage does not. The rewrite recheck flagged this (problem 1), the fix recheck passed the present-tense wording, and the merge restored the past tense. Suggested: “The *Gran Enciclopèdia Catalana* says that every house in the sector around the spring has naturally hot water, and that some use it to heat their homes in winter.{t}” Advisory: the claim of `F-valley-hot-water-houses` also says “had”, against its passage. |
+| valley p (8) | In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} A little water still came through, that resident recalled, but it was only lukewarm.{al} | no (passage gap, third sentence). `F-valley-more-wells` (“han anat fent més pous i l’aigua s’ha anat perdent”), with 2008 from the source record “Entrevista · 2008. Història oral de la Garriga”. `F-valley-water-heating` (“la calefacció i tot que ens anava amb aigua calenta”). `F-valley-warm-water` quotes only “aigua tèbia fins a última hora” (lukewarm water until the very end); “A little water still came through” rests on its verifier note (“immediately followed by the speaker saying a little remained”). Suggested: “That resident recalled that the water stayed lukewarm until the very end.{al}” Or extend the passage to the words saying a little remained. |
+| valley p (10) | How hot is the water? The *Gran Enciclopèdia Catalana* gives more than 60 °C at the spring.{k} At the Pou Calent, the town’s tourism site gives about 59 °C at depth and below 50 °C at the surface.{an} It describes the water as unfit to drink.{an} In June 2026 the council reopened the fountain on carrer Banys after replacing the pump.{aq} It said the water could reach 57 °C at the spout.{aq} The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.{n} | no (fourth sentence). `F-valley-spring-over-60` (“Amb una temperatura superior als 60°C en el brollador”). `F-valley-pou-depth` (“extracted at a depth of 65 meters at a temperature of 59 degrees. When it reaches the surface, it is below 50 degrees … The water is classified as unfit for human consumption”). `F-valley-pou-temperature` (“arriba a sortir a 57 graus”). `F-valley-water-classification` (“fa classificar aquestes aigües com a oligometàl·liques, hipertermals i radioactives”). `F-valley-pou-reopening` quotes only “després de substituir la bomba”: that the council “reopened” the fountain, that it is “on carrer Banys”, and “June” come from the verifier note and locator. The source title (“El Pou Calent torna a brollar”) and year (2026) support only that the Pou Calent flows again in 2026. Suggested: “In 2026, after the pump was replaced, the council said the water at the Pou Calent could reach 57 °C at the spout.{aq}” (dropping the next sentence’s “It said”), or extend the passage to paragraphs 1–3. Advisory: as written, “the fountain on carrer Banys” is not tied to the Pou Calent named two sentences earlier. |
+| valley p (11) | How far has the water travelled to reach the square? A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.{o} | yes. `F-valley-geothermal-forced-convection` (“con la zona de recarga situada en el Macizo del Montseny y un trayecto de circulación a través del material paleozoico, ascendiendo por el plano de la falla del Valles”). Advisory: “preferred explanation” rests on the claim’s “most probably”; the quoted fragment does not show the hedge, though the hedge only weakens the statement. |
+| valley p (13) | The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to consider a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.{ar} | no (passage gap, first sentence). `F-valley-common-origin-caldes` quotes only “ha fet considerar, a algun autor, la procedència comuna d’aquestes aigües i les de Caldes de Montbui i Caldes d’Estrac”; granite, the same temperature and the same composition are only in the claim. Suggested: extend the passage to the words that precede “ha fet considerar”. Or reword: “The *Gran Enciclopèdia Catalana* notes that one author has considered a common origin for these waters and those of Caldes de Montbui and Caldes d’Estrac.{q}” Second sentence: `F-valley-two-systems` (“marked by the presence of two established geothermal systems at La Garriga-Samalús and Caldes de Montbuí”), yes. |
+| valley p (26) | The Consorci per a la Defensa del Besòs was set up in 1988.{ae} By 1998 the water quality of the Congost was considerably better.{af} In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network.{ag} | yes. `F-valley-consorci-1988` (“La creació el 1988 del Consorci per a la Defensa del Besòs”). `F-valley-quality-1998` (“El 1998, la qualitat del Congost era força millor”); “water quality … considerably better” now follows the passage. `F-valley-natura-2000` (“El setembre del 2006 una part de la conca (rius Congost, Tenes, ...) ha estat proposada com a Lloc d’Interès Comunitari (LIC) i, per tant, passarà a integrar-se a la xarxa europea d’espais naturals protegits Natura 2000”). |
+| valley p (27) | In January 2005, more than forty years after the otter had disappeared, ten otter droppings were found in the stretch of river studied.{as} | yes. `F-valley-otter-return` (“La troballa de la llúdria més de 40 anys després de la seva desaparició … El gener del 2005, un total de 10 excrements de l'espècie foren trobats en el tram estudiat”). |
+| note al | Closing exchange on wells and heating; facts `F-valley-more-wells`, `F-valley-water-heating`, `F-valley-warm-water` | yes. Block 8, the only block citing `al`, states all three facts in its three sentences. The locator fits the verifier notes (“Closing exchange, first speaker on the decline”; “Closing exchange, response to the comment about new wells”). The merge removed `F-valley-wells-blancafort` from this note, so nothing in the English text cites it any longer; see advisories. |
+| note aq | 9 June 2026, lead and paragraphs 1–4; facts `F-valley-pou-temperature`, `F-valley-pou-reopening` | yes. Block 10, the only block citing `aq`, states both facts (the reopening after the pump replacement, and 57 °C at the spout). The locator covers the verifier notes’ “paragraphs 1–3” and “paragraph 4” of the 9 June 2026 article. The passage gap of `F-valley-pou-reopening` is recorded under block 10. |
+| companion teaser (water) | Who benefits from La Garriga’s thermal water? | yes. A question with no note and no digits; its premise, that La Garriga has thermal water, is established in valley blocks 0 and 10. |
+
+Advisories: (1) `F-valley-wells-blancafort` (the interviewee naming the Blancafort and Termes spas) is no longer cited by any English field after the merge; confirm this is intended and that the coverage report treats it as dropped. (2) Valley block 0 no longer says the Pou Calent is a separate well from the square’s, which block 0 says was closed in 1903. (3) Valley block 10 does not say that the fountain on carrer Banys is the Pou Calent. (4) The claim of `F-valley-hot-water-houses` is in the past tense, unlike its passage.
+
+## Merge fix recheck (2026-12-17)
+
+Checked at: 93974f29caa105c7ae90073899ad77b4b9f923c9
+
+After the merge recheck, the flagged English fields were reworded and several fact passages were extended from the sources fetched on 17 December 2026. A fresh reader, who did not write the text, checked every English field the freshness check lists against the verbatim passages of the facts its notes cite in `facts.json`, and the source records in `additional-sources.json`, without reopening external sites. Substantive statements had to be in a passage; claims, verifier notes, locators and source records were used only to find where a passage sits (and for an interview's or article's date). None of the changed fields is narration. For each note row, every fact the note names had to be stated in a block that cites it, and the locator had to fit where the verifier notes place the passage. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 13 lines</summary>
+
+```
+history/spring chapter before block 29 en
+history/spring chapter valley block 10 en
+history/spring chapter valley block 13 en
+history/spring chapter valley block 3 en
+history/spring chapter valley block 4 en
+history/spring chapter valley block 6 en
+history/spring chapter valley block 8 en
+history/spring chapter valley note ah en
+history/spring chapter valley note al en
+history/spring chapter valley note ap en
+history/spring chapter valley note aq en
+history/spring chapter valley note q en
+history/spring chapter valley note t en
+```
+
+</details>
+
+**Verdict NOT CLEAN**
+
+Twelve of the 13 fields are supported, and all seven “no” rows of the merge recheck are resolved: before block 29 no longer names a female figure, valley block 6 is back in the present tense, and the extended passages now carry the move to the street (block 3), the ten-litre vessel limit (block 4), the little water that remained (block 8), the reopening on carrer Banys (block 10) and the granite, temperature and composition (block 13). One row is marked “no”: the locator of note `ap` names only p. 324, but the passage of `F-valley-pou-limit-lifted` now also quotes the account of the 1888 royal order, which its verifier note places on p. 322.
+
+| Field | Text | Supported |
+|---|---|---|
+| before p (29) | The museum thinks the fragment was probably part of a larger composition on the theme of the four seasons, with figures in the corners.{ag} The veiled head, it says, suggests winter.{ag} | yes. `F-before-can-terrers-mosaic-winter` (“which would have been part of a larger composition developing the theme of the four seasons with figures in the corners. The veiled head suggests the iconography of winter”); “thinks … probably” renders “would have been”, and “the fragment” follows block 27. |
+| valley p (3) | The well stood on private ground, and people reached it through a small passage.{ah} In 1872 the council agreed to let the owner move the well to the street so the passage could be closed.{ah}{ao} One condition was that the town’s arms be carved in the stone above the new well.{ao} The street well was built that year, but the date it carries is 1863, when its public use was confirmed.{ah} | yes. `F-valley-access-passage` (“de propiedad particular, y se accedía a él a través de un pequeño pasillo”). `F-valley-access-move`, as extended (“Fue en 1863 … Nueve años más tarde, sin embargo, la propiedad pidió trasladar el pozo a ras de calle, para poder cerrar el pasillo que entraba “en su casa”. El Ayuntamiento lo permitió”); 1863 plus nine years gives 1872, which `F-valley-pou-lintel` confirms (“construido en 1872”). `F-valley-pou-arms-1872` (“acordà admetre la sol·licitud d'En Mas … amb l'obligació de deixar esculpido el escudo de este ayuntamiento o las armas de esta población en la piedra superior del nou pou”). `F-valley-pou-lintel` (“construido en 1872, pero con la fecha de 1863, cuando se confirmó su uso público”). |
+| valley p (4) | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.{ap} | yes. `F-valley-access-disputes` (“sovint ha estat en entredit pels interessos econòmics particulars, que n’han volgut l’exclusivitat”). `F-valley-ruling-1891` (“l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte”). `F-valley-pou-limit-lifted`, as extended (“perquè limitava la extracción en vasijas que no excedan de diez litros · A 13 de setembre de 1891 es llegí la sentencia … se revoca la Real Orden impugnada, en cuanto a la limitación expresada”), now names both the limit and the September date. Advisory: “to the council” rests on the setting of Mauri’s council chronicle; the passage says only “es llegí”. |
+| valley p (6) | The *Gran Enciclopèdia Catalana* says that every house in the sector around the spring has naturally hot water, and that some use it to heat their homes in winter.{t} | yes. `F-valley-hot-water-houses` (“totes les cases d’aquest sector disposin d’aigua calenta natural. Fins i tot algunes l’usen per a calefacció als mesos d’hivern”); present tense as in the passage. |
+| valley p (8) | In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.{al} Another remembered heating the house with it.{al} That resident said the family had been the last to have lukewarm water, right to the end, and still had a little.{al} | yes. `F-valley-more-wells` (“han anat fent més pous i l’aigua s’ha anat perdent”), 2008 from the source record. `F-valley-water-heating` (“la calefacció i tot que ens anava amb aigua calenta”). `F-valley-warm-water`, as extended (“Nosaltres hem sigut els últims que hem tingut aigua tèbia fins a última hora i encara en tenim una mica”); “the family” renders “Nosaltres”, and the verifier note places it in the same speaker’s response. |
+| valley p (10) | How hot is the water? … In 2026 the council reopened the Pou Calent, the public fountain on carrer Banys, after replacing the pump.{aq} It said the water could reach 57 °C at the spout.{aq} … | yes. Unchanged sentences as in the merge recheck (`F-valley-spring-over-60`, `F-valley-pou-depth`, `F-valley-water-classification`). `F-valley-pou-reopening`, as extended (“L'Ajuntament ha tornat a obrir el Pou Calent, la font pública que brolla aigua termal situada al carrer Banys. · La reactivació del Pou Calent s'ha dut a terme després de substituir la bomba”), 2026 from the source record. `F-valley-pou-temperature` (“arriba a sortir a 57 graus”). The fountain is now tied to the Pou Calent, which resolves merge advisory 3. |
+| valley p (13) | The *Gran Enciclopèdia Catalana* notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to consider a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.{q} A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.{ar} | yes. `F-valley-common-origin-caldes`, as extended (“El fet que totes brollin en un terreny granític, que tinguin la mateixa temperatura i la mateixa composició, ha fet considerar, a algun autor, la procedència comuna d’aquestes aigües i les de Caldes de Montbui i Caldes d’Estrac”). `F-valley-two-systems` (“two established geothermal systems at La Garriga-Samalús and Caldes de Montbuí”). |
+| note ah | Last two paragraphs; facts `F-valley-access-passage`, `F-valley-access-move`, `F-valley-pou-lintel` | yes. Block 3, the only block citing `ah`, states all three facts (sentences 1, 2 and 4). The verifier notes place them in the penultimate and final paragraphs, which the locator covers. |
+| note al | Closing exchange on wells and heating; facts `F-valley-more-wells`, `F-valley-water-heating`, `F-valley-warm-water` | yes. Block 8, the only block citing `al`, states all three facts. The locator fits the verifier notes (“Closing exchange”, first speaker and the response). |
+| note ap | Vol. III, p. 324 (PDF p. 67), judgment read on 13 September 1891; facts `F-valley-pou-limit-lifted`, `F-valley-pou-revoked-limit` | no. Block 4, the only block citing `ap`, states both facts. But the extended passage of `F-valley-pou-limit-lifted` begins with the account of the royal order of 31 December 1888 (“limitava la extracción en vasijas que no excedan de diez litros”), which its verifier note places on p. 322, and block 4’s “limit on the size of vessels” rests on that part. The locator names only p. 324. Suggested locator: “Vol. III, pp. 322 and 324 (p. 324 is PDF p. 67): royal order of 31 December 1888 and judgment read on 13 September 1891”, adding the PDF page of p. 322. |
+| note aq | 9 June 2026, lead and paragraphs 1–4; facts `F-valley-pou-temperature`, `F-valley-pou-reopening` | yes. Block 10, the only block citing `aq`, states both facts. The locator covers the verifier notes’ paragraphs 1–3 and paragraph 4 of the 9 June 2026 article. |
+| note q | article text; fact `F-valley-common-origin-caldes` | yes. Block 13, the only block citing `q`, states the fact; the passage is from the article text of *La Garriga* in the *Gran Enciclopèdia Catalana*. |
+| note t | article text; fact `F-valley-hot-water-houses` | yes. Block 6, the only block citing `t`, states the fact; the passage is from the same article text. |
+
+Advisories: (1) Valley block 4 says the judgment was read “to the council”; the passage has only “es llegí”, and the council setting comes from the nature of the source. (2) Merge advisories 1, 2 and 4 (`F-valley-wells-blancafort` uncited; block 0 no longer calls the Pou Calent a separate well; the past-tense claim of `F-valley-hot-water-houses`) concern fields or records outside this recheck and were not rechecked.
+
+## Note ap recheck (2026-12-17)
+
+Checked at: f340adff2f3112b0875e7fa24a86b4a932ce7333
+
+After the merge fix recheck, the locator of note `ap` in `history/narrative/chapters/01-valley.json` was changed to name both Maurí pages. A fresh reader, who did not write the text, checked the two English fields the freshness check lists by the same method: the block's English text against the verbatim `passage` of each fact its notes cite in `facts.json`, with claims and verifier notes used only to locate a passage; for the note row, every fact the note names had to be stated in a block citing it, and the locator had to fit the passages and verifier notes. The PDF page for p. 322 was judged against the Maurí vol. III mappings elsewhere in `history/narrative/parts.json` (“Vol. III, p. 322 (PDF p. 65), royal order of 31 December 1888”). No external site was opened. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 2 lines</summary>
+
+```
+history/spring chapter valley block 4 en
+history/spring chapter valley note ap en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+Both fields are supported. The new locator of note `ap` names p. 322 for the royal order of 31 December 1888 and p. 324 for the judgment read on 13 September 1891, which resolves the one “no” row of the merge fix recheck.
+
+| Field | Text | Supported |
+|---|---|---|
+| valley p (4) | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.{ap} | yes. `F-valley-access-disputes` (“sovint ha estat en entredit pels interessos econòmics particulars, que n’han volgut l’exclusivitat”). `F-valley-ruling-1891` (“l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte”). `F-valley-pou-limit-lifted` (“perquè limitava la extracción en vasijas que no excedan de diez litros · A 13 de setembre de 1891 es llegí la sentencia … se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) and `F-valley-pou-revoked-limit` (“se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) carry the September 1891 reading, the revocation and its limit to the vessel restriction. Text unchanged since the merge fix recheck; advisory 1 there (“to the council” rests on the setting of Maurí's council chronicle; the passage says only “es llegí”) still applies. |
+| note ap | Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891; facts `F-valley-pou-limit-lifted`, `F-valley-pou-revoked-limit` | yes. Block 4, the only block citing `ap`, states both facts. The verifier notes place the judgment on p. 324 (PDF p. 67) and the account of the ten-litre limit in the royal order on p. 322; `parts.json` maps p. 322 to PDF p. 65 for the same royal order. Both parts of the extended passage are now covered by the locator. |

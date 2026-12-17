@@ -255,7 +255,40 @@ Follow-up on 13 December 2026. The sample draws on the recollection at the Font 
 
 ### What did the towns receive?
 
-**Public bath sales.** The municipal operator in Caldes reports revenue by service. Its [2024 signed accounts, PDF p. 24, section 10.1](https://serveisdecaldes.cat/wp-content/uploads/2026/12/250325_GMSSA_CCAA2024_signats.pdf#page=24) and [2025 signed accounts, PDF p. 25, section 11.1](https://serveisdecaldes.cat/wp-content/uploads/2026/12/260324_GMSSA_CCAA2025_signats.pdf#page=25) show €126,147.10 in 2023, €165,148.78 in 2024 and €186,078.83 in 2025 under *Banys Termals*. These revenue figures were not rechecked in the December 2026 review. Both reports give the same 2024 figure. Revenue rose €20,930.05 (12.7%) in 2025. The accounts combine costs across services. Neither the company’s total result nor a difference between actual sales and budgeted costs establishes the baths’ profit. The [2026 budget, PDF p. 3](https://serveisdecaldes.cat/wp-content/uploads/2026/12/GMSSA-PRESSUPOST-2026.pdf#page=3) projects €171,587 in revenue and break-even after depreciation.
+**Public bath accounts, checked 14 December 2026.** El Safareig is one activity of the municipal company GMSSA. These are nominal euros. A dash means that the service breakdown has yet to be verified. No missing value is treated as zero.
+
+| Period | Year | Bath revenue | Direct costs | Indirect costs | Operating result |
+|---|---:|---:|---:|---:|---:|
+| Before COVID | 2018 | 70,809.58 | 63,826.37 | 25,101.32 | −18,118.11 |
+| Before COVID | 2019 | 83,279.25 | 74,249.00 | 32,408.21 | −23,377.96 |
+| Closure | 2020 | 24,546.75 | 32,556.30 | 18,998.00 | −27,007.55 |
+| Reopening | 2021 | 40,050.11 | 54,174.08 | 18,543.00 | −32,666.97 |
+| After reopening | 2022 | 107,638.62 | — | — | — |
+| After reopening | 2023 | 126,147.10 | — | — | — |
+| After reopening | 2024 | 165,148.78 | — | — | — |
+| After reopening | 2025 | 186,078.83 | — | — | — |
+
+**COVID years.** The [audit, printed pp. 21–22](https://serveisdecaldes.cat/wp-content/uploads/2024/11/INFORME-2021.pdf#page=23) records closure from March 2020 and reopening in June 2021. Neither year is a normal operating baseline. The 2021 operator costs totalled €72,717.08. Deducting that sum from €40,050.11 gives a loss of €32,666.97. The council paid €1,637.37 for electricity and €6,487.67 for cleaning in 2020. Lacking an exact figure for 2021, the audit reused that €8,125.04. It labelled the resulting €40,792.01 loss *Resultats ajustat*. The previous draft mistook that negative balance for total expenditure. It also treated the estimate as a confirmed payment.
+
+**After reopening.** See the *Banys Termals* line in the [2023 accounts, §10.1, PDF p. 24](https://serveisdecaldes.cat/wp-content/uploads/2024/12/COMPTES-ANUALS-2023.pdf#page=24), [2024 accounts, §10.1, PDF p. 24](https://serveisdecaldes.cat/wp-content/uploads/2026/12/250325_GMSSA_CCAA2024_signats.pdf#page=24) and [2025 accounts, §11.1, PDF p. 25](https://serveisdecaldes.cat/wp-content/uploads/2026/12/260324_GMSSA_CCAA2025_signats.pdf#page=25). An independent second reading of the page images confirmed all four rows. The comparative columns reproduce both the 2023 and 2024 figures. The 2024 and 2025 accounts specify euros in §2.5. Revenue rose €20,930.05 (12.7%) in 2025. The tables give revenue by service and list settlement income separately. We cannot assign that line to the baths, calculate the current surplus or deficit, or say what the municipal treasury received. The [2024 budget](https://serveisdecaldes.cat/wp-content/uploads/2024/07/GMSSA-PRESSUPOST-2024.pdf) and [2026 budget, p. 3](https://serveisdecaldes.cat/wp-content/uploads/2026/12/GMSSA-PRESSUPOST-2026.pdf#page=3) are projections. Do not subtract projected expenses from actual revenue.
+
+**Search for actual costs.** Checked the [operator’s economic transparency index](https://serveisdecaldes.cat/transparencia/gestio-economica/), [annual accounts](https://serveisdecaldes.cat/comptes-anuals/) and the council auditor’s reports for [2022](https://serveisdecaldes.cat/wp-content/uploads/2026/12/informe-GMSSA-2022.pdf), [2023](https://serveisdecaldes.cat/wp-content/uploads/2026/12/informe-GMSSA-2023.pdf) and [2024](https://serveisdecaldes.cat/wp-content/uploads/2026/12/Informe-2024.pdf). These short opinions cover GMSSA as a whole. On 14 December the [2025 report page](https://serveisdecaldes.cat/informe-2025/) linked to a [November copy of the 2024 report](https://serveisdecaldes.cat/wp-content/uploads/2026/11/Informe-2024.pdf). The two downloads were byte-identical. This search does not establish that no later service-level review exists.
+
+#### Request to Caldes de Montbui and GMSSA (draft, unsent)
+
+**Assumpte — Comptes del servei de banys termals El Safareig, exercicis 2022–2025**
+
+Bon dia,
+
+Estem documentant la història dels usos públics de l’aigua termal. Ens podríeu facilitar, per a cadascun dels exercicis 2022 a 2025, els comptes d’explotació del servei de banys termals El Safareig o els informes equivalents a l’apartat 3.10 de l’informe complementari d’auditoria de GMSSA de 2021?
+
+Ens interessen els ingressos del servei, les despeses directes i indirectes, els criteris de repartiment, les amortitzacions, el resultat i les liquidacions de l’encàrrec de gestió. També voldríem conèixer les aportacions i les despeses assumides directament per l’Ajuntament, incloses la neteja i l’electricitat, amb indicació de les que ja constin als comptes de GMSSA per evitar comptar-les dues vegades.
+
+Si en disposeu, us agrairem també la xifra definitiva de les despeses municipals de 2021 que l’informe va estimar a partir de 2020. Ens van bé els documents existents o els enllaços públics corresponents.
+
+Moltes gràcies per la vostra ajuda.
+
+#### Receipts in La Garriga
 
 [La Garriga’s tourism plan, sheet 17](https://www.lagarriga.cat/media/repository/documents/temes/turisme/Pla_Turisme_LaGarriga_2019_23.pdf#page=41) identifies its spa hotels as private. Its [public thermal outlet](https://www.visitalagarriga.cat/ca/termalisme/les-aigues-termals) is the Pou Calent. I found no comparable municipal bathing income or separate revenue figure for thermal water concessions in the [2024 accounts, income schedule from PDF p. 41](https://www.lagarriga.cat/media/repository/documents/informacio-oficial/comissio-especial-de-comptes/2024/Compte_General_exercici_2024.pdf#page=41) or the [2025 accounts committee certificate](https://www.lagarriga.cat/media/repository/documents/informacio-oficial/informacio-pressupostaria/2025/Aprovacio_compte_general_2025.pdf). The latter is a summary. Property and business taxes are aggregated. The €15,000 on line 504/29900 in 2024 is a forecast for the accommodation tax. It cannot be used as evidence of actual receipts.
 
@@ -383,10 +416,40 @@ A Catalan enquiry was prepared for the owner on 13 December 2026. No email was s
 - Consten peticions, informes, acords o correspondència entre el consistori, els balnearis i les empreses de gas o electricitat sobre l’ús de l’aigua termal? Es poden consultar els contractes d’enllumenat i les actes de 1890, 1899, 1901, 1909 i 1913–1914?
 - Es conserven les fitxes anuals de seguiment de l’acció 9.1.3 de l’Agenda 21, les actes de la comissió de seguiment i l’expedient de l’estudi sobre el termalisme social? Hi consten encàrrecs, despeses, informes, acords d’ajornament o arxivament i contactes amb els balnearis? Hi ha informes tècnics o jurídics relacionats amb el punt 11 del ple del 27 de juny de 2018? Es van celebrar les reunions anunciades en acabar la votació? Es poden consultar les actes i els acords sobre tarifes per al veïnat?
 
+### Ca l’Espargaró and proposed access
+
+The [2006 declaration](https://www.boe.es/diario_boe/txt.php?id=BOE-B-2006-256147) classifies water from two boreholes. The [BOE notice of 23 December 2008, item 71.865/08, printed p. 15038](https://www.boe.es/boe/dias/2008/12/23/pdfs/B15036-15038.pdf#page=3) records an application for use and a protection perimeter covering land in La Garriga and L’Ametlla del Vallès. Neither document establishes the outcome of that application.
+
+The [municipal planning memorandum, PDF p. 100, E/3033/2019](https://www.lagarriga.cat/media/repository/documents/informacio-oficial/urbanisme/Aprovacio_inicial_planejament/Nou_POUM/Memoria_de_l_ordenacio.pdf#page=100) records a 2 April 2019 request to include a thermal facility proposal submitted on 21 November 2014. The planning comment opposed classifying additional land for development and suggested exploring permitted uses linked to the existing farmhouse. This was a response at a planning stage. It does not settle the present status of the proposal, public access conditions or the water title. The corporate names in the planning and mining documents differ. Check the original files before linking their applicants. These are research leads, pending a second source check before narrative use.
+
+#### Unsent follow-up for La Garriga
+
+**Assumpte — Ca l’Espargaró, accés públic i documentació de les aigües termals**
+
+Bon dia,
+
+Estem documentant els usos de l’aigua termal a la Garriga. Ens podríeu facilitar còpia o enllaços als documents següents, si consten a l’Ajuntament?
+
+- La proposta de modificació del planejament de Ca l’Espargaró presentada el 21 de novembre de 2014, el suggeriment E/3033/2019, els informes i acords posteriors i qualsevol proposta d’accés públic, cessió, reserva d’hores o tarifa per a residents.
+- Els convenis i els títols que constin a l’Ajuntament sobre l’aprofitament de l’aigua termal al municipi, i els imports anuals liquidats o ingressats des de 2018 per aquest concepte, separats dels impostos generals i de les taxes turístiques. Ens interessen també les contraprestacions en espècie, si n’hi ha.
+- Les analítiques originals disponibles del Pou Calent des de 2018, especialment les de la reobertura de 2026, amb les dates, els punts de mostreig, els paràmetres, les unitats i les conclusions sobre els usos admissibles de l’aigua.
+
+Si algun document correspon a un altre organisme, us agrairem que ens n’indiqueu el nom. Ens serveixen còpies parcials o anonimitzades. No demanem dades personals.
+
+Moltes gràcies per l’ajuda,
+
+Agenda La Garriga
+
 ## Scope and publication
 
-The search covered Catalan and Spanish variants of the place and well names, communal rights, private wells, spa licences, gas and electricity concessions, heating, historical officeholders and the names of the operators. I checked the municipal catalogue and inventory, historical displays, oral history, ministerial orders, patent notices, local press, energy studies and biographical entries. I did not inspect the original litigation file, original nineteenth-century minute books, private company correspondence or individual consumption records. Failure to locate an agreement in published materials cannot exclude an unrecorded one.
+The [English history](verification/narrative-spring-en.md) keeps the well, the households and the valley together. [Whose water is it?](verification/narrative-water-en.md) is a separate essay at `/history/water`, linked from the guide and the end of *The spring*. The essay’s [map](../../public/history/img/pou-calent.svg) shows the cadastre boundary and a close view of the wells. Its sources include the 2001 parliamentary reply and the [search for extraction records](#can-we-see-what-the-spas-actually-took). Drainage, irrigation in La Garriga, possible utility involvement and deliberations specific to Ca l’Espargaró remain research questions.
 
-**For the narrative.** The [English history](verification/narrative-spring-en.md) keeps the well, the households and the valley together. [Whose water is it?](verification/narrative-water-en.md) is a separate, unnumbered essay at `/history/water`, linked from the guide and the end of *The spring*. Together they use 68 independently verified additions in [the fact ledger](facts.json). The ten-litre limit applied to containers at the public well. The 1892 daily limit concerned a private well in La Garriga. The obligations in the 1466 grant and the 1874 bath rules had different beneficiaries and do not establish an entitlement to a resident discount today. The essay’s [map](../../public/history/img/pou-calent.svg) shows the cadastre boundary and a close view of the wells. It uses the same three geographic layers as the research drawing. The paragraphs below it cite the 2001 parliamentary reply and the [search for extraction records](#can-we-see-what-the-spas-actually-took). The essay’s footnote links to the 13 December 2026 version of the search log so readers can see which records we looked through. The search leaves open whether the spas filed reports and which records survive. The question about a fair share returns to the residents who were to bear the cost of the appeal. The purchase and water sharing agreement concern Caldes de Montbui. The 2018 vote covered the entire motion. The revised essay covers all six points so readers can see why the tally cannot tell us how a separate vote on the baths would have gone. The 2022 discussion of access (20:09–20:16 and 21:43–21:49) accompanied a vote on association membership and statutes. The contract search establishes only what we could locate. The [fountain section](#where-does-the-fountain-water-go) distinguishes water drawn from the Pou Calent for street washing from the surplus water used for irrigation in Caldes. The essay asks where the water goes after it reaches the grate, whether its heat could warm a building and whether the cooled water could irrigate vegetable plots in La Garriga. The energy hypothesis, the patent, the officeholders and the 1909 decision remain background leads. No later chapter has been rewritten.
+The [additional source records](additional-sources.json) supplement the frozen v1 bibliography. The loader validates them with the fact ledger. The [map credit and alt text](../../history/narrative/additional-images.json) extend the image list for the draft. Check both source lists in Task 8. Retain the identifiers when consolidating them and rerun freshness checks. English review does not cover the existing Catalan or Spanish text.
 
-The 36 new records in [additional-sources.json](additional-sources.json) supplement the frozen v1 bibliography. The loader validates them with the fact ledger. The [map credit and alt text](../../history/narrative/additional-images.json) extend the image list for the draft. Carry that file with the parts at release or merge its entry into the image list. Check the figure and credit again in each language. The bibliography and freshness reports use the combined source list under the label `sources.json`. Check both files for the Task 8 sources review. At release, preserve those IDs if consolidating the two lists and retest freshness.
+### Editorial checks on 14 December 2026
+
+- [La Garriga’s municipal heritage account](https://visitalagarriga.cat/ca/senyalitzacio-del-patrimoni-el-centre-de-visitants-de-la-garriga) dates the decision to build the washhouse to 1931–32. A second reader independently checked the text. An interior works budget in March 1932 leaves the completion date open. The same building houses the visitor centre. Compare the uses of the two washhouses without assuming the towns have equivalent rights, flows or costs.
+- The [2008 oral history](https://cdh.lagarriga.cat/contingut/entrevista-marosa-garriga-carme-padros-i-teresa-padros-2008) records memories of dwindling water and heating. The earlier English wording supplied an interviewer’s question that the exchange does not contain. Omit the clipped attribution to particular operators (F-valley-wells-blancafort). The display’s explanation remains explicitly attributed. Proximity on a map cannot establish interference.
+- The statement naming individual applicants for a guard (F-valley-pou-guard-owners) is outside the agreed naming scope, so the page does not name them. The fact is cited at water note au, beside F-valley-pou-guard, only to support “four spa owners”; the text keeps the request, its cost proposal and the refusal. The omitted addition above (F-valley-wells-blancafort) is outside the v1 baseline and therefore does not appear in the coverage tool’s dropped list.
+- The 2001 parliamentary reply describes a reporting obligation in its historical context. It establishes neither compliance by an individual operator nor the quantities drawn today. The 2006 and 2021 notices classify water. The perimeter, ownership, charges, actual withdrawals and any environmental effects are separate questions. The 2018 drinking-water report describes the situation then.
+- The 2018 vote covered all six proposals. The recorded discussion of municipal compensation left the terms open. The 2022 vote concerned association membership. The contracting search cannot rule out in-house work, another filing description or an incomplete register.

@@ -448,5 +448,25 @@
     "url": "https://safareigtermal.cat/preguntes",
     "lang": "ca",
     "kind": "official"
+  },
+  {
+    "id": "garriga-washhouse",
+    "title": "Senyalització del patrimoni · El Centre de Visitants de la Garriga",
+    "author": null,
+    "publisher": "Visita La Garriga",
+    "year": null,
+    "url": "https://visitalagarriga.cat/ca/senyalitzacio-del-patrimoni-el-centre-de-visitants-de-la-garriga",
+    "lang": "ca",
+    "kind": "official"
+  },
+  {
+    "id": "caldes-accounts-2025",
+    "title": "Gestió Municipal de Serveis, S.A. · Comptes anuals de 2025",
+    "author": null,
+    "publisher": "Gestió Municipal de Serveis, S.A.",
+    "year": 2026,
+    "url": "https://serveisdecaldes.cat/wp-content/uploads/2026/12/260324_GMSSA_CCAA2025_signats.pdf",
+    "lang": "ca",
+    "kind": "official"
   }
 ]
