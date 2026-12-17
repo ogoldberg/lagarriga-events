@@ -601,6 +601,17 @@ test("the v1 --out build refuses a file inside the repository and writes nothing
   assert.equal(existsSync(join(root, "new-dir")), false);
 });
 
+test("the v1 --out build refuses a directory spelling and creates nothing", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "v1-out-dir-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const out of [dir + "/missing/", dir + "/missing/.", dir + "/missing/..", dir]) {
+    const result = spawnSync(process.execPath, ["scripts/build-history.mjs", "--out", out], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1, out);
+    assert.ok(result.stderr.includes("refusing --out " + out + ": names a directory"), result.stderr);
+  }
+  assert.deepEqual(readdirSync(dir), []);
+});
+
 test("renderHistory without new pages has no new-pages block", () => {
   assert.doesNotMatch(renderHistory(content()), /new-pages/);
 });

@@ -52,6 +52,15 @@ function resolveOut(dir, refuse) {
   return { path, existing, missing };
 }
 
+// A v1 --out names a file: refuse a directory spelling before dirname/join drop its "/", "." or "..".
+function resolveOutFile(out) {
+  const refuse = refuser(out);
+  if (/(^|[\\/])\.{1,2}$|[\\/]$/.test(out)) refuse("names a directory");
+  const { path } = resolveOut(out, refuse);
+  if (inspect(path)?.isDirectory()) refuse("names a directory");
+  return path;
+}
+
 function checkOutDir(dir) {
   const refuse = refuser(dir);
   const { path, existing, missing } = resolveOut(dir, refuse);
@@ -152,7 +161,7 @@ function build({ draft, content, facts, out, progress }) {
   facts ??= join(root, "docs/history/facts.json");
   const output = draft && checkOutDir(out ?? "/tmp/history-draft");
   // The v1 page is published only by the default build; --out is for copies outside the repository.
-  const outFile = !draft && out !== undefined && resolveOut(out, refuser(out)).path;
+  const outFile = !draft && out !== undefined && resolveOutFile(out);
   const dir = resolve(content ?? (draft ? narrative : shared));
   const isNarrative = draft && dir === narrative;
   if (isNarrative && !existsSync(join(dir, "v1-note-anchors.json"))) {
