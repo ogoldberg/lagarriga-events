@@ -1564,3 +1564,28 @@ Twelve of the 13 fields are supported, and all seven “no” rows of the merge 
 | note t | article text; fact `F-valley-hot-water-houses` | yes. Block 6, the only block citing `t`, states the fact; the passage is from the same article text. |
 
 Advisories: (1) Valley block 4 says the judgment was read “to the council”; the passage has only “es llegí”, and the council setting comes from the nature of the source. (2) Merge advisories 1, 2 and 4 (`F-valley-wells-blancafort` uncited; block 0 no longer calls the Pou Calent a separate well; the past-tense claim of `F-valley-hot-water-houses`) concern fields or records outside this recheck and were not rechecked.
+
+## Note ap recheck (2026-12-17)
+
+Checked at: f340adff2f3112b0875e7fa24a86b4a932ce7333
+
+After the merge fix recheck, the locator of note `ap` in `history/narrative/chapters/01-valley.json` was changed to name both Maurí pages. A fresh reader, who did not write the text, checked the two English fields the freshness check lists by the same method: the block's English text against the verbatim `passage` of each fact its notes cite in `facts.json`, with claims and verifier notes used only to locate a passage; for the note row, every fact the note names had to be stated in a block citing it, and the locator had to fit the passages and verifier notes. The PDF page for p. 322 was judged against the Maurí vol. III mappings elsewhere in `history/narrative/parts.json` (“Vol. III, p. 322 (PDF p. 65), royal order of 31 December 1888”). No external site was opened. Block numbers start at zero.
+
+<details>
+<summary>Freshness check: 2 lines</summary>
+
+```
+history/spring chapter valley block 4 en
+history/spring chapter valley note ap en
+```
+
+</details>
+
+**Verdict CLEAN**
+
+Both fields are supported. The new locator of note `ap` names p. 322 for the royal order of 31 December 1888 and p. 324 for the judgment read on 13 September 1891, which resolves the one “no” row of the merge fix recheck.
+
+| Field | Text | Supported |
+|---|---|---|
+| valley p (4) | The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.{v} In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.{v} The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.{ap} | yes. `F-valley-access-disputes` (“sovint ha estat en entredit pels interessos econòmics particulars, que n’han volgut l’exclusivitat”). `F-valley-ruling-1891` (“l’any 1891 la justícia va determinar que l’ús comunal de l’aigua era correcte”). `F-valley-pou-limit-lifted` (“perquè limitava la extracción en vasijas que no excedan de diez litros · A 13 de setembre de 1891 es llegí la sentencia … se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) and `F-valley-pou-revoked-limit` (“se revoca la Real Orden impugnada, en cuanto a la limitación expresada”) carry the September 1891 reading, the revocation and its limit to the vessel restriction. Text unchanged since the merge fix recheck; advisory 1 there (“to the council” rests on the setting of Maurí's council chronicle; the passage says only “es llegí”) still applies. |
+| note ap | Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891; facts `F-valley-pou-limit-lifted`, `F-valley-pou-revoked-limit` | yes. Block 4, the only block citing `ap`, states both facts. The verifier notes place the judgment on p. 324 (PDF p. 67) and the account of the ten-litre limit in the royal order on p. 322; `parts.json` maps p. 322 to PDF p. 65 for the same royal order. Both parts of the extended passage are now covered by the locator. |
