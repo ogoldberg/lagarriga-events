@@ -441,6 +441,26 @@ function checkSiteLinks(pages) {
   }
 }
 
+test("renderSite with welcome: false leaves out the welcome page and its sources only", () => {
+  // Give the welcome page a source that no part page cites.
+  const content = () => {
+    const data = siteFixture();
+    data.sources.set("welcome-only", { ...data.sources.get("fixture"), id: "welcome-only" });
+    data.overview.notes.b.source = "welcome-only";
+    return data;
+  };
+  const all = site(content());
+  const parts = site(content(), { welcome: false });
+  assert.match(all.get(sources), /<li id="src-welcome-only"/);
+  assert.doesNotMatch(parts.get(sources), /src-welcome-only/);
+  assert.ok(!parts.has(welcome));
+  for (const [path, html] of parts) if (path !== sources) assert.equal(html, all.get(path), path);
+  const listed = (html) => [...html.matchAll(/<li id="src-([^"]+)"/g)].map(([, id]) => id);
+  const cited = new Set([...parts].filter(([path]) => path !== sources)
+    .flatMap(([, html]) => [...html.matchAll(/#src-([^"]+)"/g)].map(([, id]) => id)));
+  assert.deepEqual(listed(parts.get(sources)).sort(), [...cited].sort());
+});
+
 test("renderSite returns welcome, each part and sources with individual metadata", () => {
   const pages = site();
   assert.deepEqual([...pages.keys()], [welcome, spring, taken, sources]);

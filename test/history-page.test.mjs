@@ -12,11 +12,6 @@ import { validateHistory } from "../history/lib/validate.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const content = () => loadHistory(join(root, "history/content"), join(root, "docs/history/facts.json"));
 
-test("public/history.html is up to date", () => {
-  const page = readFileSync(join(root, "public/history.html"), "utf8");
-  assert.equal(page, renderHistory(content()), "run: node scripts/build-history.mjs");
-});
-
 test("the real content is valid", () => {
   const errors = validateHistory(content(), {
     imageExists: (file) => existsSync(join(root, "public/history/img", file)),
@@ -197,7 +192,7 @@ test("a missing note falls back to its chapter or the current part heading", () 
   for (const hash of ["#war-n9", "#valley-n1", "#unknown"]) assert.deepEqual(loadNarrative({ hash }).scrolls, []);
 });
 
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
   cpSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync,
@@ -480,4 +475,117 @@ test("without scripting each language offers the public feed and the history lin
     assert.ok(urls.includes("/history"), lang);
     assert.ok(urls.includes("https://calendar.google.com/calendar/ical/"+encodeURIComponent(CALENDAR_ID)+"/public/basic.ics"),lang);
   }
+});
+
+// Published narrative pages (owner 2026-12-17): English part pages go live alongside v1,
+// which stays at /history and links to them. The narrative welcome page is not published.
+test("published history files are up to date", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const pages = publishedPages(root);
+  assert.ok(pages.size > 1, "expected v1 plus narrative pages");
+  for (const [file, html] of pages) {
+    assert.ok(existsSync(join(root, file)), `${file} missing; run: node scripts/build-history.mjs`);
+    assert.equal(readFileSync(join(root, file), "utf8"), html, `${file} stale; run: node scripts/build-history.mjs`);
+  }
+  const { readdirSync } = await import("node:fs");
+  const onDisk = readdirSync(join(root, "public/history")).filter((name) => name.endsWith(".html"))
+    .map((name) => `public/history/${name}`);
+  assert.deepEqual(onDisk.sort(), [...pages.keys()].filter((file) => file !== "public/history.html").sort(),
+    "a page in public/history that the build does not write");
+});
+
+test("published narrative pages follow progress.json and never replace v1", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const progress = JSON.parse(readFileSync(join(root, "history/narrative/progress.json"), "utf8"));
+  const pages = publishedPages(root);
+  const expected = ["public/history.html", "public/history/sources.html",
+    ...progress.parts.map((id) => `public/history/${id}.html`)];
+  assert.deepEqual([...pages.keys()].sort(), expected.sort());
+  for (const id of [...progress.parts, "sources"]) {
+    const html = pages.get(`public/history/${id}.html`);
+    assert.match(html, new RegExp(`data-langs="${progress.langs.join(" ")}"`));
+    for (const lang of ["en", "ca", "es"].filter((l) => !progress.langs.includes(l))) {
+      assert.doesNotMatch(html, new RegExp(`data-l="${lang}"`), `${id} has a ${lang} button`);
+    }
+  }
+  // v1 stays the page at /history: rendered from history/content, all three languages.
+  const v1 = pages.get("public/history.html");
+  assert.ok(v1.startsWith(renderHistory(content()).slice(0, 200)));
+  assert.match(v1, /data-l="ca"/);
+});
+
+test("v1 links to each published part in every language", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const progress = JSON.parse(readFileSync(join(root, "history/narrative/progress.json"), "utf8"));
+  const v1 = publishedPages(root).get("public/history.html");
+  const block = v1.match(/<aside class="new-pages">[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(block, "v1 has no new-pages block");
+  for (const id of progress.parts) {
+    for (const lang of ["en", "ca", "es"]) {
+      assert.match(block, new RegExp(`<a href="/history/${id}" data-lang="${lang}"`), `${id} ${lang}`);
+    }
+  }
+});
+
+test("the published sources page lists exactly the sources cited on published part pages", async () => {
+  const { publishedPages } = await import("../history/lib/publish.mjs");
+  const pages = publishedPages(root);
+  const cited = new Set();
+  for (const [file, html] of pages) {
+    if (file === "public/history.html" || file === "public/history/sources.html") continue;
+    for (const [, id] of html.matchAll(/href="\/history\/sources#src-([^"]+)"/g)) cited.add(id);
+  }
+  const listed = [...pages.get("public/history/sources.html").matchAll(/<li id="src-([^"]+)"/g)].map(([, id]) => id);
+  assert.ok(cited.size > 0);
+  assert.deepEqual([...new Set(listed)].sort(), [...cited].sort());
+});
+
+// The default build publishes only when every published page has a current report.
+test("the publish build refuses stale reports and writes nothing", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "history-publish-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const path of ["history", "scripts", "docs/history/facts.json", "docs/history/additional-sources.json",
+    "public/history.html", "public/history", "package.json"]) {
+    if (existsSync(join(root, path))) cpSync(join(root, path), join(dir, path), { recursive: true });
+  }
+  const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
+  const commit = () => {
+    git("add", ".");
+    git("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "snapshot");
+    return git("rev-parse", "HEAD");
+  };
+  git("init", "-q");
+  const base = commit();
+  mkdirSync(join(dir, "docs/history/verification"), { recursive: true });
+  for (const page of ["spring", "water", "sources"]) {
+    writeFileSync(join(dir, `docs/history/verification/narrative-${page}-en.md`),
+      `Checked at: ${base}\nPages: history/${page}\nLanguages: en\n`);
+  }
+  commit();
+  const build = () => spawnSync(process.execPath, ["scripts/build-history.mjs"], { cwd: dir, encoding: "utf8" });
+  const fresh = build();
+  assert.equal(fresh.status, 0, fresh.stderr);
+  assert.match(fresh.stdout, /public\/history\/water\.html/);
+  writeFileSync(join(dir, "history/lib/render.mjs"), "\n// changed\n", { flag: "a" });
+  rmSync(join(dir, "public/history/water.html"));
+  const before = snapshot(join(dir, "public"));
+  const stale = build();
+  assert.equal(stale.status, 1);
+  assert.match(stale.stderr, /verification reports are not current/);
+  assert.deepEqual(snapshot(join(dir, "public")), before, "a refused build wrote files");
+});
+
+test("the publish build refuses options it would ignore and writes nothing", () => {
+  const before = snapshot(join(root, "public"));
+  for (const args of [["--content", "history/content"], ["--facts", "docs/history/facts.json"],
+    ["--progress", "history/narrative/progress.json"], ["--progress", "x.json", "--out", join(tmpdir(), "v1.html")]]) {
+    const result = spawnSync(process.execPath, ["scripts/build-history.mjs", ...args], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1, args.join(" "));
+    assert.match(result.stderr, /only with --draft|needs --out/, args.join(" "));
+  }
+  assert.deepEqual(snapshot(join(root, "public")), before);
+});
+
+test("renderHistory without new pages has no new-pages block", () => {
+  assert.doesNotMatch(renderHistory(content()), /new-pages/);
 });
