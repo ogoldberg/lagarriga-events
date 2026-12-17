@@ -23,13 +23,17 @@ function inside(parent, path) {
   return !isAbsolute(name) && name !== ".." && !name.startsWith(".." + sep);
 }
 
-function checkOutDir(dir) {
-  function refuse(reason) {
-    throw new Error(`refusing --out ${dir}: ${reason}`);
-  }
+function refuser(out) {
+  return (reason) => {
+    throw new Error(`refusing --out ${out}: ${reason}`);
+  };
+}
+
+// Resolve an output path through the filesystem and refuse it inside the repository.
+function resolveOut(dir, refuse) {
   // Preserve link/.. until the filesystem has resolved it. Native realpath
   // also returns the on-disk spelling on case-insensitive volumes.
-  if (!dir) refuse("empty directory name");
+  if (!dir) refuse("empty name");
   let parent = isAbsolute(dir) ? dir : process.cwd() + sep + dir;
   const missing = [];
   while (!inspect(parent)) {
@@ -45,6 +49,12 @@ function checkOutDir(dir) {
   }
   const path = join(existing, ...missing);
   if (inside(root, path)) refuse("inside repository");
+  return { path, existing, missing };
+}
+
+function checkOutDir(dir) {
+  const refuse = refuser(dir);
+  const { path, existing, missing } = resolveOut(dir, refuse);
   if (!inspect(existing).isDirectory()) refuse("not a directory");
   const previous = new Set();
   if (!missing.length && readdirSync(path).length) {
@@ -141,6 +151,8 @@ function build({ draft, content, facts, out, progress }) {
   }
   facts ??= join(root, "docs/history/facts.json");
   const output = draft && checkOutDir(out ?? "/tmp/history-draft");
+  // The v1 page is published only by the default build; --out is for copies outside the repository.
+  const outFile = !draft && out !== undefined && resolveOut(out, refuser(out)).path;
   const dir = resolve(content ?? (draft ? narrative : shared));
   const isNarrative = draft && dir === narrative;
   if (isNarrative && !existsSync(join(dir, "v1-note-anchors.json"))) {
@@ -159,7 +171,7 @@ function build({ draft, content, facts, out, progress }) {
     writeDraft(output, renderSite(data, selection), imageDir);
     console.log(out ?? "/tmp/history-draft");
   } else {
-    writeFileSync(out ?? join(root, "public/history.html"), renderHistory(data));
+    writeFileSync(outFile, renderHistory(data));
   }
 }
 
