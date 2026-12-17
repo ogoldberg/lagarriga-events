@@ -74,10 +74,10 @@ function slotKey(t) {
   return isFloating(t) ? `floating ${stamp(t)}` : stamp(t);
 }
 const cancelled = ev => ev.component.getFirstPropertyValue("status") === "CANCELLED";
-function dates(ev, name, key = stamp) {
+function dates(ev, name) {
   const set = new Set();
   for (const p of ev.component.getAllProperties(name))
-    for (const v of p.getValues()) set.add(key(v.start || v));
+    for (const v of p.getValues()) set.add(stamp(v.start || v));
   return set;
 }
 
