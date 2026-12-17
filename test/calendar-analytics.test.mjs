@@ -74,6 +74,7 @@ test("opening and sharing a valid link keeps its title and URL in the share shee
   });
   vm.runInContext(section("const track =", "\n") + "\n" +
     section('document.addEventListener("click", async ev => {', "// When neither") +
+    section("const isClass =", "\n") + "\n" +
     section("function openShared()", "const snap ="),ctx);
   ctx.openShared();
   await share({target:{closest:()=>({dataset:{share:"private-id"}})}});

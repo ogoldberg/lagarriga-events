@@ -9,7 +9,7 @@ const { submissionTowns } = await import("../api/submit.js");
 
 const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const code = html.slice(html.indexOf("const CAL_ID"), html.indexOf("const shareURL"));
-const page = vm.runInNewContext(code + ";({gLink, icsFor, submissionTowns, parseDesc, T, seriesNote: e => quickNote(e)})", {
+const page = vm.runInNewContext(code + ";({gLink, icsFor, submissionTowns, parseDesc, T, seriesNote: e => quickNote(e), isClass})", {
   navigator: { language: "en" },
   URLSearchParams,
   localStorage: { getItem: () => null, setItem() {} },
@@ -270,4 +270,14 @@ test("the analytics note is translated in every language", () => {
   for (const k of ["analyticsOff", "analyticsOn"]) {
     for (const lang of ["en", "ca", "es"]) assert.ok(page.T[lang][k], `${lang}.${k}`);
   }
+});
+
+test("only a weekly repeat is a class; a daily run or a monthly date is listed day by day", () => {
+  assert.equal(page.isClass(ev(madrid, { repeats: "WEEKLY" })), true);
+  // A class with one moved date has no exportable series, but it is still a weekly class.
+  assert.equal(page.isClass(ev(null, { seriesId: "x", repeats: "WEEKLY" })), true);
+  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=DAILY;COUNT=5" }, { repeats: "DAILY" })), false);
+  assert.equal(page.isClass(ev({ ...madrid, rrule: "FREQ=MONTHLY;BYDAY=3SA" }, { repeats: "MONTHLY" })), false);
+  assert.equal(page.isClass(ev({ ...madrid, rrule: null, rdates: ["2026-12-22T17:30:00.000Z"] }, { repeats: null })), false);
+  assert.equal(page.isClass(ev(null)), false);
 });

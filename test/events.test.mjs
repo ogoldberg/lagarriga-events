@@ -86,6 +86,14 @@ test("a one-off event has no series", () => {
   const [e] = parseIcs(feed([single]), now);
   assert.equal(e.series, null);
   assert.equal(e.seriesId, null);
+  assert.equal(e.repeats, null);
+});
+
+test("a daily run says it repeats daily, an extra-dates series names no frequency", () => {
+  const daily = parseIcs(feed([single.replace("SUMMARY:", "RRULE:FREQ=DAILY;COUNT=3\nSUMMARY:")]), now, {daysAhead: 30});
+  assert.ok(daily.length > 1 && daily.every(e => e.repeats === "DAILY"));
+  const extra = parseIcs(feed([single.replace("SUMMARY:", "RDATE;TZID=Europe/Madrid:20261220T200000\nSUMMARY:")]), new Date("2026-12-18T12:00Z"));
+  assert.ok(extra.length && extra.every(e => e.seriesId && e.repeats === null));
 });
 
 test("a series written in UTC keeps UTC as its zone", () => {
@@ -239,6 +247,7 @@ test("a moved class appears once at its new time and cannot export a misleading 
     new Date("2026-12-19T12:00Z"), {daysAhead: 13});
   assert.deepEqual(events.map(e => e.start), ["2026-12-23T16:30:00.000Z","2026-12-29T17:30:00.000Z"]);
   assert.ok(events.every(e => e.seriesId && e.series === null));
+  assert.ok(events.every(e => e.repeats === "WEEKLY"), "a moved class still says it repeats weekly");
 });
 
 test("RDATE-only series respects an excluded first day", () => {

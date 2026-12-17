@@ -229,6 +229,14 @@ function ruleIterator(component, master, lookback, fromMs, resumeAt, current) {
   return new ICAL.RecurExpansion({component, dtstart});
 }
 
+// How a series repeats (WEEKLY, DAILY, ...), kept even when a moved or edited date means
+// the whole series cannot be exported, so the page can still tell a weekly class from a
+// short daily run. null for extra dates without a rule, or rules of different frequencies.
+function frequencyOf(master) {
+  const freqs = new Set(master.component.getAllProperties("rrule").map(p => p.getFirstValue()?.freq).filter(Boolean));
+  return freqs.size === 1 ? [...freqs][0] : null;
+}
+
 export function* occurrences(master, exceptions, pastEnd, fromMs) {
   // A date beyond the window can be moved into it. Handle replacements
   // independently of the iterator, skipping their original slots below.
@@ -493,7 +501,7 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
 
   const out = [];
   const idCounts = new Map();
-  const push = (ev, start, end, seriesId, series, original) => {
+  const push = (ev, start, end, seriesId, series, original, repeats) => {
     if (ev.component.getFirstPropertyValue("status") === "CANCELLED") return;
     const s = start.toJSDate();
     const e = end ? end.toJSDate() : s;
@@ -513,6 +521,7 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
       description: ev.description || "",
       seriesId: seriesId || null,
       series: series || null,
+      repeats: repeats || null,
     });
   };
 
@@ -522,11 +531,12 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
   for (const {master, exceptions} of feedGroups(comp)) {
     const recurring = master?.isRecurring();
     const series = recurring ? seriesOf(master, exceptions) : null;
+    const repeats = recurring ? frequencyOf(master) : null;
     let n = 0;
     if (recurring && maxPerSeries <= 0) continue;
     for (const {item, start, end, original} of occurrences(master, exceptions, pastEnd, from.getTime())) {
       const before = out.length;
-      push(item, start, end, recurring ? master.uid : null, series, original);
+      push(item, start, end, recurring ? master.uid : null, series, original, repeats);
       if (out.length > before && ++n >= maxPerSeries) break;
     }
   }
