@@ -67,11 +67,17 @@ function stamp(t) {
   // Match ical.js comparison keys even on a host outside UTC.
   return t.isDate ? t.toString() : new Date(t.toUnixTime() * 1000).toISOString();
 }
+// Identity of one slot. A floating time and a UTC time with the same nominal value are
+// different instants, so neither may stand in for the other as a repeat.
+const isFloating = t => !t.isDate && t.zone === ICAL.Timezone.localTimezone;
+function slotKey(t) {
+  return isFloating(t) ? `floating ${stamp(t)}` : stamp(t);
+}
 const cancelled = ev => ev.component.getFirstPropertyValue("status") === "CANCELLED";
-function dates(ev, name) {
+function dates(ev, name, key = stamp) {
   const set = new Set();
   for (const p of ev.component.getAllProperties(name))
-    for (const v of p.getValues()) set.add(stamp(v.start || v));
+    for (const v of p.getValues()) set.add(key(v.start || v));
   return set;
 }
 
@@ -254,7 +260,7 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     for (const date of property.getValues()) {
       // Preserve the supplied instant, including both sides of a clock change.
       extra.push(date.start || date);
-      if (date.start) periods.set(stamp(date.start), {start: date.start, end: date.getEnd()});
+      if (date.start) periods.set(slotKey(date.start), {start: date.start, end: date.getEnd()});
     }
   }
   // An active, explicitly extended slot can still share a link with an
@@ -355,7 +361,9 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
       range = ranges.shift();
       mergeDeferred();
     }
-    const key = stamp(start);
+    // Overrides and exclusions match by nominal time, as ical.js does, even across
+    // floating and UTC values. Distinct slots are told apart by clock type.
+    const key = stamp(start), slotId = slotKey(start);
     if (range && cancelled(range)) {
       if (ranges.length) continue;
       yield* moved;
@@ -363,10 +371,10 @@ export function* occurrences(master, exceptions, pastEnd, fromMs) {
     }
     // A matching period supplies both endpoints. Let the explicit slot
     // win even if ical.js orders its equivalent rule date first.
-    const period = periods.get(key);
+    const period = periods.get(slotId);
     if (period && period.start !== start) continue;
-    if (exceptions.has(key) || seen.has(key) || excluded.has(key)) continue;
-    seen.add(key);
+    if (exceptions.has(key) || seen.has(slotId) || excluded.has(key)) continue;
+    seen.add(slotId);
     if (hasExcludedDays) {
       // The period's own UTC date may differ from its recurrence day,
       // including before the first supplied VTIMEZONE transition.
@@ -458,11 +466,16 @@ function expand(comp, feedZones, now, { daysAhead = DAYS_AHEAD, maxPerSeries = M
     if (!rrule && !rdates.size) return null;
     const tzid = ev.startDate.isDate ? null : zoneOf(ev.startDate);
     if (!ev.startDate.isDate && !tzid) return null;
+    // The listing places a floating extra or skipped date in the host's zone. Neither export
+    // format can say that about one date of a zoned series, so it is exported one date at a time.
+    const floatingIn = name => ev.component.getAllProperties(name)
+      .some(p => p.getValues().some(v => isFloating(v.start || v)));
+    if (floatingIn("rdate") || floatingIn("exdate")) return null;
     const exdates = dates(ev, "exdate");
     // Neither export format here carries overrides. Never offer the original,
     // now incorrect schedule as a whole series.
     for (const x of exceptions.values()) {
-      if (!cancelled(x) || x.modifiesFuture()) return null;
+      if (!cancelled(x) || x.modifiesFuture() || isFloating(x.recurrenceId)) return null;
       exdates.add(stamp(x.recurrenceId));
     }
     // A date-only exclusion on a timed series means the whole local day.

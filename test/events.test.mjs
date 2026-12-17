@@ -542,18 +542,80 @@ END:VEVENT`,single]);
     ["2026-12-19T19:00:00.000Z","2026-12-20T18:23:00.000Z"]);
 });
 
-test("explicit dates survive a rule reaching its limit and still respect exclusions", () => {
+test("explicit dates survive a rule reaching its limit and still respect exclusions", (t) => {
+  // Decades of a filtered minutely rule: the iterator cannot seek and stops at its step budget
+  // long before the window.
   const input = feed([`BEGIN:VEVENT
 UID:old
-DTSTART:20260101T100000
-RRULE:FREQ=MINUTELY;UNTIL=20260701T000000
+DTSTART:19900101T100000
+RRULE:FREQ=MINUTELY;BYHOUR=10
 RDATE:20261220T100000,20261221T100000
 EXDATE:20261221T100000
 SUMMARY:Extra
 END:VEVENT`]);
+  const warn = t.mock.method(console, "warn", () => {});
   const events = parseIcs(input, new Date("2026-12-20T00:00Z"));
+  assert.ok(warn.mock.calls.some(c => /per-series limit/.test(c.arguments[0])), "the rule reached its limit");
   assert.equal(events.length, 1);
   assert.equal(new Date(events[0].start).getDate(), 20);
+});
+
+test("a floating date and a UTC date at the same nominal time are two occurrences", async () => {
+  const {execFileSync} = await import("node:child_process");
+  const input = feed([`BEGIN:VEVENT
+UID:both
+DTSTART:20261220T100000Z
+RRULE:FREQ=DAILY;COUNT=1
+RDATE:20261220T100000
+SUMMARY:Twice
+END:VEVENT`]);
+  const program = `
+    import {parseIcs} from "${new URL("../api/events.js", import.meta.url).href}";
+    import {parseIcalFeed} from "${new URL("../ingest/lib.mjs", import.meta.url).href}";
+    const listing = parseIcs(${JSON.stringify(input)}, new Date("2026-12-20T00:00Z")).map(e => e.start);
+    const venue = parseIcalFeed(${JSON.stringify(input)}, {from:"2026-12-20", to:"2026-12-20"})
+      .flatMap(i => i.dates.map(d => d.timeStart)).sort();
+    console.log(JSON.stringify({listing, venue}));
+  `;
+  for (const zone of ["Europe/Madrid", "UTC"]) {
+    const out = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", program], {
+      env: {...process.env, TZ: zone}, encoding:"utf8",
+    }));
+    const floating = zone === "UTC" ? "2026-12-20T10:00:00.000Z" : "2026-12-20T09:00:00.000Z";
+    assert.deepEqual(out.listing, [floating, "2026-12-20T10:00:00.000Z"], zone);
+    assert.deepEqual(out.venue, ["10:00", "11:00"], zone);
+  }
+});
+
+test("a timed series with a floating extra date is exported one date at a time", () => {
+  const input = feed([`BEGIN:VEVENT
+UID:mixed-export
+DTSTART:20261220T100000Z
+RRULE:FREQ=DAILY;COUNT=2
+RDATE:20261220T103000
+SUMMARY:Mixed
+END:VEVENT`]);
+  const events = parseIcs(input, new Date("2026-12-20T00:00Z"));
+  assert.equal(events.length, 3);
+  for (const e of events) assert.equal(e.series, null, e.start);
+  const skipped = feed([`BEGIN:VEVENT
+UID:mixed-skip
+DTSTART:20261220T100000Z
+RRULE:FREQ=DAILY;COUNT=3
+SUMMARY:Skip
+END:VEVENT
+BEGIN:VEVENT
+UID:mixed-skip
+RECURRENCE-ID:20261221T100000
+DTSTART:20261221T100000
+STATUS:CANCELLED
+SUMMARY:Skip
+END:VEVENT`]);
+  const rows = parseIcs(skipped, new Date("2026-12-20T00:00Z"));
+  // RECURRENCE-ID matches by nominal time, as in ical.js, so the floating cancellation
+  // removes the 21 December slot; the export still cannot say so for the whole series.
+  assert.equal(rows.length, 2);
+  for (const e of rows) assert.equal(e.series, null, e.start);
 });
 
 test("UTC periods retain both instants in Madrid’s repeated autumn hour", () => {
