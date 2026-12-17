@@ -468,5 +468,55 @@
   "reason": "Already on the calendar: 'Giant-Makers' Christmas Quinto' on 2027-01-06 at Sales polivalents Tèxtil Rase, Cardedeu (same Cardedeu agenda event).",
   "title": "QUINTO DE NADAL DE LA COLLA GEGANTERA",
   "at": "2026-12-16"
+ },
+ "agenda.cultura.gencat.cat#2026111800036|2026-12-26|19:00": {
+  "reason": "Already on the calendar: Els Pastorets at Teatre de la Garriga on 26 Dec, source https://lagarriga.cat/actualitat/agenda/21261-els-pastorets-de-la-garriga.",
+  "title": "Els Pastorets de la Garriga",
+  "at": "2026-12-17"
+ },
+ "agenda.cultura.gencat.cat#2026111800036|2026-12-27|18:00": {
+  "reason": "Already on the calendar: Els Pastorets at Teatre de la Garriga on 27 Dec, source https://lagarriga.cat/actualitat/agenda/21262-els-pastorets-de-la-garriga.",
+  "title": "Els Pastorets de la Garriga",
+  "at": "2026-12-17"
+ },
+ "https://llicamunt.cat/actualitat/agenda/oficina-dels-somnis-2027-exhaurit.html|2027-01-02|17:00": {
+  "reason": "Sold out (title says EXHAURIT); booking required, limited capacity, so visitors cannot attend.",
+  "title": "Oficina dels Somnis 2027 - EXHAURIT",
+  "at": "2026-12-17"
+ },
+ "agenda.cultura.gencat.cat#2026121400014|2027-01-02|18:00": {
+  "reason": "Already on the calendar: New Year Concert — Arts Simfònica Jove, Teatre de la Garriga, same day, source https://www.lagarriga.cat/actualitat/agenda/concert-de-cap-dany-de-larts-simfonica-jove-",
+  "title": "Arts Simfònica Jove",
+  "at": "2026-12-17"
+ },
+ "agenda.cultura.gencat.cat#2026111800036|2027-01-09|19:00": {
+  "reason": "Already on the calendar: Els Pastorets (9 January) at Teatre de la Garriga, source https://lagarriga.cat/actualitat/agenda/21263-els-pastorets-de-la-garriga",
+  "title": "Els Pastorets de la Garriga",
+  "at": "2026-12-17"
+ },
+ "https://cardedeu.cat/actualitat/agenda/musica-orquestra-de-cambra-de-cardedeu-amb-gdegospel-.html|2027-01-09|20:00": {
+  "reason": "Already on the calendar: One More Christmas! Cardedeu Chamber Orchestra & GdeGospel at Teatre Auditori Cardedeu (source cardedeu.cat news page)",
+  "title": "MÚSICA: ORQUESTRA DE CAMBRA DE CARDEDEU AMB GdeGospel",
+  "at": "2026-12-17"
+ },
+ "https://cardedeu.cat/actualitat/agenda/formacio-cp-sociosanitari-510.html|2027-01-18|09:30": {
+  "reason": "Job-training course (510 h, 18 Jan to 18 Jun, 20 places, registration required), not a public event someone can attend.",
+  "title": "FORMACIÓ: CP SOCIOSANITARI (510)",
+  "at": "2026-12-17"
+ },
+ "montseny.cat#6340|2027-01-21|09:00": {
+  "reason": "Mobile bank van service notice (CaixaBank), not a public event; page text also says 2026 for the date.",
+  "title": "Servei Banca Mòbil : Caixabank",
+  "at": "2026-12-17"
+ },
+ "https://ser.cat/actualitat/agenda/dia-internacional-de-leducacio.html|2027-01-24": {
+  "reason": "Awareness day with no venue, time or description on the page or feed; not an event someone can attend.",
+  "title": "Dia Internacional de l'Educació",
+  "at": "2026-12-17"
+ },
+ "ser.cat#23506|2027-01-28|19:00": {
+  "reason": "Ordinary council plenary session, not an event for the public to attend as such (council meeting).",
+  "title": "Ple Ordinari",
+  "at": "2026-12-17"
  }
 }
