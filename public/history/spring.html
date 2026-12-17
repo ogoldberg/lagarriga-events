@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-langs="en" data-page="history/spring">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The spring · History of La Garriga</title>
+<meta name="description" content="Follow the water from the square to the river." data-desc-en="Follow the water from the square to the river.">
+<script>
+(() => {
+  const root = document.documentElement;
+  const langs = root.dataset.langs.split(" ");
+  let stored;
+  try {
+    stored = localStorage.getItem("lge.lang");
+  } catch {}
+  const browser = navigator.language?.split("-")[0].toLowerCase();
+  const choice = [stored, browser, langs[0]].find((lang) => langs.includes(lang));
+  root.dataset.show = choice;
+  root.lang = choice;
+})();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#13392f">
+<script>
+// The owner turns analytics off on a device with ?me=1 on the agenda page (localStorage lge.analytics-off).
+let analyticsOff = false;
+try { analyticsOff = localStorage.getItem("lge.analytics-off") === "1"; } catch (e) {}
+if (!analyticsOff) {
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
+posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+  api_host: "https://us.i.posthog.com",
+  cookieless_mode: "always",
+  person_profiles: "identified_only",
+  autocapture: false,
+  disable_session_recording: true,
+  capture_pageview: true,
+  capture_pageleave: true
+});
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=optional" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#14211d,#eef3ef);--mute:light-dark(#56655f,#a7b6af);--line:light-dark(#e2e8e4,#24342e);--card:light-dark(#f4f7f5,#14221e);--chip:light-dark(#e9f0ec,#1b2b26);--pine:#13392f;--sun:#f2b632;--tag:light-dark(#d9eef4,#1c3a44);--tagink:light-dark(#13485a,#bfe4ee);--link:light-dark(#0f6b55,#7fd6b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;background:#1d4b3f;color:#fff;overflow:hidden;min-height:clamp(230px,30vw,330px)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font:700 clamp(36px,6vw,58px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.subtop{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sun);color:#13392f;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.subtop:hover,.subtop:focus-visible{background:#fff}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.langs{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.langs button{font:600 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-width:44px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--sun);color:#13392f}
+@media(prefers-reduced-motion:no-preference){#history-svg_sun{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+
+html[data-show=en] [data-lang]:not([data-lang=en]),
+html[data-show=ca] [data-lang]:not([data-lang=ca]),
+html[data-show=es] [data-lang]:not([data-lang=es]){display:none}
+html:not([data-show]) .langs{display:none}
+html:not([data-show]) [data-lang]::before{display:inline-block;vertical-align:middle;margin-inline-end:.5em;padding:.2em .45em;border-radius:4px;background:var(--tag);color:var(--tagink);font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em}
+html:not([data-show]) [data-lang=en]::before{content:"EN"}
+html:not([data-show]) [data-lang=ca]::before{content:"CA"}
+html:not([data-show]) [data-lang=es]::before{content:"ES"}
+
+.history{max-width:820px;overflow-wrap:anywhere}
+.history section,.history nav{margin-block:0 40px}
+.history h2,.history h3{font-family:Outfit,system-ui,sans-serif;line-height:1.2}
+.history h2{font-size:clamp(26px,4vw,36px);margin:0 0 16px}
+.history h3{font-size:22px;margin:24px 0 12px}
+.chapter+.chapter{border-top:1px solid var(--line);padding-top:32px}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+.timeline li{padding:12px 16px;background:var(--card);border-top:3px solid var(--sun);border-radius:4px}
+.timeline li>a:first-child{display:block;font:700 22px Outfit,system-ui,sans-serif}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:8px}
+.credit,.notes{color:var(--mute);font-size:14px}
+.notes{padding-left:24px}
+.notes:empty{display:none}
+.notes li:target{background:var(--chip)}
+.nref{margin-inline:2px}
+.narration{font-style:italic;color:var(--mute)}
+.guide>li{margin-block:1.5rem}
+.companion{margin:2rem 0;padding:1.2rem 1.4rem;background:var(--card);border-left:4px solid var(--sun)}
+.companion>a{font:700 1.35rem Outfit,system-ui,sans-serif}
+.companion p{margin:.4rem 0 0}
+.history article h2{margin-top:2rem}
+.guide p{margin-block:.35rem}
+.part-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.part-nav a{padding-block:.6rem}
+</style>
+</head>
+<body>
+<header class="band">
+<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 330">
+  <defs><linearGradient id="history-svg_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
+  <rect width="1440" height="330" fill="url(#history-svg_sky)"/>
+  <g id="history-svg_sun"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
+  <path d="M0 330 L0 190 L0 124.4 L40 101.1 L80 114.2 L120 112.7 L160 127.8 L200 132.5 L240 136.9 L280 130.8 L320 151.1 L360 134.8 L400 142.0 L440 146.7 L480 158.1 L520 176.5 L560 178.2 L600 157.2 L640 183.4 L680 168.4 L720 163.1 L760 188.7 L800 162.4 L840 161.2 L880 154.7 L920 152.4 L960 154.1 L1000 159.9 L1040 160.2 L1080 140.7 L1120 130.8 L1160 140.2 L1200 140.2 L1240 130.6 L1280 112.2 L1320 118.7 L1360 122.3 L1400 112.4 L1440 108.1 L1440 330Z" fill="#5f9a7c" opacity=".55"/>
+  <path d="M0 330 L0 225 L0 215.9 L30 205.9 L60 211.1 L90 214.2 L120 209.5 L150 191.9 L180 189.1 L210 194.5 L240 186.3 L270 182.3 L300 195.5 L330 182.6 L360 191.3 L390 180.5 L420 176.7 L450 169.6 L480 163.7 L510 172.4 L540 177.7 L570 170.9 L600 176.5 L630 165.1 L660 168.4 L690 168.0 L720 170.1 L750 165.7 L780 176.1 L810 169.2 L840 187.7 L870 183.9 L900 181.1 L930 191.4 L960 182.6 L990 195.2 L1020 199.4 L1050 192.8 L1080 200.8 L1110 211.4 L1140 198.2 L1170 199.3 L1200 199.3 L1230 201.1 L1260 207.6 L1290 202.4 L1320 224.1 L1350 207.8 L1380 211.4 L1410 208.2 L1440 203.4 L1440 330Z" fill="#2f6b55"/>
+  <path d="M0 330 L0 262 L0 260.8 L24 259.9 L48 260.9 L72 260.6 L96 260.8 L120 261.6 L144 253.5 L168 248.6 L192 257.8 L216 257.9 L240 256.1 L264 249.0 L288 253.6 L312 249.7 L336 241.5 L360 247.7 L384 243.1 L408 240.5 L432 244.0 L456 242.4 L480 245.7 L504 242.2 L528 233.4 L552 230.0 L576 239.6 L600 228.4 L624 232.9 L648 237.0 L672 235.1 L696 229.4 L720 234.5 L744 235.3 L768 232.6 L792 227.6 L816 228.8 L840 230.0 L864 223.6 L888 236.0 L912 232.2 L936 234.2 L960 239.1 L984 240.0 L1008 235.7 L1032 241.0 L1056 240.4 L1080 232.7 L1104 235.9 L1128 237.4 L1152 243.0 L1176 238.9 L1200 238.8 L1224 242.3 L1248 245.3 L1272 247.7 L1296 251.8 L1320 252.1 L1344 251.9 L1368 252.9 L1392 252.7 L1416 251.3 L1440 252.6 L1440 330Z" fill="#1f5242"/>
+  <g fill="#0f2c24"><rect x="-20" y="251" width="30" height="89"/><path d="M-23 251 l18 -12 l18 12Z"/><rect x="20" y="264" width="56" height="76"/><path d="M17 264 l31 -12 l31 12Z"/><rect x="77" y="264" width="57" height="76"/><path d="M74 264 l32 -12 l32 12Z"/><rect x="97" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="130" y="274" width="59" height="66"/><path d="M127 274 l33 -12 l33 12Z"/><rect x="185" y="280" width="55" height="60"/><path d="M182 280 l31 -12 l31 12Z"/><rect x="204" y="290" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="233" y="255" width="63" height="85"/><path d="M230 255 l35 -12 l35 12Z"/><rect x="283" y="259" width="63" height="81"/><path d="M280 259 l35 -12 l35 12Z"/><rect x="305" y="269" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="334" y="251" width="63" height="89"/><path d="M331 251 l34 -12 l34 12Z"/><rect x="378" y="271" width="60" height="69"/><path d="M375 271 l33 -12 l33 12Z"/><rect x="421" y="272" width="45" height="68"/><path d="M418 272 l26 -12 l26 12Z"/><rect x="437" y="282" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="472" y="252" width="56" height="88"/><path d="M469 252 l31 -12 l31 12Z"/><rect x="514" y="265" width="50" height="75"/><path d="M511 265 l28 -12 l28 12Z"/><rect x="554" y="280" width="63" height="60"/><path d="M551 280 l34 -12 l34 12Z"/><rect x="598" y="251" width="54" height="89"/><path d="M595 251 l30 -12 l30 12Z"/><rect x="617" y="261" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="637" y="272" width="45" height="68"/><path d="M634 272 l25 -12 l25 12Z"/><rect x="684" y="264" width="42" height="76"/><path d="M681 264 l24 -12 l24 12Z"/><rect x="698" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="725" y="266" width="63" height="74"/><path d="M722 266 l34 -12 l34 12Z"/><rect x="747" y="276" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="778" y="264" width="53" height="76"/><path d="M775 264 l29 -12 l29 12Z"/><rect x="796" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="832" y="269" width="64" height="71"/><path d="M829 269 l35 -12 l35 12Z"/><rect x="855" y="279" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="874" y="270" width="51" height="70"/><path d="M871 270 l29 -12 l29 12Z"/><rect x="920" y="252" width="59" height="88"/><path d="M917 252 l32 -12 l32 12Z"/><rect x="978" y="268" width="33" height="72"/><path d="M975 268 l19 -12 l19 12Z"/><rect x="1015" y="275" width="66" height="65"/><path d="M1012 275 l36 -12 l36 12Z"/><rect x="1038" y="285" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1053" y="262" width="46" height="78"/><path d="M1050 262 l26 -12 l26 12Z"/><rect x="1115" y="252" width="62" height="88"/><path d="M1112 252 l34 -12 l34 12Z"/><rect x="1136" y="262" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1176" y="273" width="57" height="67"/><path d="M1173 273 l32 -12 l32 12Z"/><rect x="1217" y="282" width="33" height="58"/><path d="M1214 282 l19 -12 l19 12Z"/><rect x="1229" y="292" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1258" y="265" width="57" height="75"/><path d="M1255 265 l31 -12 l31 12Z"/><rect x="1278" y="275" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1299" y="274" width="62" height="66"/><path d="M1296 274 l34 -12 l34 12Z"/><rect x="1360" y="265" width="34" height="75"/><path d="M1357 265 l20 -12 l20 12Z"/><rect x="1422" y="251" width="53" height="89"/><path d="M1419 251 l29 -12 l29 12Z"/>
+    <rect x="300" y="196" width="26" height="110"/><path d="M296 198 l17 -30 l17 30Z"/><rect x="308" y="214" width="10" height="16" fill="#1d4b3f"/>
+    <rect x="262" y="250" width="70" height="60"/><path d="M258 252 l39 -22 l39 22Z"/></g>
+  <rect y="306" width="1440" height="24" fill="#0f2c24"/></svg>
+  <div class="wrap">
+    <div>
+<h1 data-lang="en" lang="en">The spring</h1>
+<a class="subtop" href="/" data-lang="en" lang="en">Events</a>
+    </div>
+    <div class="langs" role="group" aria-label="Language" translate="no"><button type="button" data-l="en" aria-pressed="true">EN</button></div>
+  </div>
+</header>
+<main class="band wrap history">
+<p class="narration" data-lang="en" lang="en">How far back can we follow a spring?</p>
+
+<section class="chapter" id="valley">
+<h2 data-lang="en" lang="en">The valley and its waters</h2>
+<p data-lang="en" lang="en">Start at the placeta de Santa Isabel. The <em>Gran Enciclopèdia Catalana</em> puts La Garriga’s only naturally flowing thermal spring here, with the water drawn through a well in a small area.<sup class="nref"><a href="#valley-n1">1</a></sup> On 24 May 1903 the council gave permission to close the square’s public well because it was in poor condition.<sup class="nref"><a href="#valley-n2">2</a></sup> At the Pou Calent, the town’s tourism site says, the water is drawn from 65 metres down.<sup class="nref"><a href="#valley-n3">3</a></sup></p>
+<h3 data-lang="en" lang="en">A house with hot water</h3>
+<p data-lang="en" lang="en">Look at the public fountain of the Pou Calent for what the town’s heritage leaflet calls the oldest representation of La Garriga’s coat of arms.<sup class="nref"><a href="#valley-n4">4</a></sup> The leaflet recalls the public baths next door, the baths <em>de la Maria</em>, which it says were still there until not many years before it was written.<sup class="nref"><a href="#valley-n5">5</a></sup> It tells us that hot spring water was even delivered to people’s homes for the washing.<sup class="nref"><a href="#valley-n5">5</a></sup></p>
+<p data-lang="en" lang="en">The well stood on private ground, and people reached it through a small passage.<sup class="nref"><a href="#valley-n6">6</a></sup> In 1872 the council agreed to let the owner move the well to the street so the passage could be closed.<sup class="nref"><a href="#valley-n6">6</a></sup><sup class="nref"><a href="#valley-n7">7</a></sup> One condition was that the town’s arms be carved in the stone above the new well.<sup class="nref"><a href="#valley-n7">7</a></sup> The street well was built that year, but the date it carries is 1863, when its public use was confirmed.<sup class="nref"><a href="#valley-n6">6</a></sup></p>
+<p data-lang="en" lang="en">The town’s leaflet tells us that private economic interests often challenged public access because they wanted the water to themselves.<sup class="nref"><a href="#valley-n8">8</a></sup> In 1891, according to the leaflet, the courts ruled that using the water in common was lawful.<sup class="nref"><a href="#valley-n8">8</a></sup> The judgment read to the council in September 1891 revoked the royal order only as to its limit on the size of vessels used at the well.<sup class="nref"><a href="#valley-n9">9</a></sup></p>
+<p class="narration" data-lang="en" lang="en">And at home?</p>
+<p data-lang="en" lang="en">The <em>Gran Enciclopèdia Catalana</em> says that every house in the sector around the spring has naturally hot water, and that some use it to heat their homes in winter.<sup class="nref"><a href="#valley-n10">10</a></sup></p>
+<p data-lang="en" lang="en">The town’s leaflet says that as exploitation of the thermal water increased, most houses in the centre that had once had hot water for free lost that privilege.<sup class="nref"><a href="#valley-n11">11</a></sup> The Pou Calent display says that in recent decades most homes with thermal wells lost their hot water because large projects drew too much of it.<sup class="nref"><a href="#valley-n12">12</a></sup></p>
+<p data-lang="en" lang="en">In a 2008 interview, one resident recalled how the water dwindled as people dug more wells.<sup class="nref"><a href="#valley-n13">13</a></sup> Another remembered heating the house with it.<sup class="nref"><a href="#valley-n13">13</a></sup> That resident said the family had been the last to have lukewarm water, right to the end, and still had a little.<sup class="nref"><a href="#valley-n13">13</a></sup></p>
+<h3 data-lang="en" lang="en">The way up</h3>
+<p data-lang="en" lang="en">How hot is the water? The <em>Gran Enciclopèdia Catalana</em> gives more than 60 °C at the spring.<sup class="nref"><a href="#valley-n14">14</a></sup> At the Pou Calent, the town’s tourism site gives about 59 °C at depth and below 50 °C at the surface.<sup class="nref"><a href="#valley-n3">3</a></sup> It describes the water as unfit to drink.<sup class="nref"><a href="#valley-n3">3</a></sup> In 2026 the council reopened the Pou Calent, the public fountain on carrer Banys, after replacing the pump.<sup class="nref"><a href="#valley-n15">15</a></sup> It said the water could reach 57 °C at the spout.<sup class="nref"><a href="#valley-n15">15</a></sup> The encyclopaedia classes the water as oligometallic, hyperthermal and radioactive.<sup class="nref"><a href="#valley-n16">16</a></sup></p>
+<p data-lang="en" lang="en">How far has the water travelled to reach the square? A geological study in 1988 gave as its preferred explanation a route from the Montseny massif, where the supply is replenished, through Palaeozoic rock and up along the plane of the Vallès fault.<sup class="nref"><a href="#valley-n17">17</a></sup></p>
+<p data-lang="en" lang="en">For the water to reach the surface at about 60 °C, the study found, only a relatively small amount of cold water could mix with it on the way up.<sup class="nref"><a href="#valley-n18">18</a></sup> It judged it unlikely that either friction along the fault or an intrusion of magma could account for the unusual heat.<sup class="nref"><a href="#valley-n19">19</a></sup></p>
+<p data-lang="en" lang="en">The <em>Gran Enciclopèdia Catalana</em> notes that the springs rise in granite at the same temperature and with the same composition, and that this led one author to consider a common origin with the waters of Caldes de Montbui and Caldes d’Estrac.<sup class="nref"><a href="#valley-n20">20</a></sup> A 2023 study describes La Garriga-Samalús and Caldes de Montbui as two established geothermal systems on the Vallès-Penedès Fault.<sup class="nref"><a href="#valley-n21">21</a></sup></p>
+<p data-lang="en" lang="en">The encyclopaedia singles out the hot water as a decisive influence on La Garriga, perhaps the greatest of all.<sup class="nref"><a href="#valley-n22">22</a></sup> The town’s own heritage leaflet says that water <em>in all its forms</em> shaped the town and its history.<sup class="nref"><a href="#valley-n23">23</a></sup></p>
+<h3 data-lang="en" lang="en">La riera</h3>
+<p data-lang="en" lang="en">Here in La Garriga, the Congost is better known as <em>la riera</em>, a name that catches the way a torrential river’s flow varies through the year.<sup class="nref"><a href="#valley-n24">24</a></sup></p>
+<p data-lang="en" lang="en">La Garriga, in the Vallès Oriental, sits on the highest terrace above the river, where the Congost valley meets the beginning of the Vallès plain.<sup class="nref"><a href="#valley-n25">25</a></sup> From the mouth of the gorge in the north down to the gentle slopes of the plain in the south, the municipality covers 19.72 km².<sup class="nref"><a href="#valley-n26">26</a></sup> In the north, the Palaeozoic rocks of the Montseny meet the Tertiary and Quaternary ground of the Vallès.<sup class="nref"><a href="#valley-n27">27</a></sup></p>
+<figure>
+<img src="/history/img/town-view-2007.jpg" loading="lazy" width="1600" height="1200" alt="View over the rooftops of La Garriga towards the surrounding hills, seen from la Doma" data-alt-en="View over the rooftops of La Garriga towards the surrounding hills, seen from la Doma">
+<figcaption>
+<span data-lang="en" lang="en">A view over La Garriga</span>
+<div class="credit">El noi de la garriga, <a href="https://commons.wikimedia.org/wiki/Template:PD-self">Public domain (PD-self)</a>, <a href="https://commons.wikimedia.org/wiki/File:La_Garriga_(Sant_Esteve_2007)_021.jpg" data-lang="en" lang="en">source</a></div>
+</figcaption>
+</figure>
+<p data-lang="en" lang="en">Follow the Congost from north to south through the municipality and you’re following a natural passage between the Plana de Vic and the Vallès.<sup class="nref"><a href="#valley-n28">28</a></sup> It’s a rain-fed river, modest in flow but torrential in character, carrying most water in spring and autumn.<sup class="nref"><a href="#valley-n29">29</a></sup></p>
+<p data-lang="en" lang="en">La Garriga gets about 600 mm of rain a year.<sup class="nref"><a href="#valley-n30">30</a></sup> Heavy downpours in spring and autumn swell the river and sometimes cause floods.<sup class="nref"><a href="#valley-n31">31</a></sup> According to a local study, the floods of 1962 killed about 700 people across the river basins of the Vallès.<sup class="nref"><a href="#valley-n32">32</a></sup> For La Garriga itself, the same study singled out the flood of autumn 1994 as the worst in recent years at the time of writing.<sup class="nref"><a href="#valley-n31">31</a></sup></p>
+<h3 data-lang="en" lang="en">The mill channel</h3>
+<p data-lang="en" lang="en">The Congost once turned the wheels of several flour mills.<sup class="nref"><a href="#valley-n33">33</a></sup> One of them, the molí de Blancafort, turns up in records as early as the 13th century.<sup class="nref"><a href="#valley-n33">33</a></sup> So does the Rec Monar.<sup class="nref"><a href="#valley-n34">34</a></sup></p>
+<p data-lang="en" lang="en">A <em>rec monar</em> was a channel with one mill after another along it.<sup class="nref"><a href="#valley-n35">35</a></sup> La Garriga’s grew out of the molí de Palau and then the molí de Blancafort, which took its place.<sup class="nref"><a href="#valley-n35">35</a></sup> Viquipèdia puts the start of the channel at a weir near the Figaró bridges.<sup class="nref"><a href="#valley-n36">36</a></sup></p>
+<h3 data-lang="en" lang="en">The river and the otter</h3>
+<p data-lang="en" lang="en">From the 1960s on, aquatic predators such as the otter were entirely absent from the Congost.<sup class="nref"><a href="#valley-n37">37</a></sup> In the second half of the 20th century the Besòs basin, to which the Congost belongs, earned a reputation as one of the most polluted in the world.<sup class="nref"><a href="#valley-n38">38</a></sup></p>
+<p data-lang="en" lang="en">The Consorci per a la Defensa del Besòs was set up in 1988.<sup class="nref"><a href="#valley-n39">39</a></sup> By 1998 the water quality of the Congost was considerably better.<sup class="nref"><a href="#valley-n40">40</a></sup> In September 2006, part of the basin, including the Congost, was proposed as a Site of Community Importance, a designation that would bring it into the European Natura 2000 network.<sup class="nref"><a href="#valley-n41">41</a></sup></p>
+<p data-lang="en" lang="en">In January 2005, more than forty years after the otter had disappeared, ten otter droppings were found in the stretch of river studied.<sup class="nref"><a href="#valley-n42">42</a></sup></p>
+<p class="narration" data-lang="en" lang="en">Let’s stay by the river a little longer. Look down at the pebbles.</p>
+<ol class="notes">
+<li id="valley-n1"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n2"><span data-lang="en" lang="en">Vol. III, council decision of 24 May 1903</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="valley-n3"><span data-lang="en" lang="en">Main text of the page</span> <a href="/history/sources#src-visit-pou-calent">Hot Well and thermal waters</a></li>
+<li id="valley-n4"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="valley-n5"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="valley-n6"><span data-lang="en" lang="en">Last two paragraphs</span> <a href="/history/sources#src-spring-access">La Garriga reabre al público una fuente de agua termal pese a que no es potable</a></li>
+<li id="valley-n7"><span data-lang="en" lang="en">Vol. III, account of the 1872 decision on the Pou Calent</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="valley-n8"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="valley-n9"><span data-lang="en" lang="en">Vol. III, pp. 322 and 324 (PDF pp. 65 and 67): royal order of 31 December 1888 and judgment read on 13 September 1891</span> <a href="/history/sources#src-g2-mauri1954">Història de la Garriga, volum III (digitised edition, part 3 of 3)</a></li>
+<li id="valley-n10"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n11"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="valley-n12"><span data-lang="en" lang="en">El negoci per davant de les persones, panel 3</span> <a href="/history/sources#src-spring-panels">Pou Calent · La Garriga. Plafons del Pou Calent</a></li>
+<li id="valley-n13"><span data-lang="en" lang="en">Closing exchange on wells and heating</span> <a href="/history/sources#src-spring-memory">Entrevista · 2008. Història oral de la Garriga</a></li>
+<li id="valley-n14"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n15"><span data-lang="en" lang="en">9 June 2026, lead and paragraphs 1–4</span> <a href="/history/sources#src-water-pou-reopening">El Pou Calent torna a brollar</a></li>
+<li id="valley-n16"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n17"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-geot1988">Aproximación a la anomalía geotérmica de La Garriga - Samalús (Vallès - Penedès)</a></li>
+<li id="valley-n18"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-geot1988">Aproximación a la anomalía geotérmica de La Garriga - Samalús (Vallès - Penedès)</a></li>
+<li id="valley-n19"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-geot1988">Aproximación a la anomalía geotérmica de La Garriga - Samalús (Vallès - Penedès)</a></li>
+<li id="valley-n20"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n21"><span data-lang="en" lang="en">Abstract</span> <a href="/history/sources#src-mitjanas-2023">The importance of structural complexity in the localization of geothermal systems: A case study along the Vallès-Penedès Fault in the Catalan Coastal Ranges (NE Spain)</a></li>
+<li id="valley-n22"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n23"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural)</a></li>
+<li id="valley-n24"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-intro">Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga</a></li>
+<li id="valley-n25"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n26"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-intro">Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga</a></li>
+<li id="valley-n27"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n28"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n29"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n30"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-intro">Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga</a></li>
+<li id="valley-n31"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-intro">Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga</a></li>
+<li id="valley-n32"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-intro">Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga</a></li>
+<li id="valley-n33"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="valley-n34"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-horta">El gran moment de l&#39;horta garriguenca (c.1750-1850)</a></li>
+<li id="valley-n35"><span data-lang="en" lang="en">web page text</span> <a href="/history/sources#src-g1-llac-plana">La plana al·luvial entre l&#39;edat mitjana i l&#39;edat moderna (segles X-XVIII)</a></li>
+<li id="valley-n36"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-cawiki">La Garriga</a></li>
+<li id="valley-n37"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable»</a></li>
+<li id="valley-n38"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable»</a></li>
+<li id="valley-n39"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable»</a></li>
+<li id="valley-n40"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable»</a></li>
+<li id="valley-n41"><span data-lang="en" lang="en">PDF p. 1</span> <a href="/history/sources#src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable»</a></li>
+<li id="valley-n42"><span data-lang="en" lang="en">Section on the otter</span> <a href="/history/sources#src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable»</a></li>
+</ol>
+</section>
+<section class="chapter" id="before">
+<h2 data-lang="en" lang="en">Before La Garriga</h2>
+<h3 data-lang="en" lang="en">A handful of stones</h3>
+<p data-lang="en" lang="en">Some of the pebbles found on the terraces of the Congost had been worked.<sup class="nref"><a href="#before-n1">1</a></sup> They point to open-air camps here in the Lower to Middle Palaeolithic.<sup class="nref"><a href="#before-n1">1</a></sup> One find at the bòbila d’en Font, at Malhivern, was a scraper from the Aurignacian period, dated to 30,000 BC.<sup class="nref"><a href="#before-n2">2</a></sup></p>
+<p data-lang="en" lang="en">One study makes the case that nomadic hunter-gatherers visited Can Terrers in five distinct periods of prehistory.<sup class="nref"><a href="#before-n3">3</a></sup> The stone tools it examined had all been collected on the surface, without excavation, over the course of thirty years.<sup class="nref"><a href="#before-n4">4</a></sup></p>
+<p data-lang="en" lang="en">Remember the route through the valley? The 2008 report on la Doma suggests that anyone travelling between Osona and the Vallès could hardly avoid coming this way, and that this was why people settled here from the Neolithic onwards.<sup class="nref"><a href="#before-n5">5</a></sup> It points to Can Poi and the bòbila Dasquens.<sup class="nref"><a href="#before-n5">5</a></sup></p>
+<p data-lang="en" lang="en">At Can Poi, building work in the vineyards uncovered the floors of Neolithic huts, with plenty of pottery and stone tools.<sup class="nref"><a href="#before-n6">6</a></sup> The people who lived there belonged to the pit-grave culture.<sup class="nref"><a href="#before-n6">6</a></sup> In the 1940s a burial ground of that same culture came to light at the bòbila Dasquens.<sup class="nref"><a href="#before-n6">6</a></sup> Pieces of a bell beaker were also found there.<sup class="nref"><a href="#before-n6">6</a></sup></p>
+<h3 data-lang="en" lang="en">Pottery at the spring</h3>
+<p data-lang="en" lang="en">The <em>Gran Enciclopèdia Catalana</em> reports that in July 1975, work inside the enclosure of the hot spring turned up a great many pieces of pottery.<sup class="nref"><a href="#before-n7">7</a></sup> Some of it, the encyclopaedia says, went back to the Late Bronze Age, to 1100 BC.<sup class="nref"><a href="#before-n7">7</a></sup></p>
+<p data-lang="en" lang="en">Why so many in that particular spot? The <em>Gran Enciclopèdia Catalana</em> takes their sheer number as a sign that people attributed magical or religious powers to the spring and threw in offerings as part of a ritual.<sup class="nref"><a href="#before-n8">8</a></sup></p>
+<p data-lang="en" lang="en">At la Tallada, the remains of two square ovens from the Hallstatt period are recorded together with a bronze awl and abundant pottery.<sup class="nref"><a href="#before-n9">9</a></sup> In the fields and woods of Ca l’Oliveró, people have found Late Bronze Age, Roman and medieval pottery.<sup class="nref"><a href="#before-n10">10</a></sup></p>
+<p data-lang="en" lang="en">The vineyards of Can Poi and Can Morull yielded quantities of Iberian pottery.<sup class="nref"><a href="#before-n11">11</a></sup> Across the Vallès, the remains of Iberian villages and fields of storage pits show that the region became part of the territory of the Laietani.<sup class="nref"><a href="#before-n12">12</a></sup></p>
+<h3 data-lang="en" lang="en">The question of the Roman baths</h3>
+<p data-lang="en" lang="en">Did the Romans bathe in the hot water at the placeta de Santa Isabel? Two pieces of Roman roof tile were found inside the spring enclosure.<sup class="nref"><a href="#before-n13">13</a></sup> The <em>Gran Enciclopèdia Catalana</em> wonders whether the rectangular shape of the square might follow the lines of earlier buildings, perhaps Roman baths.<sup class="nref"><a href="#before-n13">13</a></sup></p>
+<p data-lang="en" lang="en">The 2008 report on la Doma says the archaeological evidence so far cannot establish that the Romans used the spring, and the first written evidence for the use of its waters comes from the Middle Ages.<sup class="nref"><a href="#before-n14">14</a></sup></p>
+<p data-lang="en" lang="en">Whether anyone used the spring or not, the <em>Gran Enciclopèdia Catalana</em> describes the Romanisation of the area as very intense.<sup class="nref"><a href="#before-n15">15</a></sup> A Roman road linked Barcino and Ausa, the cities we know as Barcelona and Vic.<sup class="nref"><a href="#before-n16">16</a></sup></p>
+<p data-lang="en" lang="en">The Generalitat’s archaeological inventory lists la Doma both as a burial ground and as the site of a Roman villa, with dates running from 218 BC to AD 715.<sup class="nref"><a href="#before-n17">17</a></sup> Can Poi, Can Queló, Can Busquets de Pagès and Ca l’Illa were all Roman villas that continued as farmhouses.<sup class="nref"><a href="#before-n18">18</a></sup></p>
+<h3 data-lang="en" lang="en">The baths at Can Terrers</h3>
+<p data-lang="en" lang="en">We can be much more certain about the baths south of town, at Can Terrers.<sup class="nref"><a href="#before-n19">19</a></sup><sup class="nref"><a href="#before-n20">20</a></sup> The villa stands on the highest part of a terrace on the left bank of the Congost.<sup class="nref"><a href="#before-n19">19</a></sup> Like other Roman settlements here, it lay along the Roman road that ran parallel to the river.<sup class="nref"><a href="#before-n19">19</a></sup></p>
+<figure>
+<img src="/history/img/can-terrers-villa.jpg" loading="lazy" width="1600" height="900" alt="Low excavated stone walls of the Can Terrers Roman villa beside a lawn, with a road behind" data-alt-en="Low excavated stone walls of the Can Terrers Roman villa beside a lawn, with a road behind">
+<figcaption>
+<span data-lang="en" lang="en">Remains of the Roman villa of Can Terrers</span>
+<div class="credit">Pere López Brosa, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Vil%C2%B7la_romana_de_Can_Terrers_-_20230312_105152.jpg" data-lang="en" lang="en">source</a></div>
+</figcaption>
+</figure>
+<p data-lang="en" lang="en">In the 19th century, excursion societies described the substantial remains of a monumental building half hidden in the woods here.<sup class="nref"><a href="#before-n21">21</a></sup> In the 1940s, when the holm oaks came down to make more room for farming, those structures were demolished too.<sup class="nref"><a href="#before-n21">21</a></sup></p>
+<p data-lang="en" lang="en">The first excavation, in 1961, identified the remains in the bathing area as the private baths of a Roman villa.<sup class="nref"><a href="#before-n20">20</a></sup> From 1971 to 1977, teams from the Diputació Provincial de Barcelona uncovered the entire bath complex.<sup class="nref"><a href="#before-n22">22</a></sup></p>
+<p data-lang="en" lang="en">There was a changing room, a warm room, a hot room, a sauna and a cold pool.<sup class="nref"><a href="#before-n22">22</a></sup> The excavators even found the furnace that supplied the underfloor heating.<sup class="nref"><a href="#before-n22">22</a></sup></p>
+<p data-lang="en" lang="en">For all those rooms, the baths and their annexes took up just 200 m² of the small area excavated.<sup class="nref"><a href="#before-n23">23</a></sup> The other building excavated, with its buttresses, covered at least 529 m².<sup class="nref"><a href="#before-n23">23</a></sup> It may date from the end of the 2nd century AD.<sup class="nref"><a href="#before-n24">24</a></sup></p>
+<p data-lang="en" lang="en">How big was the estate? The <em>Gran Enciclopèdia Catalana</em> gives the villa an area of more than 3,500 m².<sup class="nref"><a href="#before-n25">25</a></sup> The 2022 conservation report estimates that buildings covered 5,600 m² of a site measuring 13,300 m².<sup class="nref"><a href="#before-n23">23</a></sup></p>
+<p data-lang="en" lang="en">When were the baths built? The encyclopaedia dates the building of the villa and its baths together to the middle of the 1st century BC.<sup class="nref"><a href="#before-n26">26</a></sup> The conservation report dates the bath building to the 1st century AD and says it was in use until at least the 4th century AD.<sup class="nref"><a href="#before-n27">27</a></sup></p>
+<p data-lang="en" lang="en">And how long did the farm last? Like most Roman settlements in the Vallès, Can Terrers dated from the 1st century BC, according to the conservation report.<sup class="nref"><a href="#before-n28">28</a></sup> It describes a large farming estate that stayed active until the 5th century AD.<sup class="nref"><a href="#before-n28">28</a></sup> The report on la Doma also puts its beginnings in the 1st century BC and suggests it was probably abandoned around the 5th century AD.<sup class="nref"><a href="#before-n29">29</a></sup></p>
+<p data-lang="en" lang="en">The encyclopaedia describes a second phase, an enlargement at the end of the 3rd century AD, which lasted beyond the 5th.<sup class="nref"><a href="#before-n26">26</a></sup> Surveys in 1983 had put the settlement between the 1st century BC and the 4th century AD, but later studies extended that span to the middle of the 6th century AD.<sup class="nref"><a href="#before-n30">30</a></sup></p>
+<p data-lang="en" lang="en">After the excavations of 1971–1977, the remains went unprotected for almost twenty years.<sup class="nref"><a href="#before-n31">31</a></sup> Restoration campaigns followed between 1993 and 1996.<sup class="nref"><a href="#before-n31">31</a></sup> On 3 April 2001 the Generalitat de Catalunya declared the villa a <em>Bé Cultural d’Interès Nacional</em> in the archaeological zone category.<sup class="nref"><a href="#before-n32">32</a></sup></p>
+<p data-lang="en" lang="en">There’s one more thing I’d like you to see. The Museu d’Art Medieval (Museu Episcopal de Vic) keeps it under the number MEV 17149, a fragment of mosaic from the villa it records as Can Tarrés.<sup class="nref"><a href="#before-n33">33</a></sup> The museum dates it to the Severan period, at the beginning of the 3rd century AD.<sup class="nref"><a href="#before-n33">33</a></sup></p>
+<figure>
+<img src="/history/img/can-terrers-mosaic.jpg" loading="lazy" width="1600" height="1200" alt="A diamond-shaped Roman mosaic of a woman&#39;s face displayed on a museum wall" data-alt-en="A diamond-shaped Roman mosaic of a woman&#39;s face displayed on a museum wall">
+<figcaption>
+<span data-lang="en" lang="en">A fragment of the Can Terrers mosaic in Vic <sup class="nref"><a href="#before-n33">33</a></sup></span>
+<div class="credit">Enric, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:082_Museu_Episcopal_de_Vic,_mosaic_de_la_vil%C2%B7la_romana_de_Can_Tarr%C3%A9s_(la_Garriga).jpg" data-lang="en" lang="en">source</a></div>
+</figcaption>
+</figure>
+<p data-lang="en" lang="en">The museum thinks the fragment was probably part of a larger composition on the theme of the four seasons, with figures in the corners.<sup class="nref"><a href="#before-n33">33</a></sup> The veiled head, it says, suggests winter.<sup class="nref"><a href="#before-n33">33</a></sup></p>
+<h3 data-lang="en" lang="en">At Santa Maria del Camí</h3>
+<p data-lang="en" lang="en">At Santa Maria del Camí, a Visigothic relief from the second half of the 7th century was put to use again in the 10th, for an epitaph.<sup class="nref"><a href="#before-n34">34</a></sup> Other remains nearby date from the 5th to the 8th centuries.<sup class="nref"><a href="#before-n34">34</a></sup></p>
+<ol class="notes">
+<li id="before-n1"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n2"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n3"><span data-lang="en" lang="en">PDF p. 3</span> <a href="/history/sources#src-g1-turon">Can Terrers abans de Can Terrers</a></li>
+<li id="before-n4"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-turon">Can Terrers abans de Can Terrers</a></li>
+<li id="before-n5"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n6"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n7"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n8"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n9"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n10"><span data-lang="en" lang="en">PDF p. 8</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n11"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n12"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n13"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n14"><span data-lang="en" lang="en">PDF p. 6</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n15"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n16"><span data-lang="en" lang="en">PDF p. 6</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n17"><span data-lang="en" lang="en">PDF p. 6</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n18"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n19"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n20"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n21"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n22"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n23"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n24"><span data-lang="en" lang="en">PDF p. 7</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n25"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n26"><span data-lang="en" lang="en">article text</span> <a href="/history/sources#src-g1-gec-garriga">la Garriga</a></li>
+<li id="before-n27"><span data-lang="en" lang="en">PDF p. 6</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n28"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n29"><span data-lang="en" lang="en">PDF p. 6</span> <a href="/history/sources#src-g1-doma2008">Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental)</a></li>
+<li id="before-n30"><span data-lang="en" lang="en">PDF p. 4</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n31"><span data-lang="en" lang="en">PDF p. 7</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n32"><span data-lang="en" lang="en">PDF p. 5</span> <a href="/history/sources#src-g1-crat2022">Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022</a></li>
+<li id="before-n33"><span data-lang="en" lang="en">catalogue record</span> <a href="/history/sources#src-g1-mev17149">Fragment of mosaic with the depiction of a female figure (MEV 17149)</a></li>
+<li id="before-n34"><span data-lang="en" lang="en">entry text</span> <a href="/history/sources#src-g1-cr-cami">Santa Maria del Camí (la Garriga), Catalunya Romànica</a></li>
+</ol>
+</section>
+<p class="narration" data-lang="en" lang="en">Who could call La Garriga theirs?</p>
+
+<aside class="companion">
+<a href="/history/water" data-lang="en" lang="en">Whose water is it?</a>
+<p data-lang="en" lang="en">Who benefits from La Garriga’s thermal water?</p>
+</aside>
+<nav class="part-nav">
+
+<a href="/history" data-lang="en" lang="en">History of La Garriga</a>
+<a href="/history/sources" data-lang="en" lang="en">Sources</a>
+
+</nav>
+</main>
+<script>
+(() => {
+  const key = "lge.lang";
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll(".langs button");
+  const page = root.dataset.page;
+  const description = document.querySelector('meta[name="description"]');
+  const images = document.querySelectorAll("img[data-alt-en]");
+  const heading = () => document.querySelector(`h1[data-lang="${root.dataset.show}"]`);
+
+  function show(lang) {
+    root.dataset.show = lang;
+    root.lang = lang;
+    document.title = heading().textContent;
+    description.content = description.getAttribute(`data-desc-${lang}`);
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.l === lang));
+    }
+    for (const image of images) {
+      image.alt = image.getAttribute(`data-alt-${lang}`);
+    }
+  }
+
+  show(root.dataset.show);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const to = button.dataset.l;
+      show(to);
+      try {
+        localStorage.setItem(key, to);
+      } catch {}
+      window.posthog?.capture?.("language_changed", { to, page });
+    });
+  }
+
+  // A deep link (/history#war) lands where the browser jumped before the web fonts settled the
+  // layout, and the smooth scrolling the page uses for its own links animates that jump towards a
+  // stale position. Jump there instantly, and again once the fonts are ready, unless the visitor has
+  // already scrolled or acted, or the fragment has changed since (an in-page link followed by a click
+  // with no pointer or key event before it); then give the page its smooth scrolling back.
+  let target = null;
+  const hash = location.hash;
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    target = id && document.getElementById(id);
+    const missing = !target && id.match(/^([a-z0-9-]+)-n\d+$/);
+    if (missing && page.startsWith("history/") && page !== "history/sources") {
+      target = page === `history/${missing[1]}` ? heading() : document.getElementById(missing[1]);
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  } catch {}
+  if (target && document.fonts) {
+    let acted = false;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "hashchange"]) {
+      addEventListener(type, () => { acted = true; }, { once: true, passive: true });
+    }
+    root.style.scrollBehavior = "auto";
+    document.fonts.ready.then(() => {
+      if (!acted && location.hash === hash) target.scrollIntoView({ block: "start", behavior: "instant" });
+      root.style.scrollBehavior = "";
+    });
+  }
+})();
+</script>
+</body>
+</html>

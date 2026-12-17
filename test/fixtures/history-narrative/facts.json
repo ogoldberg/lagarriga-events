@@ -1,0 +1,4 @@
+[
+  { "id": "F-spring", "source": "fixture", "claim": "The spring was recorded in 1891.", "passage": "Spring, 1891.", "verified": true },
+  { "id": "F-x", "source": "fixture", "claim": "An excluded fixture fact.", "passage": "Excluded fixture passage.", "verified": true }
+]

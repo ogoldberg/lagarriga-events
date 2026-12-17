@@ -1,0 +1,8 @@
+{
+  "id": "before",
+  "order": 2,
+  "title": { "en": "Before the town", "ca": "Abans del poble", "es": "Antes del pueblo" },
+  "blocks": [
+    { "type": "narration", "text": { "en": "Follow the water.", "ca": "Seguiu l’aigua.", "es": "Seguid el agua." } }
+  ]
+}

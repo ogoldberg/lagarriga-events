@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-langs="en" data-page="history/sources">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · History of La Garriga</title>
+<meta name="description" content="Sources · Image credits" data-desc-en="Sources · Image credits">
+<script>
+(() => {
+  const root = document.documentElement;
+  const langs = root.dataset.langs.split(" ");
+  let stored;
+  try {
+    stored = localStorage.getItem("lge.lang");
+  } catch {}
+  const browser = navigator.language?.split("-")[0].toLowerCase();
+  const choice = [stored, browser, langs[0]].find((lang) => langs.includes(lang));
+  root.dataset.show = choice;
+  root.lang = choice;
+})();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#13392f">
+<script>
+// The owner turns analytics off on a device with ?me=1 on the agenda page (localStorage lge.analytics-off).
+let analyticsOff = false;
+try { analyticsOff = localStorage.getItem("lge.analytics-off") === "1"; } catch (e) {}
+if (!analyticsOff) {
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id getGroups get_session_id alias set_config captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Cookieless: no cookies or local storage; PostHog counts visitors with a daily server-side hash.
+posthog.init("phc_pHxsTguhknMRP4sQz39Sp6BWjHrEs3JeVApzHq3j3wcB", {
+  api_host: "https://us.i.posthog.com",
+  cookieless_mode: "always",
+  person_profiles: "identified_only",
+  autocapture: false,
+  disable_session_recording: true,
+  capture_pageview: true,
+  capture_pageleave: true
+});
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;600&amp;display=optional" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#14211d,#eef3ef);--mute:light-dark(#56655f,#a7b6af);--line:light-dark(#e2e8e4,#24342e);--card:light-dark(#f4f7f5,#14221e);--chip:light-dark(#e9f0ec,#1b2b26);--pine:#13392f;--sun:#f2b632;--tag:light-dark(#d9eef4,#1c3a44);--tagink:light-dark(#13485a,#bfe4ee);--link:light-dark(#0f6b55,#7fd6b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;background:#1d4b3f;color:#fff;overflow:hidden;min-height:clamp(230px,30vw,330px)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font:700 clamp(36px,6vw,58px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.subtop{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sun);color:#13392f;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.subtop:hover,.subtop:focus-visible{background:#fff}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.langs{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.langs button{font:600 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-width:44px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--sun);color:#13392f}
+@media(prefers-reduced-motion:no-preference){#history-svg_sun{animation:rise 1.6s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+
+html[data-show=en] [data-lang]:not([data-lang=en]),
+html[data-show=ca] [data-lang]:not([data-lang=ca]),
+html[data-show=es] [data-lang]:not([data-lang=es]){display:none}
+html:not([data-show]) .langs{display:none}
+html:not([data-show]) [data-lang]::before{display:inline-block;vertical-align:middle;margin-inline-end:.5em;padding:.2em .45em;border-radius:4px;background:var(--tag);color:var(--tagink);font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em}
+html:not([data-show]) [data-lang=en]::before{content:"EN"}
+html:not([data-show]) [data-lang=ca]::before{content:"CA"}
+html:not([data-show]) [data-lang=es]::before{content:"ES"}
+
+.history{max-width:820px;overflow-wrap:anywhere}
+.history section,.history nav{margin-block:0 40px}
+.history h2,.history h3{font-family:Outfit,system-ui,sans-serif;line-height:1.2}
+.history h2{font-size:clamp(26px,4vw,36px);margin:0 0 16px}
+.history h3{font-size:22px;margin:24px 0 12px}
+.chapter+.chapter{border-top:1px solid var(--line);padding-top:32px}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+.timeline li{padding:12px 16px;background:var(--card);border-top:3px solid var(--sun);border-radius:4px}
+.timeline li>a:first-child{display:block;font:700 22px Outfit,system-ui,sans-serif}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:8px}
+.credit,.notes{color:var(--mute);font-size:14px}
+.notes{padding-left:24px}
+.notes:empty{display:none}
+.notes li:target{background:var(--chip)}
+.nref{margin-inline:2px}
+.narration{font-style:italic;color:var(--mute)}
+.guide>li{margin-block:1.5rem}
+.companion{margin:2rem 0;padding:1.2rem 1.4rem;background:var(--card);border-left:4px solid var(--sun)}
+.companion>a{font:700 1.35rem Outfit,system-ui,sans-serif}
+.companion p{margin:.4rem 0 0}
+.history article h2{margin-top:2rem}
+.guide p{margin-block:.35rem}
+.part-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.part-nav a{padding-block:.6rem}
+</style>
+</head>
+<body>
+<header class="band">
+<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 330">
+  <defs><linearGradient id="history-svg_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4b3f"/><stop offset="1" stop-color="#3f7d63"/></linearGradient></defs>
+  <rect width="1440" height="330" fill="url(#history-svg_sky)"/>
+  <g id="history-svg_sun"><circle cx="1180" cy="150" r="62" fill="#f2b632"/><circle cx="1180" cy="150" r="88" fill="#f2b632" opacity=".18"/></g>
+  <path d="M0 330 L0 190 L0 124.4 L40 101.1 L80 114.2 L120 112.7 L160 127.8 L200 132.5 L240 136.9 L280 130.8 L320 151.1 L360 134.8 L400 142.0 L440 146.7 L480 158.1 L520 176.5 L560 178.2 L600 157.2 L640 183.4 L680 168.4 L720 163.1 L760 188.7 L800 162.4 L840 161.2 L880 154.7 L920 152.4 L960 154.1 L1000 159.9 L1040 160.2 L1080 140.7 L1120 130.8 L1160 140.2 L1200 140.2 L1240 130.6 L1280 112.2 L1320 118.7 L1360 122.3 L1400 112.4 L1440 108.1 L1440 330Z" fill="#5f9a7c" opacity=".55"/>
+  <path d="M0 330 L0 225 L0 215.9 L30 205.9 L60 211.1 L90 214.2 L120 209.5 L150 191.9 L180 189.1 L210 194.5 L240 186.3 L270 182.3 L300 195.5 L330 182.6 L360 191.3 L390 180.5 L420 176.7 L450 169.6 L480 163.7 L510 172.4 L540 177.7 L570 170.9 L600 176.5 L630 165.1 L660 168.4 L690 168.0 L720 170.1 L750 165.7 L780 176.1 L810 169.2 L840 187.7 L870 183.9 L900 181.1 L930 191.4 L960 182.6 L990 195.2 L1020 199.4 L1050 192.8 L1080 200.8 L1110 211.4 L1140 198.2 L1170 199.3 L1200 199.3 L1230 201.1 L1260 207.6 L1290 202.4 L1320 224.1 L1350 207.8 L1380 211.4 L1410 208.2 L1440 203.4 L1440 330Z" fill="#2f6b55"/>
+  <path d="M0 330 L0 262 L0 260.8 L24 259.9 L48 260.9 L72 260.6 L96 260.8 L120 261.6 L144 253.5 L168 248.6 L192 257.8 L216 257.9 L240 256.1 L264 249.0 L288 253.6 L312 249.7 L336 241.5 L360 247.7 L384 243.1 L408 240.5 L432 244.0 L456 242.4 L480 245.7 L504 242.2 L528 233.4 L552 230.0 L576 239.6 L600 228.4 L624 232.9 L648 237.0 L672 235.1 L696 229.4 L720 234.5 L744 235.3 L768 232.6 L792 227.6 L816 228.8 L840 230.0 L864 223.6 L888 236.0 L912 232.2 L936 234.2 L960 239.1 L984 240.0 L1008 235.7 L1032 241.0 L1056 240.4 L1080 232.7 L1104 235.9 L1128 237.4 L1152 243.0 L1176 238.9 L1200 238.8 L1224 242.3 L1248 245.3 L1272 247.7 L1296 251.8 L1320 252.1 L1344 251.9 L1368 252.9 L1392 252.7 L1416 251.3 L1440 252.6 L1440 330Z" fill="#1f5242"/>
+  <g fill="#0f2c24"><rect x="-20" y="251" width="30" height="89"/><path d="M-23 251 l18 -12 l18 12Z"/><rect x="20" y="264" width="56" height="76"/><path d="M17 264 l31 -12 l31 12Z"/><rect x="77" y="264" width="57" height="76"/><path d="M74 264 l32 -12 l32 12Z"/><rect x="97" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="130" y="274" width="59" height="66"/><path d="M127 274 l33 -12 l33 12Z"/><rect x="185" y="280" width="55" height="60"/><path d="M182 280 l31 -12 l31 12Z"/><rect x="204" y="290" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="233" y="255" width="63" height="85"/><path d="M230 255 l35 -12 l35 12Z"/><rect x="283" y="259" width="63" height="81"/><path d="M280 259 l35 -12 l35 12Z"/><rect x="305" y="269" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="334" y="251" width="63" height="89"/><path d="M331 251 l34 -12 l34 12Z"/><rect x="378" y="271" width="60" height="69"/><path d="M375 271 l33 -12 l33 12Z"/><rect x="421" y="272" width="45" height="68"/><path d="M418 272 l26 -12 l26 12Z"/><rect x="437" y="282" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="472" y="252" width="56" height="88"/><path d="M469 252 l31 -12 l31 12Z"/><rect x="514" y="265" width="50" height="75"/><path d="M511 265 l28 -12 l28 12Z"/><rect x="554" y="280" width="63" height="60"/><path d="M551 280 l34 -12 l34 12Z"/><rect x="598" y="251" width="54" height="89"/><path d="M595 251 l30 -12 l30 12Z"/><rect x="617" y="261" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="637" y="272" width="45" height="68"/><path d="M634 272 l25 -12 l25 12Z"/><rect x="684" y="264" width="42" height="76"/><path d="M681 264 l24 -12 l24 12Z"/><rect x="698" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="725" y="266" width="63" height="74"/><path d="M722 266 l34 -12 l34 12Z"/><rect x="747" y="276" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="778" y="264" width="53" height="76"/><path d="M775 264 l29 -12 l29 12Z"/><rect x="796" y="274" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="832" y="269" width="64" height="71"/><path d="M829 269 l35 -12 l35 12Z"/><rect x="855" y="279" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="874" y="270" width="51" height="70"/><path d="M871 270 l29 -12 l29 12Z"/><rect x="920" y="252" width="59" height="88"/><path d="M917 252 l32 -12 l32 12Z"/><rect x="978" y="268" width="33" height="72"/><path d="M975 268 l19 -12 l19 12Z"/><rect x="1015" y="275" width="66" height="65"/><path d="M1012 275 l36 -12 l36 12Z"/><rect x="1038" y="285" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1053" y="262" width="46" height="78"/><path d="M1050 262 l26 -12 l26 12Z"/><rect x="1115" y="252" width="62" height="88"/><path d="M1112 252 l34 -12 l34 12Z"/><rect x="1136" y="262" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1176" y="273" width="57" height="67"/><path d="M1173 273 l32 -12 l32 12Z"/><rect x="1217" y="282" width="33" height="58"/><path d="M1214 282 l19 -12 l19 12Z"/><rect x="1229" y="292" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1258" y="265" width="57" height="75"/><path d="M1255 265 l31 -12 l31 12Z"/><rect x="1278" y="275" width="5" height="7" fill="#f2b632" opacity=".85"/><rect x="1299" y="274" width="62" height="66"/><path d="M1296 274 l34 -12 l34 12Z"/><rect x="1360" y="265" width="34" height="75"/><path d="M1357 265 l20 -12 l20 12Z"/><rect x="1422" y="251" width="53" height="89"/><path d="M1419 251 l29 -12 l29 12Z"/>
+    <rect x="300" y="196" width="26" height="110"/><path d="M296 198 l17 -30 l17 30Z"/><rect x="308" y="214" width="10" height="16" fill="#1d4b3f"/>
+    <rect x="262" y="250" width="70" height="60"/><path d="M258 252 l39 -22 l39 22Z"/></g>
+  <rect y="306" width="1440" height="24" fill="#0f2c24"/></svg>
+  <div class="wrap">
+    <div>
+<h1 data-lang="en" lang="en">Sources</h1>
+<a class="subtop" href="/" data-lang="en" lang="en">Events</a>
+    </div>
+    <div class="langs" role="group" aria-label="Language" translate="no"><button type="button" data-l="en" aria-pressed="true">EN</button></div>
+  </div>
+</header>
+<main class="band wrap history">
+<section id="sources">
+<h2 data-lang="en" lang="en">Sources</h2>
+<ol>
+<li id="src-water-2022-vote">Acta de la sessió ordinària del ple de l’Ajuntament del dia 26 de gener de 2022, Ajuntament de la Garriga, 2022. <a href="https://media.seu-e.cat/acteca/808850006/2022/a8279a69-fbb4-486b-8f7f-6077d539b141/220126%20po.pdf#page=18">https://media.seu-e.cat/acteca/808850006/2022/a8279a69-fbb4-486b-8f7f-6077d539b141/220126%20po.pdf#page=18</a></li>
+<li id="src-spring-thermal-motion">Acta de la sessió ordinària del ple de l’Ajuntament del dia 27 de juny de 2018, Ajuntament de la Garriga, 2018. <a href="https://media.seu-e.cat/acteca/808850006/2018/902999ae-b0c4-45ca-81ee-1adc9161a5f2/180627%20po.pdf#page=50">https://media.seu-e.cat/acteca/808850006/2018/902999ae-b0c4-45ca-81ee-1adc9161a5f2/180627%20po.pdf#page=50</a></li>
+<li id="src-water-agenda-21">Agenda 21 de la Garriga · Pla d’Acció i Pla de Seguiment, Ajuntament de la Garriga, 2009. <a href="https://www.lagarriga.cat/media/repository/documents/temes/medi-ambient/1510131201_pla-accioa21.pdf#page=214">https://www.lagarriga.cat/media/repository/documents/temes/medi-ambient/1510131201_pla-accioa21.pdf#page=214</a></li>
+<li id="src-spring-archive">Aigües. Fons Arxiu Històric Municipal de la Garriga, Centre de Documentació Històrica de la Garriga. <a href="https://cdh.lagarriga.cat/index.php/contingut/aigues">https://cdh.lagarriga.cat/index.php/contingut/aigues</a></li>
+<li id="src-spring-caldes-well">Ajuntament i balnearis signen un conveni per a la gestió i repartiment de l&#39;aigua termal a Caldes de Montbui, Ajuntament de Caldes de Montbui, 2026. <a href="https://www.caldesdemontbui.cat/actualitat/noticies/ajuntament-i-balnearis-signen-un-conveni-per-a-la-gestio-i-repartiment-de-laigua-termal-a-caldes-de-montbui.html">https://www.caldesdemontbui.cat/actualitat/noticies/ajuntament-i-balnearis-signen-un-conveni-per-a-la-gestio-i-repartiment-de-laigua-termal-a-caldes-de-montbui.html</a></li>
+<li id="src-water-wells-2021">Anuncio sobre la ampliación del reconocimiento del agua de los pozos 4, 5 y 6, La Garriga, Boletín Oficial del Estado, núm. 95, 2021. <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-B-2021-19296">https://www.boe.es/diario_boe/txt.php?id=BOE-B-2021-19296</a></li>
+<li id="src-water-espargaro-2006">Anuncio sobre la declaración de mineromedicinal y termal del agua de los sondeos de Ca l&#39;Espargaró, La Garriga, Boletín Oficial del Estado, núm. 256, 2006. <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-B-2006-256147">https://www.boe.es/diario_boe/txt.php?id=BOE-B-2006-256147</a></li>
+<li id="src-g1-geot1988">M. Fernández; E. Banda, Aproximación a la anomalía geotérmica de La Garriga - Samalús (Vallès - Penedès), Acta Geologica Hispanica 23 (1), pp. 1-20 (hosted by the Centre de Documentació Històrica de la Garriga), 1988. <a href="https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/1_Aproximacion_a_la_anomalia_geotermica_de_La_Garriga-Samalus.pdf">https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/1_Aproximacion_a_la_anomalia_geotermica_de_La_Garriga-Samalus.pdf</a></li>
+<li id="src-spring-caldes-baths">Banys Termals “El Safareig”, Ajuntament de Caldes de Montbui. <a href="https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html">https://www.caldesdemontbui.cat/serveis-i-tramits/serveis/banys-termals-el-safareig.html</a></li>
+<li id="src-water-zone-register">Cadastre Miner de Catalunya · Perímetre conjunt la Garriga, Generalitat de Catalunya. <a href="https://sig.gencat.cat/visors/CadastreMinerCat.html">https://sig.gencat.cat/visors/CadastreMinerCat.html</a></li>
+<li id="src-water-zone-map">Cadastre Miner de Catalunya i Inventari del Patrimoni Arquitectònic · La Garriga (GeoJSON), Generalitat de Catalunya · Agenda La Garriga, 2026. <a href="https://github.com/ogoldberg/lagarriga-events/blob/68939e7ecbec73137073d1f0a7c4e326d19ee535/docs/history/research/pou-calent.geojson">https://github.com/ogoldberg/lagarriga-events/blob/68939e7ecbec73137073d1f0a7c4e326d19ee535/docs/history/research/pou-calent.geojson</a></li>
+<li id="src-g1-turon">Ramon Turon, Can Terrers abans de Can Terrers, Centre de Documentació Històrica de la Garriga. <a href="https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/ramon_turon_can_terrers_abans_de_can_terrers.pdf">https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/ramon_turon_can_terrers_abans_de_can_terrers.pdf</a></li>
+<li id="src-water-returns-search">Can we see what the spas actually took? · Search for extraction records, Agenda La Garriga, 2026. <a href="https://github.com/ogoldberg/lagarriga-events/blob/4cfefe901d7037099820dc9b8c2d0ba4f137aefb/docs/history/pou-calent-research.md#can-we-see-what-the-spas-actually-took">https://github.com/ogoldberg/lagarriga-events/blob/4cfefe901d7037099820dc9b8c2d0ba4f137aefb/docs/history/pou-calent-research.md#can-we-see-what-the-spas-actually-took</a></li>
+<li id="src-aca-canon">Cànon de l&#39;aigua, Agència Catalana de l&#39;Aigua, 2026. <a href="https://aca.gencat.cat/ca/laca/canon-i-altres-tributs/canon-de-laigua">https://aca.gencat.cat/ca/laca/canon-i-altres-tributs/canon-de-laigua</a></li>
+<li id="src-water-register">Contractació pública a Catalunya · Inscripcions al Registre públic de contractes, Generalitat de Catalunya. <a href="https://analisi.transparenciacatalunya.cat/Economia/Contractaci-p-blica-a-Catalunya-inscripcions-al-Re/hb6v-jcbf">https://analisi.transparenciacatalunya.cat/Economia/Contractaci-p-blica-a-Catalunya-inscripcions-al-Re/hb6v-jcbf</a></li>
+<li id="src-water-platform">Contractació pública a Catalunya · Publicacions a la Plataforma de serveis de contractació pública, Generalitat de Catalunya. <a href="https://analisi.transparenciacatalunya.cat/Economia/Contractaci-p-blica-a-Catalunya-publicacions-a-la-/ybgg-dgi6">https://analisi.transparenciacatalunya.cat/Economia/Contractaci-p-blica-a-Catalunya-publicacions-a-la-/ybgg-dgi6</a></li>
+<li id="src-trlac-2003">Decret legislatiu 3/2003, pel qual s&#39;aprova el text refós de la legislació en matèria d&#39;aigües de Catalunya, Diari Oficial de la Generalitat de Catalunya, 2003. <a href="https://portaldogc.gencat.cat/utilsEADOP/PDF/4015/2161467.pdf">https://portaldogc.gencat.cat/utilsEADOP/PDF/4015/2161467.pdf</a></li>
+<li id="src-water-street-washing">El Garric, núm. 212 · Neteja viària amb aigua termal no potable, Ajuntament de la Garriga, 2023. <a href="https://www.lagarriga.cat/media/repository/elgarric/2023/El_Garric_212_novembre_desembre23_laGarriga.pdf#page=15">https://www.lagarriga.cat/media/repository/elgarric/2023/El_Garric_212_novembre_desembre23_laGarriga.pdf#page=15</a></li>
+<li id="src-g1-llac-horta">Arnau Garcia Molsosa; Jaume Oliver (dir.), El gran moment de l&#39;horta garriguenca (c.1750-1850), Centre de Documentació Històrica de la Garriga. <a href="https://cdh.lagarriga.cat/contingut/el-gran-moment-de-lhorta-garriguenca-c1750-1850">https://cdh.lagarriga.cat/contingut/el-gran-moment-de-lhorta-garriguenca-c1750-1850</a></li>
+<li id="src-water-pou-reopening">El Pou Calent torna a brollar, Ajuntament de la Garriga, 2026. <a href="https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar">https://www.lagarriga.cat/actualitat/noticies/el-pou-calent-torna-a-brollar</a></li>
+<li id="src-g1-riu2006">El riu Congost: ecologia i conservació d&#39;un ecosistema «més estable», Anuari del Centre d&#39;Estudis de Granollers (hosted by the Centre de Documentació Històrica de la Garriga), 2006. <a href="https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/El_riu_Congost_ecologia_i_conservacio_dun_ecosistema_mes_estable.pdf">https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/migrat/El_riu_Congost_ecologia_i_conservacio_dun_ecosistema_mes_estable.pdf</a></li>
+<li id="src-spring-caldes-local">El Safareig Termal de Caldes ha registrat més de 125.000 en els primers 10 anys de vida, Vallès Oriental Televisió, 2025. <a href="https://votv.cat/el-safreig-termal-de-caldes-ha-registrat-mes-de-125-000-en-els-primers-10-anys-de-vida/">https://votv.cat/el-safreig-termal-de-caldes-ha-registrat-mes-de-125-000-en-els-primers-10-anys-de-vida/</a></li>
+<li id="src-water-attendance-1893">El Siglo Médico, núm. 2096 · Concurrencia á los establecimientos balnearios. Temporada oficial de 1893, El Siglo Médico, 1894. <a href="https://rodin.uca.es/bitstream/handle/10498/13847/b11700993_tomo_0041_num_2096.pdf#page=10">https://rodin.uca.es/bitstream/handle/10498/13847/b11700993_tomo_0041_num_2096.pdf#page=10</a></li>
+<li id="src-spring-memory">Entrevista · 2008. Història oral de la Garriga, Centre de Documentació Històrica de la Garriga, 2008. <a href="https://cdh.lagarriga.cat/contingut/entrevista-marosa-garriga-carme-padros-i-teresa-padros-2008">https://cdh.lagarriga.cat/contingut/entrevista-marosa-garriga-carme-padros-i-teresa-padros-2008</a></li>
+<li id="src-g1-mev17149">Fragment of mosaic with the depiction of a female figure (MEV 17149), Museu d&#39;Art Medieval (Museu Episcopal de Vic). <a href="https://museuartmedieval.cat/en/colleccions/archaeology/fragment-of-mosaic-with-the-depiction-of-a-female-figure-mev-17149">https://museuartmedieval.cat/en/colleccions/archaeology/fragment-of-mosaic-with-the-depiction-of-a-female-figure-mev-17149</a></li>
+<li id="src-water-baths-1874">Gaceta de Madrid, núm. 135 · Reglamento para el régimen de los establecimientos balnearios y aguas minerales, Gaceta de Madrid, 1874. <a href="https://www.boe.es/gazeta/dias/1874/05/15/pdfs/GMD-1874-135.pdf#page=4">https://www.boe.es/gazeta/dias/1874/05/15/pdfs/GMD-1874-135.pdf#page=4</a></li>
+<li id="src-water-law-1879">Gaceta de Madrid, núm. 170 · Ley de Aguas, Gaceta de Madrid, 1879. <a href="https://www.boe.es/gazeta/dias/1879/06/19/pdfs/GMD-1879-170.pdf#page=2">https://www.boe.es/gazeta/dias/1879/06/19/pdfs/GMD-1879-170.pdf#page=2</a></li>
+<li id="src-water-nualart-1891">Gaceta de Madrid, núm. 197 · Reales órdenes, pozo de Nualart en La Garriga, Gaceta de Madrid, 1891. <a href="https://www.boe.es/gazeta/dias/1891/07/16/pdfs/GMD-1891-197.pdf#page=7">https://www.boe.es/gazeta/dias/1891/07/16/pdfs/GMD-1891-197.pdf#page=7</a></li>
+<li id="src-caldes-accounts-2025">Gestió Municipal de Serveis, S.A. · Comptes anuals de 2025, Gestió Municipal de Serveis, S.A., 2026. <a href="https://serveisdecaldes.cat/wp-content/uploads/2026/12/260324_GMSSA_CCAA2025_signats.pdf">https://serveisdecaldes.cat/wp-content/uploads/2026/12/260324_GMSSA_CCAA2025_signats.pdf</a></li>
+<li id="src-spring-caldes-accounts">Uniaudit Oliver Camps, SL, Gestió Municipal de Serveis, S.A. · Informe complementari de l’exercici 2021, Gestió Municipal de Serveis, S.A., 2023. <a href="https://serveisdecaldes.cat/wp-content/uploads/2024/11/INFORME-2021.pdf">https://serveisdecaldes.cat/wp-content/uploads/2024/11/INFORME-2021.pdf</a></li>
+<li id="src-g1-mauri-v1r3">Josep Maurí i Serra, Història de la Garriga, volum I (part 3 of the digitised copy), Universitat Autònoma de Barcelona, Dipòsit Digital de Documents (copy of the Institut Amatller), 1949. <a href="https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v1r3@amatller.pdf#page=150">https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v1r3@amatller.pdf#page=150</a></li>
+<li id="src-g2-mauri1954">Josep Maurí i Serra, Història de la Garriga, volum III (digitised edition, part 3 of 3), Fundació Maurí; digitised by the Universitat Autònoma de Barcelona (Dipòsit Digital de Documents, Institut Amatller), 1954. <a href="https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf">https://ddd.uab.cat/pub/llibres/1949-1954/259479/hisgar_a1900v3r3@amatller.pdf</a></li>
+<li id="src-visit-pou-calent">Hot Well and thermal waters, Visit La Garriga, 2026. <a href="https://www.visitalagarriga.cat/en/points-interest/hot-well-and-thermal-waters">https://www.visitalagarriga.cat/en/points-interest/hot-well-and-thermal-waters</a></li>
+<li id="src-g1-doma2008">Òscar Matas Pareja; Jordi Roig Buxó (Arqueologia i Patrimoni ARRAGO), Informe tècnic final de la intervenció arqueològica a Sant Esteve de la Doma 2008 (La Garriga, Vallès Oriental), Ajuntament de la Garriga, Centre de Documentació Històrica, 2008. <a href="https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2016-06/5_Sant%20Esteve%20de%20la%20Doma_maig%202008.pdf">https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2016-06/5_Sant%20Esteve%20de%20la%20Doma_maig%202008.pdf</a></li>
+<li id="src-g1-llac-intro">Arnau Garcia Molsosa; Jaume Oliver (dir.), Introducció. A la recerca dels paisatges garriguencs desapareguts: el llac de la Garriga, Centre de Documentació Històrica de la Garriga. <a href="https://cdh.lagarriga.cat/contingut/introduccio-la-recerca-dels-paisatges-garriguencs-desapareguts-el-llac-de-la-garriga">https://cdh.lagarriga.cat/contingut/introduccio-la-recerca-dels-paisatges-garriguencs-desapareguts-el-llac-de-la-garriga</a></li>
+<li id="src-g1-gec-garriga">la Garriga, Enciclopèdia Catalana (enciclopedia.cat). <a href="https://www.enciclopedia.cat/EC-GEC-0029246">https://www.enciclopedia.cat/EC-GEC-0029246</a></li>
+<li id="src-g1-cawiki">La Garriga, Viquipèdia. <a href="https://ca.wikipedia.org/wiki/La_Garriga">https://ca.wikipedia.org/wiki/La_Garriga</a></li>
+<li id="src-spring-access">La Garriga reabre al público una fuente de agua termal pese a que no es potable, Revista del Vallès, 2018. <a href="https://revistadelvalles.es/2018/11/03/la-garriga-reabre-al-publico-una-fuente-de-agua-termal-pese-a-que-no-es-potable/">https://revistadelvalles.es/2018/11/03/la-garriga-reabre-al-publico-una-fuente-de-agua-termal-pese-a-que-no-es-potable/</a></li>
+<li id="src-g1-secreta">La Garriga Secreta (itinerari: La Garriga rural), Ajuntament de la Garriga, 2016. <a href="https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf">https://www.lagarriga.cat/media/repository//documents/noticies/2016-03/2103161153_fulleto-lg-secreta-def.pdf</a></li>
+<li id="src-g1-llac-plana">Arnau Garcia Molsosa; Jaume Oliver (dir.), La plana al·luvial entre l&#39;edat mitjana i l&#39;edat moderna (segles X-XVIII), Centre de Documentació Històrica de la Garriga. <a href="https://cdh.lagarriga.cat/contingut/la-plana-alluvial-entre-ledat-mitjana-i-ledat-moderna-segles-x-xviii">https://cdh.lagarriga.cat/contingut/la-plana-alluvial-entre-ledat-mitjana-i-ledat-moderna-segles-x-xviii</a></li>
+<li id="src-ley-minas-1973">Ley 22/1973, de 21 de julio, de Minas, Boletín Oficial del Estado, 1973. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1973-1018">https://www.boe.es/buscar/act.php?id=BOE-A-1973-1018</a></li>
+<li id="src-g1-crat2022">CRAT Conservació i Restauració (Isabel Parra Alé, dir.), Memòria de la intervenció de manteniment al jaciment de la vil·la romana de Can Terrers. La Garriga (Vallès Oriental) 2022, Ajuntament de la Garriga, Centre de Documentació Històrica, 2023. <a href="https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/MEM%C3%92RIA%20%20INTERVENCI%C3%93%20DE%20MANTENIMENT%20AL%20JACIMENT%20DE%20LA%20VIL%C2%B7LA%20ROMANA%20DE%20CAN%20TERRERS.%20LA%20GARRIGA%202022.pdf">https://cdh.lagarriga.cat/sites/default/files/estudis_i_treballs/2024-02/MEM%C3%92RIA%20%20INTERVENCI%C3%93%20DE%20MANTENIMENT%20AL%20JACIMENT%20DE%20LA%20VIL%C2%B7LA%20ROMANA%20DE%20CAN%20TERRERS.%20LA%20GARRIGA%202022.pdf</a></li>
+<li id="src-spring-caldes-rights">On i quan va existir l&#39;antic balneari Termes La Salud?, Ajuntament de Caldes de Montbui, 2026. <a href="https://www.caldesdemontbui.cat/actualitat/noticies/on-i-quan-va-existir-lantic-balneari-termes-la-salud.html">https://www.caldesdemontbui.cat/actualitat/noticies/on-i-quan-va-existir-lantic-balneari-termes-la-salud.html</a></li>
+<li id="src-water-2022-debate">Ple del 26 de gener de 2022 · Associació de Viles Termals de Catalunya, Ajuntament de la Garriga, 2022. <a href="https://actes.lagarriga.cat/session/sessionDetail/408181b17d9409f6017e8bb79bfb0036?startAt=1187.0&amp;endsAt=1321.0">https://actes.lagarriga.cat/session/sessionDetail/408181b17d9409f6017e8bb79bfb0036?startAt=1187.0&amp;endsAt=1321.0</a></li>
+<li id="src-water-motion-compensation">Ple del 27 de juny de 2018 · Rèplica sobre l’accés a preu popular, Ajuntament de la Garriga, 2018. <a href="https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6115.0&amp;endsAt=6150.0">https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6115.0&amp;endsAt=6150.0</a></li>
+<li id="src-water-motion-response">Ple del 27 de juny de 2018 · Resposta a la moció sobre les aigües termals, Ajuntament de la Garriga, 2018. <a href="https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=5200.0&amp;endsAt=5315.0">https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=5200.0&amp;endsAt=5315.0</a></li>
+<li id="src-spring-thermal-debate">Ple del 27 de juny de 2018 · Utilització pública de les aigües termals al municipi, Ajuntament de la Garriga, 2018. <a href="https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6181.0&amp;endsAt=6315.0">https://actes.lagarriga.cat/session/sessionDetail/408181b15f293f2f016426adc9ea021c?startAt=6181.0&amp;endsAt=6315.0</a></li>
+<li id="src-spring-panels">Pou Calent · La Garriga. Plafons del Pou Calent, Llocs de Catalunya, 2023. <a href="https://joandalmaujuscafresa.blogspot.com/2023/03/pou-calent-la-garriga-el-valles.html">https://joandalmaujuscafresa.blogspot.com/2023/03/pou-calent-la-garriga-el-valles.html</a></li>
+<li id="src-safareig-prices">Preguntes freqüents, El Safareig, Caldes de Montbui, 2026. <a href="https://safareigtermal.cat/preguntes">https://safareigtermal.cat/preguntes</a></li>
+<li id="src-water-spa-reply">Resposta del Govern sobre l’aprofitament d’aigües minerals a Catalunya · BOPC 199, Parlament de Catalunya, 2001. <a href="https://www.parlament.cat/document/bopc/50132.pdf#page=33">https://www.parlament.cat/document/bopc/50132.pdf#page=33</a></li>
+<li id="src-g1-cr-cami">Santa Maria del Camí (la Garriga), Catalunya Romànica, Enciclopèdia Catalana (enciclopedia.cat). <a href="https://www.enciclopedia.cat/catalunya-romanica/santa-maria-del-cami-la-garriga">https://www.enciclopedia.cat/catalunya-romanica/santa-maria-del-cami-la-garriga</a></li>
+<li id="src-garriga-washhouse">Senyalització del patrimoni · El Centre de Visitants de la Garriga, Visita La Garriga. <a href="https://visitalagarriga.cat/ca/senyalitzacio-del-patrimoni-el-centre-de-visitants-de-la-garriga">https://visitalagarriga.cat/ca/senyalitzacio-del-patrimoni-el-centre-de-visitants-de-la-garriga</a></li>
+<li id="src-water-zone-notice">Solicitud de perímetro de protección conjunto para el Balneari Blancafort y las Termes la Garriga, Boletín Oficial del Estado, 2000. <a href="https://www.boe.es/boe/dias/2000/02/18/pdfs/B02136-02136.pdf#page=1">https://www.boe.es/boe/dias/2000/02/18/pdfs/B02136-02136.pdf#page=1</a></li>
+<li id="src-mitjanas-2023">Gemma Mitjanas Colls et al., The importance of structural complexity in the localization of geothermal systems: A case study along the Vallès-Penedès Fault in the Catalan Coastal Ranges (NE Spain), Geothermics, vol. 116 (accepted version, Dipòsit Digital UB), 2023. <a href="https://diposit.ub.edu/items/e8680cf7-f926-4af1-b4c8-a9b57622762f">https://diposit.ub.edu/items/e8680cf7-f926-4af1-b4c8-a9b57622762f</a></li>
+</ol>
+</section>
+<section id="credits">
+<h2 data-lang="en" lang="en">Image credits</h2>
+<ul>
+<li><span data-lang="en" lang="en">View over the rooftops of La Garriga towards the surrounding hills, seen from la Doma</span> <span class="credit">El noi de la garriga, <a href="https://commons.wikimedia.org/wiki/Template:PD-self">Public domain (PD-self)</a>, <a href="https://commons.wikimedia.org/wiki/File:La_Garriga_(Sant_Esteve_2007)_021.jpg" data-lang="en" lang="en">source</a></span></li>
+<li><span data-lang="en" lang="en">Low excavated stone walls of the Can Terrers Roman villa beside a lawn, with a road behind</span> <span class="credit">Pere López Brosa, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Vil%C2%B7la_romana_de_Can_Terrers_-_20230312_105152.jpg" data-lang="en" lang="en">source</a></span></li>
+<li><span data-lang="en" lang="en">A diamond-shaped Roman mosaic of a woman&#39;s face displayed on a museum wall</span> <span class="credit">Enric, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:082_Museu_Episcopal_de_Vic,_mosaic_de_la_vil%C2%B7la_romana_de_Can_Tarr%C3%A9s_(la_Garriga).jpg" data-lang="en" lang="en">source</a></span></li>
+<li><span data-lang="en" lang="en">The map marks the Pou Calent in red and the protection zone in green. The detail labels the Termes la Garriga wells and the Blancafort borehole.</span> <span class="credit">Agenda La Garriga · Generalitat de Catalunya, 13-12-2026, <a href="https://web.gencat.cat/ca/avis-legal">Llicència oberta d’ús d’informació – Catalunya</a>, <a href="https://github.com/ogoldberg/lagarriga-events/blob/68939e7ecbec73137073d1f0a7c4e326d19ee535/docs/history/research/pou-calent.geojson" data-lang="en" lang="en">source</a></span></li>
+</ul>
+</section>
+<nav><a href="/history" data-lang="en" lang="en">History of La Garriga</a></nav>
+</main>
+<script>
+(() => {
+  const key = "lge.lang";
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll(".langs button");
+  const page = root.dataset.page;
+  const description = document.querySelector('meta[name="description"]');
+  const images = document.querySelectorAll("img[data-alt-en]");
+  const heading = () => document.querySelector(`h1[data-lang="${root.dataset.show}"]`);
+
+  function show(lang) {
+    root.dataset.show = lang;
+    root.lang = lang;
+    document.title = heading().textContent;
+    description.content = description.getAttribute(`data-desc-${lang}`);
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.l === lang));
+    }
+    for (const image of images) {
+      image.alt = image.getAttribute(`data-alt-${lang}`);
+    }
+  }
+
+  show(root.dataset.show);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const to = button.dataset.l;
+      show(to);
+      try {
+        localStorage.setItem(key, to);
+      } catch {}
+      window.posthog?.capture?.("language_changed", { to, page });
+    });
+  }
+
+  // A deep link (/history#war) lands where the browser jumped before the web fonts settled the
+  // layout, and the smooth scrolling the page uses for its own links animates that jump towards a
+  // stale position. Jump there instantly, and again once the fonts are ready, unless the visitor has
+  // already scrolled or acted, or the fragment has changed since (an in-page link followed by a click
+  // with no pointer or key event before it); then give the page its smooth scrolling back.
+  let target = null;
+  const hash = location.hash;
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    target = id && document.getElementById(id);
+    const missing = !target && id.match(/^([a-z0-9-]+)-n\d+$/);
+    if (missing && page.startsWith("history/") && page !== "history/sources") {
+      target = page === `history/${missing[1]}` ? heading() : document.getElementById(missing[1]);
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  } catch {}
+  if (target && document.fonts) {
+    let acted = false;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "hashchange"]) {
+      addEventListener(type, () => { acted = true; }, { once: true, passive: true });
+    }
+    root.style.scrollBehavior = "auto";
+    document.fonts.ready.then(() => {
+      if (!acted && location.hash === hash) target.scrollIntoView({ block: "start", behavior: "instant" });
+      root.style.scrollBehavior = "";
+    });
+  }
+})();
+</script>
+</body>
+</html>

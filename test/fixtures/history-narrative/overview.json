@@ -1,0 +1,16 @@
+{
+  "title": { "en": "History", "ca": "Història", "es": "Historia" },
+  "description": { "en": "Follow the spring.", "ca": "Seguiu la font.", "es": "Seguid el manantial." },
+  "intro": { "en": "The spring was recorded {a}.", "ca": "Es va documentar la font {a}.", "es": "Se documentó el manantial {a}." },
+  "blocks": [],
+  "timeline": [
+    {
+      "year": "1891",
+      "chapter": "valley",
+      "text": { "en": "The spring was recorded {a}.", "ca": "Es va documentar la font {a}.", "es": "Se documentó el manantial {a}." }
+    }
+  ],
+  "notes": {
+    "a": { "source": "fixture", "locator": { "en": "Spring", "ca": "Font", "es": "Manantial" }, "facts": ["F-spring"] }
+  }
+}

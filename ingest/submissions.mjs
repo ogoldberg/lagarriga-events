@@ -172,15 +172,28 @@ export async function pull(dir, max, token, today = todayMadrid()) {
   run.report.candidates = run.candidates.length;
   run.report.submissions = { pending: blobs.length, taken: taken.length + picked.length };
   if (malformed.length) run.report.submissions.malformed = malformed;
-  await writeJson(dir, "candidates.json.tmp", run);
-  await rename(path.join(dir, "candidates.json.tmp"), path.join(dir, "candidates.json"));
-  // Remove superseded files only after the new candidates.json is in place, so a failed Calendar
-  // read leaves the previous run state intact.
-  for (const c of superseded) {
-    if (seen.has(c.id)) continue;
-    console.error(`replaced ${c.id}: ${pathnameOf(c.submission)} now holds ${current.get(pathnameOf(c.submission)).submission.id}`);
-    for (const file of [`candidates/${c.id}.json`, `drafts/${c.id}.json`, `reviews/${c.id}.json`])
-      await rm(path.join(dir, file), { force: true });
+  // Persist the cleanup list with the replacement. If removal fails (or
+  // the process stops), the next pull can still find the old version.
+  const cleanup = new Set([...(run.pendingCleanup ?? []), ...superseded.map(c => c.id)]);
+  for (const id of cleanup) {
+    if (typeof id !== "string" || !/^sub-\d{8}-[a-f0-9]{8}$/.test(id)) throw new Error("invalid cleanup id");
+    if (seen.has(id) || published[id]) cleanup.delete(id);
+  }
+  async function saveManifest() {
+    await writeJson(dir, "candidates.json.tmp", run);
+    await rename(path.join(dir, "candidates.json.tmp"), path.join(dir, "candidates.json"));
+  }
+  if (cleanup.size) run.pendingCleanup = [...cleanup];
+  else delete run.pendingCleanup;
+  await saveManifest();
+  for (const id of cleanup) {
+    for (const folder of ["candidates", "drafts", "reviews"])
+      await rm(path.join(dir, folder, id + ".json"), { force: true });
+    console.error(`removed superseded submission files for ${id}`);
+  }
+  if (cleanup.size) {
+    delete run.pendingCleanup;
+    await saveManifest();
   }
   return run.report.submissions;
 }

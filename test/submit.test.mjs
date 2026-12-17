@@ -517,7 +517,7 @@ test("rejects known tags and event handlers while accepting angle brackets in pr
   ]) assert.equal((await request({ description })).status, 200);
 });
 
-test("five per Madrid day and 200 pending are the maximums", async () => {
+test("queue checks five pending from this IP uploaded today in Madrid and 200 pending overall", async () => {
   const count = n => Array.from({ length: n }, (_, i) => ({ pathname: `submissions/ffffffffffff/pending-${i}.json`, uploadedAt: new Date() }));
   const today = [
     { pathname: `submissions/${day}/${ipHash}-00000000.json` },
@@ -562,4 +562,14 @@ test("the submission form rejects Madrid's missing spring hour for either endpoi
   assert.equal((await request({date, timeStart:"02:30", timeEnd:"03:30"})).status,400);
   assert.equal((await request({date, timeStart:"01:30", timeEnd:"02:30"})).status,400);
   assert.equal((await request({date, timeStart:"01:30", timeEnd:"03:30"})).status,200);
+});
+
+test("a full per-IP pending queue explains the hold and makes room after cleanup", async () => {
+  const saved = memoryStore();
+  for (let i=0;i<5;i++) assert.equal((await request({idempotencyId:"queued-id-"+i})).status,200);
+  const held = await request({idempotencyId:"queued-id-6"});
+  assert.equal(held.status,429);
+  assert.match(held.body.error,/pending/i);
+  saved.delete(saved.keys().next().value);
+  assert.equal((await request({idempotencyId:"queued-id-6"})).status,200);
 });

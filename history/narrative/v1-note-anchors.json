@@ -1,0 +1,4952 @@
+{
+  "overview-n1": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-nucleus-around-spring"
+    ]
+  },
+  "overview-n2": {
+    "section": "overview",
+    "source": "g2-aj-jornades2023",
+    "facts": [
+      "F-spa-spa-tradition-1850-1950"
+    ]
+  },
+  "overview-n3": {
+    "section": "overview",
+    "source": "g2-ipac-384",
+    "facts": [
+      "F-modernisme-mansana-1910-1913-ipac"
+    ]
+  },
+  "overview-n4": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-war-war-transformed-town"
+    ]
+  },
+  "overview-n5": {
+    "section": "overview",
+    "source": "g3-refugi-hernandez",
+    "facts": [
+      "F-memory-project-2004",
+      "F-memory-shelter-museum-2006"
+    ]
+  },
+  "overview-n6": {
+    "section": "overview",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-growth-commuters"
+    ]
+  },
+  "overview-n7": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-congost-natural-passage",
+      "F-valley-municipality-congost-terrace"
+    ]
+  },
+  "overview-n8": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-single-spring",
+      "F-valley-spring-over-60"
+    ]
+  },
+  "overview-n9": {
+    "section": "overview",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-valley-spring-60-doma"
+    ]
+  },
+  "overview-n10": {
+    "section": "overview",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-water-shaped-history"
+    ]
+  },
+  "overview-n11": {
+    "section": "overview",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-neolithic-doma"
+    ]
+  },
+  "overview-n12": {
+    "section": "overview",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-1st-bc"
+    ]
+  },
+  "overview-n13": {
+    "section": "overview",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-bcin-2001"
+    ]
+  },
+  "overview-n14": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-966-executors-miro",
+      "F-medieval-966-is-la-doma",
+      "F-medieval-first-document-966"
+    ]
+  },
+  "overview-n15": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-baths-1326"
+    ]
+  },
+  "overview-n16": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-alienations",
+      "F-medieval-batllia-1397"
+    ]
+  },
+  "overview-n17": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-stay-1400-dates",
+      "F-royal-stay-1400-purpose"
+    ]
+  },
+  "overview-n18": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-spa-blancafort-1840-gec"
+    ]
+  },
+  "overview-n19": {
+    "section": "overview",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-100-rooms-molina",
+      "F-spa-blancafort-1875-molina"
+    ]
+  },
+  "overview-n20": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-railway-train-1875-gec"
+    ]
+  },
+  "overview-n21": {
+    "section": "overview",
+    "source": "g2-carner2013",
+    "facts": [
+      "F-railway-house-1877-ronda-carril"
+    ]
+  },
+  "overview-n22": {
+    "section": "overview",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-railway-brought-barcelonins"
+    ]
+  },
+  "overview-n23": {
+    "section": "overview",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-bourgeoisie-towers-along-line",
+      "F-railway-passeig-1878-1000m"
+    ]
+  },
+  "overview-n24": {
+    "section": "overview",
+    "source": "g2-aj-raspall2022",
+    "facts": [
+      "F-modernisme-raspall-200-buildings",
+      "F-modernisme-raspall-born-24-may-1877"
+    ]
+  },
+  "overview-n25": {
+    "section": "overview",
+    "source": "g2-lv1937",
+    "facts": [
+      "F-modernisme-raspall-death-1937-notice"
+    ]
+  },
+  "overview-n26": {
+    "section": "overview",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-modernisme-raspall-24-molina"
+    ]
+  },
+  "overview-n27": {
+    "section": "overview",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-teatre-1911-1914"
+    ]
+  },
+  "overview-n28": {
+    "section": "overview",
+    "source": "g3-triptic2024",
+    "facts": [
+      "F-war-summer-1936-break"
+    ]
+  },
+  "overview-n29": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-war-population-3400-to-8000"
+    ]
+  },
+  "overview-n30": {
+    "section": "overview",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-private-1930s",
+      "F-war-airfield-seized-enlarged"
+    ]
+  },
+  "overview-n31": {
+    "section": "overview",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-bombing-120-bombs"
+    ]
+  },
+  "overview-n32": {
+    "section": "overview",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-bombing-15-costhuma",
+      "F-war-war-dead-135"
+    ]
+  },
+  "overview-n33": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-memory-repression-prolonged"
+    ]
+  },
+  "overview-n34": {
+    "section": "overview",
+    "source": "g3-prog2023",
+    "facts": [
+      "F-memory-courts-martial-72"
+    ]
+  },
+  "overview-n35": {
+    "section": "overview",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-1912-building",
+      "F-industry-solfa-cellar-workshop",
+      "F-industry-solfa-name"
+    ]
+  },
+  "overview-n36": {
+    "section": "overview",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-industry-wood-1960s-boom"
+    ]
+  },
+  "overview-n37": {
+    "section": "overview",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-fira-1967-first"
+    ]
+  },
+  "overview-n38": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-corpus-biggest"
+    ]
+  },
+  "overview-n39": {
+    "section": "overview",
+    "source": "g4-corpus2022",
+    "facts": [
+      "F-culture-carpets-2015-national"
+    ]
+  },
+  "overview-n40": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-pop-1900-1950",
+      "F-growth-pop-2025"
+    ]
+  },
+  "overview-n41": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-first-document-966"
+    ]
+  },
+  "overview-n42": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-baths-1326"
+    ]
+  },
+  "overview-n43": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-batllia-1397"
+    ]
+  },
+  "overview-n44": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-stay-1400-dates",
+      "F-royal-stay-1400-purpose"
+    ]
+  },
+  "overview-n45": {
+    "section": "overview",
+    "source": "g1-mauri-v3r1",
+    "facts": [
+      "F-royal-church-blessed-1737"
+    ]
+  },
+  "overview-n46": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-spa-blancafort-1840-gec"
+    ]
+  },
+  "overview-n47": {
+    "section": "overview",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-passeig-1878-1000m"
+    ]
+  },
+  "overview-n48": {
+    "section": "overview",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-ruling-1891"
+    ]
+  },
+  "overview-n49": {
+    "section": "overview",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-flors-de-cingle-1911"
+    ]
+  },
+  "overview-n50": {
+    "section": "overview",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-1912-building"
+    ]
+  },
+  "overview-n51": {
+    "section": "overview",
+    "source": "g3-triptic2024",
+    "facts": [
+      "F-war-summer-1936-break"
+    ]
+  },
+  "overview-n52": {
+    "section": "overview",
+    "source": "g2-lv1937",
+    "facts": [
+      "F-modernisme-raspall-death-1937-notice"
+    ]
+  },
+  "overview-n53": {
+    "section": "overview",
+    "source": "g3-cuspinera1996",
+    "facts": [
+      "F-war-airfield-pool-1937"
+    ]
+  },
+  "overview-n54": {
+    "section": "overview",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-defence-board-1938"
+    ]
+  },
+  "overview-n55": {
+    "section": "overview",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-bombing-120-bombs"
+    ]
+  },
+  "overview-n56": {
+    "section": "overview",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-occupation-1-feb-1939"
+    ]
+  },
+  "overview-n57": {
+    "section": "overview",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-1st-bc",
+      "F-before-can-terrers-dig-1961"
+    ]
+  },
+  "overview-n58": {
+    "section": "overview",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-fira-1967-first"
+    ]
+  },
+  "overview-n59": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-mauri-museum-1968"
+    ]
+  },
+  "overview-n60": {
+    "section": "overview",
+    "source": "g4-gec-albo",
+    "facts": [
+      "F-people-albo-mayor"
+    ]
+  },
+  "overview-n61": {
+    "section": "overview",
+    "source": "g3-costhuma2022",
+    "facts": [
+      "F-memory-list-presented-1986"
+    ]
+  },
+  "overview-n62": {
+    "section": "overview",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-bcin-2001"
+    ]
+  },
+  "overview-n63": {
+    "section": "overview",
+    "source": "g3-refugi-hernandez",
+    "facts": [
+      "F-memory-shelter-museum-2006"
+    ]
+  },
+  "overview-n64": {
+    "section": "overview",
+    "source": "g3-comacosta2008",
+    "facts": [
+      "F-memory-monument-14-april-2007"
+    ]
+  },
+  "overview-n65": {
+    "section": "overview",
+    "source": "g4-corpus2022",
+    "facts": [
+      "F-culture-carpets-2015-national"
+    ]
+  },
+  "overview-n66": {
+    "section": "overview",
+    "source": "g3-prog2023",
+    "facts": [
+      "F-memory-nullity-declaration-2023"
+    ]
+  },
+  "overview-n67": {
+    "section": "overview",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-memory-list-team-2024"
+    ]
+  },
+  "overview-n68": {
+    "section": "overview",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-pop-2025"
+    ]
+  },
+  "valley-n1": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-municipality-congost-terrace"
+    ]
+  },
+  "valley-n2": {
+    "section": "valley",
+    "source": "g1-llac-intro",
+    "facts": [
+      "F-valley-area-19-72"
+    ]
+  },
+  "valley-n3": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-montseny-meets-valles"
+    ]
+  },
+  "valley-n4": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-congost-natural-passage"
+    ]
+  },
+  "valley-n5": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-congost-peak-flow",
+      "F-valley-congost-torrential"
+    ]
+  },
+  "valley-n6": {
+    "section": "valley",
+    "source": "g1-llac-intro",
+    "facts": [
+      "F-valley-la-riera"
+    ]
+  },
+  "valley-n7": {
+    "section": "valley",
+    "source": "g1-llac-intro",
+    "facts": [
+      "F-valley-rainfall-600"
+    ]
+  },
+  "valley-n8": {
+    "section": "valley",
+    "source": "g1-llac-intro",
+    "facts": [
+      "F-valley-flood-1994"
+    ]
+  },
+  "valley-n9": {
+    "section": "valley",
+    "source": "g1-llac-intro",
+    "facts": [
+      "F-valley-flood-1962"
+    ]
+  },
+  "valley-n10": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-single-spring"
+    ]
+  },
+  "valley-n11": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-spring-over-60"
+    ]
+  },
+  "valley-n12": {
+    "section": "valley",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-valley-spring-60-doma"
+    ]
+  },
+  "valley-n13": {
+    "section": "valley",
+    "source": "g1-geot1988",
+    "facts": [
+      "F-valley-geothermal-little-mixing"
+    ]
+  },
+  "valley-n14": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-water-classification"
+    ]
+  },
+  "valley-n15": {
+    "section": "valley",
+    "source": "g1-geot1988",
+    "facts": [
+      "F-valley-geothermal-forced-convection"
+    ]
+  },
+  "valley-n16": {
+    "section": "valley",
+    "source": "g1-geot1988",
+    "facts": [
+      "F-valley-geothermal-not-magma"
+    ]
+  },
+  "valley-n17": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-common-origin-caldes"
+    ]
+  },
+  "valley-n18": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-thermal-water-determining"
+    ]
+  },
+  "valley-n19": {
+    "section": "valley",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-water-shaped-history"
+    ]
+  },
+  "valley-n20": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-hot-water-houses"
+    ]
+  },
+  "valley-n21": {
+    "section": "valley",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-hot-water-privilege-lost"
+    ]
+  },
+  "valley-n22": {
+    "section": "valley",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-access-disputes",
+      "F-valley-ruling-1891"
+    ]
+  },
+  "valley-n23": {
+    "section": "valley",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-pou-calent-coat-of-arms"
+    ]
+  },
+  "valley-n24": {
+    "section": "valley",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-maria-baths",
+      "F-valley-thermal-water-laundry"
+    ]
+  },
+  "valley-n25": {
+    "section": "valley",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-blancafort-mill-13th"
+    ]
+  },
+  "valley-n26": {
+    "section": "valley",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-valley-rec-monar-13th"
+    ]
+  },
+  "valley-n27": {
+    "section": "valley",
+    "source": "g1-llac-plana",
+    "facts": [
+      "F-valley-rec-monar-mills"
+    ]
+  },
+  "valley-n28": {
+    "section": "valley",
+    "source": "g1-cawiki",
+    "facts": [
+      "F-valley-rec-monar-weir-figaro"
+    ]
+  },
+  "valley-n29": {
+    "section": "valley",
+    "source": "g1-riu2006",
+    "facts": [
+      "F-valley-besos-polluted"
+    ]
+  },
+  "valley-n30": {
+    "section": "valley",
+    "source": "g1-riu2006",
+    "facts": [
+      "F-valley-otter-absent"
+    ]
+  },
+  "valley-n31": {
+    "section": "valley",
+    "source": "g1-riu2006",
+    "facts": [
+      "F-valley-consorci-1988"
+    ]
+  },
+  "valley-n32": {
+    "section": "valley",
+    "source": "g1-riu2006",
+    "facts": [
+      "F-valley-quality-1998"
+    ]
+  },
+  "valley-n33": {
+    "section": "valley",
+    "source": "g1-riu2006",
+    "facts": [
+      "F-valley-natura-2000"
+    ]
+  },
+  "before-n1": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-congost-terraces-palaeolithic"
+    ]
+  },
+  "before-n2": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-aurignacian-scraper"
+    ]
+  },
+  "before-n3": {
+    "section": "before",
+    "source": "g1-turon",
+    "facts": [
+      "F-before-turon-five-periods"
+    ]
+  },
+  "before-n4": {
+    "section": "before",
+    "source": "g1-turon",
+    "facts": [
+      "F-before-turon-surface"
+    ]
+  },
+  "before-n5": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-neolithic-doma"
+    ]
+  },
+  "before-n6": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-neolithic-can-poi",
+      "F-before-neolithic-dasquens"
+    ]
+  },
+  "before-n7": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-bronze-spring-1975"
+    ]
+  },
+  "before-n8": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-bronze-spring-offerings"
+    ]
+  },
+  "before-n9": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-hallstatt-ovens"
+    ]
+  },
+  "before-n10": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-olivero-finds"
+    ]
+  },
+  "before-n11": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-iberian-pottery"
+    ]
+  },
+  "before-n12": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-laietani"
+    ]
+  },
+  "before-n13": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-roman-road-barcino-ausa"
+    ]
+  },
+  "before-n14": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-romanisation-intense"
+    ]
+  },
+  "before-n15": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-no-proof-roman-use"
+    ]
+  },
+  "before-n16": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-placeta-roman-baths",
+      "F-before-roman-tile-spring"
+    ]
+  },
+  "before-n17": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-villas-became-farms"
+    ]
+  },
+  "before-n18": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-doma-ipac-roman"
+    ]
+  },
+  "before-n19": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-location",
+      "F-before-can-terrers-roman-road"
+    ]
+  },
+  "before-n20": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-1st-bc",
+      "F-before-can-terrers-until-5th"
+    ]
+  },
+  "before-n21": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-1983-chronology"
+    ]
+  },
+  "before-n22": {
+    "section": "before",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-can-terrers-doma-dating"
+    ]
+  },
+  "before-n23": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-can-terrers-gec-phases"
+    ]
+  },
+  "before-n24": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-baths-built-1st-ad"
+    ]
+  },
+  "before-n25": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-19th-ruins",
+      "F-before-can-terrers-demolished-1940s"
+    ]
+  },
+  "before-n26": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-dig-1961"
+    ]
+  },
+  "before-n27": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-1971-1977",
+      "F-before-can-terrers-rooms"
+    ]
+  },
+  "before-n28": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-area-13300",
+      "F-before-can-terrers-excavated-part"
+    ]
+  },
+  "before-n29": {
+    "section": "before",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-can-terrers-area-3500"
+    ]
+  },
+  "before-n30": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-buttress-building-2nd-ad"
+    ]
+  },
+  "before-n31": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-neglect-1989",
+      "F-before-can-terrers-restoration-1993"
+    ]
+  },
+  "before-n32": {
+    "section": "before",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-bcin-2001"
+    ]
+  },
+  "before-n33": {
+    "section": "before",
+    "source": "g1-mev17149",
+    "facts": [
+      "F-before-can-terrers-mosaic-severan",
+      "F-before-can-terrers-mosaic-vic",
+      "F-before-can-terrers-mosaic-winter"
+    ]
+  },
+  "before-n34": {
+    "section": "before",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-before-remains-5th-8th",
+      "F-before-visigothic-chancel"
+    ]
+  },
+  "medieval-n1": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-966-executors-miro",
+      "F-medieval-first-document-966"
+    ]
+  },
+  "medieval-n2": {
+    "section": "medieval",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-medieval-966-miro-son-of-sunyer"
+    ]
+  },
+  "medieval-n3": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-966-is-la-doma"
+    ]
+  },
+  "medieval-n4": {
+    "section": "medieval",
+    "source": "g1-cr-doma",
+    "facts": [
+      "F-medieval-1139-estany",
+      "F-medieval-estany-until-1592"
+    ]
+  },
+  "medieval-n5": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-1139-date"
+    ]
+  },
+  "medieval-n6": {
+    "section": "medieval",
+    "source": "g1-cr-doma",
+    "facts": [
+      "F-medieval-romanesque-11th"
+    ]
+  },
+  "medieval-n7": {
+    "section": "medieval",
+    "source": "g1-cr-doma",
+    "facts": [
+      "F-medieval-doma-three-domers"
+    ]
+  },
+  "medieval-n8": {
+    "section": "medieval",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-medieval-doma-name-three-domers"
+    ]
+  },
+  "medieval-n9": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-doma-name-two-priests"
+    ]
+  },
+  "medieval-n10": {
+    "section": "medieval",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-medieval-doma-necropolis"
+    ]
+  },
+  "medieval-n11": {
+    "section": "medieval",
+    "source": "g1-cr-doma",
+    "facts": [
+      "F-medieval-doma-fortified"
+    ]
+  },
+  "medieval-n12": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-doma-bell-tower-15th"
+    ]
+  },
+  "medieval-n13": {
+    "section": "medieval",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-medieval-doma-bell-tower-16th"
+    ]
+  },
+  "medieval-n14": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-doma-retable-vergos"
+    ]
+  },
+  "medieval-n15": {
+    "section": "medieval",
+    "source": "g1-yeguas-retaule-granollers",
+    "facts": [
+      "F-medieval-doma-retable-1492-payment"
+    ]
+  },
+  "medieval-n16": {
+    "section": "medieval",
+    "source": "g1-yeguas-retaule-granollers",
+    "facts": [
+      "F-medieval-doma-retable-yeguas-hand",
+      "F-medieval-doma-retable-yeguas-outside-vergos"
+    ]
+  },
+  "medieval-n17": {
+    "section": "medieval",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-medieval-cami-921-tentative"
+    ]
+  },
+  "medieval-n18": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-cami-921-gec"
+    ]
+  },
+  "medieval-n19": {
+    "section": "medieval",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-medieval-cami-945",
+      "F-medieval-cami-epitaph-date"
+    ]
+  },
+  "medieval-n20": {
+    "section": "medieval",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-medieval-cami-parassols-sunyer"
+    ]
+  },
+  "medieval-n21": {
+    "section": "medieval",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-medieval-cami-12th-building",
+      "F-medieval-cami-portal-late-12th"
+    ]
+  },
+  "medieval-n22": {
+    "section": "medieval",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-medieval-cami-1266-beatriu",
+      "F-medieval-cami-hospital-13th"
+    ]
+  },
+  "medieval-n23": {
+    "section": "medieval",
+    "source": "g1-cr-cami",
+    "facts": [
+      "F-medieval-cami-1307-closure"
+    ]
+  },
+  "medieval-n24": {
+    "section": "medieval",
+    "source": "g1-llac-plana",
+    "facts": [
+      "F-medieval-cami-documented-1227",
+      "F-medieval-placa-de-la-garriga"
+    ]
+  },
+  "medieval-n25": {
+    "section": "medieval",
+    "source": "g1-llac-llac",
+    "facts": [
+      "F-medieval-lake-became-field",
+      "F-medieval-medieval-lake-1314"
+    ]
+  },
+  "medieval-n26": {
+    "section": "medieval",
+    "source": "g1-llac-plana",
+    "facts": [
+      "F-medieval-mills-dates",
+      "F-medieval-rec-monar-centelles"
+    ]
+  },
+  "medieval-n27": {
+    "section": "medieval",
+    "source": "g1-llac-plana",
+    "facts": [
+      "F-medieval-ca-nilla-1298"
+    ]
+  },
+  "medieval-n28": {
+    "section": "medieval",
+    "source": "g1-cr-rosanes",
+    "facts": [
+      "F-medieval-rosanes-10th",
+      "F-medieval-rosanes-12th",
+      "F-medieval-rosanes-walls-towers"
+    ]
+  },
+  "medieval-n29": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-rosanes-urgell"
+    ]
+  },
+  "medieval-n30": {
+    "section": "medieval",
+    "source": "g1-cr-rosanes",
+    "facts": [
+      "F-medieval-rosanes-extinct-16th"
+    ]
+  },
+  "medieval-n31": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-not-franqueses-1267"
+    ]
+  },
+  "medieval-n32": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-alienations",
+      "F-medieval-centelles-1380"
+    ]
+  },
+  "medieval-n33": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-batllia-1397",
+      "F-medieval-first-batlle-vilanova"
+    ]
+  },
+  "medieval-n34": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-baths-1326",
+      "F-medieval-baths-hospital-1347",
+      "F-medieval-baths-pia-almoina"
+    ]
+  },
+  "medieval-n35": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-sant-macari-chapel"
+    ]
+  },
+  "medieval-n36": {
+    "section": "medieval",
+    "source": "g1-secreta",
+    "facts": [
+      "F-medieval-nucleus-14th"
+    ]
+  },
+  "medieval-n37": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-nucleus-around-spring"
+    ]
+  },
+  "medieval-n38": {
+    "section": "medieval",
+    "source": "g1-secreta",
+    "facts": [
+      "F-medieval-drove-road",
+      "F-medieval-pilgrims-hospital"
+    ]
+  },
+  "medieval-n39": {
+    "section": "medieval",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-hearths"
+    ]
+  },
+  "royal-n1": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-stay-1400-dates",
+      "F-royal-stay-1400-purpose"
+    ]
+  },
+  "royal-n2": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-stay-1400-letters"
+    ]
+  },
+  "royal-n3": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-pagina-dor"
+    ]
+  },
+  "royal-n4": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-king-convalescent",
+      "F-royal-king-illness"
+    ]
+  },
+  "royal-n5": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-king-letter-bath"
+    ]
+  },
+  "royal-n6": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-king-barcelona-26-april",
+      "F-royal-king-left-27-april"
+    ]
+  },
+  "royal-n7": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-can-surell-claim",
+      "F-royal-royal-lodging"
+    ]
+  },
+  "royal-n8": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-mayol-licence",
+      "F-royal-mayol-licence-reason"
+    ]
+  },
+  "royal-n9": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-mayol-licence-date"
+    ]
+  },
+  "royal-n10": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-queen-left-26-may"
+    ]
+  },
+  "royal-n11": {
+    "section": "royal",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-stay-ended-28-29"
+    ]
+  },
+  "royal-n12": {
+    "section": "royal",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-royal-blancafort-tradition",
+      "F-royal-blancafort-tradition-spring"
+    ]
+  },
+  "royal-n13": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-old-bath-building-1881"
+    ]
+  },
+  "royal-n14": {
+    "section": "royal",
+    "source": "g1-cr-doma",
+    "facts": [
+      "F-royal-doma-1551-licence"
+    ]
+  },
+  "royal-n15": {
+    "section": "royal",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-royal-doma-gothic-naves-1559"
+    ]
+  },
+  "royal-n16": {
+    "section": "royal",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-royal-doma-portal-felip"
+    ]
+  },
+  "royal-n17": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-doma-additions-1563"
+    ]
+  },
+  "royal-n18": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-doma-french-chapel"
+    ]
+  },
+  "royal-n19": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-town-gates-16th"
+    ]
+  },
+  "royal-n20": {
+    "section": "royal",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-concordia-1616",
+      "F-royal-rec-monar-community"
+    ]
+  },
+  "royal-n21": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-vines-olives"
+    ]
+  },
+  "royal-n22": {
+    "section": "royal",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-pere-gil-1600"
+    ]
+  },
+  "royal-n23": {
+    "section": "royal",
+    "source": "g1-llac-llac",
+    "facts": [
+      "F-royal-besos-floods-list"
+    ]
+  },
+  "royal-n24": {
+    "section": "royal",
+    "source": "g1-mauri-v2r1",
+    "facts": [
+      "F-royal-succession-sided-archduke"
+    ]
+  },
+  "royal-n25": {
+    "section": "royal",
+    "source": "g1-mauri-v2r3",
+    "facts": [
+      "F-royal-succession-planell"
+    ]
+  },
+  "royal-n26": {
+    "section": "royal",
+    "source": "g1-mauri-v2r3",
+    "facts": [
+      "F-royal-succession-letter-july-1705"
+    ]
+  },
+  "royal-n27": {
+    "section": "royal",
+    "source": "g1-gec-moragues",
+    "facts": [
+      "F-royal-congost-1705-29-july",
+      "F-royal-congost-1705-3-august"
+    ]
+  },
+  "royal-n28": {
+    "section": "royal",
+    "source": "g1-wiki-combat",
+    "facts": [
+      "F-royal-congost-1705-first-clash"
+    ]
+  },
+  "royal-n29": {
+    "section": "royal",
+    "source": "g1-costa2015",
+    "facts": [
+      "F-royal-congost-1705-4-august"
+    ]
+  },
+  "royal-n30": {
+    "section": "royal",
+    "source": "g1-costa2015",
+    "facts": [
+      "F-royal-congost-1705-15-august"
+    ]
+  },
+  "royal-n31": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-church-reason"
+    ]
+  },
+  "royal-n32": {
+    "section": "royal",
+    "source": "g1-mauri-v2r2",
+    "facts": [
+      "F-royal-church-1686-in-book",
+      "F-royal-church-decision-1685"
+    ]
+  },
+  "royal-n33": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-church-1686-1737"
+    ]
+  },
+  "royal-n34": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-church-begun-1685"
+    ]
+  },
+  "royal-n35": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-church-collective-work",
+      "F-royal-church-giralt-cerda",
+      "F-royal-church-plan-changed"
+    ]
+  },
+  "royal-n36": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-church-accident-1691"
+    ]
+  },
+  "royal-n37": {
+    "section": "royal",
+    "source": "g1-mauri-v3r1",
+    "facts": [
+      "F-royal-church-blessed-1737"
+    ]
+  },
+  "royal-n38": {
+    "section": "royal",
+    "source": "g1-cr-doma",
+    "facts": [
+      "F-royal-church-aguado-1737",
+      "F-royal-parishes-1740-1860"
+    ]
+  },
+  "royal-n39": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-church-zamora-1787"
+    ]
+  },
+  "royal-n40": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-church-ruin-soon"
+    ]
+  },
+  "royal-n41": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-doma-unchanged-1685"
+    ]
+  },
+  "royal-n42": {
+    "section": "royal",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-placeta-southern-edge",
+      "F-royal-population-1718-1857"
+    ]
+  },
+  "royal-n43": {
+    "section": "royal",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-great-flood-18th",
+      "F-royal-new-irrigation-1757-1784",
+      "F-royal-royal-grant-1756"
+    ]
+  },
+  "royal-n44": {
+    "section": "royal",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-can-terrers-mill-1766",
+      "F-royal-can-terrers-mill-1772"
+    ]
+  },
+  "royal-n45": {
+    "section": "royal",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-menador-1773"
+    ]
+  },
+  "royal-n46": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-hemp-18th"
+    ]
+  },
+  "royal-n47": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-hemp-workshops"
+    ]
+  },
+  "royal-n48": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-cami-ral-main-street"
+    ]
+  },
+  "royal-n49": {
+    "section": "royal",
+    "source": "g1-secreta",
+    "facts": [
+      "F-royal-malda-1808"
+    ]
+  },
+  "spa-n1": {
+    "section": "spa",
+    "source": "g2-aj-jornades2023",
+    "facts": [
+      "F-spa-spa-tradition-1850-1950"
+    ]
+  },
+  "spa-n2": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-cure-to-leisure-1930"
+    ]
+  },
+  "spa-n3": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-single-spring"
+    ]
+  },
+  "spa-n4": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-spring-over-60",
+      "F-valley-water-classification"
+    ]
+  },
+  "spa-n5": {
+    "section": "spa",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-valley-spring-60-doma"
+    ]
+  },
+  "spa-n6": {
+    "section": "spa",
+    "source": "g1-geot1988",
+    "facts": [
+      "F-valley-geothermal-forced-convection",
+      "F-valley-geothermal-little-mixing",
+      "F-valley-geothermal-not-magma"
+    ]
+  },
+  "spa-n7": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-common-origin-caldes"
+    ]
+  },
+  "spa-n8": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-thermal-water-determining"
+    ]
+  },
+  "spa-n9": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-valley-hot-water-houses"
+    ]
+  },
+  "spa-n10": {
+    "section": "spa",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-hot-water-privilege-lost"
+    ]
+  },
+  "spa-n11": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-bronze-spring-1975",
+      "F-before-roman-tile-spring"
+    ]
+  },
+  "spa-n12": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-before-placeta-roman-baths",
+      "F-before-romanisation-intense"
+    ]
+  },
+  "spa-n13": {
+    "section": "spa",
+    "source": "g1-doma2008",
+    "facts": [
+      "F-before-no-proof-roman-use"
+    ]
+  },
+  "spa-n14": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-nucleus-around-spring"
+    ]
+  },
+  "spa-n15": {
+    "section": "spa",
+    "source": "g1-secreta",
+    "facts": [
+      "F-medieval-nucleus-14th"
+    ]
+  },
+  "spa-n16": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-baths-1326"
+    ]
+  },
+  "spa-n17": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-baths-hospital-1347",
+      "F-medieval-baths-pia-almoina"
+    ]
+  },
+  "spa-n18": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-royal-stay-1400-dates",
+      "F-royal-stay-1400-purpose"
+    ]
+  },
+  "spa-n19": {
+    "section": "spa",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-king-barcelona-26-april",
+      "F-royal-king-left-27-april"
+    ]
+  },
+  "spa-n20": {
+    "section": "spa",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-king-letter-bath"
+    ]
+  },
+  "spa-n21": {
+    "section": "spa",
+    "source": "g1-mauri-v1r2",
+    "facts": [
+      "F-royal-mayol-licence",
+      "F-royal-mayol-licence-reason"
+    ]
+  },
+  "spa-n22": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-royal-blancafort-tradition",
+      "F-royal-blancafort-tradition-spring"
+    ]
+  },
+  "spa-n23": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-medieval-sant-macari-chapel",
+      "F-royal-old-bath-building-1881"
+    ]
+  },
+  "spa-n24": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-spa-blancafort-1840-six-baths"
+    ]
+  },
+  "spa-n25": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-spa-blancafort-1840-gec"
+    ]
+  },
+  "spa-n26": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-c1840-molina"
+    ]
+  },
+  "spa-n27": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-1875-molina"
+    ]
+  },
+  "spa-n28": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-spa-blancafort-1876-enlarged"
+    ]
+  },
+  "spa-n29": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-spa-blancafort-u-plan-1840-wing"
+    ]
+  },
+  "spa-n30": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-first-gallery"
+    ]
+  },
+  "spa-n31": {
+    "section": "spa",
+    "source": "g2-ipac-28826-autors",
+    "facts": [
+      "F-spa-blancafort-raspall-1908"
+    ]
+  },
+  "spa-n32": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-100-rooms-molina"
+    ]
+  },
+  "spa-n33": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-spa-blancafort-1954-size"
+    ]
+  },
+  "spa-n34": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-phone-number-6"
+    ]
+  },
+  "spa-n35": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-royal-decrees-1860-1881"
+    ]
+  },
+  "spa-n36": {
+    "section": "spa",
+    "source": "g2-ipac-28826",
+    "facts": [
+      "F-spa-blancafort-1860-ipac"
+    ]
+  },
+  "spa-n37": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-spa-manzaneque-director-1877"
+    ]
+  },
+  "spa-n38": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-season-1875-guide"
+    ]
+  },
+  "spa-n39": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-marti-1874-molina"
+    ]
+  },
+  "spa-n40": {
+    "section": "spa",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-spa-termes-1874-gec"
+    ]
+  },
+  "spa-n41": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-termes-victoria-1941-molina"
+    ]
+  },
+  "spa-n42": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-spa-termes-victoria-mauri"
+    ]
+  },
+  "spa-n43": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-other-bathhouses"
+    ]
+  },
+  "spa-n44": {
+    "section": "spa",
+    "source": "g2-ipac-32559",
+    "facts": [
+      "F-spa-pou-calent-1863"
+    ]
+  },
+  "spa-n45": {
+    "section": "spa",
+    "source": "g1-secreta",
+    "facts": [
+      "F-spa-pou-calent-1891-ruling",
+      "F-valley-ruling-1891"
+    ]
+  },
+  "spa-n46": {
+    "section": "spa",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-access-disputes"
+    ]
+  },
+  "spa-n47": {
+    "section": "spa",
+    "source": "g1-secreta",
+    "facts": [
+      "F-valley-maria-baths",
+      "F-valley-thermal-water-laundry"
+    ]
+  },
+  "spa-n48": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-water-sent-to-vic"
+    ]
+  },
+  "spa-n49": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-francisquets-home-delivery"
+    ]
+  },
+  "spa-n50": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-fournier-bottling-1930"
+    ]
+  },
+  "spa-n51": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-bourgeoisie-towers-along-line"
+    ]
+  },
+  "spa-n52": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-villa-de-aguas-1883"
+    ]
+  },
+  "spa-n53": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-tartanes-before-railway"
+    ]
+  },
+  "spa-n54": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-clients-trias-sanllehy"
+    ]
+  },
+  "spa-n55": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-tertulies-liceu-ateneu"
+    ]
+  },
+  "spa-n56": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-clinica-plato-1922"
+    ]
+  },
+  "spa-n57": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-spa-visitors-coac1977"
+    ]
+  },
+  "spa-n58": {
+    "section": "spa",
+    "source": "g2-ipac-28826",
+    "facts": [
+      "F-spa-visitors-ipac"
+    ]
+  },
+  "spa-n59": {
+    "section": "spa",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-spa-visitors-vinas-modernistes"
+    ]
+  },
+  "spa-n60": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-spa-consell-generalitat"
+    ]
+  },
+  "spa-n61": {
+    "section": "spa",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-spa-rusinol-auca-1907"
+    ]
+  },
+  "spa-n62": {
+    "section": "spa",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-spa-dors-vall-de-tedi"
+    ]
+  },
+  "spa-n63": {
+    "section": "spa",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-spa-blancafort-pianola-perfume"
+    ]
+  },
+  "spa-n64": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-spa-angelus-pianola-1905"
+    ]
+  },
+  "spa-n65": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-cellar-workshop",
+      "F-spa-roll-workshop-basement"
+    ]
+  },
+  "spa-n66": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-1912-building",
+      "F-industry-solfa-name",
+      "F-spa-la-solfa-factory-1912",
+      "F-spa-la-solfa-name"
+    ]
+  },
+  "spa-n67": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-only-own-rolls"
+    ]
+  },
+  "spa-n68": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-1905",
+      "F-industry-solfa-first-spain"
+    ]
+  },
+  "spa-n69": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-35-workers"
+    ]
+  },
+  "spa-n70": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-catalogue-4000"
+    ]
+  },
+  "spa-n71": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-catalogue-8000"
+    ]
+  },
+  "spa-n72": {
+    "section": "spa",
+    "source": "g2-gec-mblancafort",
+    "facts": [
+      "F-people-blancafort-1897",
+      "F-people-blancafort-rolls",
+      "F-spa-mblancafort-born-1897",
+      "F-spa-mblancafort-mompou-1914",
+      "F-spa-mblancafort-rollos-victoria"
+    ]
+  },
+  "spa-n73": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-end-roquer",
+      "F-spa-la-solfa-1933-blavi"
+    ]
+  },
+  "spa-n74": {
+    "section": "spa",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-end-mauri"
+    ]
+  },
+  "spa-n75": {
+    "section": "spa",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-fire-1965",
+      "F-spa-la-solfa-fire-1965"
+    ]
+  },
+  "spa-n76": {
+    "section": "spa",
+    "source": "g3-triptic2024",
+    "facts": [
+      "F-war-summer-1936-break"
+    ]
+  },
+  "spa-n77": {
+    "section": "spa",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-ebro-wounded-600",
+      "F-war-hospitals"
+    ]
+  },
+  "spa-n78": {
+    "section": "spa",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-hospital-45-soldiers"
+    ]
+  },
+  "spa-n79": {
+    "section": "spa",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-signals-unit"
+    ]
+  },
+  "spa-n80": {
+    "section": "spa",
+    "source": "g1-blanc1977",
+    "facts": [
+      "F-spa-blancafort-sale-threat-1977"
+    ]
+  },
+  "spa-n81": {
+    "section": "spa",
+    "source": "g2-ipac-28826-proteccions",
+    "facts": [
+      "F-spa-blancafort-bcil-2007"
+    ]
+  },
+  "railway-n1": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-line-purpose-coal"
+    ]
+  },
+  "railway-n2": {
+    "section": "railway",
+    "source": "g2-ipac-32625",
+    "facts": [
+      "F-railway-railway-1871-1875-ipac"
+    ]
+  },
+  "railway-n3": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-granollers-vic-8-july-1875"
+    ]
+  },
+  "railway-n4": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-railway-1875-mauri"
+    ]
+  },
+  "railway-n5": {
+    "section": "railway",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-railway-train-1875-gec"
+    ]
+  },
+  "railway-n6": {
+    "section": "railway",
+    "source": "g2-carner2013",
+    "facts": [
+      "F-railway-railway-1876-carner"
+    ]
+  },
+  "railway-n7": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-station-site-dispute-1864"
+    ]
+  },
+  "railway-n8": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-passenger-station",
+      "F-railway-station-most-tickets-1924"
+    ]
+  },
+  "railway-n9": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-three-viaducts"
+    ]
+  },
+  "railway-n10": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-can-palau-chronology-1871-1931"
+    ]
+  },
+  "railway-n11": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-can-palau-1931",
+      "F-railway-can-palau-first-bridge"
+    ]
+  },
+  "railway-n12": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-can-palau-heavier-locomotives"
+    ]
+  },
+  "railway-n13": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-can-palau-length"
+    ]
+  },
+  "railway-n14": {
+    "section": "railway",
+    "source": "g2-cantarell2000",
+    "facts": [
+      "F-railway-can-palau-eiffel-popular"
+    ]
+  },
+  "railway-n15": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-can-palau-eiffel-molina"
+    ]
+  },
+  "railway-n16": {
+    "section": "railway",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-railway-railway-1875-vinas"
+    ]
+  },
+  "railway-n17": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-railway-brought-barcelonins"
+    ]
+  },
+  "railway-n18": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-bourgeoisie-towers-along-line"
+    ]
+  },
+  "railway-n19": {
+    "section": "railway",
+    "source": "g2-ipac-28904",
+    "facts": [
+      "F-railway-ronda-carril-born-with-railway"
+    ]
+  },
+  "railway-n20": {
+    "section": "railway",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-railway-ronda-llevant-unique-gec"
+    ]
+  },
+  "railway-n21": {
+    "section": "railway",
+    "source": "g2-carner2013",
+    "facts": [
+      "F-railway-first-houses-1876-carner"
+    ]
+  },
+  "railway-n22": {
+    "section": "railway",
+    "source": "g2-carner2013",
+    "facts": [
+      "F-railway-house-1877-ronda-carril"
+    ]
+  },
+  "railway-n23": {
+    "section": "railway",
+    "source": "g2-carner2013",
+    "facts": [
+      "F-railway-second-home-1898-fear"
+    ]
+  },
+  "railway-n24": {
+    "section": "railway",
+    "source": "g2-carner2013",
+    "facts": [
+      "F-railway-torre-rellotge-1887"
+    ]
+  },
+  "railway-n25": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-villa-de-aguas-1883"
+    ]
+  },
+  "railway-n26": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-colonia-reference-town"
+    ]
+  },
+  "railway-n27": {
+    "section": "railway",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-railway-population-1900-agricultural"
+    ]
+  },
+  "railway-n28": {
+    "section": "railway",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-railway-population-1900-1930-gec"
+    ]
+  },
+  "railway-n29": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-passeig-accepted-24-feb-1878",
+      "F-railway-passeig-proposal-17-feb-1878"
+    ]
+  },
+  "railway-n30": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-passeig-1878-1000m",
+      "F-railway-passeig-plane-trees-girona"
+    ]
+  },
+  "railway-n31": {
+    "section": "railway",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-railway-passeig-ronda-1878-1875"
+    ]
+  },
+  "railway-n32": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-eixample-approved-1894",
+      "F-railway-eixample-plan-april-1878"
+    ]
+  },
+  "railway-n33": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-building-permits-1911-1912",
+      "F-railway-building-permits-1930s-decline"
+    ]
+  },
+  "railway-n34": {
+    "section": "railway",
+    "source": "g2-ipac-28878",
+    "facts": [
+      "F-railway-torre-sant-miquel-1916"
+    ]
+  },
+  "railway-n35": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-telegraph-1880"
+    ]
+  },
+  "railway-n36": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-telephone-1908",
+      "F-spa-blancafort-phone-number-6"
+    ]
+  },
+  "railway-n37": {
+    "section": "railway",
+    "source": "g1-secreta",
+    "facts": [
+      "F-railway-telephone-before-granollers"
+    ]
+  },
+  "railway-n38": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-gas-lighting-1890-1900"
+    ]
+  },
+  "railway-n39": {
+    "section": "railway",
+    "source": "g1-secreta",
+    "facts": [
+      "F-railway-gas-factory-summer-visitors"
+    ]
+  },
+  "railway-n40": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-electric-lighting-1901"
+    ]
+  },
+  "railway-n41": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-tartanes-riells-1914"
+    ]
+  },
+  "railway-n42": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-casino-founded-1924"
+    ]
+  },
+  "railway-n43": {
+    "section": "railway",
+    "source": "g2-ipac-49568",
+    "facts": [
+      "F-railway-casino-building-1924-1931"
+    ]
+  },
+  "railway-n44": {
+    "section": "railway",
+    "source": "g2-ipac-49568-autors",
+    "facts": [
+      "F-railway-casino-architect-turull"
+    ]
+  },
+  "railway-n45": {
+    "section": "railway",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-boating-dam-1920"
+    ]
+  },
+  "railway-n46": {
+    "section": "railway",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-railway-forasters-1929"
+    ]
+  },
+  "modernisme-n1": {
+    "section": "modernisme",
+    "source": "g2-aj-raspall2022",
+    "facts": [
+      "F-modernisme-raspall-born-24-may-1877"
+    ]
+  },
+  "modernisme-n2": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-raspall-1877-1937-cuadernos"
+    ]
+  },
+  "modernisme-n3": {
+    "section": "modernisme",
+    "source": "g2-salvador1994",
+    "facts": [
+      "F-modernisme-raspall-1877-1937-salvador"
+    ]
+  },
+  "modernisme-n4": {
+    "section": "modernisme",
+    "source": "g2-gec-raspall",
+    "facts": [
+      "F-modernisme-raspall-degree-1904",
+      "F-modernisme-raspall-municipal-architect"
+    ]
+  },
+  "modernisme-n5": {
+    "section": "modernisme",
+    "source": "g2-gec-raspall",
+    "facts": [
+      "F-modernisme-raspall-second-generation"
+    ]
+  },
+  "modernisme-n6": {
+    "section": "modernisme",
+    "source": "g2-aj-raspall2022",
+    "facts": [
+      "F-modernisme-raspall-200-buildings",
+      "F-modernisme-raspall-urban-planning"
+    ]
+  },
+  "modernisme-n7": {
+    "section": "modernisme",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-modernisme-raspall-24-molina"
+    ]
+  },
+  "modernisme-n8": {
+    "section": "modernisme",
+    "source": "g2-salvador1994",
+    "facts": [
+      "F-modernisme-raspall-stained-glass"
+    ]
+  },
+  "modernisme-n9": {
+    "section": "modernisme",
+    "source": "g2-ipac-28826-autors",
+    "facts": [
+      "F-spa-blancafort-raspall-1908"
+    ]
+  },
+  "modernisme-n10": {
+    "section": "modernisme",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-1912-building",
+      "F-industry-solfa-name",
+      "F-spa-la-solfa-factory-1912",
+      "F-spa-la-solfa-name"
+    ]
+  },
+  "modernisme-n11": {
+    "section": "modernisme",
+    "source": "g2-lv1937",
+    "facts": [
+      "F-modernisme-raspall-death-1937-notice"
+    ]
+  },
+  "modernisme-n12": {
+    "section": "modernisme",
+    "source": "g2-almudaina1937",
+    "facts": [
+      "F-modernisme-raspall-death-1937-almudaina"
+    ]
+  },
+  "modernisme-n13": {
+    "section": "modernisme",
+    "source": "g2-aj-raspall2022",
+    "facts": [
+      "F-modernisme-raspall-100-signposted"
+    ]
+  },
+  "modernisme-n14": {
+    "section": "modernisme",
+    "source": "g2-ipac-28873",
+    "facts": [
+      "F-modernisme-can-raspall-1903-ipac"
+    ]
+  },
+  "modernisme-n15": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-can-raspall-1921-cuadernos"
+    ]
+  },
+  "modernisme-n16": {
+    "section": "modernisme",
+    "source": "g2-ipac-384",
+    "facts": [
+      "F-modernisme-mansana-1910-1913-ipac",
+      "F-modernisme-mansana-gateway-passeig"
+    ]
+  },
+  "modernisme-n17": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-mansana-unique-same-architect"
+    ]
+  },
+  "modernisme-n18": {
+    "section": "modernisme",
+    "source": "g2-salvador1994",
+    "facts": [
+      "F-modernisme-mansana-dates-salvador"
+    ]
+  },
+  "modernisme-n19": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-mansana-threat-1975",
+      "F-modernisme-protection-began-1974"
+    ]
+  },
+  "modernisme-n20": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-mansana-incoacio-1975"
+    ]
+  },
+  "modernisme-n21": {
+    "section": "modernisme",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-modernisme-barraquer-1912-gec"
+    ]
+  },
+  "modernisme-n22": {
+    "section": "modernisme",
+    "source": "g2-gec-raspall",
+    "facts": [
+      "F-modernisme-barraquer-1913-gec-raspall"
+    ]
+  },
+  "modernisme-n23": {
+    "section": "modernisme",
+    "source": "g2-salvador1994",
+    "facts": [
+      "F-modernisme-barbey-for-juli-barbey"
+    ]
+  },
+  "modernisme-n24": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-teatre-1911-1914",
+      "F-modernisme-teatre-alarma-raspall",
+      "F-modernisme-teatre-lliga-sponsors",
+      "F-modernisme-teatre-organisers"
+    ]
+  },
+  "modernisme-n25": {
+    "section": "modernisme",
+    "source": "g2-ipac-384",
+    "facts": [
+      "F-modernisme-mansana-promoters"
+    ]
+  },
+  "modernisme-n26": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-barbey-decoration"
+    ]
+  },
+  "modernisme-n27": {
+    "section": "modernisme",
+    "source": "g2-salvador1994",
+    "facts": [
+      "F-modernisme-barbey-verdaguer-hearth"
+    ]
+  },
+  "modernisme-n28": {
+    "section": "modernisme",
+    "source": "g2-ipac-384-proteccions",
+    "facts": [
+      "F-modernisme-barbey-bcin-1997"
+    ]
+  },
+  "modernisme-n29": {
+    "section": "modernisme",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-railway-building-permits-1911-1912"
+    ]
+  },
+  "modernisme-n30": {
+    "section": "modernisme",
+    "source": "g2-ipac-17675-proteccions",
+    "facts": [
+      "F-modernisme-iris-bcin-1997"
+    ]
+  },
+  "modernisme-n31": {
+    "section": "modernisme",
+    "source": "g2-ipac-17674-proteccions",
+    "facts": [
+      "F-modernisme-bombonera-bcin-1997"
+    ]
+  },
+  "modernisme-n32": {
+    "section": "modernisme",
+    "source": "g2-ipac-384",
+    "facts": [
+      "F-modernisme-mansana-1910-1913-ipac",
+      "F-modernisme-mansana-promoters"
+    ]
+  },
+  "modernisme-n33": {
+    "section": "modernisme",
+    "source": "g2-ipac-17676-autors",
+    "facts": [
+      "F-modernisme-barraquer-1912-1913-ipac"
+    ]
+  },
+  "modernisme-n34": {
+    "section": "modernisme",
+    "source": "g2-ipac-17676-proteccions",
+    "facts": [
+      "F-modernisme-barraquer-bcin-1997"
+    ]
+  },
+  "modernisme-n35": {
+    "section": "modernisme",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-modernisme-modernista-architects-molina"
+    ]
+  },
+  "modernisme-n36": {
+    "section": "modernisme",
+    "source": "g2-ipac-28874",
+    "facts": [
+      "F-modernisme-furriols-puig-cadafalch"
+    ]
+  },
+  "modernisme-n37": {
+    "section": "modernisme",
+    "source": "g2-ipac-28874-autors",
+    "facts": [
+      "F-modernisme-furriols-1902-1903"
+    ]
+  },
+  "modernisme-n38": {
+    "section": "modernisme",
+    "source": "g1-turon",
+    "facts": [
+      "F-before-turon-five-periods"
+    ]
+  },
+  "modernisme-n39": {
+    "section": "modernisme",
+    "source": "g1-crat2022",
+    "facts": [
+      "F-before-can-terrers-1st-bc"
+    ]
+  },
+  "modernisme-n40": {
+    "section": "modernisme",
+    "source": "g1-mev17149",
+    "facts": [
+      "F-before-can-terrers-mosaic-vic"
+    ]
+  },
+  "modernisme-n41": {
+    "section": "modernisme",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-new-irrigation-1757-1784"
+    ]
+  },
+  "modernisme-n42": {
+    "section": "modernisme",
+    "source": "g1-llac-horta",
+    "facts": [
+      "F-royal-can-terrers-mill-1766",
+      "F-royal-can-terrers-mill-1772"
+    ]
+  },
+  "modernisme-n43": {
+    "section": "modernisme",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-farms-collectivised"
+    ]
+  },
+  "modernisme-n44": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-aplec-8-september",
+      "F-modernisme-gelabert-film-1909",
+      "F-modernisme-narcisa-freixas-tertulies"
+    ]
+  },
+  "modernisme-n45": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-teatre-first-in-catalonia-1911"
+    ]
+  },
+  "modernisme-n46": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-flors-de-cingle-1911"
+    ]
+  },
+  "modernisme-n47": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-flors-de-cingle-audience"
+    ]
+  },
+  "modernisme-n48": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-gaspar-film-1911"
+    ]
+  },
+  "modernisme-n49": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-special-train-1911-disaster"
+    ]
+  },
+  "modernisme-n50": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-gual-typhus-zalamea-1914",
+      "F-modernisme-viola-dor-30-aug-1914"
+    ]
+  },
+  "modernisme-n51": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-prat-de-la-riba-1914"
+    ]
+  },
+  "modernisme-n52": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-electric-light-wood-1914"
+    ]
+  },
+  "modernisme-n53": {
+    "section": "modernisme",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-modernisme-special-train-1913-molina",
+      "F-modernisme-teatre-naturalesa-1905-molina"
+    ]
+  },
+  "modernisme-n54": {
+    "section": "modernisme",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-modernisme-iglesias-dinner-1913-molina"
+    ]
+  },
+  "modernisme-n55": {
+    "section": "modernisme",
+    "source": "g2-cuadernos1975",
+    "facts": [
+      "F-modernisme-teatre-1911-1914-cuadernos"
+    ]
+  },
+  "modernisme-n56": {
+    "section": "modernisme",
+    "source": "g2-vinas1997",
+    "facts": [
+      "F-modernisme-teatre-ended-1914"
+    ]
+  },
+  "modernisme-n57": {
+    "section": "modernisme",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-modernisme-aplec-to-casino-1924"
+    ]
+  },
+  "war-n1": {
+    "section": "war",
+    "source": "g3-triptic2024",
+    "facts": [
+      "F-war-summer-1936-break"
+    ]
+  },
+  "war-n2": {
+    "section": "war",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-war-war-transformed-town"
+    ]
+  },
+  "war-n3": {
+    "section": "war",
+    "source": "g3-triptic2024",
+    "facts": [
+      "F-war-bulbena-diary",
+      "F-war-bulbena-digital-edition"
+    ]
+  },
+  "war-n4": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-church-burned-21-july",
+      "F-war-church-roof-collapsed"
+    ]
+  },
+  "war-n5": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-doma-retable-saved",
+      "F-war-doma-spared"
+    ]
+  },
+  "war-n6": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-council-stopped-meeting",
+      "F-war-mayor-secretary-killed",
+      "F-war-militia-committee"
+    ]
+  },
+  "war-n7": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-cnt-loses-to-psuc",
+      "F-war-conflict-1-jan-1937"
+    ]
+  },
+  "war-n8": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-conflict-200-men"
+    ]
+  },
+  "war-n9": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-psuc-mayor-july-1937"
+    ]
+  },
+  "war-n10": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-commissioner-june-1938"
+    ]
+  },
+  "war-n11": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-farms-collectivised"
+    ]
+  },
+  "war-n12": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-industries-small"
+    ]
+  },
+  "war-n13": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-paper-money-1937",
+      "F-war-rationing-nov-1936"
+    ]
+  },
+  "war-n14": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-bread-protest-1938"
+    ]
+  },
+  "war-n15": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-population-10000-700-900-refugees",
+      "F-war-refugees-in-villas"
+    ]
+  },
+  "war-n16": {
+    "section": "war",
+    "source": "g3-prog2020",
+    "facts": [
+      "F-war-school-groups"
+    ]
+  },
+  "war-n17": {
+    "section": "war",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-war-population-3400-to-8000"
+    ]
+  },
+  "war-n18": {
+    "section": "war",
+    "source": "g3-prog2020",
+    "facts": [
+      "F-war-population-3000-to-10000"
+    ]
+  },
+  "war-n19": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-hospitals"
+    ]
+  },
+  "war-n20": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-ebro-wounded-600"
+    ]
+  },
+  "war-n21": {
+    "section": "war",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-hospital-45-soldiers"
+    ]
+  },
+  "war-n22": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-saf25-factory"
+    ]
+  },
+  "war-n23": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-saf25-end-jan-1939",
+      "F-war-saf25-october-1938"
+    ]
+  },
+  "war-n24": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-saf25-seven-workshops"
+    ]
+  },
+  "war-n25": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-signals-unit"
+    ]
+  },
+  "war-n26": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-private-1930s"
+    ]
+  },
+  "war-n27": {
+    "section": "war",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-war-airfield-second-decade"
+    ]
+  },
+  "war-n28": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-1933"
+    ]
+  },
+  "war-n29": {
+    "section": "war",
+    "source": "g3-aig-camp",
+    "facts": [
+      "F-war-airfield-model-1934"
+    ]
+  },
+  "war-n30": {
+    "section": "war",
+    "source": "g3-ebre38-dominguez",
+    "facts": [
+      "F-war-airfield-model-ebre38"
+    ]
+  },
+  "war-n31": {
+    "section": "war",
+    "source": "g3-aig-camp",
+    "facts": [
+      "F-war-airfield-network-never-built"
+    ]
+  },
+  "war-n32": {
+    "section": "war",
+    "source": "g3-cuspinera1996",
+    "facts": [
+      "F-war-airfield-pool-1937"
+    ]
+  },
+  "war-n33": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-seized-enlarged",
+      "F-war-runway-1200m"
+    ]
+  },
+  "war-n34": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-requisition-13-aug-1937"
+    ]
+  },
+  "war-n35": {
+    "section": "war",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-airfield-325-1937"
+    ]
+  },
+  "war-n36": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-runway-construction-gesali"
+    ]
+  },
+  "war-n37": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-runway-construction-spring-1937"
+    ]
+  },
+  "war-n38": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-runway-1500m"
+    ]
+  },
+  "war-n39": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-labour"
+    ]
+  },
+  "war-n40": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-barracks-shelter-150"
+    ]
+  },
+  "war-n41": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-airfield-shelter-120"
+    ]
+  },
+  "war-n42": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-150-soldiers"
+    ]
+  },
+  "war-n43": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-natacha-14-may-1938"
+    ]
+  },
+  "war-n44": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-natacha-period"
+    ]
+  },
+  "war-n45": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-natacha-segre"
+    ]
+  },
+  "war-n46": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-segre-ebro-barcelona"
+    ]
+  },
+  "war-n47": {
+    "section": "war",
+    "source": "g3-granollers-monument-diba",
+    "facts": [
+      "F-war-granollers-raid-target"
+    ]
+  },
+  "war-n48": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-christmas-eve-1938"
+    ]
+  },
+  "war-n49": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-unit-dissolved"
+    ]
+  },
+  "war-n50": {
+    "section": "war",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-war-airfield-second-stage"
+    ]
+  },
+  "war-n51": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-fighters-15-jan-1939"
+    ]
+  },
+  "war-n52": {
+    "section": "war",
+    "source": "g3-murs-gesali-iniguez",
+    "facts": [
+      "F-war-airfield-last-combat-25-jan"
+    ]
+  },
+  "war-n53": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-last-fighter-26-jan"
+    ]
+  },
+  "war-n54": {
+    "section": "war",
+    "source": "g3-aerodroms2005",
+    "facts": [
+      "F-war-airfield-features-2005"
+    ]
+  },
+  "war-n55": {
+    "section": "war",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-war-airfield-features-gesali"
+    ]
+  },
+  "war-n56": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-defence-board-1938",
+      "F-war-defence-sirens-three-shelters"
+    ]
+  },
+  "war-n57": {
+    "section": "war",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-shelter-plaque-march-1938"
+    ]
+  },
+  "war-n58": {
+    "section": "war",
+    "source": "g3-aig-refugi",
+    "facts": [
+      "F-war-shelter-built-by-residents"
+    ]
+  },
+  "war-n59": {
+    "section": "war",
+    "source": "g3-prog2019",
+    "facts": [
+      "F-war-shelter-women-builders"
+    ]
+  },
+  "war-n60": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-shelter-boys-14-60"
+    ]
+  },
+  "war-n61": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-bombs-24-june-1938"
+    ]
+  },
+  "war-n62": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-shelter-no2-30m"
+    ]
+  },
+  "war-n63": {
+    "section": "war",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-shelter-100m"
+    ]
+  },
+  "war-n64": {
+    "section": "war",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-war-shelter-110m-granite"
+    ]
+  },
+  "war-n65": {
+    "section": "war",
+    "source": "g3-comacosta2008",
+    "facts": [
+      "F-war-shelter-zigzag"
+    ]
+  },
+  "war-n66": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-refugees-cinemas-jan-1939"
+    ]
+  },
+  "war-n67": {
+    "section": "war",
+    "source": "g3-murs-gesali-iniguez",
+    "facts": [
+      "F-war-evacuation-jan-1939"
+    ]
+  },
+  "war-n68": {
+    "section": "war",
+    "source": "g3-murs-gesali-iniguez",
+    "facts": [
+      "F-war-brigades-regroup-25-jan"
+    ]
+  },
+  "war-n69": {
+    "section": "war",
+    "source": "g3-murs-gesali-iniguez",
+    "facts": [
+      "F-war-brigades-trains-station"
+    ]
+  },
+  "war-n70": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-brigades-four-companies"
+    ]
+  },
+  "war-n71": {
+    "section": "war",
+    "source": "g3-murs-gesali-iniguez",
+    "facts": [
+      "F-war-brigades-44th-division"
+    ]
+  },
+  "war-n72": {
+    "section": "war",
+    "source": "g3-murs-gesali-iniguez",
+    "facts": [
+      "F-war-bombing-request-ctv",
+      "F-war-bombing-ten-savoia"
+    ]
+  },
+  "war-n73": {
+    "section": "war",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-bombing-120-bombs"
+    ]
+  },
+  "war-n74": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-bombing-no-doctors"
+    ]
+  },
+  "war-n75": {
+    "section": "war",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-bombing-15-costhuma",
+      "F-war-bombing-7-refugees"
+    ]
+  },
+  "war-n76": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-bombing-15-dead-dietari"
+    ]
+  },
+  "war-n77": {
+    "section": "war",
+    "source": "g3-prog2008",
+    "facts": [
+      "F-war-bombing-13-dead-2008"
+    ]
+  },
+  "war-n78": {
+    "section": "war",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-war-occupation-1-feb-1939",
+      "F-war-occupation-diary-quote"
+    ]
+  },
+  "war-n79": {
+    "section": "war",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-war-occupation-1-feb-xirau"
+    ]
+  },
+  "war-n80": {
+    "section": "war",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-war-dead-135",
+      "F-war-war-dead-2-percent",
+      "F-war-war-dead-67-garriguencs"
+    ]
+  },
+  "war-n81": {
+    "section": "war",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-war-dead-68-outsiders"
+    ]
+  },
+  "war-n82": {
+    "section": "war",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-war-war-dead-unidentified"
+    ]
+  },
+  "memory-n1": {
+    "section": "memory",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-memory-repression-prolonged",
+      "F-memory-revival-after-1950s"
+    ]
+  },
+  "memory-n2": {
+    "section": "memory",
+    "source": "g3-bulbena-dietari",
+    "facts": [
+      "F-memory-postwar-book-burning",
+      "F-memory-postwar-catalan-banned",
+      "F-memory-postwar-food-mass"
+    ]
+  },
+  "memory-n3": {
+    "section": "memory",
+    "source": "g3-gesali2008",
+    "facts": [
+      "F-memory-airfield-land-returned"
+    ]
+  },
+  "memory-n4": {
+    "section": "memory",
+    "source": "g3-cuspinera1996",
+    "facts": [
+      "F-memory-fernandez-house-1940s"
+    ]
+  },
+  "memory-n5": {
+    "section": "memory",
+    "source": "g2-molina2001",
+    "facts": [
+      "F-memory-termes-reopen-1941"
+    ]
+  },
+  "memory-n6": {
+    "section": "memory",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-memory-francoist-repression-7"
+    ]
+  },
+  "memory-n7": {
+    "section": "memory",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-memory-camp-de-la-bota",
+      "F-memory-camp-de-la-bota-march"
+    ]
+  },
+  "memory-n8": {
+    "section": "memory",
+    "source": "g3-prog2023",
+    "facts": [
+      "F-memory-courts-martial-72",
+      "F-memory-nullity-declaration-2023"
+    ]
+  },
+  "memory-n9": {
+    "section": "memory",
+    "source": "g3-prog2022",
+    "facts": [
+      "F-memory-nazi-camps-four",
+      "F-memory-nazi-camps-homage-2022"
+    ]
+  },
+  "memory-n10": {
+    "section": "memory",
+    "source": "g3-nacio-mauthausen2022",
+    "facts": [
+      "F-memory-azuaga-fate",
+      "F-memory-azuaga-identified",
+      "F-memory-azuaga-residence"
+    ]
+  },
+  "memory-n11": {
+    "section": "memory",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-memory-garcia-navarro-list"
+    ]
+  },
+  "memory-n12": {
+    "section": "memory",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-born",
+      "F-people-dameson-fill-predilecte"
+    ]
+  },
+  "memory-n13": {
+    "section": "memory",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-exile"
+    ]
+  },
+  "memory-n14": {
+    "section": "memory",
+    "source": "g3-costhuma2022",
+    "facts": [
+      "F-memory-list-presented-1986"
+    ]
+  },
+  "memory-n15": {
+    "section": "memory",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-memory-silence-common-graves"
+    ]
+  },
+  "memory-n16": {
+    "section": "memory",
+    "source": "g3-costhuma2024",
+    "facts": [
+      "F-memory-list-team-2024"
+    ]
+  },
+  "memory-n17": {
+    "section": "memory",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-memory-first-commemoration-2006",
+      "F-memory-memory-work-2002-2004"
+    ]
+  },
+  "memory-n18": {
+    "section": "memory",
+    "source": "g3-refugi-hernandez",
+    "facts": [
+      "F-memory-project-2004"
+    ]
+  },
+  "memory-n19": {
+    "section": "memory",
+    "source": "g3-prog2008",
+    "facts": [
+      "F-memory-cdh-2006",
+      "F-memory-oral-history-70",
+      "F-memory-rosanes-study-2006-2007"
+    ]
+  },
+  "memory-n20": {
+    "section": "memory",
+    "source": "g3-aig-bombardeig",
+    "facts": [
+      "F-war-bombing-aerial-photos"
+    ]
+  },
+  "memory-n21": {
+    "section": "memory",
+    "source": "g3-nacio-adn2016",
+    "facts": [
+      "F-memory-dna-2016"
+    ]
+  },
+  "memory-n22": {
+    "section": "memory",
+    "source": "g3-prog2015",
+    "facts": [
+      "F-memory-mayors-for-peace"
+    ]
+  },
+  "memory-n23": {
+    "section": "memory",
+    "source": "g3-comacosta2008",
+    "facts": [
+      "F-memory-shelter-found-2005",
+      "F-memory-shelter-mushrooms",
+      "F-memory-shelter-sealed-1980s"
+    ]
+  },
+  "memory-n24": {
+    "section": "memory",
+    "source": "g3-refugi-hernandez",
+    "facts": [
+      "F-memory-shelter-corpus-2006",
+      "F-memory-shelter-museum-2006"
+    ]
+  },
+  "memory-n25": {
+    "section": "memory",
+    "source": "g3-comacosta2008",
+    "facts": [
+      "F-memory-monument-14-april-2007"
+    ]
+  },
+  "memory-n26": {
+    "section": "memory",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-memory-shelter-new-museum-2018"
+    ]
+  },
+  "memory-n27": {
+    "section": "memory",
+    "source": "g3-prog2019",
+    "facts": [
+      "F-memory-shelter-schools"
+    ]
+  },
+  "memory-n28": {
+    "section": "memory",
+    "source": "g3-rosanes-diba",
+    "facts": [
+      "F-memory-rosanes-route"
+    ]
+  },
+  "memory-n29": {
+    "section": "memory",
+    "source": "g3-triptic2024",
+    "facts": [
+      "F-memory-commemoration-since-2005",
+      "F-memory-trees-for-victims"
+    ]
+  },
+  "memory-n30": {
+    "section": "memory",
+    "source": "g3-aig-bombardeig",
+    "facts": [
+      "F-memory-bombed-sites-tiles-2009",
+      "F-memory-fossa-bombing-victims"
+    ]
+  },
+  "memory-n31": {
+    "section": "memory",
+    "source": "g3-xirau2010",
+    "facts": [
+      "F-memory-guernica-tree-2009"
+    ]
+  },
+  "memory-n32": {
+    "section": "memory",
+    "source": "g3-prog2010",
+    "facts": [
+      "F-memory-fossa-offering-2010"
+    ]
+  },
+  "memory-n33": {
+    "section": "memory",
+    "source": "g3-prog2014",
+    "facts": [
+      "F-memory-act-1445"
+    ]
+  },
+  "memory-n34": {
+    "section": "memory",
+    "source": "g3-prog2019",
+    "facts": [
+      "F-memory-fossa-signage-2019",
+      "F-memory-plaque-2019"
+    ]
+  },
+  "memory-n35": {
+    "section": "memory",
+    "source": "g3-prog2022",
+    "facts": [
+      "F-memory-act-2022-dead-1936-1941"
+    ]
+  },
+  "memory-n36": {
+    "section": "memory",
+    "source": "g3-prog2023",
+    "facts": [
+      "F-memory-families-2023-act",
+      "F-memory-fossa-act-2023"
+    ]
+  },
+  "memory-n37": {
+    "section": "memory",
+    "source": "g3-prog2023",
+    "facts": [
+      "F-memory-brigades-mural-2023"
+    ]
+  },
+  "memory-n38": {
+    "section": "memory",
+    "source": "g3-prog2010",
+    "facts": [
+      "F-memory-bosc-memoria"
+    ]
+  },
+  "industry-n1": {
+    "section": "industry",
+    "source": "g1-secreta",
+    "facts": [
+      "F-industry-wine-olive-past"
+    ]
+  },
+  "industry-n2": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-vineyards-1858"
+    ]
+  },
+  "industry-n3": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-hemp-vegetables"
+    ]
+  },
+  "industry-n4": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-taxpayers-1852"
+    ]
+  },
+  "industry-n5": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-phylloxera-1880s"
+    ]
+  },
+  "industry-n6": {
+    "section": "industry",
+    "source": "g1-secreta",
+    "facts": [
+      "F-industry-phylloxera-near-1900"
+    ]
+  },
+  "industry-n7": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-phylloxera-1895-neighbours",
+      "F-industry-phylloxera-garriga-mauri"
+    ]
+  },
+  "industry-n8": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-vines-1956-2pct"
+    ]
+  },
+  "industry-n9": {
+    "section": "industry",
+    "source": "g1-secreta",
+    "facts": [
+      "F-industry-frost-1956-olives"
+    ]
+  },
+  "industry-n10": {
+    "section": "industry",
+    "source": "g1-secreta",
+    "facts": [
+      "F-industry-trull-motor-1920s",
+      "F-industry-trull-tresserras-1972"
+    ]
+  },
+  "industry-n11": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-agri-decline-gec"
+    ]
+  },
+  "industry-n12": {
+    "section": "industry",
+    "source": "g1-secreta",
+    "facts": [
+      "F-industry-bagulaire",
+      "F-industry-bagulaire-trunks"
+    ]
+  },
+  "industry-n13": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-tejidos-1885"
+    ]
+  },
+  "industry-n14": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-1905"
+    ]
+  },
+  "industry-n15": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-first-spain"
+    ]
+  },
+  "industry-n16": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-35-workers"
+    ]
+  },
+  "industry-n17": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-solfa-catalogue-4000"
+    ]
+  },
+  "industry-n18": {
+    "section": "industry",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-industry-solfa-catalogue-8000"
+    ]
+  },
+  "industry-n19": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-textiles-furniture-developed"
+    ]
+  },
+  "industry-n20": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-textile-300-1954"
+    ]
+  },
+  "industry-n21": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-oris-most-important"
+    ]
+  },
+  "industry-n22": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-oris-88"
+    ]
+  },
+  "industry-n23": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-luna-1930",
+      "F-industry-luna-terry"
+    ]
+  },
+  "industry-n24": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-luna-1934-permit"
+    ]
+  },
+  "industry-n25": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-luna-1936-move"
+    ]
+  },
+  "industry-n26": {
+    "section": "industry",
+    "source": "g4-nd-sati-oct2013a",
+    "facts": [
+      "F-industry-sati-1961"
+    ]
+  },
+  "industry-n27": {
+    "section": "industry",
+    "source": "g4-nd-sati-oct2013a",
+    "facts": [
+      "F-industry-sati-2013-layoffs"
+    ]
+  },
+  "industry-n28": {
+    "section": "industry",
+    "source": "g4-nd-sati-oct2013b",
+    "facts": [
+      "F-industry-sati-2013-march"
+    ]
+  },
+  "industry-n29": {
+    "section": "industry",
+    "source": "g4-nd-sati2022",
+    "facts": [
+      "F-industry-sati-site-2022"
+    ]
+  },
+  "industry-n30": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-textile-declined"
+    ]
+  },
+  "industry-n31": {
+    "section": "industry",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-industry-canluna-towels"
+    ]
+  },
+  "industry-n32": {
+    "section": "industry",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-industry-ebenisteria-60"
+    ]
+  },
+  "industry-n33": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-cluster-1956"
+    ]
+  },
+  "industry-n34": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-furniture-boom-1960-1980"
+    ]
+  },
+  "industry-n35": {
+    "section": "industry",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-industry-wood-1960s-boom"
+    ]
+  },
+  "industry-n36": {
+    "section": "industry",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-industry-lorries-planks"
+    ]
+  },
+  "industry-n37": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-deg-1962-park-mobel"
+    ]
+  },
+  "industry-n38": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-deg-60-workers-1967"
+    ]
+  },
+  "industry-n39": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-grup-mob-1998"
+    ]
+  },
+  "industry-n40": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-33-workshops-1967"
+    ]
+  },
+  "industry-n41": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-fira-1967-first"
+    ]
+  },
+  "industry-n42": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-fira-1967-1970"
+    ]
+  },
+  "industry-n43": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-fira-second-series-7"
+    ]
+  },
+  "industry-n44": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-fira-moble"
+    ]
+  },
+  "industry-n45": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-polygon-1970s-crisis"
+    ]
+  },
+  "industry-n46": {
+    "section": "industry",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-furniture-newcomers-thousands"
+    ]
+  },
+  "industry-n47": {
+    "section": "industry",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-industry-newcomers-furniture-jobs"
+    ]
+  },
+  "industry-n48": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-ebenisteria-1980s"
+    ]
+  },
+  "industry-n49": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-polygons"
+    ]
+  },
+  "industry-n50": {
+    "section": "industry",
+    "source": "g4-piera2005",
+    "facts": [
+      "F-industry-setmana-fusta-2005"
+    ]
+  },
+  "industry-n51": {
+    "section": "industry",
+    "source": "g4-nd-moble2011",
+    "facts": [
+      "F-industry-union-20-to-4",
+      "F-industry-union-crisis-quote"
+    ]
+  },
+  "industry-n52": {
+    "section": "industry",
+    "source": "g4-emad2013",
+    "facts": [
+      "F-industry-emad-25-years"
+    ]
+  },
+  "industry-n53": {
+    "section": "industry",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-industry-wood-crisis-2015"
+    ]
+  },
+  "industry-n54": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-service-shift"
+    ]
+  },
+  "industry-n55": {
+    "section": "industry",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-industry-embotits"
+    ]
+  },
+  "industry-n56": {
+    "section": "industry",
+    "source": "g4-botifarra2025",
+    "facts": [
+      "F-industry-fira-botifarra"
+    ]
+  },
+  "culture-n1": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-festa-major-3-agost"
+    ]
+  },
+  "culture-n2": {
+    "section": "culture",
+    "source": "g1-mauri-v3r1",
+    "facts": [
+      "F-culture-festa-major-1740"
+    ]
+  },
+  "culture-n3": {
+    "section": "culture",
+    "source": "g1-mauri-v3r1",
+    "facts": [
+      "F-culture-festa-major-1737"
+    ]
+  },
+  "culture-n4": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-envelat"
+    ]
+  },
+  "culture-n5": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-santa-rita-1892"
+    ]
+  },
+  "culture-n6": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-barri-festes-declined"
+    ]
+  },
+  "culture-n7": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-corpus-biggest"
+    ]
+  },
+  "culture-n8": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-corpus-14c"
+    ]
+  },
+  "culture-n9": {
+    "section": "culture",
+    "source": "g4-corpus2019",
+    "facts": [
+      "F-culture-corpus-200-years"
+    ]
+  },
+  "culture-n10": {
+    "section": "culture",
+    "source": "g4-pci-montseny-corpus",
+    "facts": [
+      "F-culture-carpets-mid20c"
+    ]
+  },
+  "culture-n11": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-corpus-organisers"
+    ]
+  },
+  "culture-n12": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-carpets-materials",
+      "F-culture-corpus-carnation"
+    ]
+  },
+  "culture-n13": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-carnations-2008"
+    ]
+  },
+  "culture-n14": {
+    "section": "culture",
+    "source": "g4-garric136",
+    "facts": [
+      "F-culture-corpus-2015-29carpets"
+    ]
+  },
+  "culture-n15": {
+    "section": "culture",
+    "source": "g4-garric136",
+    "facts": [
+      "F-culture-enramada"
+    ]
+  },
+  "culture-n16": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-guerra-clavells"
+    ]
+  },
+  "culture-n17": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-corpus-2008-candidate"
+    ]
+  },
+  "culture-n18": {
+    "section": "culture",
+    "source": "g4-corpus2022",
+    "facts": [
+      "F-culture-carpets-2015-national"
+    ]
+  },
+  "culture-n19": {
+    "section": "culture",
+    "source": "g4-corpus2019",
+    "facts": [
+      "F-culture-geganters-1989",
+      "F-culture-gegants-1959"
+    ]
+  },
+  "culture-n20": {
+    "section": "culture",
+    "source": "g4-nd-corpus2008",
+    "facts": [
+      "F-culture-trobada-2008"
+    ]
+  },
+  "culture-n21": {
+    "section": "culture",
+    "source": "g4-manyosa2018",
+    "facts": [
+      "F-culture-corpus-dances-2015"
+    ]
+  },
+  "culture-n22": {
+    "section": "culture",
+    "source": "g4-manyosa2018",
+    "facts": [
+      "F-culture-ball-cintes-amades"
+    ]
+  },
+  "culture-n23": {
+    "section": "culture",
+    "source": "g4-garric136",
+    "facts": [
+      "F-culture-corpus-imaginari-cd"
+    ]
+  },
+  "culture-n24": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-gitanes-carnival"
+    ]
+  },
+  "culture-n25": {
+    "section": "culture",
+    "source": "g4-commons-gitanes1907",
+    "facts": [
+      "F-culture-gitanes-1907"
+    ]
+  },
+  "culture-n26": {
+    "section": "culture",
+    "source": "g4-corpus2022",
+    "facts": [
+      "F-culture-gitanes-2022"
+    ]
+  },
+  "culture-n27": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-orfeo-1920"
+    ]
+  },
+  "culture-n28": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-pastorets"
+    ]
+  },
+  "culture-n29": {
+    "section": "culture",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-sardana-1949"
+    ]
+  },
+  "culture-n30": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-puiggracios"
+    ]
+  },
+  "culture-n31": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-falange-1950s"
+    ]
+  },
+  "culture-n32": {
+    "section": "culture",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-culture-41-entitats"
+    ]
+  },
+  "culture-n33": {
+    "section": "culture",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-culture-immigrants-no-festivals"
+    ]
+  },
+  "culture-n34": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-mauri-bequest"
+    ]
+  },
+  "culture-n35": {
+    "section": "culture",
+    "source": "g4-garric205",
+    "facts": [
+      "F-culture-mauri-founded-1968"
+    ]
+  },
+  "culture-n36": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-mauri-museum-1968"
+    ]
+  },
+  "culture-n37": {
+    "section": "culture",
+    "source": "g4-corpus2019",
+    "facts": [
+      "F-culture-mauri-founded-1969"
+    ]
+  },
+  "culture-n38": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-mauri-collections"
+    ]
+  },
+  "culture-n39": {
+    "section": "culture",
+    "source": "g4-corpus2019",
+    "facts": [
+      "F-culture-mauri-holdings"
+    ]
+  },
+  "culture-n40": {
+    "section": "culture",
+    "source": "g4-gec-fornells",
+    "facts": [
+      "F-culture-fornells-pla-1993"
+    ]
+  },
+  "culture-n41": {
+    "section": "culture",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-refugi-2006"
+    ]
+  },
+  "people-n1": {
+    "section": "people",
+    "source": "g4-gec-benet",
+    "facts": [
+      "F-people-benet-1711"
+    ]
+  },
+  "people-n2": {
+    "section": "people",
+    "source": "g4-gec-benet",
+    "facts": [
+      "F-people-benet-prefect",
+      "F-people-benet-upata"
+    ]
+  },
+  "people-n3": {
+    "section": "people",
+    "source": "g4-gec-sancho",
+    "facts": [
+      "F-people-sancho-1879",
+      "F-people-sancho-cathedral"
+    ]
+  },
+  "people-n4": {
+    "section": "people",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-people-aymerich-school"
+    ]
+  },
+  "people-n5": {
+    "section": "people",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-culture-orfeo-1920"
+    ]
+  },
+  "people-n6": {
+    "section": "people",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-people-aymerich-half-century"
+    ]
+  },
+  "people-n7": {
+    "section": "people",
+    "source": "g2-gec-mblancafort",
+    "facts": [
+      "F-people-blancafort-1897"
+    ]
+  },
+  "people-n8": {
+    "section": "people",
+    "source": "g2-gec-mblancafort",
+    "facts": [
+      "F-people-blancafort-rolls"
+    ]
+  },
+  "people-n9": {
+    "section": "people",
+    "source": "g2-gec-mblancafort",
+    "facts": [
+      "F-people-blancafort-mompou-1914"
+    ]
+  },
+  "people-n10": {
+    "section": "people",
+    "source": "g2-gec-mblancafort",
+    "facts": [
+      "F-people-blancafort-puiggracios"
+    ]
+  },
+  "people-n11": {
+    "section": "people",
+    "source": "g4-gec-ablancafort",
+    "facts": [
+      "F-people-ablancafort",
+      "F-people-ablancafort-rtve"
+    ]
+  },
+  "people-n12": {
+    "section": "people",
+    "source": "g4-gec-gblancafort",
+    "facts": [
+      "F-people-gblancafort",
+      "F-people-gblancafort-134"
+    ]
+  },
+  "people-n13": {
+    "section": "people",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-born"
+    ]
+  },
+  "people-n14": {
+    "section": "people",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-nyc-1932"
+    ]
+  },
+  "people-n15": {
+    "section": "people",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-fill-predilecte"
+    ]
+  },
+  "people-n16": {
+    "section": "people",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-exile"
+    ]
+  },
+  "people-n17": {
+    "section": "people",
+    "source": "g4-gec-dameson",
+    "facts": [
+      "F-people-dameson-death-gec"
+    ]
+  },
+  "people-n18": {
+    "section": "people",
+    "source": "g1-cawiki",
+    "facts": [
+      "F-people-dameson-death-wiki"
+    ]
+  },
+  "people-n19": {
+    "section": "people",
+    "source": "g4-gec-mauri",
+    "facts": [
+      "F-people-mauri-bio"
+    ]
+  },
+  "people-n20": {
+    "section": "people",
+    "source": "g4-gec-mauri",
+    "facts": [
+      "F-people-mauri-history",
+      "F-people-mauri-notary"
+    ]
+  },
+  "people-n21": {
+    "section": "people",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-culture-mauri-bequest"
+    ]
+  },
+  "people-n22": {
+    "section": "people",
+    "source": "g4-gec-albo",
+    "facts": [
+      "F-people-albo-born"
+    ]
+  },
+  "people-n23": {
+    "section": "people",
+    "source": "g4-gec-albo",
+    "facts": [
+      "F-people-albo-books",
+      "F-people-albo-mayor"
+    ]
+  },
+  "people-n24": {
+    "section": "people",
+    "source": "g4-gec-sindreu",
+    "facts": [
+      "F-people-sindreu"
+    ]
+  },
+  "people-n25": {
+    "section": "people",
+    "source": "g4-gec-cuspinera",
+    "facts": [
+      "F-people-cuspinera",
+      "F-people-cuspinera-museu"
+    ]
+  },
+  "people-n26": {
+    "section": "people",
+    "source": "g4-garric205",
+    "facts": [
+      "F-people-benzekry",
+      "F-people-benzekry-archive",
+      "F-people-benzekry-illustre"
+    ]
+  },
+  "growth-n1": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-fogs-14c"
+    ]
+  },
+  "growth-n2": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-pop-1718-1857"
+    ]
+  },
+  "growth-n3": {
+    "section": "growth",
+    "source": "g1-secreta",
+    "facts": [
+      "F-growth-village-1000"
+    ]
+  },
+  "growth-n4": {
+    "section": "growth",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-growth-literacy-1877"
+    ]
+  },
+  "growth-n5": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-pop-1900-1950"
+    ]
+  },
+  "growth-n6": {
+    "section": "growth",
+    "source": "g2-roquer2018",
+    "facts": [
+      "F-growth-pop-doubled-1900-1930"
+    ]
+  },
+  "growth-n7": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-war-8000"
+    ]
+  },
+  "growth-n8": {
+    "section": "growth",
+    "source": "g2-mauri1954",
+    "facts": [
+      "F-growth-literacy-1940"
+    ]
+  },
+  "growth-n9": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-growth-accelerated-1950s"
+    ]
+  },
+  "growth-n10": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-series-canluna"
+    ]
+  },
+  "growth-n11": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-pop-1981-8178"
+    ]
+  },
+  "growth-n12": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-valles-from-1960"
+    ]
+  },
+  "growth-n13": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-andalusia-1960s"
+    ]
+  },
+  "growth-n14": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-1975-339pct"
+    ]
+  },
+  "growth-n15": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-reasons-construction-textile"
+    ]
+  },
+  "growth-n16": {
+    "section": "growth",
+    "source": "g4-genera2023",
+    "facts": [
+      "F-industry-furniture-newcomers-thousands"
+    ]
+  },
+  "growth-n17": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-carrer-nord-fields"
+    ]
+  },
+  "growth-n18": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-carrer-nord-40pct"
+    ]
+  },
+  "growth-n19": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-secretari-name"
+    ]
+  },
+  "growth-n20": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-carrer-nord-unpaved"
+    ]
+  },
+  "growth-n21": {
+    "section": "growth",
+    "source": "g1-cawiki",
+    "facts": [
+      "F-growth-secretari-deficiencies"
+    ]
+  },
+  "growth-n22": {
+    "section": "growth",
+    "source": "g4-lginvisible2021",
+    "facts": [
+      "F-growth-segregated"
+    ]
+  },
+  "growth-n23": {
+    "section": "growth",
+    "source": "g1-cawiki",
+    "facts": [
+      "F-growth-bypass-1966"
+    ]
+  },
+  "growth-n24": {
+    "section": "growth",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-growth-highway-1970s"
+    ]
+  },
+  "growth-n25": {
+    "section": "growth",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-growth-commuters"
+    ]
+  },
+  "growth-n26": {
+    "section": "growth",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-growth-wildfire-1994"
+    ]
+  },
+  "growth-n27": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-2000-2013-30pct"
+    ]
+  },
+  "growth-n28": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-pop-2013"
+    ]
+  },
+  "growth-n29": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-second-homes-main"
+    ]
+  },
+  "growth-n30": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-high-commuting"
+    ]
+  },
+  "growth-n31": {
+    "section": "growth",
+    "source": "g4-canluna2015",
+    "facts": [
+      "F-growth-foreign-7pct"
+    ]
+  },
+  "growth-n32": {
+    "section": "growth",
+    "source": "g4-tello-congost",
+    "facts": [
+      "F-growth-tenfold"
+    ]
+  },
+  "growth-n33": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-pop-2025"
+    ]
+  },
+  "growth-n34": {
+    "section": "growth",
+    "source": "g1-gec-garriga",
+    "facts": [
+      "F-growth-urbanitzacions"
+    ]
+  }
+}
