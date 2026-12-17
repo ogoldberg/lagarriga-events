@@ -7220,12 +7220,12 @@
   {
     "id": "F-valley-caldes-cost",
     "chapter": "valley",
-    "claim": "The accounts for the public thermal baths in Caldes de Montbui showed operating losses in 2018 and 2019, including indirect costs.",
+    "claim": "The audit's table of results for the public baths shows operating losses of €18,118.11 in 2018 and €23,377.96 in 2019, the first years in which indirect costs were included, after a positive result of €11,077.77 in 2017.",
     "source": "spring-caldes-accounts",
-    "passage": "el compte de pèrdues i guanys del servei de banys públics",
+    "passage": "RESULTAT D'EXPLOTACIÓ (-)32.666,97 (-)27.007,55 (-)23.377,96 (-)18.118,11 11.077,77 (-)1.968,42 (-)7.269,41 ... el compte de pèrdues i guanys del servei de banys públics a partir de l’exercici 2018, inclou tant els costos directes del servei com d’altres costos indirectes atribuïbles al mateix.",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Independently verified. Audit for 2021, section 3.10, PDF p. 24 (printed p. 22), operating result row and following paragraph. The losses were €18,118.11 in 2018 and €23,377.96 in 2019, including indirect costs. The audit was signed on 24 February 2023 (PDF p. 35)."
+    "verifierNote": "Checked against the operator's 2021 complementary audit report, section 3.10, PDF pp. 23–24 (printed pp. 21–22), table of results 2015–2021 (columns 2021 to 2015), for the PR #35 round-1 review."
   },
   {
     "id": "F-valley-caldes-neighbours",
@@ -7870,7 +7870,7 @@
   {
     "id": "F-valley-water-public-service",
     "chapter": "valley",
-    "claim": "Under the 1879 water law the mayor could suspend well works threatening water used for a public service, on the mayor's own initiative or at the council's request, or works threatening an existing private use, on complaint from those affected.",
+    "claim": "Under the 1879 water law the mayor could suspend the works of an artesian well, shaft or gallery threatening water used for a public service, on the mayor's own initiative or at the council's request, or threatening an existing private use, on complaint from those affected.",
     "source": "water-law-1879",
     "passage": "Cuando amenazare peligro de que por consecuencia de las labores del pozo artesiano, socavón ó galería se distraigan ó mermen las aguas públicas ó privadas, destinadas á un servicio público ó á un aprovechamiento privado preexistente, con derechos legítimamente adquiridos, el Alcalde, de oficio ó excitación del Ayuntamiento en el primer caso, ó mediante denuncia de los interesados en el segundo",
     "passageLang": "es",
@@ -7890,22 +7890,22 @@
   {
     "id": "F-valley-nualart-cap",
     "chapter": "valley",
-    "claim": "In 1891 a mining engineer reported that Nualart's well could yield 2,765 litres a day without affecting the springs already declared of public utility.",
+    "claim": "In 1891 a royal order declared the water of Tomás Nualart's well in La Garriga of public utility and authorised his spa to open, provided no more than 2,765 litres were drawn in any 24 hours.",
     "source": "water-nualart-1891",
-    "passage": "el Ingeniero de Minas informó que el pozo de Nualart, señalado con la letra D en el plano que acompañaba, está á menos de 100 metros de los demás, teniendo un caudal de 151 litros por hora, y que puede practicarse una extracción diaria de dos metros 765 litros cúbicos sin afectar á ninguno de los manantiales declarados de utilidad pública",
+    "passage": "las aguas cloruradas sódicas termales que, de propiedad de D. Tomás Nualart, emergen en La Garriga del pozo señalado con la letra D en el plano del Ingeniero que figura en el expediente: autorizando la apertura al servicio público de la casa balneario, en la que podrán ser explotadas las aguas anualmente en los períodos de 10 de Mayo á 15 de Julio, y de 20 de Agosto á 20 de Octubre, siempre que, ni en estas épocas ni en el resto del año, pueda extraerse más de dos metros 765 litros cúbicos de agua cada veinticuatro horas",
     "passageLang": "es",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. PDF p. 7, royal order on the Nualart well."
+    "verifierNote": "Checked against the operative part of the royal order of 15 July 1891, Gaceta de Madrid 16 July 1891, p. 177 (PDF p. 7), for the PR #35 round-1 review. The engineer's report earlier in the order gives the same figure."
   },
   {
     "id": "F-valley-nualart-compensation",
     "chapter": "valley",
-    "claim": "The owners of the spas already declared of public utility kept the right to claim compensation if a larger draw harmed them.",
+    "claim": "The owners of the spas already declared of public utility in La Garriga kept the right to claim compensation if a draw larger than the authorised amount harmed them.",
     "source": "water-nualart-1891",
-    "passage": "reservándose á los dueños de los establecimientos ya declarados de utilidad pública en La Garriga el derecho á pedir la correspondiente indemnización de perjuicios",
+    "passage": "reservándose á los dueños de los establecimientos ya declarados de utilidad pública en La Garriga el derecho á pedir la correspondiente indemnización de perjuicios en la forma que proceda, en el caso de que resultaran perjudicados por la extracción de una cantidad mayor de agua de la que se consigna en la presente autorización.",
     "passageLang": "es",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. PDF p. 7, royal order on the Nualart well."
+    "verifierNote": "Checked against the operative part of the royal order of 15 July 1891, Gaceta de Madrid 16 July 1891, p. 177 (PDF p. 7), for the PR #35 round-1 review. The reservation is conditional on a larger draw than authorised."
   },
   {
     "id": "F-valley-wells-2021",
@@ -7956,6 +7956,16 @@
     "passageLang": "ca",
     "verified": true,
     "verifierNote": "Checked against the source text for the December 2026 rewrite. Article 1.2."
+  },
+  {
+    "id": "F-valley-trlac-canon",
+    "chapter": "valley",
+    "claim": "Article 62.1, in title VI of Catalonia's water law, creates the cànon de l'aigua as a tax with an ecological purpose.",
+    "source": "trlac-2003",
+    "passage": "Es crea el cànon de l'aigua com a ingrés específic del règim economicofinancer de l'Agència Catalana de l'Aigua, la naturalesa jurídica del qual és la d'impost amb finalitat ecològica.",
+    "passageLang": "ca",
+    "verified": true,
+    "verifierNote": "Checked for the PR #35 round-1 review against the consolidated DOGC text (source URL), Títol VI 'Règim economicofinancer', article 62.1, verbatim; the BOE consolidated Spanish text (DOGC-f-2003-90016#a62) agrees."
   },
   {
     "id": "F-valley-canon-tax",
@@ -8010,12 +8020,12 @@
   {
     "id": "F-valley-caldes-2021-result",
     "chapter": "valley",
-    "claim": "In 2021 the public baths took in €40,050.11 against costs of €40,792.01, which included €8,125.04 paid by the council.",
+    "claim": "In 2021 the public baths took in €40,050.11 and made an operating loss of €32,666.97. Adding €8,125.04 of costs borne by the council, the audit gives an adjusted loss of €40,792.01.",
     "source": "spring-caldes-accounts",
-    "passage": "Ingressos Vendes 40.050,11 24.546,75 ... (-)32.666,97 (-)27.007,55 ... Despeses asumides per l'Ajuntament (-)8.125,04 (-)8.125,04 ... (-)40.792,01 (-)35.132,59",
+    "passage": "Ingressos Vendes 40.050,11 24.546,75 ... Resultats (-)32.666,97 (-)27.007,55 ... Despeses asumides per l'Ajuntament (-)8.125,04 (-)8.125,04 ... Resultats ajustat (-)40.792,01 (-)35.132,59",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. Section 3.10, table comparing 2021 and 2020."
+    "verifierNote": "Checked against section 3.10, PDF p. 23 (printed p. 20), table comparing 2021 and 2020, for the PR #35 round-1 review. Direct costs were €54,174.08 and indirect €18,543.00 in 2021."
   },
   {
     "id": "F-valley-caldes-closed-2021",
@@ -8030,12 +8040,12 @@
   {
     "id": "F-valley-caldes-council-costs",
     "chapter": "valley",
-    "claim": "In 2020 the council paid €8,125.04 of the baths' costs, for electricity and cleaning.",
+    "claim": "The council's costs for the baths were not provided for 2021; the operator considered them not significantly different from 2020, when the council paid €8,125.04 for electricity and cleaning.",
     "source": "spring-caldes-accounts",
-    "passage": "Les despeses assumides per l'Ajuntament en l'exercici 2020 eren de 8.125,04 euros, de les quals 1.637,37 euros corresponen de despeses d'electricitat i 6.487,67 euros a despeses de neteja.",
+    "passage": "Si bé no ens ha estat facilitada aquesta dada per a l’exercici 2021, la Direcció de l’Entitat considera que no varia significativament respecte l’exercici 2020. Les despeses assumides per l’Ajuntament en l’exercici 2020 eren de 8.125,04 euros, de les quals 1.637,37 euros corresponen de despeses d’electricitat i 6.487,67 euros a despeses de neteja.",
     "passageLang": "ca",
     "verified": true,
-    "verifierNote": "Checked against the source text for the December 2026 rewrite. Section 3.10."
+    "verifierNote": "Checked against section 3.10, PDF p. 23 (printed p. 20), for the PR #35 round-1 review."
   },
   {
     "id": "F-valley-caldes-illegal-wells",
