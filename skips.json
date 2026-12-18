@@ -518,5 +518,65 @@
   "reason": "Ordinary council plenary session, not an event for the public to attend as such (council meeting).",
   "title": "Ple Ordinari",
   "at": "2026-12-17"
+ },
+ "canovelles.cat#11521|2026-12-18|21:00": {
+  "reason": "Weekend sports fixtures timetable (PDF), not a single public event with a clear title, place and time.",
+  "title": "Agenda esportiva del cap de setmana",
+  "at": "2026-12-18"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/sorteig-de-nadal-asic.html|2027-01-02": {
+  "reason": "Shop prize draw (ASIC Christmas raffle), not an event someone can go to; page could not be read and the feed gives no start time.",
+  "title": "Sorteig de nadal ASIC",
+  "at": "2026-12-18"
+ },
+ "lagarriga.cat#21563|2027-01-02|17:30": {
+  "reason": "Already on the calendar: \"Lantern-making workshop for the Kings' arrival\" at Espai Cultural Can Luna the same day.",
+  "title": "Taller de fanalets",
+  "at": "2026-12-18"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/la-torre-de-les-estrelles.html|2027-01-02|17:30": {
+  "reason": "Already on the calendar: \"The Tower of Stars: family Christmas adventure\" at Torre del Fanal the same day.",
+  "title": "La Torre de les Estrelles",
+  "at": "2026-12-18"
+ },
+ "https://lagarriga.cat/actualitat/historic-dagenda/concert-de-cap-dany-de-larts-simfonica-jove-.html|2027-01-02|18:00": {
+  "reason": "Already on the calendar: \"New Year Concert — Arts Simfònica Jove\" at Teatre de la Garriga the same day.",
+  "title": "Concert de Cap d’Any de l’Arts Simfònica Jove",
+  "at": "2026-12-18"
+ },
+ "lagarriga.cat#21582|2027-01-03|16:00": {
+  "reason": "Already on the calendar: 'Royal Camp: crafts, Kapla and face painting | Campament Reial' at Espai Cultural Can Luna, La Garriga (source Nadal_laGarriga_26-27.pdf) on the same day.",
+  "title": "Campament Reial",
+  "at": "2026-12-18"
+ },
+ "lagarriga.cat#21572|2027-01-05|17:30": {
+  "reason": "Already on the calendar: 'Three Kings' Parade | Cavalcada de Reis' at Teatre de la Garriga, El Patronat, same day (source Nadal_laGarriga_26-27.pdf).",
+  "title": "Cavalcada de Reis",
+  "at": "2026-12-18"
+ },
+ "agenda.cultura.gencat.cat#2026121400006|2027-01-09|18:00": {
+  "reason": "Already on the calendar: 'Mon Petit Cirque — family circus show' on 2027-01-09 at Centre Cívic i Cultural La Fàbrica (source ser.cat 23500-espectacle-familiar).",
+  "title": "Mon Petit Cirque",
+  "at": "2026-12-18"
+ },
+ "lagarriga.cat#21641|2027-01-21|19:00": {
+  "reason": "Same event already on the calendar: 'Talk: English conversation for adults' at Biblioteca Núria Albó, La Garriga, same day, from page 21634 (this is page 21641 with the same title and venue).",
+  "title": "Talk: Conversa en anglès per a adults",
+  "at": "2026-12-18"
+ },
+ "ser.cat#23740|2027-01-23": {
+  "reason": "Outing of the senior citizens' club (Casal de la Gent Gran) to the Sagrada Familia; the page gives no description or time, only a PDF, and it is not clearly a public event.",
+  "title": "Sortida del Casal de la Gent Gran",
+  "at": "2026-12-18"
+ },
+ "https://ser.cat/actualitat/agenda/itv-mobil-agricola.html|2027-01-28|08:30": {
+  "reason": "Mobile agricultural vehicle inspection (ITV) service by appointment only, not a public event.",
+  "title": "ITV mòbil agrícola",
+  "at": "2026-12-18"
+ },
+ "agenda.cultura.gencat.cat#2026121700003|2027-01-30|18:00": {
+  "reason": "Already on the calendar: 'Free Women — La Voz Ahogada | Dones lliures' at Teatre Auditori de Bellavista, same day, source https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/dones-lliures-teatre.html",
+  "title": "Dones lliures",
+  "at": "2026-12-18"
  }
 }
