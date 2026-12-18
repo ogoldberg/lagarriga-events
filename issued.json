@@ -2854,5 +2854,255 @@
     "issuedAt": "2026-12-17T05:18:08.683Z",
     "eventId": "v8c5iu1emvbcav1g7bt0l1hch0",
     "createdAt": "2026-12-17T05:27:21.295Z"
+  },
+  "2026-12-18-060730-bef408a0|2026-12-19-1d188cc8|7d7cd437b9be3682c9c38738dc7ad4ada8afcb015d878ac3ed767cf9704ba48e": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2026-12-19-1d188cc8",
+    "fingerprint": "7d7cd437b9be3682c9c38738dc7ad4ada8afcb015d878ac3ed767cf9704ba48e",
+    "summary": "Solidarity escudella and hot chocolate | Escudella solidària i xocolatada | Escudella solidaria y chocolatada",
+    "startTime": "2026-12-19T18:30:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/escudella-solidaria-i-xocolatada.html",
+    "issuedAt": "2026-12-18T05:15:52.140Z"
+  },
+  "2026-12-18-060730-bef408a0|2026-12-19-5746f219|0426f4f68727e3b147bdff635063c435b6c381cebb0fd12ae460fc0cd990921a": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2026-12-19-5746f219",
+    "fingerprint": "0426f4f68727e3b147bdff635063c435b6c381cebb0fd12ae460fc0cd990921a",
+    "summary": "Christmas Carol Singalong | Cantada de Nadales | Cantada de villancicos",
+    "startTime": "2026-12-19T18:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16416-cantada-de-nadales.html",
+    "issuedAt": "2026-12-18T05:15:52.142Z"
+  },
+  "2026-12-18-060730-bef408a0|2026-12-20-031b9250|2cab5711794d8f8642042affcf6ec7bd7aedf9ed3dd119811e0b18b030097963": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2026-12-20-031b9250",
+    "fingerprint": "2cab5711794d8f8642042affcf6ec7bd7aedf9ed3dd119811e0b18b030097963",
+    "summary": "Enllarçarts concert: The Gospelizers | Concert d'Enllarçarts: The Gospelizers | Concierto de Enllarçarts: The Gospelizers",
+    "startTime": "2026-12-20T18:30:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/concert-denllarcarts--the-gospelizers.html",
+    "issuedAt": "2026-12-18T05:15:52.145Z"
+  },
+  "2026-12-18-060730-bef408a0|2026-12-20-eae45b8c|6dfc241663c5c654395405a8b46a0d344ea0835f6a96e86ef7ef31a4ae93a0e7": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2026-12-20-eae45b8c",
+    "fingerprint": "6dfc241663c5c654395405a8b46a0d344ea0835f6a96e86ef7ef31a4ae93a0e7",
+    "summary": "BRUT opening | Inauguració de BRUT | Inauguración de BRUT",
+    "startTime": "2026-12-20T11:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-de-brut.html",
+    "issuedAt": "2026-12-18T05:15:52.147Z"
+  },
+  "2026-12-18-060730-bef408a0|2026-12-29-32d62bc5|93e2a08cb5782ee12b2c558ac95c30c41d1e72295756948c01735781ec0a2b9e": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2026-12-29-32d62bc5",
+    "fingerprint": "93e2a08cb5782ee12b2c558ac95c30c41d1e72295756948c01735781ec0a2b9e",
+    "summary": "\"Peace for Peace\" – Solidarity concert for human rights | «Pau per la pau» – Concert solidari pels drets humans | «Pau per la pau» – Concierto solidario por los derechos humanos",
+    "startTime": "2026-12-29T20:00:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/pau-per-la-pau--concert-solidari-pels-drets-humans.html",
+    "issuedAt": "2026-12-18T05:15:52.148Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-01-69476aa1|b42aa1dd4d32257f375b5339d5323b1aa252d6560ad9efaa00d8eb257fc61046": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-01-69476aa1",
+    "fingerprint": "b42aa1dd4d32257f375b5339d5323b1aa252d6560ad9efaa00d8eb257fc61046",
+    "summary": "New Year's Concert | Concert de Cap d'Any | Concierto de Año Nuevo",
+    "startTime": "2027-01-01T19:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16419-concert-de-cap-dany-.html",
+    "issuedAt": "2026-12-18T05:15:52.149Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-02-a938f4a7|5e816d1a8dab3a400dd8a3da6e0dbc55c3e413a92de49fdadb2d3395c20ab01f": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-02-a938f4a7",
+    "fingerprint": "5e816d1a8dab3a400dd8a3da6e0dbc55c3e413a92de49fdadb2d3395c20ab01f",
+    "summary": "Popular race \"Crematorrons 2027\" | Cursa popular \"Crematorrons 2027\" | Carrera popular \"Crematorrons 2027\"",
+    "startTime": "2027-01-02T09:30:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/cursa-popular-crematorrons-2027.html",
+    "issuedAt": "2026-12-18T05:15:52.154Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-03-819eff9b|8e00f36b693ad4c90467efda2efe22c7e998c63c12f62b933dc7ced89b6e203b": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-03-819eff9b",
+    "fingerprint": "8e00f36b693ad4c90467efda2efe22c7e998c63c12f62b933dc7ced89b6e203b",
+    "summary": "Sardana dance | Ballada de sardanes | Baile de sardanas",
+    "startTime": "2027-01-03T11:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/16420-ballada-de-sardanes-.html",
+    "issuedAt": "2026-12-18T05:15:52.156Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-03-bce8e37c|edb83f6d967062404cdea5d36cba5d839d9f7155ee6e57cfa0ed8cd7c82eb32d": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-03-bce8e37c",
+    "fingerprint": "edb83f6d967062404cdea5d36cba5d839d9f7155ee6e57cfa0ed8cd7c82eb32d",
+    "summary": "The Star Tower | La Torre de les Estrelles | La Torre de las Estrellas",
+    "startTime": "2027-01-03T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/la-torre-de-les-estrelles-.html",
+    "issuedAt": "2026-12-18T05:15:52.156Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-04-17ec49aa|7f0a8bd674da85e943576431d5cc0fed8ef68200d9cb16bdae54d5415b5be9a7": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-04-17ec49aa",
+    "fingerprint": "7f0a8bd674da85e943576431d5cc0fed8ef68200d9cb16bdae54d5415b5be9a7",
+    "summary": "Delivery of Letters to the Page of the Three Kings | Entrega de cartes al patge dels Reis de l'Orient | Entrega de cartas al paje de los Reyes de Oriente",
+    "startTime": "2027-01-04T16:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/entrega-de-cartes-al-patge-dels-reis-de-lorient.html",
+    "issuedAt": "2026-12-18T05:15:52.157Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-04-720a0848|09c7a87cae728a995775bfa4c213d050ef57fec3f3a48d03195bfa80d6169271": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-04-720a0848",
+    "fingerprint": "09c7a87cae728a995775bfa4c213d050ef57fec3f3a48d03195bfa80d6169271",
+    "summary": "Royal Camp | Campament Reial | Campamento Real",
+    "startTime": "2027-01-04T16:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21583-campament-reial.html",
+    "issuedAt": "2026-12-18T05:15:52.158Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-04-97613106|9ec7b1e8ebb6a1de90d8c96fe7afc4ac2e7b5d1e34b822502a6f73db1e7e0fad": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-04-97613106",
+    "fingerprint": "9ec7b1e8ebb6a1de90d8c96fe7afc4ac2e7b5d1e34b822502a6f73db1e7e0fad",
+    "summary": "Lantern workshop | Taller de fanalets | Taller de farolillos",
+    "startTime": "2027-01-04T11:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21566-taller-de-fanalets.html",
+    "issuedAt": "2026-12-18T05:15:52.159Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-04-a7360414|d05ff10a0bc2c76dd5b6f01989d94861810dd9e9083b760cedd8dfb0a551c3c6": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-04-a7360414",
+    "fingerprint": "d05ff10a0bc2c76dd5b6f01989d94861810dd9e9083b760cedd8dfb0a551c3c6",
+    "summary": "The Tower of the Stars | La Torre de les Estrelles | La Torre de las Estrellas",
+    "startTime": "2027-01-04T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21571-la-torre-de-les-estrelles-.html",
+    "issuedAt": "2026-12-18T05:15:52.160Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-04-c0352c35|e0da98666f8eb5099dba6d21f72d8ec95ab85af84c93a2de71e63561cd17269d": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-04-c0352c35",
+    "fingerprint": "e0da98666f8eb5099dba6d21f72d8ec95ab85af84c93a2de71e63561cd17269d",
+    "summary": "Visit of the Royal Mail Carrier | Visita del carter reial | Visita del cartero real",
+    "startTime": "2027-01-04T17:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://www.llicamunt.cat/actualitat/agenda/visita-del-carter-reial-.html",
+    "issuedAt": "2026-12-18T05:15:52.160Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-09-916050e1|3144531a9ca5058ab8d0a9128aec13a97c3cd72dec3ff13039a6a4d5ab178241": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-09-916050e1",
+    "fingerprint": "3144531a9ca5058ab8d0a9128aec13a97c3cd72dec3ff13039a6a4d5ab178241",
+    "summary": "Three Kings handball tournament | Torneig de Reis d'handbol | Torneo de Reyes de balonmano",
+    "startTime": "2027-01-09T09:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21552-torneig-de-reis-dhandbol.html",
+    "issuedAt": "2026-12-18T05:15:52.162Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-09-db0c988e|eabee2b278a1e50b6fafb18777cf7a9d1509bf30d6011967091a88a0a5b8a2d5": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-09-db0c988e",
+    "fingerprint": "eabee2b278a1e50b6fafb18777cf7a9d1509bf30d6011967091a88a0a5b8a2d5",
+    "summary": "Story hour: \"The truth about princesses\" | Hora del Conte: \"La veritat de les princeses\" | Hora del Cuento: \"La verdad de las princesas\"",
+    "startTime": "2027-01-09T12:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/hora-del-conte-la-veritat-de-les-princeses.html",
+    "issuedAt": "2026-12-18T05:15:52.163Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-10-79b45df1|0df34e33ed892406a08183b5d9a922c8562399ba23e68186fe49d70ee93864c8": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-10-79b45df1",
+    "fingerprint": "0df34e33ed892406a08183b5d9a922c8562399ba23e68186fe49d70ee93864c8",
+    "summary": "Senior Citizens' Dance | Ball de la Gent Gran | Baile de la Gente Mayor",
+    "startTime": "2027-01-10T18:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21474-ball-de-la-gent-gran.html",
+    "issuedAt": "2026-12-18T05:15:52.163Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-10-88ef610b|1525d259e9a5b42ef8c802efe3fb1717e40b83b7c66417169b8129f7347d90f5": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-10-88ef610b",
+    "fingerprint": "1525d259e9a5b42ef8c802efe3fb1717e40b83b7c66417169b8129f7347d90f5",
+    "summary": "Santa Eulàlia Camina outing | Sortida de Santa Eulàlia Camina | Salida de Santa Eulàlia Camina",
+    "startTime": "2027-01-10",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23501-sortida-de-santa-eulalia-camina.html",
+    "issuedAt": "2026-12-18T05:15:52.164Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-13-279e1651|b3c043abf47e5ebd84a260fbdb7f17efb99dd45353d63663e1031c68ed7713eb": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-13-279e1651",
+    "fingerprint": "b3c043abf47e5ebd84a260fbdb7f17efb99dd45353d63663e1031c68ed7713eb",
+    "summary": "Blood donation drive | Campanya de donació de sang | Campaña de donación de sangre",
+    "startTime": "2027-01-13T10:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21074-campanya-de-donacio-de-sang.html",
+    "issuedAt": "2026-12-18T05:15:52.165Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-13-36ec4efa|e537e080009bc3f3470012d678090a3f65de1d759c515f2e501d2ec7457405f0": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-13-36ec4efa",
+    "fingerprint": "e537e080009bc3f3470012d678090a3f65de1d759c515f2e501d2ec7457405f0",
+    "summary": "Novel Club | Club de Novel·la | Club de Novela",
+    "startTime": "2027-01-13T19:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21627-club-de-novella.html",
+    "issuedAt": "2026-12-18T05:15:52.165Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-13-640e5998|f0b22fb18b8845da6f372f5af62d61ab41dc24ea1942e71e10c8793d52900217": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-13-640e5998",
+    "fingerprint": "f0b22fb18b8845da6f372f5af62d61ab41dc24ea1942e71e10c8793d52900217",
+    "summary": "La Penya dels Llibres club meeting | Trobada del Club La Penya dels Llibres | Encuentro del Club La Penya dels Llibres",
+    "startTime": "2027-01-13T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21626-trobada-del-club-la-penya-dels-llibres.html",
+    "issuedAt": "2026-12-18T05:15:52.166Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-13-eee9fc5d|6255bdac117f6531051f0e2c4042fc0d8bb8e49ac3f8ca5051cd838a85a149aa": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-13-eee9fc5d",
+    "fingerprint": "6255bdac117f6531051f0e2c4042fc0d8bb8e49ac3f8ca5051cd838a85a149aa",
+    "summary": "Talk on the opera \"La Bohème\" | Conferència sobre l'òpera \"La Bohème\" | Conferencia sobre la ópera \"La Bohème\"",
+    "startTime": "2027-01-13T18:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/conferencia-sobre-lopera-la-boheme.html",
+    "issuedAt": "2026-12-18T05:15:52.166Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-17-c5aead94|ab4d32cb3a19081fd2a173630b36a728ae1bd35d677135016cb4bf65917a2581": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-17-c5aead94",
+    "fingerprint": "ab4d32cb3a19081fd2a173630b36a728ae1bd35d677135016cb4bf65917a2581",
+    "summary": "Canta Gran: Espardenya blanca al peu | Canta Gran: Espardenya blanca al peu | Canta Gran: Espardenya blanca al peu",
+    "startTime": "2027-01-17T18:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026112500040",
+    "issuedAt": "2026-12-18T05:15:52.168Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-01-18-9f9c1938|e4a331b350add6138f91c7d734ab344d88602f6bb2f32440832a79e6dd471b9f": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-01-18-9f9c1938",
+    "fingerprint": "e4a331b350add6138f91c7d734ab344d88602f6bb2f32440832a79e6dd471b9f",
+    "summary": "Reading the Theatre | Llegir el teatre | Leer el teatro",
+    "startTime": "2027-01-18T20:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21632-llegir-el-teatre.html",
+    "issuedAt": "2026-12-18T05:15:52.169Z"
+  },
+  "2026-12-18-060730-bef408a0|2027-02-01-e50ac794|9f32c6602c2d0f03ff5e595525c44dced7bdb962a0fb7ff8e400cc9436452e0e": {
+    "run": "2026-12-18-060730-bef408a0",
+    "id": "2027-02-01-e50ac794",
+    "fingerprint": "9f32c6602c2d0f03ff5e595525c44dced7bdb962a0fb7ff8e400cc9436452e0e",
+    "summary": "Series: Les Cançons de l'Arnella | Cicle Les Cançons de l'Arnella | Ciclo Les Cançons de l'Arnella",
+    "startTime": "2027-02-01T19:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23723-cicle-les-cancons-de-larnella.html",
+    "issuedAt": "2026-12-18T05:15:52.170Z"
   }
 }
