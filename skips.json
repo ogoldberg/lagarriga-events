@@ -578,5 +578,15 @@
   "reason": "Already on the calendar: 'Free Women — La Voz Ahogada | Dones lliures' at Teatre Auditori de Bellavista, same day, source https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/dones-lliures-teatre.html",
   "title": "Dones lliures",
   "at": "2026-12-18"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/matinal-de-nadal-bola-de-neu-gegant-.html|2026-12-20|10:00": {
+  "reason": "Already on the calendar: Christmas Morning: Giant Snowball, Plaça de l'Espolsada, Les Franqueses del Vallès, same page (matinal-de-nadal-bola-de-neu-gegant).",
+  "title": "Matinal de Nadal: Bola de neu gegant",
+  "at": "2026-12-19"
+ },
+ "https://ser.cat/actualitat/agenda/bar-del-camp-de-futbol-tancat.html|2026-12-21": {
+  "reason": "Not an event: notice that the football ground bar is closed from 21 December to 6 January.",
+  "title": "Bar del camp de futbol tancat",
+  "at": "2026-12-19"
  }
 }
