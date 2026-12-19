@@ -3163,7 +3163,9 @@
     "startTime": "2027-01-02T16:30:00",
     "town": "Cardedeu",
     "source": "https://www.cardedeu.cat/actualitat/agenda/xocolatada-solidaria.html",
-    "issuedAt": "2026-12-19T05:11:25.057Z"
+    "issuedAt": "2026-12-19T05:11:25.057Z",
+    "eventId": "03d98e52l54oq98oottfjnorto",
+    "createdAt": "2026-12-19T05:11:44.781Z"
   },
   "2026-12-19-060738-86d6b5da|2027-01-03-38e559b4|9fb96ab9a85550309909c817f74070734ca0c1c17e919015c0fffda03d7453ba": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3173,7 +3175,9 @@
     "startTime": "2027-01-03T16:00:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21565-taller-de-fanalets.html",
-    "issuedAt": "2026-12-19T05:11:25.059Z"
+    "issuedAt": "2026-12-19T05:11:25.059Z",
+    "eventId": "3f9qm544em5c5n1e01hjambrvg",
+    "createdAt": "2026-12-19T05:11:54.569Z"
   },
   "2026-12-19-060738-86d6b5da|2027-01-12-e7953317|9708d85d9e91ed9649eadfbc99b9b276e76d72da3bb556845377376a8dcf4774": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3183,7 +3187,9 @@
     "startTime": "2027-01-12T18:30:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/la-cinquena-simfonia-de-beethoven.html",
-    "issuedAt": "2026-12-19T05:11:25.061Z"
+    "issuedAt": "2026-12-19T05:11:25.061Z",
+    "eventId": "u7ukiaoptajb0raj8vsbrh6l9s",
+    "createdAt": "2026-12-19T05:12:04.487Z"
   },
   "2026-12-19-060738-86d6b5da|2027-01-22-5c5c993d|967ab93fe76e15907e3d6718ece3583f21c0fbac61f022e089293833e07bf331": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3193,7 +3199,9 @@
     "startTime": "2027-01-22T18:00:00",
     "town": "Sant Antoni de Vilamajor",
     "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/crunchy-words-when-you-are-worried.html",
-    "issuedAt": "2026-12-19T05:11:25.065Z"
+    "issuedAt": "2026-12-19T05:11:25.065Z",
+    "eventId": "f2fupn66dmke30kugvb5vibss0",
+    "createdAt": "2026-12-19T05:12:14.887Z"
   },
   "2026-12-19-060738-86d6b5da|2027-01-23-409c07d4|aed486919f31fd73a91a7fd40c5c0a4b7a10d3ae1a002183592a516ab0f0d7da": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3203,7 +3211,9 @@
     "startTime": "2027-01-23T10:00:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/formacio-per-conduir-tricicles-adaptats.html",
-    "issuedAt": "2026-12-19T05:11:25.066Z"
+    "issuedAt": "2026-12-19T05:11:25.066Z",
+    "eventId": "1gtnhk3in74utpll1lmsv82b5s",
+    "createdAt": "2026-12-19T05:12:24.761Z"
   },
   "2026-12-19-060738-86d6b5da|2027-01-26-82f1f2a0|fe0f9431461e33ea900f342f2088ad2df417f5ef7aba770fa6ca094e9cbaa4ff": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3213,7 +3223,9 @@
     "startTime": "2027-01-26T18:30:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/el-mon-arab-de-frontera-a-frontissa-catalunya-davant-el-segle-asiatic.html",
-    "issuedAt": "2026-12-19T05:11:25.066Z"
+    "issuedAt": "2026-12-19T05:11:25.066Z",
+    "eventId": "sh2albe1mai0r241v356d5h5pc",
+    "createdAt": "2026-12-19T05:12:34.776Z"
   },
   "2026-12-19-060738-86d6b5da|2027-02-02-938e0888|4063fdcb27b55602f476d9aa1f495691edeb61d1a83cad627c6d5a958019cc18": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3223,7 +3235,9 @@
     "startTime": "2027-02-02T18:30:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/tornar-a-itaca-redescobrir-lodissea-sempre.html",
-    "issuedAt": "2026-12-19T05:11:25.067Z"
+    "issuedAt": "2026-12-19T05:11:25.067Z",
+    "eventId": "8dpld2q7kfuj2e8akfougmtbeg",
+    "createdAt": "2026-12-19T05:12:45.339Z"
   },
   "2026-12-19-060738-86d6b5da|2027-02-02-ebdcd24e|404f415927d3432b0fab2a81710a817d0ca5abe3fb370698e573edbf2f8acfd0": {
     "run": "2026-12-19-060738-86d6b5da",
@@ -3233,6 +3247,8 @@
     "startTime": "2027-02-02T20:00:00",
     "town": "Santa Eulàlia de Ronçana",
     "source": "https://www.ser.cat/actualitat/agenda/23724-vine-a-cantar-amb-si-senyor.html",
-    "issuedAt": "2026-12-19T05:11:25.068Z"
+    "issuedAt": "2026-12-19T05:11:25.068Z",
+    "eventId": "lut5ofa80fno237p8fhjqq8q8o",
+    "createdAt": "2026-12-19T05:12:55.885Z"
   }
 }
