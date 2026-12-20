@@ -3250,5 +3250,75 @@
     "issuedAt": "2026-12-19T05:11:25.068Z",
     "eventId": "lut5ofa80fno237p8fhjqq8q8o",
     "createdAt": "2026-12-19T05:12:55.885Z"
+  },
+  "2026-12-20-060729-60ab3996|2026-12-20-b73030b2|aedd863ce8cfd987d4f997772988dcc44e1fbd63f1e5dee5f5dedc27f620e6de": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2026-12-20-b73030b2",
+    "fingerprint": "aedd863ce8cfd987d4f997772988dcc44e1fbd63f1e5dee5f5dedc27f620e6de",
+    "summary": "Els Pastorets in the Treble Clef | Els Pastorets en clau de Sol | Els Pastorets en clave de Sol",
+    "startTime": "2026-12-20T12:00:00",
+    "town": "Figaró-Montmany",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026121900001",
+    "issuedAt": "2026-12-20T05:10:57.876Z"
+  },
+  "2026-12-20-060729-60ab3996|2027-01-16-d684dc8e|236f966cbf97c71ce710c042bc2e61bb0a1b2ef9dd6e37e14b7316a66c621a6e": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2027-01-16-d684dc8e",
+    "fingerprint": "236f966cbf97c71ce710c042bc2e61bb0a1b2ef9dd6e37e14b7316a66c621a6e",
+    "summary": "Little Hour: \"Capsetes de conte\" storytelling | Hora menuda: \"Capsetes de conte\" | Hora menuda: \"Capsetes de conte\"",
+    "startTime": "2027-01-16T10:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/hora-menuda-capsetes-de-conte.html",
+    "issuedAt": "2026-12-20T05:10:57.883Z"
+  },
+  "2026-12-20-060729-60ab3996|2027-01-16-dbd4e398|3895151d339cf91bf39fbbed764e84e44fea324c99357d186c6dff0709556c9e": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2027-01-16-dbd4e398",
+    "fingerprint": "3895151d339cf91bf39fbbed764e84e44fea324c99357d186c6dff0709556c9e",
+    "summary": "Batecs | Batecs | Batecs",
+    "startTime": "2027-01-16T18:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/batecs.html",
+    "issuedAt": "2026-12-20T05:10:57.885Z"
+  },
+  "2026-12-20-060729-60ab3996|2027-01-16-e4691721|fb7336ec127588fd17add4ba0575eed8461e6952011ca19f009334d904f059fa": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2027-01-16-e4691721",
+    "fingerprint": "fb7336ec127588fd17add4ba0575eed8461e6952011ca19f009334d904f059fa",
+    "summary": "Escudellada | Escudellada | Escudellada",
+    "startTime": "2027-01-16T14:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23755-escudellada.html",
+    "issuedAt": "2026-12-20T05:10:57.887Z"
+  },
+  "2026-12-20-060729-60ab3996|2027-01-17-63de85c8|5fa40aad950633c1d36934e10e075c41c4f5323930c62f23958da75704c42d64": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2027-01-17-63de85c8",
+    "fingerprint": "5fa40aad950633c1d36934e10e075c41c4f5323930c62f23958da75704c42d64",
+    "summary": "Imprevisibles | Imprevisibles | Imprevisibles",
+    "startTime": "2027-01-17T17:00:00",
+    "town": "Lliçà d'Amunt",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026121400022",
+    "issuedAt": "2026-12-20T05:10:57.888Z"
+  },
+  "2026-12-20-060729-60ab3996|2027-01-17-7a7a9698|0866ec2f8af578c32c0e4e9c0b8977efb03562ae66251c5ac6a6551b3764373b": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2027-01-17-7a7a9698",
+    "fingerprint": "0866ec2f8af578c32c0e4e9c0b8977efb03562ae66251c5ac6a6551b3764373b",
+    "summary": "Sant Antoni Petit Festival | Festa de Sant Antoni Petit | Fiesta de Sant Antoni Petit",
+    "startTime": "2027-01-17T12:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21631-festa-de-sant-antoni-petit.html",
+    "issuedAt": "2026-12-20T05:10:57.890Z"
+  },
+  "2026-12-20-060729-60ab3996|2027-01-19-7e8b0e39|0c8cf2c5ccbc0132e9af8def5baefc30731efdbaa43a803aed39781bae9bb0a2": {
+    "run": "2026-12-20-060729-60ab3996",
+    "id": "2027-01-19-7e8b0e39",
+    "fingerprint": "0c8cf2c5ccbc0132e9af8def5baefc30731efdbaa43a803aed39781bae9bb0a2",
+    "summary": "Iran, Shia Islam and the struggle for control of the Middle East | Iran, l'islam xiïta i la lluita pel control del Pròxim Orient | Irán, el islam chií y la lucha por el control de Oriente Próximo",
+    "startTime": "2027-01-19T18:30:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/iran-lislam-xiita-i-la-lluita-pel-control-del-proxim-orient.html",
+    "issuedAt": "2026-12-20T05:10:57.893Z"
   }
 }
