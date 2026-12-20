@@ -3259,7 +3259,9 @@
     "startTime": "2026-12-20T12:00:00",
     "town": "Figaró-Montmany",
     "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026121900001",
-    "issuedAt": "2026-12-20T05:10:57.876Z"
+    "issuedAt": "2026-12-20T05:10:57.876Z",
+    "eventId": "i89k1kv3noqjo9sdgni85p4fv8",
+    "createdAt": "2026-12-20T05:11:18.363Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-16-d684dc8e|236f966cbf97c71ce710c042bc2e61bb0a1b2ef9dd6e37e14b7316a66c621a6e": {
     "run": "2026-12-20-060729-60ab3996",
@@ -3269,7 +3271,9 @@
     "startTime": "2027-01-16T10:30:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/hora-menuda-capsetes-de-conte.html",
-    "issuedAt": "2026-12-20T05:10:57.883Z"
+    "issuedAt": "2026-12-20T05:10:57.883Z",
+    "eventId": "vpd1p7r1s6a08o36790tgvcn4s",
+    "createdAt": "2026-12-20T05:11:30.233Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-16-dbd4e398|3895151d339cf91bf39fbbed764e84e44fea324c99357d186c6dff0709556c9e": {
     "run": "2026-12-20-060729-60ab3996",
@@ -3279,7 +3283,9 @@
     "startTime": "2027-01-16T18:00:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/batecs.html",
-    "issuedAt": "2026-12-20T05:10:57.885Z"
+    "issuedAt": "2026-12-20T05:10:57.885Z",
+    "eventId": "t0kuoanao1sf0nvre7ohoddpks",
+    "createdAt": "2026-12-20T05:11:40.538Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-16-e4691721|fb7336ec127588fd17add4ba0575eed8461e6952011ca19f009334d904f059fa": {
     "run": "2026-12-20-060729-60ab3996",
@@ -3289,7 +3295,9 @@
     "startTime": "2027-01-16T14:00:00",
     "town": "Santa Eulàlia de Ronçana",
     "source": "https://www.ser.cat/actualitat/agenda/23755-escudellada.html",
-    "issuedAt": "2026-12-20T05:10:57.887Z"
+    "issuedAt": "2026-12-20T05:10:57.887Z",
+    "eventId": "0ukc03frt52ts59af6tqsdn66g",
+    "createdAt": "2026-12-20T05:11:51.346Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-17-63de85c8|5fa40aad950633c1d36934e10e075c41c4f5323930c62f23958da75704c42d64": {
     "run": "2026-12-20-060729-60ab3996",
@@ -3299,7 +3307,9 @@
     "startTime": "2027-01-17T17:00:00",
     "town": "Lliçà d'Amunt",
     "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026121400022",
-    "issuedAt": "2026-12-20T05:10:57.888Z"
+    "issuedAt": "2026-12-20T05:10:57.888Z",
+    "eventId": "6664ii9crb6l7s3oabphrig7f4",
+    "createdAt": "2026-12-20T05:12:05.461Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-17-7a7a9698|0866ec2f8af578c32c0e4e9c0b8977efb03562ae66251c5ac6a6551b3764373b": {
     "run": "2026-12-20-060729-60ab3996",
@@ -3309,7 +3319,9 @@
     "startTime": "2027-01-17T12:30:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21631-festa-de-sant-antoni-petit.html",
-    "issuedAt": "2026-12-20T05:10:57.890Z"
+    "issuedAt": "2026-12-20T05:10:57.890Z",
+    "eventId": "brfjk6dc0hagcov0gv455pibpk",
+    "createdAt": "2026-12-20T05:12:16.590Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-19-7e8b0e39|0c8cf2c5ccbc0132e9af8def5baefc30731efdbaa43a803aed39781bae9bb0a2": {
     "run": "2026-12-20-060729-60ab3996",
@@ -3319,6 +3331,8 @@
     "startTime": "2027-01-19T18:30:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/iran-lislam-xiita-i-la-lluita-pel-control-del-proxim-orient.html",
-    "issuedAt": "2026-12-20T05:10:57.893Z"
+    "issuedAt": "2026-12-20T05:10:57.893Z",
+    "eventId": "b7cbcm938ebskb7otft6cfuu3o",
+    "createdAt": "2026-12-20T05:12:27.480Z"
   }
 }
