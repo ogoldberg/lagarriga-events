@@ -2497,7 +2497,9 @@
     "startTime": "2026-12-23T12:00:00",
     "town": "Cardedeu",
     "source": "https://www.cardedeu.cat/actualitat/agenda/concert-de-nadal-les-miniyamba-amb-tas-oriol.html",
-    "issuedAt": "2026-12-22T05:11:37.888Z"
+    "issuedAt": "2026-12-22T05:11:37.888Z",
+    "eventId": "f54k2fpm3nvecj2ncdee9uflk8",
+    "createdAt": "2026-12-22T05:11:53.949Z"
   },
   "2026-12-22-060739-969c9f90|2026-12-26-590426ab|142fb6213a858a4099bf83988ded516880ef7aeb864031ed8aeac20725283df2": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2507,7 +2509,9 @@
     "startTime": "2026-12-26T11:00:00",
     "town": "Sant Feliu de Codines",
     "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15291-cursa-del-canelo-.html",
-    "issuedAt": "2026-12-22T05:11:37.895Z"
+    "issuedAt": "2026-12-22T05:11:37.895Z",
+    "eventId": "8755oco6l1kf9rfn75kdk7usk8",
+    "createdAt": "2026-12-22T05:12:05.126Z"
   },
   "2026-12-22-060739-969c9f90|2026-12-27-cef0dea9|fe024cac65e8848ee91f4ffa6bbc3642b4eec3a659169adf5ddd23a365c160b1": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2517,7 +2521,9 @@
     "startTime": "2026-12-27T17:00:00",
     "town": "La Garriga",
     "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/quina-musical.html",
-    "issuedAt": "2026-12-22T05:11:37.903Z"
+    "issuedAt": "2026-12-22T05:11:37.903Z",
+    "eventId": "e2d08nvkb3ddkovj4uvumnde9s",
+    "createdAt": "2026-12-22T05:12:16.236Z"
   },
   "2026-12-22-060739-969c9f90|2027-01-05-f981aea0|897b951cf6660f2cce3473e854535d7b9f462d74430f907844ae3c488fbb387d": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2527,7 +2533,9 @@
     "startTime": "2027-01-05T18:00:00",
     "town": "Figaró-Montmany",
     "source": "https://www.figaro-montmany.cat/actualitat/agenda/cavalcada-del-reis-dorient-2027.html",
-    "issuedAt": "2026-12-22T05:11:37.913Z"
+    "issuedAt": "2026-12-22T05:11:37.913Z",
+    "eventId": "p022ldthlor4jkmn7k65dr3fog",
+    "createdAt": "2026-12-22T05:12:26.722Z"
   },
   "2026-12-22-060739-969c9f90|2027-01-29-b25ff9a1|d50b84af8eace6b77cd20c64704776b46b866e103102aacd04f4ed7613992a78": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2537,7 +2545,9 @@
     "startTime": "2027-01-29T11:00:00",
     "town": "Montseny",
     "source": "https://www.montseny.cat/actualitat/agenda/6370-bibliobus.html",
-    "issuedAt": "2026-12-22T05:11:37.924Z"
+    "issuedAt": "2026-12-22T05:11:37.924Z",
+    "eventId": "fk5h3lqki4povj34pqvh11rrvk",
+    "createdAt": "2026-12-22T05:12:36.768Z"
   },
   "2026-12-22-060739-969c9f90|2027-01-31-6d9ef454|8df5f0e7002a269417e25ed64a5a52036c0ad9af7bc5cc1f36fdd2259aa6fb42": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2547,7 +2557,9 @@
     "startTime": "2027-01-31T17:30:00",
     "town": "La Garriga",
     "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026122100001",
-    "issuedAt": "2026-12-22T05:11:37.927Z"
+    "issuedAt": "2026-12-22T05:11:37.927Z",
+    "eventId": "qm4cf061bdekalahutvgb7t8j8",
+    "createdAt": "2026-12-22T05:12:48.137Z"
   },
   "2026-12-22-060739-969c9f90|2027-02-05-799b3cab|e1df89501d905b5a5d8a4652d893d03d7d3d05dfc05da626c397d7811e79cd8e": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2557,7 +2569,9 @@
     "startTime": "2027-02-05T20:00:00",
     "town": "Santa Eulàlia de Ronçana",
     "source": "https://www.ser.cat/actualitat/agenda/16e-cicle-de-concerts-de-musica-classica-eulaliana.html",
-    "issuedAt": "2026-12-22T05:11:37.932Z"
+    "issuedAt": "2026-12-22T05:11:37.932Z",
+    "eventId": "8rqa4rodi2b8q4tdgm2sb0edqc",
+    "createdAt": "2026-12-22T05:12:58.903Z"
   },
   "2026-12-22-060739-969c9f90|2027-02-05-ab309658|357063508f2b707b17c8282a7e4ae9402f6d974e0c68a1bcc3f517875e8af702": {
     "run": "2026-12-22-060739-969c9f90",
@@ -2567,6 +2581,8 @@
     "startTime": "2027-02-05T20:00:00",
     "town": "Granollers",
     "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900001",
-    "issuedAt": "2026-12-22T05:11:37.935Z"
+    "issuedAt": "2026-12-22T05:11:37.935Z",
+    "eventId": "p6jo6n4etmish13jhjfo8qklg8",
+    "createdAt": "2026-12-22T05:13:09.643Z"
   }
 }
