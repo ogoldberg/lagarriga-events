@@ -588,5 +588,40 @@
   "reason": "Not an event: notice that the football ground bar is closed from 21 December to 6 January.",
   "title": "Bar del camp de futbol tancat",
   "at": "2026-12-19"
+ },
+ "https://cardedeu.cat/actualitat/agenda/activitats-cardedeu-es-nadal-26-27.html|2026-11-24|17:00": {
+  "reason": "Umbrella programme (Cardedeu és Nadal 26-27, 24 Nov to 6 Jan) whose page only links a PDF: no venue, price or concrete events in the sources; its individual activities are already on the calendar from the Cardedeu Nadal news page.",
+  "title": "ACTIVITATS: CARDEDEU ÉS NADAL 26-27",
+  "at": "2026-12-22"
+ },
+ "https://cardedeu.cat/actualitat/agenda/visita-del-nadalego-a-les-botigues-centre-poble-sec-i-estalvi.html|2026-12-21|10:00": {
+  "reason": "Same page is already on the calendar as per-session events (e.g. \"Nadalego shop visit — Poble Sec\" on 22 Dec, source cardedeu.cat visita-del-nadalego-a-les-botigues-centre-poble-sec-i-estalvi); the 21 Dec Centre session has already started and the sessions are separate events.",
+  "title": "VISITA DEL NADALEGO A LES BOTIGUES CENTRE, POBLE SEC I ESTALVI",
+  "at": "2026-12-22"
+ },
+ "https://cardedeu.cat/actualitat/agenda/quiosc-lector.html|2026-12-22|11:00": {
+  "reason": "Already on the calendar: \"Reading Kiosk | El Quiosc Lector | El Quiosco Lector\" at Tèxtil Rase – Fàbrica de Cultura, Cardedeu, same day (source cardedeu.cat news page cardedeu-es-nadal-202627).",
+  "title": "Quiosc Lector",
+  "at": "2026-12-22"
+ },
+ "https://cardedeu.cat/actualitat/agenda/sorteig-de-3-paneres.html|2026-12-24|08:00": {
+  "reason": "Prize draw tied to purchases at market stalls (ticket with purchase), a shop promotion rather than a public event to attend.",
+  "title": "SORTEIG DE  3 PANERES",
+  "at": "2026-12-22"
+ },
+ "montseny.cat#6335|2027-01-15|11:00": {
+  "reason": "Mobile library (Bibliobus) service stop, a service schedule rather than a dated public event.",
+  "title": "Bibliobús",
+  "at": "2026-12-22"
+ },
+ "agenda.cultura.gencat.cat#2026121500005|2027-01-16|18:00": {
+  "reason": "Already on the calendar: Batecs at Teatre de la Garriga, El Patronat, same day (source https://www.lagarriga.cat/actualitat/historic-dagenda/batecs.html).",
+  "title": "Batecs",
+  "at": "2026-12-22"
+ },
+ "https://ser.cat/actualitat/agenda/dia-mundial-contra-el-cancer.html|2027-02-04": {
+  "reason": "Awareness day (World Cancer Day) with no venue, time or activity on the feed or page; not an event someone can go to.",
+  "title": "Dia Mundial contra el Càncer",
+  "at": "2026-12-22"
  }
 }
