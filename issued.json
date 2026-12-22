@@ -2488,5 +2488,85 @@
     "issuedAt": "2026-12-21T05:09:45.679Z",
     "eventId": "b1f52tprkittps7vcqdsjllh80",
     "createdAt": "2026-12-21T05:10:04.010Z"
+  },
+  "2026-12-22-060739-969c9f90|2026-12-23-90347c01|a04cf0c7739aa0b19b209da507f0361a052cecef517a291cf4bca67cc49e4f0b": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2026-12-23-90347c01",
+    "fingerprint": "a04cf0c7739aa0b19b209da507f0361a052cecef517a291cf4bca67cc49e4f0b",
+    "summary": "Christmas concert: Les Miniyamba with Taïs Oriol | Concert de Nadal: Les Miniyamba amb Taïs Oriol | Concierto de Navidad: Les Miniyamba con Taïs Oriol",
+    "startTime": "2026-12-23T12:00:00",
+    "town": "Cardedeu",
+    "source": "https://www.cardedeu.cat/actualitat/agenda/concert-de-nadal-les-miniyamba-amb-tas-oriol.html",
+    "issuedAt": "2026-12-22T05:11:37.888Z"
+  },
+  "2026-12-22-060739-969c9f90|2026-12-26-590426ab|142fb6213a858a4099bf83988ded516880ef7aeb864031ed8aeac20725283df2": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2026-12-26-590426ab",
+    "fingerprint": "142fb6213a858a4099bf83988ded516880ef7aeb864031ed8aeac20725283df2",
+    "summary": "Caneló Race | Cursa del Caneló | Carrera del Caneló",
+    "startTime": "2026-12-26T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15291-cursa-del-canelo-.html",
+    "issuedAt": "2026-12-22T05:11:37.895Z"
+  },
+  "2026-12-22-060739-969c9f90|2026-12-27-cef0dea9|fe024cac65e8848ee91f4ffa6bbc3642b4eec3a659169adf5ddd23a365c160b1": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2026-12-27-cef0dea9",
+    "fingerprint": "fe024cac65e8848ee91f4ffa6bbc3642b4eec3a659169adf5ddd23a365c160b1",
+    "summary": "Musical bingo | Quina musical | Bingo musical",
+    "startTime": "2026-12-27T17:00:00",
+    "town": "La Garriga",
+    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/quina-musical.html",
+    "issuedAt": "2026-12-22T05:11:37.903Z"
+  },
+  "2026-12-22-060739-969c9f90|2027-01-05-f981aea0|897b951cf6660f2cce3473e854535d7b9f462d74430f907844ae3c488fbb387d": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2027-01-05-f981aea0",
+    "fingerprint": "897b951cf6660f2cce3473e854535d7b9f462d74430f907844ae3c488fbb387d",
+    "summary": "Three Kings' Parade 2027 | Cavalcada dels Reis d'Orient 2027 | Cabalgata de los Reyes de Oriente 2027",
+    "startTime": "2027-01-05T18:00:00",
+    "town": "Figaró-Montmany",
+    "source": "https://www.figaro-montmany.cat/actualitat/agenda/cavalcada-del-reis-dorient-2027.html",
+    "issuedAt": "2026-12-22T05:11:37.913Z"
+  },
+  "2026-12-22-060739-969c9f90|2027-01-29-b25ff9a1|d50b84af8eace6b77cd20c64704776b46b866e103102aacd04f4ed7613992a78": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2027-01-29-b25ff9a1",
+    "fingerprint": "d50b84af8eace6b77cd20c64704776b46b866e103102aacd04f4ed7613992a78",
+    "summary": "Bookmobile visit | Bibliobús | Bibliobús",
+    "startTime": "2027-01-29T11:00:00",
+    "town": "Montseny",
+    "source": "https://www.montseny.cat/actualitat/agenda/6370-bibliobus.html",
+    "issuedAt": "2026-12-22T05:11:37.924Z"
+  },
+  "2026-12-22-060739-969c9f90|2027-01-31-6d9ef454|8df5f0e7002a269417e25ed64a5a52036c0ad9af7bc5cc1f36fdd2259aa6fb42": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2027-01-31-6d9ef454",
+    "fingerprint": "8df5f0e7002a269417e25ed64a5a52036c0ad9af7bc5cc1f36fdd2259aa6fb42",
+    "summary": "Ghosts of War | Fantasmes de guerra | Fantasmas de guerra",
+    "startTime": "2027-01-31T17:30:00",
+    "town": "La Garriga",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026122100001",
+    "issuedAt": "2026-12-22T05:11:37.927Z"
+  },
+  "2026-12-22-060739-969c9f90|2027-02-05-799b3cab|e1df89501d905b5a5d8a4652d893d03d7d3d05dfc05da626c397d7811e79cd8e": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2027-02-05-799b3cab",
+    "fingerprint": "e1df89501d905b5a5d8a4652d893d03d7d3d05dfc05da626c397d7811e79cd8e",
+    "summary": "16th Eulalian Classical Music Concert Series: Basso Appassionato | 16è Cicle de concerts de Música Clàssica Eulaliana: Basso Appassionato | 16.º Ciclo de conciertos de Música Clásica Eulaliana: Basso Appassionato",
+    "startTime": "2027-02-05T20:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/16e-cicle-de-concerts-de-musica-classica-eulaliana.html",
+    "issuedAt": "2026-12-22T05:11:37.932Z"
+  },
+  "2026-12-22-060739-969c9f90|2027-02-05-ab309658|357063508f2b707b17c8282a7e4ae9402f6d974e0c68a1bcc3f517875e8af702": {
+    "run": "2026-12-22-060739-969c9f90",
+    "id": "2027-02-05-ab309658",
+    "fingerprint": "357063508f2b707b17c8282a7e4ae9402f6d974e0c68a1bcc3f517875e8af702",
+    "summary": "Rocío Molina: Calentamiento | Rocío Molina: Calentamiento | Rocío Molina: Calentamiento",
+    "startTime": "2027-02-05T20:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900001",
+    "issuedAt": "2026-12-22T05:11:37.935Z"
   }
 }
