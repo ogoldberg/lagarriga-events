@@ -353,7 +353,7 @@ test("record writes the draft publish-list sent, by its fingerprint, and refuses
     const recorded = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"))["a-first"];
     assert.equal(recorded.eventId, "created");
     assert.equal(recorded.fingerprint, draftFingerprint(sent));
-    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime, town: "L'Ametlla del Vallès" });
+    assert.deepEqual(recorded.event, { summary: sent.summary, startTime: sent.startTime, town: "L'Ametlla del Vallès", location: sent.location });
   } finally {
     await rm(path.dirname(dir), { recursive: true, force: true });
   }
@@ -1069,4 +1069,34 @@ test("same title and time in another town survives a previous run's receipt unle
     await carry(earlier,later);
     assert.deepEqual(publishList(later).map(e => e.id), ["c"]);
   } finally { await rm(root,{recursive:true,force:true}); }
+});
+
+test("publish-list and record keep the draft location through the receipt", async () => {
+  const draft = event();
+  const dir = await runDir({ x: approvedCase(draft) });
+  try {
+    const [{ fingerprint }] = publishList(dir);
+    const key = `run|x|${fingerprint}`;
+    const listed = JSON.parse(await readFile(path.join(dir, "listed.json"), "utf8"));
+    assert.equal(listed.x[fingerprint].location, draft.location);
+    assert.equal((await ledgerOf(dir))[key].location, draft.location);
+    execFileSync("node", [GATE, "record", dir, "x", "calendar-x", fingerprint]);
+    const published = JSON.parse(await readFile(path.join(dir, "published.json"), "utf8"));
+    assert.equal(published.x.event.location, draft.location);
+    const receipt = (await ledgerOf(dir))[key];
+    assert.equal(receipt.eventId, "calendar-x");
+    assert.equal(receipt.location, draft.location);
+  } finally { await rm(path.dirname(dir), { recursive: true, force: true }); }
+});
+
+test("publish-list accepts an older ledger receipt without a location", async () => {
+  const draft = event();
+  const dir = await runDir({ x: approvedCase(draft) });
+  try {
+    const at = new Date().toISOString();
+    const receipt = { run: "A", id: "x", fingerprint: "ff", summary: draft.summary, startTime: draft.startTime,
+      source: URL_, issuedAt: at, eventId: "calendar-x", createdAt: at };
+    await writeFile(path.join(dir, "issued.json"), JSON.stringify({ "A|x|ff": receipt }));
+    assert.deepEqual(publishList(dir), []);
+  } finally { await rm(path.dirname(dir), { recursive: true, force: true }); }
 });
