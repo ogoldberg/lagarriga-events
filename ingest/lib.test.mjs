@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, readUnbrowser, unbrowserPost, sameEvent, formKeyOf, occurrenceOf, pruneReceipts, addReceiptsToKnown, RECEIPT_DAYS } from "./lib.mjs";
+import { parseRss, sourceKey, normUrl, decodeEntities, checkDraft, draftFingerprint, htmlToText, addDays, createArgs, occurrenceKey, isOnCalendar, readCalendar, readRssPages, readUnbrowser, unbrowserPost, sameEvent, formKeyOf, occurrenceOf, pruneReceipts, addReceiptsToKnown, addReceiptsToCalendar, RECEIPT_DAYS } from "./lib.mjs";
 
 test("duplicate drafts compare normalized titles on the same start date", () => {
   const draft = (summary, startTime = "2026-12-12") => ({ summary, startTime });
@@ -1272,4 +1272,19 @@ test("Gencat treats an identical venue name at two addresses or in two towns as 
   const items = await readGencat(async () => JSON.stringify(rows), gencatSource, gencatWindow);
   assert.equal(items.length, 0);
   assert.equal(items.dropped.multiVenue, 2);
+});
+
+test("addReceiptsToCalendar shows the receipt location or an empty string in every index", () => {
+  const ledger = receiptLedger("2026-12-11T12:00:00Z");
+  ledger["A|x|ff"].location = "Can Muntanyola";
+  ledger["A|x|ff"].formKey = "form-x";
+  ledger["A|y|ee"].formKey = "form-y";
+  const calendar = { byDay: new Map(), bySource: new Map(), byForm: new Map() };
+  addReceiptsToCalendar(calendar, ledger);
+  for (const [key, location] of [["A|x|ff", "Can Muntanyola"], ["A|y|ee", ""]]) {
+    const receipt = ledger[key];
+    assert.equal(calendar.byDay.get(receipt.startTime.slice(0, 10))[0].location, location);
+    assert.equal(calendar.bySource.get(receipt.source)[0].location, location);
+    assert.equal(calendar.byForm.get(receipt.formKey)[0].location, location);
+  }
 });

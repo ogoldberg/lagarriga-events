@@ -197,9 +197,10 @@ export function addReceiptsToCalendar({ byDay, bySource, byForm }, ledger) {
   for (const e of Object.values(ledger)) {
     if (!isReceipt(e)) continue;
     const day = e.startTime.slice(0, 10);
-    const entry = { day, title: e.summary, location: "", source: e.source };
+    const location = typeof e.location === "string" ? e.location : "";
+    const entry = { day, title: e.summary, location, source: e.source };
     if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push({ title: e.summary, location: "", source: e.source });
+    byDay.get(day).push({ title: e.summary, location, source: e.source });
     if (!bySource.has(e.source)) bySource.set(e.source, []);
     bySource.get(e.source).push(entry);
     if (typeof e.formKey === "string" && e.formKey) {
