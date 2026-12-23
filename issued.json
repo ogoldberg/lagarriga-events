@@ -2131,7 +2131,9 @@
     "startTime": "2027-01-04T18:00:00",
     "town": "L'Ametlla del Vallès",
     "source": "https://www.ametlla.cat/actualitat/agenda/3x3-de-nadal.html",
-    "issuedAt": "2026-12-23T05:10:17.988Z"
+    "issuedAt": "2026-12-23T05:10:17.988Z",
+    "eventId": "utrvmhiolghoskpuj62c8g77rc",
+    "createdAt": "2026-12-23T05:10:34.303Z"
   },
   "2026-12-23-060738-5b079987|2027-02-06-3baf48ed|467d8a0159756a9f1b5abdb33fcb63d8a3152b3c31f4a6f59eb944352b1c504f": {
     "run": "2026-12-23-060738-5b079987",
@@ -2141,7 +2143,9 @@
     "startTime": "2027-02-06T19:00:00",
     "town": "Lliçà d'Amunt",
     "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026122100005",
-    "issuedAt": "2026-12-23T05:10:17.992Z"
+    "issuedAt": "2026-12-23T05:10:17.992Z",
+    "eventId": "l7fjmtek42j8an8ig4t89epcl4",
+    "createdAt": "2026-12-23T05:10:43.305Z"
   },
   "2026-12-23-060738-5b079987|2027-02-06-bdda6638|b753b6e4b781ae6e404c1e4dc3ef846721228ff88e8629d0bc80b00b23da546b": {
     "run": "2026-12-23-060738-5b079987",
@@ -2151,7 +2155,9 @@
     "startTime": "2027-02-06T20:00:00",
     "town": "Granollers",
     "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900002",
-    "issuedAt": "2026-12-23T05:10:17.993Z"
+    "issuedAt": "2026-12-23T05:10:17.993Z",
+    "eventId": "0ndunu3n4ebe9mva8f7is670ek",
+    "createdAt": "2026-12-23T05:10:53.098Z"
   },
   "2026-12-23-060738-5b079987|2027-02-06-cdf72158|302d4947706685fbdeb517e0076a079fc4110a58f5b538f64fe8087509b717ff": {
     "run": "2026-12-23-060738-5b079987",
@@ -2161,7 +2167,9 @@
     "startTime": "2027-02-06T10:30:00",
     "town": "Santa Eulàlia de Ronçana",
     "source": "https://www.ser.cat/actualitat/agenda/23725-hora-menuda.html",
-    "issuedAt": "2026-12-23T05:10:17.996Z"
+    "issuedAt": "2026-12-23T05:10:17.996Z",
+    "eventId": "1aoa8d29ep5hgp2qghgcq91rmc",
+    "createdAt": "2026-12-23T05:11:03.579Z"
   },
   "2026-12-23-060738-5b079987|2027-02-06-e0207d20|5faf459fedb4f9b8507ce75a20bfc2f322b059823546777370b59f0735097e48": {
     "run": "2026-12-23-060738-5b079987",
@@ -2171,6 +2179,8 @@
     "startTime": "2027-02-06",
     "town": "Santa Eulàlia de Ronçana",
     "source": "https://www.ser.cat/actualitat/agenda/23512-carnestoltes.html",
-    "issuedAt": "2026-12-23T05:10:17.998Z"
+    "issuedAt": "2026-12-23T05:10:17.998Z",
+    "eventId": "hm2803toh16hdb5t3e90jug4tk",
+    "createdAt": "2026-12-23T05:11:15.471Z"
   }
 }
