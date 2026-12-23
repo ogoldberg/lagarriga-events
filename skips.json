@@ -623,5 +623,30 @@
   "reason": "Awareness day (World Cancer Day) with no venue, time or activity on the feed or page; not an event someone can go to.",
   "title": "Dia Mundial contra el Càncer",
   "at": "2026-12-22"
+ },
+ "canovelles.cat#11535|2026-12-28|14:00": {
+  "reason": "Junta de Govern Local (municipal governing board session), an administrative meeting, not an event for the public.",
+  "title": "Junta de Govern Local",
+  "at": "2026-12-23"
+ },
+ "canovelles.cat#11533|2026-12-28|14:30": {
+  "reason": "Extraordinary council plenary session, a municipal meeting, not a public event.",
+  "title": "Sessió plenària extraordinària",
+  "at": "2026-12-23"
+ },
+ "https://cardedeu.cat/actualitat/agenda/cavalcada-dels-reis-.html|2027-01-05|16:49": {
+  "reason": "Already on the calendar: 'Three Kings' Reception and Parade | Rebuda i Cavalcada de Reis' at Estació de Cardedeu, 5 Jan (source cardedeu.cat rebuda-de-ses-majestats-els-reis-dorient-i-inici-de-la-cavalcada-dels-reis), same parade starting with the 16:49 reception at the station.",
+  "title": "CAVALCADA DELS REIS",
+  "at": "2026-12-23"
+ },
+ "https://cardedeu.cat/actualitat/agenda/cavalcada-de-reis-2027.html|2027-01-05|16:49": {
+  "reason": "Already on the calendar: Three Kings' Reception and Parade at Estacio de Cardedeu (source cardedeu.cat rebuda-de-ses-majestats-els-reis-dorient-i-inici-de-la-cavalcada-dels-reis), same 5 Jan parade arriving by the 16.49 train.",
+  "title": "Cavalcada de Reis 2027",
+  "at": "2026-12-23"
+ },
+ "agenda.cultura.gencat.cat#2026122100002|2027-02-05|20:00": {
+  "reason": "Already on the calendar: '16th Eulalian Classical Music Concert Series: Basso Appassionato' at the same library, same day (source ser.cat).",
+  "title": "Enric Bassacoma i Miquel Esquinas",
+  "at": "2026-12-23"
  }
 }
