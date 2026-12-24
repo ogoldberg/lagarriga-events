@@ -1,70 +1,4 @@
 {
-  "2026-12-15-060733-5461714e|2026-12-23-2f1632f1|59c2395ce07dfdd075427d07cb18bd86f00970f3e2b22d58885020fa2d62dc56": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-23-2f1632f1",
-    "fingerprint": "59c2395ce07dfdd075427d07cb18bd86f00970f3e2b22d58885020fa2d62dc56",
-    "summary": "Christmas camp for children and teenagers with ASD | Casal de Nadal per a infants i adolescents amb TEA | Casal de Navidad para niños y adolescentes con TEA",
-    "startTime": "2026-12-23T18:00:00",
-    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20192-casal-de-nadal-per-a-infants-i-adolescents-amb-tea.html",
-    "issuedAt": "2026-12-15T05:16:51.777Z",
-    "eventId": "mdql1gl0feueq9453r95v7ljmo",
-    "createdAt": "2026-12-15T05:23:39.682Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-23-4df1ef61|79981345fb3343cc88e67a904d37090c8d4a3eddefda86861edb2fe021cc194b": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-23-4df1ef61",
-    "fingerprint": "79981345fb3343cc88e67a904d37090c8d4a3eddefda86861edb2fe021cc194b",
-    "summary": "Reci-Jocs | Reci-Jocs | Reci-Jocs",
-    "startTime": "2026-12-23T16:00:00",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21591-reci-jocs.html",
-    "issuedAt": "2026-12-15T05:16:51.778Z",
-    "eventId": "nofb47m920d1kkeknfevhkjde4",
-    "createdAt": "2026-12-15T05:23:48.828Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-23-566205d4|54096b277b0898e2a0366cbd39085b5182f28f0af67f6351a34732122b64dfa8": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-23-566205d4",
-    "fingerprint": "54096b277b0898e2a0366cbd39085b5182f28f0af67f6351a34732122b64dfa8",
-    "summary": "Christmas drawing and painting workshop | Taller nadalenc de dibuix i pintura | Taller navideño de dibujo y pintura",
-    "startTime": "2026-12-23T18:00:00",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11496-taller-nadalenc-de-dibuix-i-pintura.html",
-    "issuedAt": "2026-12-15T05:16:51.778Z",
-    "eventId": "rrfiita24rgudgdqvlvah49ceo",
-    "createdAt": "2026-12-15T05:23:58.359Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-23-9d9248eb|39da7308ecdb7b6fe335f76d61bac1b0b08d7372df1ff930280beab28288ff56": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-23-9d9248eb",
-    "fingerprint": "39da7308ecdb7b6fe335f76d61bac1b0b08d7372df1ff930280beab28288ff56",
-    "summary": "Movie afternoon | Tarda de peli | Tarde de peli",
-    "startTime": "2026-12-23T17:30:00",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/tarda-de-peli-.html",
-    "issuedAt": "2026-12-15T05:16:51.779Z",
-    "eventId": "fc7d183vunv9951js46ltjdkqs",
-    "createdAt": "2026-12-15T05:24:06.430Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-23-ae6c5739|d4de1ecf527a00634cdca09a88a93abe838d3fa7e8756bf501d11bcfdc45c12f": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-23-ae6c5739",
-    "fingerprint": "d4de1ecf527a00634cdca09a88a93abe838d3fa7e8756bf501d11bcfdc45c12f",
-    "summary": "Children's workshop: Tió de Nadal | Taller infantil \"Tió de Nadal\" | Taller infantil \"Tió de Nadal\"",
-    "startTime": "2026-12-23T11:00:00",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-tio-de-nadal.html",
-    "issuedAt": "2026-12-15T05:16:51.779Z",
-    "eventId": "g449cqk4nvsq4bba99t0r04eb4",
-    "createdAt": "2026-12-15T05:24:14.766Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-23-f73381ef|a21d9f86c72b4767b891a7007d44d1fb85fe110f5fe8486bd16fb86b76f23f34": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-23-f73381ef",
-    "fingerprint": "a21d9f86c72b4767b891a7007d44d1fb85fe110f5fe8486bd16fb86b76f23f34",
-    "summary": "Family Sports | Esport en família | Deporte en familia",
-    "startTime": "2026-12-23T11:00:00",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11495-esport-en-familia.html",
-    "issuedAt": "2026-12-15T05:16:51.779Z",
-    "eventId": "tn727f4n6oj2up98fimprs5774",
-    "createdAt": "2026-12-15T05:24:24.043Z"
-  },
   "2026-12-15-060733-5461714e|2026-12-24-52f3b2d2|c74a957957caa226dcbdb4fee641fd6a8633aea5c46f9363b0f8a9f021d26139": {
     "run": "2026-12-15-060733-5461714e",
     "id": "2026-12-24-52f3b2d2",
@@ -130,138 +64,6 @@
     "issuedAt": "2026-12-15T05:16:51.783Z",
     "eventId": "iil0q8rmc2jebf5qchnv46pjbg",
     "createdAt": "2026-12-15T05:25:29.903Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-05-26118d2c|8f7507e5fbdb5e8fe4d6a83c3b6893859ac31ef66164851c786b4a28fadee431": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-05-26118d2c",
-    "fingerprint": "8f7507e5fbdb5e8fe4d6a83c3b6893859ac31ef66164851c786b4a28fadee431",
-    "summary": "Montseny Christmas festivities 2026 | Festes de Nadal de Montseny 2026 | Fiestas de Navidad de Montseny 2026",
-    "startTime": "2026-12-05",
-    "town": "Montseny",
-    "source": "https://www.montseny.cat/actualitat/agenda/calendari-festes-de-nadal-2026.html",
-    "issuedAt": "2026-12-16T05:14:52.176Z",
-    "eventId": "9ebp7q0jhmc45vom9c3slf18us",
-    "createdAt": "2026-12-16T05:15:20.020Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-18-bd29af0f|eedb376a40595b1bc6c37f8b22a7c8d9855e848b425ae739c715bd43d3efb3ff": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-18-bd29af0f",
-    "fingerprint": "eedb376a40595b1bc6c37f8b22a7c8d9855e848b425ae739c715bd43d3efb3ff",
-    "summary": "Opening of the new dog play area | Inauguració del nou espai d'esbarjo per a gossos | Inauguración del nuevo espacio de recreo para perros",
-    "startTime": "2026-12-18T17:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-del-nou-espai-desbarjo-per-a-gossos.html",
-    "issuedAt": "2026-12-16T05:14:52.181Z",
-    "eventId": "j2pjanesr6so4s9i79islq0r9g",
-    "createdAt": "2026-12-16T05:15:29.959Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-20-0e963507|465183311ba5d1a9907afd8c6351b67b76b23bd1854465db061d9c347f393379": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-20-0e963507",
-    "fingerprint": "465183311ba5d1a9907afd8c6351b67b76b23bd1854465db061d9c347f393379",
-    "summary": "3-Hour TT Endurance Race of Moto Club Cingles de Bertí | 3h de resistència TT del Moto Club Cingles de Bertí | 3h de resistencia TT del Moto Club Cingles de Bertí",
-    "startTime": "2026-12-20T08:00:00",
-    "town": "Sant Feliu de Codines",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/14529-3h-de-resistencia-tt-del-moto-club-cingles-de-berti.html",
-    "issuedAt": "2026-12-16T05:14:52.185Z",
-    "eventId": "33h4c75ecghmrs0ca65igjgqc8",
-    "createdAt": "2026-12-16T05:15:42.867Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-20-1dd205bb|eddd87e4229e430150f1fbc4cf301a6d3d9bf74ac625ed498ff9ca93d60af3d0": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-20-1dd205bb",
-    "fingerprint": "eddd87e4229e430150f1fbc4cf301a6d3d9bf74ac625ed498ff9ca93d60af3d0",
-    "summary": "Micropastorets | Micropastorets | Micropastorets",
-    "startTime": "2026-12-20T18:30:00",
-    "town": "Sant Feliu de Codines",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/micropastorets.html",
-    "issuedAt": "2026-12-16T05:14:52.188Z",
-    "eventId": "kbip4bj6c938ip2ur2mfejpvd4",
-    "createdAt": "2026-12-16T05:15:54.297Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-20-da114041|4dc2f8ac1dddfa182c0fb32222629f8f1d45efd123700d41bb053499fd1f4819": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-20-da114041",
-    "fingerprint": "4dc2f8ac1dddfa182c0fb32222629f8f1d45efd123700d41bb053499fd1f4819",
-    "summary": "Father Christmas at the weekly market | El Pare Noel al Mercat setmanal | Papá Noel en el mercado semanal",
-    "startTime": "2026-12-20T10:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/16410-el-pare-noel-al-mercat-setmanal.html",
-    "issuedAt": "2026-12-16T05:14:52.191Z",
-    "eventId": "djq21n2jq2dit08o9oa79klkmg",
-    "createdAt": "2026-12-16T05:16:04.019Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-20-ee480c8f|8626a32d74e9adb90d4e8491b7299b56685ba077588529f336a9f5d784a0569d": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-20-ee480c8f",
-    "fingerprint": "8626a32d74e9adb90d4e8491b7299b56685ba077588529f336a9f5d784a0569d",
-    "summary": "Christmas Fair | Fira de Nadal | Feria de Navidad",
-    "startTime": "2026-12-20T10:00:00",
-    "town": "L'Ametlla del Vallès",
-    "source": "https://www.ametlla.cat/actualitat/agenda/17281-fira-de-nadal.html",
-    "issuedAt": "2026-12-16T05:14:52.192Z",
-    "eventId": "agkjlhbskhmcv87l13h2v2mlk0",
-    "createdAt": "2026-12-16T05:16:15.200Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-21-b30e1ee7|0aaa6400872b7a397d6de64db8e91ade5ff124f25705e2f20b6976d63c63f8ea": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-21-b30e1ee7",
-    "fingerprint": "0aaa6400872b7a397d6de64db8e91ade5ff124f25705e2f20b6976d63c63f8ea",
-    "summary": "Christmas workshops | Tallers de Nadal | Talleres de Navidad",
-    "startTime": "2026-12-21T17:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/tallers-de-nadal.html",
-    "issuedAt": "2026-12-16T05:14:52.194Z",
-    "eventId": "072abp6tqognje3d3uis0gej20",
-    "createdAt": "2026-12-16T05:16:26.847Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-21-d31493df|22c4a6377d79c261894c8243e4fca84ab10d199718787e505ea9bc8dd978fdac": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-21-d31493df",
-    "fingerprint": "22c4a6377d79c261894c8243e4fca84ab10d199718787e505ea9bc8dd978fdac",
-    "summary": "Christmas dance for seniors | Ball de Nadal per a la gent gran | Baile de Navidad para personas mayores",
-    "startTime": "2026-12-21T17:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/16411-ball-de-nadal-per-a-la-gent-gran.html",
-    "issuedAt": "2026-12-16T05:14:52.196Z",
-    "eventId": "k5312iq3muc8s3llmn52k8ei7c",
-    "createdAt": "2026-12-16T05:16:38.120Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-22-d4905e59|e9e0cd5b9dfbdc37e2501b6354b372d68f9b638f71e3fc6212ba744f66d81e22": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-22-d4905e59",
-    "fingerprint": "e9e0cd5b9dfbdc37e2501b6354b372d68f9b638f71e3fc6212ba744f66d81e22",
-    "summary": "Espai Zero: Christmas snack | Espai Zero. Berenar de Nadal | Espai Zero. Merienda de Navidad",
-    "startTime": "2026-12-22T17:30:00",
-    "town": "Les Franqueses del Vallès",
-    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/espai-zero-berenar-de-nadal.html",
-    "issuedAt": "2026-12-16T05:14:52.198Z",
-    "eventId": "hjdrg62k0rqsvrvsetqd28h86s",
-    "createdAt": "2026-12-16T05:16:48.792Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-23-af47c15c|68c9ef15f877c3264e41853c99102e4ccfc8e821021c4cebf30b8f4dfef1c421": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-23-af47c15c",
-    "fingerprint": "68c9ef15f877c3264e41853c99102e4ccfc8e821021c4cebf30b8f4dfef1c421",
-    "summary": "Children's show with Lali BeGood | Espectacle infantil amb Lali BeGood | Espectáculo infantil con Lali BeGood",
-    "startTime": "2026-12-23T17:30:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/espectacle-infantil-amb-lali-begood-.html",
-    "issuedAt": "2026-12-16T05:14:52.199Z",
-    "eventId": "6h2n56mi0gl290i9iphb1dj8pk",
-    "createdAt": "2026-12-16T05:17:00.254Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-23-f8678625|4cd52112cd75d03fe24dbf7843c632fe821771763632a2a9a06848e7b3e71d3f": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-23-f8678625",
-    "fingerprint": "4cd52112cd75d03fe24dbf7843c632fe821771763632a2a9a06848e7b3e71d3f",
-    "summary": "\"Essence\" dance show | Espectacle de dansa \"Essence\" | Espectáculo de danza \"Essence\"",
-    "startTime": "2026-12-23T20:30:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/essence.html",
-    "issuedAt": "2026-12-16T05:14:52.200Z",
-    "eventId": "25vqk17ea63g4i5vuds2q9f5os",
-    "createdAt": "2026-12-16T05:17:11.031Z"
   },
   "2026-12-16-060738-0db54c4a|2026-12-25-eb3569da|66f28a84ec14f016b15df67281971984b02d1e63dab978a72c14122883ab1f69": {
     "run": "2026-12-16-060738-0db54c4a",
@@ -2182,5 +1984,27 @@
     "issuedAt": "2026-12-23T05:10:17.998Z",
     "eventId": "hm2803toh16hdb5t3e90jug4tk",
     "createdAt": "2026-12-23T05:11:15.471Z"
+  },
+  "2026-12-24-060734-57638ef9|2027-02-07-de3faa08|c04f530b898c46e1fdfc600452c85cbfec9d44999a7ec73eb0345e4455bfac1c": {
+    "run": "2026-12-24-060734-57638ef9",
+    "id": "2027-02-07-de3faa08",
+    "fingerprint": "c04f530b898c46e1fdfc600452c85cbfec9d44999a7ec73eb0345e4455bfac1c",
+    "summary": "The Gravedigger | L'enterrador | El enterrador",
+    "startTime": "2027-02-07T18:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900009",
+    "location": "Teatre Auditori de Granollers, C. de Torres i Bages, 50, 08401 Granollers",
+    "issuedAt": "2026-12-24T05:12:02.838Z"
+  },
+  "2026-12-24-060734-57638ef9|2027-02-07-df9d0e0b|41db11311eb67cb5d36b5844362cc814b138eca711ff033679a25d3334115a3f": {
+    "run": "2026-12-24-060734-57638ef9",
+    "id": "2027-02-07-df9d0e0b",
+    "fingerprint": "41db11311eb67cb5d36b5844362cc814b138eca711ff033679a25d3334115a3f",
+    "summary": "Rita Payés and Lucía Fumero: Rueda eterna | Rita Payés i Lucía Fumero: Rueda eterna | Rita Payés y Lucía Fumero: Rueda eterna",
+    "startTime": "2027-02-07T19:00:00",
+    "town": "Granollers",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900013",
+    "location": "Teatre Auditori de Granollers, C. de Torres i Bages, 50, 08401 Granollers",
+    "issuedAt": "2026-12-24T05:12:02.839Z"
   }
 }
