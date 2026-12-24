@@ -1992,9 +1992,11 @@
     "summary": "The Gravedigger | L'enterrador | El enterrador",
     "startTime": "2027-02-07T18:00:00",
     "town": "Granollers",
-    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900009",
     "location": "Teatre Auditori de Granollers, C. de Torres i Bages, 50, 08401 Granollers",
-    "issuedAt": "2026-12-24T05:12:02.838Z"
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900009",
+    "issuedAt": "2026-12-24T05:12:02.838Z",
+    "eventId": "oejr9anql5npb6peldvbldu58c",
+    "createdAt": "2026-12-24T05:12:19.837Z"
   },
   "2026-12-24-060734-57638ef9|2027-02-07-df9d0e0b|41db11311eb67cb5d36b5844362cc814b138eca711ff033679a25d3334115a3f": {
     "run": "2026-12-24-060734-57638ef9",
@@ -2003,8 +2005,10 @@
     "summary": "Rita Payés and Lucía Fumero: Rueda eterna | Rita Payés i Lucía Fumero: Rueda eterna | Rita Payés y Lucía Fumero: Rueda eterna",
     "startTime": "2027-02-07T19:00:00",
     "town": "Granollers",
-    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900013",
     "location": "Teatre Auditori de Granollers, C. de Torres i Bages, 50, 08401 Granollers",
-    "issuedAt": "2026-12-24T05:12:02.839Z"
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026120900013",
+    "issuedAt": "2026-12-24T05:12:02.839Z",
+    "eventId": "na0nbi84q9nj7v4dik8237458s",
+    "createdAt": "2026-12-24T05:12:33.335Z"
   }
 }
