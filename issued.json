@@ -1,15 +1,4 @@
 {
-  "2026-12-15-060733-5461714e|2026-12-24-52f3b2d2|c74a957957caa226dcbdb4fee641fd6a8633aea5c46f9363b0f8a9f021d26139": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-24-52f3b2d2",
-    "fingerprint": "c74a957957caa226dcbdb4fee641fd6a8633aea5c46f9363b0f8a9f021d26139",
-    "summary": "Espai Zero: Meeting Point | Espai Zero. Punt de Trobada | Espai Zero. Punto de Encuentro",
-    "startTime": "2026-12-24T11:00:00",
-    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20302-espai-zero-punt-de-trobada.html",
-    "issuedAt": "2026-12-15T05:16:51.780Z",
-    "eventId": "jpfcuur6hemgc79lf9dtou28v0",
-    "createdAt": "2026-12-15T05:24:35.766Z"
-  },
   "2026-12-15-060733-5461714e|2026-12-25-0127965d|35fd428cb1b433f267606a28d5f205a870d3995172d98422e845c6fdfbe8c088": {
     "run": "2026-12-15-060733-5461714e",
     "id": "2026-12-25-0127965d",
@@ -700,30 +689,6 @@
     "issuedAt": "2026-12-16T05:14:52.250Z",
     "eventId": "l3od8bie2lte6eoafm1055p7c8",
     "createdAt": "2026-12-16T05:27:49.306Z"
-  },
-  "2026-12-17-060729-b9ef40ce|2026-12-16-34732763|5ade5b65cae5e329c20d7371a27eb3331bef94f2433b66b7ceb8c43ab8f3e530": {
-    "run": "2026-12-17-060729-b9ef40ce",
-    "id": "2026-12-16-34732763",
-    "fingerprint": "5ade5b65cae5e329c20d7371a27eb3331bef94f2433b66b7ceb8c43ab8f3e530",
-    "summary": "Santa Llúcia Charity Fair | Fira solidària de Santa Llúcia | Feria solidaria de Santa Lucía",
-    "startTime": "2026-12-16",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/21509-fira-solidaria-de-santa-llucia.html",
-    "issuedAt": "2026-12-17T05:18:08.639Z",
-    "eventId": "bk0nus52biq51vbuf830kkhjdg",
-    "createdAt": "2026-12-17T05:18:34.422Z"
-  },
-  "2026-12-17-060729-b9ef40ce|2026-12-19-eb518a4c|854f1cddbffa9d00660c9334e348bb6251cac4459eda92f4c4d5b79efc88e788": {
-    "run": "2026-12-17-060729-b9ef40ce",
-    "id": "2026-12-19-eb518a4c",
-    "fingerprint": "854f1cddbffa9d00660c9334e348bb6251cac4459eda92f4c4d5b79efc88e788",
-    "summary": "Unveiling of the Pilarín Bayés mural | Inauguració del mural de Pilarín Bayés | Inauguración del mural de Pilarín Bayés",
-    "startTime": "2026-12-19T12:30:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-del-mural-de-pilarin-bayes.html",
-    "issuedAt": "2026-12-17T05:18:08.643Z",
-    "eventId": "t0njjfpmvtae4fjga7287df8k4",
-    "createdAt": "2026-12-17T05:18:44.846Z"
   },
   "2026-12-17-060729-b9ef40ce|2026-12-28-e0f75ff5|0874c54b61143752b3cb99e5e4406d2b1e4e4ae374f7184a3cf8180ae92f2e02": {
     "run": "2026-12-17-060729-b9ef40ce",
