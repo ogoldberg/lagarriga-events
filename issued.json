@@ -1,37 +1,4 @@
 {
-  "2026-12-15-060733-5461714e|2026-12-25-0127965d|35fd428cb1b433f267606a28d5f205a870d3995172d98422e845c6fdfbe8c088": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-25-0127965d",
-    "fingerprint": "35fd428cb1b433f267606a28d5f205a870d3995172d98422e845c6fdfbe8c088",
-    "summary": "Come and make the tió poop! | Vine a fer cagar el tió! | ¡Ven a hacer cagar al tió!",
-    "startTime": "2026-12-25T10:00:00",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15258-vine-a-fer-cagar-el-tio.html",
-    "issuedAt": "2026-12-15T05:16:51.781Z",
-    "eventId": "o24tqlv1nkfl4eq2he9ejt1fvc",
-    "createdAt": "2026-12-15T05:24:45.001Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-25-18fd221c|f680e8f2b031b6bb9e282c3aba0f61516f6e32844232c0bb0274afc846f8ad7c": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-25-18fd221c",
-    "fingerprint": "f680e8f2b031b6bb9e282c3aba0f61516f6e32844232c0bb0274afc846f8ad7c",
-    "summary": "Christmas Quinto | Quinto de Nadal | Quinto de Navidad",
-    "startTime": "2026-12-25T22:00:00",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/quinto-de-nadal-duplicat.html",
-    "issuedAt": "2026-12-15T05:16:51.781Z",
-    "eventId": "vdu4jkmqvv226vi1s4pm9l9u2c",
-    "createdAt": "2026-12-15T05:24:56.420Z"
-  },
-  "2026-12-15-060733-5461714e|2026-12-25-2e7d0f12|4216de9bf5fb21d8c8259c3e085ead21f868e4f31a75c4487f0343807a8f7a58": {
-    "run": "2026-12-15-060733-5461714e",
-    "id": "2026-12-25-2e7d0f12",
-    "fingerprint": "4216de9bf5fb21d8c8259c3e085ead21f868e4f31a75c4487f0343807a8f7a58",
-    "summary": "Els Pastorets | Els Pastorets | Els Pastorets",
-    "startTime": "2026-12-25T18:30:00",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15264-els-pastorets.html",
-    "issuedAt": "2026-12-15T05:16:51.782Z",
-    "eventId": "jem6mh343k6kicu7oij6b0frl4",
-    "createdAt": "2026-12-15T05:25:06.825Z"
-  },
   "2026-12-15-060733-5461714e|2026-12-26-2b365e75|ddc923535c1f280c1228f5d97661cd6791870f0a5b7297ba0c71cadfb4bb1b3e": {
     "run": "2026-12-15-060733-5461714e",
     "id": "2026-12-26-2b365e75",
@@ -53,30 +20,6 @@
     "issuedAt": "2026-12-15T05:16:51.783Z",
     "eventId": "iil0q8rmc2jebf5qchnv46pjbg",
     "createdAt": "2026-12-15T05:25:29.903Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-25-eb3569da|66f28a84ec14f016b15df67281971984b02d1e63dab978a72c14122883ab1f69": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-25-eb3569da",
-    "fingerprint": "66f28a84ec14f016b15df67281971984b02d1e63dab978a72c14122883ab1f69",
-    "summary": "Special Christmas Quinto | Quinto especial de Nadal | Quinto especial de Navidad",
-    "startTime": "2026-12-25T18:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/quinto-especial-de-nadal.html",
-    "issuedAt": "2026-12-16T05:14:52.202Z",
-    "eventId": "pl3t4lcdchljrkffpvl2gch99c",
-    "createdAt": "2026-12-16T05:17:20.983Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-25-f7664bde|77a1486dbf0dad3da3ee4e69b5b5d34d93096077ef6bdb06fd496dfb2f205800": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-25-f7664bde",
-    "fingerprint": "77a1486dbf0dad3da3ee4e69b5b5d34d93096077ef6bdb06fd496dfb2f205800",
-    "summary": "Pastorets | Pastorets | Pastorets",
-    "startTime": "2026-12-25",
-    "town": "Santa Eulàlia de Ronçana",
-    "source": "https://www.ser.cat/actualitat/agenda/21894-pastorets.html",
-    "issuedAt": "2026-12-16T05:14:52.205Z",
-    "eventId": "rt0losilo2kbuudk9o0pfgva2s",
-    "createdAt": "2026-12-16T05:17:31.690Z"
   },
   "2026-12-16-060738-0db54c4a|2026-12-26-23643378|592cf6e8f2b90e92f4c81b1d3f771d246f409ea9348d73923b90daa0dd2e59b7": {
     "run": "2026-12-16-060738-0db54c4a",
@@ -1301,54 +1244,6 @@
     "issuedAt": "2026-12-17T05:18:08.683Z",
     "eventId": "v8c5iu1emvbcav1g7bt0l1hch0",
     "createdAt": "2026-12-17T05:27:21.295Z"
-  },
-  "2026-12-18-060730-bef408a0|2026-12-19-1d188cc8|7d7cd437b9be3682c9c38738dc7ad4ada8afcb015d878ac3ed767cf9704ba48e": {
-    "run": "2026-12-18-060730-bef408a0",
-    "id": "2026-12-19-1d188cc8",
-    "fingerprint": "7d7cd437b9be3682c9c38738dc7ad4ada8afcb015d878ac3ed767cf9704ba48e",
-    "summary": "Solidarity escudella and hot chocolate | Escudella solidària i xocolatada | Escudella solidaria y chocolatada",
-    "startTime": "2026-12-19T18:30:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/escudella-solidaria-i-xocolatada.html",
-    "issuedAt": "2026-12-18T05:15:52.140Z",
-    "eventId": "1ub7hvmfcon15golgo8ibuso6o",
-    "createdAt": "2026-12-18T05:16:13.145Z"
-  },
-  "2026-12-18-060730-bef408a0|2026-12-19-5746f219|0426f4f68727e3b147bdff635063c435b6c381cebb0fd12ae460fc0cd990921a": {
-    "run": "2026-12-18-060730-bef408a0",
-    "id": "2026-12-19-5746f219",
-    "fingerprint": "0426f4f68727e3b147bdff635063c435b6c381cebb0fd12ae460fc0cd990921a",
-    "summary": "Christmas Carol Singalong | Cantada de Nadales | Cantada de villancicos",
-    "startTime": "2026-12-19T18:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/16416-cantada-de-nadales.html",
-    "issuedAt": "2026-12-18T05:15:52.142Z",
-    "eventId": "8mfg73td17ho4ff0akdcnto68o",
-    "createdAt": "2026-12-18T05:16:22.782Z"
-  },
-  "2026-12-18-060730-bef408a0|2026-12-20-031b9250|2cab5711794d8f8642042affcf6ec7bd7aedf9ed3dd119811e0b18b030097963": {
-    "run": "2026-12-18-060730-bef408a0",
-    "id": "2026-12-20-031b9250",
-    "fingerprint": "2cab5711794d8f8642042affcf6ec7bd7aedf9ed3dd119811e0b18b030097963",
-    "summary": "Enllarçarts concert: The Gospelizers | Concert d'Enllarçarts: The Gospelizers | Concierto de Enllarçarts: The Gospelizers",
-    "startTime": "2026-12-20T18:30:00",
-    "town": "Cardedeu",
-    "source": "https://www.cardedeu.cat/actualitat/agenda/concert-denllarcarts--the-gospelizers.html",
-    "issuedAt": "2026-12-18T05:15:52.145Z",
-    "eventId": "vm96dm71m2lpn2clbt7d1e0h8k",
-    "createdAt": "2026-12-18T05:16:33.366Z"
-  },
-  "2026-12-18-060730-bef408a0|2026-12-20-eae45b8c|6dfc241663c5c654395405a8b46a0d344ea0835f6a96e86ef7ef31a4ae93a0e7": {
-    "run": "2026-12-18-060730-bef408a0",
-    "id": "2026-12-20-eae45b8c",
-    "fingerprint": "6dfc241663c5c654395405a8b46a0d344ea0835f6a96e86ef7ef31a4ae93a0e7",
-    "summary": "BRUT opening | Inauguració de BRUT | Inauguración de BRUT",
-    "startTime": "2026-12-20T11:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/inauguracio-de-brut.html",
-    "issuedAt": "2026-12-18T05:15:52.147Z",
-    "eventId": "2cr2lhd473ofe4knbtc9rr1ntc",
-    "createdAt": "2026-12-18T05:16:42.952Z"
   },
   "2026-12-18-060730-bef408a0|2026-12-29-32d62bc5|93e2a08cb5782ee12b2c558ac95c30c41d1e72295756948c01735781ec0a2b9e": {
     "run": "2026-12-18-060730-bef408a0",
