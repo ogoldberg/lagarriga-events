@@ -1,88 +1,4 @@
 {
-  "2026-12-16-060738-0db54c4a|2026-12-27-330e62ac|91bfae9110d36513f6ac40492034e079d6145af5de129b9b6dfe7778fdd13a16": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-330e62ac",
-    "fingerprint": "91bfae9110d36513f6ac40492034e079d6145af5de129b9b6dfe7778fdd13a16",
-    "summary": "Youth Christmas: get your fill of good emotions | Nadal Jove, taca't de bones emocions | Navidad Joven, llénate de buenas emociones",
-    "startTime": "2026-12-27",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11499-nadal-jove-tacat-de-bones-emocions.html",
-    "issuedAt": "2026-12-16T05:14:52.210Z",
-    "eventId": "i9iebkec021oqh1h81sp7l32vc",
-    "createdAt": "2026-12-16T05:18:50.790Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-27-58cc8fa1|e883ee316064cb6b998a2ae2e1404918786a9460957f7ba1dc1dbb73e8f456aa": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-58cc8fa1",
-    "fingerprint": "e883ee316064cb6b998a2ae2e1404918786a9460957f7ba1dc1dbb73e8f456aa",
-    "summary": "Roller disco | Roller disco | Roller disco",
-    "startTime": "2026-12-27T18:00:00",
-    "town": "L'Ametlla del Vallès",
-    "source": "https://www.ametlla.cat/actualitat/agenda/roller-disco-.html",
-    "issuedAt": "2026-12-16T05:14:52.211Z",
-    "eventId": "tnmb1lth59na151097lcoj3f78",
-    "createdAt": "2026-12-16T05:19:02.124Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-27-9ddc1fa3|5d7174851f21ce5e582e27755ce989a3e838db0ebc6c1d3cf5770b5827a8c743": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-9ddc1fa3",
-    "fingerprint": "5d7174851f21ce5e582e27755ce989a3e838db0ebc6c1d3cf5770b5827a8c743",
-    "summary": "Musical vermouth | Vermut musical | Vermut musical",
-    "startTime": "2026-12-27T12:00:00",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11498-vermut-musical.html",
-    "issuedAt": "2026-12-16T05:14:52.212Z",
-    "eventId": "4eu04qbd6sfalqcrrraj8qg2g0",
-    "createdAt": "2026-12-16T05:19:13.095Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-27-b9d89ffa|3a92ecec68b7ddd808d2281c5b59bfb4d98ecca816257d30e6755d6bc0b5ae14": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-b9d89ffa",
-    "fingerprint": "3a92ecec68b7ddd808d2281c5b59bfb4d98ecca816257d30e6755d6bc0b5ae14",
-    "summary": "Festival Silenci: Remei de ca la fresca, Però abans d’això hi haurà set | Festival Silenci: Remei de ca la fresca, Però abans d’això hi haurà set | Festival Silenci: Remei de ca la fresca, Però abans d’això hi haurà set",
-    "startTime": "2026-12-27T20:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/festival-silenci-remei-de-ca-la-fresca-pero-abans-daixo-hi-haura-set.html",
-    "issuedAt": "2026-12-16T05:14:52.214Z",
-    "eventId": "kka0m7d7g1ej9k0ocjbp5mehas",
-    "createdAt": "2026-12-16T05:19:24.568Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-27-d185f9e8|d911bed7109876e16fdca35fef1960f1a9cc03c73587453977c8e46f402aa48b": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-d185f9e8",
-    "fingerprint": "d911bed7109876e16fdca35fef1960f1a9cc03c73587453977c8e46f402aa48b",
-    "summary": "Pastorets de Canovelles 2026 | Pastorets de Canovelles 2026 | Pastorets de Canovelles 2026",
-    "startTime": "2026-12-27T19:00:00",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/pastorets-de-canovelles-2026-.html",
-    "issuedAt": "2026-12-16T05:14:52.215Z",
-    "eventId": "0v505gkpbnd34rni5ke8jdam0k",
-    "createdAt": "2026-12-16T05:19:36.045Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-27-ddbf2a7e|f222237d1d0163fefdef84746938bd48bde04d6a9d40041c1e709b363582816d": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-ddbf2a7e",
-    "fingerprint": "f222237d1d0163fefdef84746938bd48bde04d6a9d40041c1e709b363582816d",
-    "summary": "CHV Christmas Quinto (bingo) | Quinto de Nadal del CHV | Quinto de Navidad del CHV",
-    "startTime": "2026-12-27T18:00:00",
-    "town": "Sant Antoni de Vilamajor",
-    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/quinto-de-nadal-del-chv.html",
-    "issuedAt": "2026-12-16T05:14:52.216Z",
-    "eventId": "dnrp7abnektmi2m56l301oh470",
-    "createdAt": "2026-12-16T05:19:47.660Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-27-efeef12c|269b4a9c8653354babc510eed24fd719b724c723f70d1b107de8c032399df662": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-27-efeef12c",
-    "fingerprint": "269b4a9c8653354babc510eed24fd719b724c723f70d1b107de8c032399df662",
-    "summary": "Royal Page in the Ca n'Illa neighbourhood | Patge reial al barri de Ca n'Illa | Paje real en el barrio de Ca n'Illa",
-    "startTime": "2026-12-27T17:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-ca-nilla-.html",
-    "issuedAt": "2026-12-16T05:14:52.217Z",
-    "eventId": "lfnesc44gg3qlq2qqv05bqbfi8",
-    "createdAt": "2026-12-16T05:20:00.463Z"
-  },
   "2026-12-16-060738-0db54c4a|2026-12-28-2491a02d|f2666c2fb848de4aba0a2d06a712f811aa396386e39e654599589d5fd1866262": {
     "run": "2026-12-16-060738-0db54c4a",
     "id": "2026-12-28-2491a02d",
@@ -1498,18 +1414,6 @@
     "issuedAt": "2026-12-19T05:11:25.068Z",
     "eventId": "lut5ofa80fno237p8fhjqq8q8o",
     "createdAt": "2026-12-19T05:12:55.885Z"
-  },
-  "2026-12-20-060729-60ab3996|2026-12-20-b73030b2|aedd863ce8cfd987d4f997772988dcc44e1fbd63f1e5dee5f5dedc27f620e6de": {
-    "run": "2026-12-20-060729-60ab3996",
-    "id": "2026-12-20-b73030b2",
-    "fingerprint": "aedd863ce8cfd987d4f997772988dcc44e1fbd63f1e5dee5f5dedc27f620e6de",
-    "summary": "Els Pastorets in the Treble Clef | Els Pastorets en clau de Sol | Els Pastorets en clave de Sol",
-    "startTime": "2026-12-20T12:00:00",
-    "town": "Figaró-Montmany",
-    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026121900001",
-    "issuedAt": "2026-12-20T05:10:57.876Z",
-    "eventId": "i89k1kv3noqjo9sdgni85p4fv8",
-    "createdAt": "2026-12-20T05:11:18.363Z"
   },
   "2026-12-20-060729-60ab3996|2027-01-16-d684dc8e|236f966cbf97c71ce710c042bc2e61bb0a1b2ef9dd6e37e14b7316a66c621a6e": {
     "run": "2026-12-20-060729-60ab3996",
