@@ -1,100 +1,4 @@
 {
-  "2026-12-16-060738-0db54c4a|2026-12-28-2491a02d|f2666c2fb848de4aba0a2d06a712f811aa396386e39e654599589d5fd1866262": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-2491a02d",
-    "fingerprint": "f2666c2fb848de4aba0a2d06a712f811aa396386e39e654599589d5fd1866262",
-    "summary": "Innocent, find your llufa! | Innocent, troba la teva llufa! | Inocente, ¡encuentra tu llufa!",
-    "startTime": "2026-12-28T10:30:00",
-    "town": "L'Ametlla del Vallès",
-    "source": "https://www.ametlla.cat/actualitat/agenda/innocent-troba-la-teva-llufa-.html",
-    "issuedAt": "2026-12-16T05:14:52.218Z",
-    "eventId": "d9k9bcs8cgndjgv8n01d70acl0",
-    "createdAt": "2026-12-16T05:20:11.813Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-30a309b7|b82762d0aeb823629c5579403df5fe979295cdabfb4bb0344c63f023fd229fa3": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-30a309b7",
-    "fingerprint": "b82762d0aeb823629c5579403df5fe979295cdabfb4bb0344c63f023fd229fa3",
-    "summary": "Children's workshop \"Snowman\" | Taller infantil \"Ninot de neu\" | Taller infantil \"Muñeco de nieve\"",
-    "startTime": "2026-12-28T11:00:00",
-    "town": "Sant Feliu de Codines",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-ninot-de-neu.html",
-    "issuedAt": "2026-12-16T05:14:52.218Z",
-    "eventId": "35enq7o79jv4iq2i540jgoaplo",
-    "createdAt": "2026-12-16T05:20:23.017Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-65863483|3ca6d2e4d1ce923d33a4d90cd63a35459529d5f0babb91e04b56bd4e26d0d5c2": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-65863483",
-    "fingerprint": "3ca6d2e4d1ce923d33a4d90cd63a35459529d5f0babb91e04b56bd4e26d0d5c2",
-    "summary": "Festival Silenci: \"Dusminguet i la patxanga jonda\" | Festival Silenci: \"Dusminguet i la patxanga jonda\" | Festival Silenci: \"Dusminguet i la patxanga jonda\"",
-    "startTime": "2026-12-28T19:30:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/festival-silenci-dusminguet-i-la-patxanga-jonda.html",
-    "issuedAt": "2026-12-16T05:14:52.219Z",
-    "eventId": "g9k78dmpq1g2lo0mq54rbo93ro",
-    "createdAt": "2026-12-16T05:20:34.395Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-908c4dae|cf3a45a91434846ab866c3edf15d91a1ff7f3cbafa38075d914d01a5ce91eee7": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-908c4dae",
-    "fingerprint": "cf3a45a91434846ab866c3edf15d91a1ff7f3cbafa38075d914d01a5ce91eee7",
-    "summary": "Royal Page in the Santa Rita neighbourhood | Patge reial al barri de Santa Rita | Paje real en el barrio de Santa Rita",
-    "startTime": "2026-12-28T10:30:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-santa-rita.html",
-    "issuedAt": "2026-12-16T05:14:52.220Z",
-    "eventId": "hjof39gshd9rfjrrgmsqc6qn0s",
-    "createdAt": "2026-12-16T05:20:46.804Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-a36289d0|630a03a3d0cbf39d16d4887a0d0bb74893ad82c486a5d61ffe0b80299be744a9": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-a36289d0",
-    "fingerprint": "630a03a3d0cbf39d16d4887a0d0bb74893ad82c486a5d61ffe0b80299be744a9",
-    "summary": "Christmas day camp for children and teenagers with ASD | Casal de Nadal per a infants i adolescents amb TEA | Casal de Navidad para niños y adolescentes con TEA",
-    "startTime": "2026-12-28T18:00:00",
-    "town": "Les Franqueses del Vallès",
-    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20193-casal-de-nadal-per-a-infants-i-adolescents-amb-tea.html",
-    "issuedAt": "2026-12-16T05:14:52.221Z",
-    "eventId": "qm0jf5n6ne4dumpb63654mp9bk",
-    "createdAt": "2026-12-16T05:20:59.200Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-c7ccf50e|bb3b7bae0db1485bb57f05252c7b5c8264548068a1288b060c27fb6396cc30e3": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-c7ccf50e",
-    "fingerprint": "bb3b7bae0db1485bb57f05252c7b5c8264548068a1288b060c27fb6396cc30e3",
-    "summary": "Christmas Park | Parc de Nadal | Parque de Navidad",
-    "startTime": "2026-12-28",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/16412-parc-de-nadal.html",
-    "issuedAt": "2026-12-16T05:14:52.221Z",
-    "eventId": "hugg43c3hrpr55n4dj970u57f8",
-    "createdAt": "2026-12-16T05:21:10.969Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-cd4f2212|cf81368a766bab98215fb3faeb8a9bcd609657f21180d452bca92c627e02f94f": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-cd4f2212",
-    "fingerprint": "cf81368a766bab98215fb3faeb8a9bcd609657f21180d452bca92c627e02f94f",
-    "summary": "Family workshop \"A magic lantern for Three Kings' Night!\" | Taller familiar \"Un fanalet màgic per la nit de Reis!\" | Taller familiar \"¡Un farolito mágico para la noche de Reyes!\"",
-    "startTime": "2026-12-28T17:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/16317-taller-familiar-un-fanalet-magic-per-la-nit-de-reis.html",
-    "issuedAt": "2026-12-16T05:14:52.222Z",
-    "eventId": "10etu54oq5e9dbmcea3c1v6nko",
-    "createdAt": "2026-12-16T05:21:25.694Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-28-daaa7464|d78726752c1d0b7c9f4279fb662c8b4ce35a27881adba29a1f558c1e4bd0da61": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-28-daaa7464",
-    "fingerprint": "d78726752c1d0b7c9f4279fb662c8b4ce35a27881adba29a1f558c1e4bd0da61",
-    "summary": "First aid course for young people | Curs de primers auxilis per a joves | Curso de primeros auxilios para jóvenes",
-    "startTime": "2026-12-28T09:00:00",
-    "town": "Sant Antoni de Vilamajor",
-    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/curs-de-primers-auxilis-per-a-joves.html",
-    "issuedAt": "2026-12-16T05:14:52.223Z",
-    "eventId": "nth0mbbfavr36b30la0pme57t4",
-    "createdAt": "2026-12-16T05:21:37.522Z"
-  },
   "2026-12-16-060738-0db54c4a|2026-12-29-3f97e85d|bd444fb59ce97408a70419e44ba2bae0b60f294f7a1903ed77fd7e1f6f4f31f8": {
     "run": "2026-12-16-060738-0db54c4a",
     "id": "2026-12-29-3f97e85d",
@@ -454,18 +358,6 @@
     "issuedAt": "2026-12-16T05:14:52.250Z",
     "eventId": "l3od8bie2lte6eoafm1055p7c8",
     "createdAt": "2026-12-16T05:27:49.306Z"
-  },
-  "2026-12-17-060729-b9ef40ce|2026-12-28-e0f75ff5|0874c54b61143752b3cb99e5e4406d2b1e4e4ae374f7184a3cf8180ae92f2e02": {
-    "run": "2026-12-17-060729-b9ef40ce",
-    "id": "2026-12-28-e0f75ff5",
-    "fingerprint": "0874c54b61143752b3cb99e5e4406d2b1e4e4ae374f7184a3cf8180ae92f2e02",
-    "summary": "Royal Page in the Can Noguera neighbourhood | Patge reial al barri de Can Noguera | Paje real en el barrio de Can Noguera",
-    "startTime": "2026-12-28T17:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-can-noguera.html",
-    "issuedAt": "2026-12-17T05:18:08.645Z",
-    "eventId": "2pidmc95ht1tb623qigc01mm8k",
-    "createdAt": "2026-12-17T05:18:55.390Z"
   },
   "2026-12-17-060729-b9ef40ce|2026-12-29-5a43b9d2|68bce9f56d402e6939c9b6dc4c818594a2be8c28f937ba6577f3f6a8c9a275d0": {
     "run": "2026-12-17-060729-b9ef40ce",
@@ -1680,5 +1572,115 @@
     "issuedAt": "2026-12-24T05:12:02.839Z",
     "eventId": "na0nbi84q9nj7v4dik8237458s",
     "createdAt": "2026-12-24T05:12:33.335Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-11-460b341b|da847c1fa47f92f9661a867221550133367a98126025fd175ae97e62b36fb635": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-11-460b341b",
+    "fingerprint": "da847c1fa47f92f9661a867221550133367a98126025fd175ae97e62b36fb635",
+    "summary": "\"La eternidad de lo inerte\": photography exhibition by Juan Navarro Pérez | \"La eternidad de lo inerte\": exposició de fotografies de Juan Navarro Pérez | \"La eternidad de lo inerte\": exposición de fotografías de Juan Navarro Pérez",
+    "startTime": "2027-01-11",
+    "town": "Canovelles",
+    "source": "https://www.canovelles.cat/actualitat/agenda/la-eternidad-de-lo-inerte-exposicio-de-fotografies-de-juan-navarro-perez.html",
+    "location": "Sala Arimany, c. Barcelona 8-10, 08420 Canovelles",
+    "issuedAt": "2026-12-29T05:10:07.848Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-16-2a8c68b2|3280856a81f0177690d84cd7ac795dc3be0cc70bcb9f839a91af91818482f4f5": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-16-2a8c68b2",
+    "fingerprint": "3280856a81f0177690d84cd7ac795dc3be0cc70bcb9f839a91af91818482f4f5",
+    "summary": "Local Production Week: beeswax air freshener workshop | Setmana de la Producció Local: taller d'ambientador de cera d'abella | Semana de la Producción Local: taller de ambientador de cera de abeja",
+    "startTime": "2027-01-16T11:30:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/setmana-de-la-produccio-local-taller-ambientador-de-cera-dabella.html",
+    "location": "Passeig del Primer d'Octubre, Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.854Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-16-5f505896|2ef7559aa104d907ae93aa7d391d92fa8cd24e9538d24fb679645caf2b82f290": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-16-5f505896",
+    "fingerprint": "2ef7559aa104d907ae93aa7d391d92fa8cd24e9538d24fb679645caf2b82f290",
+    "summary": "Local Production Week: build a self-watering garden | Setmana de la Producció Local: fem un hort autoregant | Semana de la Producción Local: hagamos un huerto autorregable",
+    "startTime": "2027-01-16T11:30:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/setmana-de-la-produccio-local-fem-un-hort-autoregant.html",
+    "location": "Passeig del Primer d'Octubre, Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.855Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-16-fc1c5554|fe8dadb6f1bec15d5c693632cd44c207536a4f3941d0299e67f718fc201ed2ef": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-16-fc1c5554",
+    "fingerprint": "fe8dadb6f1bec15d5c693632cd44c207536a4f3941d0299e67f718fc201ed2ef",
+    "summary": "Local Production Week: natural medicine cabinet workshop | Setmana de la Producció Local: taller de la farmaciola natural | Semana de la Producción Local: taller del botiquín natural",
+    "startTime": "2027-01-16T11:30:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/setmana-de-la-produccio-local-taller--la-farmaciola-natural.html",
+    "location": "Passeig del Primer d'Octubre, Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.858Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-16-fdfa1da3|a19f5837f778fe273fbc98af96849cfa25fb15fef70a50bbd49442ab6779cd0b": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-16-fdfa1da3",
+    "fingerprint": "a19f5837f778fe273fbc98af96849cfa25fb15fef70a50bbd49442ab6779cd0b",
+    "summary": "Local Production Week: talk and tasting of heirloom cereals and bread | Setmana de la Producció Local: xerrada-tast de varietats antigues de cereals i pa | Semana de la Producción Local: charla-cata de variedades antiguas de cereales y pan",
+    "startTime": "2027-01-16T11:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/setmana-de-la-produccio-local-xerrada-tast-de-les-varietats-antigues-de-cereals-i-pa.html",
+    "location": "Passeig del Primer d'Octubre, Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.859Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-26-af06ceb2|81b173a23edb922372c0fcc27a138b12a22542bd0b75545d7f4d2d0b23675550": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-26-af06ceb2",
+    "fingerprint": "81b173a23edb922372c0fcc27a138b12a22542bd0b75545d7f4d2d0b23675550",
+    "summary": "SIAD practical workshop: Rediscover yourself, the value of being you | Taller pràctic SIAD: Redescobreix-te, el valor de ser tu | Taller práctico SIAD: Redescúbrete, el valor de ser tú",
+    "startTime": "2027-01-26T10:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/taller-practic-siad-redescobreix-te-el-valor-de-ser-tu-.html",
+    "location": "Espai Can Prat, Carrer Verge de Montserrat 21, 08520 Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.861Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-01-28-155ff198|8a0e3c7b420230264fb3d610e7c3f365d697253c794c2346b7a423b9daed037c": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-01-28-155ff198",
+    "fingerprint": "8a0e3c7b420230264fb3d610e7c3f365d697253c794c2346b7a423b9daed037c",
+    "summary": "15th blood donation campaign | 15a Campanya de donació de sang | 15.ª Campaña de donación de sangre",
+    "startTime": "2027-01-28T09:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/15a-campanya-de-donacio-de-sang.html",
+    "location": "Escola Colors, Carrer de Valldoriolf 2, 08521 Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.862Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-02-02-04f74a80|1560781605f3db2bede02bc6546a6f22d740f6abe7618b861918d6623303a72f": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-02-02-04f74a80",
+    "fingerprint": "1560781605f3db2bede02bc6546a6f22d740f6abe7618b861918d6623303a72f",
+    "summary": "Science February: Talk on the Hypatia Mars Research Station mission | Febrer Científic: Conferència sobre la missió Hypatia a la Mars Research Station | Febrero Científico: Conferencia sobre la misión Hypatia en la Mars Research Station",
+    "startTime": "2027-02-02T10:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20411-febrer-cientific-conferencia-lofici-dinvestigar-recerca-en-accio-hypatia-treballant-en-la-mars-research-station-un-viatge-a-mart.html",
+    "location": "Biblioteca Municipal de Bellavista, Maria Elena Maseras 1, 08520 Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.862Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-02-07-16023d1c|78ff578429f1c0430c582443006cf277239b8114e45f08c78fa2192cd81a5890": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-02-07-16023d1c",
+    "fingerprint": "78ff578429f1c0430c582443006cf277239b8114e45f08c78fa2192cd81a5890",
+    "summary": "Ball de la Roda with Les Gitanes | Ball de la Roda amb Les Gitanes | Ball de la Roda con Les Gitanes",
+    "startTime": "2027-02-07T17:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23513-ball-de-la-roda-amb-les-gitanes.html",
+    "location": "Centre Cívic i Cultural La Fàbrica, Camí del Gual 40, 08187 Santa Eulàlia de Ronçana",
+    "issuedAt": "2026-12-29T05:10:07.863Z"
+  },
+  "2026-12-29-060737-810f3a02|2027-02-10-42f148f3|fa81ccce4012fa714f772d09742e5368cecb97842fcfc05fd931e93da8090381": {
+    "run": "2026-12-29-060737-810f3a02",
+    "id": "2027-02-10-42f148f3",
+    "fingerprint": "fa81ccce4012fa714f772d09742e5368cecb97842fcfc05fd931e93da8090381",
+    "summary": "Science February: talk \"AI for perplexed students\" | Febrer Científic: conferència \"IA per a estudiants perplexos\" | Febrero Científico: conferencia \"IA para estudiantes perplejos\"",
+    "startTime": "2027-02-10T10:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/febrer-cientific-conferencia-ia-per-a-estudiants-perplexos.html",
+    "location": "Biblioteca Municipal de Bellavista, Maria Elena Maseras 1, 08520 Les Franqueses del Vallès",
+    "issuedAt": "2026-12-29T05:10:07.864Z"
   }
 }
