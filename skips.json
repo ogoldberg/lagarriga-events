@@ -648,5 +648,55 @@
   "reason": "Already on the calendar: '16th Eulalian Classical Music Concert Series: Basso Appassionato' at the same library, same day (source ser.cat).",
   "title": "Enric Bassacoma i Miquel Esquinas",
   "at": "2026-12-23"
+ },
+ "https://cardedeu.cat/actualitat/agenda/fabrica-de-somnis.html|2027-01-02|16:00": {
+  "reason": "Already on the calendar: the Dream Factory 16:00 session on 2027-01-02 at Textil Rase, Cardedeu (source teatreauditoricardedeu.cat), plus the charity hot chocolate.",
+  "title": "Fàbrica de Somnis",
+  "at": "2026-12-29"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/escena-gran-obra-de-teatre-esperant-godot.html|2027-01-09|18:00": {
+  "reason": "Already on the calendar: Waiting for Godot | Esperant Godot at Teatre Auditori de Bellavista on 2027-01-09 (source escenagran.cat).",
+  "title": "Escena Gran - obra de teatre 'Esperant Godot'",
+  "at": "2026-12-29"
+ },
+ "lesfranqueses.cat#20401|2027-01-09|20:30": {
+  "reason": "Village council (Consell del Poble) meeting, not a public event to attend.",
+  "title": "Consell del Poble de Llerona",
+  "at": "2026-12-29"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/34e-cros-escolar-31e-cros-popular-les-franqueses-del-valles-2027.html|2027-01-16|10:00": {
+  "reason": "Already on the calendar: '34th School and 31st Popular Cross-Country Races' at Zona Esportiva Municipal de Ciclisme, same day, source https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/34e-cros-escolar-31e-cros-popular-les-franquese-del-valles-2027.html",
+  "title": "34è Cros Escolar 31è Cros Popular les Franqueses del Vallès 2027",
+  "at": "2026-12-29"
+ },
+ "https://lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/escena-gran-obra-de-teatre-fitzroy.html|2027-01-16|18:00": {
+  "reason": "Already on the calendar as 'Fitzroy' at Teatre Auditori de Bellavista (source https://www.escenagran.cat/ca/programacio/c/30690-fitzroy.html), same day 18:00.",
+  "title": "Escena Gran - obra de teatre 'Fitzroy'",
+  "at": "2026-12-29"
+ },
+ "lesfranqueses.cat#20394|2027-01-17|09:30": {
+  "reason": "Already on the calendar: Ganxet Bean Festival | Festa de la Mongeta del Ganxet (same day, Antigues Escoles de Llerona, source lesfranqueses.cat news page).",
+  "title": "Festa de la Mongeta del Ganxet",
+  "at": "2026-12-29"
+ },
+ "agenda.cultura.gencat.cat#2026122800004|2027-01-22|17:00": {
+  "reason": "Same event as the calendar entry Circus: El petit circ by Cia. Fadunito (same company Fadunito, same venue Tèxtil Rase, same day, source cardedeu.cat), listed under another title.",
+  "title": "La Gran Família",
+  "at": "2026-12-29"
+ },
+ "lesfranqueses.cat#20404|2027-01-25|19:00": {
+  "reason": "Village council meeting (Consell del Poble), not a public event to attend.",
+  "title": "Consell del Poble de Corró d'Amunt",
+  "at": "2026-12-29"
+ },
+ "lesfranqueses.cat#20406|2027-01-28|19:00": {
+  "reason": "Municipal council plenary session, not a public event to attend as an activity.",
+  "title": "Ple municipal",
+  "at": "2026-12-29"
+ },
+ "ser.cat#23514|2027-02-10": {
+  "reason": "Only a calendar date marker (Ash Wednesday) with no venue, time or described activity; not an event someone can go to.",
+  "title": "Dimecres de Cendra",
+  "at": "2026-12-29"
  }
 }
