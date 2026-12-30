@@ -698,5 +698,10 @@
   "reason": "Only a calendar date marker (Ash Wednesday) with no venue, time or described activity; not an event someone can go to.",
   "title": "Dimecres de Cendra",
   "at": "2026-12-29"
+ },
+ "santfeliudecodines.cat#15306|2027-01-06|17:00": {
+  "reason": "Radio game broadcast on 107.2 FM / website, no venue to attend; reviewer rejected it as not an attendable event.",
+  "title": "Quinto radiofònic",
+  "at": "2026-12-30"
  }
 }
