@@ -1,40 +1,4 @@
 {
-  "2026-12-16-060738-0db54c4a|2026-12-29-3f97e85d|bd444fb59ce97408a70419e44ba2bae0b60f294f7a1903ed77fd7e1f6f4f31f8": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-29-3f97e85d",
-    "fingerprint": "bd444fb59ce97408a70419e44ba2bae0b60f294f7a1903ed77fd7e1f6f4f31f8",
-    "summary": "Family workshop: A magic lantern for Three Kings' Night! | Taller familiar \"Un fanalet màgic per la nit de Reis!\" | Taller familiar: ¡Un farolillo mágico para la noche de Reyes!",
-    "startTime": "2026-12-29T17:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/taller-familiar-un-fanalet-magic-per-la-nit-de-reis-.html",
-    "issuedAt": "2026-12-16T05:14:52.224Z",
-    "eventId": "p81i3lvs1cvphmcp5isn6ou24s",
-    "createdAt": "2026-12-16T05:21:50.886Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-29-62381636|f2c186fdefdb341b5c5ea7491f7eb48bab4d78b6f773791b329448c0db1d0d51": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-29-62381636",
-    "fingerprint": "f2c186fdefdb341b5c5ea7491f7eb48bab4d78b6f773791b329448c0db1d0d51",
-    "summary": "Christmas Day Camp for Children and Teenagers with ASD | Casal de Nadal per a infants i adolescents amb TEA | Casal de Navidad para niños y adolescentes con TEA",
-    "startTime": "2026-12-29T18:00:00",
-    "town": "Les Franqueses del Vallès",
-    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20194-casal-de-nadal-per-a-infants-i-adolescents-amb-tea.html",
-    "issuedAt": "2026-12-16T05:14:52.225Z",
-    "eventId": "o9k6cr754mvbbl1ugljqh5jrlk",
-    "createdAt": "2026-12-16T05:22:02.465Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-29-b9b4cb35|0044223c7698ba81d6057f36cdf3c8db51737b4e2d2f4263ff66301c71cec364": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-29-b9b4cb35",
-    "fingerprint": "0044223c7698ba81d6057f36cdf3c8db51737b4e2d2f4263ff66301c71cec364",
-    "summary": "Children's workshop \"Snowball\" | Taller infantil \"Bola de neu\" | Taller infantil \"Bola de nieve\"",
-    "startTime": "2026-12-29T11:00:00",
-    "town": "Sant Feliu de Codines",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/taller-infantil-bola-de-neu.html",
-    "issuedAt": "2026-12-16T05:14:52.226Z",
-    "eventId": "lnl6munc5ug2vfe5fvmminu754",
-    "createdAt": "2026-12-16T05:22:13.843Z"
-  },
   "2026-12-16-060738-0db54c4a|2026-12-30-85988764|135777826a79290f82b2f11374cc4796f135066b27e682daf3e45ca5e219c0af": {
     "run": "2026-12-16-060738-0db54c4a",
     "id": "2026-12-30-85988764",
@@ -358,42 +322,6 @@
     "issuedAt": "2026-12-16T05:14:52.250Z",
     "eventId": "l3od8bie2lte6eoafm1055p7c8",
     "createdAt": "2026-12-16T05:27:49.306Z"
-  },
-  "2026-12-17-060729-b9ef40ce|2026-12-29-5a43b9d2|68bce9f56d402e6939c9b6dc4c818594a2be8c28f937ba6577f3f6a8c9a275d0": {
-    "run": "2026-12-17-060729-b9ef40ce",
-    "id": "2026-12-29-5a43b9d2",
-    "fingerprint": "68bce9f56d402e6939c9b6dc4c818594a2be8c28f937ba6577f3f6a8c9a275d0",
-    "summary": "Royal Page in the Barri de Dalt neighbourhood | Patge reial al barri de Dalt | Paje real en el barrio de Dalt",
-    "startTime": "2026-12-29T17:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-dalt.html",
-    "issuedAt": "2026-12-17T05:18:08.646Z",
-    "eventId": "2k6rs57puv9ifqm3gr81llq9l4",
-    "createdAt": "2026-12-17T05:19:04.132Z"
-  },
-  "2026-12-17-060729-b9ef40ce|2026-12-29-6d8bd641|499d5c012483ecd39f085afb6730bcc96212f00081c47de1b7e089161d739320": {
-    "run": "2026-12-17-060729-b9ef40ce",
-    "id": "2026-12-29-6d8bd641",
-    "fingerprint": "499d5c012483ecd39f085afb6730bcc96212f00081c47de1b7e089161d739320",
-    "summary": "Royal Page in the Montserrat neighbourhood | Patge reial al barri de Montserrat | Paje real en el barrio de Montserrat",
-    "startTime": "2026-12-29T10:30:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/patge-reial-al-barri-de-montserrat.html",
-    "issuedAt": "2026-12-17T05:18:08.647Z",
-    "eventId": "mlfk9e146sq0fg8o5so3mo5gqk",
-    "createdAt": "2026-12-17T05:19:13.122Z"
-  },
-  "2026-12-17-060729-b9ef40ce|2026-12-29-a00d67e2|fdccd1f32aa94dc8f797c730b3313d5eb4f8d23002f55ff37d10aa3eb94f2077": {
-    "run": "2026-12-17-060729-b9ef40ce",
-    "id": "2026-12-29-a00d67e2",
-    "fingerprint": "fdccd1f32aa94dc8f797c730b3313d5eb4f8d23002f55ff37d10aa3eb94f2077",
-    "summary": "Christmas Park | Parc de Nadal | Parque de Navidad",
-    "startTime": "2026-12-29",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11500-parc-de-nadal.html",
-    "issuedAt": "2026-12-17T05:18:08.648Z",
-    "eventId": "mgu724apshupr93i0pkbj0hsjk",
-    "createdAt": "2026-12-17T05:19:23.708Z"
   },
   "2026-12-17-060729-b9ef40ce|2027-01-08-dc1f0fa1|ee4aec912bb52ab0e47345f6707a210bed62414f58bbd45007b1a95feb0d9150": {
     "run": "2026-12-17-060729-b9ef40ce",
@@ -959,18 +887,6 @@
     "eventId": "v8c5iu1emvbcav1g7bt0l1hch0",
     "createdAt": "2026-12-17T05:27:21.295Z"
   },
-  "2026-12-18-060730-bef408a0|2026-12-29-32d62bc5|93e2a08cb5782ee12b2c558ac95c30c41d1e72295756948c01735781ec0a2b9e": {
-    "run": "2026-12-18-060730-bef408a0",
-    "id": "2026-12-29-32d62bc5",
-    "fingerprint": "93e2a08cb5782ee12b2c558ac95c30c41d1e72295756948c01735781ec0a2b9e",
-    "summary": "\"Peace for Peace\" – Solidarity concert for human rights | «Pau per la pau» – Concert solidari pels drets humans | «Pau per la pau» – Concierto solidario por los derechos humanos",
-    "startTime": "2026-12-29T20:00:00",
-    "town": "Sant Antoni de Vilamajor",
-    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/pau-per-la-pau--concert-solidari-pels-drets-humans.html",
-    "issuedAt": "2026-12-18T05:15:52.148Z",
-    "eventId": "h1o9pj5hphs0qqnro34dfdp9hk",
-    "createdAt": "2026-12-18T05:16:58.075Z"
-  },
   "2026-12-18-060730-bef408a0|2027-01-01-69476aa1|b42aa1dd4d32257f375b5339d5323b1aa252d6560ad9efaa00d8eb257fc61046": {
     "run": "2026-12-18-060730-bef408a0",
     "id": "2027-01-01-69476aa1",
@@ -1391,42 +1307,6 @@
     "eventId": "b1f52tprkittps7vcqdsjllh80",
     "createdAt": "2026-12-21T05:10:04.010Z"
   },
-  "2026-12-22-060739-969c9f90|2026-12-23-90347c01|a04cf0c7739aa0b19b209da507f0361a052cecef517a291cf4bca67cc49e4f0b": {
-    "run": "2026-12-22-060739-969c9f90",
-    "id": "2026-12-23-90347c01",
-    "fingerprint": "a04cf0c7739aa0b19b209da507f0361a052cecef517a291cf4bca67cc49e4f0b",
-    "summary": "Christmas concert: Les Miniyamba with Taïs Oriol | Concert de Nadal: Les Miniyamba amb Taïs Oriol | Concierto de Navidad: Les Miniyamba con Taïs Oriol",
-    "startTime": "2026-12-23T12:00:00",
-    "town": "Cardedeu",
-    "source": "https://www.cardedeu.cat/actualitat/agenda/concert-de-nadal-les-miniyamba-amb-tas-oriol.html",
-    "issuedAt": "2026-12-22T05:11:37.888Z",
-    "eventId": "f54k2fpm3nvecj2ncdee9uflk8",
-    "createdAt": "2026-12-22T05:11:53.949Z"
-  },
-  "2026-12-22-060739-969c9f90|2026-12-26-590426ab|142fb6213a858a4099bf83988ded516880ef7aeb864031ed8aeac20725283df2": {
-    "run": "2026-12-22-060739-969c9f90",
-    "id": "2026-12-26-590426ab",
-    "fingerprint": "142fb6213a858a4099bf83988ded516880ef7aeb864031ed8aeac20725283df2",
-    "summary": "Caneló Race | Cursa del Caneló | Carrera del Caneló",
-    "startTime": "2026-12-26T11:00:00",
-    "town": "Sant Feliu de Codines",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15291-cursa-del-canelo-.html",
-    "issuedAt": "2026-12-22T05:11:37.895Z",
-    "eventId": "8755oco6l1kf9rfn75kdk7usk8",
-    "createdAt": "2026-12-22T05:12:05.126Z"
-  },
-  "2026-12-22-060739-969c9f90|2026-12-27-cef0dea9|fe024cac65e8848ee91f4ffa6bbc3642b4eec3a659169adf5ddd23a365c160b1": {
-    "run": "2026-12-22-060739-969c9f90",
-    "id": "2026-12-27-cef0dea9",
-    "fingerprint": "fe024cac65e8848ee91f4ffa6bbc3642b4eec3a659169adf5ddd23a365c160b1",
-    "summary": "Musical bingo | Quina musical | Bingo musical",
-    "startTime": "2026-12-27T17:00:00",
-    "town": "La Garriga",
-    "source": "https://www.lagarriga.cat/actualitat/historic-dagenda/quina-musical.html",
-    "issuedAt": "2026-12-22T05:11:37.903Z",
-    "eventId": "e2d08nvkb3ddkovj4uvumnde9s",
-    "createdAt": "2026-12-22T05:12:16.236Z"
-  },
   "2026-12-22-060739-969c9f90|2027-01-05-f981aea0|897b951cf6660f2cce3473e854535d7b9f462d74430f907844ae3c488fbb387d": {
     "run": "2026-12-22-060739-969c9f90",
     "id": "2027-01-05-f981aea0",
@@ -1702,5 +1582,181 @@
     "issuedAt": "2026-12-29T05:10:07.864Z",
     "eventId": "4rgc8uehotvhluhebe92818mac",
     "createdAt": "2026-12-29T05:12:10.920Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2026-12-31-7ecdba3b|6e6a60a70ef591cd252b030dab845675903e4b6aa3e5f28ee669fdc3418d8360": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2026-12-31-7ecdba3b",
+    "fingerprint": "6e6a60a70ef591cd252b030dab845675903e4b6aa3e5f28ee669fdc3418d8360",
+    "summary": "New Year's Eve party | Revetlla i festa de Cap d'Any | Fiesta de Nochevieja",
+    "startTime": "2026-12-31T23:45:00",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/revetlla-i-festa-de-cap-dany-.html",
+    "location": "El Patronat, Avinguda Catalunya 4, 08459 Sant Antoni de Vilamajor",
+    "issuedAt": "2026-12-30T05:11:48.414Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-02-0b411c97|b6ebfb360b1227e282da4d51f95d4bf4e98db01a8f8d662bdcba419d696bb33a": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-02-0b411c97",
+    "fingerprint": "b6ebfb360b1227e282da4d51f95d4bf4e98db01a8f8d662bdcba419d696bb33a",
+    "summary": "Bring your letter to the Royal Page | Porta la carta al Patge Reial | Trae la carta al Paje Real",
+    "startTime": "2027-01-02T17:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15304-porta-la-carta-al-patge-reial.html",
+    "location": "Plaça Josep Umbert Ventura, Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.415Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-03-369eeb2a|62a9d969b11629c88c927c66373007bf729ef5fc9ff218b47bb393b186e25477": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-03-369eeb2a",
+    "fingerprint": "62a9d969b11629c88c927c66373007bf729ef5fc9ff218b47bb393b186e25477",
+    "summary": "Playful and charitable Kings' Park | Parc de Reis lúdic i solidari | Parque de Reyes lúdico y solidario",
+    "startTime": "2027-01-03",
+    "town": "Sant Antoni de Vilamajor",
+    "source": "https://www.santantonidevilamajor.cat/actualitat/agenda/parc-de-reis-ludic-i-solidari.html",
+    "location": "Pavelló d'Esports Joan Sapé, Ferran Llach 11-15, 08459 Sant Antoni de Vilamajor",
+    "issuedAt": "2026-12-30T05:11:48.417Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-03-6765e4e9|1716a76c4ef56fdcc43223645e9106c9a79345c2ac3f0dc1bc88dffe95923296": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-03-6765e4e9",
+    "fingerprint": "1716a76c4ef56fdcc43223645e9106c9a79345c2ac3f0dc1bc88dffe95923296",
+    "summary": "Can Xifreda Municipal Museum open day | El Museu Municipal Can Xifreda obre portes | Jornada de puertas abiertas del Museo Municipal Can Xifreda",
+    "startTime": "2027-01-03T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15302-el-museu-municipal-can-xifreda-obre-d11-a-14h.html",
+    "location": "Museu Municipal Can Xifreda, Parc de Can Xifreda, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.419Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-03-c6686923|9a0e8c7074d33be55dfb035a681345a077096bde625442059d0ba753cabfdce2": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-03-c6686923",
+    "fingerprint": "9a0e8c7074d33be55dfb035a681345a077096bde625442059d0ba753cabfdce2",
+    "summary": "Visit the church bell tower and the Clock Museum | Visita el campanar de l'Església i el Museu del Rellotge | Visita el campanario de la iglesia y el Museo del Reloj",
+    "startTime": "2027-01-03T11:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15303-visita-el-campanar-de-lesglesia-i-el-museu-del-rellotge.html",
+    "location": "Església parroquial i campanar, Plaça de l'Església 6, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.421Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-05-8a7c0c32|27bd91e2a7719db7fdce008017f0604f52f164d0f5e02b331d72a7b01ac85b45": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-05-8a7c0c32",
+    "fingerprint": "27bd91e2a7719db7fdce008017f0604f52f164d0f5e02b331d72a7b01ac85b45",
+    "summary": "Three Kings' Parade | Cavalcada de Reis | Cabalgata de Reyes",
+    "startTime": "2027-01-05T18:00:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15305-cavalcada-de-reis.html",
+    "location": "Rotonda d'entrada de Sant Feliu, Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.423Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-12-14ae7811|fdf55e7e972a6af5ff23cb6acd8fe6a701643eb845967e70928ab82a6071b625": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-12-14ae7811",
+    "fingerprint": "fdf55e7e972a6af5ff23cb6acd8fe6a701643eb845967e70928ab82a6071b625",
+    "summary": "Parenting Circle: family space for children | Cercle de Criança: Espai familiar per a infants | Círculo de Crianza: espacio familiar para niños y niñas",
+    "startTime": "2027-01-12T17:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15307-cercle-de-crianca-espai-familiar-per-a-infants.html",
+    "location": "Escola Jaume Balmes, Av. de les Escoles s/n, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.428Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-13-2760f27f|bb8b55543fd3a02070ea075f3faf3e37d4e81c4b1c46b29a6257abc4abf4553d": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-13-2760f27f",
+    "fingerprint": "bb8b55543fd3a02070ea075f3faf3e37d4e81c4b1c46b29a6257abc4abf4553d",
+    "summary": "Adult book club: \"Agnès Grey\" | Club de lectura per adults amb l'obra \"Agnès Grey\" | Club de lectura para adultos con la obra \"Agnès Grey\"",
+    "startTime": "2027-01-13T18:45:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/club-de-lectura-per-adults-amb-lobra-agnes-grey.html",
+    "location": "Biblioteca Municipal Joan Petit i Aguilar, Plaça Josep Umbert Ventura 3, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.429Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-15-6e1b8328|8f4476a66448b06e1a372edda315ea9fd45d14255dbab91d03486c86158ead0c": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-15-6e1b8328",
+    "fingerprint": "8f4476a66448b06e1a372edda315ea9fd45d14255dbab91d03486c86158ead0c",
+    "summary": "Adult reading club: \"Agnès Grey\" | Club de lectura per adults amb l'obra \"Agnès Grey\" | Club de lectura para adultos con la obra \"Agnès Grey\"",
+    "startTime": "2027-01-15T18:45:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/club-de-lectura-per-adults-amb-lobra-agnes-grey-duplicat.html",
+    "location": "Biblioteca Municipal Joan Petit i Aguilar, Plaça Josep Umbert Ventura 3, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.431Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-15-a4f065ef|42a9602664f93560bc0af067b72a7184bf974e5a9bd952727f5706b12b265577": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-15-a4f065ef",
+    "fingerprint": "42a9602664f93560bc0af067b72a7184bf974e5a9bd952727f5706b12b265577",
+    "summary": "Sant Antoni Abat festival | Festa de Sant Antoni Abat | Fiesta de San Antonio Abad",
+    "startTime": "2027-01-15",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15315-festa-de-sant-antoni-abat.html",
+    "location": "Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.432Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-26-e1ab8292|8298cfd77da7d07f1d24782d26a66703d12f81d65604f1ce1c2b426193d1aaf5": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-26-e1ab8292",
+    "fingerprint": "8298cfd77da7d07f1d24782d26a66703d12f81d65604f1ce1c2b426193d1aaf5",
+    "summary": "Parenting Circle: family space for children | Cercle de Criança: Espai familiar per a infants | Círculo de Crianza: espacio familiar para niños",
+    "startTime": "2027-01-26T17:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15308-cercle-de-crianca-espai-familiar-per-a-infants.html",
+    "location": "Escola Jaume Balmes, Av. de les Escoles s/n, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.433Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-01-28-4d900aa5|41f6d5ee50a2f2209c2776e40b97fe0ea7ae62c6941b191b6542b1f20dc3fc20": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-01-28-4d900aa5",
+    "fingerprint": "41f6d5ee50a2f2209c2776e40b97fe0ea7ae62c6941b191b6542b1f20dc3fc20",
+    "summary": "Parenting Circle for pregnant women and families with babies | Cercle de Criança de dones embarassades i famílies amb nadons | Círculo de Crianza para embarazadas y familias con bebés",
+    "startTime": "2027-01-28T17:30:00",
+    "town": "Sant Feliu de Codines",
+    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15311-cercle-de-crianca-de-dones-embarassades-i-families-amb-nadons-duplicat.html",
+    "location": "Centre Cívic La Fonteta, Plaça Josep Umbert Rosàs s/n, 08182 Sant Feliu de Codines",
+    "issuedAt": "2026-12-30T05:11:48.434Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-02-09-dc96ac5f|c2a8cd5f3a5f32539a6010ecd92ccc9718a2aeffcd0c6619e0276299dec36938": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-02-09-dc96ac5f",
+    "fingerprint": "c2a8cd5f3a5f32539a6010ecd92ccc9718a2aeffcd0c6619e0276299dec36938",
+    "summary": "Science February talk: The algorithmic regime, rethinking freedom in the age of digital absolutism | Febrer Científic. Conferència: El règim algorítmic, repensar la llibertat en l'era de l'absolutisme digital | Febrero Científico. Conferencia: El régimen algorítmico, repensar la libertad en la era del absolutismo digital",
+    "startTime": "2027-02-09T18:00:00",
+    "town": "Les Franqueses del Vallès",
+    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/febrer-cientific-conferencia-el-regim-algoritmic-repensar-la-llibertat-en-lera-de-labsolutisme-digital.html",
+    "location": "Les Franqueses del Vallès",
+    "issuedAt": "2026-12-30T05:11:48.435Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-02-13-42bd81f9|9fcfaca1a49e269c0a5e9d1d79500b8fa00a768a53f37e4945d8b37b41a676f0": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-02-13-42bd81f9",
+    "fingerprint": "9fcfaca1a49e269c0a5e9d1d79500b8fa00a768a53f37e4945d8b37b41a676f0",
+    "summary": "Family show: The rooster Frederic and the hen Caterina | Espectacle familiar: El gall Frederic i la gallina Caterina | Espectáculo familiar: El gallo Frederic y la gallina Caterina",
+    "startTime": "2027-02-13T18:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23515-espectacle-familiar.html",
+    "location": "Centre Cívic i Cultural La Fàbrica, Camí del Gual 40, 08187 Santa Eulàlia de Ronçana",
+    "issuedAt": "2026-12-30T05:11:48.436Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-02-13-504f1343|6b378b1949fa6f63b403f3b01b7afe857c649a1c0dd44b4751cdf21652bef4ea": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-02-13-504f1343",
+    "fingerprint": "6b378b1949fa6f63b403f3b01b7afe857c649a1c0dd44b4751cdf21652bef4ea",
+    "summary": "Parenting group and play space | Grup de criança i espai de joc | Grupo de crianza y espacio de juego",
+    "startTime": "2027-02-13T10:30:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23744-grup-de-crianca-i-espai-de-joc.html",
+    "location": "Biblioteca Casa de Cultura Joan Ruiz i Calonja, Carrer Mestre Joan Batlle 6, 08187 Santa Eulàlia de Ronçana",
+    "issuedAt": "2026-12-30T05:11:48.436Z"
+  },
+  "2026-12-30-060738-30f7f9ee|2027-02-13-b11ab3e6|681cd635d014833f4e1e8ca249ba2acea7551d0369d0db17a48683ba5e22bc63": {
+    "run": "2026-12-30-060738-30f7f9ee",
+    "id": "2027-02-13-b11ab3e6",
+    "fingerprint": "681cd635d014833f4e1e8ca249ba2acea7551d0369d0db17a48683ba5e22bc63",
+    "summary": "Gong bath | Bany de gong | Baño de gong",
+    "startTime": "2027-02-13T09:00:00",
+    "town": "Santa Eulàlia de Ronçana",
+    "source": "https://www.ser.cat/actualitat/agenda/23761-bany-de-gong.html",
+    "location": "Centre Cívic i Cultural La Fàbrica, Camí del Gual 40, 08187 Santa Eulàlia de Ronçana",
+    "issuedAt": "2026-12-30T05:11:48.437Z"
   }
 }
