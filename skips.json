@@ -703,5 +703,20 @@
   "reason": "Radio game broadcast on 107.2 FM / website, no venue to attend; reviewer rejected it as not an attendable event.",
   "title": "Quinto radiofònic",
   "at": "2026-12-30"
+ },
+ "agenda.cultura.gencat.cat#2026110600009|2026-11-13": {
+  "reason": "Already on the calendar: \"Exhibition Del natural\" at Museu de Granollers (source https://museugranollers.cat/exposicions/sala-set), the same exhibition.",
+  "title": "Exposició \"Del natural\"",
+  "at": "2026-12-31"
+ },
+ "agenda.cultura.gencat.cat#2026122100019|2027-02-13|18:00": {
+  "reason": "Already on the calendar: \"Family show: The rooster Frederic and the hen Caterina\" at Centre Cívic i Cultural La Fàbrica, Santa Eulàlia de Ronçana, same day (source https://www.ser.cat/actualitat/agenda/23515-espectacle-familiar.html).",
+  "title": "El gall Frederic i la gallina Caterina",
+  "at": "2026-12-31"
+ },
+ "agenda.cultura.gencat.cat#2026122200011|2027-02-14|18:00": {
+  "reason": "Already on the calendar: \"Eureka\" at Teatre Auditori Cardedeu, same day (source https://www.cardedeu.cat/actualitat/agenda/teatre-eureka.html).",
+  "title": "Eureka",
+  "at": "2026-12-31"
  }
 }
