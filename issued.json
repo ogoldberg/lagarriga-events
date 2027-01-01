@@ -1738,8 +1738,10 @@
     "summary": "Pas de Pas: family street show | Pas de Pas: espectacle familiar de carrer | Pas de Pas: espectáculo familiar de calle",
     "startTime": "2027-01-02T16:30:00",
     "town": "La Garriga",
-    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026123100016",
     "location": "Carrers de la Garriga, La Garriga",
-    "issuedAt": "2027-01-01T05:11:41.304Z"
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026123100016",
+    "issuedAt": "2027-01-01T05:11:41.304Z",
+    "eventId": "6lsabf7frcuhd65is609ia8mgc",
+    "createdAt": "2027-01-01T05:11:56.746Z"
   }
 }
