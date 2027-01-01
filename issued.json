@@ -1,40 +1,4 @@
 {
-  "2026-12-16-060738-0db54c4a|2026-12-31-1dc538b3|b156976ff868025c72880fde94eacda575060b79d9e905535246c620c5976613": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-31-1dc538b3",
-    "fingerprint": "b156976ff868025c72880fde94eacda575060b79d9e905535246c620c5976613",
-    "summary": "Saint Sylvester Run (10 km) | Cursa Sant Silvestre (10 km) | Carrera San Silvestre (10 km)",
-    "startTime": "2026-12-31T10:30:00",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11501-cursa-sant-silvestre.html",
-    "issuedAt": "2026-12-16T05:14:52.228Z",
-    "eventId": "k3jj14edjflfo46o7h83fb0kmk",
-    "createdAt": "2026-12-16T05:22:50.902Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-31-68991510|b5eeca4160a4c0cdd119836d04e6f43c77900a390bdc14379274db4611ea8709": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-31-68991510",
-    "fingerprint": "b5eeca4160a4c0cdd119836d04e6f43c77900a390bdc14379274db4611ea8709",
-    "summary": "Little New Year's Eve | Cap d'Any Menut | Nochevieja Menuda",
-    "startTime": "2026-12-31T09:45:00",
-    "town": "Les Franqueses del Vallès",
-    "source": "https://www.lesfranqueses.cat/actualitat/agenda/agenda-dactivitats/20265-cap-dany-menut.html",
-    "issuedAt": "2026-12-16T05:14:52.229Z",
-    "eventId": "0ohqlvmlpqr7mqsf8rro91nnqo",
-    "createdAt": "2026-12-16T05:23:01.936Z"
-  },
-  "2026-12-16-060738-0db54c4a|2026-12-31-edbc6ff6|fde649b592238312792d6be93b4bb28cd7ab188eab7503617c772a4c9034f3e6": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2026-12-31-edbc6ff6",
-    "fingerprint": "fde649b592238312792d6be93b4bb28cd7ab188eab7503617c772a4c9034f3e6",
-    "summary": "The Man of the Noses | L'Home dels Nassos | El Hombre de las Narices",
-    "startTime": "2026-12-31T09:00:00",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11502-lhome-dels-nassos.html",
-    "issuedAt": "2026-12-16T05:14:52.230Z",
-    "eventId": "80ldp1mqng00njdfub8nrih29k",
-    "createdAt": "2026-12-16T05:23:14.166Z"
-  },
   "2026-12-16-060738-0db54c4a|2027-01-01-5a1a0bc6|d42b3124506ff0e61ee69ce55feb11dac4ff6e79d46f639c6864ad90da5767dc": {
     "run": "2026-12-16-060738-0db54c4a",
     "id": "2027-01-01-5a1a0bc6",
@@ -1766,5 +1730,16 @@
     "issuedAt": "2026-12-30T05:11:48.437Z",
     "eventId": "b5ih3rl1bhbmcqo2ojqna4tqag",
     "createdAt": "2026-12-30T05:15:02.586Z"
+  },
+  "2027-01-01-060732-0b75c1fd|2027-01-02-f0e85da3|704cc914afb2fa77a7bd6cba9bfd2a9d37e72f5f75e3c998ee97f3357610b803": {
+    "run": "2027-01-01-060732-0b75c1fd",
+    "id": "2027-01-02-f0e85da3",
+    "fingerprint": "704cc914afb2fa77a7bd6cba9bfd2a9d37e72f5f75e3c998ee97f3357610b803",
+    "summary": "Pas de Pas: family street show | Pas de Pas: espectacle familiar de carrer | Pas de Pas: espectáculo familiar de calle",
+    "startTime": "2027-01-02T16:30:00",
+    "town": "La Garriga",
+    "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026123100016",
+    "location": "Carrers de la Garriga, La Garriga",
+    "issuedAt": "2027-01-01T05:11:41.304Z"
   }
 }
