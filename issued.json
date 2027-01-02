@@ -1,52 +1,4 @@
 {
-  "2026-12-16-060738-0db54c4a|2027-01-01-5a1a0bc6|d42b3124506ff0e61ee69ce55feb11dac4ff6e79d46f639c6864ad90da5767dc": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2027-01-01-5a1a0bc6",
-    "fingerprint": "d42b3124506ff0e61ee69ce55feb11dac4ff6e79d46f639c6864ad90da5767dc",
-    "summary": "New Year's Eve party | Revetlla de Cap d'Any | Fiesta de Fin de Año",
-    "startTime": "2027-01-01T01:00:00",
-    "town": "Cardedeu",
-    "source": "https://www.cardedeu.cat/actualitat/agenda/revetlla-de-cap-dany.html",
-    "issuedAt": "2026-12-16T05:14:52.231Z",
-    "eventId": "v4c85k0k9m7is35vslpjr0pkdk",
-    "createdAt": "2026-12-16T05:23:27.438Z"
-  },
-  "2026-12-16-060738-0db54c4a|2027-01-01-fa7e6d95|14879ed8e985e1078525274beb5089e8122a8cd5bc9c948059a5ddac6c021b56": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2027-01-01-fa7e6d95",
-    "fingerprint": "14879ed8e985e1078525274beb5089e8122a8cd5bc9c948059a5ddac6c021b56",
-    "summary": "Children's Pastorets | Pastorets infantils | Pastorets infantiles",
-    "startTime": "2027-01-01T18:30:00",
-    "town": "Sant Feliu de Codines",
-    "source": "https://www.santfeliudecodines.cat/actualitat/agenda/15263-pastorets-infantils.html",
-    "issuedAt": "2026-12-16T05:14:52.235Z",
-    "eventId": "ptl0ljlbothtrf651v0ao00m5k",
-    "createdAt": "2026-12-16T05:23:41.019Z"
-  },
-  "2026-12-16-060738-0db54c4a|2027-01-01-fdac5f6b|20bb875930dcfd0fae388974e4837d8634fa577dc71d11152c60dcb226d5eb22": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2027-01-01-fdac5f6b",
-    "fingerprint": "20bb875930dcfd0fae388974e4837d8634fa577dc71d11152c60dcb226d5eb22",
-    "summary": "Big New Year's Party | Gran revetlla de Cap d'Any | Gran fiesta de Fin de Año",
-    "startTime": "2027-01-01T00:30:00",
-    "town": "Canovelles",
-    "source": "https://www.canovelles.cat/actualitat/agenda/11503-gran-revetlla-de-cap-dany.html",
-    "issuedAt": "2026-12-16T05:14:52.236Z",
-    "eventId": "jfbrtr18g1jnmut7mgi4k3tlt4",
-    "createdAt": "2026-12-16T05:23:53.810Z"
-  },
-  "2026-12-16-060738-0db54c4a|2027-01-01-fee117ee|2f322f61c9a052955ebaab0bdd0340ed4e8d20f41459d66cbeea620e0985d4ec": {
-    "run": "2026-12-16-060738-0db54c4a",
-    "id": "2027-01-01-fee117ee",
-    "fingerprint": "2f322f61c9a052955ebaab0bdd0340ed4e8d20f41459d66cbeea620e0985d4ec",
-    "summary": "New Year's Party | Festa de Cap d'Any | Fiesta de Año Nuevo",
-    "startTime": "2027-01-01T00:30:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/festa-de-cap-dany-.html",
-    "issuedAt": "2026-12-16T05:14:52.236Z",
-    "eventId": "u4s8eithvq6tm9o9m9mntvspbs",
-    "createdAt": "2026-12-16T05:24:05.664Z"
-  },
   "2026-12-16-060738-0db54c4a|2027-01-02-7982eb40|be665216dfd67f7aedb7cf6c76b3e6723e3855d4859f31a1532f28c5380aef0a": {
     "run": "2026-12-16-060738-0db54c4a",
     "id": "2027-01-02-7982eb40",
@@ -826,18 +778,6 @@
     "issuedAt": "2026-12-17T05:18:08.683Z",
     "eventId": "v8c5iu1emvbcav1g7bt0l1hch0",
     "createdAt": "2026-12-17T05:27:21.295Z"
-  },
-  "2026-12-18-060730-bef408a0|2027-01-01-69476aa1|b42aa1dd4d32257f375b5339d5323b1aa252d6560ad9efaa00d8eb257fc61046": {
-    "run": "2026-12-18-060730-bef408a0",
-    "id": "2027-01-01-69476aa1",
-    "fingerprint": "b42aa1dd4d32257f375b5339d5323b1aa252d6560ad9efaa00d8eb257fc61046",
-    "summary": "New Year's Concert | Concert de Cap d'Any | Concierto de Año Nuevo",
-    "startTime": "2027-01-01T19:00:00",
-    "town": "Lliçà d'Amunt",
-    "source": "https://www.llicamunt.cat/actualitat/agenda/16419-concert-de-cap-dany-.html",
-    "issuedAt": "2026-12-18T05:15:52.149Z",
-    "eventId": "cs2tm94k1rhiethbj64tsn3r38",
-    "createdAt": "2026-12-18T05:17:08.762Z"
   },
   "2026-12-18-060730-bef408a0|2027-01-02-a938f4a7|5e816d1a8dab3a400dd8a3da6e0dbc55c3e413a92de49fdadb2d3395c20ab01f": {
     "run": "2026-12-18-060730-bef408a0",
